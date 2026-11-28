@@ -1688,6 +1688,16 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.195 — Free dance: the Carlton; the sprinkler redone
+
+1. New free dance style **Carlton** (under MJ):
+   - **Classic**: two beats each way, stepping and swaying side to side, both arms swinging across in front together with the elbows bent, head going with it.
+   - **Variation**: a little crouch, knees bouncing on the beat, fists pumping down in front in turn.
+   - **Jump on it**: a sweatband appears round your head; hands on hips, six hops on the beat turning round in a circle, then two steps and a spin, and round again.
+   - Right stick up: a bigger swing. Left stick: move around.
+2. Silly → **Sprinkler** redone to match the move: one hand behind the head with the elbow up and out, the other arm straight out at the shoulder, ticking round to the front in six sharp steps (a knee dip and the body turning with it), then rattling back out in quick ticks.
+3. Server: free dance styles past Puppet (MJ and the Carlton) now reach other players (needs the server redeploy).
+
 ## v1.82.194 — Free dance: NEAR / WIDE works on phones, bottom left corner
 
 1. The NEAR / WIDE button now does something on a phone: NEAR zooms in close and follows you, WIDE shows the whole room. (Before, phones were always at the whole-room view, so it did nothing.) Phones start on WIDE; it remembers your choice.

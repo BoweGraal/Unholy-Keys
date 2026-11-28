@@ -550,6 +550,7 @@ var ART=(function(){
     if(ex===2){px(-6,-16+hy,12,1,"#2A2238");px(-7,-12+hy,2,4,"#2A2238");px(5,-12+hy,2,4,"#2A2238");px(-7,-11+hy,1,2,"#E8505B");px(6,-11+hy,1,2,"#E8505B");}
     if(ex===3&&!HT){px(-5,-17+hy,10,3,"#E8505B");px(-5,-14+hy,10,1,"#B83A44");px(-8,-14+hy,4,1,"#B83A44");}
     if(ex===4){px(-5,-14+hy,10,2,"#D354A0");px(-6,-13+hy,1,3,"#D354A0");}
+    if(st.band){px(-6,-14+hy,12,2,"#3a62c9");px(-6,-13+hy,12,1,"#2a4a9a");px(5,-13+hy,2,3,"#3a62c9");}   /* a sweatband round the head (the Carlton's jump on it) */
     if(ex===5){px(-5,-9+hy,10,4,"#15121F");px(-5,-9+hy,10,1,"#2E2A3C");px(-6,-10+hy,1,2,"#15121F");px(5,-10+hy,1,2,"#15121F");}   /* mask over the nose and mouth */
     SEC="face";
     /* face */
@@ -615,7 +616,7 @@ var ART=(function(){
   function drawChar(g,x,y,p,L,st){
     if(HIDECHAR)return;st=st||{};if(!L)L=random(7);
     if(st.worm!==undefined&&st.worm!==null){drawWorm(g,x+(st.dx||0),y+(st.wlift||0),p,L,st.worm,st.wface||1,st.wcl||0,st.whl||0);return;}   /* the worm: its own jointed side-on body */
-    var s={snorkel:!!st.snorkel,armL:st.armL!==undefined?st.armL:0.15,armR:st.armR!==undefined?st.armR:-0.15,legL:st.legL||0,legR:st.legR||0,mouth:!!st.mouth,lenL:st.lenL,lenR:st.lenR,bendL:st.bendL||0,bendR:st.bendR||0,legLenL:st.legLenL,legLenR:st.legLenR,knee:st.knee,butt:st.butt,bj:st.bj,bsx:st.bsx,bsy:st.bsy,head:st.head||0,swing:st.swing,skates:st.skates==="ice"?"ice":!!st.skates};
+    var s={band:!!st.band,snorkel:!!st.snorkel,armL:st.armL!==undefined?st.armL:0.15,armR:st.armR!==undefined?st.armR:-0.15,legL:st.legL||0,legR:st.legR||0,mouth:!!st.mouth,lenL:st.lenL,lenR:st.lenR,bendL:st.bendL||0,bendR:st.bendR||0,legLenL:st.legLenL,legLenR:st.legLenR,knee:st.knee,butt:st.butt,bj:st.bj,bsx:st.bsx,bsy:st.bsy,head:st.head||0,swing:st.swing,skates:st.skates==="ice"?"ice":!!st.skates};
     /* which way they face: 0 front, 1 facing right, 2 back, 3 facing left (the right-facing side view, mirrored) */
     /* 0 front, 1 right, 2 back, 3 left, 4 front-right, 5 back-right, 6 back-left, 7 front-left; the left ones are the right ones mirrored */
     var DIR=(((st.dir|0)%8)+8)%8,SX=st.sx!==undefined?st.sx:1,MIR=DIR===3?1:DIR===6?5:DIR===7?4:0;
@@ -1993,8 +1994,10 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
     {name:"Lighters up",icon:"\uD83D\uDD25",subs:["Lighter sway","Phone light","Wave it","Both hands","Glow sticks"],help:"Left stick: sway your way around the floor. Right stick: how high you hold it."},
     {name:"Techno march",icon:"\uD83E\uDD7E",subs:["March","Point","Arm swing","Flex","Mix it up"],help:"Left stick: march around the floor. Right stick: arm power."},
     {name:"Puppet",hidden:true,icon:"\uD83C\uDFAD",subs:["Arms","Legs","Arms + legs","Cross"],help:"Nothing moves on its own. Left dot is your body: slide it to shift and lean, up to rise, down to crouch. Right dot is your limbs: up raises them, left and right swing them. Hit Spin or Twirl to turn on the spot."},
-    {name:"MJ",icon:"\uD83C\uDFA9",subs:["Moonwalk","Toe stand","Lean","Spin kick"],help:"Michael Jackson classics. Moonwalk glides backwards; Toe stand rises up onto the toes and freezes; Lean tips forward impossibly far; Spin kick kicks and points, then spins round."}
+    {name:"MJ",icon:"\uD83C\uDFA9",subs:["Moonwalk","Toe stand","Lean","Spin kick"],help:"Michael Jackson classics. Moonwalk glides backwards; Toe stand rises up onto the toes and freezes; Lean tips forward impossibly far; Spin kick kicks and points, then spins round."},
+    {name:"Carlton",icon:"\uD83D\uDC54",subs:["Classic","Variation","Jump on it"],help:"Classic: step side to side, both arms swinging across in front together, elbows bent. Variation: fists pumping down in turn, knees bouncing. Jump on it: headband on, hands on hips, six hops round in a circle on the beat, then step and spin. Left stick: move around. Right stick: up for a bigger swing."}
   ];
+  var SPRB=1.45;window.__sprb=function(v){SPRB=v;};
   function clamp(v,a,b){return v<a?a:v>b?b:v;}
   function danceBase(style,sub,c,bp){
     c=c||[0,0,0,0];var ax=c[0],ay=c[1],bx=c[2],by=c[3],ph=((bp%1)+1)%1,b=Math.floor(bp),alt=b%2?1:-1,hop=Math.pow(1-ph,2),
@@ -2274,7 +2277,11 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
       var size=0.7+(ax+1)*0.3,sp2=ay<-0.4?2:ay>0.4?0.5:1,bb=bp*sp2,bi=Math.floor(bb),pp=bb%1,bh=-Math.pow(1-pp,2)*(1+Math.max(0,-by)*4);
       o.bob=bh;
       if(sub===0){var flap=bi%4<2;o.armL=flap?1.2+Math.sin(bb*Math.PI*4)*0.6:0.4;o.armR=flap?-1.2-Math.sin(bb*Math.PI*4)*0.6:-0.4;o.legL=bi%4===2?0.5:0;o.legR=bi%4===3?-0.5:0;o.mouth=!flap;}   /* chicken */
-      else if(sub===1){var a8=(bi%8)/8*1.6-0.3;o.armL=1.57*size;o.armR=-(0.6+a8);o.dx=Math.sin(bb*Math.PI/4)*2;}                                     /* sprinkler */
+      else if(sub===1){   /* the sprinkler (from a clip): one hand behind the head, elbow up and out; the other arm straight out at the shoulder.
+                              It ticks round to the front in six sharp steps, a little knee dip on each, then rattles back out in quick ticks */
+        var c8=((bb%8)+8)%8,tk,frac=c8%1;if(c8<6){tk=Math.floor(c8)+Math.min(1,frac*6);tk=tk/6;}else{var back=(c8-6)/2,q2=Math.floor(back*6)/6;tk=1-q2;}
+        o.armL=2.75;o.bendL=SPRB;o.alL=8;o.armR=-1.5-0.12*tk;o.alR=9-4.2*tk*size;o.dir=tk>0.55?4:0;
+        var dip=c8<6?Math.pow(1-frac,3):Math.pow(1-((c8-6)*3)%1,2)*0.5;o.bob=dip*1.2;o.legL=0.18;o.legR=-0.3;o.rot=-0.04*tk;}
       else if(sub===2){var y=[[2.6,-2.6],[2.3,-2.9],[2.0,-0.6],[3.0,-3.0]][bi%4];o.armL=y[0];o.armR=y[1];o.mouth=pp<0.3;}                                 /* YMCA */
       else if(sub===3){   /* floss (from a clip): both arms straight and low, swung together to one side (one crosses the body) while the hips
                               swing the other way, then everything swaps on the next beat */
@@ -2282,6 +2289,25 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
         o.armL=0.18+(fl>0?th:th*0.65);o.armR=-0.18+(fl<0?th:th*0.65);o.alL=o.alR=7.4;   /* the arm crossing the body stays lower, across the hips */
         o.dx=-fl*2.6;o.rot=-fl*0.07;o.legL=0.1-fl*0.14;o.legR=-0.1-fl*0.14;o.bob=bh*0.6;}
       else{var mc=bi%8;o.armL=mc<1?1.57:mc<2?1.57:mc<4?2.9:0.9;o.armR=mc<2?-1.57:mc<4?-2.9:-0.9;if(mc>=6){o.dx=Math.sin(bb*Math.PI*2)*2;}}               /* macarena */
+      break;}
+    case 18:{ /* the Carlton */
+      var b18=((bp%8)+8)%8,bi18=Math.floor(b18),f18=b18-bi18,big=1+Math.max(0,-by)*0.5;
+      if(sub===0){   /* classic: two beats each way; the body steps and sways with the arms, which swing across in front together, bent */
+        var sw=Math.sin(bp*Math.PI/2),e=Math.max(-1,Math.min(1,sw*1.6));
+        var A=function(p,q){return p+(q-p)*(e*0.5+0.5);};
+        o.armL=A(-0.25,0.65)*big;o.bendL=A(1.2,-1.0);o.armR=A(-0.65,0.25)*big;o.bendR=A(1.0,-1.2);o.alL=o.alR=8;
+        o.dx=e*3.2;o.rot=-e*0.05;o.legL=0.1+Math.max(0,e)*0.3;o.legR=-0.1+Math.min(0,e)*0.3;o.bob=Math.abs(Math.sin(bp*Math.PI))*1.4;o.head=e*0.08;o.mouth=Math.abs(e)>0.9;break;}
+      if(sub===1){   /* variation: crouched a little, knees bouncing, fists pumping down in front in turn */
+        var pmp=Math.pow(1-((bp%1)+1)%1,2),side=Math.floor(bp)%2?1:-1;
+        o.bob=1.6+pmp*1.4;o.legL=0.28;o.legR=-0.28;o.dx=side*1.2;
+        if(side>0){o.armL=-0.15-pmp*0.4;o.bendL=-1.3+pmp*0.8;o.alL=7-pmp;o.armR=-0.5;o.bendR=1.4;o.alR=7;}
+        else{o.armR=0.15+pmp*0.4;o.bendR=1.3-pmp*0.8;o.alR=7-pmp;o.armL=0.5;o.bendL=-1.4;o.alL=7;}
+        o.mouth=pmp>0.6;break;}
+      /* jump on it: headband on, hands on hips, six hops on the beat turning round in a circle, then two steps and a spin */
+      o.band=1;
+      if(bi18<6){var hp=Math.sin(Math.min(1,f18/0.6)*Math.PI);o.dir=[0,4,1,5,2,6][bi18];o.armL=0.9;o.bendL=-1.8;o.armR=-0.9;o.bendR=1.8;o.alL=o.alR=8;o.bob=-hp*4;o.legL=0.06;o.legR=-0.06;if(hp>0.3){o.lgL=o.lgR=5.8;}}
+      else if(bi18===6){var st6=Math.sin(f18*Math.PI*2);o.dir=f18<0.5?3:7;o.dx=st6*2;o.legL=Math.max(0,st6)*0.45;o.legR=Math.min(0,st6)*0.45;o.armL=0.4+st6*0.4;o.armR=-0.4+st6*0.4;o.bob=Math.abs(st6);}
+      else{o.dir=[0,4,1,5,2,6,3,7][Math.min(7,Math.floor(f18*8))];o.armL=1.3;o.armR=-1.3;o.bob=-1;o.legL=0.05;o.legR=-0.05;o.mouth=true;}
       break;}
     case 17:{ /* MJ: Michael Jackson classics */
       var b17=((bp%4)+4)%4,bi17=Math.floor(b17),f17=b17-bi17;
@@ -3022,6 +3048,6 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
       mem.t=now;mem.aL=aL;mem.aR=aR;
       bL-=Math.max(-0.55,Math.min(0.55,(mem.vL||0)*0.05));bR-=Math.max(-0.55,Math.min(0.55,(mem.vR||0)*0.05));}
     return[bL,bR];}
-  return{elbows:elbows,BALLSIM:BALLSIM,neonOf:function(L){return NEON?neonCol(L):null;},SWIM:SWIMX,BAND:BANDX,emoteIcon:emoteIcon,EMOTES:["hearts","bigheart","clap","exclaim","confused","happy","excited","wow","omg","surprised"],UI:UI,PX:PX,MOSH:MOSHX,FIG:FIG,CTF:CTF,face8:face8,get neon(){return !!NEON;},setForce:function(f){FORCE=f||null;},get forcing(){return !!FORCE;},SKI:SK,PIPE:PP,KEEPY:{TYPES:KTYPES,make:keepyMake,advance:keepyAdvance,hit:keepyHit,draw:function(g,objs,P,sc,now){objs.forEach(function(o){withAdj("prop:"+o.type,g,function(){keepyDraw(g,[o],P,sc,now);});});}},rink:function(g,G0,now,k,ice){return withAdj(ice?"prop:ice":"prop:rink",g,function(){return rink(g,G0,now,k,ice);});},rinkGeom:rinkGeom,walkStep:walkStep,walkPose:walkPose,footShadow:footShadow,keyPad:keyPad,keyPadSpot:keyPadSpot,VERSION:"1.82.194",REACTS:REACTS,REACT_MS:REACT_MS,reactPose:reactPose,reactFx:reactFx,envPose:envPose,envFx:envFx,waterY:waterY,crowdPose:crowdPose,follower:follower,primeFx:primeFx,jumboFrame:jumboFrame,crowdFx:crowdFx,crowdLift:crowdLift,CROWD_MS:CROWD_MS,CROWD_KINDS:CROWD_KINDS,fxBack:fxBack,fxFront:fxFront,FX_DEFAULT:FX_DEFAULT,DANCES:DANCES,dance:dance,danceMove:danceMove,base:danceBase,DTWEAK:DTWEAK,maker:maker,drawChar:drawChar,wormPose:function(ph){return wPose(ph,0,0);},joints:joints,LIMB:LIMB,pixText:pixText,nameTag:nameTag,botIcon:botIcon,scene:scene,sceneP:sceneP,keyboard:function(g,x,y,p,l,c){return withAdj("prop:keyboard",g,function(){var r=PAINT.holes("keyboard",g,x,y,p,function(gg){return keyboard(PAINT.replaced("keyboard")?PAINT.dummy():gg,x,y,p,l,c);});PAINT.at(g,"keyboard",x,y,p);return r;});},micStand:function(g,x,y,p){return withAdj("prop:mic",g,function(){var r=PAINT.holes("mic",g,x,y,p,function(gg){return micStand(PAINT.replaced("mic")?PAINT.dummy():gg,x,y,p);});PAINT.at(g,"mic",x,y,p);return r;});},reloadAdj:adjLoad,paint:PAINT,isolate:function(p){ISO=p||null;},hideChars:function(b){HIDECHAR=!!b;},noAdj:function(b){NOADJ=!!b;},withAdj:withAdj,
+  return{elbows:elbows,BALLSIM:BALLSIM,neonOf:function(L){return NEON?neonCol(L):null;},SWIM:SWIMX,BAND:BANDX,emoteIcon:emoteIcon,EMOTES:["hearts","bigheart","clap","exclaim","confused","happy","excited","wow","omg","surprised"],UI:UI,PX:PX,MOSH:MOSHX,FIG:FIG,CTF:CTF,face8:face8,get neon(){return !!NEON;},setForce:function(f){FORCE=f||null;},get forcing(){return !!FORCE;},SKI:SK,PIPE:PP,KEEPY:{TYPES:KTYPES,make:keepyMake,advance:keepyAdvance,hit:keepyHit,draw:function(g,objs,P,sc,now){objs.forEach(function(o){withAdj("prop:"+o.type,g,function(){keepyDraw(g,[o],P,sc,now);});});}},rink:function(g,G0,now,k,ice){return withAdj(ice?"prop:ice":"prop:rink",g,function(){return rink(g,G0,now,k,ice);});},rinkGeom:rinkGeom,walkStep:walkStep,walkPose:walkPose,footShadow:footShadow,keyPad:keyPad,keyPadSpot:keyPadSpot,VERSION:"1.82.195",REACTS:REACTS,REACT_MS:REACT_MS,reactPose:reactPose,reactFx:reactFx,envPose:envPose,envFx:envFx,waterY:waterY,crowdPose:crowdPose,follower:follower,primeFx:primeFx,jumboFrame:jumboFrame,crowdFx:crowdFx,crowdLift:crowdLift,CROWD_MS:CROWD_MS,CROWD_KINDS:CROWD_KINDS,fxBack:fxBack,fxFront:fxFront,FX_DEFAULT:FX_DEFAULT,DANCES:DANCES,dance:dance,danceMove:danceMove,base:danceBase,DTWEAK:DTWEAK,maker:maker,drawChar:drawChar,wormPose:function(ph){return wPose(ph,0,0);},joints:joints,LIMB:LIMB,pixText:pixText,nameTag:nameTag,botIcon:botIcon,scene:scene,sceneP:sceneP,keyboard:function(g,x,y,p,l,c){return withAdj("prop:keyboard",g,function(){var r=PAINT.holes("keyboard",g,x,y,p,function(gg){return keyboard(PAINT.replaced("keyboard")?PAINT.dummy():gg,x,y,p,l,c);});PAINT.at(g,"keyboard",x,y,p);return r;});},micStand:function(g,x,y,p){return withAdj("prop:mic",g,function(){var r=PAINT.holes("mic",g,x,y,p,function(gg){return micStand(PAINT.replaced("mic")?PAINT.dummy():gg,x,y,p);});PAINT.at(g,"mic",x,y,p);return r;});},reloadAdj:adjLoad,paint:PAINT,isolate:function(p){ISO=p||null;},hideChars:function(b){HIDECHAR=!!b;},noAdj:function(b){NOADJ=!!b;},withAdj:withAdj,
     looks:{OPTS:OPTS,KEYS:KEYS,count:count,pack:pack,unpack:unpack,random:random,fromColor:fromColor,topColor:topColor,colOf:colOf,SKIN:SKIN,HAIRCOL:HAIRCOL,CLOTH:CLOTH},shade:shade};
 })();
