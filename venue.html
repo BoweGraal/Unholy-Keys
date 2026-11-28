@@ -28,15 +28,15 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.190"></script>
-<script src="tune.js?v=1.82.190"></script>
-<script src="gfx.js?v=1.82.190"></script>
-<script src="art.js?v=1.82.190"></script>
-<script src="qr.js?v=1.82.190"></script>
-<script src="voice.js?v=1.82.190"></script>
-<script src="instruments.js?v=1.82.190"></script>
-<script src="kart.js?v=1.82.190"></script>
-<script src="explain.js?v=1.82.190"></script>
+<script src="px8.js?v=1.82.195"></script>
+<script src="tune.js?v=1.82.195"></script>
+<script src="gfx.js?v=1.82.195"></script>
+<script src="art.js?v=1.82.195"></script>
+<script src="qr.js?v=1.82.195"></script>
+<script src="voice.js?v=1.82.195"></script>
+<script src="instruments.js?v=1.82.195"></script>
+<script src="kart.js?v=1.82.195"></script>
+<script src="explain.js?v=1.82.195"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -476,7 +476,7 @@ body.fig-pad #dpad,body.fig-pad #figUI .fgBtn,body.fig-pad #fgRing{visibility:hi
 body.gaming-fig #fdUI{display:none!important}   /* the free-dance buttons don't belong in the ice routine */
 #fgRing{display:none;position:fixed;width:min(56vw,240px);height:min(56vw,240px);transform:translate(-50%,-50%);image-rendering:pixelated;pointer-events:none;z-index:21}body.gaming-fig #fgRing{display:block}
 body.gaming-fig.fig-stick-off #dpad,body.gaming-fig.fig-btn-off #figUI .fgBtn{visibility:hidden}   /* only the control this moment needs */
-@media (pointer:coarse){body.gaming-fig #moveCtl{left:50%!important;transform:translateX(-50%);bottom:calc(var(--chatH) + 106px)!important}body.gaming-fig #dpad{transform:scale(1.3);transform-origin:50% 50%}}   /* the stick: in the middle, bigger, level with the button */body.fig-pad #figUI .fgPrompt{bottom:calc(var(--chatH) + min(330px,42vh) + 20px)}
+@media (pointer:coarse){body.gaming-fig #moveCtl{left:50%!important;transform:translateX(-50%);bottom:calc(var(--chatH) + 46px + env(safe-area-inset-bottom))!important}body.gaming-fig #dpad{transform:scale(1.3);transform-origin:50% 50%}body.gaming-fig #fgRing{width:min(64vw,260px);height:min(64vw,260px);opacity:.9}body.gaming-fig #goalTag{display:none!important}}   /* the stick: in the middle, bigger, level with the button */body.fig-pad #figUI .fgPrompt{bottom:calc(var(--chatH) + min(330px,42vh) + 20px)}
 #figUI .fgMo{position:absolute;top:-4px;width:4px;height:18px;margin-left:-2px;background:#F5D03C;border:1px solid #000}@media (pointer:fine){#figUI .fgBtn{width:84px;height:56px;font-size:14px;bottom:calc(var(--chatH) + 30px)}}
 .goal{animation:goalGlow .5s steps(2) infinite;position:relative;z-index:30}
 .goal.goalNow{filter:brightness(1.6)}
@@ -566,7 +566,7 @@ body.gaming-free #moveHint{display:none}
 #fdUI .fd-col button .pxi{flex:none;image-rendering:pixelated;background-size:100% 100%}
 #fdUI .fd-col button .i{font-size:18px;flex:none}
 #fdUI button.on{background:linear-gradient(135deg,#D354A0,#7F77DD);border-color:#fff}
-#fdUI .fd-subs{position:absolute;left:8px;right:8px;bottom:14px;display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;justify-content:safe center;pointer-events:none}#fdUI .fd-subs button{pointer-events:auto}
+#fdUI .fd-subs{position:absolute;left:calc(max(8px,env(safe-area-inset-left)) + min(64px,20vw) + 8px);right:8px;bottom:14px;display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;justify-content:safe center;pointer-events:none}#fdUI .fd-subs button{pointer-events:auto}
 #fdUI .fd-subs::-webkit-scrollbar{display:none}#fdUI .fd-subs button{flex:none}
 #fdUI .fd-subs button{padding:7px 11px}
 #fdUI .fd-pads{position:absolute;left:50%;transform:translateX(-50%);bottom:64px;display:flex;gap:28px}
@@ -674,7 +674,7 @@ body.fd-plan #fdUI .fd-pads,body.fd-plan #fdUI .fd-col,body.fd-plan #fdUI .fd-su
 #fdPlan .pl-subs button{border-color:#3DF2FF;color:#3DF2FF;background:rgba(8,26,36,.9)}#fdPlan .pl-subs button.on{background:#3DF2FF;color:#0a1020;border-color:#fff}
 #fdPlan .pl-add{align-self:stretch;border:2px solid #3DF2FF;background:rgba(61,242,255,.12);color:#3DF2FF;font-size:14px;padding:14px;text-align:center}   /* sits where the sub-style box used to be */#fdPlan .pl-add:disabled{opacity:.4}
 #fdUI .fd-moveName{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:42px;font:800 13px 'Silkscreen',ui-monospace,monospace;color:#fff;text-shadow:0 0 8px #D354A0,0 2px 0 #000;white-space:nowrap;pointer-events:none;letter-spacing:.5px}
-#fdUI .fd-mini{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:8px;display:grid;grid-template-columns:1fr;width:min(64px,20vw);gap:0;pointer-events:none;background:rgba(20,18,32,.88);border:1px solid rgba(245,208,60,.6)}
+#fdUI .fd-mini{position:absolute;left:max(8px,env(safe-area-inset-left));bottom:14px;transform:none;margin:0;z-index:30;display:grid;grid-template-columns:1fr;width:min(64px,20vw);gap:0;pointer-events:none;background:rgba(20,18,32,.88);border:1px solid rgba(245,208,60,.6)}
 #fdUI .fd-mini button{pointer-events:auto;padding:9px 0;border-radius:0;clip-path:none!important;border:0;border-left:1px solid rgba(245,208,60,.45);background:transparent;text-align:center;color:#F5D03C;font:800 11px 'Silkscreen',ui-monospace,monospace;white-space:nowrap;cursor:pointer}
 #fdUI .fd-mini button:first-child{border-left:0}
 #fdUI .fd-mini button:active{transform:scale(1.1);background:rgba(245,208,60,.35)}
@@ -2283,10 +2283,11 @@ function gzUI(){var k=gzKey(),show=!!k&&GZ_ON,b=document.getElementById("gzBox")
 setInterval(gzUI,400);
 window.ukGzSet=function(k,z){if(z===1)delete GZS[k];else GZS[k]=z;try{localStorage.setItem("uk_gz",JSON.stringify(GZS));}catch(x){}};   /* test hook */
 /* scroll-wheel zoom on the venue floor (PC): wheel up zooms in, wheel down out, anchored low so the dancers grow upward; taps are mapped back through it */
-var VZ=1,VZ_AY=0.62,FD_WIDE=false;try{FD_WIDE=localStorage.getItem("uk_fdwide")==="1";}catch(e){}   /* free dance: the WIDE button shows the whole room at normal zoom */
+var VZ=1,VZ_AY=0.62,FD_WIDE=!!(window.matchMedia&&matchMedia("(pointer:coarse)").matches);try{var fdw=localStorage.getItem("uk_fdwide");if(fdw!==null)FD_WIDE=fdw==="1";}catch(e){}   /* free dance: the WIDE button shows the whole room at normal zoom */
 try{var vzs=localStorage.getItem("uk_vz");VZ=Math.max(1,Math.min(2.6,vzs?+vzs||1:(window.matchMedia&&matchMedia("(pointer:fine)").matches?1.5:1)));}catch(e){}   /* a computer starts a little zoomed in (150%) on the dance floor */
 window.ukWide=function(){return{wide:FD_WIDE,Z:+(VZS.on?VZS.Z:1).toFixed(2)};};
-function vzActive(){return !TVSCREEN&&VZ>1.001&&(!GAME.mode||GAME.mode==="free")&&!(typeof PIPE!=="undefined"&&PIPE.on);}
+function vzEff(){return GAME.mode==="free"&&!FD_WIDE&&VZ<=1.001?1.7:VZ;}   /* NEAR on a phone: in close on you */
+function vzActive(){return !TVSCREEN&&vzEff()>1.001&&(!GAME.mode||GAME.mode==="free")&&!(typeof PIPE!=="undefined"&&PIPE.on);}
 /* the camera: the wheel zoom, plus an automatic push in on you while it's your turn in the spotlight, so you can see (and steer) the whole body */
 var VZS={Z:1,cx:0,cy:0,ay:0,on:false},vzTz=0,vzT=0,VZ_ME=null,VZ_H=60,VZ_B=[0,0],RING_C=null,VZ_VB=0;
 function vzCalc(){
@@ -2296,7 +2297,7 @@ function vzCalc(){
   var pl=document.body.classList.contains("fd-plan")?document.getElementById("fdPlan"):null;VZ_VB=pl?Math.max(H*0.3,Math.min(H,pl.getBoundingClientRect().top)):H;   /* how much of the screen the planner leaves */
   var wide=FD_WIDE&&GAME.mode==="free",want=!wide&&((f&&f.id===myId&&VZ_ME&&noPipe)||ring)?1:0;
   vzTz+=(want-vzTz)*Math.min(1,dt*3);if(vzTz<0.01)vzTz=0;
-  var base=vzActive()&&!wide,gz=wide?1:window.ukGZ(gzKey());if(gzKey()==="fish"&&typeof FISH!=="undefined")gz=1+(gz-1)*FISH.boatK();var Z0=(base?VZ:1)*gz;if(Math.abs(gz-1)>0.001)base=true;
+  var base=vzActive()&&!wide,gz=wide?1:window.ukGZ(gzKey());if(gzKey()==="fish"&&typeof FISH!=="undefined")gz=1+(gz-1)*FISH.boatK();var Z0=(base?vzEff():1)*gz;if(Math.abs(gz-1)>0.001)base=true;
   document.body.classList.toggle("vz-turn",vzTz>0.3);
   if(!base&&!vzTz){VZS.on=false;return;}
   /* zoomed in: the camera follows you, kept inside the room so you never see past the edges */
@@ -4060,7 +4061,8 @@ var GAME=(function(){
     var placeTurns=function(){var pads=ui.querySelector(".fd-pads");if(!pads)return;var r=pads.getBoundingClientRect();if(!r.width)return;
       var L=ui.querySelector('.fd-turn[data-turn="1"]'),R=ui.querySelector('.fd-turn[data-turn="-1"]');   /* turn right sits on the left edge, turn left on the right */if(L){L.style.left=(6-r.left)+"px";L.style.right="auto";}if(R){R.style.right=(6-(window.innerWidth-r.right))+"px";R.style.left="auto";}};   /* the turn arrows sit out at the screen edges, beside the hand controls */
     window.addEventListener("resize",placeTurns);setInterval(placeTurns,1000);setTimeout(placeTurns,50);
-    var wb=ui.querySelector(".fd-mini [data-wide]");if(wb){var wl=function(){wb.textContent=FD_WIDE?"NEAR":"WIDE";};wl();wb.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();wb.blur();FD_WIDE=!FD_WIDE;try{localStorage.setItem("uk_fdwide",FD_WIDE?"1":"0");}catch(x){}wl();});}
+    var wb=ui.querySelector(".fd-mini [data-wide]");if(wb&&wb.parentNode.parentNode!==ui)ui.appendChild(wb.parentNode);   /* bottom left corner, beside the style tabs */
+    if(wb){var wl=function(){wb.textContent=FD_WIDE?"NEAR":"WIDE";};wl();wb.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();wb.blur();FD_WIDE=!FD_WIDE;try{localStorage.setItem("uk_fdwide",FD_WIDE?"1":"0");}catch(x){}wl();});}
     var jb=ui.querySelector(".fd-jump");if(jb)jb.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();jb.blur();react("jump");jb.classList.add("pop");setTimeout(function(){jb.classList.remove("pop");},150);});
     if(!document.body.classList.contains("practice"))R.appendChild(act(pxi("talk",2)+"Talk",function(){var t=document.getElementById("talkBtn");if(t)t.click();},"Say something (Enter)"));   /* practice has no chat (only bots), so no Talk */
     ART.DANCES.forEach(function(d,i){
@@ -8263,7 +8265,8 @@ var FIG=(function(){
     document.body.classList.toggle("fig-stick-off",!needStick);document.body.classList.toggle("fig-btn-off",!needBtn);
     /* the prompt ring sits on the performer, big, pulsing in to him on every beat */
     var c=pr.querySelector("canvas");if(c){c.id="fgRing";document.body.appendChild(c);}c=$("fgRing");
-    var pa=window.__perfAt;if(c&&pa){var PS=typeof PERF_S!=="undefined"?PERF_S:3,wx=pa[0],wy=pa[1]+6*PS,sxp=VZS.on?(wx-VZS.cx)*VZS.Z+W/2:wx,syp=VZS.on?(wy-VZS.cy)*VZS.Z+VZS.ay:wy,mc=document.getElementById("mainCanvas"),cr=mc?mc.getBoundingClientRect():{left:0,top:0,width:W,height:H};c.style.left=Math.round(cr.left+sxp*cr.width/W)+"px";c.style.top=Math.round(cr.top+syp*cr.height/H)+"px";var rh=c.getBoundingClientRect();if(rh.height>0){pr.style.bottom="auto";pr.style.top=Math.max(60,Math.round(rh.top-pr.offsetHeight-4))+"px";}}   /* the words just above the ring */
+    var dpe=TOUCHF&&document.getElementById("dpad"),dpr=dpe&&dpe.getBoundingClientRect();if(c&&dpr&&dpr.width>0){c.style.left=Math.round(dpr.left+dpr.width/2)+"px";c.style.top=Math.round(dpr.top+dpr.height/2)+"px";var rh0=c.getBoundingClientRect();if(rh0.height>0){pr.style.bottom="auto";pr.style.top=Math.max(60,Math.round(rh0.top-pr.offsetHeight-4))+"px";}}   /* on a phone: the arrow sits right on the stick (bottom middle), the words just above */
+    var pa=window.__perfAt;if(c&&pa&&!(dpr&&dpr.width>0)){var PS=typeof PERF_S!=="undefined"?PERF_S:3,wx=pa[0],wy=pa[1]+6*PS,sxp=VZS.on?(wx-VZS.cx)*VZS.Z+W/2:wx,syp=VZS.on?(wy-VZS.cy)*VZS.Z+VZS.ay:wy,mc=document.getElementById("mainCanvas"),cr=mc?mc.getBoundingClientRect():{left:0,top:0,width:W,height:H};c.style.left=Math.round(cr.left+sxp*cr.width/W)+"px";c.style.top=Math.round(cr.top+syp*cr.height/H)+"px";var rh=c.getBoundingClientRect();if(rh.height>0){pr.style.bottom="auto";pr.style.top=Math.max(60,Math.round(rh.top-pr.offsetHeight-4))+"px";}}   /* the words just above the ring */
     var g=c.getContext("2d");g.clearRect(0,0,64,64);g.imageSmoothingEnabled=false;
     var bph=((p/pb)%1+1)%1;for(var pr2=0;pr2<2;pr2++){var kk=(bph+pr2*0.5)%1,RR=30-kk*24;g.globalAlpha=(1-kk)*0.55;g.fillStyle="#3DF2FF";for(var a3=0;a3<24;a3++){var an3=a3/24*Math.PI*2;g.fillRect(Math.round(32+Math.cos(an3)*RR)-1,Math.round(32+Math.sin(an3)*RR)-1,2,2);}}g.globalAlpha=1;   /* rings closing in on the beat */
     if(near&&near.k==="step"){g.fillStyle="#F5D03C";var dd2=MOVES[near.m].d,rot={up:0,right:1,down:2,left:3}[dd2];g.save();g.translate(32,32);g.rotate(rot*Math.PI/2);[[-4,-22,8,26],[-12,-14,24,4],[-8,-18,16,4]].forEach(function(r){g.fillRect(r[0],r[1],r[2],r[3]);});g.restore();}   /* the arrow to copy */
@@ -10592,7 +10595,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.190",SERVER_VERSION="";
+var PAGE_VERSION="1.82.195",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -10966,9 +10969,9 @@ var DRAGON=(function(){
     g.drawImage(dm,Math.round(x-DMW/2),Math.round(y-DMH+8));}
   function fireNote(k){var now=performance.now();if(!seated(now)||ended)return;notes.push({x:bossX(now)-0.08,y:pipeY(k,now),k:k,t:now,vx:-0.4*(1+0.2*encN)});}
   function wire(){var now=performance.now();return{h:hearts,f:now<superTo?1:0,t:down?2:now-spinAt<SPIN?3:now<stunTo?1:0};}
-  var CH=5,HEARTS=5,SPIN=650,SHIELD=800,SHR=50,spinAt=-1e9,topAt=-1e9,lastBreath=-1e9,spinNames={},oSpin={};
+  var CH=5,HEARTS=5,SPIN=650,SHIELD=2600,SHR=50,spinAt=-1e9,topAt=-1e9,lastBreath=-1e9,spinNames={},oSpin={};
   /* a barrel roll: stick from right at the top to right at the bottom, quickly. You can't be hit while you're rolling */
-  function spinOf(id,w,now){if(id===myId)return now-spinAt<SPIN?(now-spinAt)/SPIN:-1;var sp=w.sk&&w.sk.t===3;if(sp&&!oSpin[id])oSpin[id]=now;if(!sp&&oSpin[id]&&now-oSpin[id]>SPIN)oSpin[id]=0;return oSpin[id]&&now-oSpin[id]<SPIN?(now-oSpin[id])/SPIN:-1;}
+  function spinOf(id,w,now){if(id===myId)return now-spinAt<SPIN?(now-spinAt)/SPIN:-1;var sp=w.sk&&w.sk.t===3;if(sp&&!oSpin[id])oSpin[id]=now;if(!sp&&oSpin[id]&&now-oSpin[id]>SHIELD)oSpin[id]=0;return oSpin[id]&&now-oSpin[id]<SPIN?(now-oSpin[id])/SPIN:-1;}
   function spinning(name,isMe){return on&&(isMe?!!spinNames.__me:!!spinNames[name]);}
   function stickY(){try{if(typeof joyOn==="function"&&joyOn())return joy.y/Math.max(0.0001,Math.hypot(joy.x,joy.y))*Math.min(1,Math.hypot(joy.x,joy.y));return(held.down?1:0)-(held.up?1:0);}catch(e){return 0;}}
   function isOutMe(){return on&&down;}
@@ -10999,7 +11002,7 @@ var DRAGON=(function(){
     var t=sp(),idle=now-perfAt>4000;
     if(down){var sl=sideline(myId);if(Math.abs(me.x-sl[0])>0.01||Math.abs(me.y-sl[1])>0.01)setMe(sl[0],sl[1]);me.dance=4;GAME.moshPose([0.4,-0.4,0,0]);if(GAME.poseNow)GAME.poseNow();
       en.forEach(function(e){e.x+=e.vx*dt;});notes.forEach(function(n){n.x+=n.vx*dt;});if(LBOTS())botTick(dt,now);localEnd();return;}
-    var syv=stickY();if(syv<-0.75)topAt=now;if(syv>0.75&&now-topAt<400&&now-spinAt>SPIN+1000){spinAt=now;topAt=-1e9;pops.push({t:now,x:me.x,y:me.y-0.07,txt:"SPIN!",col:"#9cff4a"});}
+    var syv=stickY();if(syv<-0.75)topAt=now;if(syv>0.75&&now-topAt<400&&now-spinAt>SHIELD+1200){spinAt=now;topAt=-1e9;pops.push({t:now,x:me.x,y:me.y-0.07,txt:"SPIN!",col:"#9cff4a"});}
     /* keep to the sky on the left */
     var cx=Math.max(0.06,Math.min(0.58,me.x)),cy=Math.max(Y0+0.05,Math.min(maxY(),me.y));if(cx!==me.x||cy!==me.y)setMe(cx,cy);
     /* the chart: waves, then the boss's notes (only when the performer isn't sending them; a light trickle even then) */
@@ -11036,7 +11039,7 @@ var DRAGON=(function(){
         if(e.hp<=0){var p=[10,15,6,30][e.k];score+=p;GAME.moshPts(p);pops.push({t:now,x:e.x,y:e.y,txt:"+"+p,col:"#ffd24a"});for(var z2=0;z2<6;z2++)boom.push({x:e.x,y:e.y,vx:(Math.random()-0.5)*0.3,vy:(Math.random()-0.5)*0.3,t:now,c:"#ff8a1f"});}}});}
     /* getting hit: scorched for a moment (no fire) */
     var onBody=function(x,y,pad){var dx=(x-mx)*W,dy=y*H-(my*H-10);return(dx*dx)/((30+pad)*(30+pad))+(dy*dy)/((16+pad)*(16+pad))<1;};
-    if(!stun&&now>=superTo&&now-spinAt>=SPIN){var hit=null;en.forEach(function(e){if(e.hp>0&&onBody(e.x,e.y,hitR(e)*0.6))hit=e;});notes.forEach(function(n){if(!n.dead&&onBody(n.x,n.y,6))hit=n;});
+    if(!stun&&now>=superTo&&now-spinAt>=SHIELD){var hit=null;   /* the spin's shield: nothing hurts you while it's up */en.forEach(function(e){if(e.hp>0&&onBody(e.x,e.y,hitR(e)*0.6))hit=e;});notes.forEach(function(n){if(!n.dead&&onBody(n.x,n.y,6))hit=n;});
       if(hit){hit.dead=1;if(hit.hp!==undefined)hit.hp=0;hurt(now);}}
     en=en.filter(function(e){return e.hp>0&&e.x>-0.1&&e.y<1.05;});notes=notes.filter(function(n){return !n.dead&&n.x>-0.1;});
     /* boss hits go to the server in little bundles */
@@ -11105,8 +11108,8 @@ var DRAGON=(function(){
      (up and over, down and under) and swells a touch on the near side, and two trails of air corkscrew off behind. */
   /* the breath barrier's size over its life: puffs out fast, holds, then thins away */
   function shieldR(a){return SHR*(a<180?0.55+0.45*a/180:1);}
-  function shieldDraw(g,x,y,a,now){if(a<0||a>=SHIELD)return;var r=shieldR(a),fade=a>SHIELD-250?(SHIELD-a)/250:1,cx=x+4,cy=y-12;
-    g.save();g.globalAlpha=0.18*fade;g.fillStyle="#ff8a1f";g.beginPath();g.ellipse(cx,cy,r,r*0.82,0,0,Math.PI*2);g.fill();
+  function shieldDraw(g,x,y,a,now){if(a<0||a>=SHIELD)return;var r=shieldR(a),fade=a>SHIELD-600?((Math.floor(now/90)%2)?0.35:1)*(SHIELD-a)/600+0.15:1,cx=x+4,cy=y-12;
+    g.save();g.globalAlpha=0.22*fade;g.fillStyle="#ffd24a";g.beginPath();g.ellipse(cx,cy,r,r*0.82,0,0,Math.PI*2);g.fill();g.globalAlpha=0.85*fade;g.strokeStyle="#fff1a0";g.lineWidth=2;g.beginPath();g.ellipse(cx,cy,r,r*0.82,0,0,Math.PI*2);g.stroke();   /* the shield bubble: nothing gets through while it's up */
     for(var i=0;i<14;i++){var an=i/14*Math.PI*2+now/160,px=cx+Math.cos(an)*r,py=cy+Math.sin(an)*r*0.82,s2=4+((i*7+Math.floor(now/60))%3);
       g.globalAlpha=0.9*fade;g.fillStyle=i%3===0?"#fff1a0":i%3===1?"#ffb21f":"#ff5a1f";g.fillRect(Math.round(px-s2/2),Math.round(py-s2/2),s2,s2);
       g.globalAlpha=0.5*fade;g.fillStyle="#ff8a1f";g.fillRect(Math.round(px-Math.cos(an+0.9)*6-2),Math.round(py-Math.sin(an+0.9)*5-2),3,3);}   /* each puff trails a spark */
@@ -11267,7 +11270,7 @@ var DRAGON=(function(){
   window.ukDragonJump=function(ms){jump+=ms;};   /* tests */
   window.ukDemonFrame=function(t){return demon(t).toDataURL();};
   /* the rider's seat: side on, knees forward over the dragon's flank, hands forward on the reins; dy lifts them so they sit in the saddle */
-  function seat(id,w){var now=performance.now(),o=DST[id],L=o?beat(o,now):0,sup=id===myId&&now<superTo;return{legL:-1.25,legR:-1.05,lgL:4.6,lgR:4.6,armL:sup?-2.2:-1.1,armR:sup?-2.4:-0.9,dy:-2+L*0.6};}
+  function seat(id,w){var now=performance.now(),o=DST[id],L=o?beat(o,now):0,sup=id===myId&&now<superTo;return{legL:-1.25,legR:-1.05,lgL:4.6,lgR:4.6,armL:sup?-2.2:-1.1,armR:sup?-2.4:-0.9,dy:-6+L*0.6};}
   function isOut(id,w){return id===myId?down:!!(w.sk&&w.sk.t===2);}
   return{seat:seat,isOut:isOut,maxY:maxY,spinning:spinning,start:start,stop:stop,tick:tick,msg:msg,hp:hp,over:over,enc:enc,isOutMe:isOutMe,wire:wire,under:under,draw:draw,hidePerf:hidePerf,perfPos:perfPos,get on(){return on;}};})();
 function LBOTS(){for(var k in viewers)if(k.indexOf("bot")===0)return true;return false;}   /* this screen's own practice dancers (the server's bots have normal ids) */
@@ -11288,7 +11291,7 @@ function drawAvatar(x,y,color,name,scale,isPerf,isPlaying,moving,dance,seed,isMe
     var gl=ART.PX.rg(ctx,cx,cy-6*s,2,cx,cy-6*s,22*s);gl.addColorStop(0,hexA(color,0.9));gl.addColorStop(1,hexA(color,0));
     ctx.fillStyle=gl;ART.PX.disc(ctx,cx,cy-6*s,22*s);ctx.restore();
   }
-  var gBL,gBR,wormV=null,bob=0,armL=0.15,armR=-0.15,legL=0,legR=0,mouth=false,dxs=0,rot=0,lgL=7,lgR=7,alL,alR,hdA=0,swg,prA="",knee=0,butt=0,bj=0,bsx=0,bsy=0,flex=false;
+  var fdBand=false,gBL,gBR,wormV=null,bob=0,armL=0.15,armR=-0.15,legL=0,legR=0,mouth=false,dxs=0,rot=0,lgL=7,lgR=7,alL,alR,hdA=0,swg,prA="",knee=0,butt=0,bj=0,bsx=0,bsy=0,flex=false;
   /* walking: moving = the walk state from ART.walkStep (feet planted, stride by distance) */
   if(moving&&!dance){var wp=ART.walkPose(moving);legL=wp.legL;legR=wp.legR;lgL=wp.legLenL;lgR=wp.legLenR;armL=wp.armL;armR=wp.armR;bob=wp.bob*s;alL=wp.lenL;alR=wp.lenR;}
   if(dance===1){bob=-Math.abs(Math.sin(dT))*6*s;armL=2.7+Math.sin(dT*2)*0.35;armR=-armL;legL=Math.sin(dT*2)*0.25;legR=-legL;}
@@ -11313,7 +11316,7 @@ function drawAvatar(x,y,color,name,scale,isPerf,isPlaying,moving,dance,seed,isMe
           if(rgt0||lft0){sideMir=lft0;AVDIR=lft0?(rg.dir===1?3:1):rg.dir;}}
         else{var qq8=-1;for(var q8=0;q8<4;q8+=0.5)if(rot8(0,q8)===AVDIR){qq8=q8;break;}AVDIR=qq8>0?rot8(rg.dir,qq8):rg.dir;}}   /* the 90 / 180 buttons turn the move itself round */
       if(rg.worm!==undefined)wormV=rg;   /* the worm draws its own jointed body */
-      gBL=rg.bendL;gBR=rg.bendR;armL=rg.armL;armR=rg.armR;if(fd.h){if(typeof fd.h[0]==="number")armL=fd.h[0]/100;if(typeof fd.h[1]==="number")armR=-fd.h[1]/100;if(fd.s!==6)flex=true;else{var q4h=Math.PI/4;armL=Math.round(armL/q4h)*q4h;armR=Math.round(armR/q4h)*q4h;}}   /* the robot: the hand controls point the arms the same way the sticks do, snapped to 45 degree steps */legL=rg.legL;legR=rg.legR;bob=rg.bob*s;dxs=(sideMir?-1:1)*rg.dx*s;rot=rg.rot;if(sideMir&&rot)rot=-rot;   /* a side-on lean tips the way they face */mouth=rg.mouth;hdA=rg.head||0;swg=rg.swing;prA=rg.prop||"";knee=rg.knee||0;butt=rg.butt||0;bj=rg.bj||0;bsx=rg.bsx||0;bsy=rg.bsy||0;if(rg.lgL)lgL=rg.lgL;if(rg.lgR)lgR=rg.lgR;if(rg.alL)alL=rg.alL;if(rg.alR)alR=rg.alR;
+      fdBand=!!rg.band;gBL=rg.bendL;gBR=rg.bendR;armL=rg.armL;armR=rg.armR;if(fd.h){if(typeof fd.h[0]==="number")armL=fd.h[0]/100;if(typeof fd.h[1]==="number")armR=-fd.h[1]/100;if(fd.s!==6)flex=true;else{var q4h=Math.PI/4;armL=Math.round(armL/q4h)*q4h;armR=Math.round(armR/q4h)*q4h;}}   /* the robot: the hand controls point the arms the same way the sticks do, snapped to 45 degree steps */legL=rg.legL;legR=rg.legR;bob=rg.bob*s;dxs=(sideMir?-1:1)*rg.dx*s;rot=rg.rot;if(sideMir&&rot)rot=-rot;   /* a side-on lean tips the way they face */mouth=rg.mouth;hdA=rg.head||0;swg=rg.swing;prA=rg.prop||"";knee=rg.knee||0;butt=rg.butt||0;bj=rg.bj||0;bsx=rg.bsx||0;bsy=rg.bsy||0;if(rg.lgL)lgL=rg.lgL;if(rg.lgR)lgR=rg.lgR;if(rg.alL)alL=rg.alL;if(rg.alR)alR=rg.alR;
       /* a side-on dance (Running man, the shuffle) turned to face front or back: its legs swing forward and back, which from the
          front or back is a knee coming up toward you, not a leg kicking out sideways. So the swing becomes a shorter (lifted) leg
          that stays under the hip; half way for the three-quarter views */
@@ -11375,7 +11378,7 @@ function drawAvatar(x,y,color,name,scale,isPerf,isPlaying,moving,dance,seed,isMe
   var sxv=AVO&&AVO.r&&AVO.r.sx!==undefined?AVO.r.sx:1;var sko=AVO&&AVO.sk;if(sko){bob+=sko.lift;if(sko.rot)rot=sko.rot;}      /* on the rink: up in the air, or flat out */
   /* soft elbows on freely posed arms (not the robot, not a move that shapes its own arms) */
   var bnd=null;if(flex&&alL===undefined&&alR===undefined&&ART.elbows){var fk=(name||"")+"|"+(seed||0),fm=AVFLEX[fk]||(AVFLEX[fk]={});bnd=ART.elbows(armL,armR,fm,performance.now());}
-  ART.drawChar(ctx,cx,cy,s,look||ART.looks.fromColor(color,seed||1),{wlift:wormV&&AVO&&AVO.r&&AVO.r.jump?bob*1.3:0,worm:wormV&&(!(AVO&&AVO.r)||AVO.r.jump)?wormV.worm:undefined,wface:wormV?wormV.wface*(AVDIR===3||AVDIR===6||AVDIR===7?-1:1):1,wcl:wormV?wormV.wcl:0,whl:wormV?wormV.whl:0,bendL:gBL!==undefined?gBL:bnd?bnd[0]:0,bendR:gBR!==undefined?gBR:bnd?bnd[1]:0,snorkel:!!(AVO&&AVO.snork),armL:armL,armR:armR,legL:legL,legR:legR,legLenL:lgL,legLenR:lgR,knee:knee,butt:butt,bj:bj,bsx:bsx,bsy:bsy,lenL:alL,lenR:alR,bob:bob,mouth:mouth,dx:dxs,rot:rot,sx:sxv,head:hdA,swing:swg,prop:AVSWORD?"sword":prA||(ART.neon&&!isMe?"glowstick":""),sword:AVSWORD,shield:AVSHIELD,skates:!!sko&&!sko.ns?(ICE?"ice":true):false,dir:AVDIR});
+  ART.drawChar(ctx,cx,cy,s,look||ART.looks.fromColor(color,seed||1),{band:fdBand,wlift:wormV&&AVO&&AVO.r&&AVO.r.jump?bob*1.3:0,worm:wormV&&(!(AVO&&AVO.r)||AVO.r.jump)?wormV.worm:undefined,wface:wormV?wormV.wface*(AVDIR===3||AVDIR===6||AVDIR===7?-1:1):1,wcl:wormV?wormV.wcl:0,whl:wormV?wormV.whl:0,bendL:gBL!==undefined?gBL:bnd?bnd[0]:0,bendR:gBR!==undefined?gBR:bnd?bnd[1]:0,snorkel:!!(AVO&&AVO.snork),armL:armL,armR:armR,legL:legL,legR:legR,legLenL:lgL,legLenR:lgR,knee:knee,butt:butt,bj:bj,bsx:bsx,bsy:bsy,lenL:alL,lenR:alR,bob:bob,mouth:mouth,dx:dxs,rot:rot,sx:sxv,head:hdA,swing:swg,prop:AVSWORD?"sword":prA||(ART.neon&&!isMe?"glowstick":""),sword:AVSWORD,shield:AVSHIELD,skates:!!sko&&!sko.ns?(ICE?"ice":true):false,dir:AVDIR});
   /* bumper boats only: a gold star over your own head, since you're hard to pick out on the water */
   if(isMe&&!isPerf&&typeof GAME!=="undefined"&&GAME.mode==="boats"){var su=Math.max(1,Math.round(s*0.8)),SP=["...#...","..###..","#######",".#####.","..###..",".##.##.","##...##"],sx0=Math.round(x-3.5*su),sy0=Math.round(cy-27*s+Math.sin(Date.now()/250)*s);
     ctx.save();ctx.fillStyle="#120D1E";SP.forEach(function(r,j){for(var i=0;i<7;i++)if(r[i]==="#")ctx.fillRect(sx0+i*su-su,sy0+j*su-su,su*3,su*3);});
@@ -11911,7 +11914,7 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.190"></script>
+<script src="lab.js?v=1.82.195"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>

@@ -1688,6 +1688,34 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.195 — Free dance: the Carlton; the sprinkler redone
+
+1. New free dance style **Carlton** (under MJ):
+   - **Classic**: two beats each way, stepping and swaying side to side, both arms swinging across in front together with the elbows bent, head going with it.
+   - **Variation**: a little crouch, knees bouncing on the beat, fists pumping down in front in turn.
+   - **Jump on it**: a sweatband appears round your head; hands on hips, six hops on the beat turning round in a circle, then two steps and a spin, and round again.
+   - Right stick up: a bigger swing. Left stick: move around.
+2. Silly → **Sprinkler** redone to match the move: one hand behind the head with the elbow up and out, the other arm straight out at the shoulder, ticking round to the front in six sharp steps (a knee dip and the body turning with it), then rattling back out in quick ticks.
+3. Server: free dance styles past Puppet (MJ and the Carlton) now reach other players (needs the server redeploy).
+
+## v1.82.194 — Free dance: NEAR / WIDE works on phones, bottom left corner
+
+1. The NEAR / WIDE button now does something on a phone: NEAR zooms in close and follows you, WIDE shows the whole room. (Before, phones were always at the whole-room view, so it did nothing.) Phones start on WIDE; it remembers your choice.
+2. It sits in the bottom left corner, on the same row as the style tabs (the tabs start just to its right).
+
+## v1.82.193 — Free dance two-step: arms swing in front
+
+1. Two-step (Basic): each arm swings forward across the front of the body as the other side steps, instead of swinging out to the side. Right stick left/right still makes the swing bigger or smaller, up still raises the arms.
+
+## v1.82.192 — Dragon: riders sit up on the dragon's back
+
+1. Dragon: every rider sits higher, up on the dragon's back (head and body above it), instead of sunk down into it.
+
+## v1.82.191 — Ice rink: the stick bottom middle with the arrow on it; dragon spin shield
+
+1. Ice rink (phone): the stick sits at the bottom middle of the screen, and the move indicator (the arrow to copy, the rings closing in on the beat) sits right on top of the stick, with the move name just above it. It no longer sits over the performer, and the extra label tag beside the stick is gone.
+2. Dragon: the spin (flick the stick up then down) now puts up a **shield** round your dragon for about 2.6 s: a glowing bubble with the ring of fire. Nothing hurts you while it's up (fire notes, imps, skulls); fire notes that touch it burn up and imps/skulls take a hit. It flickers as it runs out. You can spin again about 1 s after it's gone. Others see your shield for the whole time too.
+
 ## v1.82.190 — The Big Sweep: the scramble round first, then up to 90 s of sweep
 
 1. A Big Sweep song now starts with **the scramble**: a grocery word with its letters mixed up (and a hint, e.g. "HINT: PRODUCE"). Type it on the in-game keyboard (just A–Z and ⌫; it checks itself when every box is filled; on a computer just type, Backspace, Enter). A wrong answer shakes and clears so you can try again.
