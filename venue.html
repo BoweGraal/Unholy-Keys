@@ -28,15 +28,15 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.190"></script>
-<script src="tune.js?v=1.82.190"></script>
-<script src="gfx.js?v=1.82.190"></script>
-<script src="art.js?v=1.82.190"></script>
-<script src="qr.js?v=1.82.190"></script>
-<script src="voice.js?v=1.82.190"></script>
-<script src="instruments.js?v=1.82.190"></script>
-<script src="kart.js?v=1.82.190"></script>
-<script src="explain.js?v=1.82.190"></script>
+<script src="px8.js?v=1.82.191"></script>
+<script src="tune.js?v=1.82.191"></script>
+<script src="gfx.js?v=1.82.191"></script>
+<script src="art.js?v=1.82.191"></script>
+<script src="qr.js?v=1.82.191"></script>
+<script src="voice.js?v=1.82.191"></script>
+<script src="instruments.js?v=1.82.191"></script>
+<script src="kart.js?v=1.82.191"></script>
+<script src="explain.js?v=1.82.191"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -476,7 +476,7 @@ body.fig-pad #dpad,body.fig-pad #figUI .fgBtn,body.fig-pad #fgRing{visibility:hi
 body.gaming-fig #fdUI{display:none!important}   /* the free-dance buttons don't belong in the ice routine */
 #fgRing{display:none;position:fixed;width:min(56vw,240px);height:min(56vw,240px);transform:translate(-50%,-50%);image-rendering:pixelated;pointer-events:none;z-index:21}body.gaming-fig #fgRing{display:block}
 body.gaming-fig.fig-stick-off #dpad,body.gaming-fig.fig-btn-off #figUI .fgBtn{visibility:hidden}   /* only the control this moment needs */
-@media (pointer:coarse){body.gaming-fig #moveCtl{left:50%!important;transform:translateX(-50%);bottom:calc(var(--chatH) + 106px)!important}body.gaming-fig #dpad{transform:scale(1.3);transform-origin:50% 50%}}   /* the stick: in the middle, bigger, level with the button */body.fig-pad #figUI .fgPrompt{bottom:calc(var(--chatH) + min(330px,42vh) + 20px)}
+@media (pointer:coarse){body.gaming-fig #moveCtl{left:50%!important;transform:translateX(-50%);bottom:calc(var(--chatH) + 46px + env(safe-area-inset-bottom))!important}body.gaming-fig #dpad{transform:scale(1.3);transform-origin:50% 50%}body.gaming-fig #fgRing{width:min(64vw,260px);height:min(64vw,260px);opacity:.9}body.gaming-fig #goalTag{display:none!important}}   /* the stick: in the middle, bigger, level with the button */body.fig-pad #figUI .fgPrompt{bottom:calc(var(--chatH) + min(330px,42vh) + 20px)}
 #figUI .fgMo{position:absolute;top:-4px;width:4px;height:18px;margin-left:-2px;background:#F5D03C;border:1px solid #000}@media (pointer:fine){#figUI .fgBtn{width:84px;height:56px;font-size:14px;bottom:calc(var(--chatH) + 30px)}}
 .goal{animation:goalGlow .5s steps(2) infinite;position:relative;z-index:30}
 .goal.goalNow{filter:brightness(1.6)}
@@ -8263,7 +8263,8 @@ var FIG=(function(){
     document.body.classList.toggle("fig-stick-off",!needStick);document.body.classList.toggle("fig-btn-off",!needBtn);
     /* the prompt ring sits on the performer, big, pulsing in to him on every beat */
     var c=pr.querySelector("canvas");if(c){c.id="fgRing";document.body.appendChild(c);}c=$("fgRing");
-    var pa=window.__perfAt;if(c&&pa){var PS=typeof PERF_S!=="undefined"?PERF_S:3,wx=pa[0],wy=pa[1]+6*PS,sxp=VZS.on?(wx-VZS.cx)*VZS.Z+W/2:wx,syp=VZS.on?(wy-VZS.cy)*VZS.Z+VZS.ay:wy,mc=document.getElementById("mainCanvas"),cr=mc?mc.getBoundingClientRect():{left:0,top:0,width:W,height:H};c.style.left=Math.round(cr.left+sxp*cr.width/W)+"px";c.style.top=Math.round(cr.top+syp*cr.height/H)+"px";var rh=c.getBoundingClientRect();if(rh.height>0){pr.style.bottom="auto";pr.style.top=Math.max(60,Math.round(rh.top-pr.offsetHeight-4))+"px";}}   /* the words just above the ring */
+    var dpe=TOUCHF&&document.getElementById("dpad"),dpr=dpe&&dpe.getBoundingClientRect();if(c&&dpr&&dpr.width>0){c.style.left=Math.round(dpr.left+dpr.width/2)+"px";c.style.top=Math.round(dpr.top+dpr.height/2)+"px";var rh0=c.getBoundingClientRect();if(rh0.height>0){pr.style.bottom="auto";pr.style.top=Math.max(60,Math.round(rh0.top-pr.offsetHeight-4))+"px";}}   /* on a phone: the arrow sits right on the stick (bottom middle), the words just above */
+    var pa=window.__perfAt;if(c&&pa&&!(dpr&&dpr.width>0)){var PS=typeof PERF_S!=="undefined"?PERF_S:3,wx=pa[0],wy=pa[1]+6*PS,sxp=VZS.on?(wx-VZS.cx)*VZS.Z+W/2:wx,syp=VZS.on?(wy-VZS.cy)*VZS.Z+VZS.ay:wy,mc=document.getElementById("mainCanvas"),cr=mc?mc.getBoundingClientRect():{left:0,top:0,width:W,height:H};c.style.left=Math.round(cr.left+sxp*cr.width/W)+"px";c.style.top=Math.round(cr.top+syp*cr.height/H)+"px";var rh=c.getBoundingClientRect();if(rh.height>0){pr.style.bottom="auto";pr.style.top=Math.max(60,Math.round(rh.top-pr.offsetHeight-4))+"px";}}   /* the words just above the ring */
     var g=c.getContext("2d");g.clearRect(0,0,64,64);g.imageSmoothingEnabled=false;
     var bph=((p/pb)%1+1)%1;for(var pr2=0;pr2<2;pr2++){var kk=(bph+pr2*0.5)%1,RR=30-kk*24;g.globalAlpha=(1-kk)*0.55;g.fillStyle="#3DF2FF";for(var a3=0;a3<24;a3++){var an3=a3/24*Math.PI*2;g.fillRect(Math.round(32+Math.cos(an3)*RR)-1,Math.round(32+Math.sin(an3)*RR)-1,2,2);}}g.globalAlpha=1;   /* rings closing in on the beat */
     if(near&&near.k==="step"){g.fillStyle="#F5D03C";var dd2=MOVES[near.m].d,rot={up:0,right:1,down:2,left:3}[dd2];g.save();g.translate(32,32);g.rotate(rot*Math.PI/2);[[-4,-22,8,26],[-12,-14,24,4],[-8,-18,16,4]].forEach(function(r){g.fillRect(r[0],r[1],r[2],r[3]);});g.restore();}   /* the arrow to copy */
@@ -10592,7 +10593,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.190",SERVER_VERSION="";
+var PAGE_VERSION="1.82.191",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -10966,9 +10967,9 @@ var DRAGON=(function(){
     g.drawImage(dm,Math.round(x-DMW/2),Math.round(y-DMH+8));}
   function fireNote(k){var now=performance.now();if(!seated(now)||ended)return;notes.push({x:bossX(now)-0.08,y:pipeY(k,now),k:k,t:now,vx:-0.4*(1+0.2*encN)});}
   function wire(){var now=performance.now();return{h:hearts,f:now<superTo?1:0,t:down?2:now-spinAt<SPIN?3:now<stunTo?1:0};}
-  var CH=5,HEARTS=5,SPIN=650,SHIELD=800,SHR=50,spinAt=-1e9,topAt=-1e9,lastBreath=-1e9,spinNames={},oSpin={};
+  var CH=5,HEARTS=5,SPIN=650,SHIELD=2600,SHR=50,spinAt=-1e9,topAt=-1e9,lastBreath=-1e9,spinNames={},oSpin={};
   /* a barrel roll: stick from right at the top to right at the bottom, quickly. You can't be hit while you're rolling */
-  function spinOf(id,w,now){if(id===myId)return now-spinAt<SPIN?(now-spinAt)/SPIN:-1;var sp=w.sk&&w.sk.t===3;if(sp&&!oSpin[id])oSpin[id]=now;if(!sp&&oSpin[id]&&now-oSpin[id]>SPIN)oSpin[id]=0;return oSpin[id]&&now-oSpin[id]<SPIN?(now-oSpin[id])/SPIN:-1;}
+  function spinOf(id,w,now){if(id===myId)return now-spinAt<SPIN?(now-spinAt)/SPIN:-1;var sp=w.sk&&w.sk.t===3;if(sp&&!oSpin[id])oSpin[id]=now;if(!sp&&oSpin[id]&&now-oSpin[id]>SHIELD)oSpin[id]=0;return oSpin[id]&&now-oSpin[id]<SPIN?(now-oSpin[id])/SPIN:-1;}
   function spinning(name,isMe){return on&&(isMe?!!spinNames.__me:!!spinNames[name]);}
   function stickY(){try{if(typeof joyOn==="function"&&joyOn())return joy.y/Math.max(0.0001,Math.hypot(joy.x,joy.y))*Math.min(1,Math.hypot(joy.x,joy.y));return(held.down?1:0)-(held.up?1:0);}catch(e){return 0;}}
   function isOutMe(){return on&&down;}
@@ -10999,7 +11000,7 @@ var DRAGON=(function(){
     var t=sp(),idle=now-perfAt>4000;
     if(down){var sl=sideline(myId);if(Math.abs(me.x-sl[0])>0.01||Math.abs(me.y-sl[1])>0.01)setMe(sl[0],sl[1]);me.dance=4;GAME.moshPose([0.4,-0.4,0,0]);if(GAME.poseNow)GAME.poseNow();
       en.forEach(function(e){e.x+=e.vx*dt;});notes.forEach(function(n){n.x+=n.vx*dt;});if(LBOTS())botTick(dt,now);localEnd();return;}
-    var syv=stickY();if(syv<-0.75)topAt=now;if(syv>0.75&&now-topAt<400&&now-spinAt>SPIN+1000){spinAt=now;topAt=-1e9;pops.push({t:now,x:me.x,y:me.y-0.07,txt:"SPIN!",col:"#9cff4a"});}
+    var syv=stickY();if(syv<-0.75)topAt=now;if(syv>0.75&&now-topAt<400&&now-spinAt>SHIELD+1200){spinAt=now;topAt=-1e9;pops.push({t:now,x:me.x,y:me.y-0.07,txt:"SPIN!",col:"#9cff4a"});}
     /* keep to the sky on the left */
     var cx=Math.max(0.06,Math.min(0.58,me.x)),cy=Math.max(Y0+0.05,Math.min(maxY(),me.y));if(cx!==me.x||cy!==me.y)setMe(cx,cy);
     /* the chart: waves, then the boss's notes (only when the performer isn't sending them; a light trickle even then) */
@@ -11036,7 +11037,7 @@ var DRAGON=(function(){
         if(e.hp<=0){var p=[10,15,6,30][e.k];score+=p;GAME.moshPts(p);pops.push({t:now,x:e.x,y:e.y,txt:"+"+p,col:"#ffd24a"});for(var z2=0;z2<6;z2++)boom.push({x:e.x,y:e.y,vx:(Math.random()-0.5)*0.3,vy:(Math.random()-0.5)*0.3,t:now,c:"#ff8a1f"});}}});}
     /* getting hit: scorched for a moment (no fire) */
     var onBody=function(x,y,pad){var dx=(x-mx)*W,dy=y*H-(my*H-10);return(dx*dx)/((30+pad)*(30+pad))+(dy*dy)/((16+pad)*(16+pad))<1;};
-    if(!stun&&now>=superTo&&now-spinAt>=SPIN){var hit=null;en.forEach(function(e){if(e.hp>0&&onBody(e.x,e.y,hitR(e)*0.6))hit=e;});notes.forEach(function(n){if(!n.dead&&onBody(n.x,n.y,6))hit=n;});
+    if(!stun&&now>=superTo&&now-spinAt>=SHIELD){var hit=null;   /* the spin's shield: nothing hurts you while it's up */en.forEach(function(e){if(e.hp>0&&onBody(e.x,e.y,hitR(e)*0.6))hit=e;});notes.forEach(function(n){if(!n.dead&&onBody(n.x,n.y,6))hit=n;});
       if(hit){hit.dead=1;if(hit.hp!==undefined)hit.hp=0;hurt(now);}}
     en=en.filter(function(e){return e.hp>0&&e.x>-0.1&&e.y<1.05;});notes=notes.filter(function(n){return !n.dead&&n.x>-0.1;});
     /* boss hits go to the server in little bundles */
@@ -11105,8 +11106,8 @@ var DRAGON=(function(){
      (up and over, down and under) and swells a touch on the near side, and two trails of air corkscrew off behind. */
   /* the breath barrier's size over its life: puffs out fast, holds, then thins away */
   function shieldR(a){return SHR*(a<180?0.55+0.45*a/180:1);}
-  function shieldDraw(g,x,y,a,now){if(a<0||a>=SHIELD)return;var r=shieldR(a),fade=a>SHIELD-250?(SHIELD-a)/250:1,cx=x+4,cy=y-12;
-    g.save();g.globalAlpha=0.18*fade;g.fillStyle="#ff8a1f";g.beginPath();g.ellipse(cx,cy,r,r*0.82,0,0,Math.PI*2);g.fill();
+  function shieldDraw(g,x,y,a,now){if(a<0||a>=SHIELD)return;var r=shieldR(a),fade=a>SHIELD-600?((Math.floor(now/90)%2)?0.35:1)*(SHIELD-a)/600+0.15:1,cx=x+4,cy=y-12;
+    g.save();g.globalAlpha=0.22*fade;g.fillStyle="#ffd24a";g.beginPath();g.ellipse(cx,cy,r,r*0.82,0,0,Math.PI*2);g.fill();g.globalAlpha=0.85*fade;g.strokeStyle="#fff1a0";g.lineWidth=2;g.beginPath();g.ellipse(cx,cy,r,r*0.82,0,0,Math.PI*2);g.stroke();   /* the shield bubble: nothing gets through while it's up */
     for(var i=0;i<14;i++){var an=i/14*Math.PI*2+now/160,px=cx+Math.cos(an)*r,py=cy+Math.sin(an)*r*0.82,s2=4+((i*7+Math.floor(now/60))%3);
       g.globalAlpha=0.9*fade;g.fillStyle=i%3===0?"#fff1a0":i%3===1?"#ffb21f":"#ff5a1f";g.fillRect(Math.round(px-s2/2),Math.round(py-s2/2),s2,s2);
       g.globalAlpha=0.5*fade;g.fillStyle="#ff8a1f";g.fillRect(Math.round(px-Math.cos(an+0.9)*6-2),Math.round(py-Math.sin(an+0.9)*5-2),3,3);}   /* each puff trails a spark */
@@ -11911,7 +11912,7 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.190"></script>
+<script src="lab.js?v=1.82.191"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>

@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.191 — Ice rink: the stick bottom middle with the arrow on it; dragon spin shield
+
+1. Ice rink (phone): the stick sits at the bottom middle of the screen, and the move indicator (the arrow to copy, the rings closing in on the beat) sits right on top of the stick, with the move name just above it. It no longer sits over the performer, and the extra label tag beside the stick is gone.
+2. Dragon: the spin (flick the stick up then down) now puts up a **shield** round your dragon for about 2.6 s: a glowing bubble with the ring of fire. Nothing hurts you while it's up (fire notes, imps, skulls); fire notes that touch it burn up and imps/skulls take a hit. It flickers as it runs out. You can spin again about 1 s after it's gone. Others see your shield for the whole time too.
+
 ## v1.82.190 — The Big Sweep: the scramble round first, then up to 90 s of sweep
 
 1. A Big Sweep song now starts with **the scramble**: a grocery word with its letters mixed up (and a hint, e.g. "HINT: PRODUCE"). Type it on the in-game keyboard (just A–Z and ⌫; it checks itself when every box is filled; on a computer just type, Backspace, Enter). A wrong answer shakes and clears so you can try again.
