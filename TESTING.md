@@ -1688,6 +1688,16 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.190 — The Big Sweep: the scramble round first, then up to 90 s of sweep
+
+1. A Big Sweep song now starts with **the scramble**: a grocery word with its letters mixed up (and a hint, e.g. "HINT: PRODUCE"). Type it on the in-game keyboard (just A–Z and ⌫; it checks itself when every box is filled; on a computer just type, Backspace, Enter). A wrong answer shakes and clears so you can try again.
+2. **The first one to get it right gets +10 s** of sweep time ("FIRST! +10 s"; others who get it after see who was first). At the end of each word it shows the answer and who got the time.
+3. As many scrambles as fit (about one per 16 s) before the sweep has to start so it ends with the song. Everyone sees the same words.
+4. **The sweep is at most 90 s.** Everyone starts with 60 s (less on a short song) plus 10 s per scramble won, up to 90. Your clock counts down under your score (red under 10 s). Out of time: "TIME'S UP!", you stop where you are; what's in your cart still counts at the end. Practice bots play the scramble too and stop when their time's up.
+5. No moving, grabbing or cart button during the scramble (the stick and buttons are hidden for the keyboard).
+
+Other players' solves reach you with the server redeploy (until then each phone only sees its own and the bots').
+
 ## v1.82.189 — The Big Sweep: no yellow ring
 
 1. The yellow ring around the shelf spot you're next to is gone (the label over your head still says what it is and what GRAB does).
