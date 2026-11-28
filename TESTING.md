@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.193 — Free dance two-step: arms swing in front
+
+1. Two-step (Basic): each arm swings forward across the front of the body as the other side steps, instead of swinging out to the side. Right stick left/right still makes the swing bigger or smaller, up still raises the arms.
+
 ## v1.82.192 — Dragon: riders sit up on the dragon's back
 
 1. Dragon: every rider sits higher, up on the dragon's back (head and body above it), instead of sunk down into it.
