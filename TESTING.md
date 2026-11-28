@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.192 — Dragon: riders sit up on the dragon's back
+
+1. Dragon: every rider sits higher, up on the dragon's back (head and body above it), instead of sunk down into it.
+
 ## v1.82.191 — Ice rink: the stick bottom middle with the arrow on it; dragon spin shield
 
 1. Ice rink (phone): the stick sits at the bottom middle of the screen, and the move indicator (the arrow to copy, the rings closing in on the beat) sits right on top of the stick, with the move name just above it. It no longer sits over the performer, and the extra label tag beside the stick is gone.
