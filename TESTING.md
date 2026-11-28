@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.194 — Free dance: NEAR / WIDE works on phones, bottom left corner
+
+1. The NEAR / WIDE button now does something on a phone: NEAR zooms in close and follows you, WIDE shows the whole room. (Before, phones were always at the whole-room view, so it did nothing.) Phones start on WIDE; it remembers your choice.
+2. It sits in the bottom left corner, on the same row as the style tabs (the tabs start just to its right).
+
 ## v1.82.193 — Free dance two-step: arms swing in front
 
 1. Two-step (Basic): each arm swings forward across the front of the body as the other side steps, instead of swinging out to the side. Right stick left/right still makes the swing bigger or smaller, up still raises the arms.
