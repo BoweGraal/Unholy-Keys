@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.203 — The Big Sweep: ends with the song; a tally table at the finale
+
+1. **The sweep now finishes with the song** instead of leaving everyone stuck while it plays on. Scrambles keep coming as long as there's room; the sweep is timed so everyone's clock runs out right at the end of the song (the leader starts first, the rest 10 s behind for each word fewer, as before).
+2. **The finale has a table**: one row per player with GROCERIES, COFFEE, CANDY, BONUS (the inflatable) and TOTAL. Groceries count up, then each bonus fills in, the totals count up, and the winner's row lights up gold ("1ST"). The line-up with the host and the jumping winner is above it.
+
 ## v1.82.202 — The left stick is back in fishing (and every game after a Big Sweep)
 
 1. Bug: after a Big Sweep round, the scramble's "hide the stick" stayed on, so the next game (fishing, etc.) had no left stick. The sweep now clears it when it ends, and it only ever applies inside the sweep. Fishing has its left stick again (nudge the bobber, fight the fish).
