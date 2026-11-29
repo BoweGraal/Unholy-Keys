@@ -28,15 +28,15 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.200"></script>
-<script src="tune.js?v=1.82.200"></script>
-<script src="gfx.js?v=1.82.200"></script>
-<script src="art.js?v=1.82.200"></script>
-<script src="qr.js?v=1.82.200"></script>
-<script src="voice.js?v=1.82.200"></script>
-<script src="instruments.js?v=1.82.200"></script>
-<script src="kart.js?v=1.82.200"></script>
-<script src="explain.js?v=1.82.200"></script>
+<script src="px8.js?v=1.82.201"></script>
+<script src="tune.js?v=1.82.201"></script>
+<script src="gfx.js?v=1.82.201"></script>
+<script src="art.js?v=1.82.201"></script>
+<script src="qr.js?v=1.82.201"></script>
+<script src="voice.js?v=1.82.201"></script>
+<script src="instruments.js?v=1.82.201"></script>
+<script src="kart.js?v=1.82.201"></script>
+<script src="explain.js?v=1.82.201"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -6046,24 +6046,37 @@ var SWEEP=(function(){
   /* ---- the scramble: before the sweep, a grocery word with its letters mixed up. Type it; the first one right gets +10 s of sweep time.
      The sweep is at most 90 s; everyone starts with less and earns the rest. As many scrambles as fit before the sweep has to start.
      The words come from the round (same on every phone); a solve is sent with the pose (t 8, cx = when in 25 ms, cy = word × 4 + 1) ---- */
-  var WORDS=[["BANANAS","PRODUCE"],["CHEESE","DELI"],["BUTTER","DAIRY"],["YOGURT","DAIRY"],["CEREAL","GROCERY"],["COFFEE","COFFEE"],["TURKEY","MEAT"],["SALAMI","DELI"],["PICKLES","GROCERY"],["MUSTARD","GROCERY"],["KETCHUP","GROCERY"],["CARROTS","PRODUCE"],["POTATOES","PRODUCE"],["NOODLES","GROCERY"],["CRACKERS","SNACKS"],["COOKIES","SNACKS"],["PRETZELS","SNACKS"],["CABBAGE","PRODUCE"],["LETTUCE","PRODUCE"],["TOMATOES","PRODUCE"],["MUFFINS","BAKERY"],["BAGELS","BAKERY"],["WAFFLES","FROZEN"],["PANCAKES","BREAKFAST"],["OATMEAL","BREAKFAST"],["POPCORN","SNACKS"],["SAUSAGE","MEAT"],["CHICKEN","MEAT"],["LEMONS","PRODUCE"],["ORANGES","PRODUCE"],["CHERRIES","PRODUCE"],["PEANUTS","SNACKS"],["HONEY","GROCERY"],["SYRUP","BREAKFAST"],["CELERY","PRODUCE"],["SPINACH","PRODUCE"],["BROCCOLI","PRODUCE"],["GARLIC","PRODUCE"],["VANILLA","BAKING"],["CINNAMON","BAKING"],["NAPKINS","PAPER GOODS"],["DIAPERS","BABY"],["GRANOLA","BREAKFAST"],["AVOCADOS","PRODUCE"],["RAISINS","SNACKS"],["SHRIMP","SEAFOOD"],["LOBSTER","SEAFOOD"],["TORTILLAS","GROCERY"],["SALSA","GROCERY"],["JUICE","DRINKS"],["MILK","DAIRY"],["EGGS","DAIRY"],["BREAD","BAKERY"],["CANDY","SNACKS"],["FLOUR","BAKING"],["SUGAR","BAKING"],["PIZZA","FROZEN"],["ICE CREAM","FROZEN"],["DOG FOOD","PET"],["PEANUT BUTTER","GROCERY"]];
+  var WORDS=[["APPLES","PRODUCE"],["BANANAS","PRODUCE"],["ORANGES","PRODUCE"],["LEMONS","PRODUCE"],["LIMES","PRODUCE"],["GRAPES","PRODUCE"],["PEACHES","PRODUCE"],["PEARS","PRODUCE"],["PLUMS","PRODUCE"],["CHERRIES","PRODUCE"],["MANGOES","PRODUCE"],["PAPAYA","PRODUCE"],["PINEAPPLE","PRODUCE"],["WATERMELON","PRODUCE"],["CANTALOUPE","PRODUCE"],["STRAWBERRIES","PRODUCE"],["BLUEBERRIES","PRODUCE"],["RASPBERRIES","PRODUCE"],["BLACKBERRIES","PRODUCE"],["KIWI","PRODUCE"],["COCONUT","PRODUCE"],["AVOCADOS","PRODUCE"],["TOMATOES","PRODUCE"],["POTATOES","PRODUCE"],["ONIONS","PRODUCE"],["GARLIC","PRODUCE"],["CARROTS","PRODUCE"],["CELERY","PRODUCE"],["LETTUCE","PRODUCE"],["SPINACH","PRODUCE"],["CABBAGE","PRODUCE"],["BROCCOLI","PRODUCE"],["CAULIFLOWER","PRODUCE"],["CUCUMBER","PRODUCE"],["ZUCCHINI","PRODUCE"],["PEPPERS","PRODUCE"],["JALAPENO","PRODUCE"],["MUSHROOMS","PRODUCE"],["RADISHES","PRODUCE"],["BEETS","PRODUCE"],["TURNIPS","PRODUCE"],["PARSNIPS","PRODUCE"],["ASPARAGUS","PRODUCE"],["ARTICHOKE","PRODUCE"],["EGGPLANT","PRODUCE"],["PUMPKIN","PRODUCE"],["SQUASH","PRODUCE"],["KALE","PRODUCE"],["LEEKS","PRODUCE"],["SCALLIONS","PRODUCE"],["GINGER","PRODUCE"],["CILANTRO","PRODUCE"],["PARSLEY","PRODUCE"],["BASIL","PRODUCE"],["CRANBERRIES","PRODUCE"],["APRICOTS","PRODUCE"],["NECTARINES","PRODUCE"],["GRAPEFRUIT","PRODUCE"],["TANGERINES","PRODUCE"],["PLANTAINS","PRODUCE"],["YAMS","PRODUCE"],["MILK","DAIRY"],["BUTTER","DAIRY"],["YOGURT","DAIRY"],["CHEESE","DAIRY"],["EGGS","DAIRY"],["CREAM","DAIRY"],["MARGARINE","DAIRY"],["CHEDDAR","DAIRY"],["MOZZARELLA","DAIRY"],["PARMESAN","DAIRY"],["RICOTTA","DAIRY"],["BUTTERMILK","DAIRY"],["SALAMI","DELI"],["BOLOGNA","DELI"],["PASTRAMI","DELI"],["PROVOLONE","DELI"],["COLESLAW","DELI"],["PICKLES","DELI"],["OLIVES","DELI"],["HUMMUS","DELI"],["PORK CHOPS","MEAT"],["HOT DOGS","MEAT"],["TURKEY","MEAT"],["CHICKEN","MEAT"],["SAUSAGE","MEAT"],["BACON","MEAT"],["HAMBURGER","MEAT"],["STEAK","MEAT"],["MEATBALLS","MEAT"],["BRISKET","MEAT"],["RIBS","MEAT"],["SHRIMP","SEAFOOD"],["LOBSTER","SEAFOOD"],["SALMON","SEAFOOD"],["TUNA","SEAFOOD"],["CRAB","SEAFOOD"],["OYSTERS","SEAFOOD"],["CLAMS","SEAFOOD"],["SCALLOPS","SEAFOOD"],["CATFISH","SEAFOOD"],["SARDINES","SEAFOOD"],["BREAD","BAKERY"],["BAGELS","BAKERY"],["MUFFINS","BAKERY"],["DONUTS","BAKERY"],["CROISSANTS","BAKERY"],["ROLLS","BAKERY"],["BISCUITS","BAKERY"],["CUPCAKES","BAKERY"],["BROWNIES","BAKERY"],["PIES","BAKERY"],["CAKE","BAKERY"],["PRETZELS","BAKERY"],["TOASTER PASTRY","BREAKFAST"],["CEREAL","BREAKFAST"],["OATMEAL","BREAKFAST"],["GRANOLA","BREAKFAST"],["PANCAKES","BREAKFAST"],["WAFFLES","BREAKFAST"],["SYRUP","BREAKFAST"],["JELLY","BREAKFAST"],["TRAIL MIX","SNACKS"],["CHIPS","SNACKS"],["COOKIES","SNACKS"],["CRACKERS","SNACKS"],["POPCORN","SNACKS"],["PEANUTS","SNACKS"],["ALMONDS","SNACKS"],["CASHEWS","SNACKS"],["RAISINS","SNACKS"],["CANDY","SNACKS"],["GUMMIES","SNACKS"],["LICORICE","SNACKS"],["CHOCOLATE","SNACKS"],["MARSHMALLOWS","SNACKS"],["NACHOS","SNACKS"],["PEANUT BUTTER","GROCERY"],["OLIVE OIL","GROCERY"],["KETTLE CORN","GROCERY"],["TOMATO SAUCE","GROCERY"],["KETCHUP","GROCERY"],["MUSTARD","GROCERY"],["MAYONNAISE","GROCERY"],["RELISH","GROCERY"],["NOODLES","GROCERY"],["SPAGHETTI","GROCERY"],["MACARONI","GROCERY"],["RICE","GROCERY"],["BEANS","GROCERY"],["LENTILS","GROCERY"],["SOUP","GROCERY"],["BROTH","GROCERY"],["SALSA","GROCERY"],["TORTILLAS","GROCERY"],["HONEY","GROCERY"],["VINEGAR","GROCERY"],["STUFFING","GROCERY"],["BAKING SODA","BAKING"],["FLOUR","BAKING"],["SUGAR","BAKING"],["VANILLA","BAKING"],["CINNAMON","BAKING"],["NUTMEG","BAKING"],["PAPRIKA","BAKING"],["OREGANO","BAKING"],["YEAST","BAKING"],["SPRINKLES","BAKING"],["FROSTING","BAKING"],["CORNSTARCH","BAKING"],["ICE CREAM","FROZEN"],["FISH STICKS","FROZEN"],["FROZEN PEAS","FROZEN"],["PIZZA","FROZEN"],["POPSICLES","FROZEN"],["SHERBET","FROZEN"],["BURRITOS","FROZEN"],["SPORTS DRINK","DRINKS"],["JUICE","DRINKS"],["SODA","DRINKS"],["COFFEE","DRINKS"],["LEMONADE","DRINKS"],["SELTZER","DRINKS"],["COCOA","DRINKS"],["WATER","DRINKS"],["PAPER TOWELS","PAPER GOODS"],["PLASTIC WRAP","PAPER GOODS"],["PAPER PLATES","PAPER GOODS"],["NAPKINS","PAPER GOODS"],["TISSUES","PAPER GOODS"],["FOIL","PAPER GOODS"],["STRAWS","PAPER GOODS"],["SOAP","CLEANING"],["DETERGENT","CLEANING"],["BLEACH","CLEANING"],["SPONGES","CLEANING"],["SHAMPOO","CLEANING"],["TOOTHPASTE","CLEANING"],["BABY FOOD","BABY"],["DIAPERS","BABY"],["WIPES","BABY"],["FORMULA","BABY"],["DOG FOOD","PET"],["CAT FOOD","PET"],["KITTY LITTER","PET"],["DOG TREATS","PET"],["BIRDSEED","PET"]];
   var QA=10000,QR=2600,quiz=null,t0s=0,solveSk=null,typed="",timeUp=false;
   function rnd(seed){var x=Math.sin(seed)*10000;return x-Math.floor(x);}
   var qShift=0;function songP(){var p=typeof ROUND!=="undefined"&&ROUND.pos?ROUND.pos():-1e9;return (p>-1e8&&p<1e8?p:performance.now()-t0s)+qShift;}
   function songL(){var c=typeof ROUND!=="undefined"&&ROUND.chart?ROUND.chart():null;return c&&c.dur>0?c.dur:180000;}
   function scramble(w,seed){var L=w.split(""),best=null;for(var tr=0;tr<6;tr++){var a2=L.slice();for(var i=a2.length-1;i>0;i--){var j=Math.floor(rnd(seed+i*7.1+tr*31)*(i+1)),t=a2[i];a2[i]=a2[j];a2[j]=t;}best=a2.join("");if(best!==w)break;}return best;}
-  function quizPlan(){   /* everyone sweeps 90 s, plus 10 s for every scramble they win. So the scramble has to leave room for someone winning them all:
-      each word costs its 12.6 s plus the 10 s it could add to the sweep */
-    var L=songL(),B=Math.min(90000,Math.max(30000,L-8000)),QA=10000,QR=2600,n=Math.max(0,Math.min(20,Math.floor((L-B)/(QA+QR+10000)))),Q=n*(QA+QR),Wn=B+10000*n;
-    var title=(typeof ROUND!=="undefined"&&ROUND.n)||1,seed=title*97+Math.round(L/1000),idx=WORDS.map(function(_,i){return i;});for(var i=idx.length-1;i>0;i--){var j=Math.floor(rnd(seed+i)*(i+1)),t=idx[i];idx[i]=idx[j];idx[j]=t;}
-    quiz={L:L,W:Wn,Q:Q,n:n,qLen:n?QA+QR:0,base:B,words:idx.slice(0,n).map(function(k,i){var w=WORDS[k];return{w:w[0],clue:w[1],s:w[0].split(" ").map(function(p,pi){return scramble(p,seed+i*13+pi);}).join(" ")};}),wins:{},solves:{},done:{},bots:{}};}
-  function myTime(id){return quiz?Math.min(quiz.W,quiz.base+10000*(quiz.wins[id||myId]||0)):90000;}
-  function phase(){if(!quiz)return{sweep:true,left:1e9};var p=songP();if(quiz.n&&p<0)return{quiz:true,pre:true,qi:0,tin:0,rev:true,left:-p};   /* the song hasn't started yet: the first word is coming */
-    if(quiz.n&&p<quiz.Q){if(p>=quiz.n*quiz.qLen)return{quiz:true,ready:true,qi:quiz.n-1,tin:quiz.qLen,rev:true,left:quiz.Q-p};var qi=Math.floor(p/quiz.qLen),tin=p-qi*quiz.qLen;return{quiz:true,qi:qi,tin:tin,rev:tin>quiz.qLen-2600,left:quiz.qLen-2600-tin};}if(p>=quiz.Q)for(var sk2=0;sk2<quiz.n;sk2++)settle(sk2);var st=startAt(myId);if(p<st)return{sweep:true,wait:true,waitLeft:st-p,left:myTime()};return{sweep:true,el:p-st,left:endAt()-p};}
+  function quizPlan(){   /* everyone sweeps 90 s, plus 10 s for every scramble they win. A word lasts until someone gets it (or 10 s), then the answer
+      shows briefly and the next one comes; words keep coming while there's still room in the song for the sweep plus every second won so far */
+    var L=songL(),B=Math.min(90000,Math.max(30000,L-8000)),prac=document.body.classList.contains("practice"),
+      title=(typeof ROUND!=="undefined"&&ROUND.n)||1,day=Math.floor(Date.now()/86400000),hs=0,tt=(typeof ROUND!=="undefined"&&ROUND.chart&&ROUND.chart()&&ROUND.chart().title)||"";
+    for(var hi=0;hi<tt.length;hi++)hs=(hs*31+tt.charCodeAt(hi))%100000;
+    var seed=prac?Math.random()*1e6:title*97+day*13+hs+Math.round(L/1000),idx=WORDS.map(function(_,i){return i;});
+    for(var i=idx.length-1;i>0;i--){var j=Math.floor(rnd(seed+i)*(i+1)),t=idx[i];idx[i]=idx[j];idx[j]=t;}
+    quiz={L:L,base:B,W:B,Q:null,n:0,maxWords:Math.min(30,idx.length),qLen:QA+QR,
+      words:idx.slice(0,30).map(function(k,i){var w=WORDS[k];return{w:w[0],clue:w[1],s:w[0].split(" ").map(function(p,pi){return scramble(p,seed+i*13+pi);}).join(" ")};}),wins:{},solves:{},done:{},bots:{}};}
+  function myTime(id){return quiz?quiz.base+10000*(quiz.wins[id||myId]||0):90000;}
+  function firstT(k){var sv=quiz.solves[k],f=null;if(sv)for(var id in sv)if(f===null||sv[id]<f)f=sv[id];return f;}
+  var READY=3000;
+  function fits(t,k){return t+QA+QR+quiz.base+10000*(k+1)+READY<=quiz.L&&k<quiz.maxWords;}
+  function tline(p){var t=0,k=0;while(fits(t,k)){var f=firstT(k),ae=f!==null?Math.min(f,QA):QA,d=ae+QR;if(p<t+d)return{k:k,t0:t,ae:ae};t+=d;k++;}return{end:t,k:k};}
+  function phase(){if(!quiz)return{sweep:true,left:1e9};var p=songP();
+    if(p<0&&fits(0,0))return{quiz:true,pre:true,qi:0,tin:0,rev:true,left:-p};   /* the song hasn't started yet: the first word is coming */
+    var tl=tline(Math.max(0,p));
+    if(tl.end===undefined){var tin=p-tl.t0;quiz.n=Math.max(quiz.n,tl.k+1);return{quiz:true,qi:tl.k,tin:tin,rev:tin>=tl.ae,left:tl.ae-tin};}
+    quiz.n=tl.k;for(var sk2=0;sk2<quiz.n;sk2++)settle(sk2);
+    if(quiz.n&&p<tl.end+READY)return{quiz:true,ready:true,qi:Math.max(0,quiz.n-1),tin:0,rev:true,left:tl.end+READY-p};
+    quiz.Q=quiz.n?tl.end+READY:0;var st=startAt(myId);if(p<st)return{sweep:true,wait:true,waitLeft:st-p,left:myTime()};return{sweep:true,el:p-st,left:endAt()-p};}
   /* everyone finishes together; the most bonus time goes first, the rest wait their turn (10 s per scramble behind) */
   function topWins(){var t=0;for(var k in quiz.wins)t=Math.max(t,quiz.wins[k]);return t;}
-  function startAt(id){return quiz.Q+(topWins()-(quiz.wins[id]||0))*10000;}
-  function endAt(){return quiz.Q+quiz.base+topWins()*10000;}
+  function startAt(id){return (quiz.Q||0)+(topWins()-(quiz.wins[id]||0))*10000;}
+  function endAt(){return (quiz.Q||0)+quiz.base+topWins()*10000;}
   function winnerOf(qi){var sv=quiz.solves[qi]||{},best=null;Object.keys(sv).forEach(function(id){if(!best||sv[id]<sv[best]||(sv[id]===sv[best]&&id<best))best=id;});return best;}
   function nameOf(id){if(id===myId)return"YOU";var v=viewers[id];return v&&v.name?String(v.name).toUpperCase():"?";}
   function settle(qi){if(!quiz||quiz.done[qi])return;quiz.done[qi]=true;var w=winnerOf(qi);if(w){quiz.wins[w]=(quiz.wins[w]||0)+1;if(w===myId)cheer();}}
@@ -6073,7 +6086,7 @@ var SWEEP=(function(){
     /* other players' solves arrive with their pose */
     Object.keys(viewers).forEach(function(id){var v=viewers[id];if(!v||id===myId||!v.sk||(v.sk.t|0)!==8)return;var cy=v.sk.cy|0,q2=cy>>2;if(cy&1){var ss=quiz.solves[q2]=quiz.solves[q2]||{};if(ss[id]===undefined)ss[id]=(v.sk.cx|0)*25;}});
     /* practice dancers have a go */
-    Object.keys(viewers).forEach(function(id){if(id.indexOf("bot")!==0)return;var key=qi+"|"+id,bp=quiz.bots[key];if(!bp){bp=quiz.bots[key]={t:Math.random()<0.5?3500+Math.random()*(quiz.qLen-6500):1e9};}if(ph.tin>=bp.t&&sv[id]===undefined)sv[id]=Math.round(bp.t);});
+    Object.keys(viewers).forEach(function(id){if(id.indexOf("bot")!==0)return;var key=qi+"|"+id,bp=quiz.bots[key];if(!bp){bp=quiz.bots[key]={t:Math.random()<0.5?2500+Math.random()*(QA-3000):1e9};}if(ph.tin>=bp.t&&sv[id]===undefined)sv[id]=Math.round(bp.t);});
     quizUI(ph);}
   function submit(){if(!quiz)return;var ph=phase();if(!ph.quiz||ph.rev)return;var sv=quiz.solves[ph.qi]=quiz.solves[ph.qi]||{};if(sv[myId]!==undefined)return;var w=quiz.words[ph.qi];
     if(typed.replace(/ /g,"")===w.w.replace(/ /g,"")){sv[myId]=Math.round(ph.tin);solveSk={t:8,cx:Math.min(1000,Math.round(ph.tin/25)),cy:ph.qi*4+1};if(GAME.poseNow)GAME.poseNow();quizUI(ph);}
@@ -6086,12 +6099,12 @@ var SWEEP=(function(){
     if(!el.classList.contains("on")){el.classList.add("on");document.body.classList.add("swp-quiz");}
     if(ph.qi!==lastQi){lastQi=ph.qi;typed="";}
     var tmE=$("swqTm"),tbE=$("swqTb");
-    if(ph.pre){$("swqH").textContent="THE SCRAMBLE · "+quiz.n+" WORDS · FIRST RIGHT GETS +10 s";$("swqW").textContent="GET READY";$("swqW").classList.remove("rev");$("swqC").textContent="UNSCRAMBLE THE GROCERY WORD";$("swqIn").innerHTML="";$("swqS").textContent="FIRST WORD IN "+Math.max(1,Math.ceil(ph.left/1000));$("swqT").textContent="YOUR SWEEP TIME "+fmt(myTime());tmE.textContent="";tbE.style.width="100%";el.classList.add("locked");return;}
+    if(ph.pre){$("swqH").textContent="THE SCRAMBLE · FIRST RIGHT GETS +10 s";$("swqW").textContent="GET READY";$("swqW").classList.remove("rev");$("swqC").textContent="UNSCRAMBLE THE GROCERY WORD";$("swqIn").innerHTML="";$("swqS").textContent="FIRST WORD IN "+Math.max(1,Math.ceil(ph.left/1000));$("swqT").textContent="YOUR SWEEP TIME "+fmt(myTime());tmE.textContent="";tbE.style.width="100%";el.classList.add("locked");return;}
     if(ph.ready){for(var rk=0;rk<quiz.n;rk++)settle(rk);$("swqH").textContent="GET READY";$("swqW").textContent="SWEEP!";$("swqW").classList.add("rev");$("swqC").textContent="";$("swqIn").innerHTML="";
       $("swqS").textContent="THE SWEEP STARTS IN "+Math.ceil(ph.left/1000);$("swqT").textContent="YOUR SWEEP TIME "+fmt(myTime());tmE.textContent="";tbE.style.width="0%";el.classList.add("locked");return;}
     var secs=Math.max(0,Math.ceil(ph.left/1000));tmE.textContent=ph.rev?"":String(secs);tmE.classList.toggle("low",secs<=3);tbE.style.width=ph.rev?"0%":Math.max(0,Math.min(100,ph.left/100))+"%";tbE.classList.toggle("low",secs<=3);
     var w=quiz.words[ph.qi],sv=quiz.solves[ph.qi]||{},mine=sv[myId]!==undefined,win=winnerOf(ph.qi);
-    $("swqH").textContent="SCRAMBLE "+(ph.qi+1)+"/"+quiz.n+" · FIRST RIGHT GETS +10 s";
+    $("swqH").textContent="SCRAMBLE "+(ph.qi+1)+" · FIRST RIGHT GETS +10 s";
     $("swqW").textContent=ph.rev?w.w:w.s;$("swqW").classList.toggle("rev",!!ph.rev);$("swqC").textContent="HINT: "+w.clue;
     /* the answer boxes: one per letter */
     var ans=w.w,t2=typed,out="",j=0;for(var i=0;i<ans.length;i++){if(ans[i]===" "){out+='<b class="sp"></b>';continue;}var ch=mine||ph.rev?ans[i]:(t2[j]||"");j++;out+="<b"+(ch?' class="f"':"")+">"+ch+"</b>";}
@@ -6443,7 +6456,7 @@ var SWEEP=(function(){
   /* an inflatable drawn at any scale (the finale) */
   function inflatableAt(g,x,y,q,k,ph){var sv=avS;avS=function(){return q;};var sW=W,sH=H;try{inflatable(g,{x:x/sW,y:y/sH,k:k,bob:ph},performance.now(),q*2);}finally{avS=sv;}}
   window.ukSweepFinale=function(r){finale(r);};window.ukSweepBuzz=function(){final();};window.ukSweepFinaleTest=function(){var r=Object.keys(viewers).filter(function(k){return viewers[k]&&viewers[k]!==PH&&viewers[k].name;}).map(function(id,i){return{id:id,name:viewers[id].name,score:id===myId?score:300+i*170};});finale(r);return r.length;};
-  window.ukSweepSkipQuiz=function(){if(quiz){var p=songP();if(p<quiz.Q)qShift+=quiz.Q-p+50;}};window.ukSweepQuiz=function(sh){if(sh)qShift+=sh;var ph=phase();return{L:quiz&&quiz.L,W:quiz&&quiz.W,n:quiz&&quiz.n,qLen:quiz&&Math.round(quiz.qLen),base:quiz&&quiz.base,words:quiz&&quiz.words.map(function(w){return w.w+"/"+w.s;}),ph:ph,wins:quiz&&quiz.wins,solves:quiz&&quiz.solves,my:myTime(),p:Math.round(songP())};};window.ukSweepCheer=cheer;window.ukSweepInflSet=function(x,y,dx){infl=BONUSK.map(function(k,i){return{x:x+i*dx,y:y,k:k,val:100,got:false,bob:i};});};window.ukSweepInfl=function(){return infl.map(function(o){return[o.x,o.y,o.got,o.val];});};window.ukSweep=function(){var m=me();return{on:on,score:score,banked:banked,carts:carts,hands:hands,cart:cart&&{x:+cart.x.toFixed(3),y:+cart.y.toFixed(3),att:cart.att,fill:cart.fill,val:cart.val,inf:cart.inf.length},grind:grind&&{done:grind.done,p:+grind.p.toFixed(2)},candy:candy&&{done:candy.done,amt:+candy.amt.toFixed(2)},infl:infl.map(function(o){return[o.k,o.got];}),bag:bag.length,face:face,me:m?[+m.x.toFixed(3),+m.y.toFixed(3)]:null,bots:Object.keys(botS).map(function(k){var b=botS[k];return[k,+b.x.toFixed(2),+b.y.toFixed(2),b.fill,b.face,performance.now()<b.wait?1:0,b.park?[+b.park.x.toFixed(2),+b.park.y.toFixed(2)]:null];})};};
+  window.ukSweepSkipQuiz=function(){if(quiz){quiz.maxWords=0;qShift+=READY+50;}};window.ukSweepQuiz=function(sh){if(sh)qShift+=sh;var ph=phase();return{L:quiz&&quiz.L,W:quiz&&quiz.W,n:quiz&&quiz.n,qLen:quiz&&Math.round(quiz.qLen),base:quiz&&quiz.base,words:quiz&&quiz.words.map(function(w){return w.w+"/"+w.s;}),ph:ph,wins:quiz&&quiz.wins,solves:quiz&&quiz.solves,my:myTime(),p:Math.round(songP())};};window.ukSweepCheer=cheer;window.ukSweepInflSet=function(x,y,dx){infl=BONUSK.map(function(k,i){return{x:x+i*dx,y:y,k:k,val:100,got:false,bob:i};});};window.ukSweepInfl=function(){return infl.map(function(o){return[o.x,o.y,o.got,o.val];});};window.ukSweep=function(){var m=me();return{on:on,score:score,banked:banked,carts:carts,hands:hands,cart:cart&&{x:+cart.x.toFixed(3),y:+cart.y.toFixed(3),att:cart.att,fill:cart.fill,val:cart.val,inf:cart.inf.length},grind:grind&&{done:grind.done,p:+grind.p.toFixed(2)},candy:candy&&{done:candy.done,amt:+candy.amt.toFixed(2)},infl:infl.map(function(o){return[o.k,o.got];}),bag:bag.length,face:face,me:m?[+m.x.toFixed(3),+m.y.toFixed(3)]:null,bots:Object.keys(botS).map(function(k){var b=botS[k];return[k,+b.x.toFixed(2),+b.y.toFixed(2),b.fill,b.face,performance.now()<b.wait?1:0,b.park?[+b.park.x.toFixed(2),+b.park.y.toFixed(2)]:null];})};};
   window.ukSweepForce=function(o){if(o.me){setMe(o.me[0],o.me[1]);last=[o.me[0],o.me[1]];}if(o.face!==undefined)face=o.face;if(o.cf!==undefined)cartFace=o.cf;if(o.fill!==undefined&&cart){cart.fill=o.fill;cart.val=o.val||cart.val;}if(o.att!==undefined&&cart)cart.att=o.att;if(o.cart&&cart){cart.x=o.cart[0];cart.y=o.cart[1];}if(o.candy!==undefined)candy.amt=o.candy;hud();};
   window.ukSweepSlots=function(){return slots.map(function(s){return[s.t,+s.x.toFixed(3),+s.y.toFixed(3),s.n];});};
   return{look:look,rig:rig,avS:avS,finale:finale,quizKey:quizKey,start:start,stop:stop,final:final,tick:tick,under:under,draw:draw,wire:wire,facing:facing,sweepOn:sweepOn,grabDown:grabDown,grabUp:grabUp,cartBtn:cartBtn,maxY:function(){return Y1;}};
@@ -10615,7 +10628,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.200",SERVER_VERSION="";
+var PAGE_VERSION="1.82.201",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -11934,7 +11947,7 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.200"></script>
+<script src="lab.js?v=1.82.201"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>
