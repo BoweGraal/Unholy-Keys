@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.208 — Every panel game's X always fits on phones
+
+1. Practice on a phone, start Note highway (or any panel game). A red X sits at the right end of the game's header row, next to the speed and level buttons. Tap it: the round ends and you're back on the dance floor.
+2. On phones the BPM label is hidden and a long game title shortens, so the X is never pushed off the screen.
+
 ## v1.82.207 — Note highway: the combo no longer covers the notes
 
 1. The combo count on the note highway (and step / target boards that share it) is small and faint at the top of the board instead of a big number in the middle over the falling notes.

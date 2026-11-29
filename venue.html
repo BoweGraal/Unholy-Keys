@@ -28,15 +28,15 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.207"></script>
-<script src="tune.js?v=1.82.207"></script>
-<script src="gfx.js?v=1.82.207"></script>
-<script src="art.js?v=1.82.207"></script>
-<script src="qr.js?v=1.82.207"></script>
-<script src="voice.js?v=1.82.207"></script>
-<script src="instruments.js?v=1.82.207"></script>
-<script src="kart.js?v=1.82.207"></script>
-<script src="explain.js?v=1.82.207"></script>
+<script src="px8.js?v=1.82.208"></script>
+<script src="tune.js?v=1.82.208"></script>
+<script src="gfx.js?v=1.82.208"></script>
+<script src="art.js?v=1.82.208"></script>
+<script src="qr.js?v=1.82.208"></script>
+<script src="voice.js?v=1.82.208"></script>
+<script src="instruments.js?v=1.82.208"></script>
+<script src="kart.js?v=1.82.208"></script>
+<script src="explain.js?v=1.82.208"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -534,6 +534,11 @@ body.practice #reactBar,body.practice #emoteW{display:none}
 #gameClose{font:700 13px 'Silkscreen',ui-monospace,monospace;color:#fff;background:rgba(255,255,255,.1);border:0;border-radius:8px;width:28px;height:28px;cursor:pointer}
 #gameSpd,#gameLv{font:700 12px 'Silkscreen',ui-monospace,monospace;color:#fff;background:rgba(255,255,255,.14);border:0;border-radius:8px;height:28px;padding:0 8px;margin-right:6px;cursor:pointer;touch-action:manipulation}#gameLv{display:none}#gameLv.on{display:inline-block}#gameSpd:active,#gameLv:active{background:rgba(245,197,24,.5)}
 #gameClose:hover{background:rgba(224,80,80,.6)}
+/* the X must always fit: the title gives up room first, then the BPM on phones */
+#gameTitle{min-width:0;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
+#gameClose,#gameSpd,#gameLv{flex-shrink:0}
+#gameClose{background:rgba(224,80,80,.55)}
+body.dev-phone #gameBpm{display:none}body.dev-phone #gameSpd{margin-left:auto}
 #gameCv{display:block;width:100%;height:240px;touch-action:none;cursor:pointer}
 /* you, big, dancing on top of the game */
 #gameMe{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);width:180px;height:120px;pointer-events:none}
@@ -1132,7 +1137,7 @@ select option,select optgroup{background:#1a1530;color:#fff}select option:checke
     <div class="note" id="prNote">Arrow keys or the pad step, D F J K or drag in free dance, Esc or STOP ends the round and puts you back on the dance floor. Points add up across practice rounds until you close the page.</div>
   </div>
   <div id="gamePanel">
-    <div id="gameHdr"><span id="gameTitle">Dance</span><span id="gameCombo"></span><span id="gameBpm"></span><button id="gameSpd" aria-label="Scroll speed" title="How fast the notes fall">1.0&times;</button><button id="gameLv" aria-label="Level" title="Practice level"></button><button id="gameClose" aria-label="Stop dancing" title="Stop dancing (Space)">&#10005;</button></div>
+    <div id="gameHdr"><span id="gameTitle">Dance</span><span id="gameCombo"></span><span id="gameBpm"></span><button id="gameSpd" aria-label="Scroll speed" title="How fast the notes fall">1.0&times;</button><button id="gameLv" aria-label="Level" title="Practice level"></button><button id="gameClose" aria-label="Stop dancing" title="Stop dancing (Space)">X</button></div>
     <canvas id="gameMe"></canvas>
     <canvas id="gameCv"></canvas>
     <div id="gameFoot"></div>
@@ -10644,7 +10649,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.207",SERVER_VERSION="";
+var PAGE_VERSION="1.82.208",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -11963,7 +11968,7 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.207"></script>
+<script src="lab.js?v=1.82.208"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>
