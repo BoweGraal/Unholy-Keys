@@ -1688,6 +1688,14 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.216 — Key Quest: each minigame gets the best part of the song, sized to the game
+
+1. Key Quest, "2 per song". Each game has a target length (45 s for the dance games, 50-60 s for most, 75 s for Mars Rally). The minigame banner shows "about N s".
+2. The first game of a song is placed round the song's big moment (the drop, or else the longest loud part): it starts on a phrase a little before it, so the build-up leads in, and ends on a phrase.
+3. The second game of the song takes the next big moment that doesn't overlap the first (or the bigger stretch left over).
+4. If a part would start in the first phrase of the song it starts at the real beginning; if it would stop in the last phrase it plays the real ending. Otherwise the music eases in over 0.6 s and fades over the last two beats.
+5. Very short songs: the second game can be shorter than its target.
+
 ## v1.82.215 — Key Quest (party board game, practice first) + neon keys on the main menu
 
 1. Main menu: five neon Unholy Keys circle your character, passing behind and in front of you.

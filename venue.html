@@ -28,15 +28,15 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.215"></script>
-<script src="tune.js?v=1.82.215"></script>
-<script src="gfx.js?v=1.82.215"></script>
-<script src="art.js?v=1.82.215"></script>
-<script src="qr.js?v=1.82.215"></script>
-<script src="voice.js?v=1.82.215"></script>
-<script src="instruments.js?v=1.82.215"></script>
-<script src="kart.js?v=1.82.215"></script>
-<script src="explain.js?v=1.82.215"></script>
+<script src="px8.js?v=1.82.216"></script>
+<script src="tune.js?v=1.82.216"></script>
+<script src="gfx.js?v=1.82.216"></script>
+<script src="art.js?v=1.82.216"></script>
+<script src="qr.js?v=1.82.216"></script>
+<script src="voice.js?v=1.82.216"></script>
+<script src="instruments.js?v=1.82.216"></script>
+<script src="kart.js?v=1.82.216"></script>
+<script src="explain.js?v=1.82.216"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -9934,7 +9934,7 @@ var PRACTICE=(function(){
     n++;
     var go=function(c){
       if(my!==job)return;
-      if(KQP&&KQP.seg&&c)c=kqSlice(c,KQP);   /* Key Quest: half a song per minigame */
+      if(KQP&&(KQP.seg||KQP.len)&&c)c=kqSlice(c,KQP);   /* Key Quest: half a song per minigame */
       chart=c;
       ROUND.onMsg({type:"round",phase:"countdown",n:n,mode:mode,ice:ice,kflag:kflag,battle:battle,title:title,chart:c,ms:secs*1000});
       document.body.classList.add("pr-count");
@@ -9961,8 +9961,14 @@ var PRACTICE=(function(){
     if(ytSel){YTS.play(my,function(lagMs){afterStart(my,lagMs);});return;}
     var c=Tone.getContext().rawContext;
     if(!gain){gain=c.createGain();gain.gain.value=0.9;gain.connect(c.destination);BEAT.tap(gain);}
-    src=c.createBufferSource();src.buffer=buf;src.connect(gain);
-    var at=c.currentTime+0.1;if(KQP&&KQP.b)src.start(at,KQP.a/1000,(KQP.b-KQP.a)/1000);else src.start(at);
+    src=c.createBufferSource();src.buffer=buf;
+    var at=c.currentTime+0.1;
+    if(KQP&&KQP.b){   /* Key Quest: just this game's part of the song, eased in if it starts mid-song, faded over the last two beats if it stops early */
+      var fg=c.createGain(),secL=(KQP.b-KQP.a)/1000,bt2=60/(chart&&chart.bpm||120);src.connect(fg);fg.connect(gain);
+      if(KQP.a>0){fg.gain.setValueAtTime(0.0001,at);fg.gain.exponentialRampToValueAtTime(1,at+0.6);}
+      if(KQP.b<KQP.dur-50){fg.gain.setValueAtTime(1,at+Math.max(0.7,secL-bt2*2));fg.gain.linearRampToValueAtTime(0.0001,at+secL);}
+      src.start(at,KQP.a/1000,secL);
+    }else{src.connect(gain);src.start(at);}
     src.onended=function(){if(my===job&&src)endRound(my);};
     /* the song's first moment reaches the ears at "at" plus the speaker delay */
     var lagMs=(at-c.currentTime+(c.outputLatency||0))*1000;
@@ -10057,7 +10063,10 @@ var PRACTICE=(function(){
   function kqSlice(c,k){
     var dur=c.dur||((c.steps&&c.steps.length?c.steps[c.steps.length-1][0]:60000)+2000),per=60000/(c.bpm||120);
     function snap(t){if(c.beats&&c.beats.length){var best=c.beats[0];c.beats.forEach(function(b){if(Math.abs(b-t)<Math.abs(best-t))best=b;});return Math.round(best);}return Math.round(Math.round(t/per)*per);}
-    var a=k.seg[0]<=0?0:snap(dur*k.seg[0]),b=k.seg[1]>=1?dur:snap(dur*k.seg[1]);k.a=a;k.b=b;
+    var a,b;
+    if(k.len){var w=kqWindows(c,dur,per,k.lens||k.len)[k.part||0];a=w[0];b=w[1];}   /* the part of the song that suits this game's length, round the big moment */
+    else{a=k.seg[0]<=0?0:snap(dur*k.seg[0]);b=k.seg[1]>=1?dur:snap(dur*k.seg[1]);}
+    k.a=a;k.b=b;k.dur=dur;
     var o={};for(var key in c)o[key]=c[key];
     function sh(arr){return arr.filter(function(q){var t=Array.isArray(q)?q[0]:q;return t>=a&&t<b;}).map(function(q){if(Array.isArray(q)){var z=q.slice();z[0]-=a;if(q.length>1&&typeof q[1]==="number"&&q.length===2&&Array.isArray(c.peaks)&&c.peaks.indexOf(q)>=0)z[1]-=a;return z;}return q-a;});}
     if(c.steps)o.steps=sh(c.steps);if(c.beats)o.beats=sh(c.beats);
@@ -10065,6 +10074,29 @@ var PRACTICE=(function(){
     if(typeof c.drop==="number")o.drop=c.drop>=a&&c.drop<b?c.drop-a:null;
     if(c.sections)o.sections=c.sections.map(function(x){var y={};for(var kk in x)y[kk]=x[kk];if(typeof y.t==="number")y.t=Math.max(0,y.t-a);if(typeof y.start==="number")y.start=Math.max(0,y.start-a);if(typeof y.end==="number")y.end=Math.min(b,y.end)-a;return y;}).filter(function(x){return (x.end===undefined||x.end>0);});
     o.dur=b-a;o.seed=(c.seed||1)+a;return o;}
+  /* Two windows of a song for two minigames, each sized to its game (len ms), placed round the song's big moments:
+     the drop first, then the longest loud parts. A window starts on a phrase (4 bars from the first beat) a little before the
+     big moment, so the build-up leads into it, and ends on a phrase. Near the start or the end of the song it stretches to the
+     real start or the real ending, so the song begins or finishes the way it was written. The two windows never overlap. */
+  function kqWindows(c,dur,per,lens){
+    lens=Array.isArray(lens)?lens:[lens,lens];
+    var bar=per*4,ph=bar*4,b0=c.beats&&c.beats.length?c.beats[0]:0,anch=[];
+    if(c.drop>0)anch.push(c.drop);
+    (c.peaks||[]).slice().sort(function(x,y){return (y[1]-y[0])-(x[1]-x[0]);}).forEach(function(p){if(anch.every(function(t){return Math.abs(t-p[0])>ph;}))anch.push(p[0]);});
+    function win(len,at){var L=Math.min(dur,Math.max(ph*0.5,Math.round(len/bar)*bar)),st=at-L*0.35;
+      st=b0+Math.floor((st-b0)/ph)*ph;st=Math.max(0,Math.min(dur-L,st));if(st<ph)st=0;
+      var en=Math.min(dur,st+L);if(dur-en<ph)en=dur;return[Math.round(st),Math.round(en)];}
+    function clash(w,o){return o&&w[0]<o[1]&&o[0]<w[1];}
+    var w0=win(lens[0],anch.length?anch[0]:dur*0.45),w1=null;
+    for(var i=1;i<anch.length&&!w1;i++){var t=win(lens[1],anch[i]);if(!clash(t,w0))w1=t;}
+    if(!w1){   /* no other big moment clear of the first window: the bigger stretch of song left over */
+      var before=w0[0],after=dur-w0[1];
+      if(after>=before){var st2=w0[1],L2=Math.min(after,Math.round(lens[1]/bar)*bar);w1=[st2,dur-st2-L2<ph?dur:st2+L2];}
+      else{var L3=Math.min(before,Math.round(lens[1]/bar)*bar),e3=w0[0];w1=[e3-L3<ph?0:e3-L3,e3];}
+      if(w1[1]-w1[0]<bar*2)w1=w0.slice();   /* a very short song: both games get the same part */
+    }
+    return[w0,w1];}
+  window.ukKQWindows=kqWindows;
   function kqBack(ranking){if(!KQP)return;var cb=KQP.done;KQP=null;if(cb)setTimeout(function(){cb(ranking);},3500);}   /* the results show a moment, then back to the board */
   function kqLoad(t){
     if(t&&file&&title===songTitleOf(t)&&!ytSel)return Promise.resolve();   /* the same song again: keep it (and its decoded sound) */
@@ -10077,7 +10109,7 @@ var PRACTICE=(function(){
     players:function(nb){if(nb!==undefined){$("prBots").value=String(nb)==="8"?"8":String(nb);if(bots.length!==nb)makeBots(nb);}
       var L=[{id:"me",name:myName||"You",color:myColor,look:myLook}];bots.forEach(function(b,i){L.push({id:b.id,name:b.name,color:b.color,look:ART.looks.fromColor(b.color,i+2)});});return L;},
     play:function(o,cb){var t=REPO[o.song];if(!t){cb([]);return;}document.body.classList.remove("pr-open");
-      kqLoad(t).then(function(){$("prMode").value=o.mode;$("prKind").value="";KQP={seg:o.seg||null,done:cb};var keepBots=+$("prBots").value;start();}).catch(function(){cb([]);});},
+      kqLoad(t).then(function(){$("prMode").value=o.mode;$("prKind").value="";KQP={seg:o.seg||null,lens:o.lens||null,len:o.lens?o.lens[o.part||0]:0,part:o.part||0,done:cb};var keepBots=+$("prBots").value;start();}).catch(function(){cb([]);});},
     stop:function(){if(document.body.classList.contains("pr-busy"))stopAll();KQP=null;},
     busy:function(){return !!KQP;}
   };
@@ -10702,7 +10734,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.215",SERVER_VERSION="";
+var PAGE_VERSION="1.82.216",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -12025,8 +12057,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.215"></script>
-<script src="keyquest.js?v=1.82.215"></script>
+<script src="lab.js?v=1.82.216"></script>
+<script src="keyquest.js?v=1.82.216"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>

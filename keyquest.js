@@ -11,6 +11,9 @@ var KQ=(function(){
   var COST=20,START_NOTES=10,PAY=[10,6,4,2],TURNS=2;
   var POOL=["step","aim","keys","keys4","mosh","skate","ice","keepy","kart","walk","pipe","ski","fish","pond","boats","ball","sweep","free"];
   var FULL={sweep:1,free:1};   /* these need the whole song */
+  /* about how long each game should run (s): Mario Party's minigames mostly run 30 to 60 s; ours lean a little longer
+     since they're played to the music. The song part is cut to fit, round its big moment */
+  var LEN={step:45,aim:45,keys:45,keys4:45,mosh:50,skate:50,ice:55,keepy:45,kart:75,walk:60,pipe:55,ski:60,fish:70,pond:60,boats:50,ball:60};
   var NAMES={step:"Step dance",aim:"Target dance",keys:"Note highway",keys4:"Highway · 4 keys",mosh:"Mosh pit",skate:"Roller rink",ice:"Ice rink",keepy:"Keepy uppy",kart:"Mars Rally",walk:"Dance walk race",pipe:"Half pipe",ski:"Ski",fish:"Fishing",pond:"Pool fishing",boats:"Bumper boats",ball:"Ball run",sweep:"The Big Sweep",free:"Free dance"};
   var S={on:false,gen:0},root=null,cv=null,g=null,raf=0;
   function host(){return window.ukKQHost;}
@@ -64,7 +67,7 @@ var KQ=(function(){
       var n=Object.keys(pick).length,games=full?n:n*2;
       $("kqSetup").innerHTML='<div class="kq-title">KEY QUEST</div><div class="kq-sub">Roll round the board and buy the neon Unholy Keys with notes ♪. Win minigames for notes and a bonus roll. Most keys wins.</div>'+
         '<div class="kq-h">PLAYLIST · '+n+' song'+(n===1?"":"s")+'</div><div class="kq-songs">'+(songs.length?songs.map(function(s){return '<button class="kq-song'+(pick[s.i]?" on":"")+'" data-i="'+s.i+'">'+(pick[s.i]?"✔ ":"")+esc(s.name)+'</button>';}).join(""):'<div class="kq-sub">Loading the songs…</div>')+'</div>'+
-        '<div class="kq-h">MINIGAMES</div><div class="kq-row"><button class="kq-opt'+(full?"":" on")+'" data-full="0">2 per song<small>half a song each</small></button><button class="kq-opt'+(full?" on":"")+'" data-full="1">Full songs<small>1 per song</small></button></div>'+
+        '<div class="kq-h">MINIGAMES</div><div class="kq-row"><button class="kq-opt'+(full?"":" on")+'" data-full="0">2 per song<small>the best part of the song, sized to each game</small></button><button class="kq-opt'+(full?" on":"")+'" data-full="1">Full songs<small>1 per song</small></button></div>'+
         '<div class="kq-sub">'+games+' minigame'+(games===1?"":"s")+' · '+TURNS+' turns each between them · keys cost '+COST+'♪ · you + 3 practice dancers</div>'+
         '<div class="kq-row"><button class="kq-b" id="kqGo"'+(n?"":" disabled")+'>🎲 START</button></div>';
       Array.prototype.forEach.call(root.querySelectorAll(".kq-song"),function(b){b.onclick=function(){var i=+b.getAttribute("data-i");if(pick[i])delete pick[i];else pick[i]=1;draw();};});
@@ -84,7 +87,8 @@ var KQ=(function(){
     S.players=H.players(3).map(function(p,i){return{id:p.id,name:p.name,color:p.color,look:p.look,pos:0,keys:0,notes:START_NOTES,ord:i,ax:null,ay:null,hop:0};});
     S.segs=[];songIdx.forEach(function(si){
       if(full)S.segs.push({song:si,seg:null,mode:pickGame(true)});
-      else{S.segs.push({song:si,seg:[0,0.5],mode:pickGame(false)});S.segs.push({song:si,seg:[0.5,1],mode:pickGame(false)});}});
+      else{var m1=pickGame(false),m2=pickGame(false),lens=[LEN[m1]*1000,LEN[m2]*1000];
+        S.segs.push({song:si,part:0,lens:lens,mode:m1});S.segs.push({song:si,part:1,lens:lens,mode:m2});}});
     S.si=0;S.key=-1;moveKey();
     root.className="kq on board";loop();
     run(S.gen).catch(function(e){if(e!=="kq-stop")console.error(e);});
@@ -153,7 +157,7 @@ var KQ=(function(){
   async function minigame(gen,seg){
     S.cur=null;hud();
     var left=S.segs.length-S.si;
-    say("🎵 MINIGAME "+(S.si+1)+" of "+S.segs.length+(seg.seg?(seg.seg[0]?" · second half of the song":" · first half of the song"):" · full song"));
+    say("🎵 MINIGAME "+(S.si+1)+" of "+S.segs.length+(seg.lens?" · about "+Math.round(seg.lens[seg.part]/1000)+" s":" · full song"));
     /* the roulette: names flick past and slow down onto the game */
     S.roul={name:"",at:performance.now()};
     var spins=14;for(var i=0;i<spins;i++){S.roul.name=NAMES[POOL[Math.floor(Math.random()*POOL.length)]];await wait(60+i*i*3);}
@@ -161,7 +165,7 @@ var KQ=(function(){
     root.className="kq on away";
     var ranking=await new Promise(function(res){
       if(window.__kqFake){setTimeout(function(){res(S.players.slice().sort(function(){return Math.random()-0.5;}).map(function(p,i){return{id:p.id,name:p.name,place:i+1,score:100-i};}));},window.__kqFake);return;}   /* tests: a pretend minigame */
-      host().play({mode:seg.mode,song:seg.song,seg:seg.seg},res);});
+      host().play({mode:seg.mode,song:seg.song,part:seg.part,lens:seg.lens},res);});
     alive(gen);
     root.className="kq on board";
     /* notes by place; anyone who didn't score is last */
