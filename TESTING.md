@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.205 — Bumper boats: knockout bonus for pushing someone off; re-lands v1.82.202–204
+
+1. Bumper boats: if someone goes over the edge within 5 s of bumping into you — your ram **or their bump bouncing them off you** — it's your knockout: **+300**, a "💥 YOU KNOCKED OUT …!" banner, and a 🛟 save (up to 2). Before, you only got it if you were the one driving into them and they went over within 3 s.
+2. This also puts back v1.82.202–204 (they were reverted on main): the left stick after a Big Sweep, the sweep ending with the song, the finale tally table, and the candy bar / coffee grinder signs.
+
 ## v1.82.204 — The Big Sweep: the candy bar and coffee grinder are labelled
 
 1. A red sign over the **candy bar** ("CANDY BAR · FILL TO $1.00 · +$100"): it's the column of candy bins on the right side of the SNACKS aisle, facing aisle 3. A sign over the **coffee grinder** ("COFFEE GRINDER · HOLD GRAB · +$100") on the coffee aisle. Each sign turns green with "✓ DONE" once you've earned it.

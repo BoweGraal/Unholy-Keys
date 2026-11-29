@@ -28,15 +28,15 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.204"></script>
-<script src="tune.js?v=1.82.204"></script>
-<script src="gfx.js?v=1.82.204"></script>
-<script src="art.js?v=1.82.204"></script>
-<script src="qr.js?v=1.82.204"></script>
-<script src="voice.js?v=1.82.204"></script>
-<script src="instruments.js?v=1.82.204"></script>
-<script src="kart.js?v=1.82.204"></script>
-<script src="explain.js?v=1.82.204"></script>
+<script src="px8.js?v=1.82.205"></script>
+<script src="tune.js?v=1.82.205"></script>
+<script src="gfx.js?v=1.82.205"></script>
+<script src="art.js?v=1.82.205"></script>
+<script src="qr.js?v=1.82.205"></script>
+<script src="voice.js?v=1.82.205"></script>
+<script src="instruments.js?v=1.82.205"></script>
+<script src="kart.js?v=1.82.205"></script>
+<script src="explain.js?v=1.82.205"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -6487,6 +6487,7 @@ var SWEEP=(function(){
    them in the last 3 seconds before they went over), and a big bonus for the last boat floating each round.
    ============================================================ */
 var BOATS=(function(){
+  var myTouch={};   /* who you last bumped into, and when */
   var CX=0.5,CY=0.6,RX=0.34,RY=0.2,BR=0.12;
   var on=false,u=0,v=0,vu=0,vv=0,hd=Math.PI/2,out=false,outAt=0,fallAt=0,boostAt=-1e9,score=0,pops=[],lastT=0,oth={},myHits={},seenOut={},survAt=0,lastBonus=false,splashes=[],dropAt=0,botB={},rivals=0;
   var tip=0,saves=0,saveAt=-1e9,graceTo=0,rnd=-1,edgeIn=false;   /* tip: how far over the lip you're leaning (1 = over you go); saves: earned by knock-offs */
@@ -6508,7 +6509,7 @@ var BOATS=(function(){
   function fromScr(x,y){return[(x-CX)/RX,(y-CY)/RY];}
   function rafPos(id){var ids=Object.keys(viewers).sort(),i=Math.max(0,ids.indexOf(id)),n=Math.max(2,ids.length);return[0.12+0.76*(i/(n-1)),0.95];}
   function startAng(id){var ids=Object.keys(viewers).filter(function(k){return viewers[k]&&viewers[k]!==PH;}).sort(),i=Math.max(0,ids.indexOf(id)),n=Math.max(1,ids.length);return i/n*Math.PI*2+Math.PI/2;}
-  function start(round){on=true;out=false;score=0;pops=[];myHits={};seenOut={};lastBonus=false;rivals=0;botB={};tip=0;saves=0;rnd=-1;var a=startAng(myId);u=Math.cos(a)*0.6;v=Math.sin(a)*0.6;vu=vv=0;hd=a+Math.PI;boostAt=-1e9;survAt=performance.now();t0=performance.now();
+  function start(round){on=true;out=false;score=0;pops=[];myHits={};myTouch={};seenOut={};lastBonus=false;rivals=0;botB={};tip=0;saves=0;rnd=-1;var a=startAng(myId);u=Math.cos(a)*0.6;v=Math.sin(a)*0.6;vu=vv=0;hd=a+Math.PI;boostAt=-1e9;survAt=performance.now();t0=performance.now();
     document.body.classList.add("gaming-boats");$("boatsUI").classList.add("on");hud();banner("🚤 BUMPER BOATS");btn();}
   function stop(){on=false;document.body.classList.remove("gaming-boats","bb-out");$("boatsUI").classList.remove("on");}
   function banner(t){var b=$("bbBanner");if(!b)return;PXEMO.set(b,t);b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");}
@@ -6521,7 +6522,7 @@ var BOATS=(function(){
   function others(now){var list=[];Object.keys(viewers).forEach(function(id){var w=viewers[id];if(!w||w===PH||id===myId||w.dance!==4)return;
       var isOut=w.sk&&w.sk.t===9,p=fromScr(+w.x,+w.y);if(!isFinite(p[0]))return;var o=oth[id]||(oth[id]={u:p[0],v:p[1],vu:0,vv:0,at:now});
       var dt=Math.max(0.016,(now-o.at)/1000);if(Math.abs(p[0]-o.u)+Math.abs(p[1]-o.v)>0.0001){o.vu=o.vu*0.6+0.4*(p[0]-o.u)/dt;o.vv=o.vv*0.6+0.4*(p[1]-o.v)/dt;o.u=p[0];o.v=p[1];o.at=now;}else if(now-o.at>300){o.vu*=0.9;o.vv*=0.9;}
-      if(isOut&&!seenOut[id]){seenOut[id]=1;splashes.push({u:o.lu!==undefined?o.lu:o.u,v:o.lv!==undefined?o.lv:o.v,t:now});if(on&&myHits[id]&&now-myHits[id]<3000){add(T("knock",300),"KNOCKED OFF "+(w.name||"them").toUpperCase()+"!","#F5C518");if(saves<2){saves++;pops.push({t:now+700,txt:"🛟 +1 SAVE",col:"#3DF2FF"});}}}
+      if(isOut&&!seenOut[id]){seenOut[id]=1;splashes.push({u:o.lu!==undefined?o.lu:o.u,v:o.lv!==undefined?o.lv:o.v,t:now});if(on&&myTouch[id]&&now-myTouch[id]<5000){add(T("knock",300),"KNOCKOUT! "+(w.name||"them").toUpperCase(),"#F5C518");banner("💥 YOU KNOCKED OUT "+String(w.name||"THEM").toUpperCase()+"!");if(saves<2){saves++;pops.push({t:now+700,txt:"🛟 +1 SAVE",col:"#3DF2FF"});}}}
       if(!isOut){o.lu=o.u;o.lv=o.v;seenOut[id]=0;list.push({id:id,u:o.u,v:o.v,vu:o.vu,vv:o.vv});}});return list;}
   /* over the lip: you tip outward. The further over and the faster you're heading out, the quicker you tip; steer back in and you
      come back level. Hit the edge too fast and you go straight over. A SAVE (earned by knocking someone off) catches you instead.
@@ -6548,7 +6549,7 @@ var BOATS=(function(){
   }
   /* a new round: everyone's back in their boat at the start spots as the pool fills back up */
   function newRound(first,now){
-    lastBonus=false;endAt=0;rivals=0;seenOut={};myHits={};tip=0;edgeIn=false;
+    lastBonus=false;endAt=0;rivals=0;seenOut={};myHits={};myTouch={};tip=0;edgeIn=false;
     if(!first){out=false;var a=startAng(myId);u=Math.cos(a)*0.55;v=Math.sin(a)*0.55;vu=vv=0;hd=a+Math.PI;graceTo=now+REFILL+800;
       Object.keys(botB).forEach(function(k){var b=botB[k],ba=startAng(k);b.out=false;b.u=Math.cos(ba)*0.55;b.v=Math.sin(ba)*0.55;b.vu=b.vv=0;});
       banner("🚤 ROUND "+(rnd+1)+" OF "+nRounds()+(rnd===nRounds()-1?" · FINAL!":""));btn();}
@@ -6575,6 +6576,7 @@ var BOATS=(function(){
         u+=nx*(BR*2-d)*0.5;v+=ny*(BR*2-d)*0.5;
         if(rv<0){var j=-rv*0.95+T("bounce",0.25);vu+=nx*j;vv+=ny*j;
           var mine=-(vu*nx+vv*ny),theirs=o.vu*nx+o.vv*ny,hit=Math.abs(rv);   /* who hit whom: whoever was driving into the other harder */
+          if(hit>0.12)myTouch[o.id]=now;   /* your bump (or your pushback) sent them flying: if they go over in the next 5 s, the knockout is yours */
           if(mine>=theirs-0.05&&hit>0.25&&(!myHits[o.id]||now-myHits[o.id]>400)){myHits[o.id]=now;add(Math.round(20+hit*90),now<boostAt+600?"RAM!":"BUMP!","#3DF2FF");}
           if(navigator.vibrate&&hit>0.4)try{navigator.vibrate(40);}catch(e){}}});
       u+=vu*dt;v+=vv*dt;
@@ -6677,7 +6679,7 @@ var BOATS=(function(){
   }
   window.ukBoats=function(){return{on:on,out:out,score:score,tip:+tip.toFixed(2),saves:saves,rnd:rndAt(performance.now()),nr:nRounds(),R:+rad().toFixed(3),u:+u.toFixed(3),v:+v.toFixed(3),vu:+vu.toFixed(3),vv:+vv.toFixed(3),rivals:rivals,bots:Object.keys(botB).map(function(k){return[k,botB[k].out];})};};
   window.ukBoatsAt=function(a,b,c,d){u=a;v=b;vu=c||0;vv=d||0;};
-  window.ukBoatsSet=function(o){if(o.saves!==undefined)saves=o.saves;if(o.grace!==undefined)graceTo=performance.now()+o.grace;if(o.t0!==undefined)t0=performance.now()-o.t0;if(o.tip!==undefined)tip=o.tip;if(o.botsOut)Object.keys(botB).forEach(function(k){botB[k].out=true;});};
+  window.ukBoatsRam=function(){var ids=Object.keys(botB);if(!ids.length)return null;var b=botB[ids[0]],R=rad();b.u=R*0.8;b.v=0;b.vu=0;b.vv=0;b.tg={u:R*2,v:0};b.at=performance.now()+5000;u=R*0.8-BR*2.2;v=0;vu=1.6;vv=0;return ids[0];};window.ukBoatsSet=function(o){if(o.saves!==undefined)saves=o.saves;if(o.grace!==undefined)graceTo=performance.now()+o.grace;if(o.t0!==undefined)t0=performance.now()-o.t0;if(o.tip!==undefined)tip=o.tip;if(o.botsOut)Object.keys(botB).forEach(function(k){botB[k].out=true;});};
   return{start:start,stop:stop,tick:tick,boost:boost,under:under,draw:draw,wire:wire,looks:looks,facing:facing,isOut:isOut,boatsOn:boatsOn,reset:function(){dropAt=0;},get on(){return on;},get out(){return out;}};
 })();
 /* ============================================================
@@ -10642,7 +10644,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.204",SERVER_VERSION="";
+var PAGE_VERSION="1.82.205",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -11961,7 +11963,7 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.204"></script>
+<script src="lab.js?v=1.82.205"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>
