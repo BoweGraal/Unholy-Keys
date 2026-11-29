@@ -28,15 +28,15 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.219"></script>
-<script src="tune.js?v=1.82.219"></script>
-<script src="gfx.js?v=1.82.219"></script>
-<script src="art.js?v=1.82.219"></script>
-<script src="qr.js?v=1.82.219"></script>
-<script src="voice.js?v=1.82.219"></script>
-<script src="instruments.js?v=1.82.219"></script>
-<script src="kart.js?v=1.82.219"></script>
-<script src="explain.js?v=1.82.219"></script>
+<script src="px8.js?v=1.82.220"></script>
+<script src="tune.js?v=1.82.220"></script>
+<script src="gfx.js?v=1.82.220"></script>
+<script src="art.js?v=1.82.220"></script>
+<script src="qr.js?v=1.82.220"></script>
+<script src="voice.js?v=1.82.220"></script>
+<script src="instruments.js?v=1.82.220"></script>
+<script src="kart.js?v=1.82.220"></script>
+<script src="explain.js?v=1.82.220"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -2044,10 +2044,11 @@ var MENU=(function(){
     g.fillStyle="rgba(245,197,24,.10)";g.beginPath();g.moveTo(90,0);g.lineTo(130,0);g.lineTo(170,182);g.lineTo(50,182);g.fill();
     var sw=Math.sin(ph),p=4,dir=Math.floor(now/2400)%8;
     /* the Unholy Keys: neon keys circling round you, behind you on the far side of the loop, in front on the near side */
-    var NK=ART.NEON_KEYS,nk=5,orb=[];for(var ki=0;ki<nk;ki++){var a2=now/1400+ki*Math.PI*2/nk;orb.push({x:110+Math.cos(a2)*86,y:118+Math.sin(a2)*20-Math.sin(now/600+ki)*4,f:Math.sin(a2)>0,c:NK[ki%NK.length],sp:(now/1800+ki*0.2)%1});}
-    orb.forEach(function(o){if(!o.f)ART.neonKey(g,o.x,o.y,2,o.c,o.sp,0.7);});
+    var NK=ART.NEON_KEYS,nk=5,orb=[];for(var ki=0;ki<nk;ki++){var a2=now/1500+ki*Math.PI*2/nk;   /* a tilted ring round you: wide and tall, so they rise over your head and dip by your feet */
+      orb.push({x:110+Math.cos(a2)*84,y:114+Math.sin(a2)*58+Math.cos(a2)*14,f:Math.sin(a2)>0,c:NK[ki%NK.length],sp:(now/2400+ki*0.17)%1});}   /* each turns round in 3D as it goes */
+    orb.forEach(function(o){if(!o.f)ART.neonKey(g,o.x,o.y,2,o.c,o.sp,0.8);});
     ART.drawChar(g,110,180-12*p-Math.abs(sw)*4,p,myLook,{armL:0.9+sw*0.9,armR:-0.9+sw*0.9,legL:sw*0.25,legR:-sw*0.25,bob:Math.abs(sw)*2,dir:[0,4,1,5,2,6,3,7][dir]});
-    orb.forEach(function(o){if(o.f)ART.neonKey(g,o.x,o.y,3,o.c,o.sp,1);});
+    orb.forEach(function(o){if(o.f)ART.neonKey(g,o.x,o.y,3,o.c,o.sp,1.2);});
     raf=requestAnimationFrame(frame);}
   function loop(){if(!raf)raf=requestAnimationFrame(frame);}
   try{var nm=localStorage.getItem("uk_name");if(nm)document.getElementById("inName").value=nm;}catch(e){}
@@ -2067,8 +2068,8 @@ var MENU=(function(){
       if(h==="phones")PARTYHOST.start({tv:false});else if(h==="tv")PARTYHOST.start({tv:true});else if(h==="pc")location.href="index.html?host";});};
   cv.onclick=function(){view("char");};
   document.getElementById("mmPrac").onclick=function(){saveName();PRACTICE.enter();};
-  /* Key Quest: the party board game, the other main game beside the music show (practice with bots for now) */
-  document.getElementById("mmKQ").onclick=function(){saveName();PRACTICE.enter();document.body.classList.remove("pr-open");setTimeout(function(){if(window.KQ)KQ.open();},150);};
+  /* Key Quest: the party board game, the other main game beside the music show */
+  document.getElementById("mmKQ").onclick=function(){saveName();if(window.KQ)KQ.menu();};   /* host (public / private), find a game, join with a code, or practice */
   document.getElementById("mmTvp").onclick=function(){saveName();TVP.enter();};
   Array.prototype.forEach.call(js.querySelectorAll("[data-to]"),function(b){b.onclick=function(){view(b.getAttribute("data-to"));};});
   var mkW=document.getElementById("mkWarn");function mkLeave(){mkW.style.display="none";view("menu");}
@@ -2476,6 +2477,9 @@ var GVOTE=(function(){
   window.ukGvote=function(){return st&&{opts:st.opts,counts:st.counts,done:st.done,win:st.win,mine:mine};};
   return{on:on};
 })();
+/* Key Quest (keyquest.js, outside this script) reaches the room through this */
+window.ukKQBridge={send:function(o){wsSend(o);},viewers:function(){return viewers;},me:function(){return myId;},room:function(){return typeof roomCode!=="undefined"?roomCode:"";},url:function(){return LIVE_URL;},
+  practice:function(){PRACTICE.enter();},menu:function(v){MENU.view(v);}};
 function wsSend(obj){
   if(TVSCREEN)return;   /* a TV screen only watches */
   if(ws&&wsReady)ws.send(JSON.stringify(obj));
@@ -2503,6 +2507,9 @@ function handleMsg(msg){
   if(msg.type==="drgEnd"){DRAGON.over(msg);return;}
   if(msg.type==="drgEncore"){DRAGON.enc(msg);return;}
   if(msg.type==="pl-state"){PLV.set(msg);return;}
+  /* Key Quest rooms: the board from the host's phone, players' moves to the host */
+  if(msg.type==="kq"){if(window.KQ)KQ.live.state(msg.s);return;}
+  if(msg.type==="kq-act"){if(window.KQ)KQ.live.act(msg);return;}
   if(msg.type==="count-skips"){SKIPS={have:msg.have|0,need:msg.need|0,n:ROUND.n};return;}
   var t=msg.type;
   if(t==="error"){
@@ -2518,7 +2525,7 @@ function handleMsg(msg){
         var vx=safeNum(v.x,0.5),vy=safeNum(v.y,FLOOR_TOP+0.1);
         viewers[v.id]={name:safeText(v.name,24),x:vx,y:vy,
           tx:vx,ty:vy,color:safeColor(v.color),look:lookOf(v.look,v.color,v.name),
-          bubbleText:null,bubbleTime:0,dance:danceStyle(v.dance),pose:safePose(v.pose),fd:safeFd(v.fd),combo:Math.max(0,Math.min(9999,Math.floor(+v.combo||0)))};
+          bubbleText:null,bubbleTime:0,dance:danceStyle(v.dance),pose:safePose(v.pose),fd:safeFd(v.fd),combo:Math.max(0,Math.min(9999,Math.floor(+v.combo||0))),bot:!!v.bot};
       });
     }
     ROUND.setTotals(msg.totals);
@@ -2528,6 +2535,7 @@ function handleMsg(msg){
     /* after a reconnect, carry on dancing */
     if(myDance&&viewers[myId]){viewers[myId].dance=myDance;wsSend({type:"dance",style:myDance});}
     if(msg.perfPos)perfPos(msg.perfPos);
+    if(msg.kq&&window.KQ)setTimeout(function(){KQ.live.enter(msg.kq);},50);   /* a Key Quest room: the lobby (or the board, if it's going) */
     if(msg.performer){
       performer.name=safeText(msg.performer.name,24)||"Performer";
       performer.look=lookOf(msg.performer.look,performer.color,performer.name);
@@ -2551,7 +2559,7 @@ function handleMsg(msg){
     var jx=safeNum(msg.x,0.5),jy=safeNum(msg.y,FLOOR_TOP+0.1);
     viewers[msg.id]={name:safeText(msg.name,24),x:jx,y:jy,
       tx:jx,ty:jy,color:safeColor(msg.color),look:lookOf(msg.look,msg.color,msg.name),
-      bubbleText:null,bubbleTime:0};
+      bubbleText:null,bubbleTime:0,bot:!!msg.bot};
     addChat("system",safeText(msg.name,24)+" joined the venue","#555568");
     updViewerCount();
   }
@@ -2566,7 +2574,7 @@ function handleMsg(msg){
     performer.name=safeText(msg.name,24)||"Performer";
     if(msg.look)performer.look=lookOf(msg.look,performer.color,performer.name);
   }
-  else if(t==="round"){ROUND.onMsg(msg);}
+  else if(t==="round"){ROUND.onMsg(msg);if(msg.phase==="result"&&window.KQ)KQ.live.result(msg.ranking||[]);}
   else if(t==="round-scores"){ROUND.scores(msg);}
   else if(t==="gvote"){GVOTE.on(msg);}
   else if(t==="svote"){GVOTE.on(msg,true);}
@@ -6089,8 +6097,9 @@ var SWEEP=(function(){
     for(var hi=0;hi<tt.length;hi++)hs=(hs*31+tt.charCodeAt(hi))%100000;
     var seed=prac?Math.random()*1e6:title*97+day*13+hs+Math.round(L/1000),idx=WORDS.map(function(_,i){return i;});
     for(var i=idx.length-1;i>0;i--){var j=Math.floor(rnd(seed+i)*(i+1)),t=idx[i];idx[i]=idx[j];idx[j]=t;}
-    quiz={L:L,base:B,W:B,Q:null,n:0,maxWords:Math.min(60,idx.length),qLen:QA+QR,
+    quiz={L:L,base:B,W:B,Q:null,n:0,maxWords:Math.min(SCR_MAX,idx.length),qLen:QA+QR,
       words:idx.slice(0,60).map(function(k,i){var w=WORDS[k];return{w:w[0],clue:w[1],s:w[0].split(" ").map(function(p,pi){return scramble(p,seed+i*13+pi);}).join(" ")};}),wins:{},solves:{},done:{},bots:{}};}
+  var SCR_MAX=5;   /* at most 5 scrambles a game (songs can be trimmed to fit now, so it's the same every time) */
   function myTime(id){return quiz?quiz.base+10000*(quiz.wins[id||myId]||0):90000;}
   function firstT(k){var sv=quiz.solves[k],f=null;if(sv)for(var id in sv)if(f===null||sv[id]<f)f=sv[id];return f;}
   var READY=3000;
@@ -10063,66 +10072,8 @@ var PRACTICE=(function(){
   function stopSong(){document.body.classList.remove("pr-count");if(src){try{src.onended=null;src.stop();}catch(e){}src=null;}YTS.stop();clearInterval(scoreT);clearTimeout(startT);clearTimeout(voteT);clearTimeout(spotT);bTimers.forEach(clearTimeout);bTimers=[];}
   /* ---------- Key Quest (keyquest.js) runs its minigames through practice: a game, a song, maybe half of it ---------- */
   var KQP=null;
-  function kqSlice(c,k){
-    var dur=c.dur||((c.steps&&c.steps.length?c.steps[c.steps.length-1][0]:60000)+2000),per=60000/(c.bpm||120);
-    function snap(t){if(c.beats&&c.beats.length){var best=c.beats[0];c.beats.forEach(function(b){if(Math.abs(b-t)<Math.abs(best-t))best=b;});return Math.round(best);}return Math.round(Math.round(t/per)*per);}
-    var a,b;
-    if(k.len){var w=kqWindows(c,dur,per,k.lens||k.len)[k.part||0];a=w[0];b=w[1];}   /* the part of the song that suits this game's length, round the big moment */
-    else{a=k.seg[0]<=0?0:snap(dur*k.seg[0]);b=k.seg[1]>=1?dur:snap(dur*k.seg[1]);}
-    k.a=a;k.b=b;k.dur=dur;
-    var o={};for(var key in c)o[key]=c[key];
-    function sh(arr){return arr.filter(function(q){var t=Array.isArray(q)?q[0]:q;return t>=a&&t<b;}).map(function(q){if(Array.isArray(q)){var z=q.slice();z[0]-=a;if(q.length>1&&typeof q[1]==="number"&&q.length===2&&Array.isArray(c.peaks)&&c.peaks.indexOf(q)>=0)z[1]-=a;return z;}return q-a;});}
-    if(c.steps)o.steps=sh(c.steps);if(c.beats)o.beats=sh(c.beats);
-    if(c.peaks)o.peaks=c.peaks.map(function(p){return[Math.max(a,p[0])-a,Math.min(b,p[1])-a];}).filter(function(p){return p[1]>p[0]+500;});
-    if(typeof c.drop==="number")o.drop=c.drop>=a&&c.drop<b?c.drop-a:null;
-    if(c.sections){var sec=[],prev=null;c.sections.forEach(function(x){if(x[0]<=a)prev=x;else if(x[0]<b)sec.push([x[0]-a,x[1]]);});if(prev)sec.unshift([0,prev[1]]);o.sections=sec;}   /* [ms, part] */
-    if(c.keys)o.keys=(function(){var ks=[],pk=null;c.keys.forEach(function(x){if(x[0]<=a)pk=x;else if(x[0]<b)ks.push([x[0]-a,x[1],x[2]]);});if(pk)ks.unshift([0,pk[1],pk[2]]);return ks;})();
-    o.dur=b-a;o.seed=(c.seed||1)+a;return o;}
-  /* Two windows of a song for two minigames, each sized to its game (len ms), placed round the song's big moments:
-     the drop first, then the longest loud parts. A window starts on a phrase (4 bars from the first beat) a little before the
-     big moment, so the build-up leads into it, and ends on a phrase. Near the start or the end of the song it stretches to the
-     real start or the real ending, so the song begins or finishes the way it was written. The two windows never overlap. */
-  function kqWindows(c,dur,per,lens){
-    lens=Array.isArray(lens)?lens:[lens,lens];
-    var bar=per*4,ph=bar*4,b0=c.beats&&c.beats.length?c.beats[0]:0,anch=[];
-    if(c.drop>0)anch.push(c.drop);
-    (c.peaks||[]).slice().sort(function(x,y){return (y[1]-y[0])-(x[1]-x[0]);}).forEach(function(p){if(anch.every(function(t){return Math.abs(t-p[0])>ph;}))anch.push(p[0]);});
-    function win(len,at){var L=Math.min(dur,Math.max(ph*0.5,Math.round(len/bar)*bar)),st=at-L*0.35;
-      st=b0+Math.floor((st-b0)/ph)*ph;st=Math.max(0,Math.min(dur-L,st));if(st<ph)st=0;
-      var en=Math.min(dur,st+L);if(dur-en<ph)en=dur;return[Math.round(st),Math.round(en)];}
-    function clash(w,o){return o&&w[0]<o[1]&&o[0]<w[1];}
-    /* best of all: start right on a chorus and run into the song's big moment. Every chorus start (or finale, or solo) is a
-       candidate, scored by whether its minute holds the drop, how much of it is loud, and choruses over solos */
-    var cands=[];
-    (c.sections||[]).forEach(function(x,i){var lb=x[1];if(lb!=="chorus"&&lb!=="finale"&&lb!=="solo")return;if(i>0&&c.sections[i-1][1]===lb)return;
-      [0,1].forEach(function(gi){var L=Math.min(dur,Math.round(lens[gi]/bar)*bar),st=x[0];if(st<ph)st=0;var en=Math.min(dur,st+L);if(dur-en<ph)en=dur;if(en-st<L*0.6)st=Math.max(0,en-L);
-        var sc=lb==="solo"?0:2;if(c.drop>0&&c.drop>=st&&c.drop<en)sc+=4;
-        (c.peaks||[]).forEach(function(p){sc+=Math.max(0,Math.min(en,p[1])-Math.max(st,p[0]))/10000;});
-        cands.push({g:gi,w:[Math.round(st),Math.round(en)],sc:sc});});});
-    if(cands.length){
-      var c0=cands.filter(function(q){return q.g===0;}).sort(function(x,y){return y.sc-x.sc;})[0];
-      var c1=cands.filter(function(q){return q.g===1&&!clash(q.w,c0.w);}).sort(function(x,y){return y.sc-x.sc;})[0];
-      if(c1)return[c0.w,c1.w];
-      var w1b=null;for(var ai=0;ai<anch.length&&!w1b;ai++){var tb=win(lens[1],anch[ai]);if(!clash(tb,c0.w))w1b=tb;}
-      if(w1b)return[c0.w,w1b];
-      var bf=c0.w[0],af=dur-c0.w[1];
-      if(Math.max(bf,af)>=bar*2){if(af>=bf){var L4=Math.min(af,Math.round(lens[1]/bar)*bar);return[c0.w,[c0.w[1],dur-c0.w[1]-L4<ph?dur:c0.w[1]+L4]];}
-        var L5=Math.min(bf,Math.round(lens[1]/bar)*bar);return[c0.w,[c0.w[0]-L5<ph?0:c0.w[0]-L5,c0.w[0]]];}
-      return[c0.w,c0.w.slice()];
-    }
-    var w0=win(lens[0],anch.length?anch[0]:dur*0.45),w1=null;
-    for(var i=1;i<anch.length&&!w1;i++){var t=win(lens[1],anch[i]);if(!clash(t,w0))w1=t;}
-    if(!w1){   /* no other big moment clear of the first window: the bigger stretch of song left over */
-      var before=w0[0],after=dur-w0[1];
-      if(after>=before){var st2=w0[1],L2=Math.min(after,Math.round(lens[1]/bar)*bar);w1=[st2,dur-st2-L2<ph?dur:st2+L2];}
-      else{var L3=Math.min(before,Math.round(lens[1]/bar)*bar),e3=w0[0];w1=[e3-L3<ph?0:e3-L3,e3];}
-      if(w1[1]-w1[0]<bar*2)w1=w0.slice();   /* a very short song: both games get the same part */
-    }
-    return[w0,w1];}
-  /* a second part much shorter than its game (a short song with little left over): the whole song if it's short, else the first part again */
-  var kqWinRaw=kqWindows;kqWindows=function(c,dur,per,lens){var w=kqWinRaw(c,dur,per,lens),L1=Array.isArray(lens)?lens[1]:lens;
-    if(w[1][1]-w[1][0]<L1*0.5)w[1]=dur<=L1*1.5?[0,dur]:w[0].slice();return w;};
-  window.ukKQWindows=kqWindows;
+  /* the song parts for Key Quest's minigames live in art.js (ART.KQ), shared with the host engine (index.html) */
+  var kqSlice=ART.KQ.slice,kqWindows=ART.KQ.windows;window.ukKQWindows=kqWindows;
   function kqBack(ranking){if(!KQP)return;var cb=KQP.done;KQP=null;if(cb)setTimeout(function(){cb(ranking);},3500);}   /* the results show a moment, then back to the board */
   function kqLoad(t){
     if(t&&file&&title===songTitleOf(t)&&!ytSel)return Promise.resolve();   /* the same song again: keep it (and its decoded sound) */
@@ -10760,7 +10711,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.219",SERVER_VERSION="";
+var PAGE_VERSION="1.82.220",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -10841,15 +10792,19 @@ var PARTYHOST=(function(){
   function $(id){return document.getElementById(id);}
   function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
   var withTv=true;
-  function start(opt){withTv=!(opt&&opt.tv===false);var nm=$("inName").value.trim();if(!nm){MENU.view("menu");var nI=$("inName");nI.placeholder="Type your name first";try{nI.focus();}catch(e){}return;}
+  var kqMode=false,kqPub=false;
+  function start(opt){withTv=!(opt&&opt.tv===false);kqMode=!!(opt&&opt.kq);kqPub=!!(opt&&opt.pub);if(kqMode)withTv=false;var nm=$("inName").value.trim();if(!nm){MENU.view("menu");var nI=$("inName");nI.placeholder="Type your name first";try{nI.focus();}catch(e){}return;}
     if(on)return;on=true;
     var q=location.search.match(/[?&]ws=([^&]+)/);fr=document.createElement("iframe");fr.id="partyEngine";fr.setAttribute("allow","autoplay; fullscreen");fr.setAttribute("aria-hidden","true");
-    fr.src="index.html?host&party=1&pn="+encodeURIComponent(nm.slice(0,16))+(withTv?"":"&tv=0")+(q?"&ws="+q[1]:"");document.body.appendChild(fr);
+    fr.src="index.html?host&party=1&pn="+encodeURIComponent(nm.slice(0,16))+(withTv?"":"&tv=0")+(kqMode?"&kq=1"+(kqPub?"&pub=1":""):"")+(q?"&ws="+q[1]:"");document.body.appendChild(fr);
     wait=document.createElement("div");wait.id="partyWait";wait.innerHTML="<b>&#127881; Setting up your party…</b><small>Making your room</small>";document.body.appendChild(wait);
     var t0=Date.now(),iv=setInterval(function(){var e=eng(),c=e&&e.code&&e.code();
       if(c){clearInterval(iv);join(c);}
       else if(Date.now()-t0>25000){clearInterval(iv);wait.innerHTML="<b>Couldn't reach the server</b><small>Check your connection and try again.</small>";setTimeout(function(){try{wait.remove();fr.remove();}catch(x){}fr=null;on=false;},3500);}},400);}
-  function join(code){try{wait.remove();}catch(e){}window.__partyJoin=code;$("inRoom").value=code;$("enterBtn").click();
+  function join(code){try{wait.remove();}catch(e){}window.__partyJoin=code;$("inRoom").value=code;
+    if(kqMode){var e0=eng();HOSTPLAY=e0&&e0.key?e0.key():"";window.__kqHost=true;}   /* Key Quest: you join as the host player (you run the board) */
+    $("enterBtn").click();
+    if(kqMode){document.body.classList.add("party-host","kq-host");return;}   /* Key Quest has its own lobby (keyquest.js) */
     document.body.classList.add("party-host");build();toast("&#127881; You're hosting room "+code+". Friends join with the code · tap HOST to add songs and start.");
     if(withTv)setTimeout(tvCard,1600);}   /* hosting with a TV: how to get it on the TV, right away */
   function tvCard(){var u=eng()&&eng().state().tvUrl;if(!u)return;var d=document.createElement("div");d.id="partyTip";
@@ -10892,7 +10847,7 @@ var PARTYHOST=(function(){
     else h+='<div class="pp-lh">SHOW LENGTH</div><div class="pp-row pp-n">'+[3,5,8,99].map(function(n){return '<button data-a="n" data-i="'+n+'" class="'+(showN===n?'on':'')+'">'+(n===99?'All':n+' songs')+'</button>';}).join("")+'</div>'+
       '<button data-a="start" class="pp-go"'+(s.items.length?'':' disabled')+'>&#9654; START THE SHOW</button><div class="pp-sub">Games are voted by the crowd, with a break between each (everyone can vote to skip it).</div>';
     if(h!==lastHtml){panel.innerHTML=h;lastHtml=h;}}
-  return{start:start,get on(){return on;},get tv(){return tvOn;},tvMode:tvMode,eng:eng,get room(){return typeof roomCode!=="undefined"?roomCode:"";}};
+  return{start:start,get on(){return on;},get tv(){return tvOn;},tvMode:tvMode,eng:eng,unlock:function(){var e=eng();if(e)e.unlock();},get room(){return typeof roomCode!=="undefined"?roomCode:"";}};
 })();window.PARTYHOST=PARTYHOST;
 /* ---- the playlist everyone's building (from the host): on the TV a panel, on phones in the Add a song box ---- */
 var PLV=(function(){var st=null,songs=null;
@@ -12083,8 +12038,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.219"></script>
-<script src="keyquest.js?v=1.82.219"></script>
+<script src="lab.js?v=1.82.220"></script>
+<script src="keyquest.js?v=1.82.220"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>

@@ -84,6 +84,8 @@ var server = http.createServer(function(req, res) {
 var wss = new WebSocket.Server({ server: server, maxPayload: 256 * 1024 });
 
 var MAX_VIEWERS = 200;
+var KQ_MAX = 8;   /* Key Quest: players in a room (the host too; bots don't count) */
+function kqHumans(r) { var n = 0; r.viewers.forEach(function(v) { if (!v.ws.bot) n++; }); return n; }
 /* The stored video message is from when the performer last sent it. A viewer joining now
    should start where the video is now, so move the time on by however long it has been playing. */
 function liveVideo(r) {
@@ -529,7 +531,7 @@ var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.219";
+var VERSION = "1.82.220";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);
@@ -555,6 +557,7 @@ function viewerList(room) {
   var r = rooms[room]; if (!r) return [];
   var out = [];
   r.viewers.forEach(function(v, id) { var o = { id: id, name: v.name, x: v.x, y: v.y, color: v.color, look: v.look || "", dance: v.dance || 0 };
+    if (v.ws && v.ws.bot) o.bot = 1;   /* a bot (Key Quest plays its turns for it) */
     if (v.pose && v.dance >= 4) { o.pose = v.pose; o.combo = v.combo || 0; if (v.fd) o.fd = v.fd; }
     out.push(o); });
   return out;
@@ -593,6 +596,7 @@ function onMessage(ws, raw, isBinary) {
     if (ws.role) return;                       // one role per connection
     var code = genCode();                      // never a client-chosen code: that let anyone take over a live room
     rooms[code] = { key: genId() + genId(), performer: ws, viewers: new Map(), state: {}, video: null, round: null, roundN: 0, totals: {}, performerName: str(msg.name, 24) || "Performer", performerLook: look(msg.look) };
+    if (msg.kq) rooms[code].kq = { pub: !!msg.pub, open: true };   /* a Key Quest room: 8 players at most; public ones show in "Find a game" */
     ws.room = code;
     ws.role = "performer";
     send(ws, { type: "room-created", room: code, key: rooms[code].key, version: VERSION, host: HOSTED, hostName: HOST_NAME });
@@ -613,6 +617,15 @@ function onMessage(ws, raw, isBinary) {
         near.push({ room: code, name: rm.performerName || "Host", n: n });
       } });
     send(ws, { type: "nearby", rooms: near.slice(0, 8) });
+    return;
+  }
+  /* ── Key Quest rooms waiting for players, for "Find a game" (public ones only) ── */
+  if (msg.type === "kq-list") {
+    if (!allow(ws, "kql", 10, 1)) return;
+    var open = [];
+    Object.keys(rooms).forEach(function(code) { var rm = rooms[code]; if (!rm.performer || !rm.kq || !rm.kq.pub || !rm.kq.open) return;
+      var n = kqHumans(rm); if (n < KQ_MAX) open.push({ room: code, name: rm.performerName || "Host", n: n, max: KQ_MAX }); });
+    send(ws, { type: "kq-list", rooms: open.slice(0, 30) });
     return;
   }
   if (msg.type === "song-req-res") {
@@ -653,6 +666,10 @@ function onMessage(ws, raw, isBinary) {
       return;
     }
     if (r.viewers.size >= MAX_VIEWERS) { send(ws, { type: "error", msg: "Room is full" }); return; }
+    if (r.kq && !ws.bot && !(msg.hostKey && str(msg.hostKey, 40) === r.key)) {
+      if (!r.kq.open) { send(ws, { type: "error", msg: "That Key Quest has already started" }); return; }
+      if (kqHumans(r) >= KQ_MAX) { send(ws, { type: "error", msg: "That Key Quest is full (" + KQ_MAX + " players)" }); return; }
+    }
     var id = genId();
     ws.room = roomCode;
     ws.role = "viewer";
@@ -693,11 +710,12 @@ function onMessage(ws, raw, isBinary) {
       stage: { list: stageList(r), song: r.songOn ? 1 : 0 },
       band: r.band && r.band.m && r.band.m.length ? r.band : null,
       av: r.av || 0,
-      tvp: r.tvp && Date.now() - r.tvp.at < 8000 ? { p: r.tvp.p, s: r.tvp.s, on: r.tvp.on } : null
+      tvp: r.tvp && Date.now() - r.tvp.at < 8000 ? { p: r.tvp.p, s: r.tvp.s, on: r.tvp.on } : null,
+      kq: r.kq ? { pub: r.kq.pub ? 1 : 0, open: r.kq.open ? 1 : 0, state: r.kqLast || null } : null   /* Key Quest: the board as it stands */
     });
 
     // Notify everyone else
-    broadcast(roomCode, { type: "viewer-join", id: id, name: ws.viewerName, x: startX, y: startY, color: ws.viewerColor, look: ws.viewerLook }, ws);
+    broadcast(roomCode, { type: "viewer-join", id: id, name: ws.viewerName, x: startX, y: startY, color: ws.viewerColor, look: ws.viewerLook, bot: ws.bot ? 1 : undefined }, ws);
 
     // Tell performer viewer count
     if (r.performer) send(r.performer, { type: "viewer-count", count: r.viewers.size });
@@ -773,6 +791,7 @@ function onMessage(ws, raw, isBinary) {
     if (msg.type === "round-start" || msg.type === "round-play" || msg.type === "round-end" || msg.type === "round-vote" || msg.type === "round-bvote") { roundMessage(ws, msg); return; }
     /* fill the room with bots up to this many people (0 = no bots) */
     if (msg.type === "bots") { BOTS.setFill(ws.room, msg.fill); return; }
+    if (msg.type === "kq-open") { var kr = rooms[ws.room]; if (kr.kq) kr.kq.open = !!msg.open; return; }   /* Key Quest: the game started (closed to new players) or back to the lobby */
     if (msg.type === "pbot") { var pr = rooms[ws.room]; if (pr) { pr.pbotOn = !!msg.on; BOTS.perfBot(ws.room, pr.pbotOn && !pr.pPlayer); } return; }
     if (msg.type === "gvote-open") { gvoteOpen(ws.room, msg); return; }
     if (msg.type === "svote-open") { svoteOpen(ws.room, msg); return; }
@@ -954,6 +973,20 @@ function onMessage(ws, raw, isBinary) {
       var kz = kn(msg.z, 0, 200), kvx = kn(msg.vx, -2, 2), kvy = kn(msg.vy, -2, 2), kvz = kn(msg.vz, 0, 200);
       if (ko < 0 || kt < 0 || kx === null || ky === null || kz === null || kvx === null || kvy === null || kvz === null) return;
       broadcast(ws.room, { type: "kick", id: ws.viewerId, o: ko, t: kt, x: kx, y: ky, z: kz, vx: kvx, vy: kvy, vz: kvz }, ws);
+      return;
+    }
+    /* Key Quest: the host player (the host's own phone) runs the board and sends it to everyone; players send their moves
+       (roll, which way, buy or not) to the host. The server just passes them along (and keeps the last board for latecomers) */
+    if (msg.type === "kq") {
+      var qr = rooms[ws.room]; if (!qr.kq || !ws.hostPlayer || !allow(ws, "kq", 40, 12)) return;
+      var st = msg.s; if (!st || typeof st !== "object") return;
+      var js = JSON.stringify(st); if (js.length > 24000) return;
+      qr.kqLast = st; broadcast(ws.room, { type: "kq", s: st }, ws);
+      return;
+    }
+    if (msg.type === "kq-act") {
+      var ar = rooms[ws.room]; if (!ar.kq || !ar.pPlayer || !allow(ws, "kqa", 20, 4)) return;
+      send(ar.pPlayer, { type: "kq-act", from: ws.viewerId, a: str(msg.a, 12), v: intIn(msg.v, -1, 99, 0), t: intIn(msg.t, 0, 99999, 0) });
       return;
     }
     if (msg.type === "pos") {

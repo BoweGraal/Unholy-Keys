@@ -3055,12 +3055,94 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
   /* an Unholy Key: a neon, fluorescent pixel key with a soft glow (Key Quest's prize; the main menu circles them round you).
      x,y: the centre; s: pixel size; col: the neon colour; spin: 0-1 turns it edge-on (it narrows as it spins) */
   var NKEY=[".###.","#...#","#.#.#","#...#",".###.","..#..","..#..","..##.","..#..","..###","..#.."];
-  function neonKey(g,x,y,s,col,spin,glow){var w=NKEY[0].length,h=NKEY.length,sx=spin===undefined?1:Math.cos(spin*Math.PI*2),aw=Math.max(0.18,Math.abs(sx));
-    g.save();g.translate(x,y);g.scale(aw,1);if(sx<0)g.scale(-1,1);
-    g.shadowColor=col;g.shadowBlur=(glow===undefined?1:glow)*s*3;g.fillStyle=col;
-    for(var r=0;r<h;r++)for(var c2=0;c2<w;c2++)if(NKEY[r].charAt(c2)==="#")g.fillRect((c2-w/2)*s,(r-h/2)*s,s,s);
-    g.shadowBlur=0;g.fillStyle="rgba(255,255,255,.75)";g.fillRect((1-w/2)*s,(1-h/2)*s,s,s);g.fillRect((2-w/2)*s,(5-h/2)*s,Math.max(1,s/2),s*2);   /* the fluorescent hot spot */
+  /* drawn as a solid little 3D key, 3 pixels thick, turning round its upright axis: each pixel is a block, drawn back to front,
+     the faces turned away darker, so edge-on it's a thin bar, not a flat card flipping */
+  function shadeHex(c,k){var m=/^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(c);if(!m)return c;var f=function(h){return Math.max(0,Math.min(255,Math.round(parseInt(h,16)*k)));};return "rgb("+f(m[1])+","+f(m[2])+","+f(m[3])+")";}
+  function neonKey(g,x,y,s,col,spin,glow){var w=NKEY[0].length,h=NKEY.length,gl=glow===undefined?1:glow,th=(spin||0)*Math.PI*2,co=Math.cos(th),si=Math.sin(th),T=3;
+    g.save();
+    /* the glow: a soft halo of the key's colour behind it */
+    var R=Math.max(w,h)*s*0.95,hg=g.createRadialGradient(x,y,0,x,y,R);hg.addColorStop(0,col);hg.addColorStop(1,"rgba(0,0,0,0)");
+    g.globalAlpha=0.32*gl;g.fillStyle=hg;g.beginPath();g.arc(x,y,R,0,Math.PI*2);g.fill();g.globalAlpha=1;
+    var blocks=[],r,c2,z;
+    for(r=0;r<h;r++)for(c2=0;c2<w;c2++)if(NKEY[r].charAt(c2)==="#")for(z=0;z<T;z++){var px=c2-(w-1)/2,pz=z-(T-1)/2;blocks.push({X:px*co-pz*si,D:px*si+pz*co,y:r-h/2,face:z===0?1:z===T-1?-1:0});}
+    blocks.sort(function(a2,b2){return b2.D-a2.D;});   /* far first */
+    var bw=Math.max(1,s*Math.max(Math.abs(co),Math.abs(si))*1.05),dark=shadeHex(col,0.45),mid=shadeHex(col,0.75);
+    g.shadowColor=col;g.shadowBlur=gl*s*4;
+    blocks.forEach(function(b){
+      /* the face toward you is the bright neon; the sides and back are darker */
+      var front=(b.face===1&&co>0.15)||(b.face===-1&&co<-0.15);
+      g.fillStyle=front?col:b.face===0?mid:dark;
+      g.fillRect(x+b.X*s-bw/2,y+b.y*s,bw,s);});
+    g.shadowBlur=0;
+    /* the fluorescent core: a near-white line through the face you can see */
+    if(Math.abs(co)>0.35){g.fillStyle="rgba(255,255,255,.75)";
+      for(r=0;r<h;r++)for(c2=0;c2<w;c2++)if(NKEY[r].charAt(c2)==="#"&&(r+c2)%2===0){var X2=(c2-(w-1)/2)*co-(co>0?-1:1)*si;g.fillRect(x+X2*s-Math.max(1,s*0.2),y+(r-h/2)*s+s*0.3,Math.max(1,s*0.4),Math.max(1,s*0.4));}}
     g.restore();}
-  return{neonKey:neonKey,NEON_KEYS:["#3DF2FF","#FF3DA8","#B6FF3D","#FFE83D","#B98CFF","#FF8A3D"],elbows:elbows,BALLSIM:BALLSIM,neonOf:function(L){return NEON?neonCol(L):null;},SWIM:SWIMX,BAND:BANDX,emoteIcon:emoteIcon,EMOTES:["hearts","bigheart","clap","exclaim","confused","happy","excited","wow","omg","surprised"],UI:UI,PX:PX,MOSH:MOSHX,FIG:FIG,CTF:CTF,face8:face8,get neon(){return !!NEON;},setForce:function(f){FORCE=f||null;},get forcing(){return !!FORCE;},SKI:SK,PIPE:PP,KEEPY:{TYPES:KTYPES,make:keepyMake,advance:keepyAdvance,hit:keepyHit,draw:function(g,objs,P,sc,now){objs.forEach(function(o){withAdj("prop:"+o.type,g,function(){keepyDraw(g,[o],P,sc,now);});});}},rink:function(g,G0,now,k,ice){return withAdj(ice?"prop:ice":"prop:rink",g,function(){return rink(g,G0,now,k,ice);});},rinkGeom:rinkGeom,walkStep:walkStep,walkPose:walkPose,footShadow:footShadow,keyPad:keyPad,keyPadSpot:keyPadSpot,VERSION:"1.82.219",REACTS:REACTS,REACT_MS:REACT_MS,reactPose:reactPose,reactFx:reactFx,envPose:envPose,envFx:envFx,waterY:waterY,crowdPose:crowdPose,follower:follower,primeFx:primeFx,jumboFrame:jumboFrame,crowdFx:crowdFx,crowdLift:crowdLift,CROWD_MS:CROWD_MS,CROWD_KINDS:CROWD_KINDS,fxBack:fxBack,fxFront:fxFront,FX_DEFAULT:FX_DEFAULT,DANCES:DANCES,dance:dance,danceMove:danceMove,base:danceBase,DTWEAK:DTWEAK,maker:maker,drawChar:drawChar,wormPose:function(ph){return wPose(ph,0,0);},joints:joints,LIMB:LIMB,pixText:pixText,nameTag:nameTag,botIcon:botIcon,scene:scene,sceneP:sceneP,keyboard:function(g,x,y,p,l,c){return withAdj("prop:keyboard",g,function(){var r=PAINT.holes("keyboard",g,x,y,p,function(gg){return keyboard(PAINT.replaced("keyboard")?PAINT.dummy():gg,x,y,p,l,c);});PAINT.at(g,"keyboard",x,y,p);return r;});},micStand:function(g,x,y,p){return withAdj("prop:mic",g,function(){var r=PAINT.holes("mic",g,x,y,p,function(gg){return micStand(PAINT.replaced("mic")?PAINT.dummy():gg,x,y,p);});PAINT.at(g,"mic",x,y,p);return r;});},reloadAdj:adjLoad,paint:PAINT,isolate:function(p){ISO=p||null;},hideChars:function(b){HIDECHAR=!!b;},noAdj:function(b){NOADJ=!!b;},withAdj:withAdj,
+  /* KEY QUEST song parts: which minute of a song each minigame plays, and the chart cut down to it (the practice zone and the
+     host engine both use these). kqSlice(chart,{seg:[0..1,0..1]} or {len,lens,part}) -> chart shifted to the part, with k.a/k.b set */
+  var KQ=(function(){
+  function kqSlice(c,k){
+    var dur=c.dur||((c.steps&&c.steps.length?c.steps[c.steps.length-1][0]:60000)+2000),per=60000/(c.bpm||120);
+    function snap(t){if(c.beats&&c.beats.length){var best=c.beats[0];c.beats.forEach(function(b){if(Math.abs(b-t)<Math.abs(best-t))best=b;});return Math.round(best);}return Math.round(Math.round(t/per)*per);}
+    var a,b;
+    if(k.len){var w=kqWindows(c,dur,per,k.lens||k.len)[k.part||0];a=w[0];b=w[1];}   /* the part of the song that suits this game's length, round the big moment */
+    else{a=k.seg[0]<=0?0:snap(dur*k.seg[0]);b=k.seg[1]>=1?dur:snap(dur*k.seg[1]);}
+    k.a=a;k.b=b;k.dur=dur;
+    var o={};for(var key in c)o[key]=c[key];
+    function sh(arr){return arr.filter(function(q){var t=Array.isArray(q)?q[0]:q;return t>=a&&t<b;}).map(function(q){if(Array.isArray(q)){var z=q.slice();z[0]-=a;if(q.length>1&&typeof q[1]==="number"&&q.length===2&&Array.isArray(c.peaks)&&c.peaks.indexOf(q)>=0)z[1]-=a;return z;}return q-a;});}
+    if(c.steps)o.steps=sh(c.steps);if(c.beats)o.beats=sh(c.beats);
+    if(c.peaks)o.peaks=c.peaks.map(function(p){return[Math.max(a,p[0])-a,Math.min(b,p[1])-a];}).filter(function(p){return p[1]>p[0]+500;});
+    if(typeof c.drop==="number")o.drop=c.drop>=a&&c.drop<b?c.drop-a:null;
+    if(c.sections){var sec=[],prev=null;c.sections.forEach(function(x){if(x[0]<=a)prev=x;else if(x[0]<b)sec.push([x[0]-a,x[1]]);});if(prev)sec.unshift([0,prev[1]]);o.sections=sec;}   /* [ms, part] */
+    if(c.keys)o.keys=(function(){var ks=[],pk=null;c.keys.forEach(function(x){if(x[0]<=a)pk=x;else if(x[0]<b)ks.push([x[0]-a,x[1],x[2]]);});if(pk)ks.unshift([0,pk[1],pk[2]]);return ks;})();
+    o.dur=b-a;o.seed=(c.seed||1)+a;return o;}
+  /* Two windows of a song for two minigames, each sized to its game (len ms), placed round the song's big moments:
+     the drop first, then the longest loud parts. A window starts on a phrase (4 bars from the first beat) a little before the
+     big moment, so the build-up leads into it, and ends on a phrase. Near the start or the end of the song it stretches to the
+     real start or the real ending, so the song begins or finishes the way it was written. The two windows never overlap. */
+  function kqWindows(c,dur,per,lens){
+    lens=Array.isArray(lens)?lens:[lens,lens];
+    var bar=per*4,ph=bar*4,b0=c.beats&&c.beats.length?c.beats[0]:0,anch=[];
+    if(c.drop>0)anch.push(c.drop);
+    (c.peaks||[]).slice().sort(function(x,y){return (y[1]-y[0])-(x[1]-x[0]);}).forEach(function(p){if(anch.every(function(t){return Math.abs(t-p[0])>ph;}))anch.push(p[0]);});
+    function win(len,at){var L=Math.min(dur,Math.max(ph*0.5,Math.round(len/bar)*bar)),st=at-L*0.35;
+      st=b0+Math.floor((st-b0)/ph)*ph;st=Math.max(0,Math.min(dur-L,st));if(st<ph)st=0;
+      var en=Math.min(dur,st+L);if(dur-en<ph)en=dur;return[Math.round(st),Math.round(en)];}
+    function clash(w,o){return o&&w[0]<o[1]&&o[0]<w[1];}
+    /* best of all: start right on a chorus and run into the song's big moment. Every chorus start (or finale, or solo) is a
+       candidate, scored by whether its minute holds the drop, how much of it is loud, and choruses over solos */
+    var cands=[];
+    (c.sections||[]).forEach(function(x,i){var lb=x[1];if(lb!=="chorus"&&lb!=="finale"&&lb!=="solo")return;if(i>0&&c.sections[i-1][1]===lb)return;
+      [0,1].forEach(function(gi){var L=Math.min(dur,Math.round(lens[gi]/bar)*bar),st=x[0];if(st<ph)st=0;var en=Math.min(dur,st+L);if(dur-en<ph)en=dur;if(en-st<L*0.6)st=Math.max(0,en-L);
+        var sc=lb==="solo"?0:2;if(c.drop>0&&c.drop>=st&&c.drop<en)sc+=4;
+        (c.peaks||[]).forEach(function(p){sc+=Math.max(0,Math.min(en,p[1])-Math.max(st,p[0]))/10000;});
+        cands.push({g:gi,w:[Math.round(st),Math.round(en)],sc:sc});});});
+    if(cands.length){
+      var c0=cands.filter(function(q){return q.g===0;}).sort(function(x,y){return y.sc-x.sc;})[0];
+      var c1=cands.filter(function(q){return q.g===1&&!clash(q.w,c0.w);}).sort(function(x,y){return y.sc-x.sc;})[0];
+      if(c1)return[c0.w,c1.w];
+      var w1b=null;for(var ai=0;ai<anch.length&&!w1b;ai++){var tb=win(lens[1],anch[ai]);if(!clash(tb,c0.w))w1b=tb;}
+      if(w1b)return[c0.w,w1b];
+      var bf=c0.w[0],af=dur-c0.w[1];
+      if(Math.max(bf,af)>=bar*2){if(af>=bf){var L4=Math.min(af,Math.round(lens[1]/bar)*bar);return[c0.w,[c0.w[1],dur-c0.w[1]-L4<ph?dur:c0.w[1]+L4]];}
+        var L5=Math.min(bf,Math.round(lens[1]/bar)*bar);return[c0.w,[c0.w[0]-L5<ph?0:c0.w[0]-L5,c0.w[0]]];}
+      return[c0.w,c0.w.slice()];
+    }
+    var w0=win(lens[0],anch.length?anch[0]:dur*0.45),w1=null;
+    for(var i=1;i<anch.length&&!w1;i++){var t=win(lens[1],anch[i]);if(!clash(t,w0))w1=t;}
+    if(!w1){   /* no other big moment clear of the first window: the bigger stretch of song left over */
+      var before=w0[0],after=dur-w0[1];
+      if(after>=before){var st2=w0[1],L2=Math.min(after,Math.round(lens[1]/bar)*bar);w1=[st2,dur-st2-L2<ph?dur:st2+L2];}
+      else{var L3=Math.min(before,Math.round(lens[1]/bar)*bar),e3=w0[0];w1=[e3-L3<ph?0:e3-L3,e3];}
+      if(w1[1]-w1[0]<bar*2)w1=w0.slice();   /* a very short song: both games get the same part */
+    }
+    return[w0,w1];}
+  /* a second part much shorter than its game (a short song with little left over): the whole song if it's short, else the first part again */
+  var kqWinRaw=kqWindows;kqWindows=function(c,dur,per,lens){var w=kqWinRaw(c,dur,per,lens),L1=Array.isArray(lens)?lens[1]:lens;
+    if(w[1][1]-w[1][0]<L1*0.5)w[1]=dur<=L1*1.5?[0,dur]:w[0].slice();return w;};
+
+  return{slice:kqSlice,windows:function(c,dur,per,lens){return kqWindows(c,dur,per,lens);}};
+  })();
+  return{KQ:KQ,neonKey:neonKey,NEON_KEYS:["#3DF2FF","#FF3DA8","#B6FF3D","#FFE83D","#B98CFF","#FF8A3D"],elbows:elbows,BALLSIM:BALLSIM,neonOf:function(L){return NEON?neonCol(L):null;},SWIM:SWIMX,BAND:BANDX,emoteIcon:emoteIcon,EMOTES:["hearts","bigheart","clap","exclaim","confused","happy","excited","wow","omg","surprised"],UI:UI,PX:PX,MOSH:MOSHX,FIG:FIG,CTF:CTF,face8:face8,get neon(){return !!NEON;},setForce:function(f){FORCE=f||null;},get forcing(){return !!FORCE;},SKI:SK,PIPE:PP,KEEPY:{TYPES:KTYPES,make:keepyMake,advance:keepyAdvance,hit:keepyHit,draw:function(g,objs,P,sc,now){objs.forEach(function(o){withAdj("prop:"+o.type,g,function(){keepyDraw(g,[o],P,sc,now);});});}},rink:function(g,G0,now,k,ice){return withAdj(ice?"prop:ice":"prop:rink",g,function(){return rink(g,G0,now,k,ice);});},rinkGeom:rinkGeom,walkStep:walkStep,walkPose:walkPose,footShadow:footShadow,keyPad:keyPad,keyPadSpot:keyPadSpot,VERSION:"1.82.220",REACTS:REACTS,REACT_MS:REACT_MS,reactPose:reactPose,reactFx:reactFx,envPose:envPose,envFx:envFx,waterY:waterY,crowdPose:crowdPose,follower:follower,primeFx:primeFx,jumboFrame:jumboFrame,crowdFx:crowdFx,crowdLift:crowdLift,CROWD_MS:CROWD_MS,CROWD_KINDS:CROWD_KINDS,fxBack:fxBack,fxFront:fxFront,FX_DEFAULT:FX_DEFAULT,DANCES:DANCES,dance:dance,danceMove:danceMove,base:danceBase,DTWEAK:DTWEAK,maker:maker,drawChar:drawChar,wormPose:function(ph){return wPose(ph,0,0);},joints:joints,LIMB:LIMB,pixText:pixText,nameTag:nameTag,botIcon:botIcon,scene:scene,sceneP:sceneP,keyboard:function(g,x,y,p,l,c){return withAdj("prop:keyboard",g,function(){var r=PAINT.holes("keyboard",g,x,y,p,function(gg){return keyboard(PAINT.replaced("keyboard")?PAINT.dummy():gg,x,y,p,l,c);});PAINT.at(g,"keyboard",x,y,p);return r;});},micStand:function(g,x,y,p){return withAdj("prop:mic",g,function(){var r=PAINT.holes("mic",g,x,y,p,function(gg){return micStand(PAINT.replaced("mic")?PAINT.dummy():gg,x,y,p);});PAINT.at(g,"mic",x,y,p);return r;});},reloadAdj:adjLoad,paint:PAINT,isolate:function(p){ISO=p||null;},hideChars:function(b){HIDECHAR=!!b;},noAdj:function(b){NOADJ=!!b;},withAdj:withAdj,
     looks:{OPTS:OPTS,KEYS:KEYS,count:count,pack:pack,unpack:unpack,random:random,fromColor:fromColor,topColor:topColor,colOf:colOf,SKIN:SKIN,HAIRCOL:HAIRCOL,CLOTH:CLOTH},shade:shade};
 })();
