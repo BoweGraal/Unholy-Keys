@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.207 — Note highway: the combo no longer covers the notes
+
+1. The combo count on the note highway (and step / target boards that share it) is small and faint at the top of the board instead of a big number in the middle over the falling notes.
+
 ## v1.82.206 — Ice rink: your spin looks like everyone else's
 
 1. Ice rink spins: while you spin your arms are straight out, the same as the bots and other players (before, yours were tucked in until you were spinning fast, so you didn't match). The leg-out position (sit spin / camel) is unchanged. You still turn by circling the stick.

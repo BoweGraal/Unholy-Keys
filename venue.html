@@ -28,15 +28,15 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.206"></script>
-<script src="tune.js?v=1.82.206"></script>
-<script src="gfx.js?v=1.82.206"></script>
-<script src="art.js?v=1.82.206"></script>
-<script src="qr.js?v=1.82.206"></script>
-<script src="voice.js?v=1.82.206"></script>
-<script src="instruments.js?v=1.82.206"></script>
-<script src="kart.js?v=1.82.206"></script>
-<script src="explain.js?v=1.82.206"></script>
+<script src="px8.js?v=1.82.207"></script>
+<script src="tune.js?v=1.82.207"></script>
+<script src="gfx.js?v=1.82.207"></script>
+<script src="art.js?v=1.82.207"></script>
+<script src="qr.js?v=1.82.207"></script>
+<script src="voice.js?v=1.82.207"></script>
+<script src="instruments.js?v=1.82.207"></script>
+<script src="kart.js?v=1.82.207"></script>
+<script src="explain.js?v=1.82.207"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -4673,9 +4673,9 @@ var GAME=(function(){
     fireBorder(now);
     /* big combo and the PERFECT / GREAT / GOOD / MISS call, behind the notes */
     if(combo>=3){
-      var cp=Math.max(3,Math.round(Math.min(CW/52,span/42)));
-      pixText(String(combo),CW/2,top+span*0.07,cp,"#fff","center",0.9);
-      pixText("COMBO",CW/2,top+span*0.07+cp*8,Math.max(2,Math.round(cp*0.42)),"#B8A8F0","center",0.9);
+      var cp=Math.max(2,Math.round(Math.min(CW/110,span/90)));   /* small and faint up top, so it never hides the notes */
+      pixText(String(combo)+"x",CW/2,top+span*0.03,cp,"#fff","center",0.28);
+      pixText("COMBO",CW/2,top+span*0.03+cp*8,Math.max(1,Math.round(cp*0.5)),"#B8A8F0","center",0.28);
     }
     if(rnd&&!rnd.chart){   /* the performer's song couldn't be charted: say so, rather than leave an empty board */
       var np=Math.max(2,Math.round(Math.min(CW/110,span/70)));
@@ -10644,7 +10644,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.206",SERVER_VERSION="";
+var PAGE_VERSION="1.82.207",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -11963,7 +11963,7 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.206"></script>
+<script src="lab.js?v=1.82.207"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>
