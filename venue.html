@@ -28,15 +28,15 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.205"></script>
-<script src="tune.js?v=1.82.205"></script>
-<script src="gfx.js?v=1.82.205"></script>
-<script src="art.js?v=1.82.205"></script>
-<script src="qr.js?v=1.82.205"></script>
-<script src="voice.js?v=1.82.205"></script>
-<script src="instruments.js?v=1.82.205"></script>
-<script src="kart.js?v=1.82.205"></script>
-<script src="explain.js?v=1.82.205"></script>
+<script src="px8.js?v=1.82.206"></script>
+<script src="tune.js?v=1.82.206"></script>
+<script src="gfx.js?v=1.82.206"></script>
+<script src="art.js?v=1.82.206"></script>
+<script src="qr.js?v=1.82.206"></script>
+<script src="voice.js?v=1.82.206"></script>
+<script src="instruments.js?v=1.82.206"></script>
+<script src="kart.js?v=1.82.206"></script>
+<script src="explain.js?v=1.82.206"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8231,7 +8231,7 @@ var FIG=(function(){
       if(dm.flow&&p<dm.flow.t1+per()*0.5){var u4=Math.max(0,Math.min(1,(p-dm.flow.t0)/(dm.flow.t1-dm.flow.t0))),A4=RMOV[dm.flow.m].p,B4=RMOV[dm.flow.m2].p;if(!(L2&&now-L2.t<per()*0.7))return[0,1,2,3].map(function(i){return A4[i]+(B4[i]-A4[i])*u4;});}
       if(dm.sw){var u3=Math.max(0,Math.min(1,(p-dm.sw.t.t)/dm.sw.t.len)),A3=RMOV[dm.sw.t.m].p,B3=RMOV[dm.sw.t.m2].p;return[0,1,2,3].map(function(i){return A3[i]+(B3[i]-A3[i])*u3;});}   /* flowing into the next move */
       return[1.2,-1.2,0.1,-0.1];}
-    if(k==="spin"){var stp=Math.max(0,spinType(sg));if(mine&&spin.pos||!mine&&(p-sg.t0)>per()*3)return SPOS[stp].p;return spin.vel>3||!mine?[2.9,-2.9,0.1,-0.1]:[1.5,-1.5,0.1,-0.1];}   /* winding up (arms tucked), then the position */
+    if(k==="spin"){var stp=Math.max(0,spinType(sg));if(mine&&spin.pos||!mine&&(p-sg.t0)>per()*3)return SPOS[stp].p;return [2.9,-2.9,0.1,-0.1];}   /* spinning: arms out (the same for you and everyone else), then the position */
     if(k==="build")return[0.9+s1*0.5,-0.9+s1*0.5,Math.max(0,s1)*0.55,-Math.max(0,-s1)*0.55];
     if(k==="finale")return finalDone||!mine?[2.7,-2.7,0.2,-0.2]:[1.4,-1.4,0.05,-0.6];
     return[1.35+s1*0.1,-1.35+s1*0.1,Math.max(0,s1)*0.5,-Math.max(0,-s1)*0.5];}   /* gliding: arms out, a push on each beat */
@@ -10644,7 +10644,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.205",SERVER_VERSION="";
+var PAGE_VERSION="1.82.206",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -11963,7 +11963,7 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.205"></script>
+<script src="lab.js?v=1.82.206"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>

@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.206 — Ice rink: your spin looks like everyone else's
+
+1. Ice rink spins: while you spin your arms are straight out, the same as the bots and other players (before, yours were tucked in until you were spinning fast, so you didn't match). The leg-out position (sit spin / camel) is unchanged. You still turn by circling the stick.
+
 ## v1.82.205 — Bumper boats: knockout bonus for pushing someone off; re-lands v1.82.202–204
 
 1. Bumper boats: if someone goes over the edge within 5 s of bumping into you — your ram **or their bump bouncing them off you** — it's your knockout: **+300**, a "💥 YOU KNOCKED OUT …!" banner, and a 🛟 save (up to 2). Before, you only got it if you were the one driving into them and they went over within 3 s.
