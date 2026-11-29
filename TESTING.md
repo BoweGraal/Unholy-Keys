@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.204 — The Big Sweep: the candy bar and coffee grinder are labelled
+
+1. A red sign over the **candy bar** ("CANDY BAR · FILL TO $1.00 · +$100"): it's the column of candy bins on the right side of the SNACKS aisle, facing aisle 3. A sign over the **coffee grinder** ("COFFEE GRINDER · HOLD GRAB · +$100") on the coffee aisle. Each sign turns green with "✓ DONE" once you've earned it.
+2. Fix: if a song is too short for any scramble, the scramble card no longer stays up over the sweep.
+
 ## v1.82.203 — The Big Sweep: ends with the song; a tally table at the finale
 
 1. **The sweep now finishes with the song** instead of leaving everyone stuck while it plays on. Scrambles keep coming as long as there's room; the sweep is timed so everyone's clock runs out right at the end of the song (the leader starts first, the rest 10 s behind for each word fewer, as before).

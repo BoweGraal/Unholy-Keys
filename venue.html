@@ -28,15 +28,15 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.203"></script>
-<script src="tune.js?v=1.82.203"></script>
-<script src="gfx.js?v=1.82.203"></script>
-<script src="art.js?v=1.82.203"></script>
-<script src="qr.js?v=1.82.203"></script>
-<script src="voice.js?v=1.82.203"></script>
-<script src="instruments.js?v=1.82.203"></script>
-<script src="kart.js?v=1.82.203"></script>
-<script src="explain.js?v=1.82.203"></script>
+<script src="px8.js?v=1.82.204"></script>
+<script src="tune.js?v=1.82.204"></script>
+<script src="gfx.js?v=1.82.204"></script>
+<script src="art.js?v=1.82.204"></script>
+<script src="qr.js?v=1.82.204"></script>
+<script src="voice.js?v=1.82.204"></script>
+<script src="instruments.js?v=1.82.204"></script>
+<script src="kart.js?v=1.82.204"></script>
+<script src="explain.js?v=1.82.204"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -6207,7 +6207,7 @@ var SWEEP=(function(){
   var last=null;
   function tick(){
     if(!on)return;var now=performance.now(),dt=Math.min(0.05,(now-(lastT||now))/1000);lastT=now;var m=me();if(!m)return;
-    var ph=phase();if(ph.quiz){quizTick(ph,now);return;}if(quiz&&quiz.n){for(var qk=0;qk<quiz.n;qk++)settle(qk);quizUI(ph);}
+    var ph=phase();if(ph.quiz){quizTick(ph,now);return;}if(quiz){for(var qk=0;qk<quiz.n;qk++)settle(qk);quizUI(ph);}
     var tme=$("swpTime");
     if(ph.wait){var mw=me();if(mw&&qPin&&(mw.x!==qPin[0]||mw.y!==qPin[1]))setMe(qPin[0],qPin[1]);if(tme){tme.textContent="GO IN "+Math.ceil(ph.waitLeft/1000);tme.classList.remove("low");}
       if(!waitShown){waitShown=true;banner("⏱ BONUS TIME GOES FIRST");pop("WAIT AT THE START · YOU GO IN "+Math.ceil(ph.waitLeft/1000)+" s","#ffd24a",m.x,m.y,1);}if(LBOTS())botTick(dt,now);hud();return;}
@@ -6371,6 +6371,12 @@ var SWEEP=(function(){
     var gx2=U[3].x1*W,gy2=GRIND.y*H;g.fillStyle="#1a1426";g.fillRect(Math.round(gx2-s*7),Math.round(gy2-s*7),s*8,s*12);g.fillStyle="#d03a3a";g.fillRect(Math.round(gx2-s*6),Math.round(gy2-s*6),s*6,s*10);g.fillStyle="#dfe8f5";ART.PX.oval(g,gx2-s*3,gy2-s,s*2.2,s*2.2,0);g.fillStyle="#3a3a3a";g.fillRect(Math.round(gx2-s*3.5),Math.round(gy2+s*2),s,s*2);
     var cx2=U[2].x1*W,cy2=CANDY.y*H,cc=["#ff6ac1","#9fd8ff","#ffb02e","#9cff4a","#ffffff","#e0302a"];for(var ci=0;ci<6;ci++){g.fillStyle="#cfd6e4";g.fillRect(Math.round(cx2-s*6),Math.round(cy2-s*12+ci*s*4),s*6,s*4);g.fillStyle=cc[ci];g.fillRect(Math.round(cx2-s*5),Math.round(cy2-s*11+ci*s*4),s*4,s*2);}
     g.fillStyle="#f4f4f4";g.fillRect(Math.round(cx2-s*6),Math.round(cy2+s*13),s*6,s*4);g.fillStyle="#1a1426";g.fillRect(Math.round(cx2-s*5),Math.round(cy2+s*14),s*4,s*2);
+    /* labels on both bonus stations, so you can find them: a sign with what it is and what it's worth */
+    var tag=function(x,y,t1,t2,done){g.font="900 "+fz(Math.max(7,s*2.6))+"px 'Silkscreen',ui-monospace,monospace";var w1=Math.max(g.measureText(t1).width,g.measureText(t2).width)+s*3,bx=Math.round(x-w1/2),by=Math.round(y);
+      g.fillStyle="rgba(0,0,0,.35)";g.fillRect(bx+2,by+2,Math.round(w1),Math.round(s*8));g.fillStyle=done?"#4a8a4a":"#c8323a";g.fillRect(bx,by,Math.round(w1),Math.round(s*8));g.fillStyle="#fff";g.fillRect(bx,by,Math.round(w1),1);
+      g.textAlign="center";g.fillStyle="#fff";g.fillText(t1,x,by+s*3.4);g.fillStyle="#ffe14a";g.fillText(done?"✓ DONE":t2,x,by+s*6.8);};
+    tag(cx2-s*3,cy2-s*22,"CANDY BAR",(T&&"FILL TO $1.00 · +$100"),candy&&candy.done);
+    tag(gx2-s*3,gy2-s*17,"COFFEE GRINDER","HOLD GRAB · +$100",grind&&grind.done);
     /* the front: checkout lanes (bank your cart here) and the cart corral */
     var kx=CHECK.x0*W,ky=CHECK.y0*H,kw=(CHECK.x1-CHECK.x0)*W,kh=(CHECK.y1-CHECK.y0)*H,pl=0.5+0.5*Math.sin(now/220);
     g.fillStyle="rgba(156,255,74,"+(0.18+0.12*pl).toFixed(2)+")";g.fillRect(Math.round(kx),Math.round(ky),Math.round(kw),Math.round(kh));
@@ -10636,7 +10642,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.203",SERVER_VERSION="";
+var PAGE_VERSION="1.82.204",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -11955,7 +11961,7 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.203"></script>
+<script src="lab.js?v=1.82.204"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>
