@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.196 — The Big Sweep: a 10 s timer on every scramble
+
+1. Each scramble gives you **10 seconds**: a big countdown number in the corner of the card and a bar that runs down (both go red for the last 3 s). Then 2.6 s showing the answer and who got the time, then the next word.
+2. As many 10 s scrambles as fit before the sweep has to start (up to 20); any few seconds left over show "GET READY · THE SWEEP STARTS IN …".
+
 ## v1.82.195 — Free dance: the Carlton; the sprinkler redone
 
 1. New free dance style **Carlton** (under MJ):
