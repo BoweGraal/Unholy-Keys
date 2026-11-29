@@ -1688,20 +1688,6 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
-## v1.82.204 — The Big Sweep: the candy bar and coffee grinder are labelled
-
-1. A red sign over the **candy bar** ("CANDY BAR · FILL TO $1.00 · +$100"): it's the column of candy bins on the right side of the SNACKS aisle, facing aisle 3. A sign over the **coffee grinder** ("COFFEE GRINDER · HOLD GRAB · +$100") on the coffee aisle. Each sign turns green with "✓ DONE" once you've earned it.
-2. Fix: if a song is too short for any scramble, the scramble card no longer stays up over the sweep.
-
-## v1.82.203 — The Big Sweep: ends with the song; a tally table at the finale
-
-1. **The sweep now finishes with the song** instead of leaving everyone stuck while it plays on. Scrambles keep coming as long as there's room; the sweep is timed so everyone's clock runs out right at the end of the song (the leader starts first, the rest 10 s behind for each word fewer, as before).
-2. **The finale has a table**: one row per player with GROCERIES, COFFEE, CANDY, BONUS (the inflatable) and TOTAL. Groceries count up, then each bonus fills in, the totals count up, and the winner's row lights up gold ("1ST"). The line-up with the host and the jumping winner is above it.
-
-## v1.82.202 — The left stick is back in fishing (and every game after a Big Sweep)
-
-1. Bug: after a Big Sweep round, the scramble's "hide the stick" stayed on, so the next game (fishing, etc.) had no left stick. The sweep now clears it when it ends, and it only ever applies inside the sweep. Fishing has its left stick again (nudge the bobber, fight the fish).
-
 ## v1.82.201 — The Big Sweep: next word as soon as someone gets it; 200+ words
 
 1. A scramble ends the moment someone gets it right: the answer and who got the +10 s show for 2.6 s, then the next word comes. If nobody gets it in 10 s, the answer shows and the next word comes. Words keep coming while there's room in the song for the sweep plus all the time won so far, then "GET READY" for 3 s and the sweep. (The card just says SCRAMBLE 1, 2, 3… since the count depends on how fast people are.)
