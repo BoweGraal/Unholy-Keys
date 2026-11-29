@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.222 — Main menu keys orbit on a tipped ring
+
+1. The keys circle your character on a ring tipped on its side: up high on the right, down low on the left. They sweep behind you on the way up and cross in front of you on the way down, diagonally across your body.
+
 ## v1.82.221 — Neon keys in 8-bit
 
 1. Main menu and the Key Quest board: the keys are hard pixels now (no blur, no soft halo). The glow is two faint blocky rings of the key's colour; the face has a bright pixel line like a neon tube; they still turn in 3D (darker sides, a thin bar edge-on).
