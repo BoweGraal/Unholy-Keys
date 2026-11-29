@@ -28,15 +28,15 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.217"></script>
-<script src="tune.js?v=1.82.217"></script>
-<script src="gfx.js?v=1.82.217"></script>
-<script src="art.js?v=1.82.217"></script>
-<script src="qr.js?v=1.82.217"></script>
-<script src="voice.js?v=1.82.217"></script>
-<script src="instruments.js?v=1.82.217"></script>
-<script src="kart.js?v=1.82.217"></script>
-<script src="explain.js?v=1.82.217"></script>
+<script src="px8.js?v=1.82.218"></script>
+<script src="tune.js?v=1.82.218"></script>
+<script src="gfx.js?v=1.82.218"></script>
+<script src="art.js?v=1.82.218"></script>
+<script src="qr.js?v=1.82.218"></script>
+<script src="voice.js?v=1.82.218"></script>
+<script src="instruments.js?v=1.82.218"></script>
+<script src="kart.js?v=1.82.218"></script>
+<script src="explain.js?v=1.82.218"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -10072,7 +10072,8 @@ var PRACTICE=(function(){
     if(c.steps)o.steps=sh(c.steps);if(c.beats)o.beats=sh(c.beats);
     if(c.peaks)o.peaks=c.peaks.map(function(p){return[Math.max(a,p[0])-a,Math.min(b,p[1])-a];}).filter(function(p){return p[1]>p[0]+500;});
     if(typeof c.drop==="number")o.drop=c.drop>=a&&c.drop<b?c.drop-a:null;
-    if(c.sections)o.sections=c.sections.map(function(x){var y={};for(var kk in x)y[kk]=x[kk];if(typeof y.t==="number")y.t=Math.max(0,y.t-a);if(typeof y.start==="number")y.start=Math.max(0,y.start-a);if(typeof y.end==="number")y.end=Math.min(b,y.end)-a;return y;}).filter(function(x){return (x.end===undefined||x.end>0);});
+    if(c.sections){var sec=[],prev=null;c.sections.forEach(function(x){if(x[0]<=a)prev=x;else if(x[0]<b)sec.push([x[0]-a,x[1]]);});if(prev)sec.unshift([0,prev[1]]);o.sections=sec;}   /* [ms, part] */
+    if(c.keys)o.keys=(function(){var ks=[],pk=null;c.keys.forEach(function(x){if(x[0]<=a)pk=x;else if(x[0]<b)ks.push([x[0]-a,x[1],x[2]]);});if(pk)ks.unshift([0,pk[1],pk[2]]);return ks;})();
     o.dur=b-a;o.seed=(c.seed||1)+a;return o;}
   /* Two windows of a song for two minigames, each sized to its game (len ms), placed round the song's big moments:
      the drop first, then the longest loud parts. A window starts on a phrase (4 bars from the first beat) a little before the
@@ -10087,6 +10088,25 @@ var PRACTICE=(function(){
       st=b0+Math.floor((st-b0)/ph)*ph;st=Math.max(0,Math.min(dur-L,st));if(st<ph)st=0;
       var en=Math.min(dur,st+L);if(dur-en<ph)en=dur;return[Math.round(st),Math.round(en)];}
     function clash(w,o){return o&&w[0]<o[1]&&o[0]<w[1];}
+    /* best of all: start right on a chorus and run into the song's big moment. Every chorus start (or finale, or solo) is a
+       candidate, scored by whether its minute holds the drop, how much of it is loud, and choruses over solos */
+    var cands=[];
+    (c.sections||[]).forEach(function(x,i){var lb=x[1];if(lb!=="chorus"&&lb!=="finale"&&lb!=="solo")return;if(i>0&&c.sections[i-1][1]===lb)return;
+      [0,1].forEach(function(gi){var L=Math.min(dur,Math.round(lens[gi]/bar)*bar),st=x[0];if(st<ph)st=0;var en=Math.min(dur,st+L);if(dur-en<ph)en=dur;if(en-st<L*0.6)st=Math.max(0,en-L);
+        var sc=lb==="solo"?0:2;if(c.drop>0&&c.drop>=st&&c.drop<en)sc+=4;
+        (c.peaks||[]).forEach(function(p){sc+=Math.max(0,Math.min(en,p[1])-Math.max(st,p[0]))/10000;});
+        cands.push({g:gi,w:[Math.round(st),Math.round(en)],sc:sc});});});
+    if(cands.length){
+      var c0=cands.filter(function(q){return q.g===0;}).sort(function(x,y){return y.sc-x.sc;})[0];
+      var c1=cands.filter(function(q){return q.g===1&&!clash(q.w,c0.w);}).sort(function(x,y){return y.sc-x.sc;})[0];
+      if(c1)return[c0.w,c1.w];
+      var w1b=null;for(var ai=0;ai<anch.length&&!w1b;ai++){var tb=win(lens[1],anch[ai]);if(!clash(tb,c0.w))w1b=tb;}
+      if(w1b)return[c0.w,w1b];
+      var bf=c0.w[0],af=dur-c0.w[1];
+      if(Math.max(bf,af)>=bar*2){if(af>=bf){var L4=Math.min(af,Math.round(lens[1]/bar)*bar);return[c0.w,[c0.w[1],dur-c0.w[1]-L4<ph?dur:c0.w[1]+L4]];}
+        var L5=Math.min(bf,Math.round(lens[1]/bar)*bar);return[c0.w,[c0.w[0]-L5<ph?0:c0.w[0]-L5,c0.w[0]]];}
+      return[c0.w,c0.w.slice()];
+    }
     var w0=win(lens[0],anch.length?anch[0]:dur*0.45),w1=null;
     for(var i=1;i<anch.length&&!w1;i++){var t=win(lens[1],anch[i]);if(!clash(t,w0))w1=t;}
     if(!w1){   /* no other big moment clear of the first window: the bigger stretch of song left over */
@@ -10096,6 +10116,9 @@ var PRACTICE=(function(){
       if(w1[1]-w1[0]<bar*2)w1=w0.slice();   /* a very short song: both games get the same part */
     }
     return[w0,w1];}
+  /* a second part much shorter than its game (a short song with little left over): the whole song if it's short, else the first part again */
+  var kqWinRaw=kqWindows;kqWindows=function(c,dur,per,lens){var w=kqWinRaw(c,dur,per,lens),L1=Array.isArray(lens)?lens[1]:lens;
+    if(w[1][1]-w[1][0]<L1*0.5)w[1]=dur<=L1*1.5?[0,dur]:w[0].slice();return w;};
   window.ukKQWindows=kqWindows;
   function kqBack(ranking){if(!KQP)return;var cb=KQP.done;KQP=null;if(cb)setTimeout(function(){cb(ranking);},3500);}   /* the results show a moment, then back to the board */
   function kqLoad(t){
@@ -10734,7 +10757,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.217",SERVER_VERSION="";
+var PAGE_VERSION="1.82.218",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -12057,8 +12080,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.217"></script>
-<script src="keyquest.js?v=1.82.217"></script>
+<script src="lab.js?v=1.82.218"></script>
+<script src="keyquest.js?v=1.82.218"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>
