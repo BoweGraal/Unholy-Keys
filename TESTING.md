@@ -1688,6 +1688,16 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.215 — Key Quest (party board game, practice first) + neon keys on the main menu
+
+1. Main menu: five neon Unholy Keys circle your character, passing behind and in front of you.
+2. Practice → 🗝 Party → Key Quest → "Set up Key Quest". Pick songs for the playlist (tap to tick), and "2 per song" (half a song per minigame) or "Full songs". START.
+3. The board: a loop of 24 spaces with two short cuts across corners (you pick Main road or Short cut at the fork). Blue +3♪, red -3♪, gold ★ +6♪, purple ? is a gamble.
+4. Everyone (you + 3 practice dancers) takes 2 turns, then a minigame. Tap ROLL; the die tumbles and you hop space by space.
+5. The glowing neon key sits over one space. Land on it or pass it with 20♪ and you're asked to buy it (bots always do); it then jumps somewhere new. Your keys show over your head and in the top bar.
+6. Minigame roulette picks the game (The Big Sweep and Free dance only when it's full songs). Places pay 10/6/4/2♪; the winner gets a bonus roll before the next two turns.
+7. After the last minigame everyone gets two last turns, then the winner (most keys, notes break a tie) and Play again / Exit. X leaves at any time.
+
 ## v1.82.214 — 8-way test hair from Assets/Hair
 
 1. Open the character editor and pick Hair → "Test hair 8-way" (the last one). It's the touched-up Short strip from Assets/Hair (869_Sem_Titulo_20261129154001.png).
