@@ -10063,66 +10063,8 @@ var PRACTICE=(function(){
   function stopSong(){document.body.classList.remove("pr-count");if(src){try{src.onended=null;src.stop();}catch(e){}src=null;}YTS.stop();clearInterval(scoreT);clearTimeout(startT);clearTimeout(voteT);clearTimeout(spotT);bTimers.forEach(clearTimeout);bTimers=[];}
   /* ---------- Key Quest (keyquest.js) runs its minigames through practice: a game, a song, maybe half of it ---------- */
   var KQP=null;
-  function kqSlice(c,k){
-    var dur=c.dur||((c.steps&&c.steps.length?c.steps[c.steps.length-1][0]:60000)+2000),per=60000/(c.bpm||120);
-    function snap(t){if(c.beats&&c.beats.length){var best=c.beats[0];c.beats.forEach(function(b){if(Math.abs(b-t)<Math.abs(best-t))best=b;});return Math.round(best);}return Math.round(Math.round(t/per)*per);}
-    var a,b;
-    if(k.len){var w=kqWindows(c,dur,per,k.lens||k.len)[k.part||0];a=w[0];b=w[1];}   /* the part of the song that suits this game's length, round the big moment */
-    else{a=k.seg[0]<=0?0:snap(dur*k.seg[0]);b=k.seg[1]>=1?dur:snap(dur*k.seg[1]);}
-    k.a=a;k.b=b;k.dur=dur;
-    var o={};for(var key in c)o[key]=c[key];
-    function sh(arr){return arr.filter(function(q){var t=Array.isArray(q)?q[0]:q;return t>=a&&t<b;}).map(function(q){if(Array.isArray(q)){var z=q.slice();z[0]-=a;if(q.length>1&&typeof q[1]==="number"&&q.length===2&&Array.isArray(c.peaks)&&c.peaks.indexOf(q)>=0)z[1]-=a;return z;}return q-a;});}
-    if(c.steps)o.steps=sh(c.steps);if(c.beats)o.beats=sh(c.beats);
-    if(c.peaks)o.peaks=c.peaks.map(function(p){return[Math.max(a,p[0])-a,Math.min(b,p[1])-a];}).filter(function(p){return p[1]>p[0]+500;});
-    if(typeof c.drop==="number")o.drop=c.drop>=a&&c.drop<b?c.drop-a:null;
-    if(c.sections){var sec=[],prev=null;c.sections.forEach(function(x){if(x[0]<=a)prev=x;else if(x[0]<b)sec.push([x[0]-a,x[1]]);});if(prev)sec.unshift([0,prev[1]]);o.sections=sec;}   /* [ms, part] */
-    if(c.keys)o.keys=(function(){var ks=[],pk=null;c.keys.forEach(function(x){if(x[0]<=a)pk=x;else if(x[0]<b)ks.push([x[0]-a,x[1],x[2]]);});if(pk)ks.unshift([0,pk[1],pk[2]]);return ks;})();
-    o.dur=b-a;o.seed=(c.seed||1)+a;return o;}
-  /* Two windows of a song for two minigames, each sized to its game (len ms), placed round the song's big moments:
-     the drop first, then the longest loud parts. A window starts on a phrase (4 bars from the first beat) a little before the
-     big moment, so the build-up leads into it, and ends on a phrase. Near the start or the end of the song it stretches to the
-     real start or the real ending, so the song begins or finishes the way it was written. The two windows never overlap. */
-  function kqWindows(c,dur,per,lens){
-    lens=Array.isArray(lens)?lens:[lens,lens];
-    var bar=per*4,ph=bar*4,b0=c.beats&&c.beats.length?c.beats[0]:0,anch=[];
-    if(c.drop>0)anch.push(c.drop);
-    (c.peaks||[]).slice().sort(function(x,y){return (y[1]-y[0])-(x[1]-x[0]);}).forEach(function(p){if(anch.every(function(t){return Math.abs(t-p[0])>ph;}))anch.push(p[0]);});
-    function win(len,at){var L=Math.min(dur,Math.max(ph*0.5,Math.round(len/bar)*bar)),st=at-L*0.35;
-      st=b0+Math.floor((st-b0)/ph)*ph;st=Math.max(0,Math.min(dur-L,st));if(st<ph)st=0;
-      var en=Math.min(dur,st+L);if(dur-en<ph)en=dur;return[Math.round(st),Math.round(en)];}
-    function clash(w,o){return o&&w[0]<o[1]&&o[0]<w[1];}
-    /* best of all: start right on a chorus and run into the song's big moment. Every chorus start (or finale, or solo) is a
-       candidate, scored by whether its minute holds the drop, how much of it is loud, and choruses over solos */
-    var cands=[];
-    (c.sections||[]).forEach(function(x,i){var lb=x[1];if(lb!=="chorus"&&lb!=="finale"&&lb!=="solo")return;if(i>0&&c.sections[i-1][1]===lb)return;
-      [0,1].forEach(function(gi){var L=Math.min(dur,Math.round(lens[gi]/bar)*bar),st=x[0];if(st<ph)st=0;var en=Math.min(dur,st+L);if(dur-en<ph)en=dur;if(en-st<L*0.6)st=Math.max(0,en-L);
-        var sc=lb==="solo"?0:2;if(c.drop>0&&c.drop>=st&&c.drop<en)sc+=4;
-        (c.peaks||[]).forEach(function(p){sc+=Math.max(0,Math.min(en,p[1])-Math.max(st,p[0]))/10000;});
-        cands.push({g:gi,w:[Math.round(st),Math.round(en)],sc:sc});});});
-    if(cands.length){
-      var c0=cands.filter(function(q){return q.g===0;}).sort(function(x,y){return y.sc-x.sc;})[0];
-      var c1=cands.filter(function(q){return q.g===1&&!clash(q.w,c0.w);}).sort(function(x,y){return y.sc-x.sc;})[0];
-      if(c1)return[c0.w,c1.w];
-      var w1b=null;for(var ai=0;ai<anch.length&&!w1b;ai++){var tb=win(lens[1],anch[ai]);if(!clash(tb,c0.w))w1b=tb;}
-      if(w1b)return[c0.w,w1b];
-      var bf=c0.w[0],af=dur-c0.w[1];
-      if(Math.max(bf,af)>=bar*2){if(af>=bf){var L4=Math.min(af,Math.round(lens[1]/bar)*bar);return[c0.w,[c0.w[1],dur-c0.w[1]-L4<ph?dur:c0.w[1]+L4]];}
-        var L5=Math.min(bf,Math.round(lens[1]/bar)*bar);return[c0.w,[c0.w[0]-L5<ph?0:c0.w[0]-L5,c0.w[0]]];}
-      return[c0.w,c0.w.slice()];
-    }
-    var w0=win(lens[0],anch.length?anch[0]:dur*0.45),w1=null;
-    for(var i=1;i<anch.length&&!w1;i++){var t=win(lens[1],anch[i]);if(!clash(t,w0))w1=t;}
-    if(!w1){   /* no other big moment clear of the first window: the bigger stretch of song left over */
-      var before=w0[0],after=dur-w0[1];
-      if(after>=before){var st2=w0[1],L2=Math.min(after,Math.round(lens[1]/bar)*bar);w1=[st2,dur-st2-L2<ph?dur:st2+L2];}
-      else{var L3=Math.min(before,Math.round(lens[1]/bar)*bar),e3=w0[0];w1=[e3-L3<ph?0:e3-L3,e3];}
-      if(w1[1]-w1[0]<bar*2)w1=w0.slice();   /* a very short song: both games get the same part */
-    }
-    return[w0,w1];}
-  /* a second part much shorter than its game (a short song with little left over): the whole song if it's short, else the first part again */
-  var kqWinRaw=kqWindows;kqWindows=function(c,dur,per,lens){var w=kqWinRaw(c,dur,per,lens),L1=Array.isArray(lens)?lens[1]:lens;
-    if(w[1][1]-w[1][0]<L1*0.5)w[1]=dur<=L1*1.5?[0,dur]:w[0].slice();return w;};
-  window.ukKQWindows=kqWindows;
+  /* the song parts for Key Quest's minigames live in art.js (ART.KQ), shared with the host engine (index.html) */
+  var kqSlice=ART.KQ.slice,kqWindows=ART.KQ.windows;window.ukKQWindows=kqWindows;
   function kqBack(ranking){if(!KQP)return;var cb=KQP.done;KQP=null;if(cb)setTimeout(function(){cb(ranking);},3500);}   /* the results show a moment, then back to the board */
   function kqLoad(t){
     if(t&&file&&title===songTitleOf(t)&&!ytSel)return Promise.resolve();   /* the same song again: keep it (and its decoded sound) */
