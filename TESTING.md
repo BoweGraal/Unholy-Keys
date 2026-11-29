@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.202 — The left stick is back in fishing (and every game after a Big Sweep)
+
+1. Bug: after a Big Sweep round, the scramble's "hide the stick" stayed on, so the next game (fishing, etc.) had no left stick. The sweep now clears it when it ends, and it only ever applies inside the sweep. Fishing has its left stick again (nudge the bobber, fight the fish).
+
 ## v1.82.201 — The Big Sweep: next word as soon as someone gets it; 200+ words
 
 1. A scramble ends the moment someone gets it right: the answer and who got the +10 s show for 2.6 s, then the next word comes. If nobody gets it in 10 s, the answer shows and the next word comes. Words keep coming while there's room in the song for the sweep plus all the time won so far, then "GET READY" for 3 s and the sweep. (The card just says SCRAMBLE 1, 2, 3… since the count depends on how fast people are.)

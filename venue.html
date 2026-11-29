@@ -28,15 +28,15 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.201"></script>
-<script src="tune.js?v=1.82.201"></script>
-<script src="gfx.js?v=1.82.201"></script>
-<script src="art.js?v=1.82.201"></script>
-<script src="qr.js?v=1.82.201"></script>
-<script src="voice.js?v=1.82.201"></script>
-<script src="instruments.js?v=1.82.201"></script>
-<script src="kart.js?v=1.82.201"></script>
-<script src="explain.js?v=1.82.201"></script>
+<script src="px8.js?v=1.82.202"></script>
+<script src="tune.js?v=1.82.202"></script>
+<script src="gfx.js?v=1.82.202"></script>
+<script src="art.js?v=1.82.202"></script>
+<script src="qr.js?v=1.82.202"></script>
+<script src="voice.js?v=1.82.202"></script>
+<script src="instruments.js?v=1.82.202"></script>
+<script src="kart.js?v=1.82.202"></script>
+<script src="explain.js?v=1.82.202"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -6127,12 +6127,12 @@ var SWEEP=(function(){
       ".sq-kb{pointer-events:auto;padding:6px 4px calc(env(safe-area-inset-bottom) + 8px);background:rgba(21,18,31,.92)}.sq-kb .kr{display:flex;justify-content:center;gap:4px;margin:4px 0}"+
       ".sq-kb button{flex:0 1 9%;max-width:44px;height:46px;border:0;border-radius:6px;background:#3a3550;color:#fff;font:900 17px 'Silkscreen',ui-monospace,monospace;padding:0;touch-action:manipulation}.sq-kb button:active{background:#5b2d8e}.sq-kb button.kw{flex-basis:15%;max-width:70px;background:#5a4a6a}"+
       "#swpQuiz.locked .sq-kb{opacity:.35;pointer-events:none}"+
-      "body.swp-quiz #swpGrab,body.swp-quiz #swpCartBtn,body.swp-quiz #swpCart,body.swp-quiz #swpBonus,body.swp-quiz #dpad{display:none!important}"+
+      "body.swp-quiz.gaming-sweep #swpGrab,body.swp-quiz.gaming-sweep #swpCartBtn,body.swp-quiz.gaming-sweep #swpCart,body.swp-quiz.gaming-sweep #swpBonus,body.swp-quiz.gaming-sweep #dpad{display:none!important}"+
       "#swpTime{position:absolute;right:max(14px,env(safe-area-inset-right));top:calc(env(safe-area-inset-top) + 106px);font:900 clamp(20px,6vw,32px) 'Silkscreen',ui-monospace,monospace;color:#fff;text-shadow:3px 3px 0 #000}#swpTime.low{color:#ff5a5a}body.swp-quiz #swpTime{display:none}";
     document.head.appendChild(st);var tm=document.createElement("div");tm.id="swpTime";$("swpUI").appendChild(tm);}
   function start(){on=true;build();quizDom();t0s=performance.now();qShift=0;qPin=null;waitShown=goShown=false;quizPlan();solveSk=null;typed="";timeUp=false;lastQi=-1;stored=[];finSk=null;myB=null;myInfK=null;score=0;banked=0;carts=0;pops=[];hands=null;botS={};remote={};bag=[];grind={done:false,p:0};candy={done:false,amt:0,tries:0,msgAt:0};face=2;
     setMe(0.4+Math.random()*0.2,0.785);newCart(true);placeInflatables();document.body.classList.add("gaming-sweep");$("swpUI").classList.add("on");hud();banner("🛒 THE BIG SWEEP!");}
-  function stop(){on=false;grabHeld=false;document.body.classList.remove("gaming-sweep");$("swpUI").classList.remove("on");}
+  function stop(){on=false;grabHeld=false;document.body.classList.remove("gaming-sweep");document.body.classList.remove("swp-quiz");var qz=$("swpQuiz");if(qz)qz.classList.remove("on");$("swpUI").classList.remove("on");}   /* and the scramble's "no stick" goes with it, so the next game has its stick */
   /* the buzzer: what's still in your cart counts, and the inflatables' prizes are revealed */
   /* the buzzer: what's still in your cart counts; then the bonuses (coffee, candy, your one inflatable) are added. The finale shows them */
   var myInfK=null,myB=null;
@@ -10628,7 +10628,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.201",SERVER_VERSION="";
+var PAGE_VERSION="1.82.202",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -11947,7 +11947,7 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.201"></script>
+<script src="lab.js?v=1.82.202"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>
