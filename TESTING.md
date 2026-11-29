@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.197 — The Big Sweep: the first scramble shows
+
+1. Before the song starts (the count-in), the card no longer sits blank on "SCRAMBLE 0/9": it says "THE SCRAMBLE · 9 WORDS · FIRST RIGHT GETS +10 s", GET READY and "FIRST WORD IN 3, 2, 1". Then word 1 comes up with its 10 s timer.
+
 ## v1.82.196 — The Big Sweep: a 10 s timer on every scramble
 
 1. Each scramble gives you **10 seconds**: a big countdown number in the corner of the card and a bar that runs down (both go red for the last 3 s). Then 2.6 s showing the answer and who got the time, then the next word.
