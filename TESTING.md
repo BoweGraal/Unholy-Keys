@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.213 — Free dance circle: see the middle while planning, move on your turn, two-step from behind
+
+1. Free dance with the circle, on a phone with NEAR/WIDE on WIDE (the phone default). While the planner is open, the camera zooms onto whoever's in the middle of the circle, in the space above the planner (before it stayed zoomed out and the circle was hidden behind the planner).
+2. Your turn in the middle: push the left stick to the edge and you move around inside the circle (Running man's stick and the worm's wriggle too). You can't leave the circle, and you start back in the centre each turn. Other phones still see you in the centre for now.
+3. Two-step, facing away (back, back-left, back-right): the body slides toward the leg that steps out, matching the front view, instead of sliding the opposite way.
+
 ## v1.82.212 — Dance walk race: you do the dance of the moment too
 
 1. Practice the dance walk race. When the dance changes (Sway, Spin, Shuffle, Wave, Bounce, Box step, Worm), your character switches with the bots. On Worm you're down on the floor wriggling like everyone else, not standing and walking.
