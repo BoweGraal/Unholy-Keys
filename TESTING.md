@@ -1688,6 +1688,45 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.209 — Note highway / target dance / keys: the beat carries the chart again, off-beats are seasoning
+
+1. Practice Target dance or Note highway on Normal. Most notes land on the beat, with half-beat notes adding variety between them. Notes off the grid (syncopated) are rare, about one every couple of bars at most.
+2. Every beat where the song is playing has a note on Normal and up, so the chart doesn't skip the beat to chase off-beats.
+3. Hard adds quarter-beat notes; Expert has the most. Off-grid notes are capped at about 6% (Normal), 10% (Hard) and 14% (Expert) of the notes, never two within 2 beats.
+4. Step dance (the arrow pattern engine) is unchanged.
+
+## v1.82.208 — Every panel game's X always fits on phones
+
+1. Practice on a phone, start Note highway (or any panel game). A red X sits at the right end of the game's header row, next to the speed and level buttons. Tap it: the round ends and you're back on the dance floor.
+2. On phones the BPM label is hidden and a long game title shortens, so the X is never pushed off the screen.
+
+## v1.82.207 — Note highway: the combo no longer covers the notes
+
+1. The combo count on the note highway (and step / target boards that share it) is small and faint at the top of the board instead of a big number in the middle over the falling notes.
+
+## v1.82.206 — Ice rink: your spin looks like everyone else's
+
+1. Ice rink spins: while you spin your arms are straight out, the same as the bots and other players (before, yours were tucked in until you were spinning fast, so you didn't match). The leg-out position (sit spin / camel) is unchanged. You still turn by circling the stick.
+
+## v1.82.205 — Bumper boats: knockout bonus for pushing someone off; re-lands v1.82.202–204
+
+1. Bumper boats: if someone goes over the edge within 5 s of bumping into you — your ram **or their bump bouncing them off you** — it's your knockout: **+300**, a "💥 YOU KNOCKED OUT …!" banner, and a 🛟 save (up to 2). Before, you only got it if you were the one driving into them and they went over within 3 s.
+2. This also puts back v1.82.202–204 (they were reverted on main): the left stick after a Big Sweep, the sweep ending with the song, the finale tally table, and the candy bar / coffee grinder signs.
+
+## v1.82.204 — The Big Sweep: the candy bar and coffee grinder are labelled
+
+1. A red sign over the **candy bar** ("CANDY BAR · FILL TO $1.00 · +$100"): it's the column of candy bins on the right side of the SNACKS aisle, facing aisle 3. A sign over the **coffee grinder** ("COFFEE GRINDER · HOLD GRAB · +$100") on the coffee aisle. Each sign turns green with "✓ DONE" once you've earned it.
+2. Fix: if a song is too short for any scramble, the scramble card no longer stays up over the sweep.
+
+## v1.82.203 — The Big Sweep: ends with the song; a tally table at the finale
+
+1. **The sweep now finishes with the song** instead of leaving everyone stuck while it plays on. Scrambles keep coming as long as there's room; the sweep is timed so everyone's clock runs out right at the end of the song (the leader starts first, the rest 10 s behind for each word fewer, as before).
+2. **The finale has a table**: one row per player with GROCERIES, COFFEE, CANDY, BONUS (the inflatable) and TOTAL. Groceries count up, then each bonus fills in, the totals count up, and the winner's row lights up gold ("1ST"). The line-up with the host and the jumping winner is above it.
+
+## v1.82.202 — The left stick is back in fishing (and every game after a Big Sweep)
+
+1. Bug: after a Big Sweep round, the scramble's "hide the stick" stayed on, so the next game (fishing, etc.) had no left stick. The sweep now clears it when it ends, and it only ever applies inside the sweep. Fishing has its left stick again (nudge the bobber, fight the fish).
+
 ## v1.82.201 — The Big Sweep: next word as soon as someone gets it; 200+ words
 
 1. A scramble ends the moment someone gets it right: the answer and who got the +10 s show for 2.6 s, then the next word comes. If nobody gets it in 10 s, the answer shows and the next word comes. Words keep coming while there's room in the song for the sweep plus all the time won so far, then "GET READY" for 3 s and the sweep. (The card just says SCRAMBLE 1, 2, 3… since the count depends on how fast people are.)
