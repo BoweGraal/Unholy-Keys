@@ -1688,6 +1688,47 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.219 — Key Quest on the main menu
+
+1. Main menu: a new "🗝 Key Quest" button (neon blue, under Join game). Tap it: you land in the practice zone with the Key Quest setup open.
+2. The music show (Join / Host) is unchanged: still several games per song. The 60 s chorus-into-drop parts are Key Quest only.
+
+## v1.82.218 — Key Quest: the minute starts on a chorus and runs into the big moment
+
+1. Key Quest, "2 per song". Each game's 60 s now starts right at the start of a chorus (or the finale), picked so the minute runs into the song's big moment (the drop) and covers as much of the loud part as it can.
+2. The second game of the song takes the next best chorus that doesn't overlap the first; songs the scan finds no chorus in fall back to the big-moment placing from v1.82.216.
+3. Short songs with little left over: the second game gets the whole song instead of a few seconds.
+4. Fix: the song's parts (verse / chorus...) and key changes now line up inside a part of a song (they were garbled when a part didn't start at 0).
+
+## v1.82.217 — Key Quest: every minigame is 60 s
+
+1. Key Quest, "2 per song": every minigame plays 60 s of its song (banner says "about 60 s"), still placed round the song's big moment and phrase-aligned.
+2. The Big Sweep and Free dance keep their own timing and only come up in full-song games.
+
+## v1.82.216 — Key Quest: each minigame gets the best part of the song, sized to the game
+
+1. Key Quest, "2 per song". Each game has a target length (45 s for the dance games, 50-60 s for most, 75 s for Mars Rally). The minigame banner shows "about N s".
+2. The first game of a song is placed round the song's big moment (the drop, or else the longest loud part): it starts on a phrase a little before it, so the build-up leads in, and ends on a phrase.
+3. The second game of the song takes the next big moment that doesn't overlap the first (or the bigger stretch left over).
+4. If a part would start in the first phrase of the song it starts at the real beginning; if it would stop in the last phrase it plays the real ending. Otherwise the music eases in over 0.6 s and fades over the last two beats.
+5. Very short songs: the second game can be shorter than its target.
+
+## v1.82.215 — Key Quest (party board game, practice first) + neon keys on the main menu
+
+1. Main menu: five neon Unholy Keys circle your character, passing behind and in front of you.
+2. Practice → 🗝 Party → Key Quest → "Set up Key Quest". Pick songs for the playlist (tap to tick), and "2 per song" (half a song per minigame) or "Full songs". START.
+3. The board: a loop of 24 spaces with two short cuts across corners (you pick Main road or Short cut at the fork). Blue +3♪, red -3♪, gold ★ +6♪, purple ? is a gamble.
+4. Everyone (you + 3 practice dancers) takes 2 turns, then a minigame. Tap ROLL; the die tumbles and you hop space by space.
+5. The glowing neon key sits over one space. Land on it or pass it with 20♪ and you're asked to buy it (bots always do); it then jumps somewhere new. Your keys show over your head and in the top bar.
+6. Minigame roulette picks the game (The Big Sweep and Free dance only when it's full songs). Places pay 10/6/4/2♪; the winner gets a bonus roll before the next two turns.
+7. After the last minigame everyone gets two last turns, then the winner (most keys, notes break a tie) and Play again / Exit. X leaves at any time.
+
+## v1.82.214 — 8-way test hair from Assets/Hair
+
+1. Open the character editor and pick Hair → "Test hair 8-way" (the last one). It's the touched-up Short strip from Assets/Hair (869_Sem_Titulo_20261129154001.png).
+2. Walk in every direction: each of the 8 facings shows its own drawing from the strip, and it takes your hair colour.
+3. For the next strips: tools/hair_strip.py turns a 160x22 strip (or a 20x22 front view) into the data art.js ships.
+
 ## v1.82.213 — Free dance circle: see the middle while planning, move on your turn, two-step from behind
 
 1. Free dance with the circle, on a phone with NEAR/WIDE on WIDE (the phone default). While the planner is open, the camera zooms onto whoever's in the middle of the circle, in the space above the planner (before it stayed zoomed out and the circle was hidden behind the planner).
