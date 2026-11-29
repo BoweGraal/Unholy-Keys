@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.200 — The Big Sweep: stand still for the scramble; bonus time goes first
+
+1. During the scramble you can't move: everyone stands at the start line (arrow keys / dragging do nothing).
+2. After the scramble, **whoever won the most bonus time goes first**; everyone else waits at the start line, stuck, with "GO IN 20" counting down ("⏱ BONUS TIME GOES FIRST"), and goes ("🛒 GO!") when their turn comes, 10 s behind for every scramble they won fewer. **Everyone finishes at the same moment.** Practice bots wait their turn too.
+
 ## v1.82.199 — The Big Sweep: 90 s for everyone, +10 s per scramble won
 
 1. Everyone's sweep is **90 s**, plus **10 s for each scramble you win** (win 3 → 2:00). Your clock shows your own total.
