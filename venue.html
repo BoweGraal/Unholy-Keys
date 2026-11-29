@@ -28,15 +28,15 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.195"></script>
-<script src="tune.js?v=1.82.195"></script>
-<script src="gfx.js?v=1.82.195"></script>
-<script src="art.js?v=1.82.195"></script>
-<script src="qr.js?v=1.82.195"></script>
-<script src="voice.js?v=1.82.195"></script>
-<script src="instruments.js?v=1.82.195"></script>
-<script src="kart.js?v=1.82.195"></script>
-<script src="explain.js?v=1.82.195"></script>
+<script src="px8.js?v=1.82.196"></script>
+<script src="tune.js?v=1.82.196"></script>
+<script src="gfx.js?v=1.82.196"></script>
+<script src="art.js?v=1.82.196"></script>
+<script src="qr.js?v=1.82.196"></script>
+<script src="voice.js?v=1.82.196"></script>
+<script src="instruments.js?v=1.82.196"></script>
+<script src="kart.js?v=1.82.196"></script>
+<script src="explain.js?v=1.82.196"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -6047,16 +6047,16 @@ var SWEEP=(function(){
      The sweep is at most 90 s; everyone starts with less and earns the rest. As many scrambles as fit before the sweep has to start.
      The words come from the round (same on every phone); a solve is sent with the pose (t 8, cx = when in 25 ms, cy = word × 4 + 1) ---- */
   var WORDS=[["BANANAS","PRODUCE"],["CHEESE","DELI"],["BUTTER","DAIRY"],["YOGURT","DAIRY"],["CEREAL","GROCERY"],["COFFEE","COFFEE"],["TURKEY","MEAT"],["SALAMI","DELI"],["PICKLES","GROCERY"],["MUSTARD","GROCERY"],["KETCHUP","GROCERY"],["CARROTS","PRODUCE"],["POTATOES","PRODUCE"],["NOODLES","GROCERY"],["CRACKERS","SNACKS"],["COOKIES","SNACKS"],["PRETZELS","SNACKS"],["CABBAGE","PRODUCE"],["LETTUCE","PRODUCE"],["TOMATOES","PRODUCE"],["MUFFINS","BAKERY"],["BAGELS","BAKERY"],["WAFFLES","FROZEN"],["PANCAKES","BREAKFAST"],["OATMEAL","BREAKFAST"],["POPCORN","SNACKS"],["SAUSAGE","MEAT"],["CHICKEN","MEAT"],["LEMONS","PRODUCE"],["ORANGES","PRODUCE"],["CHERRIES","PRODUCE"],["PEANUTS","SNACKS"],["HONEY","GROCERY"],["SYRUP","BREAKFAST"],["CELERY","PRODUCE"],["SPINACH","PRODUCE"],["BROCCOLI","PRODUCE"],["GARLIC","PRODUCE"],["VANILLA","BAKING"],["CINNAMON","BAKING"],["NAPKINS","PAPER GOODS"],["DIAPERS","BABY"],["GRANOLA","BREAKFAST"],["AVOCADOS","PRODUCE"],["RAISINS","SNACKS"],["SHRIMP","SEAFOOD"],["LOBSTER","SEAFOOD"],["TORTILLAS","GROCERY"],["SALSA","GROCERY"],["JUICE","DRINKS"],["MILK","DAIRY"],["EGGS","DAIRY"],["BREAD","BAKERY"],["CANDY","SNACKS"],["FLOUR","BAKING"],["SUGAR","BAKING"],["PIZZA","FROZEN"],["ICE CREAM","FROZEN"],["DOG FOOD","PET"],["PEANUT BUTTER","GROCERY"]];
-  var quiz=null,t0s=0,solveSk=null,typed="",timeUp=false;
+  var QA=10000,QR=2600,quiz=null,t0s=0,solveSk=null,typed="",timeUp=false;
   function rnd(seed){var x=Math.sin(seed)*10000;return x-Math.floor(x);}
   var qShift=0;function songP(){var p=typeof ROUND!=="undefined"&&ROUND.pos?ROUND.pos():-1e9;return (p>-1e8&&p<1e8?p:performance.now()-t0s)+qShift;}
   function songL(){var c=typeof ROUND!=="undefined"&&ROUND.chart?ROUND.chart():null;return c&&c.dur>0?c.dur:180000;}
   function scramble(w,seed){var L=w.split(""),best=null;for(var tr=0;tr<6;tr++){var a2=L.slice();for(var i=a2.length-1;i>0;i--){var j=Math.floor(rnd(seed+i*7.1+tr*31)*(i+1)),t=a2[i];a2[i]=a2[j];a2[j]=t;}best=a2.join("");if(best!==w)break;}return best;}
-  function quizPlan(){var L=songL(),Wn=Math.min(90000,Math.max(45000,L-16000)),Q=Math.max(0,L-Wn),n=Q>=12000?Math.max(1,Math.min(14,Math.round(Q/16000))):0;
+  function quizPlan(){var L=songL(),Wn=Math.min(90000,Math.max(45000,L-16000)),Q=Math.max(0,L-Wn),QA=10000,QR=2600,n=Q>=QA+QR?Math.min(20,Math.floor(Q/(QA+QR))):0;
     var title=(typeof ROUND!=="undefined"&&ROUND.n)||1,seed=title*97+Math.round(L/1000),idx=WORDS.map(function(_,i){return i;});for(var i=idx.length-1;i>0;i--){var j=Math.floor(rnd(seed+i)*(i+1)),t=idx[i];idx[i]=idx[j];idx[j]=t;}
-    quiz={L:L,W:Wn,Q:Q,n:n,qLen:n?Q/n:0,base:n?Math.max(Math.min(Wn,30000),Wn-Math.min(30000,n*10000)):Wn,words:idx.slice(0,n).map(function(k,i){var w=WORDS[k];return{w:w[0],clue:w[1],s:w[0].split(" ").map(function(p,pi){return scramble(p,seed+i*13+pi);}).join(" ")};}),wins:{},solves:{},done:{},bots:{}};}
+    quiz={L:L,W:Wn,Q:Q,n:n,qLen:n?QA+QR:0,base:n?Math.max(Math.min(Wn,30000),Wn-Math.min(30000,n*10000)):Wn,words:idx.slice(0,n).map(function(k,i){var w=WORDS[k];return{w:w[0],clue:w[1],s:w[0].split(" ").map(function(p,pi){return scramble(p,seed+i*13+pi);}).join(" ")};}),wins:{},solves:{},done:{},bots:{}};}
   function myTime(id){return quiz?Math.min(quiz.W,quiz.base+10000*(quiz.wins[id||myId]||0)):90000;}
-  function phase(){if(!quiz)return{sweep:true,left:1e9};var p=songP();if(quiz.n&&p<quiz.Q){var qi=Math.min(quiz.n-1,Math.floor(p/quiz.qLen)),tin=p-qi*quiz.qLen;return{quiz:true,qi:qi,tin:tin,rev:tin>quiz.qLen-2600,left:quiz.qLen-tin};}return{sweep:true,el:p-quiz.Q,left:myTime()-(p-quiz.Q)};}
+  function phase(){if(!quiz)return{sweep:true,left:1e9};var p=songP();if(quiz.n&&p<quiz.Q){if(p>=quiz.n*quiz.qLen)return{quiz:true,ready:true,qi:quiz.n-1,tin:quiz.qLen,rev:true,left:quiz.Q-p};var qi=Math.floor(p/quiz.qLen),tin=p-qi*quiz.qLen;return{quiz:true,qi:qi,tin:tin,rev:tin>quiz.qLen-2600,left:quiz.qLen-2600-tin};}return{sweep:true,el:p-quiz.Q,left:myTime()-(p-quiz.Q)};}
   function winnerOf(qi){var sv=quiz.solves[qi]||{},best=null;Object.keys(sv).forEach(function(id){if(!best||sv[id]<sv[best]||(sv[id]===sv[best]&&id<best))best=id;});return best;}
   function nameOf(id){if(id===myId)return"YOU";var v=viewers[id];return v&&v.name?String(v.name).toUpperCase():"?";}
   function settle(qi){if(!quiz||quiz.done[qi])return;quiz.done[qi]=true;var w=winnerOf(qi);if(w){quiz.wins[w]=(quiz.wins[w]||0)+1;if(w===myId)cheer();}}
@@ -6076,23 +6076,28 @@ var SWEEP=(function(){
   function quizUI(ph){var el=$("swpQuiz");if(!el)return;if(!ph.quiz){if(el.classList.contains("on")){el.classList.remove("on");document.body.classList.remove("swp-quiz");}return;}
     if(!el.classList.contains("on")){el.classList.add("on");document.body.classList.add("swp-quiz");}
     if(ph.qi!==lastQi){lastQi=ph.qi;typed="";}
+    var tmE=$("swqTm"),tbE=$("swqTb");
+    if(ph.ready){for(var rk=0;rk<quiz.n;rk++)settle(rk);$("swqH").textContent="GET READY";$("swqW").textContent="SWEEP!";$("swqW").classList.add("rev");$("swqC").textContent="";$("swqIn").innerHTML="";
+      $("swqS").textContent="THE SWEEP STARTS IN "+Math.ceil(ph.left/1000);$("swqT").textContent="YOUR SWEEP TIME "+fmt(myTime());tmE.textContent="";tbE.style.width="0%";el.classList.add("locked");return;}
+    var secs=Math.max(0,Math.ceil(ph.left/1000));tmE.textContent=ph.rev?"":String(secs);tmE.classList.toggle("low",secs<=3);tbE.style.width=ph.rev?"0%":Math.max(0,Math.min(100,ph.left/100))+"%";tbE.classList.toggle("low",secs<=3);
     var w=quiz.words[ph.qi],sv=quiz.solves[ph.qi]||{},mine=sv[myId]!==undefined,win=winnerOf(ph.qi);
     $("swqH").textContent="SCRAMBLE "+(ph.qi+1)+"/"+quiz.n+" · FIRST RIGHT GETS +10 s";
     $("swqW").textContent=ph.rev?w.w:w.s;$("swqW").classList.toggle("rev",!!ph.rev);$("swqC").textContent="HINT: "+w.clue;
     /* the answer boxes: one per letter */
     var ans=w.w,t2=typed,out="",j=0;for(var i=0;i<ans.length;i++){if(ans[i]===" "){out+='<b class="sp"></b>';continue;}var ch=mine||ph.rev?ans[i]:(t2[j]||"");j++;out+="<b"+(ch?' class="f"':"")+">"+ch+"</b>";}
     var inp=$("swqIn");if(inp.innerHTML!==out)inp.innerHTML=out;inp.classList.toggle("ok",mine);
-    var st=ph.rev?(win?nameOf(win)+(win===myId?" GET":" GETS")+" +10 s!":"NOBODY GOT IT"):mine?(win===myId?"FIRST! +10 s":"RIGHT! (BUT "+nameOf(win)+" WAS FIRST)"):win?nameOf(win)+" GOT IT FIRST · KEEP GOING":"UNSCRAMBLE IT · "+Math.ceil(ph.left/1000-2.6)+"s";
+    var st=ph.rev?(win?nameOf(win)+(win===myId?" GET":" GETS")+" +10 s!":"NOBODY GOT IT"):mine?(win===myId?"FIRST! +10 s":"RIGHT! (BUT "+nameOf(win)+" WAS FIRST)"):win?nameOf(win)+" GOT IT FIRST · KEEP GOING":"UNSCRAMBLE IT!";
     $("swqS").textContent=st;$("swqT").textContent="YOUR SWEEP TIME "+fmt(myTime()+(win===myId&&!quiz.done[ph.qi]?10000:0));
     el.classList.toggle("locked",mine||!!ph.rev);}
   function fmt(ms){ms=Math.max(0,ms);var sec=Math.ceil(ms/1000);return Math.floor(sec/60)+":"+("0"+sec%60).slice(-2);}
   function quizDom(){if($("swpQuiz"))return;var d=document.createElement("div");d.id="swpQuiz";
     var rows=["QWERTYUIOP","ASDFGHJKL","ZXCVBNM"],kb=rows.map(function(r,ri){return '<div class="kr">'+r.split("").map(function(c){return '<button data-k="'+c+'">'+c+'</button>';}).join("")+(ri===2?'<button data-k="DEL" class="kw">⌫</button>':"")+"</div>";}).join("");
-    d.innerHTML='<div class="sq-card"><div id="swqH"></div><div id="swqW"></div><div id="swqC"></div><div id="swqIn"></div><div id="swqS"></div><div id="swqT"></div></div><div class="sq-kb">'+kb+'</div>';
+    d.innerHTML='<div class="sq-card"><div id="swqTm"></div><div class="sq-bar"><i id="swqTb"></i></div><div id="swqH"></div><div id="swqW"></div><div id="swqC"></div><div id="swqIn"></div><div id="swqS"></div><div id="swqT"></div></div><div class="sq-kb">'+kb+'</div>';
     $("swpUI").appendChild(d);
     d.querySelectorAll("button").forEach(function(bt){bt.addEventListener("pointerdown",function(e){e.preventDefault();e.stopPropagation();keyIn(bt.getAttribute("data-k"));});});
     var st=document.createElement("style");st.textContent="#swpQuiz{position:absolute;inset:0;display:none;flex-direction:column;justify-content:space-between;pointer-events:none;z-index:5}#swpQuiz.on{display:flex}"+
       ".sq-card{pointer-events:auto;margin:calc(env(safe-area-inset-top) + 118px) auto 0;width:min(92vw,460px);background:#f7f4ee;border:3px solid #5b2d8e;box-shadow:4px 4px 0 #15121F;padding:10px 10px 12px;text-align:center;font-family:'Silkscreen',ui-monospace,monospace;color:#2a2036}"+
+      "#swqTm{position:absolute;right:10px;top:6px;font:900 24px 'Silkscreen',ui-monospace,monospace;color:#5b2d8e}#swqTm.low{color:#c8323a}.sq-card{position:relative}.sq-bar{height:6px;background:#e0d8ea;margin:0 40px 8px 0}.sq-bar i{display:block;height:100%;background:#5b2d8e;transition:width .1s linear}.sq-bar i.low{background:#c8323a}"+
       "#swqH{font:700 10px 'Silkscreen',ui-monospace,monospace;color:#5b2d8e}#swqW{font:900 clamp(24px,8vw,38px) 'Silkscreen',ui-monospace,monospace;letter-spacing:.12em;margin:8px 0 2px;color:#c8323a}#swqW.rev{color:#2a8a3a}#swqC{font:700 10px 'Silkscreen',ui-monospace,monospace;color:#6a6080}"+
       "#swqIn{display:flex;justify-content:center;gap:4px;margin:10px 0 6px;flex-wrap:wrap}#swqIn b{width:clamp(20px,7vw,30px);height:clamp(26px,9vw,36px);border-bottom:3px solid #5b2d8e;font:900 clamp(16px,5.5vw,24px) 'Silkscreen',ui-monospace,monospace;display:flex;align-items:center;justify-content:center;color:#15121F}#swqIn b.sp{border:0;width:10px}#swqIn.ok b{color:#2a8a3a;border-color:#2a8a3a}#swqIn.bad{animation:sqShake .3s}"+
       "@keyframes sqShake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}#swqS{font:700 11px 'Silkscreen',ui-monospace,monospace;color:#15121F;min-height:14px}#swqT{font:700 10px 'Silkscreen',ui-monospace,monospace;color:#2a62a8;margin-top:4px}"+
@@ -10595,7 +10600,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.195",SERVER_VERSION="";
+var PAGE_VERSION="1.82.196",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -11914,7 +11919,7 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.195"></script>
+<script src="lab.js?v=1.82.196"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>
