@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.214 — 8-way test hair from Assets/Hair
+
+1. Open the character editor and pick Hair → "Test hair 8-way" (the last one). It's the touched-up Short strip from Assets/Hair (869_Sem_Titulo_20261129154001.png).
+2. Walk in every direction: each of the 8 facings shows its own drawing from the strip, and it takes your hair colour.
+3. For the next strips: tools/hair_strip.py turns a 160x22 strip (or a 20x22 front view) into the data art.js ships.
+
 ## v1.82.213 — Free dance circle: see the middle while planning, move on your turn, two-step from behind
 
 1. Free dance with the circle, on a phone with NEAR/WIDE on WIDE (the phone default). While the planner is open, the camera zooms onto whoever's in the middle of the circle, in the space above the planner (before it stayed zoomed out and the circle was hidden behind the planner).
