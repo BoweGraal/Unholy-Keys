@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.201 — The Big Sweep: next word as soon as someone gets it; 200+ words
+
+1. A scramble ends the moment someone gets it right: the answer and who got the +10 s show for 2.6 s, then the next word comes. If nobody gets it in 10 s, the answer shows and the next word comes. Words keep coming while there's room in the song for the sweep plus all the time won so far, then "GET READY" for 3 s and the sweep. (The card just says SCRAMBLE 1, 2, 3… since the count depends on how fast people are.)
+2. **207 grocery words** across produce, dairy, deli, meat, seafood, bakery, breakfast, snacks, grocery, baking, frozen, drinks, paper goods, cleaning, baby and pet. Different words every round and every day; practice is fully random every time.
+
 ## v1.82.200 — The Big Sweep: stand still for the scramble; bonus time goes first
 
 1. During the scramble you can't move: everyone stands at the start line (arrow keys / dragging do nothing).
