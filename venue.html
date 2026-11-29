@@ -28,15 +28,15 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.199"></script>
-<script src="tune.js?v=1.82.199"></script>
-<script src="gfx.js?v=1.82.199"></script>
-<script src="art.js?v=1.82.199"></script>
-<script src="qr.js?v=1.82.199"></script>
-<script src="voice.js?v=1.82.199"></script>
-<script src="instruments.js?v=1.82.199"></script>
-<script src="kart.js?v=1.82.199"></script>
-<script src="explain.js?v=1.82.199"></script>
+<script src="px8.js?v=1.82.200"></script>
+<script src="tune.js?v=1.82.200"></script>
+<script src="gfx.js?v=1.82.200"></script>
+<script src="art.js?v=1.82.200"></script>
+<script src="qr.js?v=1.82.200"></script>
+<script src="voice.js?v=1.82.200"></script>
+<script src="instruments.js?v=1.82.200"></script>
+<script src="kart.js?v=1.82.200"></script>
+<script src="explain.js?v=1.82.200"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -6059,11 +6059,17 @@ var SWEEP=(function(){
     quiz={L:L,W:Wn,Q:Q,n:n,qLen:n?QA+QR:0,base:B,words:idx.slice(0,n).map(function(k,i){var w=WORDS[k];return{w:w[0],clue:w[1],s:w[0].split(" ").map(function(p,pi){return scramble(p,seed+i*13+pi);}).join(" ")};}),wins:{},solves:{},done:{},bots:{}};}
   function myTime(id){return quiz?Math.min(quiz.W,quiz.base+10000*(quiz.wins[id||myId]||0)):90000;}
   function phase(){if(!quiz)return{sweep:true,left:1e9};var p=songP();if(quiz.n&&p<0)return{quiz:true,pre:true,qi:0,tin:0,rev:true,left:-p};   /* the song hasn't started yet: the first word is coming */
-    if(quiz.n&&p<quiz.Q){if(p>=quiz.n*quiz.qLen)return{quiz:true,ready:true,qi:quiz.n-1,tin:quiz.qLen,rev:true,left:quiz.Q-p};var qi=Math.floor(p/quiz.qLen),tin=p-qi*quiz.qLen;return{quiz:true,qi:qi,tin:tin,rev:tin>quiz.qLen-2600,left:quiz.qLen-2600-tin};}return{sweep:true,el:p-quiz.Q,left:myTime()-(p-quiz.Q)};}
+    if(quiz.n&&p<quiz.Q){if(p>=quiz.n*quiz.qLen)return{quiz:true,ready:true,qi:quiz.n-1,tin:quiz.qLen,rev:true,left:quiz.Q-p};var qi=Math.floor(p/quiz.qLen),tin=p-qi*quiz.qLen;return{quiz:true,qi:qi,tin:tin,rev:tin>quiz.qLen-2600,left:quiz.qLen-2600-tin};}if(p>=quiz.Q)for(var sk2=0;sk2<quiz.n;sk2++)settle(sk2);var st=startAt(myId);if(p<st)return{sweep:true,wait:true,waitLeft:st-p,left:myTime()};return{sweep:true,el:p-st,left:endAt()-p};}
+  /* everyone finishes together; the most bonus time goes first, the rest wait their turn (10 s per scramble behind) */
+  function topWins(){var t=0;for(var k in quiz.wins)t=Math.max(t,quiz.wins[k]);return t;}
+  function startAt(id){return quiz.Q+(topWins()-(quiz.wins[id]||0))*10000;}
+  function endAt(){return quiz.Q+quiz.base+topWins()*10000;}
   function winnerOf(qi){var sv=quiz.solves[qi]||{},best=null;Object.keys(sv).forEach(function(id){if(!best||sv[id]<sv[best]||(sv[id]===sv[best]&&id<best))best=id;});return best;}
   function nameOf(id){if(id===myId)return"YOU";var v=viewers[id];return v&&v.name?String(v.name).toUpperCase():"?";}
   function settle(qi){if(!quiz||quiz.done[qi])return;quiz.done[qi]=true;var w=winnerOf(qi);if(w){quiz.wins[w]=(quiz.wins[w]||0)+1;if(w===myId)cheer();}}
-  function quizTick(ph,now){if(ph.pre){quizUI(ph);return;}var qi=ph.qi,sv=quiz.solves[qi]=quiz.solves[qi]||{};for(var k=0;k<qi;k++)settle(k);
+  var qPin=null,waitShown=false,goShown=false;
+  function quizTick(ph,now){var mq=me();if(mq){if(!qPin)qPin=[mq.x,mq.y];if(mq.x!==qPin[0]||mq.y!==qPin[1])setMe(qPin[0],qPin[1]);}   /* standing still at the start line through the scramble */
+    if(ph.pre){quizUI(ph);return;}var qi=ph.qi,sv=quiz.solves[qi]=quiz.solves[qi]||{};for(var k=0;k<qi;k++)settle(k);
     /* other players' solves arrive with their pose */
     Object.keys(viewers).forEach(function(id){var v=viewers[id];if(!v||id===myId||!v.sk||(v.sk.t|0)!==8)return;var cy=v.sk.cy|0,q2=cy>>2;if(cy&1){var ss=quiz.solves[q2]=quiz.solves[q2]||{};if(ss[id]===undefined)ss[id]=(v.sk.cx|0)*25;}});
     /* practice dancers have a go */
@@ -6111,7 +6117,7 @@ var SWEEP=(function(){
       "body.swp-quiz #swpGrab,body.swp-quiz #swpCartBtn,body.swp-quiz #swpCart,body.swp-quiz #swpBonus,body.swp-quiz #dpad{display:none!important}"+
       "#swpTime{position:absolute;right:max(14px,env(safe-area-inset-right));top:calc(env(safe-area-inset-top) + 106px);font:900 clamp(20px,6vw,32px) 'Silkscreen',ui-monospace,monospace;color:#fff;text-shadow:3px 3px 0 #000}#swpTime.low{color:#ff5a5a}body.swp-quiz #swpTime{display:none}";
     document.head.appendChild(st);var tm=document.createElement("div");tm.id="swpTime";$("swpUI").appendChild(tm);}
-  function start(){on=true;build();quizDom();t0s=performance.now();qShift=0;quizPlan();solveSk=null;typed="";timeUp=false;lastQi=-1;stored=[];finSk=null;myB=null;myInfK=null;score=0;banked=0;carts=0;pops=[];hands=null;botS={};remote={};bag=[];grind={done:false,p:0};candy={done:false,amt:0,tries:0,msgAt:0};face=2;
+  function start(){on=true;build();quizDom();t0s=performance.now();qShift=0;qPin=null;waitShown=goShown=false;quizPlan();solveSk=null;typed="";timeUp=false;lastQi=-1;stored=[];finSk=null;myB=null;myInfK=null;score=0;banked=0;carts=0;pops=[];hands=null;botS={};remote={};bag=[];grind={done:false,p:0};candy={done:false,amt:0,tries:0,msgAt:0};face=2;
     setMe(0.4+Math.random()*0.2,0.785);newCart(true);placeInflatables();document.body.classList.add("gaming-sweep");$("swpUI").classList.add("on");hud();banner("🛒 THE BIG SWEEP!");}
   function stop(){on=false;grabHeld=false;document.body.classList.remove("gaming-sweep");$("swpUI").classList.remove("on");}
   /* the buzzer: what's still in your cart counts, and the inflatables' prizes are revealed */
@@ -6146,7 +6152,7 @@ var SWEEP=(function(){
   function atStation(m,st){return dpx(st.x,st.y,m.x,m.y)<sc()*11;}
   /* GRAB: by the grinder or the candy bar it starts the bonus (held); otherwise it takes / drops */
   function quizKey(e){if(!on||!quiz||!phase().quiz)return false;var k=e.key||"";if(/^[a-zA-Z]$/.test(k)){keyIn(k.toUpperCase());return true;}if(k==="Backspace"){keyIn("DEL");return true;}if(k==="Enter"){keyIn("GO");return true;}return false;}
-  function grabDown(){if(quiz&&(timeUp||phase().quiz))return;if(!on)return;var m=me();if(!m)return;grabHeld=true;var now=performance.now();
+  function grabDown(){if(quiz&&(timeUp||phase().quiz||phase().wait))return;if(!on)return;var m=me();if(!m)return;grabHeld=true;var now=performance.now();
     if(!hands&&atStation(m,GRIND)&&!grind.done)return;   /* holding at the grinder grinds */
     if(!hands&&atStation(m,CANDY)&&!candy.done)return;   /* holding at the candy bar scoops */
     if(hands==="inflate"){if(atFront(m))turnIn(m);else pop("🎈 RUN IT TO THE FRONT (THE HOST)","#ffe14a",m.x,m.y);return;}
@@ -6179,7 +6185,7 @@ var SWEEP=(function(){
       if(a>=0.97&&a<=1.03){candy.done=true;pop("$"+a.toFixed(2)+" — CANDY BONUS EARNED · PAID AT THE END","#ffe14a",CANDY.x,CANDY.y,1);hud();}
       else if(a>1.03){pop("$"+a.toFixed(2)+" — TOO MUCH! TIPPED OUT","#ff8a8a",CANDY.x,CANDY.y);candy.amt=0;candy.tries++;}
       else pop("$"+a.toFixed(2)+" — KEEP GOING","#cfe3ff",CANDY.x,CANDY.y);}}
-  function cartBtn(){if(!on||quiz&&(timeUp||phase().quiz))return;var m=me();if(!m)return;if(cart.att){cart.att=false;pop("LET GO","#cfe3ff",m.x,m.y);}else if(nearCart(m)){if(hands&&hands!=="inflate"&&room(hands)&&!capped(hands)){grabDown();grabHeld=false;return;}if(hands&&hands!=="inflate")putBack(m);if(hands==="inflate"){pop("🎈 RUN IT TO THE FRONT FIRST","#ffe14a",m.x,m.y);return;}cart.att=true;pop("PUSHING","#cfe3ff",m.x,m.y);}else if(hands&&hands!=="inflate")putBack(m);else pop("WALK TO YOUR CART","#ffd24a",m.x,m.y);}
+  function cartBtn(){if(!on||quiz&&(timeUp||phase().quiz||phase().wait))return;var m=me();if(!m)return;if(cart.att){cart.att=false;pop("LET GO","#cfe3ff",m.x,m.y);}else if(nearCart(m)){if(hands&&hands!=="inflate"&&room(hands)&&!capped(hands)){grabDown();grabHeld=false;return;}if(hands&&hands!=="inflate")putBack(m);if(hands==="inflate"){pop("🎈 RUN IT TO THE FRONT FIRST","#ffe14a",m.x,m.y);return;}cart.att=true;pop("PUSHING","#cfe3ff",m.x,m.y);}else if(hands&&hands!=="inflate")putBack(m);else pop("WALK TO YOUR CART","#ffd24a",m.x,m.y);}
   /* solid things: the shelving, the walls, the deli counter */
   function solid(x,y,r){if(x<X0||x>X1||y<Y0||y>Y1)return true;for(var i=0;i<U.length;i++){var u=U[i];if(x>u.x0-r&&x<u.x1+r&&y>u.y0-r*1.4&&y<u.y1+r*1.4)return true;}return false;}
   function resolve(x,y,ox,oy){var r=0.012;if(!solid(x,y,r))return[x,y];if(!solid(x,oy,r))return[x,oy];if(!solid(ox,y,r))return[ox,y];return[ox,oy];}
@@ -6187,7 +6193,11 @@ var SWEEP=(function(){
   function tick(){
     if(!on)return;var now=performance.now(),dt=Math.min(0.05,(now-(lastT||now))/1000);lastT=now;var m=me();if(!m)return;
     var ph=phase();if(ph.quiz){quizTick(ph,now);return;}if(quiz&&quiz.n){for(var qk=0;qk<quiz.n;qk++)settle(qk);quizUI(ph);}
-    var tme=$("swpTime");if(tme&&quiz){tme.textContent=timeUp?"TIME'S UP":fmt(ph.left);tme.classList.toggle("low",ph.left<10000);}
+    var tme=$("swpTime");
+    if(ph.wait){var mw=me();if(mw&&qPin&&(mw.x!==qPin[0]||mw.y!==qPin[1]))setMe(qPin[0],qPin[1]);if(tme){tme.textContent="GO IN "+Math.ceil(ph.waitLeft/1000);tme.classList.remove("low");}
+      if(!waitShown){waitShown=true;banner("⏱ BONUS TIME GOES FIRST");pop("WAIT AT THE START · YOU GO IN "+Math.ceil(ph.waitLeft/1000)+" s","#ffd24a",m.x,m.y,1);}if(LBOTS())botTick(dt,now);hud();return;}
+    if(waitShown&&!goShown){goShown=true;banner("🛒 GO!");}
+    if(tme&&quiz){tme.textContent=timeUp?"TIME'S UP":fmt(ph.left);tme.classList.toggle("low",ph.left<10000);}
     if(!timeUp&&ph.left<=0){timeUp=true;grabHeld=false;cart.att=false;banner("⏱ TIME'S UP!");pop("TIME'S UP! YOUR CART COUNTS AT THE END","#ffd24a",m.x,m.y,1);}
     if(timeUp){if(LBOTS())botTick(dt,now);return;}
     var ix=0,iy=0;if(joy.id!==null&&Math.hypot(joy.x,joy.y)>0.15){ix=joy.x;iy=joy.y;}else{ix=(held.right?1:0)-(held.left?1:0);iy=(held.down?1:0)-(held.up?1:0);}
@@ -6216,7 +6226,7 @@ var SWEEP=(function(){
     m.dance=4;GAME.moshPose(reach?[0.9+sw2*1.5,-(0.6+sw2*0.9),0.1,-0.1]:busy?[1.5,-1.5,0.05,-0.05]:hands?[2.6,-2.6,0,0]:cart.att?[0.3,-0.3,0,0]:[0.25,-0.35,0,0]);   /* both hands on the handle; a sweep of the arm to take something; overhead carrying */if(GAME.poseNow)GAME.poseNow();
   }
   /* practice dancers: grab things off the nearest shelf, push full carts to the checkout */
-  function botTick(dt,now){Object.keys(viewers).filter(function(id){return id.indexOf("bot")===0;}).forEach(function(id){var v=viewers[id];if(!v)return;if(quiz){var phb=phase();if(phb.sweep&&phb.el>myTime(id)){v.sk={h:0,t:3,d:2};return;}}   /* out of time: done */
+  function botTick(dt,now){Object.keys(viewers).filter(function(id){return id.indexOf("bot")===0;}).forEach(function(id){var v=viewers[id];if(!v)return;if(quiz){var phb=phase();if(phb.sweep){var ppb=songP();if(ppb<startAt(id)||ppb>endAt()){v.sk={h:0,t:3,d:2};return;}}}   /* out of time: done */
     var b=botS[id]||(botS[id]={x:0.3+Math.random()*0.4,y:0.785,face:2,fill:0,val:0,tgt:null,wait:0,lane:null});
     if(now<b.wait){}else if(b.fill>=CAP-3){var tx=0.5,ty=0.792;mv(b,tx,ty,dt);if(b.y>CHECK.y0-0.005&&b.x>CHECK.x0&&b.x<CHECK.x1){if(GAME.botPts)GAME.botPts(id,b.val);cheer();b.stored=(b.stored||0)+1;b.fill=0;b.val=0;b.wait=now+600;}}
     else{if(!b.tgt){var av=slots.filter(function(q){return q.n>0;});b.tgt=av.length?av[Math.floor(Math.random()*av.length)]:null;if(!b.tgt){b.fill=CAP;return;}}var t=b.tgt;if(mv(b,t.x,t.y,dt)){var it=T[t.t];if(t.n>0&&b.fill+it.s<=CAP){t.n--;b.fill+=it.s;b.val+=it.v;}b.tgt=null;b.wait=now+700+Math.random()*700;var bp=cartAt(b.x*W,b.y*H,b.face);b.park={x:bp[0]/W,y:bp[1]/H,f:b.face};ANIM[id]={t:t.t,a:slotPos(t),p:[b.x*W,b.y*H],b:basket(bp[0],bp[1],b.face),t0:now,cart:true};}}
@@ -10605,7 +10615,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.199",SERVER_VERSION="";
+var PAGE_VERSION="1.82.200",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -11924,7 +11934,7 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.199"></script>
+<script src="lab.js?v=1.82.200"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>
