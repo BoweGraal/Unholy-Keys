@@ -1688,6 +1688,15 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.211 — Ski dance jumps: much easier on phones
+
+On a phone (touch screen) the dance-jump swoop is:
+1. Smaller: it sits in the middle of the screen (about half the width) instead of spanning it, so your thumb travels less.
+2. Wider: the line is about twice as fat and barely narrows toward the end.
+3. Simpler: one fewer bend on each jump, and no loop on jumps 2 and 3.
+4. Forgiving: you can stray much further before "OFF THE LINE", the hand is easier to grab, and the flick needs about 60% of the power.
+Desktop is unchanged.
+
 ## v1.82.210 — Walking up-left / up-right no longer looks like walking backwards
 
 1. Walk diagonally up-left and up-right (stick or keys). The feet sweep back under the body the way you're heading, the same as walking down-left / down-right or sideways, instead of moonwalking.
