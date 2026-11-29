@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.219 — Key Quest on the main menu
+
+1. Main menu: a new "🗝 Key Quest" button (neon blue, under Join game). Tap it: you land in the practice zone with the Key Quest setup open.
+2. The music show (Join / Host) is unchanged: still several games per song. The 60 s chorus-into-drop parts are Key Quest only.
+
 ## v1.82.218 — Key Quest: the minute starts on a chorus and runs into the big moment
 
 1. Key Quest, "2 per song". Each game's 60 s now starts right at the start of a chorus (or the finale), picked so the minute runs into the song's big moment (the drop) and covers as much of the loud part as it can.
