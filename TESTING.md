@@ -1688,6 +1688,22 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.220 — Key Quest live rooms (up to 8 players), neon 3D keys, Big Sweep 5 scrambles
+
+**Needs the Render server redeployed** (Key Quest rooms, the open-games list, the board relay, bots flagged).
+
+1. Main menu → 🗝 Key Quest: Host a public game / Host a private game / Find a game / Join with a code / Practice with bots.
+2. Host (public or private): your phone makes the room and opens the Key Quest lobby (room code, PUBLIC/PRIVATE, players x/8).
+3. Another phone: Key Quest → Find a game. Public rooms waiting for players are listed (host's name, players x/8) → JOIN. Private rooms don't show; join them with the code. A 9th person is told it's full; nobody can join once the game has started.
+4. In the lobby everyone taps "Pick your song": from their phone (it uploads to the host), YouTube, or the game's songs. One each: a new pick replaces your old one. The list shows each player's song.
+5. Host: 2 per song / Full songs, "Fill to 4 with bots" (off by default), START (needs at least one song and 2 players, bots count).
+6. The board shows on every phone. On your turn your phone gets the ROLL / Main road-Short cut / BUY buttons; everyone sees the dice, hops, keys and notes. If a player doesn't answer in 20 s the game picks for them.
+7. Minigames run on the host's phone: each song's best minute (chorus into the drop), seeked to and faded; a YouTube song plays whole (one game) for now. Results come back to the board, winner gets the bonus roll.
+8. End screen on every phone; host's PLAY AGAIN goes back to the lobby (room opens to new players again).
+9. Main menu keys: neon with a glow, on a tall tilted ring round your character, each turning in 3D (thick, darker sides, a thin bar edge-on). The board's key turns the same way.
+10. The Big Sweep: at most 5 scrambles a game (show and practice).
+11. Fix: a phones-only party (no TV) put its hidden music engine in TV mode, which could go full screen over the host's phone on Android.
+
 ## v1.82.219 — Key Quest on the main menu
 
 1. Main menu: a new "🗝 Key Quest" button (neon blue, under Join game). Tap it: you land in the practice zone with the Key Quest setup open.

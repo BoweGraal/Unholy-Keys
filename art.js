@@ -3055,11 +3055,28 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
   /* an Unholy Key: a neon, fluorescent pixel key with a soft glow (Key Quest's prize; the main menu circles them round you).
      x,y: the centre; s: pixel size; col: the neon colour; spin: 0-1 turns it edge-on (it narrows as it spins) */
   var NKEY=[".###.","#...#","#.#.#","#...#",".###.","..#..","..#..","..##.","..#..","..###","..#.."];
-  function neonKey(g,x,y,s,col,spin,glow){var w=NKEY[0].length,h=NKEY.length,sx=spin===undefined?1:Math.cos(spin*Math.PI*2),aw=Math.max(0.18,Math.abs(sx));
-    g.save();g.translate(x,y);g.scale(aw,1);if(sx<0)g.scale(-1,1);
-    g.shadowColor=col;g.shadowBlur=(glow===undefined?1:glow)*s*3;g.fillStyle=col;
-    for(var r=0;r<h;r++)for(var c2=0;c2<w;c2++)if(NKEY[r].charAt(c2)==="#")g.fillRect((c2-w/2)*s,(r-h/2)*s,s,s);
-    g.shadowBlur=0;g.fillStyle="rgba(255,255,255,.75)";g.fillRect((1-w/2)*s,(1-h/2)*s,s,s);g.fillRect((2-w/2)*s,(5-h/2)*s,Math.max(1,s/2),s*2);   /* the fluorescent hot spot */
+  /* drawn as a solid little 3D key, 3 pixels thick, turning round its upright axis: each pixel is a block, drawn back to front,
+     the faces turned away darker, so edge-on it's a thin bar, not a flat card flipping */
+  function shadeHex(c,k){var m=/^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(c);if(!m)return c;var f=function(h){return Math.max(0,Math.min(255,Math.round(parseInt(h,16)*k)));};return "rgb("+f(m[1])+","+f(m[2])+","+f(m[3])+")";}
+  function neonKey(g,x,y,s,col,spin,glow){var w=NKEY[0].length,h=NKEY.length,gl=glow===undefined?1:glow,th=(spin||0)*Math.PI*2,co=Math.cos(th),si=Math.sin(th),T=3;
+    g.save();
+    /* the glow: a soft halo of the key's colour behind it */
+    var R=Math.max(w,h)*s*0.95,hg=g.createRadialGradient(x,y,0,x,y,R);hg.addColorStop(0,col);hg.addColorStop(1,"rgba(0,0,0,0)");
+    g.globalAlpha=0.32*gl;g.fillStyle=hg;g.beginPath();g.arc(x,y,R,0,Math.PI*2);g.fill();g.globalAlpha=1;
+    var blocks=[],r,c2,z;
+    for(r=0;r<h;r++)for(c2=0;c2<w;c2++)if(NKEY[r].charAt(c2)==="#")for(z=0;z<T;z++){var px=c2-(w-1)/2,pz=z-(T-1)/2;blocks.push({X:px*co-pz*si,D:px*si+pz*co,y:r-h/2,face:z===0?1:z===T-1?-1:0});}
+    blocks.sort(function(a2,b2){return b2.D-a2.D;});   /* far first */
+    var bw=Math.max(1,s*Math.max(Math.abs(co),Math.abs(si))*1.05),dark=shadeHex(col,0.45),mid=shadeHex(col,0.75);
+    g.shadowColor=col;g.shadowBlur=gl*s*4;
+    blocks.forEach(function(b){
+      /* the face toward you is the bright neon; the sides and back are darker */
+      var front=(b.face===1&&co>0.15)||(b.face===-1&&co<-0.15);
+      g.fillStyle=front?col:b.face===0?mid:dark;
+      g.fillRect(x+b.X*s-bw/2,y+b.y*s,bw,s);});
+    g.shadowBlur=0;
+    /* the fluorescent core: a near-white line through the face you can see */
+    if(Math.abs(co)>0.35){g.fillStyle="rgba(255,255,255,.75)";
+      for(r=0;r<h;r++)for(c2=0;c2<w;c2++)if(NKEY[r].charAt(c2)==="#"&&(r+c2)%2===0){var X2=(c2-(w-1)/2)*co-(co>0?-1:1)*si;g.fillRect(x+X2*s-Math.max(1,s*0.2),y+(r-h/2)*s+s*0.3,Math.max(1,s*0.4),Math.max(1,s*0.4));}}
     g.restore();}
   /* KEY QUEST song parts: which minute of a song each minigame plays, and the chart cut down to it (the practice zone and the
      host engine both use these). kqSlice(chart,{seg:[0..1,0..1]} or {len,lens,part}) -> chart shifted to the part, with k.a/k.b set */
@@ -3126,6 +3143,6 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
 
   return{slice:kqSlice,windows:function(c,dur,per,lens){return kqWindows(c,dur,per,lens);}};
   })();
-  return{KQ:KQ,neonKey:neonKey,NEON_KEYS:["#3DF2FF","#FF3DA8","#B6FF3D","#FFE83D","#B98CFF","#FF8A3D"],elbows:elbows,BALLSIM:BALLSIM,neonOf:function(L){return NEON?neonCol(L):null;},SWIM:SWIMX,BAND:BANDX,emoteIcon:emoteIcon,EMOTES:["hearts","bigheart","clap","exclaim","confused","happy","excited","wow","omg","surprised"],UI:UI,PX:PX,MOSH:MOSHX,FIG:FIG,CTF:CTF,face8:face8,get neon(){return !!NEON;},setForce:function(f){FORCE=f||null;},get forcing(){return !!FORCE;},SKI:SK,PIPE:PP,KEEPY:{TYPES:KTYPES,make:keepyMake,advance:keepyAdvance,hit:keepyHit,draw:function(g,objs,P,sc,now){objs.forEach(function(o){withAdj("prop:"+o.type,g,function(){keepyDraw(g,[o],P,sc,now);});});}},rink:function(g,G0,now,k,ice){return withAdj(ice?"prop:ice":"prop:rink",g,function(){return rink(g,G0,now,k,ice);});},rinkGeom:rinkGeom,walkStep:walkStep,walkPose:walkPose,footShadow:footShadow,keyPad:keyPad,keyPadSpot:keyPadSpot,VERSION:"1.82.219",REACTS:REACTS,REACT_MS:REACT_MS,reactPose:reactPose,reactFx:reactFx,envPose:envPose,envFx:envFx,waterY:waterY,crowdPose:crowdPose,follower:follower,primeFx:primeFx,jumboFrame:jumboFrame,crowdFx:crowdFx,crowdLift:crowdLift,CROWD_MS:CROWD_MS,CROWD_KINDS:CROWD_KINDS,fxBack:fxBack,fxFront:fxFront,FX_DEFAULT:FX_DEFAULT,DANCES:DANCES,dance:dance,danceMove:danceMove,base:danceBase,DTWEAK:DTWEAK,maker:maker,drawChar:drawChar,wormPose:function(ph){return wPose(ph,0,0);},joints:joints,LIMB:LIMB,pixText:pixText,nameTag:nameTag,botIcon:botIcon,scene:scene,sceneP:sceneP,keyboard:function(g,x,y,p,l,c){return withAdj("prop:keyboard",g,function(){var r=PAINT.holes("keyboard",g,x,y,p,function(gg){return keyboard(PAINT.replaced("keyboard")?PAINT.dummy():gg,x,y,p,l,c);});PAINT.at(g,"keyboard",x,y,p);return r;});},micStand:function(g,x,y,p){return withAdj("prop:mic",g,function(){var r=PAINT.holes("mic",g,x,y,p,function(gg){return micStand(PAINT.replaced("mic")?PAINT.dummy():gg,x,y,p);});PAINT.at(g,"mic",x,y,p);return r;});},reloadAdj:adjLoad,paint:PAINT,isolate:function(p){ISO=p||null;},hideChars:function(b){HIDECHAR=!!b;},noAdj:function(b){NOADJ=!!b;},withAdj:withAdj,
+  return{KQ:KQ,neonKey:neonKey,NEON_KEYS:["#3DF2FF","#FF3DA8","#B6FF3D","#FFE83D","#B98CFF","#FF8A3D"],elbows:elbows,BALLSIM:BALLSIM,neonOf:function(L){return NEON?neonCol(L):null;},SWIM:SWIMX,BAND:BANDX,emoteIcon:emoteIcon,EMOTES:["hearts","bigheart","clap","exclaim","confused","happy","excited","wow","omg","surprised"],UI:UI,PX:PX,MOSH:MOSHX,FIG:FIG,CTF:CTF,face8:face8,get neon(){return !!NEON;},setForce:function(f){FORCE=f||null;},get forcing(){return !!FORCE;},SKI:SK,PIPE:PP,KEEPY:{TYPES:KTYPES,make:keepyMake,advance:keepyAdvance,hit:keepyHit,draw:function(g,objs,P,sc,now){objs.forEach(function(o){withAdj("prop:"+o.type,g,function(){keepyDraw(g,[o],P,sc,now);});});}},rink:function(g,G0,now,k,ice){return withAdj(ice?"prop:ice":"prop:rink",g,function(){return rink(g,G0,now,k,ice);});},rinkGeom:rinkGeom,walkStep:walkStep,walkPose:walkPose,footShadow:footShadow,keyPad:keyPad,keyPadSpot:keyPadSpot,VERSION:"1.82.220",REACTS:REACTS,REACT_MS:REACT_MS,reactPose:reactPose,reactFx:reactFx,envPose:envPose,envFx:envFx,waterY:waterY,crowdPose:crowdPose,follower:follower,primeFx:primeFx,jumboFrame:jumboFrame,crowdFx:crowdFx,crowdLift:crowdLift,CROWD_MS:CROWD_MS,CROWD_KINDS:CROWD_KINDS,fxBack:fxBack,fxFront:fxFront,FX_DEFAULT:FX_DEFAULT,DANCES:DANCES,dance:dance,danceMove:danceMove,base:danceBase,DTWEAK:DTWEAK,maker:maker,drawChar:drawChar,wormPose:function(ph){return wPose(ph,0,0);},joints:joints,LIMB:LIMB,pixText:pixText,nameTag:nameTag,botIcon:botIcon,scene:scene,sceneP:sceneP,keyboard:function(g,x,y,p,l,c){return withAdj("prop:keyboard",g,function(){var r=PAINT.holes("keyboard",g,x,y,p,function(gg){return keyboard(PAINT.replaced("keyboard")?PAINT.dummy():gg,x,y,p,l,c);});PAINT.at(g,"keyboard",x,y,p);return r;});},micStand:function(g,x,y,p){return withAdj("prop:mic",g,function(){var r=PAINT.holes("mic",g,x,y,p,function(gg){return micStand(PAINT.replaced("mic")?PAINT.dummy():gg,x,y,p);});PAINT.at(g,"mic",x,y,p);return r;});},reloadAdj:adjLoad,paint:PAINT,isolate:function(p){ISO=p||null;},hideChars:function(b){HIDECHAR=!!b;},noAdj:function(b){NOADJ=!!b;},withAdj:withAdj,
     looks:{OPTS:OPTS,KEYS:KEYS,count:count,pack:pack,unpack:unpack,random:random,fromColor:fromColor,topColor:topColor,colOf:colOf,SKIN:SKIN,HAIRCOL:HAIRCOL,CLOTH:CLOTH},shade:shade};
 })();

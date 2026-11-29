@@ -20,7 +20,7 @@ var KQ=(function(){
      everyone else's phone shows what it sends ("guest") */
   function isMe(p){return p&&p.id===S.me;}
   /* names in messages: the host writes ⟨id|n⟩ / ⟨id|s⟩ and each phone shows "You" / "Your" for itself, the name for others */
-  function N(p){return "\u27E8"+p.id+"|n\u27E9";}function NS(p){return "\u27E8"+p.id+"|s\u27E9";}
+  function who(p){return "\u27E8"+p.id+"|n\u27E9";}function whose(p){return "\u27E8"+p.id+"|s\u27E9";}
   function fmt(t){return String(t||"").replace(/\u27E8([^|\u27E9]+)\|([ns])\u27E9/g,function(_,id,f){var p=(S.players||[]).filter(function(q){return q.id===id;})[0],nm=p?esc(p.name):"Someone";if(id===S.me)return f==="s"?"Your":"You";return f==="s"?nm+"'s":nm;});}
   function host(){return window.ukKQHost;}
   function B(){return window.ukKQBridge;}
@@ -126,14 +126,14 @@ var KQ=(function(){
   }
   async function boardPhase(gen){
     var order=S.players.slice().sort(function(a,b){return a.ord-b.ord;});
-    if(S.bonus){var bp=S.players.filter(function(p){return p.id===S.bonus;})[0];S.bonus=null;if(bp)await turn(gen,bp,"\u2B50 "+N(bp)+" won the minigame: BONUS ROLL!");}
+    if(S.bonus){var bp=S.players.filter(function(p){return p.id===S.bonus;})[0];S.bonus=null;if(bp)await turn(gen,bp,"\u2B50 "+who(bp)+" won the minigame: BONUS ROLL!");}
     for(var t=0;t<TURNS;t++)for(var i=0;i<order.length;i++){alive(gen);await turn(gen,order[i],null,t);}
     S.cur=null;hud();
   }
   async function turn(gen,p,label,t){
     S.cur=p;hud();
     var final=S.si>=S.segs.length;
-    say(label||(NS(p)+" turn \u00b7 "+(t+1)+" of "+TURNS+(final?" \u00b7 last turns!":"")));
+    say(label||(whose(p)+" turn \u00b7 "+(t+1)+" of "+TURNS+(final?" \u00b7 last turns!":"")));
     var r;
     await decide(p,"roll",[{label:"\uD83C\uDFB2 ROLL",v:1}],null,function(){return 1;},650);
     /* the die tumbles, then lands */
@@ -154,12 +154,12 @@ var KQ=(function(){
   }
   function hop(p,to){p.from=p.pos;p.pos=to;p.hopT=performance.now();return wait(230);}
   async function keySpot(gen,p){
-    if(p.notes<COST){toast(p,"need "+COST+"♪","#ff8a8a");say(N(p)+" can't afford the key yet ("+COST+"\u266A).");await wait(700);return;}
+    if(p.notes<COST){toast(p,"need "+COST+"♪","#ff8a8a");say(who(p)+" can't afford the key yet ("+COST+"\u266A).");await wait(700);return;}
     var buy=true;
     buy=await decide(p,"buy",[{label:"\uD83D\uDDDD BUY \u00b7 "+COST+"\u266A",v:true},{label:"Skip",v:false,alt:true}],"An Unholy Key! Buy it for "+COST+"\u266A?",function(){return true;},500);
     if(!buy)return;
     p.notes-=COST;p.keys++;toast(p,"+1 🗝","#3DF2FF");S.flash=performance.now();
-    say(N(p)+" got an Unholy Key! It jumps somewhere new\u2026");hud();
+    say(who(p)+" got an Unholy Key! It jumps somewhere new\u2026");hud();
     await wait(900);moveKey();await wait(500);
   }
   async function land(gen,p){
@@ -189,7 +189,7 @@ var KQ=(function(){
     var placed=(ranking||[]).slice(),ids=placed.map(function(r){return r.id;}),last=placed.length?Math.max.apply(null,placed.map(function(r){return r.place||1;}))+1:1;
     S.players.forEach(function(p){if(ids.indexOf(p.id)<0)placed.push({id:p.id,place:last});});
     var lines=[];
-    placed.forEach(function(r){var p=S.players.filter(function(q){return q.id===r.id;})[0];if(!p)return;var pay=PAY[Math.min(PAY.length-1,(r.place||last)-1)];p.notes+=pay;toast(p,"+"+pay+"♪","#7CF29A");lines.push((r.place===1?"\uD83E\uDD47 ":"")+N(p)+" +"+pay+"\u266A");});
+    placed.forEach(function(r){var p=S.players.filter(function(q){return q.id===r.id;})[0];if(!p)return;var pay=PAY[Math.min(PAY.length-1,(r.place||last)-1)];p.notes+=pay;toast(p,"+"+pay+"♪","#7CF29A");lines.push((r.place===1?"\uD83E\uDD47 ":"")+who(p)+" +"+pay+"\u266A");});
     var win=placed.filter(function(r){return r.place===1;})[0];S.bonus=win&&ranking&&ranking.length?win.id:null;
     hud();say(lines.slice(0,4).join(" · "));
     await wait(2600);
@@ -235,7 +235,7 @@ var KQ=(function(){
     if(!o||typeof o!=="object")return;ensureUI();
     LIVE.code=o.code||LIVE.code;LIVE.pub=!!o.pub;LIVE.full=!!o.full;LIVE.bots=o.bots|0;LIVE.picks=Array.isArray(o.picks)?o.picks:[];
     if(o.ph==="lobby"){if(!/lobby/.test(root.className)||!/on/.test(root.className))root.className="kq on lobby";lobbyDraw();loop();return;}
-    var now=performance.now();
+    var now=performance.now();if(!S.fx)S.fx=[];
     if(!S.sp||S.sp.length<24)S.sp=build();
     var old={};(S.players||[]).forEach(function(p){old[p.id]=p;});
     S.players=(o.pl||[]).map(function(q){var p=old[q.id]||{};var np={id:q.id,name:String(q.n||"").slice(0,24),color:q.c||"#888",lk:q.lk,look:p.look||(q.lk&&ART.looks.unpack(q.lk))||ART.looks.fromColor(q.c||"#888",(q.o|0)+1),pos:q.pos|0,keys:q.k|0,notes:q.no|0,ord:q.o|0,human:!!q.h};
@@ -300,7 +300,8 @@ var KQ=(function(){
     /* we're in a Key Quest room (from the room's first message) */
     enter:function(k){ensureUI();S.me=(B()&&B().me())||"me";S.mode=window.__kqHost?"host":"guest";LIVE.pub=!!(k&&k.pub);
       if(S.mode==="guest"&&k&&k.state){apply(k.state);return;}
-      root.className="kq on lobby";lobbyDraw();loop();if(S.mode==="host")push(true);},
+      root.className="kq on lobby";lobbyDraw();loop();
+      if(S.mode==="host"){LIVE.bots=0;var e=window.PARTYHOST&&PARTYHOST.eng();try{if(e)e.bots(0);}catch(x){}push(true);}},   /* no bots unless the host turns them on */
     state:function(o){if(S.mode==="guest")apply(o);},
     act:function(m){if(S.mode!=="host"||!S.need||!S.needRes)return;if(m.from===S.need.id&&(m.t|0)===S.need.t)S.needRes(m.v|0);},
     result:function(rk){if(S.mode==="host"&&S.resWait){var r=S.resWait;S.resWait=null;setTimeout(function(){r(rk);},3500);}}
@@ -400,7 +401,7 @@ var KQ=(function(){
     /* the key: a big neon key floating over its space, glowing and turning */
     if(S.key>=0){var kp=P(S.key),pul=0.5+0.5*Math.sin(now/300);
       g.strokeStyle="rgba(61,242,255,"+(0.35+pul*0.4)+")";g.lineWidth=3;g.strokeRect(kp[0]-R-5-pul*3,kp[1]-R*0.7-5-pul*3,R*2+10+pul*6,R*1.4+10+pul*6);
-      ART.neonKey(g,kp[0],kp[1]-R*2.1+Math.sin(now/400)*3,Math.max(2,Math.round(R/4.5)),ART.NEON_KEYS[Math.floor(now/600)%6],Math.sin(now/700)*0.12,1.2);}
+      ART.neonKey(g,kp[0],kp[1]-R*2.1+Math.sin(now/400)*3,Math.max(2,Math.round(R/4.5)),ART.NEON_KEYS[Math.floor(now/600)%6],(now/2200)%1,1.2);}
     /* the players: their own characters, standing on their spaces (sharing a space, side by side) */
     var ps=S.players.slice().sort(function(a,b){return P(a.pos)[1]-P(b.pos)[1];}),sc=Math.max(1,Math.floor(R/11));
     ps.forEach(function(p){
