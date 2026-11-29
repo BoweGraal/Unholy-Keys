@@ -28,15 +28,15 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.208"></script>
-<script src="tune.js?v=1.82.208"></script>
-<script src="gfx.js?v=1.82.208"></script>
-<script src="art.js?v=1.82.208"></script>
-<script src="qr.js?v=1.82.208"></script>
-<script src="voice.js?v=1.82.208"></script>
-<script src="instruments.js?v=1.82.208"></script>
-<script src="kart.js?v=1.82.208"></script>
-<script src="explain.js?v=1.82.208"></script>
+<script src="px8.js?v=1.82.209"></script>
+<script src="tune.js?v=1.82.209"></script>
+<script src="gfx.js?v=1.82.209"></script>
+<script src="art.js?v=1.82.209"></script>
+<script src="qr.js?v=1.82.209"></script>
+<script src="voice.js?v=1.82.209"></script>
+<script src="instruments.js?v=1.82.209"></script>
+<script src="kart.js?v=1.82.209"></script>
+<script src="explain.js?v=1.82.209"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -3501,6 +3501,7 @@ var GAME=(function(){
   /* the 4-key highway's rhythm, from the song's own rhythm at every level (its off-beats and syncopation too), just spaced out
      more on the easier levels: the on-beat notes go in first, then the song's other notes wherever the level's spacing allows
      (Easy 1 beat apart, Normal half a beat but never more than two quick ones running, Hard a third, Expert a quarter).
+     Off-grid (syncopated) notes are capped to a small share; the beat and half beat carry the chart.
      Only a long stretch where the song's playing but nothing was found gets notes on the beat. Holds: short ones become taps,
      long ones are cut to 2 beats (3 on Easy/Normal). Same song + level = the same notes on every phone. */
   function pump4(chart,diff,raw){if(!chart||!chart.steps||chart.hand||!chart.steps.length)return chart;
@@ -3513,8 +3514,19 @@ var GAME=(function(){
     var kept=[];
     function fits(t){/* binary-ish scan: no kept note closer than the level's spacing */for(var i=kept.length-1;i>=0;i--){var d=Math.abs(kept[i].t-t);if(d<minG)return false;if(kept[i].t<t-per*4)break;}return true;}
     function add(n){var i=kept.length;while(i>0&&kept[i-1].t>n.t)i--;kept.splice(i,0,n);}
-    cand.forEach(function(c){if(onBeat(c.t)&&fits(c.t))add(c);});                          /* the beat first */
-    cand.forEach(function(c){if(!onBeat(c.t)&&fits(c.t)&&(diff>=1||inPk(c.t)))add(c);});    /* then the song's off-beats */
+    /* where each of the song's notes sits: on the beat, on the half beat, on a quarter, or off the grid (syncopated) */
+    function kind(t){var f=bpos(t)%1;if(f<0)f+=1;if(f<0.12||f>0.88)return 0;if(Math.abs(f-0.5)<0.1)return 1;if(Math.abs(f-0.25)<0.07||Math.abs(f-0.75)<0.07)return 2;return 3;}
+    function songAt(t,w){for(var i=0;i<cand.length;i++){if(cand[i].t>t+w)break;if(cand[i].t>=t-w)return true;}return false;}
+    cand.forEach(function(c){if(kind(c.t)===0&&fits(c.t))add(c);});                          /* the beat first */
+    /* every beat the song is playing on gets its note (Normal and up), so the beat is the backbone, not the off-beats */
+    if(diff>=1&&cand.length){var bs=Math.ceil(bpos(cand[0].t)),be=Math.floor(bpos(cand[cand.length-1].t));
+      for(var bb=bs;bb<=be;bb++){var tb=Math.round(bt0+bb*per);if(fits(tb)&&songAt(tb,per*0.6))add({t:tb,h:0});}}
+    cand.forEach(function(c){if(kind(c.t)===1&&fits(c.t)&&(diff>=1||inPk(c.t)))add(c);});    /* then the half beats */
+    if(diff>=2)cand.forEach(function(c){if(kind(c.t)===2&&fits(c.t))add(c);});                /* quarters at Hard and up */
+    /* syncopated hits off the grid: a seasoning, never the meal. A small share of the notes, spread out, loud parts first */
+    var offCap=Math.round(kept.length*[0,0.06,0.1,0.14][diff]),offN=0,offs=[];
+    cand.filter(function(c){return kind(c.t)===3;}).sort(function(a,b){return (inPk(b.t)?1:0)-(inPk(a.t)?1:0)||a.t-b.t;}).forEach(function(c){
+      if(offN>=offCap||diff<1)return;if(offs.some(function(o){return Math.abs(c.t-o)<per*2;}))return;if(fits(c.t)){add(c);offN++;offs.push(c.t);}});
     /* Normal: at most two quick notes running, then a breath */
     if(diff===1){var out1=[],run=0;for(var i=0;i<kept.length;i++){var g=i?kept[i].t-out1[out1.length-1].t:1e9;if(out1.length&&g<per*0.75){if(run>=1)continue;run++;}else run=0;out1.push(kept[i]);}kept=out1;}
     /* a long stretch with the song playing but no notes: on the beat (every other beat on Easy) */
@@ -10649,7 +10661,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.208",SERVER_VERSION="";
+var PAGE_VERSION="1.82.209",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -11968,7 +11980,7 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.208"></script>
+<script src="lab.js?v=1.82.209"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>

@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.209 — Note highway / target dance / keys: the beat carries the chart again, off-beats are seasoning
+
+1. Practice Target dance or Note highway on Normal. Most notes land on the beat, with half-beat notes adding variety between them. Notes off the grid (syncopated) are rare, about one every couple of bars at most.
+2. Every beat where the song is playing has a note on Normal and up, so the chart doesn't skip the beat to chase off-beats.
+3. Hard adds quarter-beat notes; Expert has the most. Off-grid notes are capped at about 6% (Normal), 10% (Hard) and 14% (Expert) of the notes, never two within 2 beats.
+4. Step dance (the arrow pattern engine) is unchanged.
+
 ## v1.82.208 — Every panel game's X always fits on phones
 
 1. Practice on a phone, start Note highway (or any panel game). A red X sits at the right end of the game's header row, next to the speed and level buttons. Tap it: the round ends and you're back on the dance floor.
