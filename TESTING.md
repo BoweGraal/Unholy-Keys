@@ -1688,6 +1688,31 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.213 — Free dance circle: see the middle while planning, move on your turn, two-step from behind
+
+1. Free dance with the circle, on a phone with NEAR/WIDE on WIDE (the phone default). While the planner is open, the camera zooms onto whoever's in the middle of the circle, in the space above the planner (before it stayed zoomed out and the circle was hidden behind the planner).
+2. Your turn in the middle: push the left stick to the edge and you move around inside the circle (Running man's stick and the worm's wriggle too). You can't leave the circle, and you start back in the centre each turn. Other phones still see you in the centre for now.
+3. Two-step, facing away (back, back-left, back-right): the body slides toward the leg that steps out, matching the front view, instead of sliding the opposite way.
+
+## v1.82.212 — Dance walk race: you do the dance of the moment too
+
+1. Practice the dance walk race. When the dance changes (Sway, Spin, Shuffle, Wave, Bounce, Box step, Worm), your character switches with the bots. On Worm you're down on the floor wriggling like everyone else, not standing and walking.
+2. Before, your dance was only refreshed on a pad hit, so it stayed stuck on the first one.
+
+## v1.82.211 — Ski dance jumps: much easier on phones
+
+On a phone (touch screen) the dance-jump swoop is:
+1. Smaller: it sits in the middle of the screen (about half the width) instead of spanning it, so your thumb travels less.
+2. Wider: the line is about twice as fat and barely narrows toward the end.
+3. Simpler: one fewer bend on each jump, and no loop on jumps 2 and 3.
+4. Forgiving: you can stray much further before "OFF THE LINE", the hand is easier to grab, and the flick needs about 60% of the power.
+Desktop is unchanged.
+
+## v1.82.210 — Walking up-left / up-right no longer looks like walking backwards
+
+1. Walk diagonally up-left and up-right (stick or keys). The feet sweep back under the body the way you're heading, the same as walking down-left / down-right or sideways, instead of moonwalking.
+2. Arms swing with the legs the right way in those back views too. Other directions are unchanged.
+
 ## v1.82.209 — Note highway / target dance / keys: the beat carries the chart again, off-beats are seasoning
 
 1. Practice Target dance or Note highway on Normal. Most notes land on the beat, with half-beat notes adding variety between them. Notes off the grid (syncopated) are rare, about one every couple of bars at most.
