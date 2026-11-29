@@ -15,8 +15,15 @@ var KQ=(function(){
      take the whole song instead. The song part is cut to fit, round its big moment */
   var GAME_S=60,LEN={};POOL.forEach(function(m){if(!FULL[m])LEN[m]=GAME_S;});
   var NAMES={step:"Step dance",aim:"Target dance",keys:"Note highway",keys4:"Highway · 4 keys",mosh:"Mosh pit",skate:"Roller rink",ice:"Ice rink",keepy:"Keepy uppy",kart:"Mars Rally",walk:"Dance walk race",pipe:"Half pipe",ski:"Ski",fish:"Fishing",pond:"Pool fishing",boats:"Bumper boats",ball:"Ball run",sweep:"The Big Sweep",free:"Free dance"};
-  var S={on:false,gen:0},root=null,cv=null,g=null,raf=0;
+  var S={on:false,gen:0,mode:"prac",me:"me"},root=null,cv=null,g=null,raf=0;
+  /* who's who: in practice you're "me"; in a live room you're your room id. The host's phone runs the game ("host"),
+     everyone else's phone shows what it sends ("guest") */
+  function isMe(p){return p&&p.id===S.me;}
+  /* names in messages: the host writes ⟨id|n⟩ / ⟨id|s⟩ and each phone shows "You" / "Your" for itself, the name for others */
+  function N(p){return "\u27E8"+p.id+"|n\u27E9";}function NS(p){return "\u27E8"+p.id+"|s\u27E9";}
+  function fmt(t){return String(t||"").replace(/\u27E8([^|\u27E9]+)\|([ns])\u27E9/g,function(_,id,f){var p=(S.players||[]).filter(function(q){return q.id===id;})[0],nm=p?esc(p.name):"Someone";if(id===S.me)return f==="s"?"Your":"You";return f==="s"?nm+"'s":nm;});}
   function host(){return window.ukKQHost;}
+  function B(){return window.ukKQBridge;}
   function $(id){return document.getElementById(id);}
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 
@@ -51,8 +58,18 @@ var KQ=(function(){
     var gen=S.gen;return new Promise(function(res,rej){pend={rej:rej};
       var c=$("kqCtl");c.innerHTML="";if(msg){var m=document.createElement("div");m.className="kq-ask";m.textContent=msg;c.appendChild(m);}
       btns.forEach(function(b){var e=document.createElement("button");e.className="kq-b"+(b.alt?" alt":"");e.innerHTML=b.label;e.onclick=function(){if(gen!==S.gen)return;c.innerHTML="";pend=null;res(b.v);};c.appendChild(e);});});}
-  function say(t){var m=$("kqMsg");if(m)m.innerHTML=t;}
+  function say(t){S.msg=t;var m=$("kqMsg");if(m)m.innerHTML=fmt(t);}
   function toast(p,t,col){S.fx.push({p:p,t:t,col:col||"#fff",at:performance.now()});}
+  /* a choice for player p: your own buttons, a bot's quick pick, or (on the host) waiting for that player's phone (20 s, then the first choice) */
+  function decide(p,a,btns,msg,bot,ms){
+    if(isMe(p))return ask(btns,msg);
+    if(S.mode==="host"&&p.human&&B()&&B().viewers()[p.id])return remote(p,a,btns,msg);
+    return wait(ms||500).then(bot);}
+  function remote(p,a,btns,msg){var gen=S.gen;S.needT=(S.needT||0)+1;var t=S.needT;
+    S.need={id:p.id,a:a,t:t,msg:msg||"",b:btns.map(function(b){return{l:b.label,alt:b.alt?1:0};})};push(true);
+    return new Promise(function(res,rej){var done=false,tm=null;
+      S.needRes=function(v){if(done)return;done=true;clearTimeout(tm);S.need=null;S.needRes=null;push(true);res(btns[Math.max(0,Math.min(btns.length-1,v|0))].v);};
+      tm=setTimeout(function(){if(gen!==S.gen||!S.on){done=true;rej("kq-stop");return;}if(S.needRes)S.needRes(0);},20000);});}
 
   /* ---------- setup ---------- */
   function open(){
@@ -109,16 +126,16 @@ var KQ=(function(){
   }
   async function boardPhase(gen){
     var order=S.players.slice().sort(function(a,b){return a.ord-b.ord;});
-    if(S.bonus){var bp=S.players.filter(function(p){return p.id===S.bonus;})[0];S.bonus=null;if(bp)await turn(gen,bp,"⭐ "+esc(bp.name)+" won the minigame: BONUS ROLL!");}
+    if(S.bonus){var bp=S.players.filter(function(p){return p.id===S.bonus;})[0];S.bonus=null;if(bp)await turn(gen,bp,"\u2B50 "+N(bp)+" won the minigame: BONUS ROLL!");}
     for(var t=0;t<TURNS;t++)for(var i=0;i<order.length;i++){alive(gen);await turn(gen,order[i],null,t);}
     S.cur=null;hud();
   }
   async function turn(gen,p,label,t){
     S.cur=p;hud();
     var final=S.si>=S.segs.length;
-    say(label||((p.id==="me"?"Your":esc(p.name)+"'s")+" turn · "+(t+1)+" of "+TURNS+(final?" · last turns!":"")));
+    say(label||(NS(p)+" turn \u00b7 "+(t+1)+" of "+TURNS+(final?" \u00b7 last turns!":"")));
     var r;
-    if(p.id==="me"){await ask([{label:"🎲 ROLL",v:1}]);}else await wait(650);
+    await decide(p,"roll",[{label:"\uD83C\uDFB2 ROLL",v:1}],null,function(){return 1;},650);
     /* the die tumbles, then lands */
     var t0=performance.now();while(performance.now()-t0<700){S.dice={v:1+Math.floor(Math.random()*6),roll:true};await wait(70);}
     r=1+Math.floor(Math.random()*6);S.dice={v:r,roll:false};await wait(450);
@@ -126,8 +143,7 @@ var KQ=(function(){
       alive(gen);S.dice={v:s,roll:false};
       var nx=S.sp[p.pos].next,to=nx[0];
       if(nx.length>1){
-        if(p.id==="me")to=await ask([{label:"→ Main road",v:nx[0]},{label:"↗ Short cut",v:nx[1]}],"Which way?");
-        else{await wait(300);to=Math.random()<0.55?nx[1]:nx[0];}
+        var a0=nx[0],a1=nx[1];to=await decide(p,"path",[{label:"\u2192 Main road",v:a0},{label:"\u2197 Short cut",v:a1}],"Which way?",function(){return Math.random()<0.55?a1:a0;},300);
       }
       await hop(p,to);
       if(to===S.key)await keySpot(gen,p);
@@ -138,13 +154,12 @@ var KQ=(function(){
   }
   function hop(p,to){p.from=p.pos;p.pos=to;p.hopT=performance.now();return wait(230);}
   async function keySpot(gen,p){
-    if(p.notes<COST){toast(p,"need "+COST+"♪","#ff8a8a");say((p.id==="me"?"You need ":esc(p.name)+" needs ")+COST+"♪ for the key.");await wait(700);return;}
+    if(p.notes<COST){toast(p,"need "+COST+"♪","#ff8a8a");say(N(p)+" can't afford the key yet ("+COST+"\u266A).");await wait(700);return;}
     var buy=true;
-    if(p.id==="me")buy=await ask([{label:"🗝 BUY · "+COST+"♪",v:true},{label:"Skip",v:false,alt:true}],"An Unholy Key! Buy it for "+COST+"♪?");
-    else await wait(500);
+    buy=await decide(p,"buy",[{label:"\uD83D\uDDDD BUY \u00b7 "+COST+"\u266A",v:true},{label:"Skip",v:false,alt:true}],"An Unholy Key! Buy it for "+COST+"\u266A?",function(){return true;},500);
     if(!buy)return;
     p.notes-=COST;p.keys++;toast(p,"+1 🗝","#3DF2FF");S.flash=performance.now();
-    say((p.id==="me"?"You got":esc(p.name)+" got")+" an Unholy Key! It jumps somewhere new…");hud();
+    say(N(p)+" got an Unholy Key! It jumps somewhere new\u2026");hud();
     await wait(900);moveKey();await wait(500);
   }
   async function land(gen,p){
@@ -162,17 +177,19 @@ var KQ=(function(){
     S.roul={name:"",at:performance.now()};
     var spins=14;for(var i=0;i<spins;i++){S.roul.name=NAMES[POOL[Math.floor(Math.random()*POOL.length)]];await wait(60+i*i*3);}
     S.roul.name=NAMES[seg.mode]||seg.mode;S.roul.done=true;await wait(1800);S.roul=null;
-    root.className="kq on away";
+    root.className="kq on away";push(true);
     var ranking=await new Promise(function(res){
+      if(S.mode==="host"){var e=window.PARTYHOST&&PARTYHOST.eng();S.resWait=res;var tm=setTimeout(function(){if(S.resWait===res){S.resWait=null;res([]);}},7*60000);   /* the minigame runs on the host engine; its result comes back with the round */
+        if(!e||!e.kqRound(seg.song,seg.mode,seg.part||0,seg.lens||null)){clearTimeout(tm);S.resWait=null;res([]);}return;}
       if(window.__kqFake){setTimeout(function(){res(S.players.slice().sort(function(){return Math.random()-0.5;}).map(function(p,i){return{id:p.id,name:p.name,place:i+1,score:100-i};}));},window.__kqFake);return;}   /* tests: a pretend minigame */
       host().play({mode:seg.mode,song:seg.song,part:seg.part,lens:seg.lens},res);});
     alive(gen);
-    root.className="kq on board";
+    root.className="kq on board";push(true);
     /* notes by place; anyone who didn't score is last */
     var placed=(ranking||[]).slice(),ids=placed.map(function(r){return r.id;}),last=placed.length?Math.max.apply(null,placed.map(function(r){return r.place||1;}))+1:1;
     S.players.forEach(function(p){if(ids.indexOf(p.id)<0)placed.push({id:p.id,place:last});});
     var lines=[];
-    placed.forEach(function(r){var p=S.players.filter(function(q){return q.id===r.id;})[0];if(!p)return;var pay=PAY[Math.min(PAY.length-1,(r.place||last)-1)];p.notes+=pay;toast(p,"+"+pay+"♪","#7CF29A");lines.push((r.place===1?"🥇 ":"")+esc(p.name)+" +"+pay+"♪");});
+    placed.forEach(function(r){var p=S.players.filter(function(q){return q.id===r.id;})[0];if(!p)return;var pay=PAY[Math.min(PAY.length-1,(r.place||last)-1)];p.notes+=pay;toast(p,"+"+pay+"♪","#7CF29A");lines.push((r.place===1?"\uD83E\uDD47 ":"")+N(p)+" +"+pay+"\u266A");});
     var win=placed.filter(function(r){return r.place===1;})[0];S.bonus=win&&ranking&&ranking.length?win.id:null;
     hud();say(lines.slice(0,4).join(" · "));
     await wait(2600);
@@ -180,13 +197,138 @@ var KQ=(function(){
   function standingsList(){return S.players.slice().sort(function(a,b){return b.keys-a.keys||b.notes-a.notes;});}
   function finish(){
     var L=standingsList(),w=L[0];S.cur=null;S.end={at:performance.now(),w:w};
-    root.className="kq on end";
-    $("kqEnd").innerHTML='<div class="kq-title">'+(w.id==="me"?"YOU WIN!":esc(w.name).toUpperCase()+" WINS!")+'</div>'+
+    root.className="kq on end";push(true);endScreen(L);
+  }
+  function endScreen(L){var w=L[0];
+    $("kqEnd").innerHTML='<div class="kq-title">'+(isMe(w)?"YOU WIN!":esc(w.name).toUpperCase()+" WINS!")+'</div>'+
       '<div class="kq-tbl">'+L.map(function(p,i){return '<div class="kq-tr'+(i===0?" win":"")+'"><b>'+(i+1)+'</b><span>'+esc(p.name)+'</span><em>🗝 '+p.keys+'</em><i>'+p.notes+'♪</i></div>';}).join("")+'</div>'+
       '<div class="kq-row"><button class="kq-b" id="kqAgain">🎲 PLAY AGAIN</button><button class="kq-b alt" id="kqDone">EXIT</button></div>';
-    $("kqAgain").onclick=open;$("kqDone").onclick=close;
+    $("kqAgain").onclick=S.mode==="host"?lobbyBack:S.mode==="guest"?function(){root.className="kq on lobby";}:open;$("kqDone").onclick=close;
+    if(S.mode==="guest"){$("kqAgain").textContent="LOBBY";}
   }
-  function close(){S.on=false;S.gen++;if(pend){try{pend.rej("kq-stop");}catch(e){}pend=null;}try{host().stop();}catch(e){}if(root)root.className="kq";cancelAnimationFrame(raf);raf=0;}
+  function close(){if(S.mode!=="prac"&&root&&!/setup/.test(root.className)){root.className="kq";return;}S.on=false;S.gen++;if(pend){try{pend.rej("kq-stop");}catch(e){}pend=null;}try{host().stop();}catch(e){}if(root)root.className="kq";cancelAnimationFrame(raf);raf=0;}
+
+  /* ==================== LIVE ROOMS ====================
+     The host's phone runs the board (S.mode "host") and sends it to everyone ~8 times a second when it changes; players'
+     phones show it (S.mode "guest") and send back their roll / path / buy. The minigames run on the host engine (index.html,
+     hidden on the host's phone) on each player's song, cut to its best minute. 8 players at most. */
+  var lastSent="",pushT=0,LIVE={code:"",pub:false,full:false,bots:0,picks:[]};
+  function packLook(p){try{return ART.looks.pack(p.look);}catch(e){return "";}}
+  function snap(){
+    var ph=root?(/lobby/.test(root.className)?"lobby":/away/.test(root.className)?"away":/end/.test(root.className)?"end":"board"):"lobby",now=performance.now();
+    var o={ph:ph,code:LIVE.code,pub:LIVE.pub?1:0,full:LIVE.full?1:0,bots:LIVE.bots,picks:LIVE.picks};
+    if(ph!=="lobby"&&S.players){
+      o.key=S.key;o.si=S.si;o.of=S.segs?S.segs.length:0;o.cur=S.cur?S.cur.id:null;o.dice=S.dice||null;o.msg=S.msg||"";o.need=S.need||null;
+      o.roul=S.roul?{n:S.roul.name,d:S.roul.done?1:0}:null;o.flash=S.flash&&now-S.flash<600?1:0;
+      o.pl=S.players.map(function(p){return{id:p.id,n:p.name,c:p.color,lk:p.lk||(p.lk=packLook(p)),pos:p.pos,k:p.keys,no:p.notes,o:p.ord,h:p.human?1:0};});
+      o.fx=S.fx.filter(function(f){return now-f.at<1400;}).map(function(f){return{id:f.p.id,t:f.t,c:f.col,a:Math.round(now-f.at)};});
+      if(ph==="end")o.end=standingsList().map(function(p){return p.id;});
+    }
+    return o;}
+  function push(force){if(S.mode!=="host")return;var now=performance.now();if(!force&&now-pushT<110)return;pushT=now;
+    var o=snap(),fxs=o.fx;delete o.fx;var js=JSON.stringify(o);o.fx=fxs;   /* only when something changed (the toasts' ages don't count) */
+    if(js===lastSent&&!(fxs&&fxs.length&&force))return;lastSent=js;try{B().send({type:"kq",s:o});}catch(e){}}
+  setInterval(function(){if(S.mode==="host"&&root&&/on/.test(root.className))push(false);},150);
+  /* a guest: show what the host sent */
+  var lastNeed=0;
+  function apply(o){
+    if(!o||typeof o!=="object")return;ensureUI();
+    LIVE.code=o.code||LIVE.code;LIVE.pub=!!o.pub;LIVE.full=!!o.full;LIVE.bots=o.bots|0;LIVE.picks=Array.isArray(o.picks)?o.picks:[];
+    if(o.ph==="lobby"){if(!/lobby/.test(root.className)||!/on/.test(root.className))root.className="kq on lobby";lobbyDraw();loop();return;}
+    var now=performance.now();
+    if(!S.sp||S.sp.length<24)S.sp=build();
+    var old={};(S.players||[]).forEach(function(p){old[p.id]=p;});
+    S.players=(o.pl||[]).map(function(q){var p=old[q.id]||{};var np={id:q.id,name:String(q.n||"").slice(0,24),color:q.c||"#888",lk:q.lk,look:p.look||(q.lk&&ART.looks.unpack(q.lk))||ART.looks.fromColor(q.c||"#888",(q.o|0)+1),pos:q.pos|0,keys:q.k|0,notes:q.no|0,ord:q.o|0,human:!!q.h};
+      if(p.pos!==undefined&&p.pos!==np.pos){np.from=p.pos;np.hopT=now;}else{np.from=p.from;np.hopT=p.hopT;}return np;});
+    S.key=o.key;S.si=o.si|0;S.segs={length:o.of|0};S.cur=S.players.filter(function(p){return p.id===o.cur;})[0]||null;S.dice=o.dice||null;
+    S.roul=o.roul?{name:o.roul.n,done:!!o.roul.d}:null;if(o.flash&&!(S.flash&&now-S.flash<700))S.flash=now;
+    (o.fx||[]).forEach(function(f){var p=S.players.filter(function(q){return q.id===f.id;})[0];if(!p)return;var at=now-(f.a|0);if(!S.fx.some(function(x){return x.p.id===f.id&&x.t===f.t&&Math.abs(x.at-at)<400;}))S.fx.push({p:p,t:f.t,col:f.c,at:at});});
+    say(o.msg||"");hud();
+    var cls="kq on "+(o.ph==="away"?"away":o.ph==="end"?"end":"board");if(root.className!==cls)root.className=cls;
+    if(o.ph==="end"&&Array.isArray(o.end)&&!S.end){var L=o.end.map(function(id){return S.players.filter(function(p){return p.id===id;})[0];}).filter(Boolean);if(L.length){S.end={at:now,w:L[0]};endScreen(L);}}
+    if(o.ph!=="end")S.end=null;
+    /* my move: my buttons; someone else's: their name */
+    var nd=o.need;
+    if(nd&&nd.id===S.me){if(nd.t!==lastNeed){lastNeed=nd.t;var c=$("kqCtl");c.innerHTML="";if(nd.msg){var m=document.createElement("div");m.className="kq-ask";m.textContent=nd.msg;c.appendChild(m);}
+        (nd.b||[]).forEach(function(b,i){var e=document.createElement("button");e.className="kq-b"+(b.alt?" alt":"");e.innerHTML=esc(b.l);e.onclick=function(){c.innerHTML="";try{B().send({type:"kq-act",a:nd.a,v:i,t:nd.t});}catch(x){}};c.appendChild(e);});}}
+    else{if(lastNeed){lastNeed=0;$("kqCtl").innerHTML="";}}
+    loop();}
+  /* ---- the lobby: who's in, everyone's song, and (host) the settings and START ---- */
+  function lobbyPlayers(){var L=[],viewers=B()?B().viewers():null;if(!viewers)return L;Object.keys(viewers).forEach(function(id){var v=viewers[id];if(!v)return;L.push({id:id,name:v.name||"?",color:v.color||"#888",look:v.look,bot:!!v.bot});});
+    L.sort(function(a,b){return (a.id===S.me?-1:0)-(b.id===S.me?-1:0);});return L;}
+  function myPick(){var me=S.me;return LIVE.picks.filter(function(x){return x.from===me;})[0];}
+  function lobbyDraw(){
+    var el=$("kqLobby");if(!el)return;var host=S.mode==="host",pl=lobbyPlayers(),humans=pl.filter(function(p){return !p.bot;}),mp=myPick();
+    var picks=LIVE.picks,nSongs=picks.length,games=LIVE.full?nSongs:nSongs*2;
+    el.innerHTML='<div class="kq-title">KEY QUEST</div>'+
+      '<div class="kq-code">ROOM <b>'+esc(LIVE.code||(B()?B().room():""))+'</b> · '+(LIVE.pub?"PUBLIC":"PRIVATE")+' · '+humans.length+'/8</div>'+
+      '<div class="kq-h">PLAYERS</div><div class="kq-pl">'+pl.map(function(p){var pk=picks.filter(function(x){return x.from===p.id;})[0];
+        return '<div class="kq-pr"><i style="background:'+esc(p.color)+'"></i><b>'+esc(p.id===S.me?"You":p.name)+(p.bot?" 🤖":"")+'</b><span>'+(p.bot?"plays along":pk?"♫ "+esc(pk.t):"picking a song…")+'</span></div>';}).join("")+'</div>'+
+      '<div class="kq-row"><button class="kq-b'+(mp?" alt":"")+'" id="kqPick">'+(mp?"🎵 Change your song":"🎵 Pick your song")+'</button></div>'+
+      '<div class="kq-sub">'+(mp?"Your song: "+esc(mp.t):"Pick one song: from your phone, YouTube or the game's songs. Each song plays 2 minigames (its best minute each).")+'</div>'+
+      (host?'<div class="kq-h">SETTINGS</div><div class="kq-row"><button class="kq-opt'+(LIVE.full?"":" on")+'" data-full="0">2 per song<small>the best minute each</small></button><button class="kq-opt'+(LIVE.full?" on":"")+'" data-full="1">Full songs<small>1 per song</small></button></div>'+
+        '<div class="kq-row"><button class="kq-opt'+(LIVE.bots?" on":"")+'" id="kqBots">🤖 Fill to 4 with bots: '+(LIVE.bots?"ON":"OFF")+'</button></div>'+
+        '<div class="kq-sub">'+nSongs+' song'+(nSongs===1?"":"s")+' · '+games+' minigame'+(games===1?"":"s")+'</div>'+
+        '<div class="kq-row"><button class="kq-b" id="kqLGo"'+(nSongs&&pl.length>=2?"":" disabled")+'>🎲 START</button></div>'+(pl.length<2?'<div class="kq-sub">Waiting for players (or turn on bots).</div>':'')
+      :'<div class="kq-sub">The host starts the game when everyone\'s ready.</div>')+
+      '<div class="kq-row"><button class="kq-b alt" id="kqLeave">Leave</button></div>';
+    $("kqPick").onclick=function(){var sr=document.getElementById("songReq");if(sr){sr.classList.add("on");sr.style.zIndex="9700";}};
+    $("kqLeave").onclick=function(){if(confirm("Leave this Key Quest?"))location.href=location.pathname;};
+    if(host){Array.prototype.forEach.call(el.querySelectorAll(".kq-opt[data-full]"),function(b){b.onclick=function(){LIVE.full=b.getAttribute("data-full")==="1";lobbyDraw();push(true);};});
+      $("kqBots").onclick=function(){LIVE.bots=LIVE.bots?0:4;var e=PARTYHOST.eng();if(e)e.bots(LIVE.bots);lobbyDraw();push(true);};
+      var go=$("kqLGo");if(go)go.onclick=function(){try{PARTYHOST.unlock();}catch(e){}liveBegin();};}
+  }
+  /* host: keep the lobby fresh (songs arrive, people join) */
+  setInterval(function(){if(S.mode!=="host"||!root||!/lobby/.test(root.className))return;var e=window.PARTYHOST&&PARTYHOST.eng();if(!e||!e.kqSongs)return;
+    LIVE.picks=e.kqSongs().map(function(x){return{key:x.key,t:x.t,by:x.by,from:x.from};});LIVE.code=e.code();lobbyDraw();push(false);},1000);
+  setInterval(function(){if(S.mode==="guest"&&root&&/lobby/.test(root.className))lobbyDraw();},2000);   /* people come and go */
+  function liveBegin(){
+    var e=PARTYHOST.eng(),pl=lobbyPlayers(),songs=e.kqSongs();if(!songs.length||pl.length<2)return;
+    e.kqOpen(false);
+    S.gen++;S.on=true;S.sp=build();S.fx=[];S.dice=null;S.bonus=null;S.cur=null;S.end=null;S.need=null;
+    S.players=pl.map(function(p,i){return{id:p.id,name:p.name,color:p.color,look:p.look,pos:0,keys:0,notes:START_NOTES,ord:i,human:!p.bot};});
+    /* the songs in the order people joined (the host's first) */
+    var ord={};pl.forEach(function(p,i){ord[p.id]=i;});songs.sort(function(a,b){return (ord[a.from]===undefined?99:ord[a.from])-(ord[b.from]===undefined?99:ord[b.from]);});
+    S.segs=[];songs.forEach(function(sg){
+      if(LIVE.full||sg.yt)S.segs.push({song:sg.key,seg:null,mode:pickGame(true)});   /* a YouTube song can't be cut yet: one game, the whole song */
+      else{var m1=pickGame(false),m2=pickGame(false),lens=[LEN[m1]*1000,LEN[m2]*1000];S.segs.push({song:sg.key,part:0,lens:lens,mode:m1});S.segs.push({song:sg.key,part:1,lens:lens,mode:m2});}});
+    S.si=0;S.key=-1;moveKey();
+    root.className="kq on board";loop();push(true);
+    run(S.gen).catch(function(x){if(x!=="kq-stop")console.error(x);});}
+  function lobbyBack(){S.on=false;S.gen++;S.end=null;var e=PARTYHOST.eng();if(e)e.kqOpen(true);root.className="kq on lobby";lobbyDraw();push(true);}
+  var live={
+    /* we're in a Key Quest room (from the room's first message) */
+    enter:function(k){ensureUI();S.me=(B()&&B().me())||"me";S.mode=window.__kqHost?"host":"guest";LIVE.pub=!!(k&&k.pub);
+      if(S.mode==="guest"&&k&&k.state){apply(k.state);return;}
+      root.className="kq on lobby";lobbyDraw();loop();if(S.mode==="host")push(true);},
+    state:function(o){if(S.mode==="guest")apply(o);},
+    act:function(m){if(S.mode!=="host"||!S.need||!S.needRes)return;if(m.from===S.need.id&&(m.t|0)===S.need.t)S.needRes(m.v|0);},
+    result:function(rk){if(S.mode==="host"&&S.resWait){var r=S.resWait;S.resWait=null;setTimeout(function(){r(rk);},3500);}}
+  };
+  /* ---- the main menu's Key Quest: host (public / private), find a game, join with a code, or practice ---- */
+  function menu(){
+    ensureUI();S.mode="prac";root.className="kq on setup";loop();
+    function nameOk(){var n=document.getElementById("inName");if(n&&n.value.trim())return true;close();try{B().menu("menu");}catch(e){}if(n){n.placeholder="Type your name first";n.focus();}return false;}
+    $("kqSetup").innerHTML='<div class="kq-title">KEY QUEST</div><div class="kq-sub">The party board game: roll round the board, win minigames on everyone\'s songs, and buy the neon Unholy Keys. Up to 8 players.</div>'+
+      '<div class="kq-col"><button class="kq-b" data-m="pub">🌍 Host a public game<small>anyone can find it</small></button><button class="kq-b" data-m="priv">🔒 Host a private game<small>friends join with the code</small></button>'+
+      '<button class="kq-b alt" data-m="find">🔎 Find a game</button><button class="kq-b alt" data-m="code">🔢 Join with a code</button><button class="kq-b alt" data-m="prac">🤖 Practice with bots</button><button class="kq-b alt" data-m="x">Back</button></div><div id="kqFind"></div>';
+    Array.prototype.forEach.call($("kqSetup").querySelectorAll("[data-m]"),function(b){b.onclick=function(){var m=b.getAttribute("data-m");
+      if(m==="x"){close();return;}
+      if(m==="prac"){close();try{B().practice();document.body.classList.remove("pr-open");}catch(e){}setTimeout(open,150);return;}
+      if(!nameOk())return;
+      if(m==="pub"||m==="priv"){close();PARTYHOST.start({tv:false,kq:true,pub:m==="pub"});return;}
+      if(m==="code"){var c=(prompt("Room code")||"").trim().toUpperCase();if(c){close();joinRoom(c);}return;}
+      if(m==="find")find();};});}
+  function joinRoom(c){var r=document.getElementById("inRoom");if(r)r.value=c;var b=document.getElementById("enterBtn");if(b)b.click();}
+  function find(){var box=$("kqFind");box.innerHTML='<div class="kq-sub">Looking for games…</div>';var sk;
+    try{sk=new WebSocket(B().url());}catch(e){box.innerHTML='<div class="kq-sub">Couldn\'t reach the server.</div>';return;}
+    sk.onopen=function(){sk.send(JSON.stringify({type:"kq-list"}));};
+    sk.onerror=function(){box.innerHTML='<div class="kq-sub">Couldn\'t reach the server.</div>';};
+    sk.onmessage=function(ev){var m;try{m=JSON.parse(ev.data);}catch(x){return;}if(m.type!=="kq-list")return;try{sk.close();}catch(x){}
+      var L=Array.isArray(m.rooms)?m.rooms:[];
+      box.innerHTML='<div class="kq-h">OPEN GAMES</div>'+(L.length?L.map(function(r){return '<button class="kq-song kq-room" data-c="'+esc(r.room)+'">'+esc(r.name)+'\'s game · '+(r.n|0)+'/'+(r.max|0)+' players <b>JOIN</b></button>';}).join(""):'<div class="kq-sub">No public games waiting right now. Host one!</div>')+'<div class="kq-row"><button class="kq-b alt" id="kqRef">↻ Refresh</button></div>';
+      Array.prototype.forEach.call(box.querySelectorAll(".kq-room"),function(b){b.onclick=function(){close();joinRoom(b.getAttribute("data-c"));};});
+      $("kqRef").onclick=find;};}
 
   /* ---------- the screen ---------- */
   function ensureUI(){
@@ -203,8 +345,10 @@ var KQ=(function(){
       "#kqMsg{font-size:12px;line-height:1.4;min-height:34px;margin-bottom:6px;text-shadow:0 2px 0 #000}"+
       "#kqCtl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;min-height:54px;align-items:center}.kq-ask{width:100%;font-size:12px;color:#FFE83D}"+
       ".kq-b{font:800 17px 'Silkscreen',monospace;padding:12px 22px;min-width:150px;background:linear-gradient(135deg,#d3549f,#7f77dd);color:#fff;border:2px solid #ffb3e0;box-shadow:0 0 14px rgba(255,61,168,.5)}.kq-b.alt{background:#241a44;border-color:#5a4c9a;box-shadow:none;min-width:100px}.kq-b:disabled{opacity:.4}"+
-      ".kq.setup #kqSetup,.kq.end #kqEnd{display:block}#kqSetup,#kqEnd{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,94vw);max-height:88vh;overflow:auto;background:rgba(18,12,38,.94);border:2px solid #7f77dd;box-shadow:0 0 30px rgba(61,242,255,.25);padding:16px;text-align:center}"+
-      ".kq.setup #kqBot,.kq.end #kqBot,.kq.setup #kqHud{display:none}"+
+      ".kq.setup #kqSetup,.kq.end #kqEnd,.kq.lobby #kqLobby{display:block}#kqSetup,#kqEnd,#kqLobby{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,94vw);max-height:88vh;overflow:auto;background:rgba(18,12,38,.94);border:2px solid #7f77dd;box-shadow:0 0 30px rgba(61,242,255,.25);padding:16px;text-align:center}"+
+      ".kq.setup #kqBot,.kq.end #kqBot,.kq.setup #kqHud,.kq.lobby #kqBot,.kq.lobby #kqHud{display:none}"+
+      ".kq-code{font-size:13px;color:#FFE83D;margin:4px 0 6px}.kq-code b{font-size:20px;color:#fff;letter-spacing:3px}.kq-pl{text-align:left}.kq-pr{display:flex;align-items:center;gap:8px;padding:6px 4px;border-bottom:1px solid #2c2352;font-size:13px}.kq-pr i{width:10px;height:10px;flex:none}.kq-pr span{margin-left:auto;font:12px system-ui;color:#cfc6f2;text-align:right;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"+
+      ".kq-col{display:flex;flex-direction:column;gap:8px;margin-top:12px}.kq-col .kq-b{width:100%}.kq-b small{display:block;font:11px system-ui;opacity:.85;margin-top:2px}.kq-room{width:100%;display:flex;justify-content:space-between}.kq-room b{color:#3DF2FF}"+
       ".kq-title{font:800 30px 'Silkscreen',monospace;color:#3DF2FF;text-shadow:0 0 12px #3DF2FF,0 0 2px #fff;margin:4px 0 8px;letter-spacing:2px}"+
       ".kq-sub{font:12px/1.45 system-ui,sans-serif;color:#cfc6f2;margin:6px 0}.kq-h{font-size:11px;color:#FF3DA8;margin:12px 0 6px;text-align:left}"+
       ".kq-songs{display:flex;flex-wrap:wrap;gap:5px;max-height:30vh;overflow:auto}.kq-song{font:12px system-ui;padding:7px 9px;background:#1d1538;color:#e8e2ff;border:2px solid #3a2f66;text-align:left}.kq-song.on{background:#3b2370;border-color:#FF3DA8}"+
@@ -212,14 +356,14 @@ var KQ=(function(){
       ".kq-tbl{margin:10px auto;max-width:380px}.kq-tr{display:flex;gap:10px;align-items:center;padding:7px 10px;border-bottom:1px solid #3a2f66;font-size:14px}.kq-tr span{flex:1;text-align:left}.kq-tr em{font-style:normal;color:#3DF2FF}.kq-tr i{font-style:normal;color:#FFE83D;width:52px;text-align:right}.kq-tr.win{background:rgba(255,232,61,.12);border:2px solid #FFE83D}";
     document.head.appendChild(st);
     root=document.createElement("div");root.id="kq";root.className="kq";
-    root.innerHTML='<canvas id="kqCv"></canvas><div id="kqHud"></div><button id="kqX" title="Leave Key Quest">X</button><div id="kqBot"><div id="kqMsg"></div><div id="kqCtl"></div></div><div id="kqSetup"></div><div id="kqEnd"></div>';
+    root.innerHTML='<canvas id="kqCv"></canvas><div id="kqHud"></div><button id="kqX" title="Leave Key Quest">X</button><div id="kqBot"><div id="kqMsg"></div><div id="kqCtl"></div></div><div id="kqSetup"></div><div id="kqEnd"></div><div id="kqLobby"></div>';
     document.body.appendChild(root);
     cv=$("kqCv");g=cv.getContext("2d");
     $("kqX").onclick=close;
   }
   function hud(){
     var h=$("kqHud");if(!h||!S.players)return;
-    h.innerHTML=standingsList().map(function(p){return '<div class="kq-chip'+(S.cur===p?" cur":"")+'"><i style="background:'+p.color+'"></i>'+esc(p.id==="me"?"YOU":p.name)+' <em>🗝'+p.keys+'</em> <u>'+p.notes+'♪</u></div>';}).join("")+
+    h.innerHTML=standingsList().map(function(p){return '<div class="kq-chip'+(S.cur===p?" cur":"")+'"><i style="background:'+p.color+'"></i>'+esc(isMe(p)?"YOU":p.name)+' <em>🗝'+p.keys+'</em> <u>'+p.notes+'♪</u></div>';}).join("")+
       '<div class="kq-chip">'+(S.si<S.segs.length?"GAME "+(S.si+1)+"/"+S.segs.length:"LAST TURNS")+'</div>';
   }
   /* board area in screen pixels */
@@ -237,7 +381,7 @@ var KQ=(function(){
     /* the backdrop: a dark club floor with a faint neon grid */
     var bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,"#140a2a");bg.addColorStop(1,"#07040f");g.fillStyle=bg;g.fillRect(0,0,W,H);
     g.strokeStyle="rgba(127,119,221,.08)";g.lineWidth=1;for(var gx=0;gx<W;gx+=28){g.beginPath();g.moveTo(gx,0);g.lineTo(gx,H);g.stroke();}for(var gy=0;gy<H;gy+=28){g.beginPath();g.moveTo(0,gy);g.lineTo(W,gy);g.stroke();}
-    if(root.classList.contains("setup")||!S.sp){
+    if(root.classList.contains("setup")||root.classList.contains("lobby")||!S.sp){
       /* the setup screen: keys drifting about behind the panel */
       for(var k=0;k<9;k++){var a=now/2600+k*0.7;ART.neonKey(g,W*(0.1+0.8*((k*0.37+now/90000)%1)),H*(0.5+0.42*Math.sin(a+k)),3,ART.NEON_KEYS[k%6],(now/2000+k*0.13)%1,0.8);}
       raf=requestAnimationFrame(frame);return;}
@@ -287,5 +431,5 @@ var KQ=(function(){
   window.addEventListener("resize",function(){if(S.on)loop();});
   /* tests */
   window.ukKQ=function(){return S.on?{seg:S.si,of:S.segs.length,key:S.key,players:S.players.map(function(p){return{id:p.id,pos:p.pos,keys:p.keys,notes:p.notes};}),modes:S.segs.map(function(x){return x.mode;})}:null;};
-  return{open:open,close:close,begin:begin,COST:COST};
+  return{open:open,menu:menu,close:close,begin:begin,live:live,COST:COST};
 })();

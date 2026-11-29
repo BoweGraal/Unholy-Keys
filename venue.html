@@ -2067,8 +2067,8 @@ var MENU=(function(){
       if(h==="phones")PARTYHOST.start({tv:false});else if(h==="tv")PARTYHOST.start({tv:true});else if(h==="pc")location.href="index.html?host";});};
   cv.onclick=function(){view("char");};
   document.getElementById("mmPrac").onclick=function(){saveName();PRACTICE.enter();};
-  /* Key Quest: the party board game, the other main game beside the music show (practice with bots for now) */
-  document.getElementById("mmKQ").onclick=function(){saveName();PRACTICE.enter();document.body.classList.remove("pr-open");setTimeout(function(){if(window.KQ)KQ.open();},150);};
+  /* Key Quest: the party board game, the other main game beside the music show */
+  document.getElementById("mmKQ").onclick=function(){saveName();if(window.KQ)KQ.menu();};   /* host (public / private), find a game, join with a code, or practice */
   document.getElementById("mmTvp").onclick=function(){saveName();TVP.enter();};
   Array.prototype.forEach.call(js.querySelectorAll("[data-to]"),function(b){b.onclick=function(){view(b.getAttribute("data-to"));};});
   var mkW=document.getElementById("mkWarn");function mkLeave(){mkW.style.display="none";view("menu");}
@@ -2476,6 +2476,9 @@ var GVOTE=(function(){
   window.ukGvote=function(){return st&&{opts:st.opts,counts:st.counts,done:st.done,win:st.win,mine:mine};};
   return{on:on};
 })();
+/* Key Quest (keyquest.js, outside this script) reaches the room through this */
+window.ukKQBridge={send:function(o){wsSend(o);},viewers:function(){return viewers;},me:function(){return myId;},room:function(){return typeof roomCode!=="undefined"?roomCode:"";},url:function(){return LIVE_URL;},
+  practice:function(){PRACTICE.enter();},menu:function(v){MENU.view(v);}};
 function wsSend(obj){
   if(TVSCREEN)return;   /* a TV screen only watches */
   if(ws&&wsReady)ws.send(JSON.stringify(obj));
@@ -2503,6 +2506,9 @@ function handleMsg(msg){
   if(msg.type==="drgEnd"){DRAGON.over(msg);return;}
   if(msg.type==="drgEncore"){DRAGON.enc(msg);return;}
   if(msg.type==="pl-state"){PLV.set(msg);return;}
+  /* Key Quest rooms: the board from the host's phone, players' moves to the host */
+  if(msg.type==="kq"){if(window.KQ)KQ.live.state(msg.s);return;}
+  if(msg.type==="kq-act"){if(window.KQ)KQ.live.act(msg);return;}
   if(msg.type==="count-skips"){SKIPS={have:msg.have|0,need:msg.need|0,n:ROUND.n};return;}
   var t=msg.type;
   if(t==="error"){
@@ -2518,7 +2524,7 @@ function handleMsg(msg){
         var vx=safeNum(v.x,0.5),vy=safeNum(v.y,FLOOR_TOP+0.1);
         viewers[v.id]={name:safeText(v.name,24),x:vx,y:vy,
           tx:vx,ty:vy,color:safeColor(v.color),look:lookOf(v.look,v.color,v.name),
-          bubbleText:null,bubbleTime:0,dance:danceStyle(v.dance),pose:safePose(v.pose),fd:safeFd(v.fd),combo:Math.max(0,Math.min(9999,Math.floor(+v.combo||0)))};
+          bubbleText:null,bubbleTime:0,dance:danceStyle(v.dance),pose:safePose(v.pose),fd:safeFd(v.fd),combo:Math.max(0,Math.min(9999,Math.floor(+v.combo||0))),bot:!!v.bot};
       });
     }
     ROUND.setTotals(msg.totals);
@@ -2528,6 +2534,7 @@ function handleMsg(msg){
     /* after a reconnect, carry on dancing */
     if(myDance&&viewers[myId]){viewers[myId].dance=myDance;wsSend({type:"dance",style:myDance});}
     if(msg.perfPos)perfPos(msg.perfPos);
+    if(msg.kq&&window.KQ)setTimeout(function(){KQ.live.enter(msg.kq);},50);   /* a Key Quest room: the lobby (or the board, if it's going) */
     if(msg.performer){
       performer.name=safeText(msg.performer.name,24)||"Performer";
       performer.look=lookOf(msg.performer.look,performer.color,performer.name);
@@ -2551,7 +2558,7 @@ function handleMsg(msg){
     var jx=safeNum(msg.x,0.5),jy=safeNum(msg.y,FLOOR_TOP+0.1);
     viewers[msg.id]={name:safeText(msg.name,24),x:jx,y:jy,
       tx:jx,ty:jy,color:safeColor(msg.color),look:lookOf(msg.look,msg.color,msg.name),
-      bubbleText:null,bubbleTime:0};
+      bubbleText:null,bubbleTime:0,bot:!!msg.bot};
     addChat("system",safeText(msg.name,24)+" joined the venue","#555568");
     updViewerCount();
   }
@@ -2566,7 +2573,7 @@ function handleMsg(msg){
     performer.name=safeText(msg.name,24)||"Performer";
     if(msg.look)performer.look=lookOf(msg.look,performer.color,performer.name);
   }
-  else if(t==="round"){ROUND.onMsg(msg);}
+  else if(t==="round"){ROUND.onMsg(msg);if(msg.phase==="result"&&window.KQ)KQ.live.result(msg.ranking||[]);}
   else if(t==="round-scores"){ROUND.scores(msg);}
   else if(t==="gvote"){GVOTE.on(msg);}
   else if(t==="svote"){GVOTE.on(msg,true);}
@@ -10784,15 +10791,19 @@ var PARTYHOST=(function(){
   function $(id){return document.getElementById(id);}
   function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
   var withTv=true;
-  function start(opt){withTv=!(opt&&opt.tv===false);var nm=$("inName").value.trim();if(!nm){MENU.view("menu");var nI=$("inName");nI.placeholder="Type your name first";try{nI.focus();}catch(e){}return;}
+  var kqMode=false,kqPub=false;
+  function start(opt){withTv=!(opt&&opt.tv===false);kqMode=!!(opt&&opt.kq);kqPub=!!(opt&&opt.pub);if(kqMode)withTv=false;var nm=$("inName").value.trim();if(!nm){MENU.view("menu");var nI=$("inName");nI.placeholder="Type your name first";try{nI.focus();}catch(e){}return;}
     if(on)return;on=true;
     var q=location.search.match(/[?&]ws=([^&]+)/);fr=document.createElement("iframe");fr.id="partyEngine";fr.setAttribute("allow","autoplay; fullscreen");fr.setAttribute("aria-hidden","true");
-    fr.src="index.html?host&party=1&pn="+encodeURIComponent(nm.slice(0,16))+(withTv?"":"&tv=0")+(q?"&ws="+q[1]:"");document.body.appendChild(fr);
+    fr.src="index.html?host&party=1&pn="+encodeURIComponent(nm.slice(0,16))+(withTv?"":"&tv=0")+(kqMode?"&kq=1"+(kqPub?"&pub=1":""):"")+(q?"&ws="+q[1]:"");document.body.appendChild(fr);
     wait=document.createElement("div");wait.id="partyWait";wait.innerHTML="<b>&#127881; Setting up your party…</b><small>Making your room</small>";document.body.appendChild(wait);
     var t0=Date.now(),iv=setInterval(function(){var e=eng(),c=e&&e.code&&e.code();
       if(c){clearInterval(iv);join(c);}
       else if(Date.now()-t0>25000){clearInterval(iv);wait.innerHTML="<b>Couldn't reach the server</b><small>Check your connection and try again.</small>";setTimeout(function(){try{wait.remove();fr.remove();}catch(x){}fr=null;on=false;},3500);}},400);}
-  function join(code){try{wait.remove();}catch(e){}window.__partyJoin=code;$("inRoom").value=code;$("enterBtn").click();
+  function join(code){try{wait.remove();}catch(e){}window.__partyJoin=code;$("inRoom").value=code;
+    if(kqMode){var e0=eng();HOSTPLAY=e0&&e0.key?e0.key():"";window.__kqHost=true;}   /* Key Quest: you join as the host player (you run the board) */
+    $("enterBtn").click();
+    if(kqMode){document.body.classList.add("party-host","kq-host");return;}   /* Key Quest has its own lobby (keyquest.js) */
     document.body.classList.add("party-host");build();toast("&#127881; You're hosting room "+code+". Friends join with the code · tap HOST to add songs and start.");
     if(withTv)setTimeout(tvCard,1600);}   /* hosting with a TV: how to get it on the TV, right away */
   function tvCard(){var u=eng()&&eng().state().tvUrl;if(!u)return;var d=document.createElement("div");d.id="partyTip";
@@ -10835,7 +10846,7 @@ var PARTYHOST=(function(){
     else h+='<div class="pp-lh">SHOW LENGTH</div><div class="pp-row pp-n">'+[3,5,8,99].map(function(n){return '<button data-a="n" data-i="'+n+'" class="'+(showN===n?'on':'')+'">'+(n===99?'All':n+' songs')+'</button>';}).join("")+'</div>'+
       '<button data-a="start" class="pp-go"'+(s.items.length?'':' disabled')+'>&#9654; START THE SHOW</button><div class="pp-sub">Games are voted by the crowd, with a break between each (everyone can vote to skip it).</div>';
     if(h!==lastHtml){panel.innerHTML=h;lastHtml=h;}}
-  return{start:start,get on(){return on;},get tv(){return tvOn;},tvMode:tvMode,eng:eng,get room(){return typeof roomCode!=="undefined"?roomCode:"";}};
+  return{start:start,get on(){return on;},get tv(){return tvOn;},tvMode:tvMode,eng:eng,unlock:function(){var e=eng();if(e)e.unlock();},get room(){return typeof roomCode!=="undefined"?roomCode:"";}};
 })();window.PARTYHOST=PARTYHOST;
 /* ---- the playlist everyone's building (from the host): on the TV a panel, on phones in the Add a song box ---- */
 var PLV=(function(){var st=null,songs=null;

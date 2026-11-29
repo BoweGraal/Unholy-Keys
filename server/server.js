@@ -557,6 +557,7 @@ function viewerList(room) {
   var r = rooms[room]; if (!r) return [];
   var out = [];
   r.viewers.forEach(function(v, id) { var o = { id: id, name: v.name, x: v.x, y: v.y, color: v.color, look: v.look || "", dance: v.dance || 0 };
+    if (v.ws && v.ws.bot) o.bot = 1;   /* a bot (Key Quest plays its turns for it) */
     if (v.pose && v.dance >= 4) { o.pose = v.pose; o.combo = v.combo || 0; if (v.fd) o.fd = v.fd; }
     out.push(o); });
   return out;
@@ -714,7 +715,7 @@ function onMessage(ws, raw, isBinary) {
     });
 
     // Notify everyone else
-    broadcast(roomCode, { type: "viewer-join", id: id, name: ws.viewerName, x: startX, y: startY, color: ws.viewerColor, look: ws.viewerLook }, ws);
+    broadcast(roomCode, { type: "viewer-join", id: id, name: ws.viewerName, x: startX, y: startY, color: ws.viewerColor, look: ws.viewerLook, bot: ws.bot ? 1 : undefined }, ws);
 
     // Tell performer viewer count
     if (r.performer) send(r.performer, { type: "viewer-count", count: r.viewers.size });
