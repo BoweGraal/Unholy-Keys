@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.212 — Dance walk race: you do the dance of the moment too
+
+1. Practice the dance walk race. When the dance changes (Sway, Spin, Shuffle, Wave, Bounce, Box step, Worm), your character switches with the bots. On Worm you're down on the floor wriggling like everyone else, not standing and walking.
+2. Before, your dance was only refreshed on a pad hit, so it stayed stuck on the first one.
+
 ## v1.82.211 — Ski dance jumps: much easier on phones
 
 On a phone (touch screen) the dance-jump swoop is:
