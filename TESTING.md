@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.221 — Neon keys in 8-bit
+
+1. Main menu and the Key Quest board: the keys are hard pixels now (no blur, no soft halo). The glow is two faint blocky rings of the key's colour; the face has a bright pixel line like a neon tube; they still turn in 3D (darker sides, a thin bar edge-on).
+
 ## v1.82.220 — Key Quest live rooms (up to 8 players), neon 3D keys, Big Sweep 5 scrambles
 
 **Needs the Render server redeployed** (Key Quest rooms, the open-games list, the board relay, bots flagged).
