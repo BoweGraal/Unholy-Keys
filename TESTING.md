@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.217 — Key Quest: every minigame is 60 s
+
+1. Key Quest, "2 per song": every minigame plays 60 s of its song (banner says "about 60 s"), still placed round the song's big moment and phrase-aligned.
+2. The Big Sweep and Free dance keep their own timing and only come up in full-song games.
+
 ## v1.82.216 — Key Quest: each minigame gets the best part of the song, sized to the game
 
 1. Key Quest, "2 per song". Each game has a target length (45 s for the dance games, 50-60 s for most, 75 s for Mars Rally). The minigame banner shows "about N s".

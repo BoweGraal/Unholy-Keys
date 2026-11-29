@@ -11,9 +11,9 @@ var KQ=(function(){
   var COST=20,START_NOTES=10,PAY=[10,6,4,2],TURNS=2;
   var POOL=["step","aim","keys","keys4","mosh","skate","ice","keepy","kart","walk","pipe","ski","fish","pond","boats","ball","sweep","free"];
   var FULL={sweep:1,free:1};   /* these need the whole song */
-  /* about how long each game should run (s): Mario Party's minigames mostly run 30 to 60 s; ours lean a little longer
-     since they're played to the music. The song part is cut to fit, round its big moment */
-  var LEN={step:45,aim:45,keys:45,keys4:45,mosh:50,skate:50,ice:55,keepy:45,kart:75,walk:60,pipe:55,ski:60,fish:70,pond:60,boats:50,ball:60};
+  /* every minigame runs 60 s of its song (Mario Party's run 30 to 60 s); games with their own timing (The Big Sweep, Free dance)
+     take the whole song instead. The song part is cut to fit, round its big moment */
+  var GAME_S=60,LEN={};POOL.forEach(function(m){if(!FULL[m])LEN[m]=GAME_S;});
   var NAMES={step:"Step dance",aim:"Target dance",keys:"Note highway",keys4:"Highway · 4 keys",mosh:"Mosh pit",skate:"Roller rink",ice:"Ice rink",keepy:"Keepy uppy",kart:"Mars Rally",walk:"Dance walk race",pipe:"Half pipe",ski:"Ski",fish:"Fishing",pond:"Pool fishing",boats:"Bumper boats",ball:"Ball run",sweep:"The Big Sweep",free:"Free dance"};
   var S={on:false,gen:0},root=null,cv=null,g=null,raf=0;
   function host(){return window.ukKQHost;}
