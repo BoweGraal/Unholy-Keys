@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.210 — Walking up-left / up-right no longer looks like walking backwards
+
+1. Walk diagonally up-left and up-right (stick or keys). The feet sweep back under the body the way you're heading, the same as walking down-left / down-right or sideways, instead of moonwalking.
+2. Arms swing with the legs the right way in those back views too. Other directions are unchanged.
+
 ## v1.82.209 — Note highway / target dance / keys: the beat carries the chart again, off-beats are seasoning
 
 1. Practice Target dance or Note highway on Normal. Most notes land on the beat, with half-beat notes adding variety between them. Notes off the grid (syncopated) are rare, about one every couple of bars at most.
