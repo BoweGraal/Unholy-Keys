@@ -6089,8 +6089,9 @@ var SWEEP=(function(){
     for(var hi=0;hi<tt.length;hi++)hs=(hs*31+tt.charCodeAt(hi))%100000;
     var seed=prac?Math.random()*1e6:title*97+day*13+hs+Math.round(L/1000),idx=WORDS.map(function(_,i){return i;});
     for(var i=idx.length-1;i>0;i--){var j=Math.floor(rnd(seed+i)*(i+1)),t=idx[i];idx[i]=idx[j];idx[j]=t;}
-    quiz={L:L,base:B,W:B,Q:null,n:0,maxWords:Math.min(60,idx.length),qLen:QA+QR,
+    quiz={L:L,base:B,W:B,Q:null,n:0,maxWords:Math.min(SCR_MAX,idx.length),qLen:QA+QR,
       words:idx.slice(0,60).map(function(k,i){var w=WORDS[k];return{w:w[0],clue:w[1],s:w[0].split(" ").map(function(p,pi){return scramble(p,seed+i*13+pi);}).join(" ")};}),wins:{},solves:{},done:{},bots:{}};}
+  var SCR_MAX=5;   /* at most 5 scrambles a game (songs can be trimmed to fit now, so it's the same every time) */
   function myTime(id){return quiz?quiz.base+10000*(quiz.wins[id||myId]||0):90000;}
   function firstT(k){var sv=quiz.solves[k],f=null;if(sv)for(var id in sv)if(f===null||sv[id]<f)f=sv[id];return f;}
   var READY=3000;
