@@ -1688,6 +1688,15 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.249: Performer's game view for Dungeon and Dragon riders (server change)
+
+- On the performer's page, go live and start a **Dungeon** or **Dragon riders** round. The game now shows over the dance floor: the dungeon room with its spiders and every player armed, with hearts and HELP!; or the burning sky with every dragon, the imps and skulls, and the notes and waves your playing sends.
+  - It's your room's TV view laid over the floor. Clicks and keys go straight through, so you keep playing and the buttons still work.
+  - **👁 Hide the game / Show the game** (top right) turns it off or on. The choice is remembered.
+  - It goes away when the round ends.
+  - It counts as one TV screen in your room while it's showing.
+- **Server (needs the Render redeploy):** the "which way you face" number in a player's state now goes up to 7 instead of 0/1, and their hearts are passed on. Until the redeploy, everyone in the dungeon looks like they face front or right to everyone else, and the game view can't show hearts.
+
 ## v1.82.248: Dragon riders: clicks don't move you
 
 - On a computer in Dragon riders, a left or right click only fires or sets off the SUPER. It no longer walks or flies you to where you clicked. Fly with WASD or the arrows.
