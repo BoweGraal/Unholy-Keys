@@ -1688,6 +1688,14 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.254: Ski jumps: slow-mo swoop, short trick, steer the landing
+
+- Off a ramp, when the swoop comes up, the game drops into **slow motion**: you barely travel while it's up. A bar with a timer ("SLOW-MO · 2.4s") gives you **3 seconds** to trace it and flick.
+- **Done in time:** the trick plays, and you come down as soon as it's finished. There's no extra hang time, so you shouldn't land in the next set of gates any more.
+- **Out of time or off the line:** "TOO SLOW", and you drop down within half a second.
+- **During the trick you can turn your skis** to line up the landing. Landing pointed down the hill, or up to 30° off, scores "CLEAN LANDING +50". Up to 60° off lands fine. Fully sideways (90°) wipes you out with "SIDEWAYS LANDING!".
+- Hops and small air are unchanged.
+
 ## v1.82.253: Ski: swipe up, speed by angle, no swoop boost
 
 - **Dance jump swoops always start at the bottom:** put your thumb on the hand at the bottom, swipe up along the line, and flick out of the top.

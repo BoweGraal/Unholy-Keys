@@ -28,16 +28,16 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.253"></script>
-<script src="tune.js?v=1.82.253"></script>
-<script src="gfx.js?v=1.82.253"></script>
-<script src="art.js?v=1.82.253"></script>
-<script src="chart2.js?v=1.82.253"></script>
-<script src="qr.js?v=1.82.253"></script>
-<script src="voice.js?v=1.82.253"></script>
-<script src="instruments.js?v=1.82.253"></script>
-<script src="kart.js?v=1.82.253"></script>
-<script src="explain.js?v=1.82.253"></script>
+<script src="px8.js?v=1.82.254"></script>
+<script src="tune.js?v=1.82.254"></script>
+<script src="gfx.js?v=1.82.254"></script>
+<script src="art.js?v=1.82.254"></script>
+<script src="chart2.js?v=1.82.254"></script>
+<script src="qr.js?v=1.82.254"></script>
+<script src="voice.js?v=1.82.254"></script>
+<script src="instruments.js?v=1.82.254"></script>
+<script src="kart.js?v=1.82.254"></script>
+<script src="explain.js?v=1.82.254"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -7628,7 +7628,7 @@ var SKI=(function(){
     return pts.map(function(p){return[cx2+(p[0]-(x0+x1)/2)/(x1-x0)*bw,cy2+(p[1]-(y0+y1)/2)/(y1-y0)*bh];});}
   function djStart(st){var path=djPath(st);dj={st:st,path:path,idx:0,drag:false,samp:[],t0:performance.now(),tol:DJ[st].tol*Math.min(W,H)*(TOUCHY?1.9:1)};
     if(st===1)banner("🖐 DANCE JUMP! DRAG & FLICK","#FF5FD2");else{var bb=$("skiBanner");if(bb)bb.classList.remove("pop");}}   /* after the first, just the swoop: no banners or labels */
-  function djEnd(ok,txt,col){if(!dj)return;if(!ok)djLevel=1;djLast={st:dj.st,path:dj.path,idx:dj.idx,ok:ok,txt:txt,col:col,t:performance.now()};dj=null;}
+  function djEnd(ok,txt,col){if(!dj)return;if(!ok){djLevel=1;air=Math.min(air,0.5);}djLast={st:dj.st,path:dj.path,idx:dj.idx,ok:ok,txt:txt,col:col,t:performance.now()};dj=null;}
   function djDown(px,py){if(!dj)return false;var h=dj.path[0];if(Math.hypot(px-h[0],py-h[1])<Math.max(TOUCHY?64:44,dj.tol*1.6)){dj.drag=true;dj.samp=[[px,py,performance.now()]];}return true;}   /* while a swoop's up, touches are for it (not steering) */
   function djMove(px,py){if(!dj||!dj.drag)return;var now=performance.now();dj.samp.push([px,py,now]);while(dj.samp.length>2&&now-dj.samp[0][2]>90)dj.samp.shift();
     var best=-1,bd=1e9;for(var i=dj.idx;i<Math.min(dj.path.length,dj.idx+(TOUCHY?30:18));i++){var d=Math.hypot(px-dj.path[i][0],py-dj.path[i][1]);if(d<bd){bd=d;best=i;}}
@@ -7643,18 +7643,23 @@ var SKI=(function(){
   function djFlick(spd){var st=dj.st,cfg=DJ[st],nd=djNeed(st),pw=Math.min(1,spd/Math.max(0.1,nd));
     if(st===3&&spd<nd){djEnd(false,"NOT HARD ENOUGH ("+Math.round(spd/nd*100)+"%)","#aaa");return;}
     var pts=Math.round(cfg.pts*(st===1?0.5+pw:1)),now=performance.now();
-    air+=cfg.air*T("djAir");airMax=Math.max(airMax,air);hMul*=st===3?1.5:1.25;trick={k:st===3?2:1+Math.floor(Math.random()*3),t0:now};puffs.push({x:x,y:y,t:now});
+    var tk0=st===3?2:1+Math.floor(Math.random()*3);air=TRK[tk0].dur+0.35;airMax=Math.max(airMax,air);hMul*=st===3?1.5:1.25;trick={k:tk0,t0:now};   /* the trick plays out and you come down: no extra hang time (that carried you into the next run of gates) */puffs.push({x:x,y:y,t:now});
     addPts(pts,cfg.name,st===3?"#F5C518":"#FF5FD2");combo++;if(navigator.vibrate)try{navigator.vibrate(st===3?[40,30,80]:30);}catch(e){}
     /* one swoop per jump: what you earned is the dance jump on the NEXT ramp (if you land this one) */
     var nxt=st===1?(spd>=nd?2:1):st===2?3:1;
     djEnd(true,st===3?"🌟 SUPER!":"POWER "+Math.round(pw*100)+"%",st===3?"#F5C518":"#3DF2FF");djLevel=nxt;
     pops.push({x:x,y:y,t:now+300,txt:nxt===2?"LAND IT: NEXT RAMP = JUMP 2":nxt===3?"LAND IT: NEXT RAMP = SUPER!":st===1?"FLICK HARDER FOR JUMP 2":"BACK TO JUMP 1",col:nxt>1?"#FFE14D":"#fff"});}
-  function djTick(dt){if(dj&&air<=0)djEnd(false,"LANDED","#aaa");}
+  /* the swoop is a quick challenge in slow motion: 3 seconds to trace it and flick. Run out and you drop out of the jump */
+  var SLOWMO=0.12,DJ_MS=3000;
+  function djTick(dt){if(dj&&air<=0)djEnd(false,"LANDED","#aaa");else if(dj&&performance.now()-dj.t0>DJ_MS){djEnd(false,"TOO SLOW","#aaa");air=Math.min(air,0.45);}}
   function djDraw(gg,now){
     if(!on)return;var d=dj||djLast;if(!d)return;var age=dj?0:(now-d.t)/1000;if(!dj&&age>0.9){djLast=null;return;}
     var first=d.st===1;   /* only the first swoop has the dimming, titles and FLICK label: after that it's just the swoop */
     gg.save();gg.globalAlpha=dj?1:Math.max(0,1-age/0.9);var P=d.path,lw=djW(d,P.length-1),kp=Math.max(2,Math.round(Math.min(W,H)/180));
     if(first){gg.fillStyle="rgba(10,14,40,"+(dj?0.28:0.15)+")";gg.fillRect(0,0,W,H);}   /* the slope dims behind it */
+    if(dj&&d===dj){var left=Math.max(0,1-(performance.now()-dj.t0)/DJ_MS),bw2=Math.min(W*0.6,320),bx2=(W-bw2)/2,by2=Math.round(H*0.16);   /* the 3 seconds, running down */
+      gg.fillStyle="rgba(0,0,0,.55)";gg.fillRect(bx2-3,by2-3,bw2+6,14);gg.fillStyle=left>0.34?"#3DF2FF":"#FF4D6D";gg.fillRect(bx2,by2,Math.round(bw2*left),8);
+      gg.font="900 "+Math.max(12,Math.round(Math.min(W,H)/32))+"px 'Silkscreen',ui-monospace,monospace";gg.textAlign="center";gg.fillStyle="#fff";gg.fillText("SLOW-MO · "+Math.max(0,(left*DJ_MS/1000)).toFixed(1)+"s",W/2,by2-8);}
     function stroke(i0,i1,k,add,col){gg.strokeStyle=col;gg.lineCap="round";gg.lineJoin="round";for(var i=i0;i<i1;i++){gg.lineWidth=djW(d,i)*k+add;gg.beginPath();gg.moveTo(P[i][0],P[i][1]);gg.lineTo(P[i+1][0],P[i+1][1]);gg.stroke();}}   /* wide at the hand, skinny at the end */
     stroke(0,P.length-1,1,6,"#1d2740");stroke(0,P.length-1,1,0,d.st===3?"#F2DC8A":"#E4E9F4");
     if(d.idx>0)stroke(0,d.idx,0.7,0,d.ok===false?"#8a8fa8":d.st===3?"#F5C518":"#FF5FD2");
@@ -7726,7 +7731,7 @@ var SKI=(function(){
     if(keyTurn)ta=Math.max(-1.5,Math.min(1.5,ta+keyTurn*(air>0&&hopAir?7:2.6)*dt));   /* mid-hop the keys swing you round fast: that's the cut */
     /* the left stick: push the way you want to go (down is fastest, sideways carves, up stops you) */
     if(joy.id!==null&&Math.hypot(joy.x,joy.y)>0.2){pointer=null;ta=joy.y<=0.05?(joy.x<0?-1.5:1.5):Math.max(-1.5,Math.min(1.5,Math.atan2(joy.x,joy.y)));}
-    if(!crashed&&(air<=0||hopAir)){var da=ta-a,rt=T("turn")*dt*(air>0?3.5:1);a+=Math.max(-rt,Math.min(rt,da));}
+    if(!crashed&&(air<=0||hopAir||(air>0&&!dj))){var da=ta-a,rt=T("turn")*dt*(air>0?(hopAir?3.5:1.6):1);a+=Math.max(-rt,Math.min(rt,da));}   /* in the air (after the swoop) you line your skis up for the landing */
     /* speed: gravity down the fall line, drag, and carving across slows you */
     /* speed: the skis run fastest on a wide carve across the slope and a touch slower pointed straight down (it's a dance on skis,
        not a schuss): each angle has its own top speed (straight down 88%, 30° about 102%, 60° 112%), and pointing back up the hill slows you */
@@ -7736,11 +7741,11 @@ var SKI=(function(){
     /* you travel in straight lines at the same set angles the skis show (every 30 degrees), not in smooth curves */
     var qa=SK.frameOf(a)*Math.PI/6;
     if(sweep&&!crashed)sweepStep(dt,now);
-    else if(going&&!crashed){x+=Math.sin(qa)*v*dt;y+=Math.cos(qa)*v*dt;if(air>0&&hopAir)x+=hopPush*dt*(air/Math.max(0.01,airMax));}
+    else if(going&&!crashed){var mdt=dj?dt*SLOWMO:dt;x+=Math.sin(qa)*v*mdt;y+=Math.cos(qa)*v*mdt;if(air>0&&hopAir)x+=hopPush*dt*(air/Math.max(0.01,airMax));}
     x=Math.max(-halfW(y)-260,Math.min(halfW(y)+260,x));
     /* air: a hop, or off a ramp; tricks in the air; land mid-trick and you crash */
-    if(air>0){air-=dt*(dj?T("djSlow"):1);djTick(dt);if(trick&&(now-trick.t0)/1000>=TRK[trick.k].dur){var tk=trick.k,vm=trickMul(tk);addPts(TRK[tk].pts*(1+airMax)*(!course&&SK.zoneAt(y).k==="jump"?1.5:1)*vm,TRK[tk].name+(vm<0.99?" \u00D7"+vm.toFixed(2):""),TRK[tk].col);trickUsed(tk);combo++;trick=null;airTricks.push(tk);}
-      if(air<=0){air=0;if(dj)djEnd(false,"LANDED","#aaa");if(trick&&(now-trick.t0)/1000<TRK[trick.k].dur*0.6)crash("WIPEOUT!");else if(trick)trick=null;
+    if(air>0){air-=dt*(dj?SLOWMO:1);djTick(dt);if(trick&&(now-trick.t0)/1000>=TRK[trick.k].dur){var tk=trick.k,vm=trickMul(tk);addPts(TRK[tk].pts*(1+airMax)*(!course&&SK.zoneAt(y).k==="jump"?1.5:1)*vm,TRK[tk].name+(vm<0.99?" \u00D7"+vm.toFixed(2):""),TRK[tk].col);trickUsed(tk);combo++;trick=null;airTricks.push(tk);}
+      if(air<=0){air=0;if(dj)djEnd(false,"LANDED","#aaa");var bigAir=airMax>0.6&&!hopAir,fr0=Math.abs(SK.frameOf(a));if(bigAir&&fr0>=3){trick=null;crash("SIDEWAYS LANDING!");}else if(trick&&(now-trick.t0)/1000<TRK[trick.k].dur*0.6)crash("WIPEOUT!");else if(trick){if(bigAir&&fr0<=1)addPts(50,"CLEAN LANDING","#9cff4a");trick=null;}   /* the landing: skis pointed down the hill (or close) lands clean; sideways wipes you out */
         else{var dk=airTricks.filter(function(k,i){return airTricks.indexOf(k)===i;}).length;   /* two (or three) different tricks in one jump, landed: a bonus */
           if(dk>=2){addPts(200*(dk-1),dk>2?"TRIPLE COMBO":"TRICK COMBO","#FF5FD2");banner(dk>2?"TRIPLE COMBO!":"TRICK COMBO!","#FF5FD2");}
           if(swoop()){}
@@ -10892,7 +10897,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.253",SERVER_VERSION="";
+var PAGE_VERSION="1.82.254",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -12236,8 +12241,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.253"></script>
-<script src="keyquest.js?v=1.82.253"></script>
+<script src="lab.js?v=1.82.254"></script>
+<script src="keyquest.js?v=1.82.254"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>
