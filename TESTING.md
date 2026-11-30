@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.225 — Ice rink: the stick and its ring dead centre at the bottom (phones)
+
+1. Ice rink on a phone: the stick and the prompt ring around it sit dead centre, right at the bottom of the screen (they were left of centre and higher up, because the hidden action buttons still took room beside the stick).
+
 ## v1.82.224 — Main menu keys: the ring rocks both ways
 
 1. The keys' ring round your character tilts back and forth: the left side rises as the right drops, then the other way (about every 6 s), while the keys keep going round it, passing behind you and in front of you.
