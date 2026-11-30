@@ -28,16 +28,16 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.248"></script>
-<script src="tune.js?v=1.82.248"></script>
-<script src="gfx.js?v=1.82.248"></script>
-<script src="art.js?v=1.82.248"></script>
-<script src="chart2.js?v=1.82.248"></script>
-<script src="qr.js?v=1.82.248"></script>
-<script src="voice.js?v=1.82.248"></script>
-<script src="instruments.js?v=1.82.248"></script>
-<script src="kart.js?v=1.82.248"></script>
-<script src="explain.js?v=1.82.248"></script>
+<script src="px8.js?v=1.82.250"></script>
+<script src="tune.js?v=1.82.250"></script>
+<script src="gfx.js?v=1.82.250"></script>
+<script src="art.js?v=1.82.250"></script>
+<script src="chart2.js?v=1.82.250"></script>
+<script src="qr.js?v=1.82.250"></script>
+<script src="voice.js?v=1.82.250"></script>
+<script src="instruments.js?v=1.82.250"></script>
+<script src="kart.js?v=1.82.250"></script>
+<script src="explain.js?v=1.82.250"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -304,6 +304,7 @@ body[data-game="fish"] #fiHint{top:max(178px,22vh);white-space:normal;text-align
 #cbText{flex:1;min-height:160px;background:#0b0718;color:#cfc8ff;border:1px solid rgba(255,255,255,.15);font:11px/1.3 ui-monospace,monospace;padding:6px;resize:none}
 #chartBox .cb-bt{display:flex;gap:8px}#chartBox .cb-bt button{flex:1;padding:10px;background:#2a2440;color:#fff;border:1px solid rgba(255,255,255,.2);font:700 13px system-ui}#cbCopy{background:linear-gradient(135deg,#D354A0,#7F77DD)!important}
 #chartBox .cb-nt{opacity:.7;font-size:11px}
+body.tv-embed #tvCard,body.tv-embed #plTv{display:none!important}
 #dgStick{display:none;position:fixed;right:calc(max(14px,env(safe-area-inset-right)) + 22px);bottom:calc(env(safe-area-inset-bottom) + 92px);width:124px;height:124px;pointer-events:auto;touch-action:none;background:var(--uiStick) center/100% 100% no-repeat;image-rendering:pixelated;z-index:22;-webkit-tap-highlight-color:transparent}
 #dgStick.held{background-image:var(--uiStickOn)}
 #dgStick .joy-knob{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;background:var(--uiKnob) center/100% 100% no-repeat;image-rendering:pixelated;pointer-events:none;transition:transform .12s ease-out}
@@ -1206,7 +1207,8 @@ function resolveWsUrl(){
 }
 var LIVE_URL = resolveWsUrl();
 /* TV screen (venue.html?tv=CODE, opened by the host's "Cast to TV"): shows the whole show, isn't a player, makes no sound */
-var TVSCREEN=((location.search.match(/[?&]tv=([A-Za-z0-9]{4})\b/)||[])[1]||"").toUpperCase();
+var PERFWATCH=/[?&]watch=[A-Za-z0-9]{4}\b/.test(location.search);   /* the performer's own view of the game, inside their page: watches like a TV, but it's them (not counted as a TV, no join card) */
+var TVSCREEN=((location.search.match(/[?&](?:tv|watch)=([A-Za-z0-9]{4})\b/)||[])[1]||"").toUpperCase();
 /* the performer playing the game from their own page (venue.html?room=CODE&hostplay=KEY&name=...): straight in as themselves */
 var HOSTPLAY=decodeURIComponent((location.search.match(/[?&]hostplay=([^&]+)/)||[])[1]||"");
 /* an audience link can carry the room code (?room=ABCD): it's filled in on the join screen */
@@ -2188,7 +2190,7 @@ if(HOSTPLAY)setTimeout(function(){
   enterVenue();setTimeout(function(){try{Tone.Destination.mute=true;}catch(e){}},300);
 },0);
 if(TVSCREEN)setTimeout(function(){
-  document.body.classList.add("tv-screen");roomCode=TVSCREEN;myName="TV";
+  document.body.classList.add("tv-screen");if(/[?&]embed=1\b/.test(location.search)||PERFWATCH)document.body.classList.add("tv-embed");if(PERFWATCH)document.body.classList.add("perf-watch");roomCode=TVSCREEN;myName="TV";   /* embed: inside the performer's page (the game view), so no join card */
   var snd=/[?&]sound\b/.test(location.search);
   if(!snd){var _pl=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){try{this.muted=true;}catch(e){}return _pl.apply(this,arguments);};}
   enterVenue();
@@ -2421,7 +2423,7 @@ function connectWS(){
   }
   ws.onopen=function(){RECON.n=0;setTimeout(function(){CLOCK.start();},200);
     wsReady=true;
-    ws.send(JSON.stringify(TVSCREEN?{type:"join-room",room:roomCode,screen:1}:{type:"join-room",room:roomCode,name:myName,color:myColor,look:ART.looks.pack(myLook),hostKey:HOSTPLAY||undefined}));
+    ws.send(JSON.stringify(TVSCREEN?{type:"join-room",room:roomCode,screen:1,watch:PERFWATCH?1:undefined}:{type:"join-room",room:roomCode,name:myName,color:myColor,look:ART.looks.pack(myLook),hostKey:HOSTPLAY||undefined}));
   };
   ws.binaryType="arraybuffer";
   ws.onmessage=function(e){
@@ -2500,6 +2502,7 @@ var GVOTE=(function(){
   return{on:on};
 })();
 /* Key Quest (keyquest.js, outside this script) reaches the room through this */
+window.ukRoundIn=function(m){ROUND.onMsg(m);};window.ukViewersIn=function(o){Object.keys(o).forEach(function(k){viewers[k]=o[k];});};   /* tests */
 window.ukKQBridge={send:function(o){wsSend(o);},viewers:function(){return viewers;},me:function(){return myId;},room:function(){return typeof roomCode!=="undefined"?roomCode:"";},url:function(){return LIVE_URL;},
   practice:function(){PRACTICE.enter();},menu:function(v){MENU.view(v);}};
 function wsSend(obj){
@@ -10880,7 +10883,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.248",SERVER_VERSION="";
+var PAGE_VERSION="1.82.250",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -11202,7 +11205,7 @@ var BALL=(function(){
 var DRAGON=(function(){
   var on=false,local=false,lastT=0,pops=[],en=[],fb=[],notes=[],others={},score=0,stunTo=0,fireAt=0,perfAt=0,
       gotMax=false,encN=0,encAt=0,charge=0,superTo=0,supAcc=0,supBtn=null,breath=0,wantFire=false,fireBtn=null,mouseUsed=false,hearts=5,down=false,downAt=0,ended="",endAt=0,
-      waves=[],wi=0,bossShots=[],bi=0,bossAt=0,bossIn=0,bossHp=0,bossMax=0,bossDead=false,deadAt=0,pend=0,sentAt=0,lastFbTime=0,botB={},boom=[],seedN=1;
+      yourAt=0,waves=[],wi=0,bossShots=[],bi=0,bossAt=0,bossIn=0,bossHp=0,bossMax=0,bossDead=false,deadAt=0,pend=0,sentAt=0,lastFbTime=0,botB={},boom=[],seedN=1;
   var Y0=0.38,Y1=0.82,BX=0.83,DS=1.45,DSC=DS;   /* DS: the dragons are drawn this much bigger than their art (the rider stays the game's size) */
   function maxY(){return W>H?0.87:Y1;}   /* landscape: the stick and FIRE sit at the sides, so the full height */
   function gm(){var c=typeof ROUND!=="undefined"&&ROUND.chart&&ROUND.chart();return c&&c.gameMs>20000?c.gameMs:90000;}
@@ -11223,13 +11226,15 @@ var DRAGON=(function(){
   function stop(){on=false;document.body.classList.remove("gaming-dragon");supUI();}
   function inBoss(t){return t>=bossAt&&!bossDead;}
   /* the performer: an arrow is a wave (or a note from the organ, in the boss fight) */
-  function msg(m){if(ended)return;perfAt=performance.now();var t=sp();if(inBoss(t))fireNote(m.k|0);else spawn(m.k|0,h01((m.s|0)%100000));}
+  function msg(m){if(ended)return;perfAt=performance.now();var t=sp(),n0=en.length,q0=notes.length;if(inBoss(t))fireNote(m.k|0);else spawn(m.k|0,h01((m.s|0)%100000));
+    /* the performer's own view: what each arrow you play just did */
+    if(PERFWATCH){var now=perfAt;if(en.length>n0){var e=en[en.length-1];pops.push({t:now,x:Math.min(0.92,e.x),y:e.y-0.06,txt:"YOUR WAVE",col:"#ffd24a"});yourAt=now;}else if(notes.length>q0){var nt=notes[notes.length-1];pops.push({t:now,x:nt.x,y:nt.y-0.05,txt:"♪ YOU",col:"#ffd24a"});yourAt=now;}}}
   /* the server's shared bar: hits count on this phone at once, and the server's number (everyone's hits) pulls it lower */
   function enc(m){encore(Math.max(1,m.max|0));}
   function over(m){end(m.win==="demon"?"demon":"riders");if(m.win==="riders"&&!bossDead)kill();}
   function hp(m){if(m.max|0){if(!gotMax){gotMax=true;bossMax=m.max|0;bossHp=Math.min(bossHp,bossMax);}}bossHp=Math.min(bossHp,Math.max(0,m.hp|0));if(bossHp<=0&&!bossDead)kill();}
   function bossHit(n){bossHp=Math.max(0,bossHp-n);if(bossHp<=0&&!bossDead)kill();}
-  function pname(){var n=typeof performer!=="undefined"&&performer&&performer.name||"THE PERFORMER";return String(n).toUpperCase().slice(0,16);}
+  function pname(){var n=typeof performer!=="undefined"&&performer&&performer.name||"THE PERFORMER";return String(n).toUpperCase().slice(0,16)+(PERFWATCH?" (YOU)":"");}
   /* beaten before the song's over: the demon comes back for an ENCORE, tougher, until the song ends */
   function encore(max){var now=performance.now();encN++;encAt=0;bossDead=false;ended="";bossMax=max;bossHp=max;gotMax=true;bossIn=now-1000;notes=[];
     pops.push({t:now,txt:"ENCORE! "+pname()+" RETURNS",col:"#ff3d1f",big:1});supUI();}
@@ -11540,6 +11545,9 @@ var DRAGON=(function(){
       for(var q=0;q<8;q++){var qx=bx+((now/3+q*53)%(W-bx));g.fillStyle=q%2?"#ffb21f":"#ff5a14";g.fillRect(qx,by-14-(q%3)*3,6,6);}});
     /* the transformation: the performer flies down off the stage into the organ */
     flight(g,now);
+    /* the performer's own view: a line telling them what their playing does right now */
+    if(PERFWATCH&&!ended){var ys=bossIn&&!bossDead?(seated(now)?"YOU'RE THE DEMON ORGANIST · every arrow fires a flaming note at the riders":"YOU'RE TURNING DEMONIC · flying into the organ…"):"YOUR ARROWS SEND THE WAVES · imps, skulls, bats, a gargoyle";
+      g.font="900 "+Math.max(11,Math.round(H*0.022))+"px 'Silkscreen',ui-monospace,monospace";g.textAlign="center";var yy2=Math.round(Y0*H+(bossIn?26:16));g.lineWidth=4;g.strokeStyle="rgba(0,0,0,.85)";g.fillStyle=now-yourAt<220?"#fff3b0":"#ffd24a";g.strokeText(ys,W/2,yy2);g.fillText(ys,W/2,yy2);}
     /* the boss's health bar */
     var bar=bossIn&&!bossDead;if(bar){var bw=W*0.6,bx0=W*0.2,by0=Y0*H-22,fr=bossMax?bossHp/bossMax:1;g.fillStyle="#120306";g.fillRect(bx0-2,by0-2,bw+4,12);g.fillStyle="#ff3d1f";g.fillRect(bx0,by0,bw*fr,8);}
     g.restore();blit(g0,L);g=g0;g.save();
@@ -12219,8 +12227,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.248"></script>
-<script src="keyquest.js?v=1.82.248"></script>
+<script src="lab.js?v=1.82.250"></script>
+<script src="keyquest.js?v=1.82.250"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>
