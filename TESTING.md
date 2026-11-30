@@ -1688,6 +1688,14 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.238: Dungeon: no accidental spins
+
+- Swipe the sword stick up over and over, including swipes that start low on the stick. You should only get slashes, never a spin.
+  - Cause: a swipe that began below the middle counted as DOWN first, which raised the guard, and the up that followed set off the guard's spin.
+  - The stick now reads direction from where your thumb lands, and DOWN only guards once it's held there for about 0.16 s.
+- The spin needs UP held for at least 1 s. Let go before 1 s and nothing happens; let go after and it spins. The blade glows once it's ready.
+- Desktop: hold Space 1 s for the spin.
+
 ## v1.82.237: Dungeon sword stick: four directions
 
 On a phone, the right stick now does a different move in each direction. You still face the way the left stick points.
