@@ -1688,6 +1688,58 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.247: Dragon riders mouse controls (PC)
+
+- On a computer: WASD or the arrows fly, a left click breathes fire (a fuller bar makes a bigger blast), and a right click lets the SUPER go once it's charged. Right click doesn't open the browser menu during the game.
+- Clicks on buttons and menus still work as normal.
+- Once you've clicked with the mouse, the on-screen FIRE button tucks away. A touch brings it back.
+- The hint line under the game shows the computer controls with a mouse, and the stick / FIRE controls on a phone.
+- Space and E still work.
+
+## v1.82.246: New DDR-style chart builder (step dance and the 4-key Note highway)
+
+- **The new builder (chart2.js):** each song's analysis now carries a 16th-note drum grid of kick, snare/clap, hats and the full mix. Charts are written from that grid, so every note sits on the beat grid.
+  - **Easy:** the beat, every other beat in the calm parts and on fast songs. Holds, no jumps.
+  - **Normal:** every beat, plus a lone 8th where the drums hit one (beat, 8th, beat at most). The odd jump on a big downbeat.
+  - **Hard:** 8ths following the drums, in runs of 3, 5 or 7 that always end on a beat. Jumps on strong accents.
+  - **Expert:** 8th streams through the big parts with a breath every 4 bars, 16th gallops and bursts where the kick and snare play them (not on fast songs), and more jumps.
+- **Arrows come from a foot model:** the feet alternate, the left foot plays left/down/up and the right foot right/down/up, so you face the screen. There are no doublesteps or jacks, and crossovers appear only on Expert, where they resolve straight back. Each bar picks a pattern (sides, staircase, zig-zag, candle), seeded by the part of the song, so a chorus that comes back gets the same steps.
+- **Practice → 📋 Chart:** picks up the selected song, shows each level's DDR Groove Radar (stream, voltage, air, freeze, chaos), and gives the whole chart (all four levels) as a StepMania .sm file. Copy .sm puts it on the clipboard; Share sends it.
+- **Measured:**
+  - Dip (100 BPM): Easy 66, Normal 133, Hard 158, Expert 192 notes a minute.
+  - Queue Lights (109): 82, 133, 155, 200 notes a minute, and every note is on the grid (it was 53% off before).
+- **Not covered:**
+  - Songs analysed before this version and saved YouTube analyses don't have the drum grid, so they keep the old charts.
+  - Add `?chart=1` to the URL to force the old builder for comparison.
+  - The 7-key highway and Target dance are unchanged.
+
+## v1.82.245: Beats lock onto a steady kick
+
+- Play Note highway (either one) on **Dip** in practice. The notes now land on the steady kick: 100 BPM, one every 0.6 s, and they stay locked for the whole song.
+  - Before, the beat finder got pulled around by hats and syncopation. Beats came 450 to 670 ms apart and drifted off the song.
+- How it works now: for each song, it looks for one constant tempo and phase that lines up with the kick drum across the whole song. If the song clearly has one (a drum machine or four-on-the-floor), every beat and note comes from that exact grid. Songs without a steady beat (a live drummer or a loose intro) still use the free beat finder, as before.
+- This applies to both practice and the show.
+- Saved YouTube analyses keep their old beats until they're analysed again.
+- Checked: Queue Lights 109.1, pixels in the sky 100, Deep 808 Groove 80, Dip 100, all with even spacing.
+
+## v1.82.244: Dungeon: the group walks through together
+
+- Clear a room and walk into the open door. Everyone, bots included, bunches up and walks out through the door together, slightly spread so nobody stacks on top of each other.
+- The screen dips to black as the group reaches the door, then everyone walks in through the next room's left door together. This takes about 1.7 s, and you can't steer during it.
+- In a game with other real players, when any one of them goes through, everyone else is brought along.
+- If you're downed when the group leaves, you're stood back up and taken along with 1 heart.
+
+## v1.82.243: Dungeon room fade, hearts, downed and picked up, rising 2nd swing
+
+- **Between rooms:** a quick fade to black replaces the slide. The new room swaps in while the screen is dark, and everyone comes in through the left door. There's no seam down the middle, and the bots no longer jitter.
+- **Hearts:** small hearts sit over each player's head (yours and other real players'; bots don't get hurt, so they have none).
+- **Downed:**
+  - Losing your last heart sits you slumped on the floor with a blinking HELP! over you. You stay there.
+  - Another player (or a bot) standing next to you for about a second picks you up. A green ring fills while they do. You come back with 2 hearts and a short moment where nothing can hurt you.
+  - In practice, the nearest bot walks over to help.
+  - With nobody else in the game, you're back up after 4 s.
+- **Combo:** the 2nd swing is now an upward cut that ends with the blade held high. The 3rd swing comes down and round from that high hold, so the three run into each other: chop down, cut up, big sweep down.
+
 ## v1.82.242: Dungeon shield bash, shield at shoulder height
 
 - Hold DOWN on the sword stick to block. Then:
