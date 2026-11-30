@@ -1688,6 +1688,16 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.233: Dungeon sword combo
+
+- Flick the sword stick: you chop down, take a small step forward, and stay in an attack stance with the blade held out. You can't walk or turn for about half a second.
+- Flick again during that stance (or late in the swing) and the 2nd swing follows, sweeping back the other way. A 3rd flick does a heavy chop with a longer step and double damage, then a short recovery.
+- Each swing goes the way you flick. Try right, right, then down.
+- You can lift your thumb between flicks, or bring it back to the middle and flick again without letting go.
+- Hold the stick after a swing to charge the spin, same as before.
+- Space or the SWORD button on a desktop does the same combo.
+- Other players see the back swing going the other way.
+
 ## v1.82.232: Dungeon sword stick, shield and roll buttons (touch)
 
 - On a phone, the right stick is now a sword stick. Push it any way and you face that way and swing. Keep holding it to charge, and let go for the spin attack. A quick tap swings the way you're already facing.
