@@ -1688,6 +1688,16 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.242: Dungeon shield bash, shield at shoulder height
+
+- Hold DOWN on the sword stick to block. Then:
+  - Let go after about 0.45 s or more: you do a **shield bash**, a fast lunge forward (about 50 px) behind the shield. Anything it hits takes a hit, gets knocked well back, and shows "BASH!" ("CRIT BASH!" on the beat counts double).
+  - A quick tap just blocks and drops the guard.
+  - Pushing UP while blocking bashes straight away.
+  - Holding the full 2 s bashes by itself. The guard no longer ends in a spin.
+- Nothing can bite you during the bash.
+- When raised, the shield sits at shoulder height instead of over the head.
+
 ## v1.82.241: Dungeon finisher after the big sweep
 
 - After the 3rd (big) swing you stay in the stance for about 0.4 s. During it, the sword stick does this:
