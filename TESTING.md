@@ -1688,6 +1688,14 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.247: Dragon riders mouse controls (PC)
+
+- On a computer: WASD or the arrows fly, a left click breathes fire (a fuller bar makes a bigger blast), and a right click lets the SUPER go once it's charged. Right click doesn't open the browser menu during the game.
+- Clicks on buttons and menus still work as normal.
+- Once you've clicked with the mouse, the on-screen FIRE button tucks away. A touch brings it back.
+- The hint line under the game shows the computer controls with a mouse, and the stick / FIRE controls on a phone.
+- Space and E still work.
+
 ## v1.82.246: New DDR-style chart builder (step dance and the 4-key Note highway)
 
 - **The new builder (chart2.js):** each song's analysis now carries a 16th-note drum grid of kick, snare/clap, hats and the full mix. Charts are written from that grid, so every note sits on the beat grid.

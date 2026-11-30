@@ -28,16 +28,16 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.246"></script>
-<script src="tune.js?v=1.82.246"></script>
-<script src="gfx.js?v=1.82.246"></script>
-<script src="art.js?v=1.82.246"></script>
-<script src="chart2.js?v=1.82.246"></script>
-<script src="qr.js?v=1.82.246"></script>
-<script src="voice.js?v=1.82.246"></script>
-<script src="instruments.js?v=1.82.246"></script>
-<script src="kart.js?v=1.82.246"></script>
-<script src="explain.js?v=1.82.246"></script>
+<script src="px8.js?v=1.82.247"></script>
+<script src="tune.js?v=1.82.247"></script>
+<script src="gfx.js?v=1.82.247"></script>
+<script src="art.js?v=1.82.247"></script>
+<script src="chart2.js?v=1.82.247"></script>
+<script src="qr.js?v=1.82.247"></script>
+<script src="voice.js?v=1.82.247"></script>
+<script src="instruments.js?v=1.82.247"></script>
+<script src="kart.js?v=1.82.247"></script>
+<script src="explain.js?v=1.82.247"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -4935,7 +4935,7 @@ var GAME=(function(){
     lastFit=0;DEVICE.fit();
     document.getElementById("gameTitle").textContent=m==="dragon"?"🐉 Dragon riders":m==="ball"?"⚪ Ball run":m==="swim"?"🐠 Coin dive":m==="fish"?"🎣 Fishing":m==="pond"?"🎣 Pool fishing":m==="dungeon"?"🗡 Dungeon":m==="sweep"?"🛒 The Big Sweep":m==="boats"?"🚤 Bumper boats":m==="ctf"?"🚩 Capture the flag":m==="ski"?"⛷ Ski":m==="pipe"?"🛹 Half pipe":m==="walk"?"💃 Dance walk race":m==="kart"?"🏍 Mars Rally":m==="keepy"?"🎈 Keepy uppy":m==="skate"?(ICE?"⛸ Ice rink":"🛼 Roller rink"):m==="mosh"?"🤘 Mosh pit":m==="free"?"🕺 Free dance":m==="aim"?"🎯 Target dance":m==="keys"?(four?"🥁 Note highway · 4 keys":"🎹 Note highway"):"⬆️ Step dance";
     if(m==="free")setTimeout(function(){if(fStyle<=0)fdPick(1);else fdRender();},0);   /* no blank freestyle: you start in the Two-step */
-    document.getElementById("moveHint").textContent=m==="dragon"?"Fly: arrows / stick · 🔥 Space / FIRE (fuller bar = bigger) · eat fire notes, E = SUPER · dodge the imps":m==="ball"?"Run with the arrows / WASD or the stick · keep away from the giant ball · last one standing wins the round":m==="swim"?"Swim with the arrows / WASD or the stick · flick the stick or click to dash that way · on the beat = PERFECT · grab the notes (🎵 = double points)":m==="sweep"?"Push your cart: stick / arrows · GRAB (Space) takes the item in front of you (into the cart if it's close, else in your hands: GRAB at your cart drops it in) · CART (E) lets go / takes it back · full cart → the CHECKOUT at the front banks it · ☕ grinder & 🍬 candy bar ($1.00 ±3¢) bonuses · 🎈 inflatables pay out at the end":m==="dungeon"?"Move: stick / arrows · SWORD (Space) swings (on the beat = CRIT), hold to charge a spin · BLOCK (E, hold) raises your shield · ROLL (Q / Shift) dodges":m==="pond"?"CAST · hold REEL to rise, let go to sink · stick slides the box · stay on the fish · NET when it's over it":m==="fish"?"Drag the water to aim · swoop up to cast · 🐟 under the float bites: flick ← → to jerk the float, ⟳ pulls it in · ❗ turn the reel to hook · ⟳ to the beat ♩ · 🥅 net":m==="boats"?"Steer with the arrows / WASD or the stick · BOOST (Space) to ram · knock them off the edge, don't fall off yourself":m==="ctf"?"Arrows / WASD or the stick to run · hold SPRINT (Space) · grab their flag, bring it home · tag their carrier · block them with your body":m==="ski"?"Point to steer, click to hop · down the mountain; flag zones then jump zones; Space pops you up so you can cut onto a new line":m==="pipe"?"Tap BEAT (Space) on the beat to build speed · swipe at the lip for a dance trick · A/D to lean and spin":m==="walk"?"Keep your cursor in the circle to dance-walk to the finish":m==="kart"?"Push the stick (or WASD) the way you want to go, further is faster, pull back to reverse · Space taps DRIFT to hop, hold it through the turn":m==="keepy"?"Shuffle round with the arrows / WASD or the stick (push it right out sideways to T-step) · Space to jump, again in the air to double jump · Q spin · E twirl · head them up!":m==="skate"&&ICE?"Figure skating routine: you skate the path with everyone · Space (or TAP) on the beat · hold it to spin · arrows dance in the free dance · build speed, then jump on the drop":m==="skate"?"Skate with the arrows / WASD or the stick · JUMP with Space · in the air: hold a direction for tricks":m==="free"?(("ontouchstart" in window)?"Drag your hands and feet to dance · tap the floor to walk":"Drag your hands and feet (or D F J K) · click the floor or arrow keys to walk · Space to jump · Esc to stop"):m==="aim"?"Click each target as its ring closes on it · arrows or WASD walk · Space to stop":m==="keys"&&four?"Play each note on the beat: D F J K (or the arrows), or tap its key · Space to stop":m==="keys"?"Play each note as it lands: A S D F G H J, or tap its key · Space to stop":"Hit each arrow as it reaches the top: arrow keys or the pad · Space to stop";
+    document.getElementById("moveHint").textContent=m==="dragon"?(matchMedia("(pointer:fine)").matches?"Fly: WASD / arrows · 🔥 left click (fuller bar = bigger) · eat fire notes, right click = SUPER · dodge the imps":"Fly: the stick · 🔥 FIRE (fuller bar = bigger) · eat fire notes, then SUPER · dodge the imps"):m==="ball"?"Run with the arrows / WASD or the stick · keep away from the giant ball · last one standing wins the round":m==="swim"?"Swim with the arrows / WASD or the stick · flick the stick or click to dash that way · on the beat = PERFECT · grab the notes (🎵 = double points)":m==="sweep"?"Push your cart: stick / arrows · GRAB (Space) takes the item in front of you (into the cart if it's close, else in your hands: GRAB at your cart drops it in) · CART (E) lets go / takes it back · full cart → the CHECKOUT at the front banks it · ☕ grinder & 🍬 candy bar ($1.00 ±3¢) bonuses · 🎈 inflatables pay out at the end":m==="dungeon"?"Move: stick / arrows · SWORD (Space) swings (on the beat = CRIT), hold to charge a spin · BLOCK (E, hold) raises your shield · ROLL (Q / Shift) dodges":m==="pond"?"CAST · hold REEL to rise, let go to sink · stick slides the box · stay on the fish · NET when it's over it":m==="fish"?"Drag the water to aim · swoop up to cast · 🐟 under the float bites: flick ← → to jerk the float, ⟳ pulls it in · ❗ turn the reel to hook · ⟳ to the beat ♩ · 🥅 net":m==="boats"?"Steer with the arrows / WASD or the stick · BOOST (Space) to ram · knock them off the edge, don't fall off yourself":m==="ctf"?"Arrows / WASD or the stick to run · hold SPRINT (Space) · grab their flag, bring it home · tag their carrier · block them with your body":m==="ski"?"Point to steer, click to hop · down the mountain; flag zones then jump zones; Space pops you up so you can cut onto a new line":m==="pipe"?"Tap BEAT (Space) on the beat to build speed · swipe at the lip for a dance trick · A/D to lean and spin":m==="walk"?"Keep your cursor in the circle to dance-walk to the finish":m==="kart"?"Push the stick (or WASD) the way you want to go, further is faster, pull back to reverse · Space taps DRIFT to hop, hold it through the turn":m==="keepy"?"Shuffle round with the arrows / WASD or the stick (push it right out sideways to T-step) · Space to jump, again in the air to double jump · Q spin · E twirl · head them up!":m==="skate"&&ICE?"Figure skating routine: you skate the path with everyone · Space (or TAP) on the beat · hold it to spin · arrows dance in the free dance · build speed, then jump on the drop":m==="skate"?"Skate with the arrows / WASD or the stick · JUMP with Space · in the air: hold a direction for tricks":m==="free"?(("ontouchstart" in window)?"Drag your hands and feet to dance · tap the floor to walk":"Drag your hands and feet (or D F J K) · click the floor or arrow keys to walk · Space to jump · Esc to stop"):m==="aim"?"Click each target as its ring closes on it · arrows or WASD walk · Space to stop":m==="keys"&&four?"Play each note on the beat: D F J K (or the arrows), or tap its key · Space to stop":m==="keys"?"Play each note as it lands: A S D F G H J, or tap its key · Space to stop":"Hit each arrow as it reaches the top: arrow keys or the pad · Space to stop";
     var b=document.getElementById("danceBtn");b.classList.add("on");b.innerHTML="&#128131; Stop";
     closeMenu();foot();
     var mm=me();if(mm)mm.dance=myDance;
@@ -10880,7 +10880,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.246",SERVER_VERSION="";
+var PAGE_VERSION="1.82.247",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -11201,7 +11201,7 @@ var BALL=(function(){
    performer, or just nobody pressing) the waves and the boss's notes come from the song's own steps, the same on every phone. */
 var DRAGON=(function(){
   var on=false,local=false,lastT=0,pops=[],en=[],fb=[],notes=[],others={},score=0,stunTo=0,fireAt=0,perfAt=0,
-      gotMax=false,encN=0,encAt=0,charge=0,superTo=0,supAcc=0,supBtn=null,breath=0,wantFire=false,fireBtn=null,hearts=5,down=false,downAt=0,ended="",endAt=0,
+      gotMax=false,encN=0,encAt=0,charge=0,superTo=0,supAcc=0,supBtn=null,breath=0,wantFire=false,fireBtn=null,mouseUsed=false,hearts=5,down=false,downAt=0,ended="",endAt=0,
       waves=[],wi=0,bossShots=[],bi=0,bossAt=0,bossIn=0,bossHp=0,bossMax=0,bossDead=false,deadAt=0,pend=0,sentAt=0,lastFbTime=0,botB={},boom=[],seedN=1;
   var Y0=0.38,Y1=0.82,BX=0.83,DS=1.45,DSC=DS;   /* DS: the dragons are drawn this much bigger than their art (the rider stays the game's size) */
   function maxY(){return W>H?0.87:Y1;}   /* landscape: the stick and FIRE sit at the sides, so the full height */
@@ -11279,8 +11279,14 @@ var DRAGON=(function(){
   function supUI(){if(!fireBtn){fireBtn=document.createElement("button");fireBtn.id="drgFire";fireBtn.textContent="FIRE";
       fireBtn.style.cssText="position:fixed;right:22px;bottom:calc(34px + env(safe-area-inset-bottom));z-index:60;display:none;width:96px;height:96px;font:900 18px 'Silkscreen',ui-monospace,monospace;color:#fff1a0;background:#7a1408;border:4px solid #ff8a1f;box-shadow:0 0 0 4px #2a0604;border-radius:50%;touch-action:manipulation";
       ["pointerdown","touchstart"].forEach(function(ev){fireBtn.addEventListener(ev,function(e){e.preventDefault();e.stopPropagation();wantFire=true;},{passive:false});});document.body.appendChild(fireBtn);
-      window.addEventListener("keydown",function(e){if(!on)return;if(e.code==="Space"||e.key===" "){e.preventDefault();e.stopPropagation();if(!e.repeat)wantFire=true;}else if((e.key==="e"||e.key==="E"||e.key==="q"||e.key==="Q")&&charge>=CH){e.preventDefault();fireSuper();}},true);}
-    fireBtn.style.display=on&&!down&&!ended?"block":"none";
+      window.addEventListener("keydown",function(e){if(!on)return;if(e.code==="Space"||e.key===" "){e.preventDefault();e.stopPropagation();if(!e.repeat)wantFire=true;}else if((e.key==="e"||e.key==="E"||e.key==="q"||e.key==="Q")&&charge>=CH){e.preventDefault();fireSuper();}},true);
+      /* a computer: left click breathes fire, right click lets the SUPER go (WASD / the arrows fly). Clicks on buttons and menus are left alone.
+         Once the mouse is in use the on-screen FIRE / SUPER buttons tuck away; a touch brings them back */
+      window.addEventListener("pointerdown",function(e){if(!on||e.pointerType!=="mouse")return;var tg=e.target;if(tg&&tg.closest&&tg.closest("button,a,input,select,textarea,#gamePanel,.panel,#prPanel"))return;
+        mouseUsed=true;if(e.button===0){e.preventDefault();wantFire=true;}else if(e.button===2){e.preventDefault();if(charge>=CH)fireSuper();}},true);
+      window.addEventListener("contextmenu",function(e){if(on)e.preventDefault();},true);
+      window.addEventListener("touchstart",function(){mouseUsed=false;},{passive:true,capture:true});}
+    fireBtn.style.display=on&&!down&&!ended&&!mouseUsed?"block":"none";
     if(!supBtn){supBtn=document.createElement("button");supBtn.id="drgSuper";supBtn.innerHTML="\uD83D\uDD25 SUPER";
       supBtn.style.cssText="position:fixed;right:18px;bottom:calc(146px + env(safe-area-inset-bottom));z-index:60;display:none;font:900 16px 'Silkscreen',ui-monospace,monospace;color:#fff6c8;background:#b3260c;border:3px solid #ffb21f;box-shadow:0 0 0 3px #3a0a06,0 0 18px #ff6a1a;padding:16px 18px;border-radius:0;animation:drgPulse .5s steps(2) infinite alternate;touch-action:manipulation";
       var st=document.createElement("style");st.textContent="@keyframes drgPulse{to{transform:scale(1.08);box-shadow:0 0 0 3px #3a0a06,0 0 30px #ffb21f}}";document.head.appendChild(st);
@@ -12213,8 +12219,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.246"></script>
-<script src="keyquest.js?v=1.82.246"></script>
+<script src="lab.js?v=1.82.247"></script>
+<script src="keyquest.js?v=1.82.247"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>
