@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.224 — Main menu keys: the ring rocks both ways
+
+1. The keys' ring round your character tilts back and forth: the left side rises as the right drops, then the other way (about every 6 s), while the keys keep going round it, passing behind you and in front of you.
+
 ## v1.82.223 — Main menu keys: a round clockwise loop
 
 1. The keys go round your character in a round loop, tipped a little: up your left side, behind you over the top, down your right side, and in front of you low across your legs.
