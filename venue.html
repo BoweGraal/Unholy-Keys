@@ -28,15 +28,15 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.229"></script>
-<script src="tune.js?v=1.82.229"></script>
-<script src="gfx.js?v=1.82.229"></script>
-<script src="art.js?v=1.82.229"></script>
-<script src="qr.js?v=1.82.229"></script>
-<script src="voice.js?v=1.82.229"></script>
-<script src="instruments.js?v=1.82.229"></script>
-<script src="kart.js?v=1.82.229"></script>
-<script src="explain.js?v=1.82.229"></script>
+<script src="px8.js?v=1.82.231"></script>
+<script src="tune.js?v=1.82.231"></script>
+<script src="gfx.js?v=1.82.231"></script>
+<script src="art.js?v=1.82.231"></script>
+<script src="qr.js?v=1.82.231"></script>
+<script src="voice.js?v=1.82.231"></script>
+<script src="instruments.js?v=1.82.231"></script>
+<script src="kart.js?v=1.82.231"></script>
+<script src="explain.js?v=1.82.231"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -295,6 +295,16 @@ body[data-game="fish"] #fiHint{top:max(178px,22vh);white-space:normal;text-align
 #swpCart{position:absolute;right:env(safe-area-inset-right);top:42vh;width:9px;height:26vh;border:2px solid #fff;border-right:0;background:#1a1426;--f:0%}#swpCart i{position:absolute;left:0;right:0;bottom:0;height:var(--f);background:#e8c547}#swpCart.full i{background:#ff5a5a}   /* the cart's fill: a skinny bar up the right edge, filling from the bottom */
 #swpCart::after{content:attr(data-v);position:absolute;right:2px;bottom:calc(100% + 4px);font:700 11px 'Silkscreen',ui-monospace,monospace;color:#fff;text-shadow:2px 2px 0 #000;white-space:nowrap}
 #swpBonus{position:absolute;right:max(14px,env(safe-area-inset-right));top:calc(env(safe-area-inset-top) + 146px);font:700 13px 'Silkscreen',ui-monospace,monospace;color:#fff;text-shadow:2px 2px 0 #000}
+/* the dungeon's action stick (touch): up swings (hold to charge a spin), left/right holds the shield up, down rolls */
+#dgStick{display:none;position:fixed;right:calc(max(14px,env(safe-area-inset-right)) + 22px);bottom:calc(env(safe-area-inset-bottom) + 92px);width:124px;height:124px;pointer-events:auto;touch-action:none;background:var(--uiStick) center/100% 100% no-repeat;image-rendering:pixelated;z-index:22;-webkit-tap-highlight-color:transparent}
+#dgStick.held{background-image:var(--uiStickOn)}
+#dgStick .joy-knob{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;background:var(--uiKnob) center/100% 100% no-repeat;image-rendering:pixelated;pointer-events:none;transition:transform .12s ease-out}
+#dgStick.held .joy-knob{transition:none}
+#dgStick b{position:absolute;font:400 17px/1 system-ui,sans-serif;color:#fff;text-shadow:0 1px 0 #000,0 0 4px #000;pointer-events:none;opacity:.85}
+#dgStick .dgs-u{left:50%;top:-22px;transform:translateX(-50%)}#dgStick .dgs-d{left:50%;bottom:-22px;transform:translateX(-50%)}
+#dgStick .dgs-l{left:-24px;top:50%;transform:translateY(-50%)}#dgStick .dgs-r{right:-24px;top:50%;transform:translateY(-50%)}
+#dgStick b.on{opacity:1;transform-origin:50% 50%;filter:drop-shadow(0 0 4px #ffd24a)}
+@media (pointer:coarse){#dgStick{display:block}#dgBtn,#dgBlock,#dgRoll{display:none!important}}
 #dgBtn{background-color:#7a2c3c!important;border-color:#ff8a8a!important}#dgBlock,#dgRoll{position:fixed;pointer-events:auto;width:78px;height:62px;right:calc(env(safe-area-inset-right) + 138px);font:900 13px 'Silkscreen',ui-monospace,monospace;color:#fff;background:#2f4f7a;border:3px solid #9fc4ff;touch-action:none;z-index:22}#dgBlock{bottom:calc(env(safe-area-inset-bottom) + 86px)}#dgRoll{bottom:calc(env(safe-area-inset-bottom) + 16px);background:#3d6b3a;border-color:#a8e39b}#dgBlock small{display:block;font-size:9px;opacity:.75}#dgBlock.held{background:#4f78b0;transform:scale(.94)}#dgBtn.held{background-color:#b8404f!important;transform:scale(.94)}
 @media (pointer:fine){#fiBtn,#poBtn,#dgBtn,#swpGrab,#bbBoost,#swDash{width:84px;height:84px;font-size:15px}}@media (pointer:coarse){#fiBtn small,#poBtn small,#dgBtn small,#swpGrab small,#bbBoost small,#swDash small{display:none}}
 body.gaming-fish #moveCtl,body.gaming-pond #moveCtl,body.gaming-dungeon #moveCtl,body.gaming-sweep #moveCtl,body.gaming-boats #moveCtl,body.gaming-swim #moveCtl{display:flex;bottom:calc(var(--chatH) + 14px)}
@@ -1063,7 +1073,7 @@ select option,select optgroup{background:#1a1530;color:#fff}select option:checke
   <canvas id="skiCv"></canvas><canvas id="transCv"></canvas>
   <div id="fiTuneW"><button id="fiTuneBtn">🎛 FEEL</button><div id="fiTune"><div class="ft-h"><b>Fishing feel</b><button id="fiTuneReset">Reset</button></div><div id="fiTuneRows"></div></div></div>
   <div id="swpUI"><div id="swpBanner">🛒 THE BIG SWEEP!</div><div id="swpScore">$0</div><div id="swpCart" data-v="CART $0"><i></i></div><div id="swpBonus"></div><button id="swpGrab" aria-label="Grab: take the item in front of you, drop it in your cart; hold at the grinder or the candy bar">GRAB<small>hold at a bonus</small></button><button id="swpCartBtn" aria-label="Let go of your cart, or take it back">CART<small>let go / grab</small></button></div>
-  <div id="dgUI"><div id="dgBanner">🗡 THE DUNGEON</div><div id="dgScore">0</div><div id="dgRoom">ROOM 1</div><div id="dgHearts">♥♥♥</div><button id="dgBtn" aria-label="Sword: tap to swing, hold for a spin attack">SWORD<small>hold: spin</small></button><button id="dgBlock" aria-label="Block: hold to raise your shield">BLOCK<small>hold</small></button><button id="dgRoll" aria-label="Roll">ROLL</button></div>
+  <div id="dgUI"><div id="dgBanner">🗡 THE DUNGEON</div><div id="dgScore">0</div><div id="dgRoom">ROOM 1</div><div id="dgHearts">♥♥♥</div><button id="dgBtn" aria-label="Sword: tap to swing, hold for a spin attack">SWORD<small>hold: spin</small></button><button id="dgBlock" aria-label="Block: hold to raise your shield">BLOCK<small>hold</small></button><button id="dgRoll" aria-label="Roll">ROLL</button><div id="dgStick" role="application" aria-label="Action stick: up sword (hold for a spin), left or right block, down roll"><b class="dgs-u">⚔️</b><b class="dgs-l">🛡️</b><b class="dgs-r">🛡️</b><b class="dgs-d">💨</b><div class="joy-knob"></div></div></div>
   <div id="pondUI"><div id="poBanner">🎣 POOL FISHING</div><div id="poScore">0</div><div id="poCount"></div><div id="poHint"></div><button id="poBtn" aria-label="Cast, reel or net">CAST<small>Space</small></button></div>
   <div id="fishUI"><div id="fiBanner">🎣 GONE FISHING</div><div id="fiScore">0</div><div id="fiCount"></div><div id="fiHint"></div><div id="fiTut"></div><button id="fiBtn" aria-label="Cast or net">CAST<small>Space</small></button><div id="fiPerf"><span class="pxi" data-px="⭐"></span><button data-d="-1" aria-label="Harder" class="pxi" data-px="⬅"></button><b>0.53s</b><button data-d="1" aria-label="Easier" class="pxi" data-px="➡"></button></div><div id="fiPulse"></div><div id="fiBpm"><div class="fb-top"><span class="fb-dot"></span><span class="fb-bpm">120</span><span class="pxi" data-px="♩"></span></div><div class="fb-you"></div><div class="fb-g"><div class="fb-n"></div></div><div class="fb-l"><span class="pxi" data-px="🐢"></span><span class="pxi" data-px="✔"></span><span class="pxi" data-px="⚠"></span></div></div><div id="fiReel" aria-label="Wind round to reel"><canvas class="fr-cv" width="40" height="40"></canvas><div class="fr-notch"></div><b class="pxi" data-px="⟳"></b></div><div id="fiTen" aria-label="Line tension"><i></i><s></s><b class="pxi" data-px="⚡"></b></div></div>
   <div id="boatsUI"><div id="bbBanner">🚤 BUMPER BOATS</div><div id="bbScore">0</div><div id="bbHint"></div><button id="bbBoost" aria-label="Boost">BOOST<small>Space</small></button></div>
@@ -3112,6 +3122,17 @@ Array.prototype.forEach.call(document.querySelectorAll("#keepyUI .kpX"),function
 (function(){var b=document.getElementById("swpGrab");b.addEventListener("pointerdown",function(e){e.preventDefault();e.stopPropagation();try{b.setPointerCapture(e.pointerId);}catch(x){}SWEEP.grabDown();});
   ["pointerup","pointercancel","lostpointercapture"].forEach(function(ev){b.addEventListener(ev,function(){SWEEP.grabUp();});});b.addEventListener("contextmenu",function(e){e.preventDefault();});
   var c=document.getElementById("swpCartBtn");c.addEventListener("pointerdown",function(e){e.preventDefault();e.stopPropagation();SWEEP.cartBtn();});c.addEventListener("contextmenu",function(e){e.preventDefault();});})();
+(function(){var st=document.getElementById("dgStick"),kn=st.querySelector(".joy-knob"),pid=null,cur=null,R=38;
+  function sym(c){["u","l","r","d"].forEach(function(k){st.querySelector(".dgs-"+k).classList.toggle("on",c===(k==="u"?"atk":k==="d"?"roll":"blk"));});}
+  function set(c){if(c===cur)return;if(cur==="atk")DUNGEON.btnUp();else if(cur==="blk")DUNGEON.blockUp();cur=c;if(c==="atk")DUNGEON.btnDown();else if(c==="blk")DUNGEON.blockDown();else if(c==="roll")DUNGEON.roll();sym(c);}
+  function mv(e){var b=st.getBoundingClientRect(),dx=e.clientX-(b.left+b.width/2),dy=e.clientY-(b.top+b.height/2),d=Math.hypot(dx,dy),k=d>R?R/d:1;kn.style.transform="translate("+Math.round(dx*k)+"px,"+Math.round(dy*k)+"px)";
+    if(d<R*0.45){if(cur!=="roll")set(null);else if(d<R*0.3)set(null);return;}set(Math.abs(dy)>=Math.abs(dx)?(dy<0?"atk":"roll"):"blk");}   /* a roll needs the stick back near the middle before it can go again */
+  function up(){pid=null;st.classList.remove("held");kn.style.transform="";set(null);}
+  st.addEventListener("pointerdown",function(e){e.preventDefault();e.stopPropagation();if(pid!==null)return;pid=e.pointerId;try{st.setPointerCapture(pid);}catch(x){}st.classList.add("held");mv(e);});
+  st.addEventListener("pointermove",function(e){if(e.pointerId!==pid)return;e.preventDefault();mv(e);});
+  ["pointerup","pointercancel","lostpointercapture"].forEach(function(ev){st.addEventListener(ev,function(e){if(e.pointerId===pid)up();});});st.addEventListener("contextmenu",function(e){e.preventDefault();});
+  setInterval(function(){var ui=document.getElementById("dgUI");if(!ui||!ui.classList.contains("on"))return;var dp=document.getElementById("dpad");if(!dp)return;var r=dp.getBoundingClientRect();if(r.height>0){var c=innerHeight-(r.top+r.height/2)-62;st.style.bottom=Math.max(8,Math.round(c))+"px";}},500);   /* level with the move stick */
+})();
 (function(){var b=document.getElementById("dgBtn");b.addEventListener("pointerdown",function(e){e.preventDefault();e.stopPropagation();try{b.setPointerCapture(e.pointerId);}catch(x){}DUNGEON.btnDown();});
   ["pointerup","pointercancel","lostpointercapture"].forEach(function(ev){b.addEventListener(ev,function(){DUNGEON.btnUp();});});b.addEventListener("contextmenu",function(e){e.preventDefault();});})();
 (function(){var b=document.getElementById("poBtn");b.addEventListener("pointerdown",function(e){e.preventDefault();e.stopPropagation();try{b.setPointerCapture(e.pointerId);}catch(x){}POND.btnDown();});
@@ -4889,7 +4910,7 @@ var GAME=(function(){
     lastFit=0;DEVICE.fit();
     document.getElementById("gameTitle").textContent=m==="dragon"?"🐉 Dragon riders":m==="ball"?"⚪ Ball run":m==="swim"?"🐠 Coin dive":m==="fish"?"🎣 Fishing":m==="pond"?"🎣 Pool fishing":m==="dungeon"?"🗡 Dungeon":m==="sweep"?"🛒 The Big Sweep":m==="boats"?"🚤 Bumper boats":m==="ctf"?"🚩 Capture the flag":m==="ski"?"⛷ Ski":m==="pipe"?"🛹 Half pipe":m==="walk"?"💃 Dance walk race":m==="kart"?"🏍 Mars Rally":m==="keepy"?"🎈 Keepy uppy":m==="skate"?(ICE?"⛸ Ice rink":"🛼 Roller rink"):m==="mosh"?"🤘 Mosh pit":m==="free"?"🕺 Free dance":m==="aim"?"🎯 Target dance":m==="keys"?(four?"🥁 Note highway · 4 keys":"🎹 Note highway"):"⬆️ Step dance";
     if(m==="free")setTimeout(function(){if(fStyle<=0)fdPick(1);else fdRender();},0);   /* no blank freestyle: you start in the Two-step */
-    document.getElementById("moveHint").textContent=m==="dragon"?"Fly: arrows / stick · 🔥 Space / FIRE (fuller bar = bigger) · eat fire notes, E = SUPER · dodge the imps":m==="ball"?"Run with the arrows / WASD or the stick · keep away from the giant ball · last one standing wins the round":m==="swim"?"Swim with the arrows / WASD or the stick · flick the stick or click to dash that way · on the beat = PERFECT · grab the coins":m==="sweep"?"Push your cart: stick / arrows · GRAB (Space) takes the item in front of you (into the cart if it's close, else in your hands: GRAB at your cart drops it in) · CART (E) lets go / takes it back · full cart → the CHECKOUT at the front banks it · ☕ grinder & 🍬 candy bar ($1.00 ±3¢) bonuses · 🎈 inflatables pay out at the end":m==="dungeon"?"Move: stick / arrows · SWORD (Space) swings (on the beat = CRIT), hold to charge a spin · BLOCK (E, hold) raises your shield · ROLL (Q / Shift) dodges":m==="pond"?"CAST · hold REEL to rise, let go to sink · stick slides the box · stay on the fish · NET when it's over it":m==="fish"?"Drag the water to aim · swoop up to cast · 🐟 under the float bites: flick ← → to jerk the float, ⟳ pulls it in · ❗ turn the reel to hook · ⟳ to the beat ♩ · 🥅 net":m==="boats"?"Steer with the arrows / WASD or the stick · BOOST (Space) to ram · knock them off the edge, don't fall off yourself":m==="ctf"?"Arrows / WASD or the stick to run · hold SPRINT (Space) · grab their flag, bring it home · tag their carrier · block them with your body":m==="ski"?"Point to steer, click to hop · down the mountain; flag zones then jump zones; Space pops you up so you can cut onto a new line":m==="pipe"?"Tap BEAT (Space) on the beat to build speed · swipe at the lip for a dance trick · A/D to lean and spin":m==="walk"?"Keep your cursor in the circle to dance-walk to the finish":m==="kart"?"Push the stick (or WASD) the way you want to go, further is faster, pull back to reverse · Space taps DRIFT to hop, hold it through the turn":m==="keepy"?"Shuffle round with the arrows / WASD or the stick (push it right out sideways to T-step) · Space to jump, again in the air to double jump · Q spin · E twirl · head them up!":m==="skate"&&ICE?"Figure skating routine: you skate the path with everyone · Space (or TAP) on the beat · hold it to spin · arrows dance in the free dance · build speed, then jump on the drop":m==="skate"?"Skate with the arrows / WASD or the stick · JUMP with Space · in the air: hold a direction for tricks":m==="free"?(("ontouchstart" in window)?"Drag your hands and feet to dance · tap the floor to walk":"Drag your hands and feet (or D F J K) · click the floor or arrow keys to walk · Space to jump · Esc to stop"):m==="aim"?"Click each target as its ring closes on it · arrows or WASD walk · Space to stop":m==="keys"&&four?"Play each note on the beat: D F J K (or the arrows), or tap its key · Space to stop":m==="keys"?"Play each note as it lands: A S D F G H J, or tap its key · Space to stop":"Hit each arrow as it reaches the top: arrow keys or the pad · Space to stop";
+    document.getElementById("moveHint").textContent=m==="dragon"?"Fly: arrows / stick · 🔥 Space / FIRE (fuller bar = bigger) · eat fire notes, E = SUPER · dodge the imps":m==="ball"?"Run with the arrows / WASD or the stick · keep away from the giant ball · last one standing wins the round":m==="swim"?"Swim with the arrows / WASD or the stick · flick the stick or click to dash that way · on the beat = PERFECT · grab the notes (🎵 = double points)":m==="sweep"?"Push your cart: stick / arrows · GRAB (Space) takes the item in front of you (into the cart if it's close, else in your hands: GRAB at your cart drops it in) · CART (E) lets go / takes it back · full cart → the CHECKOUT at the front banks it · ☕ grinder & 🍬 candy bar ($1.00 ±3¢) bonuses · 🎈 inflatables pay out at the end":m==="dungeon"?"Move: stick / arrows · SWORD (Space) swings (on the beat = CRIT), hold to charge a spin · BLOCK (E, hold) raises your shield · ROLL (Q / Shift) dodges":m==="pond"?"CAST · hold REEL to rise, let go to sink · stick slides the box · stay on the fish · NET when it's over it":m==="fish"?"Drag the water to aim · swoop up to cast · 🐟 under the float bites: flick ← → to jerk the float, ⟳ pulls it in · ❗ turn the reel to hook · ⟳ to the beat ♩ · 🥅 net":m==="boats"?"Steer with the arrows / WASD or the stick · BOOST (Space) to ram · knock them off the edge, don't fall off yourself":m==="ctf"?"Arrows / WASD or the stick to run · hold SPRINT (Space) · grab their flag, bring it home · tag their carrier · block them with your body":m==="ski"?"Point to steer, click to hop · down the mountain; flag zones then jump zones; Space pops you up so you can cut onto a new line":m==="pipe"?"Tap BEAT (Space) on the beat to build speed · swipe at the lip for a dance trick · A/D to lean and spin":m==="walk"?"Keep your cursor in the circle to dance-walk to the finish":m==="kart"?"Push the stick (or WASD) the way you want to go, further is faster, pull back to reverse · Space taps DRIFT to hop, hold it through the turn":m==="keepy"?"Shuffle round with the arrows / WASD or the stick (push it right out sideways to T-step) · Space to jump, again in the air to double jump · Q spin · E twirl · head them up!":m==="skate"&&ICE?"Figure skating routine: you skate the path with everyone · Space (or TAP) on the beat · hold it to spin · arrows dance in the free dance · build speed, then jump on the drop":m==="skate"?"Skate with the arrows / WASD or the stick · JUMP with Space · in the air: hold a direction for tricks":m==="free"?(("ontouchstart" in window)?"Drag your hands and feet to dance · tap the floor to walk":"Drag your hands and feet (or D F J K) · click the floor or arrow keys to walk · Space to jump · Esc to stop"):m==="aim"?"Click each target as its ring closes on it · arrows or WASD walk · Space to stop":m==="keys"&&four?"Play each note on the beat: D F J K (or the arrows), or tap its key · Space to stop":m==="keys"?"Play each note as it lands: A S D F G H J, or tap its key · Space to stop":"Hit each arrow as it reaches the top: arrow keys or the pad · Space to stop";
     var b=document.getElementById("danceBtn");b.classList.add("on");b.innerHTML="&#128131; Stop";
     closeMenu();foot();
     var mm=me();if(mm)mm.dance=myDance;
@@ -6101,7 +6122,7 @@ var SWEEP=(function(){
     quiz={L:L,base:B,W:B,Q:null,n:0,maxWords:Math.min(SCR_MAX,idx.length),qLen:QA+QR,
       words:idx.slice(0,60).map(function(k,i){var w=WORDS[k];return{w:w[0],clue:w[1],s:w[0].split(" ").map(function(p,pi){return scramble(p,seed+i*13+pi);}).join(" ")};}),wins:{},solves:{},done:{},bots:{}};}
   var SCR_MAX=5;   /* at most 5 scrambles a game (songs can be trimmed to fit now, so it's the same every time) */
-  function myTime(id){return quiz?quiz.base+10000*(quiz.wins[id||myId]||0):90000;}
+  function myTime(id){if(!quiz)return 90000;if(quiz.Q)return endAt()-startAt(id||myId);return quiz.base+10000*(quiz.wins[id||myId]||0);}
   function firstT(k){var sv=quiz.solves[k],f=null;if(sv)for(var id in sv)if(f===null||sv[id]<f)f=sv[id];return f;}
   var READY=3000;
   /* another word only if the sweep still fits after it, even if the leader wins it too: the sweep is timed to end with the song */
@@ -6113,12 +6134,14 @@ var SWEEP=(function(){
     var tl=tline(Math.max(0,p));
     if(tl.end===undefined){var tin=p-tl.t0;quiz.n=Math.max(quiz.n,tl.k+1);return{quiz:true,qi:tl.k,tin:tin,rev:tin>=tl.ae,left:tl.ae-tin};}
     quiz.n=tl.k;for(var sk2=0;sk2<quiz.n;sk2++)settle(sk2);
+    if(quiz.n)quiz.Q=tl.end+READY;
     if(quiz.n&&p<tl.end+READY)return{quiz:true,ready:true,qi:Math.max(0,quiz.n-1),tin:0,rev:true,left:tl.end+READY-p};
     quiz.Q=quiz.n?tl.end+READY:0;var st=startAt(myId);if(p<st)return{sweep:true,wait:true,waitLeft:st-p,left:myTime()};return{sweep:true,el:p-st,left:endAt()-p};}
-  /* everyone finishes together; the most bonus time goes first, the rest wait their turn (10 s per scramble behind) */
+  /* everyone finishes together; the most scrambles goes the moment the scramble ends, the rest wait 10 s for each scramble they're behind
+     (if the song runs longer than the sweep needs, the sweep stretches to the song's end rather than making everyone wait) */
   function topWins(){var t=0;for(var k in quiz.wins)t=Math.max(t,quiz.wins[k]);return t;}
   function endAt(){return Math.max((quiz.Q||0)+quiz.base+topWins()*10000,quiz.L-END_PAD);}   /* everyone finishes with the song */
-  function startAt(id){return endAt()-myTime(id);}
+  function startAt(id){return (quiz.Q||0)+(topWins()-(quiz.wins[id]||0))*10000;}
   function winnerOf(qi){var sv=quiz.solves[qi]||{},best=null;Object.keys(sv).forEach(function(id){if(!best||sv[id]<sv[best]||(sv[id]===sv[best]&&id<best))best=id;});return best;}
   function nameOf(id){if(id===myId)return"YOU";var v=viewers[id];return v&&v.name?String(v.name).toUpperCase():"?";}
   function settle(qi){if(!quiz||quiz.done[qi])return;quiz.done[qi]=true;var w=winnerOf(qi);if(w){quiz.wins[w]=(quiz.wins[w]||0)+1;if(w===myId)cheer();}}
@@ -6800,7 +6823,7 @@ var SWIM=(function(){
     var pos=songPos();if(pos!==null){var R=Math.max(18,sc()*10)*T("reach",1),P=per();
       for(var j=firstIdx;j<coins.length;j++){var o=coins[j];if(o.t>pos+P)break;if(o.t+life()<pos){if(j===firstIdx)firstIdx++;continue;}if(!visible(o,pos)||pos<o.t-P*0.3)continue;
         if(Math.hypot(o.x*W-px,o.y*H-py)<R+(o.k==="g"?4:0)){claim(o,"me");var fresh=pos-o.t<2*P,onb=Math.min(ph,1-ph)<0.15,n=Math.round(o.v*(fresh?1:0.6)*(onb?2:1));
-          add(n,(o.k==="d"?"DROP ":o.k==="g"?"GOLD ":"")+(onb?"ON BEAT":"COIN"),onb?"#F5C518":o.k==="g"?"#FFD24D":"#fff",o.x*W,o.y*H);spl.push({x:o.x*W,y:o.y*H,t:now,col:"#FFE14D"});if(navigator.vibrate)try{navigator.vibrate(onb?25:12);}catch(e){}}}}
+          add(n,(o.k==="d"?"DROP ":o.k==="g"?"\uD83C\uDFB5 x2 ":"")+(onb?"ON BEAT":"NOTE"),onb?"#F5C518":o.k==="g"?"#FFD24D":"#fff",o.x*W,o.y*H);spl.push({x:o.x*W,y:o.y*H,t:now,col:"#FFE14D"});if(navigator.vibrate)try{navigator.vibrate(onb?25:12);}catch(e){}}}}
     me.tx=me.x=px/W;me.ty=me.y=py/H;sendPos(me.x,me.y);
     me.dance=4;GAME.moshPose([2.4,-2.4,0.3,-0.3]);if(GAME.poseNow)GAME.poseNow();
     btn(ph);if(LBOTS())botTick(dt,now,pos);
@@ -10712,7 +10735,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.229",SERVER_VERSION="";
+var PAGE_VERSION="1.82.231",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -12044,8 +12067,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.229"></script>
-<script src="keyquest.js?v=1.82.229"></script>
+<script src="lab.js?v=1.82.231"></script>
+<script src="keyquest.js?v=1.82.231"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>

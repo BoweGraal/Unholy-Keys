@@ -1688,6 +1688,26 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.231 — Dungeon: right action stick (touch)
+
+- On a phone, start a Dungeon round. SWORD, BLOCK and ROLL are replaced by a right-hand stick, level with the move stick, with small symbols round it: ⚔️ up, 🛡️ left and right, 💨 down.
+- Push up to swing. Keep holding up to charge, and let go for the spin attack.
+- Push left or right and hold to keep the shield up.
+- Push down to roll. To roll again, bring the stick back to the middle first.
+- The symbol for the direction you're pushing lights up.
+- On a desktop the keyboard and buttons work as before.
+
+## v1.82.230: Sweep start timing; Coin dive notes
+
+**The Big Sweep: the scramble wait**
+- Play a Sweep. Whoever won the most scrambles starts as soon as GET READY ends, with no wait.
+- Everyone else's GO IN countdown is 10 s for each scramble they're behind. For example, 3 wins against your 2 is a 10 s wait, and 3 wins against your 0 is 30 s.
+- On a long song, the sweep now runs to the song's end instead of making everyone wait at the start.
+
+**Coin dive: notes instead of coins**
+- The coins are now gold ♪ music notes. During the song's big parts, gold 🎵 double notes appear and are worth double (20 instead of 10, before the on-beat ×2). The pop says "🎵 x2".
+- The pink drop ring is pink notes.
+
 ## v1.82.229 — Dragon riders: bigger dragons
 
 - Start a Dragon riders round (practice is fine). Each dragon is about 1.45× its old size next to its rider; the rider is unchanged.
