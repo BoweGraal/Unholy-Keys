@@ -28,15 +28,15 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.226"></script>
-<script src="tune.js?v=1.82.226"></script>
-<script src="gfx.js?v=1.82.226"></script>
-<script src="art.js?v=1.82.226"></script>
-<script src="qr.js?v=1.82.226"></script>
-<script src="voice.js?v=1.82.226"></script>
-<script src="instruments.js?v=1.82.226"></script>
-<script src="kart.js?v=1.82.226"></script>
-<script src="explain.js?v=1.82.226"></script>
+<script src="px8.js?v=1.82.229"></script>
+<script src="tune.js?v=1.82.229"></script>
+<script src="gfx.js?v=1.82.229"></script>
+<script src="art.js?v=1.82.229"></script>
+<script src="qr.js?v=1.82.229"></script>
+<script src="voice.js?v=1.82.229"></script>
+<script src="instruments.js?v=1.82.229"></script>
+<script src="kart.js?v=1.82.229"></script>
+<script src="explain.js?v=1.82.229"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -10712,7 +10712,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.226",SERVER_VERSION="";
+var PAGE_VERSION="1.82.229",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -11035,7 +11035,7 @@ var DRAGON=(function(){
   var on=false,local=false,lastT=0,pops=[],en=[],fb=[],notes=[],others={},score=0,stunTo=0,fireAt=0,perfAt=0,
       gotMax=false,encN=0,encAt=0,charge=0,superTo=0,supAcc=0,supBtn=null,breath=0,wantFire=false,fireBtn=null,hearts=5,down=false,downAt=0,ended="",endAt=0,
       waves=[],wi=0,bossShots=[],bi=0,bossAt=0,bossIn=0,bossHp=0,bossMax=0,bossDead=false,deadAt=0,pend=0,sentAt=0,lastFbTime=0,botB={},boom=[],seedN=1;
-  var Y0=0.38,Y1=0.82,BX=0.83;
+  var Y0=0.38,Y1=0.82,BX=0.83,DS=1.45,DSC=DS;   /* DS: the dragons are drawn this much bigger than their art (the rider stays the game's size) */
   function maxY(){return W>H?0.87:Y1;}   /* landscape: the stick and FIRE sit at the sides, so the full height */
   function gm(){var c=typeof ROUND!=="undefined"&&ROUND.chart&&ROUND.chart();return c&&c.gameMs>20000?c.gameMs:90000;}
   var jump=0;function sp(){try{var p=ROUND.pos();if(isFinite(p))return p+jump;}catch(e){}return performance.now()-lastT0+jump;}
@@ -11090,7 +11090,7 @@ var DRAGON=(function(){
     g.drawImage(dm,Math.round(x-DMW/2),Math.round(y-DMH+8));}
   function fireNote(k){var now=performance.now();if(!seated(now)||ended)return;notes.push({x:bossX(now)-0.08,y:pipeY(k,now),k:k,t:now,vx:-0.4*(1+0.2*encN)});}
   function wire(){var now=performance.now();return{h:hearts,f:now<superTo?1:0,t:down?2:now-spinAt<SPIN?3:now<stunTo?1:0};}
-  var CH=5,HEARTS=5,SPIN=650,SHIELD=2600,SHR=50,spinAt=-1e9,topAt=-1e9,lastBreath=-1e9,spinNames={},oSpin={};
+  var CH=5,HEARTS=5,SPIN=650,SHIELD=2600,SHR=Math.round(50*DS),spinAt=-1e9,topAt=-1e9,lastBreath=-1e9,spinNames={},oSpin={};
   /* a barrel roll: stick from right at the top to right at the bottom, quickly. You can't be hit while you're rolling */
   function spinOf(id,w,now){if(id===myId)return now-spinAt<SPIN?(now-spinAt)/SPIN:-1;var sp=w.sk&&w.sk.t===3;if(sp&&!oSpin[id])oSpin[id]=now;if(!sp&&oSpin[id]&&now-oSpin[id]>SHIELD)oSpin[id]=0;return oSpin[id]&&now-oSpin[id]<SPIN?(now-oSpin[id])/SPIN:-1;}
   function spinning(name,isMe){return on&&(isMe?!!spinNames.__me:!!spinNames[name]);}
@@ -11105,7 +11105,7 @@ var DRAGON=(function(){
   /* the end: the riders win by bringing the organ down, the demon (the performer) wins if every dragon falls first */
   function end(w){if(ended)return;ended=w;endAt=performance.now();notes=[];en=[];supUI();}
   function breathe(){var now=performance.now(),me=myId&&viewers[myId];if(!me||now<stunTo||now<superTo||breath<0.12)return;var lv=breath;breath=0;
-    fb.push({x:me.x+0.12,y:me.y-0.04,t:now,r:4+lv*11,dmg:1+Math.round(lv*3)});lastBreath=now;if(lv>=0.99)pops.push({t:now,x:me.x+0.12,y:me.y-0.06,txt:"MAX!",col:"#fff1a0"});}
+    fb.push({x:me.x+50*DS/W,y:me.y-31*DS/H,t:now,r:4+lv*11,dmg:1+Math.round(lv*3)});lastBreath=now;if(lv>=0.99)pops.push({t:now,x:me.x+50*DS/W,y:me.y-0.06,txt:"MAX!",col:"#fff1a0"});}
   function fireSuper(){var now=performance.now();if(!on||charge<CH||now<superTo)return;charge=0;superTo=now+3000;supAcc=0;pops.push({t:now,txt:"SUPER FLAME!",col:"#ff5a1f",big:1});try{if(navigator.vibrate)navigator.vibrate([30,20,30,20,60]);}catch(e){}supUI();}
   /* the SUPER button (bottom right; Space on a keyboard), only when it's charged */
   function supUI(){if(!fireBtn){fireBtn=document.createElement("button");fireBtn.id="drgFire";fireBtn.textContent="FIRE";
@@ -11146,7 +11146,7 @@ var DRAGON=(function(){
     /* the notes from the organ come after you, a little */
     notes.forEach(function(n){n.x+=n.vx*dt;n.y+=Math.max(-0.1,Math.min(0.1,(my-0.035-n.y)*0.9))*dt;});
     /* catch a note in your dragon's jaws: it feeds the super flame */
-    var mxp=mx*W+50,myp=my*H-31;notes.forEach(function(n){if(n.dead)return;if(Math.hypot(n.x*W-mxp,n.y*H-myp)<20){n.dead=1;var was=charge;charge=Math.min(CH,charge+1);score+=5;GAME.moshPts(5);
+    var mxp=mx*W+50*DS,myp=my*H-31*DS;notes.forEach(function(n){if(n.dead)return;if(Math.hypot(n.x*W-mxp,n.y*H-myp)<20*DS){n.dead=1;var was=charge;charge=Math.min(CH,charge+1);score+=5;GAME.moshPts(5);
       pops.push({t:now,x:n.x,y:n.y,txt:"GULP +5",col:"#ffd24a"});if(charge>=CH&&was<CH)pops.push({t:now,txt:"SUPER FLAME READY!",col:"#ffb21f",big:1});supUI();}});
     var sup=now<superTo;
     if(sup){/* the flamethrower: everything in the beam burns; the organ takes a pounding */
@@ -11154,12 +11154,12 @@ var DRAGON=(function(){
       if(bossIn&&!bossDead&&seated(now)&&Math.abs(by0/H-bossY(now))<0.19){supAcc+=16*dt;var nh=Math.floor(supAcc);if(nh>0){supAcc-=nh;pend+=nh;score+=2*nh;GAME.moshPts(2*nh);bossHit(nh);}}
       notes.forEach(function(n){if(n.x>mx&&Math.abs(n.y*H-by0)<22)n.dead=1;});}
     /* the spin breathes a ring of fire round the dragon for a moment: boss notes that touch it burn up, imps and skulls take a hit */
-    if(now-spinAt<SHIELD){var rr=shieldR(now-spinAt),cxs=mx*W,cys=my*H-12;
+    if(now-spinAt<SHIELD){var rr=shieldR(now-spinAt),cxs=mx*W,cys=my*H-12*DS;
       notes.forEach(function(n){if(!n.dead&&Math.hypot(n.x*W-cxs,n.y*H-cys)<rr+6){n.dead=1;pops.push({t:now,x:n.x,y:n.y,txt:"BLOCKED",col:"#ffb21f"});for(var z=0;z<4;z++)boom.push({x:n.x,y:n.y,vx:(Math.random()-0.5)*0.25,vy:(Math.random()-0.5)*0.25,t:now,c:"#ffd24a"});}});
       en.forEach(function(e){if(e.hp<=0||e.shAt===spinAt)return;if(Math.hypot(e.x*W-cxs,e.y*H-cys)<rr+hitR(e)*0.6){e.shAt=spinAt;e.hp-=1;e.x+=0.03;   /* knocked back a touch */
         if(e.hp<=0){var p=[10,15,6,30][e.k];score+=p;GAME.moshPts(p);pops.push({t:now,x:e.x,y:e.y,txt:"+"+p,col:"#ffd24a"});for(var z2=0;z2<6;z2++)boom.push({x:e.x,y:e.y,vx:(Math.random()-0.5)*0.3,vy:(Math.random()-0.5)*0.3,t:now,c:"#ff8a1f"});}}});}
     /* getting hit: scorched for a moment (no fire) */
-    var onBody=function(x,y,pad){var dx=(x-mx)*W,dy=y*H-(my*H-10);return(dx*dx)/((30+pad)*(30+pad))+(dy*dy)/((16+pad)*(16+pad))<1;};
+    var onBody=function(x,y,pad){var dx=(x-mx)*W,dy=y*H-(my*H-10*DS),bw=30*DS+pad,bh=16*DS+pad;return(dx*dx)/(bw*bw)+(dy*dy)/(bh*bh)<1;};
     if(!stun&&now>=superTo&&now-spinAt>=SHIELD){var hit=null;   /* the spin's shield: nothing hurts you while it's up */en.forEach(function(e){if(e.hp>0&&onBody(e.x,e.y,hitR(e)*0.6))hit=e;});notes.forEach(function(n){if(!n.dead&&onBody(n.x,n.y,6))hit=n;});
       if(hit){hit.dead=1;if(hit.hp!==undefined)hit.hp=0;hurt(now);}}
     en=en.filter(function(e){return e.hp>0&&e.x>-0.1&&e.y<1.05;});notes=notes.filter(function(n){return !n.dead&&n.x>-0.1;});
@@ -11167,7 +11167,7 @@ var DRAGON=(function(){
     if(!local&&pend>0&&now-sentAt>300){sentAt=now;wsSend({type:"drgHit",d:Math.min(20,pend)});pend=Math.max(0,pend-20);}
     /* everyone else breathes fire too (just for show) */
     Object.keys(viewers).forEach(function(id){var w=viewers[id];if(id===myId||!w||w===PH)return;var o=others[id]||(others[id]={at:now+Math.random()*300,fb:[]});
-      if(now-o.at>320&&!(w.sk&&w.sk.t===1)){o.at=now;var wx=w.dx!==undefined?w.dx:w.x,wy=w.dy!==undefined?w.dy:w.y;o.fb.push({x:wx+0.1,y:wy-0.03,t:now});}
+      if(now-o.at>320&&!(w.sk&&w.sk.t===1)){o.at=now;var wx=w.dx!==undefined?w.dx:w.x,wy=w.dy!==undefined?w.dy:w.y;o.fb.push({x:wx+50*DS/W,y:wy-31*DS/H,t:now});}
       o.fb.forEach(function(f){f.x+=0.95*dt;});o.fb=o.fb.filter(function(f){return f.x<1.05;});});
     if(supBtn&&(supBtn.style.display==="block")!==(charge>=CH&&!sup))supUI();
     me.dance=4;GAME.moshPose(stun?[2.6,-2.6,0.5,-0.5]:sup?[1.6,-1.6,0.6,-0.6]:[0.75,-0.75,0.6,-0.6]);if(GAME.poseNow)GAME.poseNow();
@@ -11229,7 +11229,7 @@ var DRAGON=(function(){
      (up and over, down and under) and swells a touch on the near side, and two trails of air corkscrew off behind. */
   /* the breath barrier's size over its life: puffs out fast, holds, then thins away */
   function shieldR(a){return SHR*(a<180?0.55+0.45*a/180:1);}
-  function shieldDraw(g,x,y,a,now){if(a<0||a>=SHIELD)return;var r=shieldR(a),fade=a>SHIELD-600?((Math.floor(now/90)%2)?0.35:1)*(SHIELD-a)/600+0.15:1,cx=x+4,cy=y-12;
+  function shieldDraw(g,x,y,a,now){if(a<0||a>=SHIELD)return;var r=shieldR(a),fade=a>SHIELD-600?((Math.floor(now/90)%2)?0.35:1)*(SHIELD-a)/600+0.15:1,cx=x+4*DS,cy=y-12*DS;
     g.save();g.globalAlpha=0.22*fade;g.fillStyle="#ffd24a";g.beginPath();g.ellipse(cx,cy,r,r*0.82,0,0,Math.PI*2);g.fill();g.globalAlpha=0.85*fade;g.strokeStyle="#fff1a0";g.lineWidth=2;g.beginPath();g.ellipse(cx,cy,r,r*0.82,0,0,Math.PI*2);g.stroke();   /* the shield bubble: nothing gets through while it's up */
     for(var i=0;i<14;i++){var an=i/14*Math.PI*2+now/160,px=cx+Math.cos(an)*r,py=cy+Math.sin(an)*r*0.82,s2=4+((i*7+Math.floor(now/60))%3);
       g.globalAlpha=0.9*fade;g.fillStyle=i%3===0?"#fff1a0":i%3===1?"#ffb21f":"#ff5a1f";g.fillRect(Math.round(px-s2/2),Math.round(py-s2/2),s2,s2);
@@ -11240,12 +11240,12 @@ var DRAGON=(function(){
     var lk=w.look||ART.looks.fromColor(col,1);
     /* the air: two strands spiralling off behind, the near one brighter */
     for(var q=0;q<2;q++)for(var sk=0;sk<7;sk++){var a2=ang-sk*0.75+q*Math.PI,lx=x-34-sk*13,ly=cy+hy*0.4+Math.sin(a2)*15,near=Math.cos(a2)>0;g.fillStyle=near?"rgba(255,241,160,.95)":"rgba(255,241,160,.35)";g.fillRect(lx,ly-1,near?9:6,2);}
-    g.save();g.translate(x+hx,cy+hy);g.scale(dep,dep);g.translate(-x,-cy);
+    g.save();g.translate(x+hx,cy+hy);g.scale(dep*DS,dep*DS);g.translate(-x,-cy);DSC=1;
     if(k===2||k===6)dragonFlat(g,id,w,x,cy,col,now,k===6,lk,fo);
     else{var sq=k===0?1:k===1||k===7?0.55:k===3||k===5?-0.55:-1;   /* side on, tipped, upside down */
       g.translate(0,cy);g.scale(1,sq);g.translate(0,-cy);
-      farWing(g,id,w,x,y,col,now);dragonArt(g,id,w,x,y,col,now,false,fo);var se=seat(id,w);try{ART.drawChar(g,x,y+se.dy*2,2,lk,{dir:1,legL:se.legL,legR:se.legR,lgL:se.lgL,lgR:se.lgR,armL:se.armL,armR:se.armR,mouth:true});}catch(e){}}   /* the rider stays in the saddle, upside down with it */
-    g.restore();}
+      farWing(g,id,w,x,y,col,now);dragonArt(g,id,w,x,y,col,now,false,fo);var se=seat(id,w);try{ART.drawChar(g,x+(se.dx||0)*2/DS,y+se.dy*2/DS,2/DS,lk,{dir:1,legL:se.legL,legR:se.legR,lgL:se.lgL,lgR:se.lgR,armL:se.armL,armR:se.armR,mouth:true});}catch(e){}}   /* the rider stays in the saddle, upside down with it (back at the game's size) */
+    DSC=DS;g.restore();}
   /* the dragon seen from straight above (its back, the rider on top) or straight below (its belly), flying right */
   function dragonFlat(g,id,w,x,cy,col,now,belly,lk,fo){
     var o=DST[id]||dst(id,w,now),L=beat(o,now),dk=shade(col,-0.45),lt=shade(col,0.4),ol=shade(col,-0.75),mem=shade(col,belly?-0.2:-0.32),bone=shade(col,-0.72),t=now/1000+o.seed*6;
@@ -11272,13 +11272,13 @@ var DRAGON=(function(){
     if(fo){g.fillStyle="#ff8a1f";g.fillRect(hx+17,hy-1,4,2);}
     /* the rider: on top, seen from above and behind (just the boots poke out from under the belly) */
     if(!belly){g.fillStyle="#5a2e14";g.fillRect(x-8,cy-5,16,10);   /* the saddle */
-      g.save();g.translate(x,cy+4);g.scale(1,0.55);try{ART.drawChar(g,0,0,2,lk,{dir:2,armL:2.6,armR:-2.6,legL:1.2,legR:-1.2});}catch(e){}g.restore();}
+      g.save();g.translate(x,cy+4);g.scale(1,0.55);try{ART.drawChar(g,0,0,2/DS,lk,{dir:2,armL:2.6,armR:-2.6,legL:1.2,legR:-1.2});}catch(e){}g.restore();}
     else{g.fillStyle="#2a1a10";g.fillRect(x-3,cy-12,5,3);g.fillRect(x-3,cy+9,5,3);}
   }
-  function farWing(g,id,w,x,y,col,now){var o=dst(id,w,now),L=beat(o,now),bob=L*1.5;wingArt(g,x-2,y-15+bob,beat({seed:o.seed+0.06,vy:o.vy},now),col,true);}
+  function farWing(g,id,w,x,y,col,now){var o=dst(id,w,now),L=beat(o,now),bob=L*1.5;g.save();g.translate(x,y);g.scale(DSC,DSC);g.translate(-x,-y);wingArt(g,x-2,y-15+bob,beat({seed:o.seed+0.06,vy:o.vy},now),col,true);g.restore();}
   function dragonArt(g,id,w,x,y,col,now,blink,fireOpen){var o=DST[id]||dst(id,w,now),L=beat(o,now),bob=L*1.5,dk=shade(col,-0.45),lt=shade(col,0.4),ol=shade(col,-0.75),t=now/1000+o.seed*6;
     if(blink&&Math.floor(now/90)%2)return;
-    var bank=Math.max(-0.35,Math.min(0.35,o.vy*0.9));g.save();g.translate(x,y-8);g.rotate(bank);g.translate(-x,-(y-8));y+=bob;
+    var bank=Math.max(-0.35,Math.min(0.35,o.vy*0.9));g.save();g.translate(x,y);g.scale(DSC,DSC);g.translate(-x,-y);g.translate(x,y-8);g.rotate(bank);g.translate(-x,-(y-8));y+=bob;
     /* tail: rippling, tapering back to a spade */
     var tp=[];for(var i=0;i<=12;i++){var u=i/12;tp.push([x-20-u*62,y-8+Math.sin(t*4-u*5)*u*7+u*6]);}
     seg(g,tp.map(function(p){return[p[0],p[1]+1];}),5.2,1.6,ol);seg(g,tp,4.4,1,col);
@@ -11307,7 +11307,7 @@ var DRAGON=(function(){
     g.fillStyle="#5a2e14";g.fillRect(x-8,y-17,17,4);g.fillStyle="#3a1c0a";g.fillRect(x-8,y-18,3,2);g.fillStyle="#c9a227";g.fillRect(x+6,y-19,3,3);g.fillStyle="#3a1c0a";g.fillRect(x-1,y-13,3,12);
     g.restore();
     /* the near wing, over the rider's side */
-    g.save();g.translate(x,y-8-bob);g.rotate(bank);g.translate(-x,-(y-8-bob));wingArt(g,x+3,y-15,L>0?L*0.5:L,col,false);g.restore();}   /* the near wing stays lower on the upstroke so the rider shows */
+    g.save();g.translate(x,y-bob);g.scale(DSC,DSC);g.translate(-x,-(y-bob));g.translate(x,y-8-bob);g.rotate(bank);g.translate(-x,-(y-8-bob));wingArt(g,x+3,y-15,L>0?L*0.5:L,col,false);g.restore();}   /* the near wing stays lower on the upstroke so the rider shows */
   function fire(g,x,y,r,now,k){var fl=Math.floor(now/70+k)%2;
     g.fillStyle="#c81e12";g.beginPath();g.ellipse(x-r*0.6,y,r*(1.7+fl*0.2),r*0.95,0,0,7);g.fill();
     g.fillStyle="#ff8a1f";g.beginPath();g.ellipse(x-r*0.3,y,r*1.15,r*0.65,0,0,7);g.fill();
@@ -11389,9 +11389,14 @@ var DRAGON=(function(){
   window.ukDragonCharge=function(n){charge=n;supUI();};window.ukDragonHurt=function(n){for(var i=0;i<(n||1);i++){stunTo=0;hurt(performance.now());}};window.ukDragonFire=function(){wantFire=true;};window.ukDragonSuper=fireSuper;
   window.ukDragonKill=function(){bossHit(bossHp);};window.ukDragonSpin=function(){spinAt=performance.now();};window.ukCork=function(cv,col){var g=cv.getContext("2d"),w=viewers[myId]||{color:col},id=myId||"me";g.clearRect(0,0,cv.width,cv.height);for(var i=0;i<9;i++){var x=110+(i%3)*260,y=120+Math.floor(i/3)*170;if(i<8)corkscrew(g,id,w,x,y,col,performance.now(),i/8,false);else{dragonArt(g,id,w,x,y,col,performance.now(),false,false);var se=seat(id,w);ART.drawChar(g,x,y+se.dy*2,2,w.look||ART.looks.fromColor(col,1),{dir:1,legL:se.legL,legR:se.legR,lgL:se.lgL,lgR:se.lgR,armL:se.armL,armR:se.armR});}}};window.ukDragon=function(){return{enc:encN,hearts:hearts,down:down,ended:ended,charge:charge,sup:performance.now()<superTo,on:on,local:local,score:score,enemies:en.length,notes:notes.length,boss:!!bossIn,dead:bossDead,hp:bossHp,max:bossMax,stun:performance.now()<stunTo,waves:waves.length,shots:bossShots.length,t:Math.round(sp()),bossAt:Math.round(bossAt)};};
   window.ukDragonJump=function(ms){jump+=ms;};   /* tests */
+  /* art export: the dragon on its own, frame by frame (wingbeat through one cycle, then jaw open), for the artists */
+  window.ukDragonSheet=function(cv,col,n,cell,rider){var g=cv.getContext("2d"),id="sheet",w={color:col,x:0.5,y:0.5},t0=100000;g.clearRect(0,0,cv.width,cv.height);g.imageSmoothingEnabled=false;delete DST[id];
+    for(var i=0;i<n;i++){var x=cell*i+Math.round(cell*0.68),y=Math.round(cv.height*0.8),now=t0+i*(700/(n-1||1));if(i===n-1)now=t0;DST[id]=null;delete DST[id];
+      dragonArt(g,id,w,x,y,col,now,false,i===n-1);
+      if(rider){var se=seat(id,w);ART.drawChar(g,x+(se.dx||0)*2,y+se.dy*2,2,ART.looks.fromColor("#a050ff",3),{dir:1,legL:se.legL,legR:se.legR,lgL:se.lgL,lgR:se.lgR,armL:se.armL,armR:se.armR});}}};
   window.ukDemonFrame=function(t){return demon(t).toDataURL();};
   /* the rider's seat: side on, knees forward over the dragon's flank, hands forward on the reins; dy lifts them so they sit in the saddle */
-  function seat(id,w){var now=performance.now(),o=DST[id],L=o?beat(o,now):0,sup=id===myId&&now<superTo;return{legL:-1.25,legR:-1.05,lgL:4.6,lgR:4.6,armL:sup?-2.2:-1.1,armR:sup?-2.4:-0.9,dy:-6+L*0.6};}
+  function seat(id,w){var now=performance.now(),o=DST[id],L=o?beat(o,now):0,sup=id===myId&&now<superTo;return{legL:-1.25,legR:-1.05,lgL:4.6,lgR:4.6,armL:sup?-2.2:-1.1,armR:sup?-2.4:-0.9,dy:(-10+L*0.6)*DS,dx:-2*DS};}   /* up on its back, between the neck and the wings */
   function isOut(id,w){return id===myId?down:!!(w.sk&&w.sk.t===2);}
   return{seat:seat,isOut:isOut,maxY:maxY,spinning:spinning,start:start,stop:stop,tick:tick,msg:msg,hp:hp,over:over,enc:enc,isOutMe:isOutMe,wire:wire,under:under,draw:draw,hidePerf:hidePerf,perfPos:perfPos,get on(){return on;}};})();
 function LBOTS(){for(var k in viewers)if(k.indexOf("bot")===0)return true;return false;}   /* this screen's own practice dancers (the server's bots have normal ids) */
@@ -11963,7 +11968,7 @@ function renderLoop(){
       if(v!==PH&&keepyOn()){AVDIR=KEEPY.facing(v,ids[i]===myId);if(KEEPY.tArms(v,ids[i]===myId)){AVO=AVO||{};AVO.r=Object.assign({},AVO.r||{},{armL:1.5,armR:-1.5});}}   /* keepy uppy: face the front; a double jump spins you round with your arms out */
       if(rpo&&rpo.dir!==undefined)AVDIR=cdn===4&&cfd&&cfd.b&&GAME.mode==="free"?rot8(rpo.dir,[0,2,1,3][cfd.b]):rpo.dir;   /* a spin or turn goes round through all the facings */
       if(ids[i]===myId&&GAME.spinDir>=0)AVDIR=GAME.spinDir;
-      if(v!==PH&&v.dance===4&&DRAGON.on&&!DRAGON.isOut(ids[i],v)){AVDIR=1;AVO=AVO||{};AVO.r=Object.assign({},AVO.r||{},DRAGON.seat(ids[i],v));dyy+=(AVO.r.dy||0)*sc2;}   /* dragon riders: side on, sat in the saddle, legs astride, hands on the reins */
+      if(v!==PH&&v.dance===4&&DRAGON.on&&!DRAGON.isOut(ids[i],v)){AVDIR=1;AVO=AVO||{};AVO.r=Object.assign({},AVO.r||{},DRAGON.seat(ids[i],v));dyy+=(AVO.r.dy||0)*sc2;vx+=(AVO.r.dx||0)*sc2;}   /* dragon riders: side on, sat in the saddle, legs astride, hands on the reins */
       AVSWORD=null;AVSHIELD=false;if(v!==PH&&v.dance===4){if(FISH.fishOn())AVDIR=FISH.facing(vx,vy);else if(POND.pondOn())AVDIR=POND.facing(vx,vy);else if(SWEEP.sweepOn()){AVDIR=SWEEP.facing(ids[i],v);}else if(DUNGEON.dunOn()){AVDIR=DUNGEON.facing(ids[i],v);AVSWORD=DUNGEON.swordOf(ids[i],v);AVSHIELD=DUNGEON.shieldOf(ids[i],v);}else if(BOATS.boatsOn()&&!BOATS.isOut(v,ids[i]===myId))AVDIR=BOATS.facing(v,ids[i]===myId);}   /* anglers face the water; boaters face where they're steering */
       if(RINK&&ICE){var ffc=FIG.faceOf(v,ids[i]===myId&&FIG.on);if(ffc>=0)AVDIR=ffc;var slk=FIG.spinLook(v,ids[i]===myId&&FIG.on,sc2);if(slk){AVO=AVO||{};AVO.r=Object.assign({},AVO.r||{},slk);}}   /* the ice routine: spins and jumps go round */
       else if(ids[i]!==myId&&cdn===4&&GAME.mode==="free"){var rsd=fdSpinDir(cfd);if(rsd>=0)AVDIR=rsd;}   /* their spin, as they see it */   /* your own spin: the stick keeps it going */   /* facing the way they walk, skate or run, in all 8 directions; standing still in a game, or doing a dance, faces the stage (skaters keep their heading) */
@@ -12039,8 +12044,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.226"></script>
-<script src="keyquest.js?v=1.82.226"></script>
+<script src="lab.js?v=1.82.229"></script>
+<script src="keyquest.js?v=1.82.229"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>

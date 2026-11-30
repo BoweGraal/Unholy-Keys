@@ -1688,6 +1688,22 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.229 — Dragon riders: bigger dragons
+
+- Start a Dragon riders round (practice is fine). Each dragon is about 1.45× its old size next to its rider; the rider is unchanged.
+- The rider still sits on the dragon's back between the neck and the wings, and stays there through the corkscrew spin (flick the stick up then down).
+- Fireballs leave from the dragon's mouth, not in front of its face or behind its head.
+- Catching a note works at the mouth. Getting hit counts across the whole (bigger) body. The spin shield ring goes round the whole dragon.
+- On a phone in portrait, check the sky isn't too crowded with 3 to 4 dragons.
+
+## v1.82.228 — Dragon riders: rider sits higher, between the neck and the wings
+
+1. Dragon riders: your character sits up on the dragon's back, a little further back, between the base of the neck and the wings (feet at the belly line instead of hanging under it). Same in the corkscrew.
+
+## v1.82.227 — Dragon art export hook
+
+1. Tests/art only: window.ukDragonSheet(canvas, colour, frames, cellWidth, withRider) draws the riders' dragon frame by frame (a wingbeat, then jaw open) for the artists. Nothing changes in play.
+
 ## v1.82.226 — Hair art: head guide in reserved colours
 
 1. Assets/Hair/_head-guide-8dir-1x.png: the game's head in all 8 facings (same 20x22 panels as the hair strips), in 4 reserved colours: #EBC6A5 skin, #CFA584 skin shade, #0E0A17 eyes, #160F21 outline.
