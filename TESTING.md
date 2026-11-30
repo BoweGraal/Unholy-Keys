@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.248: Dragon riders: clicks don't move you
+
+- On a computer in Dragon riders, a left or right click only fires or sets off the SUPER. It no longer walks or flies you to where you clicked. Fly with WASD or the arrows.
+- The on-screen FIRE button hides as soon as you first click.
+
 ## v1.82.247: Dragon riders mouse controls (PC)
 
 - On a computer: WASD or the arrows fly, a left click breathes fire (a fuller bar makes a bigger blast), and a right click lets the SUPER go once it's charged. Right click doesn't open the browser menu during the game.
