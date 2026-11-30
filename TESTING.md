@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.253: Ski: swipe up, speed by angle, no swoop boost
+
+- **Dance jump swoops always start at the bottom:** put your thumb on the hand at the bottom, swipe up along the line, and flick out of the top.
+- **Speed:** each ski angle has its own top speed. A wide carve across the slope (60°) is fastest at about 112%. 30° is about 102%, and pointing straight down is a touch slower at 88%. Turned fully sideways or back up the hill, you slow down. Carving no longer costs speed.
+- **No boost out of the flag swoops (the curves you hop into):** you get the clean exit and the points, but no burst of speed.
+
 ## v1.82.252: Holds are playable with two thumbs
 
 - In Step dance and the 4-key highway, while an arrow is held, every other arrow goes on the other half (the left thumb has ← ↓, the right thumb ↑ →). A hold on ↑ never has a → (or another ↑) during it, and a hold on ↓ never has a ←.

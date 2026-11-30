@@ -28,16 +28,16 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.252"></script>
-<script src="tune.js?v=1.82.252"></script>
-<script src="gfx.js?v=1.82.252"></script>
-<script src="art.js?v=1.82.252"></script>
-<script src="chart2.js?v=1.82.252"></script>
-<script src="qr.js?v=1.82.252"></script>
-<script src="voice.js?v=1.82.252"></script>
-<script src="instruments.js?v=1.82.252"></script>
-<script src="kart.js?v=1.82.252"></script>
-<script src="explain.js?v=1.82.252"></script>
+<script src="px8.js?v=1.82.253"></script>
+<script src="tune.js?v=1.82.253"></script>
+<script src="gfx.js?v=1.82.253"></script>
+<script src="art.js?v=1.82.253"></script>
+<script src="chart2.js?v=1.82.253"></script>
+<script src="qr.js?v=1.82.253"></script>
+<script src="voice.js?v=1.82.253"></script>
+<script src="instruments.js?v=1.82.253"></script>
+<script src="kart.js?v=1.82.253"></script>
+<script src="explain.js?v=1.82.253"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -7598,7 +7598,7 @@ var SKI=(function(){
     if(!passed[s.o.id]&&y<s.o.y&&p[1]>=s.o.y){passed[s.o.id]=1;combo++;flagHit(s.o);}
     x=p[0];y=p[1];var ang=Math.atan2(q[0]-p[0],Math.max(0.01,q[1]-p[1]));a=Math.max(-1.5,Math.min(1.5,ang));
     if(s.t>=1){var ex=SK.arc(s.o,1),ep=SK.arc(s.o,0.96);a=ta=Math.max(-1.3,Math.min(1.3,Math.atan2(ex[0]-ep[0],Math.max(0.01,ex[1]-ep[1]))));
-      v=Math.min(T("maxSpeed")*1.3,Math.max(s.v0,v)+60);cutGrace=now+600;boostUntil=now+900;puffs.push({x:x,y:y,t:now});combo++;flagPts(s.hop?300:150,s.hop?"HOP SWOOP":"SWOOP","#3DF2FF");sweep=null;}}   /* hopping in beats riding in, which beats passing outside */
+      v=Math.min(T("maxSpeed")*1.3,Math.max(s.v0,v));cutGrace=now+600;   /* no speed boost out of the swoop (just the clean exit and the points) */puffs.push({x:x,y:y,t:now});combo++;flagPts(s.hop?300:150,s.hop?"HOP SWOOP":"SWOOP","#3DF2FF");sweep=null;}}   /* hopping in beats riding in, which beats passing outside */
   /* ---- DANCE JUMPS: off a ramp a swoop pops up, a curl with a hand in its inner end. Put your finger (or click) on the hand, drag it
      along the swoop and flick it out of the open end as hard as you can. Time slows while the swoop is up.
        1: any clean swoop is a dance jump; flick it hard enough (POWER) and a 2nd swoop comes up
@@ -7610,7 +7610,7 @@ var SKI=(function(){
   function djNeed(st){return (st===3?T("djSuper"):T("djPower"))*(TOUCHY?0.6:1);}   /* phones: a smaller swoop, a softer flick */   /* the flick power needed, from the Tuning lab */
   function djPath(st){   /* a wide, curvy swoop: a flowing S through points that swing side to side down the screen (a loop in it on jumps 2 and 3),
                             stretched to fill the middle of the screen. The hand starts at one end, you flick out of the other */
-    var n=(TOUCHY?[0,3,4,5]:[0,4,5,6])[st],ctrl=[],i,flipX=Math.random()<0.5,flipY=Math.random()<0.5;
+    var n=(TOUCHY?[0,3,4,5]:[0,4,5,6])[st],ctrl=[],i,flipX=Math.random()<0.5,flipY=true;   /* always starts at the bottom: you swipe UP and flick out of the top */
     for(i=0;i<n;i++){var y=i/(n-1)+(i&&i<n-1?(Math.random()-0.5)*0.08:0),x=(i%2?0.82:0.18)+(Math.random()-0.5)*0.14;ctrl.push([flipX?1-x:x,flipY?1-y:y]);}
     function cr(p0,p1,p2,p3,t){var t2=t*t,t3=t2*t;return[0.5*(2*p1[0]+(-p0[0]+p2[0])*t+(2*p0[0]-5*p1[0]+4*p2[0]-p3[0])*t2+(-p0[0]+3*p1[0]-3*p2[0]+p3[0])*t3),0.5*(2*p1[1]+(-p0[1]+p2[1])*t+(2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*t2+(-p0[1]+3*p1[1]-3*p2[1]+p3[1])*t3)];}
     var raw=[],loopAt=st>=2&&!TOUCHY?Math.floor(n/2):-1;   /* phones: no loop, the fat line would cross itself */
@@ -7728,7 +7728,10 @@ var SKI=(function(){
     if(joy.id!==null&&Math.hypot(joy.x,joy.y)>0.2){pointer=null;ta=joy.y<=0.05?(joy.x<0?-1.5:1.5):Math.max(-1.5,Math.min(1.5,Math.atan2(joy.x,joy.y)));}
     if(!crashed&&(air<=0||hopAir)){var da=ta-a,rt=T("turn")*dt*(air>0?3.5:1);a+=Math.max(-rt,Math.min(rt,da));}
     /* speed: gravity down the fall line, drag, and carving across slows you */
-    if(going&&!crashed&&!sweep){var ca=Math.cos(SK.frameOf(a)*Math.PI/6),acc=T("accel")*(ca<0?-1:1)*Math.sqrt(Math.abs(ca))-v*(T("accel")/T("maxSpeed"))*(now<boostUntil?0.25:1);   /* the swoop's little boost carries for a moment */if(air<=0&&now>cutGrace)acc-=Math.pow(Math.abs(Math.sin(a)),2)*18;v=Math.max(0,v+acc*dt);}
+    /* speed: the skis run fastest on a wide carve across the slope and a touch slower pointed straight down (it's a dance on skis,
+       not a schuss): each angle has its own top speed (straight down 88%, 30° about 102%, 60° 112%), and pointing back up the hill slows you */
+    if(going&&!crashed&&!sweep){var fa=SK.frameOf(a)*Math.PI/6,ca=Math.cos(fa),sa=Math.min(1,Math.abs(Math.sin(fa))/0.866),top=T("maxSpeed")*(0.88+0.24*sa),
+      acc=ca>0.05?T("accel")*(1-v/top):-T("accel")*Math.max(0.35,-ca)-v*0.4;v=Math.max(0,v+acc*dt);}
     var py=y;
     /* you travel in straight lines at the same set angles the skis show (every 30 degrees), not in smooth curves */
     var qa=SK.frameOf(a)*Math.PI/6;
@@ -10889,7 +10892,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.252",SERVER_VERSION="";
+var PAGE_VERSION="1.82.253",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -12233,8 +12236,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.252"></script>
-<script src="keyquest.js?v=1.82.252"></script>
+<script src="lab.js?v=1.82.253"></script>
+<script src="keyquest.js?v=1.82.253"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>
