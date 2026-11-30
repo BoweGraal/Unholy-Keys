@@ -1688,6 +1688,16 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.237: Dungeon sword stick: four directions
+
+On a phone, the right stick now does a different move in each direction. You still face the way the left stick points.
+- **Up:** the 3-hit combo, as before.
+- **Left:** a quick slash while you side-step to your own left, 90° from the way you face. Facing right, that moves you up the screen. Nothing can bite you mid-dodge.
+- **Right:** the same quick slash and side-step to your right.
+- **Down:** guard. The shield comes up, so bites from the front glance off, and the blade charges and glows. After 2 s it lets go by itself in a spin attack. Push the stick up to let it go sooner.
+- Small symbols round the stick: ⚔ « » ⛉. The one for the direction you're pushing lights up.
+- The dodge shares the roll button's cooldown, so you can't chain dodges back to back.
+
 ## v1.82.236: Dungeon combo forms, curved blade, slash crescents
 
 - Each swing of the 3-hit combo is now its own move:
