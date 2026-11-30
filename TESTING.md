@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.232: Dungeon sword stick, shield and roll buttons (touch)
+
+- On a phone, the right stick is now a sword stick. Push it any way and you face that way and swing. Keep holding it to charge, and let go for the spin attack. A quick tap swings the way you're already facing.
+- While the sword stick is held, the move stick only moves you and doesn't turn you, so you can back away while swinging forward.
+- Two small buttons sit to the left of the sword stick: 🛡️ block (hold) and 💨 roll (rolls the way you're moving).
+- On a desktop the keyboard and buttons work as before.
+
 ## v1.82.231 — Dungeon: right action stick (touch)
 
 - On a phone, start a Dungeon round. SWORD, BLOCK and ROLL are replaced by a right-hand stick, level with the move stick, with small symbols round it: ⚔️ up, 🛡️ left and right, 💨 down.

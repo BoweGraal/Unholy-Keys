@@ -28,15 +28,15 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.231"></script>
-<script src="tune.js?v=1.82.231"></script>
-<script src="gfx.js?v=1.82.231"></script>
-<script src="art.js?v=1.82.231"></script>
-<script src="qr.js?v=1.82.231"></script>
-<script src="voice.js?v=1.82.231"></script>
-<script src="instruments.js?v=1.82.231"></script>
-<script src="kart.js?v=1.82.231"></script>
-<script src="explain.js?v=1.82.231"></script>
+<script src="px8.js?v=1.82.232"></script>
+<script src="tune.js?v=1.82.232"></script>
+<script src="gfx.js?v=1.82.232"></script>
+<script src="art.js?v=1.82.232"></script>
+<script src="qr.js?v=1.82.232"></script>
+<script src="voice.js?v=1.82.232"></script>
+<script src="instruments.js?v=1.82.232"></script>
+<script src="kart.js?v=1.82.232"></script>
+<script src="explain.js?v=1.82.232"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -301,10 +301,11 @@ body[data-game="fish"] #fiHint{top:max(178px,22vh);white-space:normal;text-align
 #dgStick .joy-knob{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;background:var(--uiKnob) center/100% 100% no-repeat;image-rendering:pixelated;pointer-events:none;transition:transform .12s ease-out}
 #dgStick.held .joy-knob{transition:none}
 #dgStick b{position:absolute;font:400 17px/1 system-ui,sans-serif;color:#fff;text-shadow:0 1px 0 #000,0 0 4px #000;pointer-events:none;opacity:.85}
-#dgStick .dgs-u{left:50%;top:-22px;transform:translateX(-50%)}#dgStick .dgs-d{left:50%;bottom:-22px;transform:translateX(-50%)}
-#dgStick .dgs-l{left:-24px;top:50%;transform:translateY(-50%)}#dgStick .dgs-r{right:-24px;top:50%;transform:translateY(-50%)}
-#dgStick b.on{opacity:1;transform-origin:50% 50%;filter:drop-shadow(0 0 4px #ffd24a)}
-@media (pointer:coarse){#dgStick{display:block}#dgBtn,#dgBlock,#dgRoll{display:none!important}}
+#dgStick .dgs-u{left:50%;top:50%;transform:translate(-50%,-50%);font-size:13px;opacity:.6}
+#dgSh,#dgRo{display:none;position:fixed;width:50px;height:50px;padding:0;pointer-events:auto;touch-action:none;font:400 24px/1 system-ui,sans-serif;background:#2f4f7a;border:3px solid #9fc4ff;color:#fff;z-index:22;-webkit-tap-highlight-color:transparent}
+#dgRo{background:#3d6b3a;border-color:#a8e39b}#dgSh.held{background:#4f78b0;transform:scale(.92)}#dgRo:active{transform:scale(.92)}
+#dgStick.held b{opacity:0}
+@media (pointer:coarse){#dgStick,#dgSh,#dgRo{display:block}#dgBtn,#dgBlock,#dgRoll{display:none!important}}
 #dgBtn{background-color:#7a2c3c!important;border-color:#ff8a8a!important}#dgBlock,#dgRoll{position:fixed;pointer-events:auto;width:78px;height:62px;right:calc(env(safe-area-inset-right) + 138px);font:900 13px 'Silkscreen',ui-monospace,monospace;color:#fff;background:#2f4f7a;border:3px solid #9fc4ff;touch-action:none;z-index:22}#dgBlock{bottom:calc(env(safe-area-inset-bottom) + 86px)}#dgRoll{bottom:calc(env(safe-area-inset-bottom) + 16px);background:#3d6b3a;border-color:#a8e39b}#dgBlock small{display:block;font-size:9px;opacity:.75}#dgBlock.held{background:#4f78b0;transform:scale(.94)}#dgBtn.held{background-color:#b8404f!important;transform:scale(.94)}
 @media (pointer:fine){#fiBtn,#poBtn,#dgBtn,#swpGrab,#bbBoost,#swDash{width:84px;height:84px;font-size:15px}}@media (pointer:coarse){#fiBtn small,#poBtn small,#dgBtn small,#swpGrab small,#bbBoost small,#swDash small{display:none}}
 body.gaming-fish #moveCtl,body.gaming-pond #moveCtl,body.gaming-dungeon #moveCtl,body.gaming-sweep #moveCtl,body.gaming-boats #moveCtl,body.gaming-swim #moveCtl{display:flex;bottom:calc(var(--chatH) + 14px)}
@@ -1073,7 +1074,7 @@ select option,select optgroup{background:#1a1530;color:#fff}select option:checke
   <canvas id="skiCv"></canvas><canvas id="transCv"></canvas>
   <div id="fiTuneW"><button id="fiTuneBtn">🎛 FEEL</button><div id="fiTune"><div class="ft-h"><b>Fishing feel</b><button id="fiTuneReset">Reset</button></div><div id="fiTuneRows"></div></div></div>
   <div id="swpUI"><div id="swpBanner">🛒 THE BIG SWEEP!</div><div id="swpScore">$0</div><div id="swpCart" data-v="CART $0"><i></i></div><div id="swpBonus"></div><button id="swpGrab" aria-label="Grab: take the item in front of you, drop it in your cart; hold at the grinder or the candy bar">GRAB<small>hold at a bonus</small></button><button id="swpCartBtn" aria-label="Let go of your cart, or take it back">CART<small>let go / grab</small></button></div>
-  <div id="dgUI"><div id="dgBanner">🗡 THE DUNGEON</div><div id="dgScore">0</div><div id="dgRoom">ROOM 1</div><div id="dgHearts">♥♥♥</div><button id="dgBtn" aria-label="Sword: tap to swing, hold for a spin attack">SWORD<small>hold: spin</small></button><button id="dgBlock" aria-label="Block: hold to raise your shield">BLOCK<small>hold</small></button><button id="dgRoll" aria-label="Roll">ROLL</button><div id="dgStick" role="application" aria-label="Action stick: up sword (hold for a spin), left or right block, down roll"><b class="dgs-u">⚔️</b><b class="dgs-l">🛡️</b><b class="dgs-r">🛡️</b><b class="dgs-d">💨</b><div class="joy-knob"></div></div></div>
+  <div id="dgUI"><div id="dgBanner">🗡 THE DUNGEON</div><div id="dgScore">0</div><div id="dgRoom">ROOM 1</div><div id="dgHearts">♥♥♥</div><button id="dgBtn" aria-label="Sword: tap to swing, hold for a spin attack">SWORD<small>hold: spin</small></button><button id="dgBlock" aria-label="Block: hold to raise your shield">BLOCK<small>hold</small></button><button id="dgRoll" aria-label="Roll">ROLL</button><div id="dgStick" role="application" aria-label="Sword stick: push any way to swing that way, hold it to charge a spin"><b class="dgs-u">⚔️</b><div class="joy-knob"></div></div><button id="dgSh" aria-label="Block: hold to raise your shield">🛡️</button><button id="dgRo" aria-label="Roll">💨</button></div>
   <div id="pondUI"><div id="poBanner">🎣 POOL FISHING</div><div id="poScore">0</div><div id="poCount"></div><div id="poHint"></div><button id="poBtn" aria-label="Cast, reel or net">CAST<small>Space</small></button></div>
   <div id="fishUI"><div id="fiBanner">🎣 GONE FISHING</div><div id="fiScore">0</div><div id="fiCount"></div><div id="fiHint"></div><div id="fiTut"></div><button id="fiBtn" aria-label="Cast or net">CAST<small>Space</small></button><div id="fiPerf"><span class="pxi" data-px="⭐"></span><button data-d="-1" aria-label="Harder" class="pxi" data-px="⬅"></button><b>0.53s</b><button data-d="1" aria-label="Easier" class="pxi" data-px="➡"></button></div><div id="fiPulse"></div><div id="fiBpm"><div class="fb-top"><span class="fb-dot"></span><span class="fb-bpm">120</span><span class="pxi" data-px="♩"></span></div><div class="fb-you"></div><div class="fb-g"><div class="fb-n"></div></div><div class="fb-l"><span class="pxi" data-px="🐢"></span><span class="pxi" data-px="✔"></span><span class="pxi" data-px="⚠"></span></div></div><div id="fiReel" aria-label="Wind round to reel"><canvas class="fr-cv" width="40" height="40"></canvas><div class="fr-notch"></div><b class="pxi" data-px="⟳"></b></div><div id="fiTen" aria-label="Line tension"><i></i><s></s><b class="pxi" data-px="⚡"></b></div></div>
   <div id="boatsUI"><div id="bbBanner">🚤 BUMPER BOATS</div><div id="bbScore">0</div><div id="bbHint"></div><button id="bbBoost" aria-label="Boost">BOOST<small>Space</small></button></div>
@@ -3122,16 +3123,21 @@ Array.prototype.forEach.call(document.querySelectorAll("#keepyUI .kpX"),function
 (function(){var b=document.getElementById("swpGrab");b.addEventListener("pointerdown",function(e){e.preventDefault();e.stopPropagation();try{b.setPointerCapture(e.pointerId);}catch(x){}SWEEP.grabDown();});
   ["pointerup","pointercancel","lostpointercapture"].forEach(function(ev){b.addEventListener(ev,function(){SWEEP.grabUp();});});b.addEventListener("contextmenu",function(e){e.preventDefault();});
   var c=document.getElementById("swpCartBtn");c.addEventListener("pointerdown",function(e){e.preventDefault();e.stopPropagation();SWEEP.cartBtn();});c.addEventListener("contextmenu",function(e){e.preventDefault();});})();
-(function(){var st=document.getElementById("dgStick"),kn=st.querySelector(".joy-knob"),pid=null,cur=null,R=38;
-  function sym(c){["u","l","r","d"].forEach(function(k){st.querySelector(".dgs-"+k).classList.toggle("on",c===(k==="u"?"atk":k==="d"?"roll":"blk"));});}
-  function set(c){if(c===cur)return;if(cur==="atk")DUNGEON.btnUp();else if(cur==="blk")DUNGEON.blockUp();cur=c;if(c==="atk")DUNGEON.btnDown();else if(c==="blk")DUNGEON.blockDown();else if(c==="roll")DUNGEON.roll();sym(c);}
+(function(){var st=document.getElementById("dgStick"),kn=st.querySelector(".joy-knob"),pid=null,swung=false,R=38;
+  /* the sword stick: push it any way and you swing that way; keep it held to charge, let go for the spin. A plain tap swings the way you face */
   function mv(e){var b=st.getBoundingClientRect(),dx=e.clientX-(b.left+b.width/2),dy=e.clientY-(b.top+b.height/2),d=Math.hypot(dx,dy),k=d>R?R/d:1;kn.style.transform="translate("+Math.round(dx*k)+"px,"+Math.round(dy*k)+"px)";
-    if(d<R*0.45){if(cur!=="roll")set(null);else if(d<R*0.3)set(null);return;}set(Math.abs(dy)>=Math.abs(dx)?(dy<0?"atk":"roll"):"blk");}   /* a roll needs the stick back near the middle before it can go again */
-  function up(){pid=null;st.classList.remove("held");kn.style.transform="";set(null);}
-  st.addEventListener("pointerdown",function(e){e.preventDefault();e.stopPropagation();if(pid!==null)return;pid=e.pointerId;try{st.setPointerCapture(pid);}catch(x){}st.classList.add("held");mv(e);});
+    if(d<R*0.45)return;DUNGEON.aim(dx,dy);if(!swung){swung=true;DUNGEON.btnDown();}}
+  function up(){if(pid===null)return;pid=null;st.classList.remove("held");kn.style.transform="";if(!swung)DUNGEON.btnDown();swung=false;DUNGEON.btnUp();DUNGEON.aimEnd();}
+  st.addEventListener("pointerdown",function(e){e.preventDefault();e.stopPropagation();if(pid!==null)return;pid=e.pointerId;swung=false;try{st.setPointerCapture(pid);}catch(x){}st.classList.add("held");mv(e);});
   st.addEventListener("pointermove",function(e){if(e.pointerId!==pid)return;e.preventDefault();mv(e);});
   ["pointerup","pointercancel","lostpointercapture"].forEach(function(ev){st.addEventListener(ev,function(e){if(e.pointerId===pid)up();});});st.addEventListener("contextmenu",function(e){e.preventDefault();});
-  setInterval(function(){var ui=document.getElementById("dgUI");if(!ui||!ui.classList.contains("on"))return;var dp=document.getElementById("dpad");if(!dp)return;var r=dp.getBoundingClientRect();if(r.height>0){var c=innerHeight-(r.top+r.height/2)-62;st.style.bottom=Math.max(8,Math.round(c))+"px";}},500);   /* level with the move stick */
+  var sh=document.getElementById("dgSh"),ro=document.getElementById("dgRo");
+  sh.addEventListener("pointerdown",function(e){e.preventDefault();e.stopPropagation();try{sh.setPointerCapture(e.pointerId);}catch(x){}sh.classList.add("held");DUNGEON.blockDown();});
+  ["pointerup","pointercancel","lostpointercapture"].forEach(function(ev){sh.addEventListener(ev,function(){sh.classList.remove("held");DUNGEON.blockUp();});});
+  ro.addEventListener("pointerdown",function(e){e.preventDefault();e.stopPropagation();DUNGEON.roll();});[sh,ro].forEach(function(x){x.addEventListener("contextmenu",function(e){e.preventDefault();});});
+  /* level with the move stick; the shield and roll buttons sit just above the sword stick's left shoulder */
+  setInterval(function(){var ui=document.getElementById("dgUI");if(!ui||!ui.classList.contains("on"))return;var dp=document.getElementById("dpad");if(!dp)return;var r=dp.getBoundingClientRect();if(r.height>0){var c=Math.max(8,Math.round(innerHeight-(r.top+r.height/2)-62));st.style.bottom=c+"px";
+    var sb=st.getBoundingClientRect();sh.style.left=Math.round(sb.left-58)+"px";sh.style.top=Math.round(sb.top-26)+"px";ro.style.left=Math.round(sb.left-58)+"px";ro.style.top=Math.round(sb.top+36)+"px";}},500);
 })();
 (function(){var b=document.getElementById("dgBtn");b.addEventListener("pointerdown",function(e){e.preventDefault();e.stopPropagation();try{b.setPointerCapture(e.pointerId);}catch(x){}DUNGEON.btnDown();});
   ["pointerup","pointercancel","lostpointercapture"].forEach(function(ev){b.addEventListener(ev,function(){DUNGEON.btnUp();});});b.addEventListener("contextmenu",function(e){e.preventDefault();});})();
@@ -5823,6 +5829,8 @@ var DUNGEON=(function(){
   function hud(){var h=$("dgScore");if(h)h.textContent=score.toLocaleString();var r=$("dgRoom");if(r)r.textContent="ROOM "+room;var hh=$("dgHearts");if(hh){var t="";for(var i=0;i<3;i++)t+=i<hearts?"♥":"♡";hh.textContent=t;}}
   function set(s){st=s;stAt=performance.now();if(s==="swing"||s==="spin"){var mm=me();if(mm&&!pin)pin=[mm.x,mm.y];pinTo=stAt+(s==="spin"?SPIN:SWING)+90;}var b=$("dgBtn");if(b)b.classList.toggle("held",holding);}
   /* the sword button: a press swings; keep holding to charge; let go when charged to spin */
+  /* the right stick aims: you face the way it points while it's held (the move stick stops turning you) */
+  var aiming=false;function aim(x,y){if(!on||st==="down"||st==="roll")return;aiming=true;if(x||y)face=ART.face8(x,y,face);}function aimEnd(){aiming=false;}
   function down0(){if(!on||st==="down"||st==="roll")return;holding=true;if(st==="idle"||st==="hurt"){hitSet=[];crit=onBeat(performance.now());set("swing");}}
   function up0(){holding=false;var now=performance.now();if(st==="charge"){if(now-stAt>=CHARGE){hitSet=[];crit=onBeat(now);set("spin");}else set("idle");}var b=$("dgBtn");if(b)b.classList.remove("held");}
   function angOf(f){return Math.atan2(DV[f][1],DV[f][0]);}
@@ -5847,7 +5855,7 @@ var DUNGEON=(function(){
     var FZ=window.__dunFreeze;if(FZ){face=FZ.f;st=FZ.s;stAt=now-FZ.k*(FZ.s==="spin"?SPIN:FZ.s==="charge"?CHARGE*1.2:SWING);m.dance=4;var fzb={s:st,at:stAt,f:face};GAME.moshPose(st==="block"?guardFor(face):st==="idle"?[0.25,-0.35,0,0]:armsFor(st==="spin"?twirlFace(fzb,now):face,bladeAng(fzb,now)));if(GAME.poseNow)GAME.poseNow();return;}   /* tests: hold a pose */
     /* moving: where you're heading is where you face (not while the blade's out or charging: you strafe) */
     var ix=0,iy=0;if(joy.id!==null&&Math.hypot(joy.x,joy.y)>0.15){ix=joy.x;iy=joy.y;}else{ix=(held.right?1:0)-(held.left?1:0);iy=(held.down?1:0)-(held.up?1:0);}
-    if((ix||iy)&&st!=="charge"&&st!=="swing"&&st!=="spin"&&st!=="block"&&st!=="roll")face=ART.face8(ix,iy,face);   /* the shield up: you keep facing your guard (and side-step) */
+    if((ix||iy)&&!aiming&&st!=="charge"&&st!=="swing"&&st!=="spin"&&st!=="block"&&st!=="roll")face=ART.face8(ix,iy,face);   /* the shield up: you keep facing your guard (and side-step) */
     if(st==="swing"&&now-stAt>=SWING){if(holding)set("charge");else set("idle");}
     else if(st==="spin"&&now-stAt>=SPIN)set("idle");
     else if(st==="hurt"&&now-stAt>=300)set(blocking?"block":"idle");
@@ -6009,7 +6017,7 @@ var DUNGEON=(function(){
   }
   window.ukDungeon=function(){var m=me();return{on:on,st:st,face:face,room:room,hearts:hearts,score:score,kills:kills,door:doorOpen,mobs:mobs.filter(function(o){return !o.dead;}).map(function(o){return[+o.x.toFixed(3),+o.y.toFixed(3),o.hp];}),me:m?[+m.x.toFixed(3),+m.y.toFixed(3)]:null};};
   window.ukDungeonForce=function(o){if(o.mobs)mobs=o.mobs.map(function(q){return{x:q[0],y:q[1],hp:q[2]||2,hopAt:0,fx:q[0],fy:q[1],tx:q[0],ty:q[1],flash:0,kb:null,dead:0,leg:0,big:0};});if(o.face!==undefined)face=o.face;if(o.me)setMe(o.me[0],o.me[1]);if(o.inv!==undefined)invTo=performance.now()+o.inv;if(o.hearts!==undefined){hearts=o.hearts;if(st==="down")set("idle");hud();}};
-  return{swordOf:swordOf,shieldOf:shieldOf,lungeOf:lungeOf,leanOf:leanOf,maxY:function(){return Y1;},rollOf:rollOf,rollDir:rollDir,blockDown:blockDown,blockUp:blockUp,roll:roll,start:start,stop:stop,tick:tick,btnDown:down0,btnUp:up0,under:under,draw:draw,wire:wire,looks:looks,facing:facing,dunOn:dunOn,reset:function(){},get on(){return on;},get st(){return st;}};
+  return{aim:aim,aimEnd:aimEnd,swordOf:swordOf,shieldOf:shieldOf,lungeOf:lungeOf,leanOf:leanOf,maxY:function(){return Y1;},rollOf:rollOf,rollDir:rollDir,blockDown:blockDown,blockUp:blockUp,roll:roll,start:start,stop:stop,tick:tick,btnDown:down0,btnUp:up0,under:under,draw:draw,wire:wire,looks:looks,facing:facing,dunOn:dunOn,reset:function(){},get on(){return on;},get st(){return st;}};
 })();
 /* ============================================================
    SWEEP (supermarket sweep): the dance floor turns into a supermarket, seen from above. Everyone starts at the front
@@ -10735,7 +10743,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.231",SERVER_VERSION="";
+var PAGE_VERSION="1.82.232",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -12067,8 +12075,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.231"></script>
-<script src="keyquest.js?v=1.82.231"></script>
+<script src="lab.js?v=1.82.232"></script>
+<script src="keyquest.js?v=1.82.232"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>
