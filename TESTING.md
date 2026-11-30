@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.227 — Dragon art export hook
+
+1. Tests/art only: window.ukDragonSheet(canvas, colour, frames, cellWidth, withRider) draws the riders' dragon frame by frame (a wingbeat, then jaw open) for the artists. Nothing changes in play.
+
 ## v1.82.226 — Hair art: head guide in reserved colours
 
 1. Assets/Hair/_head-guide-8dir-1x.png: the game's head in all 8 facings (same 20x22 panels as the hair strips), in 4 reserved colours: #EBC6A5 skin, #CFA584 skin shade, #0E0A17 eyes, #160F21 outline.

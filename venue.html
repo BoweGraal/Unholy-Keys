@@ -28,15 +28,15 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.226"></script>
-<script src="tune.js?v=1.82.226"></script>
-<script src="gfx.js?v=1.82.226"></script>
-<script src="art.js?v=1.82.226"></script>
-<script src="qr.js?v=1.82.226"></script>
-<script src="voice.js?v=1.82.226"></script>
-<script src="instruments.js?v=1.82.226"></script>
-<script src="kart.js?v=1.82.226"></script>
-<script src="explain.js?v=1.82.226"></script>
+<script src="px8.js?v=1.82.227"></script>
+<script src="tune.js?v=1.82.227"></script>
+<script src="gfx.js?v=1.82.227"></script>
+<script src="art.js?v=1.82.227"></script>
+<script src="qr.js?v=1.82.227"></script>
+<script src="voice.js?v=1.82.227"></script>
+<script src="instruments.js?v=1.82.227"></script>
+<script src="kart.js?v=1.82.227"></script>
+<script src="explain.js?v=1.82.227"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -10712,7 +10712,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.226",SERVER_VERSION="";
+var PAGE_VERSION="1.82.227",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -11389,6 +11389,11 @@ var DRAGON=(function(){
   window.ukDragonCharge=function(n){charge=n;supUI();};window.ukDragonHurt=function(n){for(var i=0;i<(n||1);i++){stunTo=0;hurt(performance.now());}};window.ukDragonFire=function(){wantFire=true;};window.ukDragonSuper=fireSuper;
   window.ukDragonKill=function(){bossHit(bossHp);};window.ukDragonSpin=function(){spinAt=performance.now();};window.ukCork=function(cv,col){var g=cv.getContext("2d"),w=viewers[myId]||{color:col},id=myId||"me";g.clearRect(0,0,cv.width,cv.height);for(var i=0;i<9;i++){var x=110+(i%3)*260,y=120+Math.floor(i/3)*170;if(i<8)corkscrew(g,id,w,x,y,col,performance.now(),i/8,false);else{dragonArt(g,id,w,x,y,col,performance.now(),false,false);var se=seat(id,w);ART.drawChar(g,x,y+se.dy*2,2,w.look||ART.looks.fromColor(col,1),{dir:1,legL:se.legL,legR:se.legR,lgL:se.lgL,lgR:se.lgR,armL:se.armL,armR:se.armR});}}};window.ukDragon=function(){return{enc:encN,hearts:hearts,down:down,ended:ended,charge:charge,sup:performance.now()<superTo,on:on,local:local,score:score,enemies:en.length,notes:notes.length,boss:!!bossIn,dead:bossDead,hp:bossHp,max:bossMax,stun:performance.now()<stunTo,waves:waves.length,shots:bossShots.length,t:Math.round(sp()),bossAt:Math.round(bossAt)};};
   window.ukDragonJump=function(ms){jump+=ms;};   /* tests */
+  /* art export: the dragon on its own, frame by frame (wingbeat through one cycle, then jaw open), for the artists */
+  window.ukDragonSheet=function(cv,col,n,cell,rider){var g=cv.getContext("2d"),id="sheet",w={color:col,x:0.5,y:0.5},t0=100000;g.clearRect(0,0,cv.width,cv.height);g.imageSmoothingEnabled=false;delete DST[id];
+    for(var i=0;i<n;i++){var x=cell*i+Math.round(cell*0.68),y=64,now=t0+i*(700/(n-1||1));if(i===n-1)now=t0;DST[id]=null;delete DST[id];
+      dragonArt(g,id,w,x,y,col,now,false,i===n-1);
+      if(rider){var se=seat(id,w);ART.drawChar(g,x,y+se.dy,1,ART.looks.fromColor("#a050ff",3),{dir:1,legL:se.legL,legR:se.legR,lgL:se.lgL,lgR:se.lgR,armL:se.armL,armR:se.armR});}}};
   window.ukDemonFrame=function(t){return demon(t).toDataURL();};
   /* the rider's seat: side on, knees forward over the dragon's flank, hands forward on the reins; dy lifts them so they sit in the saddle */
   function seat(id,w){var now=performance.now(),o=DST[id],L=o?beat(o,now):0,sup=id===myId&&now<superTo;return{legL:-1.25,legR:-1.05,lgL:4.6,lgR:4.6,armL:sup?-2.2:-1.1,armR:sup?-2.4:-0.9,dy:-6+L*0.6};}
@@ -12039,8 +12044,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.226"></script>
-<script src="keyquest.js?v=1.82.226"></script>
+<script src="lab.js?v=1.82.227"></script>
+<script src="keyquest.js?v=1.82.227"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>
