@@ -1688,6 +1688,16 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.252: Holds are playable with two thumbs
+
+- In Step dance and the 4-key highway, while an arrow is held, every other arrow goes on the other half (the left thumb has ← ↓, the right thumb ↑ →). A hold on ↑ never has a → (or another ↑) during it, and a hold on ↓ never has a ←.
+- Checked on Dip, Queue Lights and Deep 808 Groove at all four levels: no arrows on the holding thumb's side during any hold.
+
+## v1.82.251: Practice bots wait for the notes
+
+- In practice Step dance, Target dance and both Note highways, the bots only score when there are notes to hit, timed off the chart. Before, they scored on every beat from the moment the song started, before your first arrow showed up.
+- Other games are unchanged.
+
 ## v1.82.250: Performer's game view is your own, not the TV's (server change)
 
 - The game view on the performer's page is now its own view (`venue.html?watch=CODE`), not a TV. It doesn't count as a TV in your room and has no join card.

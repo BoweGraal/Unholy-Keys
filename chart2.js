@@ -104,7 +104,7 @@ var CHART2=(function(){
   function arrows(chart,notes,diff){
     var bt=chart.beats,secs=(chart.sections||[]).slice().sort(function(a,b){return a[0]-b[0];}),seed0=hash(String(chart.dur||0)+"|"+(chart.bpm||0));
     function secAt(t){var s=null;for(var q=0;q<secs.length;q++){if(secs[q][0]<=t+5)s=secs[q];else break;}return s;}
-    var foot=0,pos=[0,3],holdF=-1,holdEnd=-1,fam=null,famI=0,mir=0,curBar=-1,r=rng(seed0),out=[],lastLane=-1,famLen=FAM[diff].length;
+    var foot=0,pos=[0,3],holdF=-1,holdEnd=-1,holdL=-1,fam=null,famI=0,mir=0,curBar=-1,r=rng(seed0),out=[],lastLane=-1,famLen=FAM[diff].length;
     for(var k=0;k<notes.length;k++){var n=notes[k],bar=Math.floor(n.b/4);
       if(holdF>=0&&n.t>=holdEnd-30)holdF=-1;
       if(bar!==curBar){curBar=bar;   /* a new bar: pick its pattern family, seeded by the part of the song and the bar within it */
@@ -114,17 +114,21 @@ var CHART2=(function(){
       var m,lane;
       if(n.jump){   /* a jump: both feet land; the left takes the left-most arrow */
         var JP=diff<=1?[[0,3],[0,3],[1,2]]:[[0,3],[0,3],[1,2],[0,2],[1,3],[0,1],[2,3]],jp=JP[Math.floor(r()*JP.length)];
-        if(holdF>=0){lane=freeLane(1-holdF);m=1<<lane;pos[1-holdF]=lane;foot=holdF;}
+        if(holdF>=0){lane=sideLane();m=1<<lane;pos[1-holdF]=lane;foot=holdF;}
         else{m=(1<<jp[0])|(1<<jp[1]);pos=[jp[0],jp[1]];foot=0;}
         out.push(n.hold?[n.t,m,n.hold]:[n.t,m]);lastLane=-1;continue;}
       var f=holdF>=0?1-holdF:foot;   /* while one foot holds, the other does everything (that's allowed) */
-      lane=pickLane(f);
+      lane=holdF>=0?sideLane():pickLane(f);
       pos[f]=lane;foot=1-f;lastLane=lane;m=1<<lane;
-      if(n.hold&&holdF<0){holdF=f;holdEnd=n.t+n.hold;}
+      if(n.hold&&holdF<0){holdF=f;holdEnd=n.t+n.hold;holdL=lane;}
       out.push(n.hold?[n.t,m,n.hold]:[n.t,m]);}
     return out;
     function nearestB(t){var lo=0,hi=bt.length-1;while(lo<hi){var md=(lo+hi)>>1;if(bt[md]<t)lo=md+1;else hi=md;}return lo;}
     function legal(f,l){if(f===0)return l!==3||diff===3;return l!==0||diff===3;}   /* crossovers only on Expert (from the families) */
+    /* while an arrow is held, everything else goes on the OTHER half of the pad: on a phone the left thumb has left/down and the
+       right thumb up/right, and the thumb that's holding can't tap (feet can do more, but thumbs can't) */
+    function sideLane(){var c=holdL<=1?[2,3]:[0,1],want=fam[famI%fam.length];famI++;if(mir)want=3-want;
+      if(c.indexOf(want)>=0&&want!==lastLane)return want;if(c[0]===lastLane)return c[1];if(c[1]===lastLane)return c[0];return c[Math.floor(r()*2)];}
     function freeLane(f){var c=f===0?[0,1,2]:[3,1,2];for(var q=0;q<3;q++)if(c[q]!==pos[1-f])return c[q];return c[0];}
     function pickLane(f){
       var want=fam[famI%fam.length];famI++;if(mir)want=3-want;
