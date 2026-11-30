@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.235: Dungeon sword stick: up slashes, the move stick aims
+
+- On a phone in the Dungeon, only pushing the right stick UP slashes. Left, right and down on it do nothing. A small ⚔ sits over its top.
+- The way you slash is the way you face, which comes from the left stick. Each swing of the combo turns to wherever the left stick points when it starts.
+- For the next swing of the combo, let the right stick come back down and push it up again. Keep it pushed up after a swing to charge the spin.
+
 ## v1.82.234: Dungeon shield and roll buttons placement
 
 - On a phone in the Dungeon, the shield and roll buttons are stacked in the middle, between the two sticks. The roll button sits level with the bottom of the sticks.
