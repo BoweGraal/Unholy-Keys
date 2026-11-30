@@ -1688,6 +1688,16 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.250: Performer's game view is your own, not the TV's (server change)
+
+- The game view on the performer's page is now its own view (`venue.html?watch=CODE`), not a TV. It doesn't count as a TV in your room and has no join card.
+- **Dragon riders, from your side:**
+  - A line under the stage says what your playing is doing: "YOUR ARROWS SEND THE WAVES", then "YOU'RE TURNING DEMONIC" as you fly off the stage into the organ, then "YOU'RE THE DEMON ORGANIST".
+  - Every arrow you play marks what it did: "YOUR WAVE" by the monsters it sent, "♪ YOU" by each flaming note from the organ. The line flashes on each one.
+  - The demon's name reads "(YOU)", for example "BOWE (YOU) TURNS DEMONIC!".
+- The Dungeon looks the same as before in the view.
+- **Server (needs the Render redeploy):** a watcher joins like a screen but isn't counted as a TV. Before the redeploy, the old server still counts it as one TV.
+
 ## v1.82.249: Performer's game view for Dungeon and Dragon riders (server change)
 
 - On the performer's page, go live and start a **Dungeon** or **Dragon riders** round. The game now shows over the dance floor: the dungeon room with its spiders and every player armed, with hearts and HELP!; or the burning sky with every dragon, the imps and skulls, and the notes and waves your playing sends.

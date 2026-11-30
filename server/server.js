@@ -146,6 +146,7 @@ function broadcast(room, msg, exclude) {
    Free dance rounds: when the song ends everyone votes for a dancer (the performer's vote counts
    double). Placings earn show points (10, 7, 5, 3, then 1 for taking part) that add up all show. */
 var VOTE_MS = +process.env.VOTE_MS || 20000;
+function tvCount(r) { var n = 0; if (r.screens) r.screens.forEach(function(sw) { if (!sw.watch) n++; }); return n; }   /* real TVs (not the performer's own game view) */
 function intIn(v, lo, hi, def) { v = Math.floor(+v); return isFinite(v) ? Math.max(lo, Math.min(hi, v)) : def; }
 var SECTION_NAMES = ["intro", "verse", "chorus", "solo", "bridge", "breakdown", "finale", "outro"];
 function cleanChart(c) {
@@ -531,7 +532,7 @@ var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.249";
+var VERSION = "1.82.250";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);
@@ -657,11 +658,11 @@ function onMessage(ws, raw, isBinary) {
     if (!r) { send(ws, { type: "error", msg: "Room not found" }); return; }
     /* a TV screen: sees the whole show, isn't a player (no character, not counted, sends nothing) */
     if (msg.screen) {
-      ws.room = roomCode; ws.role = "screen"; (r.screens || (r.screens = new Set())).add(ws);
+      ws.room = roomCode; ws.role = "screen"; ws.watch = !!msg.watch; (r.screens || (r.screens = new Set())).add(ws);   /* watch: the performer's own game view, not a TV */
       send(ws, { type: "room-state", version: VERSION, host: HOSTED, hostName: HOST_NAME, yourId: "tv", screen: 1, viewers: viewerList(roomCode), performerState: r.state, video: liveVideo(r), stream: r.stream || null,
         performer: { name: r.performerName || "Performer", look: r.performerLook || "" }, round: roundPublic(r), totals: totalsList(r), fx: r.fx || null, perfPos: r.perfPos || null,
         stage: { list: stageList(r), song: r.songOn ? 1 : 0 }, band: r.band && r.band.m && r.band.m.length ? r.band : null, av: r.av || 0 });
-      if (r.performer) send(r.performer, { type: "tv-count", count: r.screens.size });
+      if (r.performer) send(r.performer, { type: "tv-count", count: tvCount(r) });
       console.log("A TV screen joined room", roomCode);
       return;
     }
@@ -1112,7 +1113,7 @@ function onMessage(ws, raw, isBinary) {
 }
 function onClose(ws) {
   if (!ws.room) return;
-  if (ws.role === "screen") { var sr = rooms[ws.room]; if (sr && sr.screens) { sr.screens.delete(ws); if (sr.performer) send(sr.performer, { type: "tv-count", count: sr.screens.size }); } return; }
+  if (ws.role === "screen") { var sr = rooms[ws.room]; if (sr && sr.screens) { sr.screens.delete(ws); if (sr.performer) send(sr.performer, { type: "tv-count", count: tvCount(sr) }); } return; }
   /* leaving drops you out of voice */
   var vr0 = rooms[ws.room], vid0 = ws.role === "performer" ? "performer" : ws.viewerId;
   if (vr0 && vr0.voice && vid0 && vr0.voice[vid0]) { delete vr0.voice[vid0]; broadcast(ws.room, { type: "voice-off", id: vid0 }, ws); }
