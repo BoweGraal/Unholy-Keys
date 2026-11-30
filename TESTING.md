@@ -1688,6 +1688,24 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.241: Dungeon finisher after the big sweep
+
+- After the 3rd (big) swing you stay in the stance for about 0.4 s. During it, the sword stick does this:
+  - **Left / right:** a roll out to your left or right, a full roll with no slash.
+  - **Down:** a roll straight back, away from the way you face. It goes at once, not after the guard's short wait.
+  - **Up:** starts the combo again from swing 1.
+- Holding up a little long on a swing and letting go before the spin is ready no longer drops you out of the combo; you go back to the stance.
+
+## v1.82.240: Dungeon: single-direction slashes, no block button
+
+- Each combo swing is now one cut in one direction:
+  - **1:** a steep chop.
+  - **2:** a flat, low cut across.
+  - **3:** the big sweep over and round.
+- After a swing, the blade stays where the cut ended until the stance ends; it no longer swings back up. The body leans into the swing and holds the lean.
+- On a phone, the block button is gone; DOWN on the sword stick blocks. The roll button sits alone in the middle, between the sticks.
+- Desktop still has E / BLOCK.
+
 ## v1.82.239: Dungeon guard pose, bigger room, lower sticks
 
 - Hold the sword stick DOWN, or the shield button. The shield lifts up in front of the chest and chin, held square to the way you face, and you sink into a low braced crouch.
