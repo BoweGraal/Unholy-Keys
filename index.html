@@ -6467,6 +6467,12 @@ var CHART=(function(){
     for(var t=first-gap;t>=0;t-=gap)out.unshift(Math.round(t));
     return out;
   }
+  /* The drum grid: every beat split into four (16ths), and at each slot how hard the kick, the snare/clap, the hats and the
+     whole mix hit (0-9, against this song's own loud hits). The new chart builder (chart2.js) places notes only on these
+     slots, so every note is on the grid, and picks the slots the drums actually play. Strings of digits, 4 per beat. */
+  function grid(e,ft,bt){if(!ft||!ft.fK||!ft.fS||!ft.fH)return null;var nb=bt.length,bands=[standOut(ft.fK),standOut(ft.fS),standOut(ft.fH),e],out=[],i,j,q;
+    bands.forEach(function(b){var hv=pct(b,0.985)||1,str="";for(i=0;i<nb;i++){var a=bt[i],g=i+1<nb?bt[i+1]-a:(i?a-bt[i-1]:50);for(j=0;j<4;j++){var c=Math.round(a+g*j/4),m=0;for(q=c-2;q<=c+2;q++)if(q>=0&&q<b.length&&b[q]>m)m=b[q];str+=Math.min(9,Math.round(m/hv*9));}}out.push(str);});
+    return{k:out[0],s:out[1],h:out[2],a:out[3]};}
   /* Step 3b: a steady song (a drum machine, a four-on-the-floor kick) keeps its tempo the whole way, and the beat finder above
      can be pulled off it by busy hats and syncopation. So: lean on the kick drum (the low-end hits), find the one constant
      tempo and phase that lines up with it best across the whole song, and if the song clearly has one, track the beats again
@@ -6649,7 +6655,7 @@ var CHART=(function(){
       }
       var sb=steadyBeats(e,ft&&ft.fK,bt,bpm);bt=sb.bt;bpm=sb.bpm;   /* a steady song: the beats held to its one tempo, on the kick */
       var res=steps(e,rms,ft,bt,bpm,opts.level||1,opts.seed||(n%100000+Math.round(bpm*10))),st=res.steps;
-      cb({bpm:Math.round(bpm*10)/10,dur:Math.round(n/sr*1000),beats:bt.map(function(b){return b*10+LAG;}),steps:st.map(function(q){return q.length>2?[q[0]+LAG,q[1],q[2]]:[q[0]+LAG,q[1]];}),peaks:res.peaks,drop:res.drop,keys:(res.map=structure(res.ii,bt)).keys,band:(function(){try{return band(ft,rms,bt,bpm);}catch(x){return null;}})(),sections:res.map.sections});
+      cb({grid:grid(e,ft,bt),bpm:Math.round(bpm*10)/10,dur:Math.round(n/sr*1000),beats:bt.map(function(b){return b*10+LAG;}),steps:st.map(function(q){return q.length>2?[q[0]+LAG,q[1],q[2]]:[q[0]+LAG,q[1]];}),peaks:res.peaks,drop:res.drop,keys:(res.map=structure(res.ii,bt)).keys,band:(function(){try{return band(ft,rms,bt,bpm);}catch(x){return null;}})(),sections:res.map.sections});
     });
   }
   /* ---- the auto band: from the analysis, who's in the band (drums, bass, guitar, keys), the drum hits (kick, snare, hats)
