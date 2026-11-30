@@ -28,15 +28,15 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.244"></script>
-<script src="tune.js?v=1.82.244"></script>
-<script src="gfx.js?v=1.82.244"></script>
-<script src="art.js?v=1.82.244"></script>
-<script src="qr.js?v=1.82.244"></script>
-<script src="voice.js?v=1.82.244"></script>
-<script src="instruments.js?v=1.82.244"></script>
-<script src="kart.js?v=1.82.244"></script>
-<script src="explain.js?v=1.82.244"></script>
+<script src="px8.js?v=1.82.245"></script>
+<script src="tune.js?v=1.82.245"></script>
+<script src="gfx.js?v=1.82.245"></script>
+<script src="art.js?v=1.82.245"></script>
+<script src="qr.js?v=1.82.245"></script>
+<script src="voice.js?v=1.82.245"></script>
+<script src="instruments.js?v=1.82.245"></script>
+<script src="kart.js?v=1.82.245"></script>
+<script src="explain.js?v=1.82.245"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -9382,7 +9382,7 @@ var CHART=(function(){
     var hop=sr/FPS,N=Math.max(0,Math.floor((x.length-NFFT)/hop)),env=new Float32Array(N),rms=new Float32Array(N),bright=new Float32Array(N),chroma=new Float32Array(N*12);
     var win=new Float32Array(NFFT),re=new Float32Array(NFFT),im=new Float32Array(NFFT),prev=new Float32Array(NFFT/2),i=0,k;
     for(k=0;k<NFFT;k++)win[k]=0.5-0.5*Math.cos(2*Math.PI*k/(NFFT-1));
-    var lowBins=Math.max(2,Math.round(190/(sr/NFFT))),topBin=Math.min(NFFT/2,Math.round(8000/(sr/NFFT)));
+    var kickBin=Math.max(2,Math.round(140/(sr/NFFT))),kick=new Float32Array(N),lowBins=Math.max(2,Math.round(190/(sr/NFFT))),topBin=Math.min(NFFT/2,Math.round(8000/(sr/NFFT)));
     /* brightness: share of energy above 2.5 kHz (cymbals, distortion, a band at full tilt);
        chroma: energy per note name, 80 Hz to 2 kHz, for spotting the parts of the song that repeat */
     var brightBin=Math.round(2500/(sr/NFFT)),pcOf=new Int8Array(NFFT/2).fill(-1);
@@ -9407,16 +9407,16 @@ var CHART=(function(){
         for(k=0;k<NFFT;k++){var v=x[o+k];re[k]=v*win[k];im[k]=0;e+=v*v;}
         rms[i]=Math.sqrt(e/NFFT);
         fft(re,im);
-        var f=0,tot=0,hiE=0,cb=i*12;
+        var f=0,kf=0,tot=0,hiE=0,cb=i*12;
         for(k=1;k<topBin;k++){
-          var p2=re[k]*re[k]+im[k]*im[k],l=Math.log(1+1000*Math.sqrt(p2)/NFFT*4),d=l-prev[k];if(d>0)f+=d*(k<=lowBins?3:1);prev[k]=l;
+          var p2=re[k]*re[k]+im[k]*im[k],l=Math.log(1+1000*Math.sqrt(p2)/NFFT*4),d=l-prev[k];if(d>0){f+=d*(k<=lowBins?3:1);if(k<=kickBin)kf+=d;}prev[k]=l;
           tot+=p2;if(k>=brightBin)hiE+=p2;if(pcOf[k]>=0)chroma[cb+pcOf[k]]+=p2;
         }
-        env[i]=f;bright[i]=tot>0?hiE/tot:0;
+        env[i]=f;kick[i]=kf;bright[i]=tot>0?hiE/tot:0;
         if(i%KH===0)keySlice(i);
       }
       if(i<N){if(onProgress){onProgress(i/N);setTimeout(slice,0);}else slice();}
-      else done(env,rms,{bright:bright,chroma:chroma,kc:kc,kh:KH});
+      else done(env,rms,{bright:bright,chroma:chroma,kc:kc,kh:KH,kick:kick});
     }
     slice();
   }
@@ -9452,9 +9452,9 @@ var CHART=(function(){
   }
   /* Step 3: the beats. Picks the chain of moments that lands on the most hits while staying close to
      one beat apart, so it follows a song that drifts in tempo (dynamic programming, after Ellis 2007). */
-  function beats(e,bpm){
-    var N=e.length,per=60/bpm*FPS,score=new Float32Array(N),back=new Int32Array(N),tight=6,i,j;
-    var lo=Math.round(per*0.5),hi=Math.round(per*2);
+  function beats(e,bpm,tg,loF,hiF){
+    var N=e.length,per=60/bpm*FPS,score=new Float32Array(N),back=new Int32Array(N),tight=tg||6,i,j;
+    var lo=Math.round(per*(loF||0.5)),hi=Math.round(per*(hiF||2));
     for(i=0;i<N;i++){
       var bs=-1e9,bj=-1;
       for(j=Math.max(0,i-hi);j<=i-lo;j++){var lg=Math.log((i-j)/per),v=score[j]-tight*lg*lg;if(v>bs){bs=v;bj=j;}}
@@ -9468,6 +9468,24 @@ var CHART=(function(){
     var first=out[0],gap=out.length>4?(out[4]-out[0])/4:per;
     for(var t=first-gap;t>=0;t-=gap)out.unshift(Math.round(t));
     return out;
+  }
+  /* Step 3b: a steady song (a drum machine, a four-on-the-floor kick) keeps its tempo the whole way, and the beat finder above
+     can be pulled off it by busy hats and syncopation. So: lean on the kick drum (the low-end hits), find the one constant
+     tempo and phase that lines up with it best across the whole song, and if the song clearly has one, track the beats again
+     held tightly to that tempo (a little give for a live drummer's drift). Otherwise the free beats stand.
+     Returns {bt, bpm}. */
+  function steadyBeats(e,kick,bt,bpm){
+    if(!kick||kick.length!==e.length||e.length<20*FPS)return{bt:bt,bpm:bpm};
+    var k=standOut(kick),N=e.length,c=new Float32Array(N),i;for(i=0;i<N;i++)c[i]=e[i]*0.5+k[i]*1.5;
+    var m3=new Float32Array(N);for(i=0;i<N;i++)m3[i]=Math.max(c[i],i>0?c[i-1]:0,i<N-1?c[i+1]:0);   /* a hit within 10 ms counts */
+    var p0=60/bpm*FPS,best=-1,bp=p0,bph=0,sumAll=0,nAll=0;
+    for(var f=0.985;f<=1.0151;f+=0.0005){var per=p0*f,cnt=Math.floor((N-1)/per);
+      for(var ph=0;ph<per;ph+=0.5){var sc=0;for(var j=0;j<cnt;j++){var t=Math.round(ph+j*per);if(t<N)sc+=m3[t];}sc/=cnt;sumAll+=sc;nAll++;if(sc>best){best=sc;bp=per;bph=ph;}}}
+    var ratio=best/(sumAll/nAll);   /* how far the best grid stands above an average one: a steady beat stands well clear */
+    if(!(ratio>1.6))return{bt:bt,bpm:bpm};
+    /* the grid itself, beat by beat (worked out on the exact tempo, so it never drifts) */
+    var nb=60*FPS/bp,tb=[];for(var j2=0;bph+j2*bp<N;j2++)tb.push(Math.round(bph+j2*bp));
+    return{bt:tb,bpm:nb};
   }
   /* How steady the pulse is around beat i: the envelope compared with itself one, two and four beats
      later (a beat, half a bar, a bar) over about eight beats either side; the best match counts.
@@ -9631,6 +9649,7 @@ var CHART=(function(){
         bpm=real;if(!changed)break;
         bt=beats(e,bpm);
       }
+      var sb=steadyBeats(e,ft&&ft.kick,bt,bpm);bt=sb.bt;bpm=sb.bpm;   /* a steady song: the beats held to its one tempo, on the kick */
       var res=steps(e,rms,ft,bt,bpm,opts.level||1,opts.seed||(n%100000+Math.round(bpm*10))),st=res.steps;
       cb({bpm:Math.round(bpm*10)/10,dur:Math.round(n/sr*1000),beats:bt.map(function(b){return b*10+LAG;}),steps:st.map(function(q){return q.length>2?[q[0]+LAG,q[1],q[2]]:[q[0]+LAG,q[1]];}),peaks:res.peaks,drop:res.drop,keys:(res.map=structure(res.ii,bt)).keys,sections:res.map.sections});
     });
@@ -9655,6 +9674,7 @@ var CHART=(function(){
         bpm=real;if(!changed)break;
         bt=beats(e,bpm);
       }
+      var sb=steadyBeats(e,ft&&ft.kick,bt,bpm);bt=sb.bt;bpm=sb.bpm;   /* a steady song: the beats held to its one tempo, on the kick */
       var ii=intensity(e,rms,ft,bt),mx=0;for(i=0;i<e.length;i++)if(e[i]>mx)mx=e[i];
       var q=new Uint16Array(e.length);for(i=0;i<e.length;i++)q[i]=mx>0?Math.round(e[i]/mx*65535):0;
       cb({v:1,bpm:bpm,dur:Math.round(n/sr*1000),seed:n%100000+Math.round(bpm*10),bt:bt.map(function(b){return r(b,2);}),
@@ -9720,6 +9740,7 @@ var CHART=(function(){
   }
   return{analyse:analyse,features:features,fromFeatures:fromFeatures,structure:structure};
 })();
+window.ukChart=CHART;   /* for tests and tools */
 
 /* ============================================================
    PRACTICE MODE (venue.html?practice)
@@ -10824,7 +10845,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.244",SERVER_VERSION="";
+var PAGE_VERSION="1.82.245",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -12157,8 +12178,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.244"></script>
-<script src="keyquest.js?v=1.82.244"></script>
+<script src="lab.js?v=1.82.245"></script>
+<script src="keyquest.js?v=1.82.245"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>

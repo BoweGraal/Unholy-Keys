@@ -1688,6 +1688,15 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.245: Beats lock onto a steady kick
+
+- Play Note highway (either one) on **Dip** in practice. The notes now land on the steady kick: 100 BPM, one every 0.6 s, and they stay locked for the whole song.
+  - Before, the beat finder got pulled around by hats and syncopation. Beats came 450 to 670 ms apart and drifted off the song.
+- How it works now: for each song, it looks for one constant tempo and phase that lines up with the kick drum across the whole song. If the song clearly has one (a drum machine or four-on-the-floor), every beat and note comes from that exact grid. Songs without a steady beat (a live drummer or a loose intro) still use the free beat finder, as before.
+- This applies to both practice and the show.
+- Saved YouTube analyses keep their old beats until they're analysed again.
+- Checked: Queue Lights 109.1, pixels in the sky 100, Deep 808 Groove 80, Dip 100, all with even spacing.
+
 ## v1.82.244: Dungeon: the group walks through together
 
 - Clear a room and walk into the open door. Everyone, bots included, bunches up and walks out through the door together, slightly spread so nobody stacks on top of each other.
