@@ -28,15 +28,15 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.235"></script>
-<script src="tune.js?v=1.82.235"></script>
-<script src="gfx.js?v=1.82.235"></script>
-<script src="art.js?v=1.82.235"></script>
-<script src="qr.js?v=1.82.235"></script>
-<script src="voice.js?v=1.82.235"></script>
-<script src="instruments.js?v=1.82.235"></script>
-<script src="kart.js?v=1.82.235"></script>
-<script src="explain.js?v=1.82.235"></script>
+<script src="px8.js?v=1.82.236"></script>
+<script src="tune.js?v=1.82.236"></script>
+<script src="gfx.js?v=1.82.236"></script>
+<script src="art.js?v=1.82.236"></script>
+<script src="qr.js?v=1.82.236"></script>
+<script src="voice.js?v=1.82.236"></script>
+<script src="instruments.js?v=1.82.236"></script>
+<script src="kart.js?v=1.82.236"></script>
+<script src="explain.js?v=1.82.236"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -5812,7 +5812,7 @@ var DUNGEON=(function(){
   var DV=[[0,1],[1,0],[0,-1],[-1,0],[0.707,0.707],[0.707,-0.707],[-0.707,-0.707],[-0.707,0.707]];   /* facing index -> direction */
   var SWING=200,CHARGE=650,SPIN=380,HURT=1200,ROLL=330,ROLLCD=650,BLOCKARC=1.25;
   var on=false,room=1,mobs=[],st="idle",stAt=0,face=0,holding=false,hearts=3,downTo=0,invTo=0,score=0,pops=[],lastPh=0,lastT=0,clearAt=0,scrollAt=0,botS={},oth={},kills=0,hitSet=null,doorOpen=false,beatN=0,fallbackAt=0;
-  var CODE={idle:0,swing:1,charge:2,spin:3,hurt:4,down:5,block:6,roll:7,stance:0},cmb=0,rev=false,queued=false,COMBO=420,LUNGE=[0,8,8,13],pin=null,pinTo=0,rollAt=0,rollV=[0,0],blocking=false,clangs=[],crit=false;
+  var CODE={idle:0,swing:1,charge:2,spin:3,hurt:4,down:5,block:6,roll:7,stance:0},cmb=0,rev=false,queued=false,COMBO=420,LUNGE=[0,8,10,18],LS={},pin=null,pinTo=0,rollAt=0,rollV=[0,0],blocking=false,clangs=[],crit=false;
   function $(id){return document.getElementById(id);}
   function dunOn(){return GAME.mode==="dungeon"||(typeof ROUND!=="undefined"&&ROUND.mode==="dungeon");}
   function sc(){return Math.max(2,Math.round(Math.min(W/420,H/320)));}
@@ -5827,7 +5827,7 @@ var DUNGEON=(function(){
   function stop(){on=false;holding=false;document.body.classList.remove("gaming-dungeon");$("dgUI").classList.remove("on");}
   function banner(t){var b=$("dgBanner");if(!b)return;if(typeof PXEMO!=="undefined")PXEMO.set(b,t);else b.textContent=t;b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");}
   function hud(){var h=$("dgScore");if(h)h.textContent=score.toLocaleString();var r=$("dgRoom");if(r)r.textContent="ROOM "+room;var hh=$("dgHearts");if(hh){var t="";for(var i=0;i<3;i++)t+=i<hearts?"♥":"♡";hh.textContent=t;}}
-  function set(s){st=s;stAt=performance.now();if(s==="swing"||s==="spin"){var mm=me();if(mm&&!pin)pin=[mm.x,mm.y];pinTo=stAt+(s==="spin"?SPIN:SWING)+90;}if(s==="stance")pinTo=stAt+COMBO+60;if(s!=="swing"&&s!=="stance"&&s!=="charge"){cmb=0;queued=false;}var b=$("dgBtn");if(b)b.classList.toggle("held",holding);}
+  function set(s){st=s;stAt=performance.now();if(s==="swing"||s==="spin"){var mm=me();if(mm&&!pin)pin=[mm.x,mm.y];pinTo=stAt+(s==="spin"?SPIN:swDur())+90;}if(s==="stance")pinTo=stAt+COMBO+60;if(s!=="swing"&&s!=="stance"&&s!=="charge"){cmb=0;queued=false;}var b=$("dgBtn");if(b)b.classList.toggle("held",holding);}
   /* the sword button: a press swings; keep holding to charge; let go when charged to spin */
   /* the right stick aims: you face the way it points while it's held (the move stick stops turning you) */
   var aiming=false;function aim(x,y){if(!on||st==="down"||st==="roll")return;aiming=true;if(x||y)face=ART.face8(x,y,face);}function aimEnd(){aiming=false;}
@@ -5836,7 +5836,7 @@ var DUNGEON=(function(){
      chop (double damage, a longer step) and then you recover. Each swing goes the way you're aiming when you start it */
   function swingGo(){var jx=0,jy=0;if(joy.id!==null&&Math.hypot(joy.x,joy.y)>0.2){jx=joy.x;jy=joy.y;}else{jx=(held.right?1:0)-(held.left?1:0);jy=(held.down?1:0)-(held.up?1:0);}if(jx||jy)face=ART.face8(jx,jy,face);hitSet=[];crit=onBeat(performance.now());rev=cmb===2;set("swing");}
   function down0(){if(!on||st==="down"||st==="roll")return;holding=true;var now=performance.now();
-    if(st==="idle"||st==="hurt"){cmb=1;swingGo();}else if(st==="stance"&&cmb<3){cmb++;swingGo();}else if(st==="swing"&&cmb<3&&now-stAt>SWING*0.45)queued=true;}
+    if(st==="idle"||st==="hurt"){cmb=1;swingGo();}else if(st==="stance"&&cmb<3){cmb++;swingGo();}else if(st==="swing"&&cmb<3&&now-stAt>swDur()*0.45)queued=true;}
   function up0(){holding=false;var now=performance.now();if(st==="charge"){if(now-stAt>=CHARGE){hitSet=[];crit=onBeat(now);set("spin");}else set("idle");}var b=$("dgBtn");if(b)b.classList.remove("held");}
   function angOf(f){return Math.atan2(DV[f][1],DV[f][0]);}
   /* BLOCK (hold): the shield up in front; bites from the front glance off it. ROLL: a quick tumble the way you're pushing
@@ -5850,8 +5850,8 @@ var DUNGEON=(function(){
   /* does the blade cover a point (px coords) right now? swing: a sector sweeping 140° across the facing; spin: a full ring */
   function hits(cx,cy,x,y,r,now){var R=reach(),dx=x-cx,dy=(y-cy)*1.25,d=Math.hypot(dx,dy);
     if(st==="spin")return d<R*1.55+r;
-    if(st!=="swing")return false;if(d>R+r)return false;var sd=swDir(face)*(rev?-1:1),k=Math.min(1,(now-stAt)/SWING),a0=angOf(face)-sd*1.22,cur=a0+sd*2.44*k,a=Math.atan2(dy,dx),dd=(a-cur)*-sd;while(dd>Math.PI)dd-=2*Math.PI;while(dd<-Math.PI)dd+=2*Math.PI;
-    return dd>=-0.35&&dd<=2.44*k+0.35;}   /* the sweep so far: from where it started to where the blade is now */
+    if(st!=="swing")return false;var F=form({f:face,cmb:cmb});if(d>R*F.rf+r)return false;var k=Math.min(1,(now-stAt)/F.dur),sn=F.span<0?-1:1,dd=(Math.atan2(dy,dx)-F.a1)*sn;while(dd>Math.PI)dd-=2*Math.PI;while(dd<-Math.PI)dd+=2*Math.PI;if(dd<-0.35)dd+=2*Math.PI;
+    return dd>=-0.35&&dd<=Math.abs(F.span)*k+0.35;}   /* the sweep so far: from where it started to where the blade is now */
   function hurtMob(o,dmg,fromX,fromY,who){var now=performance.now();o.hp-=dmg;o.flash=now;var p0=px(o.x,o.y),dx=p0[0]-fromX,dy=p0[1]-fromY,d=Math.hypot(dx,dy)||1;o.kb={vx:dx/d*0.35,vy:dy/d*0.3,at:now};
     if(o.hp<=0){o.dead=now;var p=o.big?40:25;if(who===myId){score+=p;kills++;GAME.moshPts(p);pops.push({t:now,x:o.x,y:o.y,txt:"+"+p,col:"#ffd24a"});hud();}else if(who&&GAME.botPts)GAME.botPts(who,p);}}
   function nearestPlayer(o){var best=null,bd=1e9;Object.keys(viewers).forEach(function(id){var v=viewers[id];if(!v||v===PH||v.dance!==4)return;if(id===myId&&st==="down")return;var d=Math.hypot((v.x-o.x)*W,(v.y-o.y)*H);if(d<bd){bd=d;best=v;}});return best;}
@@ -5861,8 +5861,8 @@ var DUNGEON=(function(){
     /* moving: where you're heading is where you face (not while the blade's out or charging: you strafe) */
     var ix=0,iy=0;if(joy.id!==null&&Math.hypot(joy.x,joy.y)>0.15){ix=joy.x;iy=joy.y;}else{ix=(held.right?1:0)-(held.left?1:0);iy=(held.down?1:0)-(held.up?1:0);}
     if((ix||iy)&&!aiming&&st!=="charge"&&st!=="swing"&&st!=="stance"&&st!=="spin"&&st!=="block"&&st!=="roll")face=ART.face8(ix,iy,face);   /* the shield up: you keep facing your guard (and side-step) */
-    if(st==="swing"&&now-stAt<SWING*0.6&&pin&&!scrollAt){var lg=sc()*LUNGE[cmb||1]*dt/(SWING*0.6/1000);pin=[Math.max(X0,Math.min(X1,pin[0]+DV[face][0]*lg/W)),Math.max(Y0,Math.min(Y1,pin[1]+DV[face][1]*lg/H))];}   /* the step in */
-    if(st==="swing"&&now-stAt>=SWING){if(queued&&cmb<3){queued=false;cmb++;swingGo();}else if(cmb>=3){var c3=pin;set("idle");pin=c3;pinTo=now+240;}else set("stance");}
+    if(st==="swing"&&now-stAt<swDur()*0.6&&pin&&!scrollAt){var lg=sc()*LUNGE[cmb||1]*dt/(swDur()*0.6/1000);pin=[Math.max(X0,Math.min(X1,pin[0]+DV[face][0]*lg/W)),Math.max(Y0,Math.min(Y1,pin[1]+DV[face][1]*lg/H))];}   /* the step in */
+    if(st==="swing"&&now-stAt>=swDur()){if(queued&&cmb<3){queued=false;cmb++;swingGo();}else if(cmb>=3){var c3=pin;set("idle");pin=c3;pinTo=now+240;}else set("stance");}
     else if(st==="stance"){if(holding&&now-stAt>=150)set("charge");else if(now-stAt>=COMBO)set("idle");}   /* keep holding: charge a spin */
     else if(st==="spin"&&now-stAt>=SPIN)set("idle");
     else if(st==="hurt"&&now-stAt>=300)set(blocking?"block":"idle");
@@ -5890,7 +5890,7 @@ var DUNGEON=(function(){
       try{if(navigator.vibrate)navigator.vibrate(50);}catch(e){}if(hearts<=0){holding=false;set("down");downTo=now+2500;score=Math.max(0,score-50);pops.push({t:now,txt:"DOWN! −50",col:"#ff8a8a",big:1});}else{set("hurt");pops.push({t:now,txt:"OUCH!",col:"#ff8a8a"});}hud();}});}
     mobs=mobs.filter(function(o){return !o.dead||now-o.dead<400;});
     if(!doorOpen&&mobs.every(function(o){return o.dead;})){doorOpen=true;clearAt=now;score+=100;GAME.moshPts(100);pops.push({t:now,txt:"ROOM CLEAR! +100  →",col:"#9cff4a",big:1});hud();}
-    m.dance=4;var bl={s:st,at:stAt,f:face,rev:st==="swing"&&rev};
+    m.dance=4;var bl={s:st,at:stAt,f:face,rev:st==="swing"&&rev,cmb:cmb};
     GAME.moshPose(st==="down"?[0.2,-0.2,0,0]:st==="spin"?armsFor(twirlFace(bl,now),bladeAng(bl,now)):st==="swing"||st==="charge"?armsFor(face,bladeAng(bl,now)):st==="stance"?armsFor(face,angOf(face)):st==="block"?guardFor(face):st==="roll"?[1.4,-1.4,0.9,-0.9]:[0.25,-0.35,0,0]);if(GAME.poseNow)GAME.poseNow();
     if(LBOTS())botTick(dt,now);
   }
@@ -5904,12 +5904,20 @@ var DUNGEON=(function(){
     else if(doorOpen){b.x=Math.min(X1,b.x+0.12*dt);}
     if(b.st===1){var k=(now-b.at)/SWING;if(k>=1)b.st=0;else{var p0=px(b.x,b.y),cx=p0[0],cy=p0[1]-sc()*8,R=reach();mobs.forEach(function(o){if(o.dead||b.hit.indexOf(o)>=0)return;var p=px(o.x,o.y),dx2=p[0]-cx,dy2=(p[1]-cy)*1.25;if(Math.hypot(dx2,dy2)<R+sc()*5){var bsd=swDir(b.face),a=Math.atan2(dy2,dx2),c=angOf(b.face)-bsd*1.22+bsd*2.44*k,dd=(a-c)*-bsd;while(dd>Math.PI)dd-=2*Math.PI;while(dd<-Math.PI)dd+=2*Math.PI;if(dd>=-0.35&&dd<=2.8){b.hit.push(o);hurtMob(o,1,cx,cy,id);}}});}}
     b.x=Math.max(X0,Math.min(X1,b.x));b.y=Math.max(Y0,Math.min(Y1,b.y));v.tx=v.x=b.x;v.ty=v.y=b.y;v.dance=4;v.sk={h:room,f:b.face,t:b.st};v.pose=b.st===1?armsFor(b.face,bladeAng({s:"swing",at:b.at,f:b.face},now)):[0.25,-0.35,0,0];v.fd=null;});}
-  function wire(){return{h:room,f:face,t:st==="swing"&&rev?8:(CODE[st]||0)};}   /* 8: the combo's back swing */
+  function wire(){return{h:room,f:face,t:st==="swing"&&cmb===2?8:st==="swing"&&cmb===3?9:(CODE[st]||0)};}   /* 8: the combo's back swing */
   /* the blade's angle on screen for a blade state: sweeping 140° across the facing, pointing ahead while charging, round and round in a spin */
   /* which way a swing sweeps: from high to low. Side on and at the diagonals that means starting at the top (facing right:
      clockwise on screen, facing left: anticlockwise); facing us or away it starts from the sword hand's side */
   function swDir(f){return f===1||f===4||f===5?1:-1;}
-  function bladeAng(b,now){var a0=angOf(b.f);if(b.s==="swing"){var k=Math.min(1,(now-b.at)/SWING),e=1-Math.pow(1-k,2),d=swDir(b.f);if(b.rev){if(b.f===2)return a0-1.22+2.02*e;return a0+d*0.8-d*2.02*e;}if(b.f===2)return a0+0.8-2.02*e;return a0-d*1.22+d*2.02*e;}   /* facing away: from high over the right shoulder, down and out to the left (the short end of the sweep is the high end, so it chops down) */if(b.s==="spin")return a0+Math.min(1,(now-b.at)/SPIN)*Math.PI*2;return a0;}
+  /* the three swings of the combo each have their own form: 1 a diagonal chop from high to low, 2 a wide flat sweep back the
+     other way, 3 a big lunging sweep right round (longer, more reach). a1: where the blade starts, span: how far it sweeps
+     (the sign is the way round), dur, rf: reach, fl: how flat the crescent sits on the floor */
+  function form(b){var c=b.cmb||1,sg=swDir(b.f),a0=angOf(b.f);
+    if(c===2)return{a1:a0+sg*1.5,span:-sg*3.0,dur:SWING*1.15,rf:1.1,fl:0.55};
+    if(c===3)return{a1:a0-sg*1.9,span:sg*3.8,dur:SWING*1.6,rf:1.3,fl:0.62};
+    return{a1:a0-sg*1.22,span:sg*2.3,dur:SWING,rf:1,fl:0.8};}
+  function swDur(){return form({f:face,cmb:cmb}).dur;}
+  function bladeAng(b,now){var a0=angOf(b.f);if(b.s==="swing"){var F=form(b),k=Math.min(1,(now-b.at)/F.dur),e=1-Math.pow(1-k,2);return F.a1+F.span*e;}   /* facing away: from high over the right shoulder, down and out to the left (the short end of the sweep is the high end, so it chops down) */if(b.s==="spin")return a0+Math.min(1,(now-b.at)/SPIN)*Math.PI*2;return a0;}
   /* the right arm reaching along the blade (front and side views count the arm one way, from behind it's mirrored) */
   function armFor(f,a){return [2,5,6].indexOf(f)>=0?Math.PI/2-a:a-Math.PI/2;}
   /* the arms for a blade angle in a facing: the views facing left are drawn as the right-facing ones flipped, with the arms
@@ -5933,24 +5941,27 @@ var DUNGEON=(function(){
   function lungeOf(id,v){return[0,0];}   /* the body never shifts in a slash: the reach is the arm and the blade */
   /* a tiny lean into the swing, drawn only: the body tips toward the way you face and back, pivoting on the planted feet
      (side on and diagonals a tilt; facing us a small dip forward, facing away a small rise) */
-  function leanOf(id,v){var now=performance.now(),b=bladeOf(id,v,now);if(b.s!=="swing")return null;var k=Math.min(1,(now-b.at)/SWING),a=Math.sin(k*Math.PI),dv=DV[b.f]||[0,1];
-    return{rot:dv[0]*0.13*a,dip:dv[1]*1.2*a};}
+  function leanOf(id,v){var now=performance.now(),b=bladeOf(id,v,now);if(b.s!=="swing")return null;var F=form(b),k=Math.min(1,(now-b.at)/F.dur),a=Math.sin(k*Math.PI),dv=DV[b.f]||[0,1],m=b.cmb===3?2:b.cmb===2?1.4:1;
+    return{rot:dv[0]*0.13*a*m,dip:dv[1]*1.2*a*m+(b.cmb===3?a*1.5:0)};}   /* the big 3rd swing drops low into the lunge */
   function rollOf(id,v){var now=performance.now(),b=bladeOf(id,v,now);if(b.s!=="roll")return null;return Math.min(1,(now-b.at)/ROLL);}
   function rollDir(id,v){var f=faceOf(id,v);return DV[f][0]<-0.1?-1:1;}
   /* the sword at rest, the whole time you're not swinging: blade down and a little out from the right hand (side on, a little forward) */
   var RESTA={0:Math.PI/2+0.35,1:Math.PI/2-0.6,2:Math.PI/2-0.35,3:Math.PI/2+0.6,4:Math.PI/2-0.4,5:Math.PI/2-0.4,6:Math.PI/2+0.4,7:Math.PI/2+0.4};
-  function swordOf(id,v){var now=performance.now(),b=bladeOf(id,v,now);
-    if(b.s==="idle"||b.s==="hurt"||b.s==="block")return{a:RESTA[b.f]!==undefined?RESTA[b.f]:Math.PI/2,len:12,glow:false,tail:0,dir:1,spin:false,rest:true};
-    if(b.s==="stance")return{a:angOf(b.f),len:15,glow:false,tail:0,dir:1,spin:false};   /* the attack stance: blade held out ahead */
+  function swordOf(id,v){var now=performance.now(),b=bladeOf(id,v,now),cr=null;
+    /* the slash crescent (drawn by ART from the hand): over the arc swept so far, then fading for a moment after the swing */
+    if(b.s==="swing"){var F=form(b),k=Math.min(1,(now-b.at)/F.dur),e=1-Math.pow(1-k,2);cr={a1:F.a1,a2:F.a1+F.span*e,al:1,fl:F.fl,rf:F.rf};LS[id]={c:cr,t:now};}
+    else if(LS[id]){var fa=1-(now-LS[id].t)/200;if(fa>0)cr=Object.assign({},LS[id].c,{al:fa});else delete LS[id];}
+    if(b.s==="idle"||b.s==="hurt"||b.s==="block")return{a:RESTA[b.f]!==undefined?RESTA[b.f]:Math.PI/2,len:12,glow:false,tail:0,dir:1,spin:false,rest:true,cr:cr};
+    if(b.s==="stance")return{a:angOf(b.f),len:15,glow:false,tail:0,dir:1,spin:false,cr:cr,cv:1};   /* the attack stance: blade held out ahead */
     if(b.s!=="swing"&&b.s!=="charge"&&b.s!=="spin")return null;
-    return{a:bladeAng(b,now),len:b.s==="spin"?19:15,glow:b.s==="charge"&&now-b.at>=CHARGE,tail:b.s==="swing"?4:b.s==="spin"?6:0,dir:b.s==="swing"?swDir(b.f)*(b.rev?-1:1):1,spin:b.s==="spin"};}
+    return{cr:cr,cv:b.s==="swing"&&form(b).span<0?-1:1,a:bladeAng(b,now),len:b.s==="spin"?19:b.s==="swing"?Math.round(15*Math.min(1.15,form(b).rf)):15,glow:b.s==="charge"&&now-b.at>=CHARGE,tail:b.s==="swing"?0:b.s==="spin"?6:0,dir:b.s==="swing"?(form(b).span<0?-1:1):1,spin:b.s==="spin"};}
   function looks(){return{lift:0,rot:0,ns:true};}
   function faceOf(id,v){if(id===myId)return face;if(id.indexOf("bot")===0&&botS[id])return botS[id].face;return v.sk&&isFinite(v.sk.f)?v.sk.f|0:0;}
   /* in a spin attack the whole body twirls round with the blade (you face where the sword is) */
   function twirlFace(b,now){var a=bladeAng(b,now);return ART.face8(Math.cos(a),Math.sin(a),-1);}
   function facing(id,v){var now=performance.now(),b=bladeOf(id,v,now);if(b.s==="spin")return twirlFace(b,now);return faceOf(id,v);}
   /* someone's blade state: mine directly, others from what they send (their swing timed from when it changed) */
-  function bladeOf(id,v,now){if(id===myId)return{s:st,at:stAt,f:face,hold:holding,rev:st==="swing"&&rev};var t=id.indexOf("bot")===0&&botS[id]?botS[id].st:(v.sk?v.sk.t|0:0),o=oth[id]||(oth[id]={t:-1,at:0});if(t!==o.t){o.t=t;o.at=now;}var names=["idle","swing","charge","spin","hurt","down","block","roll","swing"];return{s:names[t]||"idle",at:o.at,f:faceOf(id,v),rev:t===8};}
+  function bladeOf(id,v,now){if(id===myId)return{s:st,at:stAt,f:face,hold:holding,rev:st==="swing"&&rev,cmb:cmb};var t=id.indexOf("bot")===0&&botS[id]?botS[id].st:(v.sk?v.sk.t|0:0),o=oth[id]||(oth[id]={t:-1,at:0});if(t!==o.t){o.t=t;o.at=now;}var names=["idle","swing","charge","spin","hurt","down","block","roll","swing","swing"];return{s:names[t]||"idle",at:o.at,f:faceOf(id,v),rev:t===8,cmb:t===8?2:t===9?3:1};}
   /* the dungeon: stone floor, the walls, torches that flare on the beat, the door; slides sideways between rooms */
   function under(g){
     if(!dunOn())return;var now=performance.now(),s=sc(),y0=FLOOR*H,sk=scrollAt?Math.min(1,(now-scrollAt)/650):0,off=-sk*W,pl=Math.pow(1-Math.max(0,BEAT.phase(now)||0),2);
@@ -5986,13 +5997,12 @@ var DUNGEON=(function(){
       var vx=(id===myId?v.x:(v.dx!==undefined?v.dx:v.x))*W,vy=(id===myId?v.y:(v.dy!==undefined?v.dy:v.y))*H-s*8,ang=bladeAng(b,now),k=Math.min(1,(now-b.at)/SPIN);
       g.fillStyle="rgba(150,220,255,"+(0.5*(1-k)).toFixed(2)+")";for(var q=0;q<10;q++){var a3=ang-q*0.32;g.fillRect(Math.round(vx+Math.cos(a3)*R*1.4)-s,Math.round(vy+Math.sin(a3)*R*1.1)-s,s*2,s*2);}});}
   function blades(g,behind){var now=performance.now();Object.keys(viewers).forEach(function(id){var v=viewers[id];if(!v||v===PH||v.dance!==4)return;var b=bladeOf(id,v,now),back=b.f===2||b.f===5||b.f===6;if(back!==behind&&b.s!=="spin")return;if(b.s==="spin"&&behind)return;
-      var vx=(id===myId?v.x:(v.dx!==undefined?v.dx:v.x))*W,vy=(id===myId?v.y:(v.dy!==undefined?v.dy:v.y))*H;if(!isFinite(vx))return;sword(g,vx,vy-sc()*8,b,now);});}
+      var vx=(id===myId?v.x:(v.dx!==undefined?v.dx:v.x))*W,vy=(id===myId?v.y:(v.dy!==undefined?v.dy:v.y))*H;if(!isFinite(vx))return;b.id=id;if(b.s!=="swing"&&LS[id]){var ls=LS[id],fa=1-(now-ls.t)/200;if(fa>0)crescent(g,vx,vy-sc()*8,ls.R,ls.a1,ls.a2,ls.R*0.39,ls.fl,fa);else delete LS[id];}sword(g,vx,vy-sc()*8,b,now);});}   /* the crescent fades out just after the swing */
   /* the sword and its swoosh */
   function sword(g,cx,cy,b,now){var s=sc(),R=reach(),a0=angOf(b.f),ang,show=true;
-    if(b.s==="swing"){var k=Math.min(1,(now-b.at)/SWING),e=1-Math.pow(1-k,2),sg=b.rev?-1:1;ang=a0-sg*1.22+sg*2.44*e;   /* the combo's back swing sweeps the other way */
-      /* the swoosh: a crescent trailing the blade, brightest at the edge */
-      for(var i=0;i<10;i++){var t=i/10,aa=a0-sg*1.22+sg*2.44*e*t,ab=a0-sg*1.22+sg*2.44*e*(t+0.1),al=0.08+0.5*t*t;g.fillStyle="rgba(200,240,255,"+al.toFixed(2)+")";arcBand(g,cx,cy,R*0.45,R*1.02,Math.min(aa,ab),Math.max(aa,ab));}
-      g.fillStyle="rgba(255,255,255,.85)";if(sg>0)arcBand(g,cx,cy,R*0.92,R*1.05,ang-0.25,ang);else arcBand(g,cx,cy,R*0.92,R*1.05,ang,ang+0.25);}
+    if(b.s==="swing"){var F=form(b),k=Math.min(1,(now-b.at)/F.dur),e=1-Math.pow(1-k,2);ang=F.a1+F.span*e;R*=F.rf;
+      /* the crescent: a moon-shaped slash trailing the blade over everything it has swept, pointed at both ends */
+      crescent(g,cx,cy,R*1.08,F.a1,ang,R*0.42,F.fl,1);if(b.id)LS[b.id]={a1:F.a1,a2:ang,R:R*1.08,fl:F.fl,t:now};}
     else if(b.s==="spin"){var k2=Math.min(1,(now-b.at)/SPIN);ang=a0+k2*Math.PI*2;
       for(var j=0;j<14;j++){var t2=j/14,a2=ang-t2*Math.PI*1.6;g.fillStyle="rgba(150,220,255,"+((1-t2)*0.55*(1-k2*0.5)).toFixed(2)+")";arcBand(g,cx,cy,R*0.5,R*1.55,a2-0.13,a2);}
       g.fillStyle="#fff";for(var q=0;q<6;q++){var a3=ang-q*0.4,r3=R*1.5;g.fillRect(Math.round(cx+Math.cos(a3)*r3)-s,Math.round(cy+Math.sin(a3)*r3*0.8)-s,s*2,s*2);}}
@@ -6000,9 +6010,18 @@ var DUNGEON=(function(){
     else show=false;
     if(!show)return;
     /* the blade: hilt by the hand, a steel blade out along the angle (a little shorter going up/down so it reads from above) */
-    var len=R*(b.s==="spin"?1.25:0.95),ex=cx+Math.cos(ang)*len,ey=cy+Math.sin(ang)*len*0.8,hx=cx+Math.cos(ang)*s*4,hy=cy+Math.sin(ang)*s*3.2;
-    var glow=b.s==="charge"&&now-b.at>=CHARGE;g.strokeStyle="#22304a";PXD.line(g,hx,hy,ex,ey,s*3);g.strokeStyle=glow?"#fff6a8":"#dfe8f5";PXD.line(g,hx,hy,ex,ey,s*2);
+    var len=R*(b.s==="spin"?1.25:0.95),yf=b.s==="swing"?form(b).fl:0.8,ex=cx+Math.cos(ang)*len,ey=cy+Math.sin(ang)*len*yf,hx=cx+Math.cos(ang)*s*4,hy=cy+Math.sin(ang)*s*3.2;
+    var glow=b.s==="charge"&&now-b.at>=CHARGE,cv=(b.s==="swing"&&form(b).span<0?1:-1)*len*0.1,mx=(hx+ex)/2-Math.sin(ang)*cv,my=(hy+ey)/2+Math.cos(ang)*cv*0.8,pts=[];   /* a gently curved blade, bowed against the way it cuts */
+    for(var qi=0;qi<=4;qi++){var u=qi/4;pts.push([(1-u)*(1-u)*hx+2*u*(1-u)*mx+u*u*ex,(1-u)*(1-u)*hy+2*u*(1-u)*my+u*u*ey]);}
+    g.strokeStyle="#22304a";for(var qj=0;qj<4;qj++)PXD.line(g,pts[qj][0],pts[qj][1],pts[qj+1][0],pts[qj+1][1],s*3);g.strokeStyle=glow?"#fff6a8":"#dfe8f5";for(var qk=0;qk<4;qk++)PXD.line(g,pts[qk][0],pts[qk][1],pts[qk+1][0],pts[qk+1][1],s*2);
     g.fillStyle="#c9a227";g.fillRect(Math.round(hx-s*1.5),Math.round(hy-s*1.5),s*3,s*3);g.fillStyle="#5a3a1a";g.fillRect(Math.round(cx+Math.cos(ang)*s*1.5-s),Math.round(cy+Math.sin(ang)*s*1.2-s),s*2,s*2);}
+  /* a slash crescent from angle a1 to a2: the outer edge on the reach, the inner edge bowing in (fattest in the middle, pointed
+     at both ends); a pale wide one with a bright thin edge. fl squashes it onto the floor */
+  function crescent(g,cx,cy,Ro,a1,a2,w,fl,al){if(Math.abs(a2-a1)<0.05)return;var N=18,i,t,a,r;
+    [[w,"rgba(190,235,255,"+(0.45*al).toFixed(2)+")"],[w*0.42,"rgba(255,255,255,"+(0.9*al).toFixed(2)+")"]].forEach(function(L){g.fillStyle=L[1];g.beginPath();
+      for(i=0;i<=N;i++){t=i/N;a=a1+(a2-a1)*t;g.lineTo(cx+Math.cos(a)*Ro,cy+Math.sin(a)*Ro*fl);}
+      for(i=N;i>=0;i--){t=i/N;a=a1+(a2-a1)*t;r=Ro-L[0]*Math.sin(Math.PI*Math.pow(t,0.8));g.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r*fl);}
+      g.closePath();g.fill();});}
   function arcBand(g,cx,cy,r0,r1,a0,a1){if(a1<a0){var t=a0;a0=a1;a1=t;}g.beginPath();g.ellipse(cx,cy,r1,r1*0.8,0,a0,a1);g.ellipse(cx,cy,r0,r0*0.8,0,a1,a0,true);g.closePath();g.fill();}
   /* a spider: a round dark body with red eyes, eight legs that scuttle, it hops up on the beat; white when hit */
   function spider(g,o,now){var s=sc(),p=px(o.x,o.y),k=(now-o.hopAt)/240,lift=k<1?Math.sin(k*Math.PI)*s*7:0,x=p[0],y=p[1]-s*4-lift,big=o.big?1.4:1,fl=now-o.flash<120,dk=o.dead?Math.min(1,(now-o.dead)/400):0;
@@ -10751,7 +10770,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.235",SERVER_VERSION="";
+var PAGE_VERSION="1.82.236",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -12083,8 +12102,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.235"></script>
-<script src="keyquest.js?v=1.82.235"></script>
+<script src="lab.js?v=1.82.236"></script>
+<script src="keyquest.js?v=1.82.236"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>

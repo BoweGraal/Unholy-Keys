@@ -1688,6 +1688,17 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.236: Dungeon combo forms, curved blade, slash crescents
+
+- Each swing of the 3-hit combo is now its own move:
+  - **1:** a quick diagonal chop.
+  - **2:** a wide, flatter sweep back the other way, with a bit more reach.
+  - **3:** a big lunging sweep about 220° round, slower and with the most reach. The body drops low into the lunge and steps furthest.
+- The sword is gently curved.
+- Each slash leaves a white crescent over the arc it swept. It's pointed at both ends, fattest in the middle, and fades about 0.2 s after the swing.
+- Check that the hits match the wider arcs: swing 3 should catch spiders well to the sides and slightly behind.
+- Other players see the right form for each swing.
+
 ## v1.82.235: Dungeon sword stick: up slashes, the move stick aims
 
 - On a phone in the Dungeon, only pushing the right stick UP slashes. Left, right and down on it do nothing. A small ⚔ sits over its top.
