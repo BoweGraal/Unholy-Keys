@@ -1688,6 +1688,19 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.226 — Hair art: head guide in reserved colours
+
+1. Assets/Hair/_head-guide-8dir-1x.png: the game's head in all 8 facings (same 20x22 panels as the hair strips), in 4 reserved colours: #EBC6A5 skin, #CFA584 skin shade, #0E0A17 eyes, #160F21 outline.
+2. tools/hair_strip.py skips those 4 colours, so a strip with the guide left under the hair imports exactly the same as one without it (checked on the 869 strip).
+
+## v1.82.225 — Ice rink: the stick and its ring dead centre at the bottom (phones)
+
+1. Ice rink on a phone: the stick and the prompt ring around it sit dead centre, right at the bottom of the screen (they were left of centre and higher up, because the hidden action buttons still took room beside the stick).
+
+## v1.82.224 — Main menu keys: the ring rocks both ways
+
+1. The keys' ring round your character tilts back and forth: the left side rises as the right drops, then the other way (about every 6 s), while the keys keep going round it, passing behind you and in front of you.
+
 ## v1.82.223 — Main menu keys: a round clockwise loop
 
 1. The keys go round your character in a round loop, tipped a little: up your left side, behind you over the top, down your right side, and in front of you low across your legs.

@@ -3,14 +3,18 @@
 A 20x22 PNG is one front view; a 160x22 PNG is eight 20x22 panels in the order
 front, front-right, right, back-right, back, back-left, left, front-left.
 Magenta shades follow the player's hair colour; black is the outline.
+The head guide drawn under the hair (so you can see exactly where the head, eyes and ears are in each facing) is
+in four reserved colours that are skipped here, so leaving it in the file is fine:
+  #EBC6A5 skin   #CFA584 skin shade   #0E0A17 eyes   #160F21 head outline
 Usage: tools/hair_strip.py Assets/Hair/file.png 35   -> prints the JS object entries for hair:35
 """
 import sys,json
 from PIL import Image
 DIRS=[0,4,1,5,2,6,3,7]   # the game's facing numbers, in panel order
+GUIDE={(0xEB,0xC6,0xA5),(0xCF,0xA5,0x84),(0x0E,0x0A,0x17),(0x16,0x0F,0x21)}   # the head guide: never part of the hair
 def tok(c):
   r,g,b,a=c
-  if not a:return None
+  if not a or (r,g,b) in GUIDE:return None
   if (r,g,b) in((0,0,0),(18,13,30)):return "#120d1e"
   mx,mn=max(r,g,b)/255,min(r,g,b)/255;l=(mx+mn)/2
   if r==b and g<r:   # a shade of magenta: the hair colour, lighter or darker

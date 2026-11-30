@@ -28,15 +28,15 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.223"></script>
-<script src="tune.js?v=1.82.223"></script>
-<script src="gfx.js?v=1.82.223"></script>
-<script src="art.js?v=1.82.223"></script>
-<script src="qr.js?v=1.82.223"></script>
-<script src="voice.js?v=1.82.223"></script>
-<script src="instruments.js?v=1.82.223"></script>
-<script src="kart.js?v=1.82.223"></script>
-<script src="explain.js?v=1.82.223"></script>
+<script src="px8.js?v=1.82.226"></script>
+<script src="tune.js?v=1.82.226"></script>
+<script src="gfx.js?v=1.82.226"></script>
+<script src="art.js?v=1.82.226"></script>
+<script src="qr.js?v=1.82.226"></script>
+<script src="voice.js?v=1.82.226"></script>
+<script src="instruments.js?v=1.82.226"></script>
+<script src="kart.js?v=1.82.226"></script>
+<script src="explain.js?v=1.82.226"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -476,7 +476,7 @@ body.fig-pad #dpad,body.fig-pad #figUI .fgBtn,body.fig-pad #fgRing{visibility:hi
 body.gaming-fig #fdUI{display:none!important}   /* the free-dance buttons don't belong in the ice routine */
 #fgRing{display:none;position:fixed;width:min(56vw,240px);height:min(56vw,240px);transform:translate(-50%,-50%);image-rendering:pixelated;pointer-events:none;z-index:21}body.gaming-fig #fgRing{display:block}
 body.gaming-fig.fig-stick-off #dpad,body.gaming-fig.fig-btn-off #figUI .fgBtn{visibility:hidden}   /* only the control this moment needs */
-@media (pointer:coarse){body.gaming-fig #moveCtl{left:50%!important;transform:translateX(-50%);bottom:calc(var(--chatH) + 46px + env(safe-area-inset-bottom))!important}body.gaming-fig #dpad{transform:scale(1.3);transform-origin:50% 50%}body.gaming-fig #fgRing{width:min(64vw,260px);height:min(64vw,260px);opacity:.9}body.gaming-fig #goalTag{display:none!important}}   /* the stick: in the middle, bigger, level with the button */body.fig-pad #figUI .fgPrompt{bottom:calc(var(--chatH) + min(330px,42vh) + 20px)}
+@media (pointer:coarse){body.gaming-fig #moveCtl{left:50%!important;right:auto!important;width:auto!important;justify-content:center;transform:translateX(-50%);gap:0;bottom:calc(34px + env(safe-area-inset-bottom))!important}body.gaming-fig #actBtns{display:none!important}body.gaming-fig #dpad{transform:scale(1.3);transform-origin:50% 50%}body.gaming-fig #fgRing{width:min(64vw,260px);height:min(64vw,260px);opacity:.9}body.gaming-fig #goalTag{display:none!important}}   /* the stick: in the middle, bigger, level with the button */body.fig-pad #figUI .fgPrompt{bottom:calc(var(--chatH) + min(330px,42vh) + 20px)}
 #figUI .fgMo{position:absolute;top:-4px;width:4px;height:18px;margin-left:-2px;background:#F5D03C;border:1px solid #000}@media (pointer:fine){#figUI .fgBtn{width:84px;height:56px;font-size:14px;bottom:calc(var(--chatH) + 30px)}}
 .goal{animation:goalGlow .5s steps(2) infinite;position:relative;z-index:30}
 .goal.goalNow{filter:brightness(1.6)}
@@ -2045,8 +2045,8 @@ var MENU=(function(){
     var sw=Math.sin(ph),p=4,dir=Math.floor(now/2400)%8;
     /* the Unholy Keys: neon keys circling round you, behind you on the far side of the loop, in front on the near side */
     var NK=ART.NEON_KEYS,nk=5,orb=[];for(var ki=0;ki<nk;ki++){var a2=now/1500+ki*Math.PI*2/nk;   
-      /* a round loop, tipped a little: clockwise, so they climb your left side, pass behind you over the top, come down your right side and cross in front of you low */
-      var ex=Math.cos(a2)*84,ey=Math.sin(a2)*62,RL=0.38;orb.push({x:110+ex*Math.cos(RL)-ey*Math.sin(RL),y:116-ex*Math.sin(RL)+ey*Math.cos(RL),f:Math.sin(a2)>0,c:NK[ki%NK.length],sp:(now/2400+ki*0.17)%1});}   /* each turns round in 3D as it goes */
+      /* a ring round you that rocks: its tilt swings so one side rises while the other drops, then back the other way, while the keys go round it */
+      var ex=Math.cos(a2)*86,ey=Math.sin(a2)*26,RL=0.65*Math.sin(now/1900);orb.push({x:110+ex*Math.cos(RL)-ey*Math.sin(RL),y:116-ex*Math.sin(RL)+ey*Math.cos(RL),f:Math.sin(a2)>0,c:NK[ki%NK.length],sp:(now/2400+ki*0.17)%1});}   /* each turns round in 3D as it goes */
     orb.forEach(function(o){if(!o.f)ART.neonKey(g,o.x,o.y,2,o.c,o.sp,0.8);});
     ART.drawChar(g,110,180-12*p-Math.abs(sw)*4,p,myLook,{armL:0.9+sw*0.9,armR:-0.9+sw*0.9,legL:sw*0.25,legR:-sw*0.25,bob:Math.abs(sw)*2,dir:[0,4,1,5,2,6,3,7][dir]});
     orb.forEach(function(o){if(o.f)ART.neonKey(g,o.x,o.y,3,o.c,o.sp,1.2);});
@@ -10712,7 +10712,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.223",SERVER_VERSION="";
+var PAGE_VERSION="1.82.226",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -12039,8 +12039,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.223"></script>
-<script src="keyquest.js?v=1.82.223"></script>
+<script src="lab.js?v=1.82.226"></script>
+<script src="keyquest.js?v=1.82.226"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>
