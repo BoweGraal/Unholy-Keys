@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.244: Dungeon: the group walks through together
+
+- Clear a room and walk into the open door. Everyone, bots included, bunches up and walks out through the door together, slightly spread so nobody stacks on top of each other.
+- The screen dips to black as the group reaches the door, then everyone walks in through the next room's left door together. This takes about 1.7 s, and you can't steer during it.
+- In a game with other real players, when any one of them goes through, everyone else is brought along.
+- If you're downed when the group leaves, you're stood back up and taken along with 1 heart.
+
 ## v1.82.243: Dungeon room fade, hearts, downed and picked up, rising 2nd swing
 
 - **Between rooms:** a quick fade to black replaces the slide. The new room swaps in while the screen is dark, and everyone comes in through the left door. There's no seam down the middle, and the bots no longer jitter.
