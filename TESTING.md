@@ -1688,6 +1688,17 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.243: Dungeon room fade, hearts, downed and picked up, rising 2nd swing
+
+- **Between rooms:** a quick fade to black replaces the slide. The new room swaps in while the screen is dark, and everyone comes in through the left door. There's no seam down the middle, and the bots no longer jitter.
+- **Hearts:** small hearts sit over each player's head (yours and other real players'; bots don't get hurt, so they have none).
+- **Downed:**
+  - Losing your last heart sits you slumped on the floor with a blinking HELP! over you. You stay there.
+  - Another player (or a bot) standing next to you for about a second picks you up. A green ring fills while they do. You come back with 2 hearts and a short moment where nothing can hurt you.
+  - In practice, the nearest bot walks over to help.
+  - With nobody else in the game, you're back up after 4 s.
+- **Combo:** the 2nd swing is now an upward cut that ends with the blade held high. The 3rd swing comes down and round from that high hold, so the three run into each other: chop down, cut up, big sweep down.
+
 ## v1.82.242: Dungeon shield bash, shield at shoulder height
 
 - Hold DOWN on the sword stick to block. Then:

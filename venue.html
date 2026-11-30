@@ -28,15 +28,15 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.242"></script>
-<script src="tune.js?v=1.82.242"></script>
-<script src="gfx.js?v=1.82.242"></script>
-<script src="art.js?v=1.82.242"></script>
-<script src="qr.js?v=1.82.242"></script>
-<script src="voice.js?v=1.82.242"></script>
-<script src="instruments.js?v=1.82.242"></script>
-<script src="kart.js?v=1.82.242"></script>
-<script src="explain.js?v=1.82.242"></script>
+<script src="px8.js?v=1.82.243"></script>
+<script src="tune.js?v=1.82.243"></script>
+<script src="gfx.js?v=1.82.243"></script>
+<script src="art.js?v=1.82.243"></script>
+<script src="qr.js?v=1.82.243"></script>
+<script src="voice.js?v=1.82.243"></script>
+<script src="instruments.js?v=1.82.243"></script>
+<script src="kart.js?v=1.82.243"></script>
+<script src="explain.js?v=1.82.243"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -5816,7 +5816,7 @@ var DUNGEON=(function(){
   var X0=0.08,X1=0.92,Y0=0.5,Y1=0.94,FLOOR=0.38;   /* the room (fractions of the screen) and where the dungeon starts below the stage */
   var DV=[[0,1],[1,0],[0,-1],[-1,0],[0.707,0.707],[0.707,-0.707],[-0.707,-0.707],[-0.707,0.707]];   /* facing index -> direction */
   var SWING=200,CHARGE=1000,pressAt=0,SPIN=380,HURT=1200,ROLL=330,ROLLCD=650,BLOCKARC=1.25;
-  var on=false,room=1,mobs=[],st="idle",stAt=0,face=0,holding=false,hearts=3,downTo=0,invTo=0,score=0,pops=[],lastPh=0,lastT=0,clearAt=0,scrollAt=0,botS={},oth={},kills=0,hitSet=null,doorOpen=false,beatN=0,fallbackAt=0;
+  var swapped=false,reviveT=0,on=false,room=1,mobs=[],st="idle",stAt=0,face=0,holding=false,hearts=3,downTo=0,invTo=0,score=0,pops=[],lastPh=0,lastT=0,clearAt=0,scrollAt=0,botS={},oth={},kills=0,hitSet=null,doorOpen=false,beatN=0,fallbackAt=0;
   var CODE={idle:0,swing:1,charge:2,spin:3,hurt:4,down:5,block:6,roll:7,stance:0,guard:6,bash:6},cmb=0,rev=false,queued=false,COMBO=420,GUARD=2000,BASH=260,BASHMIN=450,dodgeV=null,dodgeTo=0,DODGE=230,LUNGE=[0,8,10,18],LS={},pin=null,pinTo=0,rollAt=0,rollV=[0,0],blocking=false,clangs=[],crit=false;
   function $(id){return document.getElementById(id);}
   function dunOn(){return GAME.mode==="dungeon"||(typeof ROUND!=="undefined"&&ROUND.mode==="dungeon");}
@@ -5890,12 +5890,16 @@ var DUNGEON=(function(){
     else if(st==="spin"&&now-stAt>=SPIN)set("idle");
     else if(st==="hurt"&&now-stAt>=300)set(blocking?"block":"idle");
     else if(st==="roll"){if(now-stAt>=ROLL)set(blocking?"block":"idle");else if(!scrollAt){var rs=sc()*46*dt/(ROLL/1000),m3=me();setMe(Math.max(X0,Math.min(X1,m3.x+rollV[0]*rs/W)),Math.max(Y0,Math.min(Y1,m3.y+rollV[1]*rs/H)));}}
-    else if(st==="down"&&now>=downTo){hearts=3;invTo=now+HURT;set("idle");setMe(0.14,0.72);hud();}
+    else if(st==="down"){   /* down: sat where you fell until another dancer stands close for a second (with no one else here, you're back up after 4 s) */
+      var mp=me(),near=false,anyone=false;Object.keys(viewers).forEach(function(id){var v=viewers[id];if(id===myId||!v||v===PH||v.dance!==4)return;if(bladeOf(id,v,now).s==="down")return;anyone=true;if(mp&&Math.hypot((v.x-mp.x)*W,(v.y-mp.y)*H)<sc()*18)near=true;});
+      if(near)reviveT+=dt*1000;else reviveT=Math.max(0,reviveT-dt*500);
+      if(reviveT>=1000||(!anyone&&now>=downTo)){reviveT=0;hearts=2;invTo=now+HURT*2;set("idle");hud();pops.push({t:now,txt:"BACK UP!",col:"#9cff4a",big:1});}}
     /* a swing (or a spin) roots you to the spot until it's done, plus a moment of recovery */
     if(pin){if(now<pinTo&&st!=="roll"&&st!=="hurt"&&st!=="down"&&!scrollAt){if(m.x!==pin[0]||m.y!==pin[1])setMe(pin[0],pin[1]);}else pin=null;}
     /* the room: stay inside it (the door on the right, once it's open, takes you on) */
     var x=m.x,y=m.y;if(doorOpen&&x>X1-0.01&&Math.abs(y-(Y0+Y1)/2)<0.09&&!scrollAt){scrollAt=now;}
-    if(scrollAt){var k=(now-scrollAt)/650;if(k>=1){scrollAt=0;room++;makeRoom(room);setMe(X0+0.04,(Y0+Y1)/2);hud();banner("ROOM "+room);}}
+    /* between rooms: a quick fade to black; the next room is swapped in while it's dark (everyone comes in by the left door) */
+    if(scrollAt){var k=(now-scrollAt)/650;if(k>=0.5&&!swapped){swapped=true;room++;makeRoom(room);setMe(X0+0.04,(Y0+Y1)/2);Object.keys(botS).forEach(function(bi){botS[bi].x=X0+0.03;botS[bi].y=Y0+0.1+Math.random()*0.3;});hud();banner("ROOM "+room);}if(k>=1){scrollAt=0;swapped=false;}}
     else{x=Math.max(X0,Math.min(doorOpen&&Math.abs(y-(Y0+Y1)/2)<0.09?X1+0.02:X1,x));y=Math.max(Y0,Math.min(Y1,y));if(x!==m.x||y!==m.y)setMe(x,y);}
     /* the beat: every spider hops at someone (fallback: every half second with no song) */
     var ph=BEAT.phase(now),beat=false;if(isFinite(ph)&&ph>=0){if(ph<lastPh-0.5)beat=true;lastPh=ph;}if(!beat&&now-fallbackAt>520&&!(isFinite(ph)&&ph>=0&&BEAT.level&&BEAT.level()>-90)){fallbackAt=now;beat=true;}
@@ -5911,7 +5915,7 @@ var DUNGEON=(function(){
     if(st!=="down"&&st!=="roll"&&now>=invTo){mobs.forEach(function(o){if(o.dead||now<invTo)return;var p=px(o.x,o.y);if(Math.hypot(p[0]-cp[0],(p[1]-cp[1])*1.3)<sc()*(o.big?10:8)){
       if(st==="block"||st==="guard"||st==="bash"){var ba=Math.atan2(p[1]-cp[1],p[0]-cp[0])-angOf(face);while(ba>Math.PI)ba-=2*Math.PI;while(ba<-Math.PI)ba+=2*Math.PI;
         if(Math.abs(ba)<BLOCKARC){var bd=Math.hypot(p[0]-cp[0],p[1]-cp[1])||1;o.kb={vx:(p[0]-cp[0])/bd*0.5,vy:(p[1]-cp[1])/bd*0.42,at:now};o.hopAt=0;o.tx=o.fx=o.x;o.ty=o.fy=o.y;if(!o.clang||now-o.clang>350){o.clang=now;clangs.push({t:now,x:(p[0]+cp[0])/2,y:(p[1]+cp[1])/2});pops.push({t:now,x:o.x,y:o.y,txt:"CLANG!",col:"#cfe3ff"});}return;}}   /* off the shield: knocked back, no harm */hearts--;invTo=now+HURT;var dx=cp[0]-p[0],dy=cp[1]-p[1],d=Math.hypot(dx,dy)||1;setMe(Math.max(X0,Math.min(X1,m.x+dx/d*0.05)),Math.max(Y0,Math.min(Y1,m.y+dy/d*0.05)));
-      try{if(navigator.vibrate)navigator.vibrate(50);}catch(e){}if(hearts<=0){holding=false;set("down");downTo=now+2500;score=Math.max(0,score-50);pops.push({t:now,txt:"DOWN! −50",col:"#ff8a8a",big:1});}else{set("hurt");pops.push({t:now,txt:"OUCH!",col:"#ff8a8a"});}hud();}});}
+      try{if(navigator.vibrate)navigator.vibrate(50);}catch(e){}if(hearts<=0){holding=false;set("down");downTo=now+4000;reviveT=0;score=Math.max(0,score-50);pops.push({t:now,txt:"DOWN! −50",col:"#ff8a8a",big:1});}else{set("hurt");pops.push({t:now,txt:"OUCH!",col:"#ff8a8a"});}hud();}});}
     mobs=mobs.filter(function(o){return !o.dead||now-o.dead<400;});
     if(!doorOpen&&mobs.every(function(o){return o.dead;})){doorOpen=true;clearAt=now;score+=100;GAME.moshPts(100);pops.push({t:now,txt:"ROOM CLEAR! +100  →",col:"#9cff4a",big:1});hud();}
     m.dance=4;var bl={s:st,at:stAt,f:face,rev:st==="swing"&&rev,cmb:cmb};
@@ -5919,16 +5923,18 @@ var DUNGEON=(function(){
     if(LBOTS())botTick(dt,now);
   }
   /* practice dancers: walk at the nearest spider and swing when they're close */
-  function botTick(dt,now){Object.keys(viewers).filter(function(id){return id.indexOf("bot")===0;}).forEach(function(id){var v=viewers[id];if(!v)return;
+  function botTick(dt,now){var helper=null,hd=1e9,mh0=me();if(on&&st==="down"&&mh0)Object.keys(botS).forEach(function(bi){var bb=botS[bi],dh=Math.hypot((bb.x-mh0.x)*W,(bb.y-mh0.y)*H);if(dh<hd){hd=dh;helper=bi;}});
+    Object.keys(viewers).filter(function(id){return id.indexOf("bot")===0;}).forEach(function(id){var v=viewers[id];if(!v)return;
     var b=botS[id]||(botS[id]={x:0.12+Math.random()*0.1,y:Y0+0.1+Math.random()*0.3,face:1,st:0,at:0,cool:0,hit:[]});
     var tgt=null,bd=1e9;mobs.forEach(function(o){if(o.dead)return;var d=Math.hypot((o.x-b.x)*W,(o.y-b.y)*H);if(d<bd){bd=d;tgt=o;}});
-    if(scrollAt){b.x=X0+0.03;b.y=Y0+0.1+Math.random()*0.3;}
-    else if(tgt){var dx=(tgt.x-b.x)*W,dy=(tgt.y-b.y)*H,d=Math.hypot(dx,dy)||1;b.face=ART.face8(dx,dy,b.face);if(d>reach()*0.8){b.x+=dx/d*0.16*dt*(W/H>1?0.7:1);b.y+=dy/d*0.16*dt;}
-      if(d<reach()*1.05&&now>b.cool&&b.st===0){b.st=1;b.at=now;b.cool=now+700+Math.random()*500;b.hit=[];}}
+    if(on&&st==="down"&&id===helper){var mh=me();if(mh)tgt={x:mh.x,y:mh.y,help:1};}   /* the nearest bot comes over to pick you up */
+    if(scrollAt){}
+    else if(tgt){var dx=(tgt.x-b.x)*W,dy=(tgt.y-b.y)*H,d=Math.hypot(dx,dy)||1;b.face=ART.face8(dx,dy,b.face);if(d>(tgt.help?sc()*10:reach()*0.8)){b.x+=dx/d*0.16*dt*(W/H>1?0.7:1);b.y+=dy/d*0.16*dt;}
+      if(!tgt.help&&d<reach()*1.05&&now>b.cool&&b.st===0){b.st=1;b.at=now;b.cool=now+700+Math.random()*500;b.hit=[];}}
     else if(doorOpen){b.x=Math.min(X1,b.x+0.12*dt);}
     if(b.st===1){var k=(now-b.at)/SWING;if(k>=1)b.st=0;else{var p0=px(b.x,b.y),cx=p0[0],cy=p0[1]-sc()*8,R=reach();mobs.forEach(function(o){if(o.dead||b.hit.indexOf(o)>=0)return;var p=px(o.x,o.y),dx2=p[0]-cx,dy2=(p[1]-cy)*1.25;if(Math.hypot(dx2,dy2)<R+sc()*5){var bsd=swDir(b.face),a=Math.atan2(dy2,dx2),c=angOf(b.face)-bsd*1.22+bsd*2.44*k,dd=(a-c)*-bsd;while(dd>Math.PI)dd-=2*Math.PI;while(dd<-Math.PI)dd+=2*Math.PI;if(dd>=-0.35&&dd<=2.8){b.hit.push(o);hurtMob(o,1,cx,cy,id);}}});}}
     b.x=Math.max(X0,Math.min(X1,b.x));b.y=Math.max(Y0,Math.min(Y1,b.y));v.tx=v.x=b.x;v.ty=v.y=b.y;v.dance=4;v.sk={h:room,f:b.face,t:b.st};v.pose=b.st===1?armsFor(b.face,bladeAng({s:"swing",at:b.at,f:b.face},now)):[0.25,-0.35,0,0];v.fd=null;});}
-  function wire(){return{h:room,f:face,t:st==="swing"&&cmb===2?8:st==="swing"&&cmb===3?9:(CODE[st]||0)};}   /* 8: the combo's back swing */
+  function wire(){return{h:room,hp:hearts,f:face,t:st==="swing"&&cmb===2?8:st==="swing"&&cmb===3?9:(CODE[st]||0)};}   /* 8: the combo's back swing */
   /* the blade's angle on screen for a blade state: sweeping 140° across the facing, pointing ahead while charging, round and round in a spin */
   /* which way a swing sweeps: from high to low. Side on and at the diagonals that means starting at the top (facing right:
      clockwise on screen, facing left: anticlockwise); facing us or away it starts from the sword hand's side */
@@ -5937,8 +5943,8 @@ var DUNGEON=(function(){
      other way, 3 a big lunging sweep right round (longer, more reach). a1: where the blade starts, span: how far it sweeps
      (the sign is the way round), dur, rf: reach, fl: how flat the crescent sits on the floor */
   function form(b){var c=b.cmb||1,sg=swDir(b.f),a0=angOf(b.f);
-    if(c===2)return{a1:a0-sg*0.45,span:sg*2.0,dur:SWING*1.1,rf:1.1,fl:0.5};   /* a flat, low cut across */
-    if(c===3)return{a1:a0-sg*2.0,span:sg*3.6,dur:SWING*1.6,rf:1.3,fl:0.62};   /* the big one, right over and round */
+    if(c===2)return{a1:a0+sg*1.0,span:-sg*2.4,dur:SWING*1.1,rf:1.1,fl:0.6};   /* a rising cut: up from where the chop ended, finishing held high */
+    if(c===3)return{a1:a0-sg*1.4,span:sg*3.4,dur:SWING*1.6,rf:1.3,fl:0.62};   /* the big one: down and round from that high hold */
     return{a1:a0-sg*1.3,span:sg*2.3,dur:SWING,rf:1,fl:0.8};}   /* a steep chop */
   /* every swing is one cut in one direction; afterwards the blade stays where the cut ended (the follow-through) until the stance ends */
   function endAng(b){var F=form(b);return F.a1+F.span;}
@@ -5991,7 +5997,7 @@ var DUNGEON=(function(){
   function bladeOf(id,v,now){if(id===myId)return{s:st,at:stAt,f:face,hold:holding,rev:st==="swing"&&rev,cmb:cmb};var t=id.indexOf("bot")===0&&botS[id]?botS[id].st:(v.sk?v.sk.t|0:0),o=oth[id]||(oth[id]={t:-1,at:0});if(t!==o.t){o.t=t;o.at=now;}var names=["idle","swing","charge","spin","hurt","down","block","roll","swing","swing"];return{s:names[t]||"idle",at:o.at,f:faceOf(id,v),rev:t===8,cmb:t===8?2:t===9?3:1};}
   /* the dungeon: stone floor, the walls, torches that flare on the beat, the door; slides sideways between rooms */
   function under(g){
-    if(!dunOn())return;var now=performance.now(),s=sc(),y0=FLOOR*H,sk=scrollAt?Math.min(1,(now-scrollAt)/650):0,off=-sk*W,pl=Math.pow(1-Math.max(0,BEAT.phase(now)||0),2);
+    if(!dunOn())return;var now=performance.now(),s=sc(),y0=FLOOR*H,sk=0,off=0,pl=Math.pow(1-Math.max(0,BEAT.phase(now)||0),2);
     g.save();g.fillStyle="#0b0814";g.fillRect(0,y0,W,H-y0);
     for(var pass=0;pass<(sk?2:1);pass++){var ox=off+pass*W,tile=s*16;
       g.fillStyle="#2a2438";g.fillRect(ox,y0,W,H-y0);
@@ -6060,18 +6066,28 @@ var DUNGEON=(function(){
     g.fillStyle="#ff2a3a";g.fillRect(Math.round(x-s*1.6*big),Math.round(y-s*4.6*big),s,s);g.fillRect(Math.round(x+s*0.6*big),Math.round(y-s*4.6*big),s,s);g.fillRect(Math.round(x-s*0.6*big),Math.round(y-s*5.4*big),s,s);
     if(o.big&&!fl){g.fillStyle="#ff8a1f";g.fillRect(Math.round(x-s),Math.round(y),s*2,s*2);}
     g.restore();}
+  /* a little pixel heart: full (red) or empty (an outline) */
+  function heart(g,x,y,s,full){var P=Math.max(1,Math.round(s*0.8)),G=[".##.##.","#######","#######",".#####.","..###..","...#..."],ox=Math.round(x-3.5*P),oy=Math.round(y-3*P);
+    for(var j=0;j<G.length;j++)for(var i=0;i<7;i++)if(G[j][i]==="#"){var edge=j===0||i===0||i===6||!G[j+1]||G[j+1][i]!=="#"||G[j][i-1]!=="#"||G[j][i+1]!=="#"||G[j-1][i]!=="#";g.fillStyle=full?(edge?"#5a0f1a":"#ff3b55"):(edge?"#8a7a90":"rgba(0,0,0,.35)");g.fillRect(ox+i*P,oy+j*P,P,P);}
+    if(full){g.fillStyle="#ffc0c8";g.fillRect(ox+P*2,oy+P,P,P);}}
   function draw(g){
     if(!dunOn())return;var now=performance.now(),s=sc();
     if(!scrollAt)mobs.slice().sort(function(a,b){return a.y-b.y;}).forEach(function(o){spider(g,o,now);});
     sparkles(g);clangs=clangs.filter(function(c){return now-c.t<300;});clangs.forEach(function(c){var a=(now-c.t)/300;g.fillStyle=c.crit?"rgba(255,90,209,"+(1-a).toFixed(2)+")":"rgba(255,240,180,"+(1-a).toFixed(2)+")";var n=c.crit?10:6;for(var q=0;q<n;q++){var an=q/n*Math.PI*2,rr=s*(3+a*(c.crit?14:8));g.fillRect(Math.round(c.x+Math.cos(an)*rr)-s/2,Math.round(c.y-s*10+Math.sin(an)*rr)-s/2,c.crit?s*2:s,c.crit?s*2:s);}});   /* sparks: off a shield, or a CRIT burst */
     if(on){var m=me();if(m&&now<invTo&&Math.floor(now/90)%2){g.fillStyle="rgba(255,255,255,.25)";ART.PX.oval(g,m.x*W,m.y*H-s*10,s*7,s*11,0);}}
-    if(on&&st==="down"){g.font="900 "+Math.max(16,s*7)+"px 'Silkscreen',ui-monospace,monospace";g.textAlign="center";g.fillStyle="#ff8a8a";g.fillText("DOWN… "+Math.ceil((downTo-now)/1000),W/2,H*0.46);}
+    /* hearts over each dancer's head (bots don't get hurt, so none for them); a downed dancer shows HELP!, and you see a ring fill as a friend picks you up */
+    Object.keys(viewers).forEach(function(id){var v=viewers[id];if(!v||v===PH||v.dance!==4)return;var hp=id===myId?hearts:(v.sk&&v.sk.hp!==undefined?v.sk.hp:null);if(hp===null)return;var hx=v.x*W,hy=v.y*H-s*31,dn=bladeOf(id,v,now).s==="down";
+      if(dn){hy+=s*9;g.font="900 "+Math.max(10,s*4.5)+"px 'Silkscreen',ui-monospace,monospace";g.textAlign="center";g.lineWidth=3;g.strokeStyle="rgba(0,0,0,.85)";g.fillStyle=Math.floor(now/400)%2?"#ff8a8a":"#ffd0d0";g.strokeText("HELP!",hx,hy-s*3);g.fillText("HELP!",hx,hy-s*3);
+        if(id===myId&&reviveT>0){g.strokeStyle="#9cff4a";g.lineWidth=Math.max(2,s);g.beginPath();g.arc(hx,v.y*H-s*8,s*12,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.min(1,reviveT/1000));g.stroke();}return;}
+      for(var hi=0;hi<3;hi++)heart(g,hx+(hi-1)*s*5,hy,s,hi<hp);});
+    if(on&&st==="down"){var solo=!Object.keys(viewers).some(function(id){var v=viewers[id];return id!==myId&&v&&v!==PH&&v.dance===4&&bladeOf(id,v,now).s!=="down";});g.font="900 "+Math.max(14,s*6)+"px 'Silkscreen',ui-monospace,monospace";g.textAlign="center";g.lineWidth=4;g.strokeStyle="rgba(0,0,0,.85)";g.fillStyle="#ff8a8a";var dt2=solo?"DOWN, back up in "+Math.max(1,Math.ceil((downTo-now)/1000)):"DOWN, wait for a friend";g.strokeText(dt2,W/2,H*0.46);g.fillText(dt2,W/2,H*0.46);}
+    if(scrollAt){var fk=Math.min(1,(now-scrollAt)/650);g.fillStyle="rgba(11,8,20,"+Math.sin(fk*Math.PI).toFixed(3)+")";g.fillRect(0,FLOOR*H,W,H-FLOOR*H);}
     pops=pops.filter(function(p){return now-p.t<1500;});pops.forEach(function(p,i){var a=1-Math.max(0,(now-p.t-700)/800),x=p.x!==undefined?p.x*W:W/2,y=p.y!==undefined?p.y*H-s*14:H*0.45+i*26;y-=(now-p.t)/40;
       g.save();g.globalAlpha=Math.max(0,a);g.font="900 "+(p.big?Math.max(16,s*7):Math.max(12,s*5))+"px 'Silkscreen',ui-monospace,monospace";g.textAlign="center";g.lineWidth=3;g.strokeStyle="rgba(0,0,0,.85)";g.strokeText(p.txt,x,y);g.fillStyle=p.col;g.fillText(p.txt,x,y);g.restore();});
   }
   window.ukDungeon=function(){var m=me();return{on:on,st:st,cmb:cmb,rev:rev,face:face,room:room,hearts:hearts,score:score,kills:kills,door:doorOpen,mobs:mobs.filter(function(o){return !o.dead;}).map(function(o){return[+o.x.toFixed(3),+o.y.toFixed(3),o.hp];}),me:m?[+m.x.toFixed(3),+m.y.toFixed(3)]:null};};
-  window.ukDungeonForce=function(o){if(o.mobs)mobs=o.mobs.map(function(q){return{x:q[0],y:q[1],hp:q[2]||2,hopAt:0,fx:q[0],fy:q[1],tx:q[0],ty:q[1],flash:0,kb:null,dead:0,leg:0,big:0};});if(o.face!==undefined)face=o.face;if(o.me)setMe(o.me[0],o.me[1]);if(o.inv!==undefined)invTo=performance.now()+o.inv;if(o.hearts!==undefined){hearts=o.hearts;if(st==="down")set("idle");hud();}};
-  return{fin:fin,dodge:dodge,guard:guard,guardUp:guardUp,aim:aim,aimEnd:aimEnd,swordOf:swordOf,shieldOf:shieldOf,lungeOf:lungeOf,leanOf:leanOf,maxY:function(){return Y1;},rollOf:rollOf,rollDir:rollDir,blockDown:blockDown,blockUp:blockUp,roll:roll,start:start,stop:stop,tick:tick,btnDown:down0,btnUp:up0,under:under,draw:draw,wire:wire,looks:looks,facing:facing,dunOn:dunOn,reset:function(){},get on(){return on;},get st(){return st;}};
+  window.ukDungeonForce=function(o){if(o.hearts!==undefined){hearts=o.hearts;hud();}if(o.down){hearts=0;set("down");downTo=performance.now()+4000;reviveT=0;}if(o.mobs)mobs=o.mobs.map(function(q){return{x:q[0],y:q[1],hp:q[2]||2,hopAt:0,fx:q[0],fy:q[1],tx:q[0],ty:q[1],flash:0,kb:null,dead:0,leg:0,big:0};});if(o.face!==undefined)face=o.face;if(o.me)setMe(o.me[0],o.me[1]);if(o.inv!==undefined)invTo=performance.now()+o.inv;if(o.hearts!==undefined){hearts=o.hearts;if(st==="down")set("idle");hud();}};
+  return{downOf:function(id,v){return bladeOf(id,v,performance.now()).s==="down";},fin:fin,dodge:dodge,guard:guard,guardUp:guardUp,aim:aim,aimEnd:aimEnd,swordOf:swordOf,shieldOf:shieldOf,lungeOf:lungeOf,leanOf:leanOf,maxY:function(){return Y1;},rollOf:rollOf,rollDir:rollDir,blockDown:blockDown,blockUp:blockUp,roll:roll,start:start,stop:stop,tick:tick,btnDown:down0,btnUp:up0,under:under,draw:draw,wire:wire,looks:looks,facing:facing,dunOn:dunOn,reset:function(){},get on(){return on;},get st(){return st;}};
 })();
 /* ============================================================
    SWEEP (supermarket sweep): the dance floor turns into a supermarket, seen from above. Everyone starts at the front
@@ -10797,7 +10813,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.242",SERVER_VERSION="";
+var PAGE_VERSION="1.82.243",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -12068,7 +12084,8 @@ function renderLoop(){
         var ti9=me9?GAME.turnI:(cfd.ti!==undefined?cfd.ti:-999),add9=ti9!==-999?ti9:(cfd.b?2*[0,2,1,3][cfd.b]:0),S8F=[0,4,1,5,2,6,3,7];   /* mid-turn: how far round the sweep is; otherwise where the arrows left you */
         AVDIR=S8F[(((S8F.indexOf(base9)+add9)%8)+8)%8];}
       if(cdn===4&&cfd&&cfd.s===9&&cfd.m===1&&!cfd.b&&!(rpo&&rpo.dir!==undefined)&&!(ids[i]===myId&&GAME.spinDir>=0)&&!fdSpinDirOn(cfd,ids[i]===myId))AVDIR=0;   /* the T-step faces the crowd while it travels sideways (it never turns to walk) */
-      if(v!==PH&&v.dance===4&&DUNGEON.dunOn()){var dlo=DUNGEON.lungeOf(ids[i],v);vx+=dlo[0];dyy+=dlo[1];var drl=DUNGEON.rollOf(ids[i],v);if(drl!==null){AVO=AVO||{};AVO.sk={lift:-Math.sin(drl*Math.PI)*3*sc2,rot:drl*Math.PI*2*(DUNGEON.rollDir(ids[i],v)),ns:true};}
+      if(v!==PH&&v.dance===4&&DUNGEON.dunOn()&&DUNGEON.downOf(ids[i],v)){AVO=AVO||{};AVO.r=Object.assign({},AVO.r||{},{legL:-1.3,legR:-1.05,lgL:4.4,lgR:4.4,armL:0.6,armR:-0.4,still:1});dyy+=5*sc2;}   /* down: sat slumped on the floor */
+      else if(v!==PH&&v.dance===4&&DUNGEON.dunOn()){var dlo=DUNGEON.lungeOf(ids[i],v);vx+=dlo[0];dyy+=dlo[1];var drl=DUNGEON.rollOf(ids[i],v);if(drl!==null){AVO=AVO||{};AVO.sk={lift:-Math.sin(drl*Math.PI)*3*sc2,rot:drl*Math.PI*2*(DUNGEON.rollDir(ids[i],v)),ns:true};}
         else{var dln=DUNGEON.leanOf(ids[i],v);if(dln&&(dln.rot||dln.dip)){var lsn=Math.sin(dln.rot||0);AVO=AVO||{};AVO.sk={lift:dln.dip*sc2-9.6*Math.abs(lsn)*sc2,rot:dln.rot||0.0001,lean:1};vx+=lsn*12.5*sc2;}   /* tipped on the feet: the tilt turns round the body, so it is moved back so the feet stay exactly where they were */}}   /* the dungeon: a lunge leans the body out over the feet (you stay where you stand); a roll tumbles you over */
       var swpA=v!==PH&&cdn===4&&SWEEP.sweepOn();if(swpA){var srg=SWEEP.rig(ids[i],v);if(srg){AVO=AVO||{};AVO.r=Object.assign({},AVO.r||{},srg);}}   /* the supermarket: life size against the store, in a long-sleeved sweatshirt */
       drawAvatar(vx,dyy,v.color,v.name,swpA?SWEEP.avS():sc2,false,false,skl?null:walking,cdn,v.seed,ids[i]===myId,cp,now-(v.hitT||0),swpA?SWEEP.look(v.look||lookOf(null,v.color,v.name)):v.look,cfd);
@@ -12129,8 +12146,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.242"></script>
-<script src="keyquest.js?v=1.82.242"></script>
+<script src="lab.js?v=1.82.243"></script>
+<script src="keyquest.js?v=1.82.243"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>
