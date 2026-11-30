@@ -1688,6 +1688,14 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.239: Dungeon guard pose, bigger room, lower sticks
+
+- Hold the sword stick DOWN, or the shield button. The shield lifts up in front of the chest and chin, held square to the way you face, and you sink into a low braced crouch.
+  - From behind, the shield shows up and off to the side.
+  - Bites from the front still glance off.
+- On a phone held upright, the dungeon now takes over most of the stage. Its wall starts just under the scoreboard, so the room is much taller with more space to fight. Spiders and the door use the bigger room.
+- The two sticks (and the shield and roll buttons between them) sit lower, close to the bottom of the screen.
+
 ## v1.82.238: Dungeon: no accidental spins
 
 - Swipe the sword stick up over and over, including swipes that start low on the stick. You should only get slashes, never a spin.
