@@ -28,15 +28,15 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.237"></script>
-<script src="tune.js?v=1.82.237"></script>
-<script src="gfx.js?v=1.82.237"></script>
-<script src="art.js?v=1.82.237"></script>
-<script src="qr.js?v=1.82.237"></script>
-<script src="voice.js?v=1.82.237"></script>
-<script src="instruments.js?v=1.82.237"></script>
-<script src="kart.js?v=1.82.237"></script>
-<script src="explain.js?v=1.82.237"></script>
+<script src="px8.js?v=1.82.238"></script>
+<script src="tune.js?v=1.82.238"></script>
+<script src="gfx.js?v=1.82.238"></script>
+<script src="art.js?v=1.82.238"></script>
+<script src="qr.js?v=1.82.238"></script>
+<script src="voice.js?v=1.82.238"></script>
+<script src="instruments.js?v=1.82.238"></script>
+<script src="kart.js?v=1.82.238"></script>
+<script src="explain.js?v=1.82.238"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -3123,15 +3123,17 @@ Array.prototype.forEach.call(document.querySelectorAll("#keepyUI .kpX"),function
 (function(){var b=document.getElementById("swpGrab");b.addEventListener("pointerdown",function(e){e.preventDefault();e.stopPropagation();try{b.setPointerCapture(e.pointerId);}catch(x){}SWEEP.grabDown();});
   ["pointerup","pointercancel","lostpointercapture"].forEach(function(ev){b.addEventListener(ev,function(){SWEEP.grabUp();});});b.addEventListener("contextmenu",function(e){e.preventDefault();});
   var c=document.getElementById("swpCartBtn");c.addEventListener("pointerdown",function(e){e.preventDefault();e.stopPropagation();SWEEP.cartBtn();});c.addEventListener("contextmenu",function(e){e.preventDefault();});})();
-(function(){var st=document.getElementById("dgStick"),kn=st.querySelector(".joy-knob"),pid=null,sdir=null,R=38;
+(function(){var st=document.getElementById("dgStick"),kn=st.querySelector(".joy-knob"),pid=null,sdir=null,R=38,o0=null,gT=null;
   /* the sword stick: push UP to slash the way you face (the move stick turns you); keep it up to charge, let go for the spin */
-  function mv(e){var b=st.getBoundingClientRect(),dx=e.clientX-(b.left+b.width/2),dy=e.clientY-(b.top+b.height/2),d=Math.hypot(dx,dy),k=d>R?R/d:1;kn.style.transform="translate("+Math.round(dx*k)+"px,"+Math.round(dy*k)+"px)";
-    var dir=d<R*0.45?null:Math.abs(dy)>=Math.abs(dx)?(dy<0?"u":"d"):(dx<0?"l":"r");if(dir===sdir)return;if(sdir==="u")DUNGEON.btnUp();sdir=dir;sym(dir);
-    if(dir==="u")DUNGEON.btnDown();else if(dir==="l")DUNGEON.dodge(-1);else if(dir==="r")DUNGEON.dodge(1);else if(dir==="d")DUNGEON.guard();}
+  /* the direction is read from where your thumb first landed (a swipe up that starts low on the stick is still UP), and DOWN only
+     guards once it's been held there a moment, so a swipe can't catch it on the way through */
+  function mv(e){var b=st.getBoundingClientRect(),dx=e.clientX-o0[0],dy=e.clientY-o0[1],d=Math.hypot(dx,dy),k=d>R?R/d:1;kn.style.transform="translate("+Math.round(dx*k)+"px,"+Math.round(dy*k)+"px)";
+    var dir=d<R*0.45?null:Math.abs(dy)>=Math.abs(dx)?(dy<0?"u":"d"):(dx<0?"l":"r");if(dir===sdir)return;if(sdir==="u")DUNGEON.btnUp();if(gT){clearTimeout(gT);gT=null;}sdir=dir;sym(dir);
+    if(dir==="u")DUNGEON.btnDown();else if(dir==="l")DUNGEON.dodge(-1);else if(dir==="r")DUNGEON.dodge(1);else if(dir==="d")gT=setTimeout(function(){gT=null;if(sdir==="d")DUNGEON.guard();},160);}
   /* up: slash (the combo); left / right: a quick slash and a side-step that way; down: guard and charge (2 s, or push up to let go). The way you face comes from the move stick */
   function sym(dd){["u","l","r","d"].forEach(function(k){var e=st.querySelector(".dgs-"+k);if(e)e.classList.toggle("on",dd===k);});}
-  function up(){if(pid===null)return;pid=null;st.classList.remove("held");kn.style.transform="";if(sdir==="u")DUNGEON.btnUp();sdir=null;sym(null);}
-  st.addEventListener("pointerdown",function(e){e.preventDefault();e.stopPropagation();if(pid!==null)return;pid=e.pointerId;sdir=null;try{st.setPointerCapture(pid);}catch(x){}st.classList.add("held");mv(e);});
+  function up(){if(pid===null)return;pid=null;st.classList.remove("held");kn.style.transform="";if(sdir==="u")DUNGEON.btnUp();if(gT){clearTimeout(gT);gT=null;}sdir=null;sym(null);}
+  st.addEventListener("pointerdown",function(e){e.preventDefault();e.stopPropagation();if(pid!==null)return;pid=e.pointerId;sdir=null;var b0=st.getBoundingClientRect(),cx0=b0.left+b0.width/2,cy0=b0.top+b0.height/2,ox=e.clientX-cx0,oy=e.clientY-cy0,od=Math.hypot(ox,oy),ok=od>R*0.6?R*0.6/od:1;o0=[cx0+ox*ok,cy0+oy*ok];try{st.setPointerCapture(pid);}catch(x){}st.classList.add("held");mv(e);});   /* the origin: where the thumb landed (pulled in a little toward the middle) */
   st.addEventListener("pointermove",function(e){if(e.pointerId!==pid)return;e.preventDefault();mv(e);});
   ["pointerup","pointercancel","lostpointercapture"].forEach(function(ev){st.addEventListener(ev,function(e){if(e.pointerId===pid)up();});});st.addEventListener("contextmenu",function(e){e.preventDefault();});
   var sh=document.getElementById("dgSh"),ro=document.getElementById("dgRo");
@@ -5813,7 +5815,7 @@ var AVSWORD=null,AVSHIELD=false;   /* the sword the avatar being drawn holds (th
 var DUNGEON=(function(){
   var X0=0.08,X1=0.92,Y0=0.5,Y1=0.94,FLOOR=0.38;   /* the room (fractions of the screen) and where the dungeon starts below the stage */
   var DV=[[0,1],[1,0],[0,-1],[-1,0],[0.707,0.707],[0.707,-0.707],[-0.707,-0.707],[-0.707,0.707]];   /* facing index -> direction */
-  var SWING=200,CHARGE=650,SPIN=380,HURT=1200,ROLL=330,ROLLCD=650,BLOCKARC=1.25;
+  var SWING=200,CHARGE=1000,pressAt=0,SPIN=380,HURT=1200,ROLL=330,ROLLCD=650,BLOCKARC=1.25;
   var on=false,room=1,mobs=[],st="idle",stAt=0,face=0,holding=false,hearts=3,downTo=0,invTo=0,score=0,pops=[],lastPh=0,lastT=0,clearAt=0,scrollAt=0,botS={},oth={},kills=0,hitSet=null,doorOpen=false,beatN=0,fallbackAt=0;
   var CODE={idle:0,swing:1,charge:2,spin:3,hurt:4,down:5,block:6,roll:7,stance:0,guard:6},cmb=0,rev=false,queued=false,COMBO=420,GUARD=2000,dodgeV=null,dodgeTo=0,DODGE=230,LUNGE=[0,8,10,18],LS={},pin=null,pinTo=0,rollAt=0,rollV=[0,0],blocking=false,clangs=[],crit=false;
   function $(id){return document.getElementById(id);}
@@ -5845,7 +5847,7 @@ var DUNGEON=(function(){
   /* the sword stick down: the guard. Shield up (bites from the front glance off) while the blade charges; after 2 s it lets go
      by itself in a spin, or sooner if you push the stick up */
   function guard(){if(!on||st==="down"||st==="roll"||st==="guard")return;holding=false;set("guard");}
-  function down0(){if(!on||st==="down"||st==="roll")return;var now0=performance.now();if(st==="guard"){hitSet=[];crit=onBeat(now0);set("spin");return;}holding=true;var now=now0;
+  function down0(){if(!on||st==="down"||st==="roll")return;var now0=performance.now();if(st==="guard"){hitSet=[];crit=onBeat(now0);set("spin");return;}holding=true;pressAt=now0;var now=now0;
     if(st==="idle"||st==="hurt"){cmb=1;swingGo();}else if(st==="stance"&&cmb<3){cmb++;swingGo();}else if(st==="swing"&&cmb<3&&now-stAt>swDur()*0.45)queued=true;}
   function up0(){holding=false;var now=performance.now();if(st==="charge"){if(now-stAt>=CHARGE){hitSet=[];crit=onBeat(now);set("spin");}else set("idle");}var b=$("dgBtn");if(b)b.classList.remove("held");}
   function angOf(f){return Math.atan2(DV[f][1],DV[f][0]);}
@@ -5875,7 +5877,7 @@ var DUNGEON=(function(){
     if(st==="guard"&&now-stAt>=GUARD){hitSet=[];crit=onBeat(now);set("spin");}
     if(st==="swing"&&!dodgeV&&now-stAt<swDur()*0.6&&pin&&!scrollAt){var lg=sc()*LUNGE[cmb||1]*dt/(swDur()*0.6/1000);pin=[Math.max(X0,Math.min(X1,pin[0]+DV[face][0]*lg/W)),Math.max(Y0,Math.min(Y1,pin[1]+DV[face][1]*lg/H))];}   /* the step in */
     if(st==="swing"&&now-stAt>=swDur()){if(queued&&cmb<3){queued=false;cmb++;swingGo();}else if(cmb>=3){var c3=pin;set("idle");pin=c3;pinTo=now+240;}else set("stance");}
-    else if(st==="stance"){if(holding&&now-stAt>=150)set("charge");else if(now-stAt>=COMBO)set("idle");}   /* keep holding: charge a spin */
+    else if(st==="stance"){if(holding&&now-pressAt>=350){set("charge");stAt=pressAt;}else if(now-stAt>=COMBO)set("idle");}   /* keep holding: charge a spin */
     else if(st==="spin"&&now-stAt>=SPIN)set("idle");
     else if(st==="hurt"&&now-stAt>=300)set(blocking?"block":"idle");
     else if(st==="roll"){if(now-stAt>=ROLL)set(blocking?"block":"idle");else if(!scrollAt){var rs=sc()*46*dt/(ROLL/1000),m3=me();setMe(Math.max(X0,Math.min(X1,m3.x+rollV[0]*rs/W)),Math.max(Y0,Math.min(Y1,m3.y+rollV[1]*rs/H)));}}
@@ -10783,7 +10785,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.237",SERVER_VERSION="";
+var PAGE_VERSION="1.82.238",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -12115,8 +12117,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.237"></script>
-<script src="keyquest.js?v=1.82.237"></script>
+<script src="lab.js?v=1.82.238"></script>
+<script src="keyquest.js?v=1.82.238"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>
