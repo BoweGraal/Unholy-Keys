@@ -1688,6 +1688,23 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.246: New DDR-style chart builder (step dance and the 4-key Note highway)
+
+- **The new builder (chart2.js):** each song's analysis now carries a 16th-note drum grid of kick, snare/clap, hats and the full mix. Charts are written from that grid, so every note sits on the beat grid.
+  - **Easy:** the beat, every other beat in the calm parts and on fast songs. Holds, no jumps.
+  - **Normal:** every beat, plus a lone 8th where the drums hit one (beat, 8th, beat at most). The odd jump on a big downbeat.
+  - **Hard:** 8ths following the drums, in runs of 3, 5 or 7 that always end on a beat. Jumps on strong accents.
+  - **Expert:** 8th streams through the big parts with a breath every 4 bars, 16th gallops and bursts where the kick and snare play them (not on fast songs), and more jumps.
+- **Arrows come from a foot model:** the feet alternate, the left foot plays left/down/up and the right foot right/down/up, so you face the screen. There are no doublesteps or jacks, and crossovers appear only on Expert, where they resolve straight back. Each bar picks a pattern (sides, staircase, zig-zag, candle), seeded by the part of the song, so a chorus that comes back gets the same steps.
+- **Practice → 📋 Chart:** picks up the selected song, shows each level's DDR Groove Radar (stream, voltage, air, freeze, chaos), and gives the whole chart (all four levels) as a StepMania .sm file. Copy .sm puts it on the clipboard; Share sends it.
+- **Measured:**
+  - Dip (100 BPM): Easy 66, Normal 133, Hard 158, Expert 192 notes a minute.
+  - Queue Lights (109): 82, 133, 155, 200 notes a minute, and every note is on the grid (it was 53% off before).
+- **Not covered:**
+  - Songs analysed before this version and saved YouTube analyses don't have the drum grid, so they keep the old charts.
+  - Add `?chart=1` to the URL to force the old builder for comparison.
+  - The 7-key highway and Target dance are unchanged.
+
 ## v1.82.245: Beats lock onto a steady kick
 
 - Play Note highway (either one) on **Dip** in practice. The notes now land on the steady kick: 100 BPM, one every 0.6 s, and they stay locked for the whole song.

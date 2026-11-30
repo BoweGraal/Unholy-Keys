@@ -157,7 +157,7 @@ var CHART2=(function(){
     lines.push("#TITLE:"+(title||"Unholy Keys song")+";","#ARTIST:;","#CREDIT:Unholy Keys auto-chart (chart2);","#OFFSET:"+(-(b0/1000)).toFixed(3)+";","#BPMS:0.000="+bpm.toFixed(3)+";","#STOPS:;");
     for(var d=0;d<4;d++){var c=build(raw,d);if(!c)continue;var R=radar(c),rows={},maxB=0;
       c.steps.forEach(function(x){var beat=(x[0]-b0)/per,q=Math.round(beat*48);rows[q]=rows[q]||[0,0,0,0];for(var l=0;l<4;l++)if(x[1]&(1<<l))rows[q][l]=x.length>2&&x[2]?2:1;
-        if(x.length>2&&x[2]){var e=Math.round((beat+x[2]/per)*48);rows[e]=rows[e]||[0,0,0,0];for(var l2=0;l2<4;l2++)if(x[1]&(1<<l2))rows[e][l2]=3;if(e>maxB)maxB=e;}if(q>maxB)maxB=q;});
+        if(x.length>2&&x[2]){var e=Math.round((beat+Math.max(0.25,Math.round(x[2]/per*4)/4))*48);rows[e]=rows[e]||[0,0,0,0];for(var l2=0;l2<4;l2++)if(x[1]&(1<<l2))rows[e][l2]=3;if(e>maxB)maxB=e;}if(q>maxB)maxB=q;});
       var meas=[],nm=Math.ceil((maxB+1)/192);
       for(var M=0;M<nm;M++){var rs=[];for(var q2=0;q2<192;q2++){var rw=rows[M*192+q2];rs.push(rw?rw.join(""):"0000");}
         /* shrink each measure to the coarsest grid that holds its notes (4, 8, 12, 16, 24, 48 or 192 rows) */
