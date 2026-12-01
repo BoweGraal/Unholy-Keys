@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.281 — Push the amp on PC: hold to attack, Q / E / R
+- Hold left click (or Space) to keep attacking: every class auto-attacks while held. Keytar charges while held and fires when you let go.
+- Q = spell 1, E = spell 2, R = ultimate (right click still works for the ultimate too). Keyboard spells fire straight at the mouse, no queueing.
+- On PC the buttons show yellow key badges (LMB, Q, E, R), and the hint line under the game names your class's moves: "hold left click: STICKS · Q: FILL · E: KICK · R: SOLO (ultimate)".
+- Check: on a computer, hold left click on the arena and you keep attacking; tap Q, E, R.
+
 ## v1.82.280 — Push the amp: hold a move to see what it does
 - Hold your finger on any move button (the attack stick, both spells, the super) for a second and an explainer pops up above it: the move's name, what it does, whether it queues on the stick, and its cooldown / super charge. Let go and it disappears.
 - Dragging the attack stick doesn't trigger it (only holding still).
