@@ -1688,6 +1688,53 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.276 — Push the amp: 7 new classes (server change)
+All 10 classes are in the picker now. Aimed skills marked "queue" are tap, aim with the right stick, let go. Everything else is instant.
+- **Drummer** (Damage, 300): boomerang drumsticks (hit going out and coming back) · FILL roll + cymbal crash stun · KICK queue: cone blast-back · DRUM SOLO: rings of sticks every beat for 4 s.
+- **Blade dancer** (Damage, 280): fast 3-hit dagger combo · SPIN dash that cuts · VANISH 3 s invisible to enemies, next hit double · LAST WALTZ: aim at an enemy, 3 big hits and land behind them.
+- **DJ** (Control, 300): records that bounce off walls twice · DECK queue: turntable zone that slows and hurts · SCRATCH: rewind 2 s (place + health) · BASS DROP: 1.5 s build ring, then a big blast.
+- **Keytar** (Sniper, 240): hold the stick to charge, let go to fire (ring shows charge, 1 shot a second) · ARP: 3 quick shots · PAD: a wall that stops enemy shots · GLISSANDO: beam across the map through walls.
+- **Singer** (Frontman, 380): shout cone that pushes back · MIC queue: lasso pulls the first enemy to you · HYPE: team nearby takes a third less damage · ENCORE: knocked-out teammates come back next to you.
+- **Roadie** (Builder, 360): wrench · SPEAKER turret shoots for 12 s · TRAP: hidden cable coil, trips + stuns (2 max) · STAGE DIVE: leap, slam, barricade.
+- **Conductor** (Support, 300): baton heals the teammate you point at, zaps an enemy otherwise · SHIFT queue: slow zone · CUE: a teammate does double damage 4 s · FERMATA: freeze enemies near you 2 s.
+- Bots fill by role now: a healer (Bard/Conductor/Singer) and a tank (Bassist/Roadie) per 4 players, the rest damage, mixed up.
+- The picker is a grid of cards.
+- Numbers were tuned with a 12-game bot sim. Keytar and Drummer were cut down, Blade dancer and Singer were buffed. All rough; easy to reshape or cut.
+- Check: try each class in practice; queue skills (KICK, DECK, MIC, SHIFT) light up the stick.
+
+## v1.82.275 — Push the amp: CAB charge, SLIDE instant again (server change)
+- Shredder SLIDE is an instant press again: slides the way you're aiming/facing.
+- Bassist CAB is now a charge: tap CAB (it queues on the right stick), aim, let go. He barrels 5 tiles behind his raised cab.
+  - Anyone in the way takes 30 and gets shoved on.
+  - If there's a wall right behind them they're SLAMMED into it: 70 damage and stunned for 1.6 s.
+- Bassist bots charge too. The old hold-to-wall is gone from the Bassist's buttons.
+- Desktop: E charges at the mouse.
+- Check: as the Bassist, catch a bot with its back to a wall and charge into it. You should see "SLAMMED!" and stun stars.
+
+## v1.82.274 — Push the amp: skills queue onto the right stick, slower supers (server change)
+- Aimed skills are now tap-to-queue: tap the skill button and it flashes, and the right stick shows a coloured "SKILL READY" chip. The stick then does the skill the way you aim instead of attacking.
+  - Bassist: CAB (hold the stick = wall up and aimed, let go = slam), SUB (aim, let go to throw).
+  - Shredder: SLIDE (aim, let go to slide that way), BEAM (hold the stick to beam and aim, let go to stop). BEAM is a normal button again (no second stick).
+  - Tap the flashing button again to cancel. Getting knocked out clears it.
+  - Instant skills stay instant: Bard HEAL switch, TEMPO, and all supers.
+- Supers charge half as fast (damage, healing and the passive trickle all count half).
+- Keyboard keys still fire skills straight away, aimed with the mouse.
+- Check: on a phone, tap SLIDE, drag the stick, let go, and you slide that way. Tap BEAM, hold the stick, sweep it around.
+
+## v1.82.273 — Push the amp: bots fill what the team needs (server change)
+- Bots no longer all end up as the Bassist. Each team gets a healer (Bard) and a tank (Bassist), 1 of each per 4 players, and the rest are Shredders. Your own pick counts.
+- If you switch class and leave a gap (say you go Bard), a bot on your team swaps to cover it the next time it's knocked out.
+- Works in practice (local bots) and on the server.
+- Check: start Push the amp with 8 bots, and each team should show a Bard, a Bassist and Shredders.
+
+## v1.82.272 — Push the amp: health bars you can actually read
+- Bars over heads are bigger and drawn on top of everything, so swings, notes and beams no longer hide them.
+- The fill is coloured by health: green (over 60%), yellow (30–60%), red (under 30%). Under 35% the frame flashes red.
+- A white chunk shows damage just taken, then shrinks away. A notch marks every 100 health.
+- Teammates get a light frame, enemies a dim one.
+- As the Bard: hurt teammates get a green + next to their bar, and a hurt teammate off screen (under 70%) gets a green + marker at the screen edge pointing at them.
+- Check: play the Bard with bots, let teammates take hits, and see you can tell who needs healing at a glance.
+
 ## v1.82.271 — 8-bit sweep part 3: the editor pages
 - Note editor, Flag arena designer, Ski designer, Track builder and Graphics lab now load the same pixel layer as the game (pixel font, square corners, blocky lines and circles), so what you design looks like what plays.
 - Check: open each tool from the host page; drawing, dragging and saving still work.
