@@ -28,16 +28,16 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.277"></script>
-<script src="tune.js?v=1.82.277"></script>
-<script src="gfx.js?v=1.82.277"></script>
-<script src="art.js?v=1.82.277"></script>
-<script src="chart2.js?v=1.82.277"></script>
-<script src="qr.js?v=1.82.277"></script>
-<script src="voice.js?v=1.82.277"></script>
-<script src="instruments.js?v=1.82.277"></script>
-<script src="kart.js?v=1.82.277"></script>
-<script src="explain.js?v=1.82.277"></script>
+<script src="px8.js?v=1.82.278"></script>
+<script src="tune.js?v=1.82.278"></script>
+<script src="gfx.js?v=1.82.278"></script>
+<script src="art.js?v=1.82.278"></script>
+<script src="chart2.js?v=1.82.278"></script>
+<script src="qr.js?v=1.82.278"></script>
+<script src="voice.js?v=1.82.278"></script>
+<script src="instruments.js?v=1.82.278"></script>
+<script src="kart.js?v=1.82.278"></script>
+<script src="explain.js?v=1.82.278"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8400,15 +8400,15 @@ var PUSHG=(function(){
   var hpLag={};
   function hpCol(fr){return fr>0.6?"#4CE07A":fr>0.3?"#F5C518":"#FF4A4A";}
   function drawHpBar(g,br,V,now,ally){var fr=Math.max(0,Math.min(1,br.hp/br.mx)),lag=hpLag[br.id];if(lag===undefined||lag<fr)lag=fr;else lag=Math.max(fr,lag-0.012);hpLag[br.id]=lag;
-    var hw=Math.round(V.s*1.4),hh=Math.max(8,Math.round(V.s/3.6)),hx=Math.round(br.X-hw/2),hy=Math.round(br.Y-V.s*2.05),fw=Math.max(2,Math.round(hh/3)),healer=ally&&isBard()&&!br.isMe;
-    var low=fr<0.35,flash=low&&Math.floor(now/180)%2;
-    g.fillStyle="#000";g.fillRect(hx-fw-1,hy-fw-1,hw+fw*2+2,hh+fw*2+2);
-    g.fillStyle=flash?"#FF4A4A":ally?"#e8e4ff":"#6a6080";g.fillRect(hx-fw,hy-fw,hw+fw*2,hh+fw*2);   /* light frame on your side, dim on theirs (the ring at their feet shows the team) */
-    g.fillStyle="#120e1e";g.fillRect(hx,hy,hw,hh);
+    var hw=Math.round(V.s*1.1),hh=Math.max(4,Math.round(V.s/7)),hx=Math.round(br.X-hw/2),hy=Math.round(br.Y-V.s*2.05),fw=Math.max(1,Math.round(hh/4)),healer=ally&&!br.isMe&&(P.ROLE[st.cls[myId]]==="heal");
+    var low=fr<0.35,flash=low&&Math.floor(now/180)%2,tcol=br.t===undefined?"#aaa":P.TEAM[br.t];
+    g.globalAlpha=0.9;g.fillStyle=flash?"#ffffff":"#000";g.fillRect(hx-fw,hy-fw,hw+fw*2,hh+fw*2);   /* a thin dark frame; it blinks white when they're low */
+    g.fillStyle="#1a1426";g.fillRect(hx,hy,hw,hh);
     if(lag>fr){g.fillStyle="#fff";g.fillRect(hx+Math.round(hw*fr),hy,Math.round(hw*(lag-fr)),hh);}
-    g.fillStyle=hpCol(fr);g.fillRect(hx,hy,Math.max(fr>0?fw:0,Math.round(hw*fr)),hh);   /* low: the frame flashes red, the fill stays readable */
-    g.fillStyle="rgba(255,255,255,0.35)";g.fillRect(hx,hy,Math.round(hw*fr),Math.max(1,Math.round(hh/4)));   /* a shine line along the top */
-    g.fillStyle="#000";for(var tk=100;tk<br.mx;tk+=100){var tx=hx+Math.round(hw*tk/br.mx);g.fillRect(tx,hy,Math.max(1,Math.round(fw/2)),hh);}   /* a notch every 100 health */
+    g.fillStyle=tcol;g.fillRect(hx,hy,Math.max(fr>0?fw:0,Math.round(hw*fr)),hh);   /* team colour: red attack, blue defend */
+    g.fillStyle="rgba(255,255,255,0.3)";g.fillRect(hx,hy,Math.round(hw*fr),Math.max(1,Math.round(hh/3)));
+    g.fillStyle="rgba(0,0,0,0.6)";for(var tk=100;tk<br.mx;tk+=100){var tx=hx+Math.round(hw*tk/br.mx);g.fillRect(tx,hy,Math.max(1,fw),hh);}
+    g.globalAlpha=1;
     if(healer&&fr<1){var cz=Math.max(2,Math.round(hh/3)),cx=hx-fw-cz*4,cy=hy+Math.round(hh/2),pc=low?(flash?"#fff":"#4CE07A"):"#4CE07A";   /* the healer sees a green cross on anyone who needs it */
       g.fillStyle="#000";g.fillRect(cx-cz*2-1,cy-cz/2-1-cz/2,cz*4+2,cz*2+2);g.fillRect(cx-cz/2-1-cz/2,cy-cz*2-1,cz*2+2,cz*4+2);g.fillStyle=pc;g.fillRect(cx-cz*2,cy-cz/2-cz/2,cz*4,cz*2);g.fillRect(cx-cz/2-cz/2,cy-cz*2,cz*2,cz*4);}}
   function draw(){var show=pushRound()&&on,c=$("pushCv");if(!c)return;c.classList.toggle("on",show);if(!show)return;
@@ -8505,7 +8505,7 @@ var PUSHG=(function(){
     bars.forEach(function(br){drawHpBar(g,br,V,now,br.t===team);});
     g.restore();
     /* healer: hurt teammates off screen get a marker at the edge */
-    if(isBard()&&!dead)bars.forEach(function(br){if(br.isMe||br.t!==team||br.hp>=br.mx*0.7)return;var bx=br.X,by=br.Y-V.s;if(bx>=8&&bx<=Wc-8&&by>=TOP+8&&by<=Hc-BOT-8)return;
+    if(P.ROLE[st.cls[myId]]==="heal"&&!dead)bars.forEach(function(br){if(br.isMe||br.t!==team||br.hp>=br.mx*0.7)return;var bx=br.X,by=br.Y-V.s;if(bx>=8&&bx<=Wc-8&&by>=TOP+8&&by<=Hc-BOT-8)return;
       var cx=Wc/2,cy=TOP+(Hc-TOP-BOT)/2,dx=bx-cx,dy=by-cy,k=Math.min((Wc/2-30)/Math.abs(dx||1e-6),((Hc-TOP-BOT)/2-30)/Math.abs(dy||1e-6)),mx=Math.round(cx+dx*k),my=Math.round(cy+dy*k),fr=br.hp/br.mx,col=hpCol(fr),pl=fr<0.35&&Math.floor(now/200)%2;
       g.fillStyle="#000";g.fillRect(mx-15,my-15,30,30);g.fillStyle=pl?"#fff":col;g.fillRect(mx-13,my-13,26,26);g.fillStyle="#000";g.fillRect(mx-3,my-9,6,18);g.fillRect(mx-9,my-3,18,6);
       var a=Math.atan2(dy,dx);g.fillStyle=col;for(var ai=0;ai<5;ai++){var ar=17+ai*2,aw=Math.max(0,4-ai);for(var aw2=-aw;aw2<=aw;aw2++)g.fillRect(Math.round((mx+Math.cos(a)*ar-Math.sin(a)*aw2*2)/2)*2,Math.round((my+Math.sin(a)*ar+Math.cos(a)*aw2*2)/2)*2,2,2);}});
@@ -11311,7 +11311,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.277",SERVER_VERSION="";
+var PAGE_VERSION="1.82.278",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -12655,8 +12655,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.277"></script>
-<script src="keyquest.js?v=1.82.277"></script>
+<script src="lab.js?v=1.82.278"></script>
+<script src="keyquest.js?v=1.82.278"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>

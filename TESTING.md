@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.278 — Push the amp: slimmer team-coloured health bars
+- Health bars are red for ATTACK and blue for DEFEND, about half as tall and a bit narrower, slightly see-through, sitting just above the head.
+- Damage just taken still shows as a white chunk; when someone is under 35% the thin frame blinks white.
+- Healer markers (green + on hurt teammates, edge markers off screen) now show for every support class (Bard, Singer, Conductor), not just the Bard.
+- Check: bars are easy to tell apart by team and don't cover the fight.
+
 ## v1.82.277 — Push the amp: picker by role, swap pads (server change)
 - The fighter picker is split into TANK (Bassist, Roadie), SUPPORT (Bard, Singer, Conductor) and DPS (Shredder, Drummer, Blade dancer, DJ, Keytar).
 - Each team's room has a SWAP pad in the corner away from where you spawn. Step on it mid-round and the picker opens as "SWITCH FIGHTER". Pick a card to switch on the spot, or walk off / tap BACK TO THE FIGHT to keep yours.
