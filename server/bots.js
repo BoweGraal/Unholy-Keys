@@ -429,7 +429,7 @@ module.exports = function(api) {
   function push(b, now, rd) {
     var r = rooms[b.room], srd = r && r.round, P = ARTX && ARTX.PUSH, C = ARTX && ARTX.CTF; if (!srd || !srd.push || !P) return;
     var c = srd.push, I = c.I, st = c.st, id = b.viewerId; P.teamOf(st, id);
-    if (!b.pu || b.pu.n !== rd.n) { var sp = P.spawnOf(I, st, id); b.pu = { n: rd.n, x: sp[0], y: sp[1], t: now, face: 0, posAt: 0, kb: [0, 0], kbSeen: 0, dead: false }; b.act({ type: "push-pick", c: Math.random() < 0.35 ? "bard" : "bass" }); }   /* about a third of the bots play the Bard */
+    if (!b.pu || b.pu.n !== rd.n) { var sp = P.spawnOf(I, st, id); b.pu = { n: rd.n, x: sp[0], y: sp[1], t: now, face: 0, posAt: 0, kb: [0, 0], kbSeen: 0, dead: false }; var pr = Math.random(); b.act({ type: "push-pick", c: pr < 0.33 ? "bard" : pr < 0.66 ? "shred" : "bass" }); }   /* the bots spread over the classes */
     var k = b.pu, dt = Math.min(0.25, (now - k.t) / 1000); k.t = now;
     if (!P.alive(st, id, now)) { k.dead = true; return; }
     if (k.dead) { k.dead = false; var s2 = P.spawnOf(I, st, id); k.x = s2[0]; k.y = s2[1]; k.kb = [0, 0]; k.wp = null; }
