@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.298 — Bassist: hit 3 is a floor slam
+- The third hit winds up past straight up behind him, he rises with it, then it comes down hard (speeding up) into the floor in front of him and he drops into a crouch as it lands.
+- On impact: a shock ring, dust, a yellow ring where the bass head hits, and a screen shake if you're near.
+- A touch longer (420 ms) to sell the weight. Damage and knockback rules are unchanged.
+- Check: in practice swing three times; anim.html › Bassist › Weapon › Hit 3.
+
 ## v1.82.297 — Bassist: rest pose restored, hands on the bass only while swinging
 - Back to the original rest pose: hands down, the bass held low and trailing behind (v1.82.296 had the hands reaching back for it).
 - During a swing both hands grip the bass and follow it (over the head on hit 1, up to vertical on hit 2, down on hit 3). They ease onto it in the first fifth of the swing and back to rest after, so there's no snap.

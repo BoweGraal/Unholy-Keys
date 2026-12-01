@@ -28,16 +28,16 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.297"></script>
-<script src="tune.js?v=1.82.297"></script>
-<script src="gfx.js?v=1.82.297"></script>
-<script src="art.js?v=1.82.297"></script>
-<script src="chart2.js?v=1.82.297"></script>
-<script src="qr.js?v=1.82.297"></script>
-<script src="voice.js?v=1.82.297"></script>
-<script src="instruments.js?v=1.82.297"></script>
-<script src="kart.js?v=1.82.297"></script>
-<script src="explain.js?v=1.82.297"></script>
+<script src="px8.js?v=1.82.298"></script>
+<script src="tune.js?v=1.82.298"></script>
+<script src="gfx.js?v=1.82.298"></script>
+<script src="art.js?v=1.82.298"></script>
+<script src="chart2.js?v=1.82.298"></script>
+<script src="qr.js?v=1.82.298"></script>
+<script src="voice.js?v=1.82.298"></script>
+<script src="instruments.js?v=1.82.298"></script>
+<script src="kart.js?v=1.82.298"></script>
+<script src="explain.js?v=1.82.298"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8180,7 +8180,7 @@ var CTFG=(function(){
 var PUSHG=(function(){
   var wasPad=false;var P=ART.PUSH,C=ART.CTF,on=false,map=null,I=null,st=null,me={x:0,y:0},face=0,f8=0,kb=[0,0],team=0,lastT=0,bots={},anim={},fx=[],picked="bass",pickOpen=false,cv=null,g=null,GO_BEAT=8,goCnt=-1,lastV=null,
       shakeAt=-1e9,cmb=0,swEnd=0,wallOn=false,wantWall=false,dead=false,deadSeen=0,hudSig="",won=-1,lastTick=0,ptsSent=0,spect=false;
-  var COMBO=600,SWDUR=[0,320,240,360];
+  var COMBO=600,SWDUR=[0,320,240,420];
   function $(id){return document.getElementById(id);}
   function pushRound(){return GAME.mode==="push"||(typeof ROUND!=="undefined"&&ROUND.mode==="push");}
   function songPos(){var p=ROUND.pos();return p>-1e8?p:-1e9;}
@@ -8237,7 +8237,7 @@ var PUSHG=(function(){
     var cl0=st&&st.cls[myId];if(FINEP&&mouse.on&&lastV&&o.n===undefined&&((a==="sp1"&&(cl0==="dj"||cl0==="cond"))||(a==="sup"&&cl0==="road")))o.n=Math.max(5,Math.round(Math.hypot(mouse.x-lastV.X(me.x),mouse.y-(lastV.Y(me.y)-lastV.s*0.5))/lastV.s*10));   /* PC: zones and the stage dive land under the cursor */
     if(local()){st.pos[myId]=[me.x,me.y,now];events(P.act(st,I,myId,a,now,o));}
     else{wsSend({type:"push-act",a:a,o:{a:+o.a.toFixed(3),n:o.n|0,crit:o.crit?1:0,heal:o.heal?1:0}});
-      if(a==="atk")(anim[myId]=anim[myId]||{}).sw={n:o.n,at:performance.now(),a:o.a,crit:o.crit};   /* show your own swing at once */
+      if(a==="atk"){(anim[myId]=anim[myId]||{}).sw={n:o.n,at:performance.now(),a:o.a,crit:o.crit};if(o.n===3&&isBass()&&!local())slamFx(myId,o.a);}   /* show your own swing at once */
       if(a==="g1"){(st.guard[myId]={a:o.a,at:now});}if(a==="g0"){delete st.guard[myId];}}}
   function onBeat(){var b=beat();if(b<0)return false;var f=b-Math.floor(b);return f<0.18||f>0.88;}
   function isBard(){return st&&st.cls[myId]==="bard";}
@@ -8355,7 +8355,7 @@ var PUSHG=(function(){
     window.addEventListener("contextmenu",function(e){if(on&&onArena(e))e.preventDefault();});}
   /* ---- what happened (from the server, or the rules run here) ---- */
   function events(ev){var now=performance.now();(ev||[]).forEach(function(e){
-    if(e.k==="swing"){if(e.id!==myId||local())(anim[e.id]=anim[e.id]||{}).sw={n:e.n,at:now,a:e.a,crit:e.crit};}
+    if(e.k==="swing"){if(e.id!==myId||local()){(anim[e.id]=anim[e.id]||{}).sw={n:e.n,at:now,a:e.a,crit:e.crit};}if(e.n===3&&st.cls[e.id]==="bass"&&(e.id!==myId||local()))slamFx(e.id,e.a);}
     else if(e.k==="hit"){fx.push({k:"num",x:e.x+(Math.random()-0.5)*0.8,y:e.y,t:now,txt:String(e.d),col:e.crit?"#F5C518":st.teams[e.id]===team?"#ff6b6b":"#ffffff",big:e.crit});if(e.id===myId)fx.push({k:"flash",t:now});}
     else if(e.k==="pluck"){if(e.id!==myId||local())(anim[e.id]=anim[e.id]||{}).pl=now;var pq=st.pos[e.id];if(pq)fx.push({k:"spark",x:pq[0],y:pq[1]-0.9,t:now,col:e.h?"#4CC38A":"#E8505B"});}
     else if(e.k==="heal"){fx.push({k:"num",x:e.x,y:e.y,t:now,txt:"+"+e.d,col:"#4CC38A"});fx.push({k:"spark",x:e.x,y:e.y-0.6,t:now,col:"#4CC38A"});}
@@ -8457,9 +8457,13 @@ var PUSHG=(function(){
   /* the bass (swung like a hammer) for someone: mid-swing, slung while the cab is up, or resting on the shoulder */
   /* the bass hammer: at rest it's held low by the neck, trailing behind, level with the floor. The combo:
      1) an overhead swing, from behind up over the head and down in front; 2) swung back up to straight up; 3) brought straight down */
+  /* the 3rd hit lands like a slam: when the bass hits the floor, a shock ring, dust and a shake */
+  function isBass(){return st&&st.cls[myId]==="bass";}
+  function slamFx(id,a){if(LAB)return;var D=SWDUR[3];setTimeout(function(){if(!on||!st)return;var q=id===myId?[me.x,me.y]:st.pos[id];if(!q)return;var t=performance.now(),x=q[0]+Math.cos(a)*1.7,y=q[1]+Math.sin(a)*1.0;
+      fx.push({k:"quake",x:x,y:y,r:1.5,t:t});fx.push({k:"dust",x:x,y:y,t:t});fx.push({k:"dust",x:x+0.4,y:y+0.2,t:t+40});fx.push({k:"ring",x:x,y:y,r:1.1,t:t,col:"#F5C518"});if(Math.hypot(x-me.x,y-me.y)<5)shakeAt=t;},D*0.88);}
   function maulOf(id,f,ang,now,col){var a=anim[id],sw=a&&a.sw,sg=Math.cos(ang)>=0.05?1:Math.cos(ang)<=-0.05?-1:(f===2?-1:1),rest=ang+Math.PI-0.1*sg,back=-sg;
     if(sw){var D=SWDUR[sw.n]||260,k=(now-sw.at)/D,A=sw.a,s2=Math.cos(A)>=0.05?1:Math.cos(A)<=-0.05?-1:sg;
-      var a1=sw.n===2?A+0.6*s2:sw.n===3?A-Math.PI/2*s2:A+Math.PI-0.1*s2,sp=sw.n===2?-(Math.PI/2+0.6)*s2:sw.n===3?(Math.PI/2+0.9)*s2:(Math.PI+0.7)*s2;
+      var a1=sw.n===2?A+0.6*s2:sw.n===3?A-(Math.PI/2+0.45)*s2:A+Math.PI-0.1*s2,sp=sw.n===2?-(Math.PI/2+0.6)*s2:sw.n===3?(Math.PI/2+0.45+1.05)*s2:(Math.PI+0.7)*s2;
       if(k<1){var e=sw.n===3?k*k:1-Math.pow(1-k,2);return{a:a1+sp*e,len:sw.n===3?27:24,glow:!!sw.crit,tail:0,dir:sp<0?-1:1,spin:false,bass:true,col:col,cv:1,cr:{a1:a1,a2:a1+sp*e,al:1,fl:0.62,rf:1}};}
       if(k<1.9)return{a:a1+sp,len:24,glow:false,tail:0,dir:1,spin:false,bass:true,col:col,cv:1,cr:k<1.6?{a1:a1,a2:a1+sp,al:1-(k-1)/0.6,fl:0.62,rf:1}:null};}
     if(st.guard[id])return{a:Math.PI/2+back*0.5,len:22,glow:false,tail:0,dir:1,spin:false,bass:true,col:col,rest:true};
@@ -8530,7 +8534,8 @@ var PUSHG=(function(){
       if(xcl&&xback&&!dz)P.drawGear(g,xcl,xgx,xgy,V.s,xa,tc,xsw>=0);
       /* the move animation (Graphics lab › Game moves): offsets on top of the stance while a move plays */
       if(mvo){arms=(arms||[0.15,-0.15,0,0]).slice();arms[0]+=mvo.armL||0;arms[1]+=mvo.armR||0;arms[2]=(arms[2]||0)+(mvo.legL||0);arms[3]=(arms[3]||0)+(mvo.legR||0);}
-      var mvX=mvo?(mvo.dx||0)*sc*(Math.cos(ang)<0?-1:1):0,mvY=(mvo?(mvo.bob||0)*sc:0)+(!mv&&alive&&!dz&&!(o.mv&&now-o.mv.t0<(P.MOVE_DUR[o.mv.k]||400))?Math.round((Math.sin(now/430+(p.v.seed||0))*0.5+0.5)*1.2)*sc:0);   /* idle: a slight bob when standing still */
+      var slk=!bard&&!shr&&!xcl&&o.sw&&o.sw.n===3?(now-o.sw.at)/SWDUR[3]:-1,slamB=slk<0||slk>1.5?0:slk<0.6?-Math.sin(slk/0.6*Math.PI/2)*2.5*sc:slk<0.85?-2.5*sc*(1-(slk-0.6)/0.25):slk<1.5?Math.sin((slk-0.85)/0.65*Math.PI)*3*sc:0;   /* the slam: rise up with it, then drop into a crouch as it lands */
+      var mvX=mvo?(mvo.dx||0)*sc*(Math.cos(ang)<0?-1:1):0,mvY=slamB+(mvo?(mvo.bob||0)*sc:0)+(!mv&&alive&&!dz&&!(o.mv&&now-o.mv.t0<(P.MOVE_DUR[o.mv.k]||400))?Math.round((Math.sin(now/430+(p.v.seed||0))*0.5+0.5)*1.2)*sc:0);   /* idle: a slight bob when standing still */
       AVHEAD=mvo&&mvo.head?mvo.head:0;var swk=o.sw?(now-o.sw.at)/(SWDUR[o.sw.n]||260):9,armW=swk<0.22?swk/0.22:swk<1.15?1:swk<1.6?1-(swk-1.15)/0.45:0;AVARMS=!bard&&!shr&&!xcl&&!dz&&arms&&sw&&!sw.rest&&armW>0?arms.concat([armW]):null;   /* eased in at the start of a swing and back out after */   /* the Bassist's hands follow the bass while he swings; at rest they hang and it trails behind */AVADD=mvo&&(mvo.armL||mvo.armR||mvo.legL||mvo.legR||mvo.rot)?{armL:mvo.armL||0,armR:mvo.armR||0,legL:mvo.legL||0,legR:mvo.legR||0,rot:mvo.rot||0}:null;
       if(LAB&&isMe)LAB.cur={hd:mvo&&mvo.head?mvo.head:0,rot:mvo&&mvo.rot?mvo.rot:0,wx:mvo?(mvo.wx||0):0,wy:mvo?(mvo.wy||0):0,X:X+mvX,Y:Y+mvY,sc:sc,s:V.s,arms:[0.15+(mvo&&mvo.armL||0),-0.15+(mvo&&mvo.armR||0),mvo&&mvo.legL||0,mvo&&mvo.legR||0],ga:xcl?xa:shr?nA:sw?sw.a:ang,flipX:Math.cos(ang)<0?-1:1,mir:[3,6,7].indexOf(f)>=0};   /* the Animation lab's pull boxes read where the body is */
       drawAvatar(mvX+X+Math.cos(o.a||0)*slam*V.s*0.4,mvY+Y-11*sc-(dz?Math.abs(Math.sin(now/110))*sc*3:0)+(sliding?4*sc:0)-(bnc||0),tc,isMe?"":p.v.name,sc,false,false,dz?null:mv,0,p.v.seed||0,isMe,arms,9999,lk,null);
@@ -11498,7 +11503,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.297",SERVER_VERSION="";
+var PAGE_VERSION="1.82.298",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -12845,8 +12850,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.297"></script>
-<script src="keyquest.js?v=1.82.297"></script>
+<script src="lab.js?v=1.82.298"></script>
+<script src="keyquest.js?v=1.82.298"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>
