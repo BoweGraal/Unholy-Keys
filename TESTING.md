@@ -1688,6 +1688,38 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.305 — Roadie: speakers are charges, 2 out at once (server change)
+- SPEAKER works on charges: you start with 1, they refill one at a time every 12 s up to 2. Each tap uses one.
+- Up to 2 speakers can be out at once (a 3rd replaces your oldest).
+- The button shows the charges and the refill timer: "2/2", "1/2 · 8s", "0/2 · 5s".
+- Roadie bots only build when they have a charge.
+- Check: as the Roadie, place one, wait for the refill, then put two down side by side.
+
+## v1.82.304 — Roadie: longer wrench swing (server change)
+- Wrench reach 1.7 → 2.3 tiles and a wider arc; the swing animation sweeps wider and a grey arc shows its reach on each swing (gold on a CRIT). The PC swing-area indicator follows. Roadie bots swing from the new range.
+- Check: as the Roadie, swing at an enemy just over 2 tiles away.
+
+## v1.82.303 — Roadie: aimed trap, visible speaker, wrench boost (server change)
+- TRAP is now a queued skill: tap it, hold the right stick and a line shows where it'll land (up to 4.5 tiles, stops at walls), let go to toss it there. On PC: press E, the coil lands where you click (up to 4.5 tiles).
+- The speaker turret no longer blends in: it's outlined in your team colour, has a team ring on the floor and a blinking light on top.
+- Smack your own speaker with the wrench and it fires twice as fast for 4 seconds ("FASTER!", its light blinks fast and the outline flashes yellow).
+- Check: as the Roadie, drop a trap with the stick; put up the speaker and hit it with the wrench.
+
+## v1.82.302 — DJ Sound shield (replaces Scratch); phone UI fixes (server change)
+- DJ spell 2 is now **Sound shield**: you and every teammate within 4 tiles get a small shield that soaks 60 damage for 4 seconds (11 s cooldown).
+  - It goes off as a little light show: coloured beams sweep round the circle, then sparkles.
+  - Shielded fighters get a bubble that flickers through the light-show colours (blinks when it's about to run out) and a cyan strip on top of their health bar showing what's left. "SHIELD BROKE" when it's used up.
+  - DJ bots use it in fights.
+- Phone UI:
+  - The move explainer (hold a button) now shows up top in the middle, above the sticks, so the joystick no longer covers it and it no longer hides the other buttons.
+  - The hint line ("Push the amp into BLUE's end · …") is shorter and sits below the mini leaderboard instead of on top of it.
+- Check: as the DJ, tap SHIELD near teammates; on a phone, hold a button for the explainer.
+
+## v1.82.301 — Bassist: fast combos always land the 3rd hit (server change)
+- Fixed: attacking quickly dropped the 3rd swing. Hit 2 is a short swing, so the next click came before the referee's fixed attack cooldown was over and the slam was thrown away.
+- Each hit now has its own cooldown, shorter than its swing (260 / 180 / 320 ms), so mashing or holding attack runs 1 → 2 → 3 → 1 every time.
+- Check: mash attack as the Bassist, or hold left click: you get the overhead, the upswing and the slam in order.
+
 ## v1.82.300 — Bassist: hit 3 range fixed, boom right in front
 - Hit 3 now swings exactly your range: from straight up over his head (hands up holding it) down to level in front of him, at the floor.
 - The boom (shock ring, dust, shake) lands where the bass head comes down, just in front of him.
