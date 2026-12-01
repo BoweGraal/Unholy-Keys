@@ -1688,6 +1688,14 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.267: Push the amp: 8-bit pass
+
+1. Push the amp, each class.
+   - [ ] Bassist: the bass is chunky pixel art at every angle of the swing (no smooth edges); the purple sound arc is made of pixel steps.
+   - [ ] Shredder: the V guitar is a pixel sprite (two swept-back prongs, neck, headstock); the feedback beam is a zigzag of pixels.
+   - [ ] The off-screen AMP marker is a pixel circle and arrow.
+   - [ ] Picker card descriptions use the pixel font.
+
 ## v1.82.266: Bassist: two-handed swings, cab on his back
 
 1. Push the amp as the Bassist.
