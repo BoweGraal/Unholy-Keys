@@ -28,13 +28,13 @@
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="gfx.js?v=1.82.257"></script>
-<script src="px8.js?v=1.82.257"></script>
-<script src="art.js?v=1.82.257"></script>
-<script src="qr.js?v=1.82.257"></script>
-<script src="voice.js?v=1.82.257"></script>
-<script src="instruments.js?v=1.82.257"></script>
-<script src="kart.js?v=1.82.257"></script>
+<script src="gfx.js?v=1.82.259"></script>
+<script src="px8.js?v=1.82.259"></script>
+<script src="art.js?v=1.82.259"></script>
+<script src="qr.js?v=1.82.259"></script>
+<script src="voice.js?v=1.82.259"></script>
+<script src="instruments.js?v=1.82.259"></script>
+<script src="kart.js?v=1.82.259"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -439,14 +439,16 @@ body.tvmode.tvidle #jBotBar,body.tvmode.tvidle #jSetupBtn,body.tvmode.tvidle #jF
 #mb-modeDisp{position:absolute;top:10px;left:10px;font:700 11px var(--pxf);z-index:2;padding:6px 14px;background:#1c1536;cursor:pointer;touch-action:manipulation;box-shadow:inset -2px -2px 0 #0b0818,inset 2px 2px 0 #3a3058;text-shadow:1px 1px 0 #000}
 /* right: the circle, four quadrants (up, right, down, left) */
 #mb-padWrap{display:flex;align-items:center;justify-content:center;flex-shrink:0}
-#mb-pad{position:relative;width:var(--pad,260px);height:var(--pad,260px);border-radius:50%;background:var(--uiStick,#15121F) center/100% 100% no-repeat;image-rendering:pixelated;border:0;touch-action:none;overflow:hidden}
-.mb-q{position:absolute;inset:0;display:flex;justify-content:center;image-rendering:pixelated}
-.mb-q[data-d=right]{transform:rotate(90deg)}.mb-q[data-d=down]{transform:rotate(180deg)}.mb-q[data-d=left]{transform:rotate(270deg)}
-.mb-qlbl{position:absolute;font:700 18px var(--pxf);color:#fff;text-align:center;pointer-events:none;line-height:1.15;text-shadow:2px 2px 0 #000}
+/* the arrow keys, flat on the desk seen from above: up on top, left / down / right underneath, like a keyboard */
+#mb-pad{position:relative;width:var(--pad,260px);height:calc(var(--pad,260px)*0.68);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:calc(var(--pad,260px)*0.035);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.mb-k{position:relative;background:#2a2150;box-shadow:inset 0 0 0 3px #000,inset -6px -8px 0 #140f2c,inset 6px 5px 0 #4a3d86;touch-action:none;display:flex;align-items:center;justify-content:center;clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px)}
+.mb-k[data-d=up]{grid-column:2;grid-row:1}.mb-k[data-d=left]{grid-column:1;grid-row:2}.mb-k[data-d=down]{grid-column:2;grid-row:2}.mb-k[data-d=right]{grid-column:3;grid-row:2}
+.mb-k.held{transform:translateY(3px);box-shadow:inset 0 0 0 3px #000,inset -3px -3px 0 #140f2c,inset 3px 3px 0 #4a3d86}
+.mb-k.on{background:var(--kc,#7F77DD);box-shadow:inset 0 0 0 3px #000,inset -3px -3px 0 rgba(0,0,0,.35),inset 3px 3px 0 rgba(255,255,255,.45)}
+.mb-qlbl{font:700 18px var(--pxf);color:#fff;text-align:center;pointer-events:none;line-height:1.15;text-shadow:2px 2px 0 #000;margin-top:-4px}
+.mb-k.held .mb-qlbl{margin-top:0}
 .mb-qlbl small{display:block;font:700 10px var(--pxf);color:#8f88b8}
-#mb-pad .mb-x{position:absolute;left:50%;top:50%;width:142%;height:3px;background:rgba(255,255,255,.10);transform-origin:center;pointer-events:none}
-#mb-knob{position:absolute;width:52px;height:52px;margin:-26px 0 0 -26px;background:var(--uiKnob,#D354A0) center/100% 100% no-repeat;image-rendering:pixelated;pointer-events:none;left:50%;top:50%;opacity:0;transition:opacity .1s}
-#mb-pad.held #mb-knob{opacity:1}
+.mb-k.on .mb-qlbl small{color:#fff}
 
 /* ── Instrument picker ── */
 #ukPick{display:none;position:fixed;inset:0;z-index:99990;background:#0b0818;color:#f1eeff;flex-direction:column;font-family:'Silkscreen',ui-monospace,monospace;-webkit-tap-highlight-color:transparent}
@@ -1096,12 +1098,11 @@ select option,select optgroup{background:#1a1530;color:#fff}select option:checke
     <button id="mb-exit">&#10005;</button></div>
   <div id="mb-play">
     <div id="mb-zones"></div>
-    <div id="mb-note"><canvas id="mb-canvas"></canvas><div id="mb-noteDisp">&#8212;</div><div id="mb-freqDisp">Tap the circle to play</div><div id="mb-modeDisp" title="Tap to switch how notes play">Impact</div></div>
+    <div id="mb-note"><canvas id="mb-canvas"></canvas><div id="mb-noteDisp">&#8212;</div><div id="mb-freqDisp">Tap the arrow keys to play</div><div id="mb-modeDisp" title="Tap to switch how notes play">Impact</div></div>
     <div id="mb-padWrap"><div id="mb-pad">
-      <div class="mb-q" data-d="up"></div><div class="mb-q" data-d="right"></div><div class="mb-q" data-d="down"></div><div class="mb-q" data-d="left"></div>
-      <i class="mb-x" style="transform:translate(-50%,-50%) rotate(45deg)"></i><i class="mb-x" style="transform:translate(-50%,-50%) rotate(-45deg)"></i>
-      <div class="mb-qlbl" id="mb-l-up"></div><div class="mb-qlbl" id="mb-l-right"></div><div class="mb-qlbl" id="mb-l-down"></div><div class="mb-qlbl" id="mb-l-left"></div>
-      <div id="mb-knob"></div></div></div>
+      <div class="mb-k" data-d="up"><div class="mb-qlbl" id="mb-l-up"></div></div>
+      <div class="mb-k" data-d="left"><div class="mb-qlbl" id="mb-l-left"></div></div><div class="mb-k" data-d="down"><div class="mb-qlbl" id="mb-l-down"></div></div><div class="mb-k" data-d="right"><div class="mb-qlbl" id="mb-l-right"></div></div>
+      </div></div>
     <div id="mb-favs"><div id="mb-favGrid"></div></div>
   </div>
   <div id="mb-bottom"><div id="mb-reg-badge">Root</div><div id="mb-oct-disp">Oct 4</div><div id="mb-hint">D on the left edge, Space next to it, S+D under D (or hold both) for the top level · E and 3 above</div></div>
@@ -2232,13 +2233,14 @@ function mbLoading(ins){
   d.textContent="Loading "+ins.l+"\u2026 (stand-in sound)";d.style.color="var(--am, #E0A030)";
   clearInterval(mbLoadT);mbLoadT=setInterval(function(){if(samplers[ins.id]||!mobileOn){clearInterval(mbLoadT);mbLoadT=null;d.textContent="D on the left edge, Space next to it, S+D under D (or hold both) for the top level · E and 3 above";d.style.color="";mbInstLabel();}},500);
 }
-function mbUpdNote(nk,midi){if(!mobileOn)return;var nd=document.getElementById("mb-noteDisp"),fd=document.getElementById("mb-freqDisp");if(!nk||midi===null||midi===undefined){nd.textContent="\u2014";fd.textContent="Tap the circle to play";nd.style.textShadow="3px 3px 0 #000";nd.style.color="#fff";return;}var mod=modKey(nk),clr=RCLR[mod]||"#7F77DD";nd.textContent=m2n(midi);nd.style.color=clr;nd.style.textShadow="3px 3px 0 #000";fd.textContent=Math.round(m2f(midi))+" Hz";}
+function mbUpdNote(nk,midi){if(!mobileOn)return;var nd=document.getElementById("mb-noteDisp"),fd=document.getElementById("mb-freqDisp");if(!nk||midi===null||midi===undefined){nd.textContent="\u2014";fd.textContent="Tap the arrow keys to play";nd.style.textShadow="3px 3px 0 #000";nd.style.color="#fff";return;}var mod=modKey(nk),clr=RCLR[mod]||"#7F77DD";nd.textContent=m2n(midi);nd.style.color=clr;nd.style.textShadow="3px 3px 0 #000";fd.textContent=Math.round(m2f(midi))+" Hz";}
 function mbUpdMode(){var mode=MODES.filter(function(m){return m.id===S.mode;})[0]||MODES[0];var icon=document.getElementById("mb-mode-icon"),lbl=document.getElementById("mb-mode-lbl"),tap=document.getElementById("mb-mode-tap");if(icon)icon.textContent=mode.icon;if(lbl)lbl.textContent=mode.l;if(tap){tap.className=(S.mode==="impact"||S.mode==="staccato")?"impact-mode":"sustain-mode";tap.id="mb-mode-tap";}var md=document.getElementById("mb-modeDisp");if(md){var clr=S.mode==="impact"?"var(--pk)":S.mode==="sustain"?"var(--tl)":S.mode==="staccato"?"var(--co)":"var(--pu)";md.textContent=mode.l;md.style.color=clr;}}
 var mbModeOrder=["impact","sustain","staccato","legato"];
 function mbCycleMode(){var idx=mbModeOrder.indexOf(S.mode);S.mode=mbModeOrder[(idx+1)%mbModeOrder.length];renderModes();mbUpdMode();}
 /* ── Phone play screen ──
-   Right: a circle in four quadrants (up, right, down, left), like the arrow keys. Touching a quadrant plays it at
-   once; sliding round into the next one switches note as soon as you're past the line. Left: five zones; hold one
+   Right: the four arrow keys laid flat like a keyboard (up on top, left / down / right below), so your fingers rest on
+   them. A key plays the moment it's touched; with several held the newest plays, and letting go falls back to one still
+   held, the same as holding arrow keys. Sliding onto the next key switches note. Left: five zones; hold one
    for a higher group of notes (the same groups as Space, D, Space+D, Space+E and Space+3 on a keyboard). No finger on
    a zone plays the root group. Top: octave down / up, your 9 hotkey favourites, fullscreen. */
 var MB_ZONES=[{reg:"space+3",n:6,k:"3"},{reg:"space+e",n:5,k:"E"},{reg:"d",n:3,k:"D"},{reg:"space+d",n:4,k:"S+D"},{reg:"space",n:2,k:"SPACE"}];   /* D is the side button; D and Space held together is both */
@@ -2261,25 +2263,20 @@ function mbPaint(){
   Array.prototype.forEach.call(document.querySelectorAll("#mb-zones .mb-z"),function(z){var zr=z.getAttribute("data-reg"),on=zr===reg,c=RCLR[zr]||"#7F77DD";
     z.classList.toggle("on",on);z.style.background=on?c+"aa":c+"26";z.style.boxShadow="inset 4px 4px 0 "+c+(on?"ff":"88")+",inset -4px -4px 0 #000000aa";
     z.querySelector("span").textContent=DIRS.map(function(d){return mbNoteName(zr,d);}).join(" ");});
-  var pad=document.getElementById("mb-pad"),R=pad.clientWidth/2;
-  DIRS.forEach(function(d){var el=document.getElementById("mb-l-"+d),a=MB_ANG[d],r=R*0.44;el.innerHTML=mbNoteName(reg,d)+"<small>"+DARR[d]+"</small>";
-    el.style.left=(R+Math.cos(a)*r-el.offsetWidth/2)+"px";el.style.top=(R+Math.sin(a)*r-el.offsetHeight/2)+"px";el.style.color=mbP.dir===d?"#fff":clr;});
-  Array.prototype.forEach.call(document.querySelectorAll("#mb-pad .mb-q"),function(q){var on=q.getAttribute("data-d")===mbP.dir;q.classList.toggle("on",on);q.style.background=on?"url("+mbWedge(clr)+") center/100% 100% no-repeat":"";});
+  DIRS.forEach(function(d){var el=document.getElementById("mb-l-"+d);el.innerHTML=mbNoteName(reg,d)+"<small>"+DARR[d]+"</small>";el.style.color=mbP.dir===d?"#fff":clr;});
+  var hd={};for(var pk in mbK)hd[mbK[pk]]=1;
+  Array.prototype.forEach.call(document.querySelectorAll("#mb-pad .mb-k"),function(k){var d=k.getAttribute("data-d");k.classList.toggle("on",d===mbP.dir);k.classList.toggle("held",!!hd[d]);k.style.setProperty("--kc",clr);});
   var b=document.getElementById("mb-reg-badge");b.textContent=reg==="none"?"Root":"Zone "+(MB_ZONES.filter(function(z){return z.reg===reg;})[0]||{n:"?"}).n+" · "+RLBL[reg];b.style.color=clr;
   document.getElementById("mb-octLbl").textContent="Oct "+S.oct;document.getElementById("mb-oct-disp").textContent=ROOTS[S.root]+" "+S.scale;
 }
 function mbInstLabel(){var b=document.getElementById("mb-instBtn");if(!b)return;var ins=findInst(S.eng);b.innerHTML="&#127931; "+(ins?ins.l:"Instrument");}
-/* the quadrant for a point on the circle; once one is playing it only changes when you're well past the line */
-function mbDirAt(e){
-  var pad=document.getElementById("mb-pad"),r=pad.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),a=Math.atan2(dy,dx),R=r.width/2;
-  var knob=document.getElementById("mb-knob"),m=Math.min(1,Math.hypot(dx,dy)/R);knob.style.left=(50+Math.cos(a)*m*42)+"%";knob.style.top=(50+Math.sin(a)*m*42)+"%";
-  var cand=Math.abs(a)<=Math.PI/4?"right":a>Math.PI/4&&a<3*Math.PI/4?"down":a<-Math.PI/4&&a>-3*Math.PI/4?"up":"left";
-  if(!mbP.dir)return cand;
-  if(Math.hypot(dx,dy)<R*0.12)return mbP.dir;                                   /* in the middle: stay on the note */
-  var diff=Math.abs(Math.atan2(Math.sin(a-MB_ANG[mbP.dir]),Math.cos(a-MB_ANG[mbP.dir])));
-  return diff>Math.PI/4+0.14?cand:mbP.dir;                                       /* about 8 degrees past the line */
-}
-function mbPlayDir(d){if(d===mbP.dir)return;mbP.dir=d;arrowStack=d?[d]:[];refreshNote();mbPaint();}
+/* the key under a finger; in the gap between keys a finger keeps the key it was on */
+function mbKeyAt(e){var el=document.elementFromPoint(e.clientX,e.clientY);el=el&&el.closest?el.closest(".mb-k"):null;return el?el.getAttribute("data-d"):null;}
+/* fingers on keys, like holding arrow keys: the newest one plays, letting go falls back to one still held */
+var mbK={},mbOrd=[];
+function mbKeys(){var st=mbOrd.filter(function(p){return mbK[p];}).map(function(p){return mbK[p];});mbOrd=mbOrd.filter(function(p){return mbK[p];});var d=st.length?st[st.length-1]:null;mbP.id=st.length?1:null;
+  if(d!==mbP.dir){mbP.dir=d;arrowStack=st.slice();refreshNote();}else arrowStack=st.slice();mbPaint();}
+function mbPlayDir(d){if(d)return;mbK={};mbOrd=[];mbKeys();}   /* only used to let go of everything */
 function mbFavs(open){
   var f=document.getElementById("mb-favs");if(open===undefined)open=!f.classList.contains("on");f.classList.toggle("on",open);if(!open)return;
   var gd=document.getElementById("mb-favGrid");gd.innerHTML="";
@@ -2304,13 +2301,14 @@ function initMobileSlider(){
   zc.addEventListener("pointermove",function(e){var h=mbZ.held.filter(function(h){return h[0]===e.pointerId;})[0];if(!h)return;var r=zoneAt(e);if(r&&r!==h[1]){h[1]=r;mbApplyMods();}});      /* slide between zones */
   ["pointerup","pointercancel","lostpointercapture"].forEach(function(ev){zc.addEventListener(ev,function(e){var n=mbZ.held.length;mbZ.held=mbZ.held.filter(function(h){return h[0]!==e.pointerId;});if(mbZ.held.length!==n)mbApplyMods();});});
   var pad=document.getElementById("mb-pad");
-  pad.addEventListener("pointerdown",function(e){e.preventDefault();initAudio();if(mbP.id!==null){mbP.id=null;mbP.dir=null;}   /* a lost "finger up" must never lock the circle: a new press takes over */
-    mbP.id=e.pointerId;try{pad.setPointerCapture(e.pointerId);}catch(x){}pad.classList.add("held");mbP.dir=null;mbPlayDir(mbDirAt(e));});
-  pad.addEventListener("pointermove",function(e){if(e.pointerId!==mbP.id)return;mbPlayDir(mbDirAt(e));});
-  ["pointerup","pointercancel","lostpointercapture"].forEach(function(ev){pad.addEventListener(ev,function(e){if(e.pointerId!==mbP.id)return;mbP.id=null;pad.classList.remove("held");mbPlayDir(null);});});
+  pad.addEventListener("pointerdown",function(e){e.preventDefault();initAudio();var d=mbKeyAt(e);if(!d)return;try{pad.setPointerCapture(e.pointerId);}catch(x){}
+    delete mbK[e.pointerId];mbOrd=mbOrd.filter(function(p){return p!=e.pointerId;});mbK[e.pointerId]=d;mbOrd.push(e.pointerId);mbKeys();});
+  pad.addEventListener("pointermove",function(e){if(!mbK[e.pointerId])return;var d=mbKeyAt(e);if(d&&d!==mbK[e.pointerId]){mbK[e.pointerId]=d;mbOrd=mbOrd.filter(function(p){return p!=e.pointerId;});mbOrd.push(e.pointerId);mbKeys();}});   /* slide onto the next key */
+  function mbUp(e){if(!mbK[e.pointerId])return;delete mbK[e.pointerId];mbKeys();}
+  ["pointerup","pointercancel","lostpointercapture"].forEach(function(ev){pad.addEventListener(ev,mbUp);});
   /* iOS sometimes never sends the finger-up (a system swipe, a call, switching apps): let go of everything when that happens */
-  function mbLetGo(){var had=mbP.id!==null||mbZ.held.length>0;mbP.id=null;pad.classList.remove("held");if(mbP.dir)mbPlayDir(null);if(mbZ.held.length){mbZ.held=[];mbApplyMods();}return had;}
-  ["pointerup","pointercancel"].forEach(function(ev){window.addEventListener(ev,function(e){if(e.pointerId===mbP.id){mbP.id=null;pad.classList.remove("held");mbPlayDir(null);}var n=mbZ.held.length;mbZ.held=mbZ.held.filter(function(h){return h[0]!==e.pointerId;});if(mbZ.held.length!==n)mbApplyMods();});});
+  function mbLetGo(){var had=mbP.id!==null||mbZ.held.length>0;mbK={};mbOrd=[];mbKeys();if(mbZ.held.length){mbZ.held=[];mbApplyMods();}return had;}
+  ["pointerup","pointercancel"].forEach(function(ev){window.addEventListener(ev,function(e){mbUp(e);var n=mbZ.held.length;mbZ.held=mbZ.held.filter(function(h){return h[0]!==e.pointerId;});if(mbZ.held.length!==n)mbApplyMods();});});
   window.addEventListener("touchend",function(e){if(!e.touches||!e.touches.length)mbLetGo();},{passive:true});
   window.addEventListener("touchcancel",mbLetGo,{passive:true});
   window.addEventListener("blur",mbLetGo);window.addEventListener("pagehide",mbLetGo);window.addEventListener("orientationchange",mbLetGo);
@@ -2331,7 +2329,7 @@ function initMobileSlider(){
 }
 /* the circle as big as the space allows */
 function mbSize(){if(!mobileOn)return;var play=document.getElementById("mb-play"),h=play.clientHeight-20,w=play.clientWidth,port=innerHeight>innerWidth;
-  var sz=port?Math.min(w*0.66,(h-innerHeight*0.18)*0.95):Math.min(h,w*0.42);document.getElementById("mb-pad").style.setProperty("--pad",Math.max(160,Math.round(sz))+"px");setTimeout(function(){mbFitCanvas();mbPaint();},0);}
+  var sz=port?Math.min(w*0.56,(h-innerHeight*0.18)*0.95/0.68):Math.min(h/0.68,w*0.46);document.getElementById("mb-pad").style.setProperty("--pad",Math.max(160,Math.round(sz))+"px");setTimeout(function(){mbFitCanvas();mbPaint();},0);}
 /* fullscreen, on any page: iPhones can't make a web page fullscreen, so they get the Home Screen tip instead */
 function toggleFullscreen(el){
   el=el||document.documentElement;
@@ -2391,7 +2389,7 @@ function mbStartCanvas(){mbSt.fit="";mbFitCanvas();if(mbAnim)cancelAnimationFram
     g.globalAlpha=1;}
   loop();}
 function enterMobile(){initAudio();mobileOn=true;mbSt.look=null;document.getElementById("mobileMode").classList.add("on");mbInstLabel();mbUpdMode();setTimeout(function(){mbSize();mbStartCanvas();mbPaint();},50);if(!GUEST)toggleFullscreen(document.documentElement);var tip=document.getElementById("fsTip");if(tip)tip.classList.remove("on");}
-function exitMobile(){mobileOn=false;document.getElementById("mobileMode").classList.remove("on");mbFavs(false);if(mbAnim){cancelAnimationFrame(mbAnim);mbAnim=null;}arrowStack=[];mbZ.held=[];mbP.id=null;mbP.dir=null;mods.space=false;mods.d=false;mods.e=false;mods.three=false;silenceNote();updModInd();try{if(document.fullscreenElement)document.exitFullscreen();else if(document.webkitFullscreenElement)document.webkitExitFullscreen();}catch(e){}}
+function exitMobile(){mobileOn=false;document.getElementById("mobileMode").classList.remove("on");mbFavs(false);if(mbAnim){cancelAnimationFrame(mbAnim);mbAnim=null;}arrowStack=[];mbZ.held=[];mbK={};mbOrd=[];mbP.id=null;mbP.dir=null;mods.space=false;mods.d=false;mods.e=false;mods.three=false;silenceNote();updModInd();try{if(document.fullscreenElement)document.exitFullscreen();else if(document.webkitFullscreenElement)document.webkitExitFullscreen();}catch(e){}}
 
 function syncJamVideo(){YT.toJam();}
 /* a YouTube video is up in jam: it plays on the stage view's Jumbotron, in full view, with nothing over it (YouTube's embed rules) */
@@ -5043,7 +5041,7 @@ document.getElementById("liveStop").onclick=function(){endLive();};
 /* your own playing, for the lights that follow it (Show tab), in your previews and stage view */
 /* the version label at the bottom of the sidebar: this page's version, a warning if a cached script is older,
    and the server's version once you're live (so you can tell Render has the new build) */
-var PAGE_VERSION="1.82.257",SERVER_VERSION="";
+var PAGE_VERSION="1.82.259",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -7631,11 +7629,15 @@ var STREAM=(function(){
     err="";
     if(active){render();return;}
     if(!supported()){err="unsupported";render();return;}
-    navigator.mediaDevices.getDisplayMedia({video:{frameRate:1,width:320,height:180},audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},preferCurrentTab:true,selfBrowserSurface:"include",systemAudio:"exclude",surfaceSwitching:"exclude"}).then(function(ms){
+    var sw=Math.round((screen.width||1920)*(window.devicePixelRatio||1)),sh=Math.round((screen.height||1080)*(window.devicePixelRatio||1));
+    navigator.mediaDevices.getDisplayMedia({video:{frameRate:1,width:{ideal:sw},height:{ideal:sh}},audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},preferCurrentTab:true,selfBrowserSurface:"include",systemAudio:"exclude",surfaceSwitching:"exclude"}).then(function(ms){
       var at=ms.getAudioTracks()[0];
       if(!at){ms.getTracks().forEach(function(t){t.stop();});err="No sound was shared. Click Share sound and keep “Also share tab audio” switched on.";render();return;}
       cap=ms;at.onended=function(){if(active){err="Sound sharing was stopped.";stop();}};
-      ms.getVideoTracks().forEach(function(t){t.onended=at.onended;});
+      /* Only the sound is used. While a tab is capturing itself, Chrome shows fullscreen squeezed into the
+         capture size (it was 320x180, so everything looked huge). Dropping the picture lets fullscreen work normally;
+         the size above is the fallback if Chrome still squeezes it. */
+      ms.getVideoTracks().forEach(function(t){try{t.stop();}catch(e){}});
       sentBytes=0;active=true;startAudio(at);startVisuals();announce();render();
     }).catch(function(e){err=(e&&e.name==="NotAllowedError")?"Sound sharing was cancelled, so the audience only hears your notes.":"Couldn’t share sound: "+(e&&e.message||e);render();});
   }
