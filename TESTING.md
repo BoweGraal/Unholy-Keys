@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.296 — Bassist: both hands stay on the bass (true overhead)
+- The Bassist's arms now follow the bass. Before, the arms hung at his sides and the bass pivoted from his hip, so in the overhead the bass looked like it went behind his head. Now both hands grip it and go up over his head with it, then come down in front.
+- Applies to the rest pose and all three hits. Arm tweaks from the Animation lab add on top.
+- Check: anim.html › Bassist › Weapon › Hit 1 at 0.3–0.5: hands above the head.
+
 ## v1.82.295 — Push the amp: Roadie and DJ are support; Bass drop pulls in (server change)
 - Roadie and DJ move to SUPPORT in the picker (Tank is now just the Bassist). Bots fill roles the same way: the support slot can now be any of Bard, Singer, Conductor, Roadie or DJ.
 - DJ's Bass drop now sucks everyone near you in toward you (closer ones pulled less, so they land around you) instead of throwing them away. Rings close in when it drops.
