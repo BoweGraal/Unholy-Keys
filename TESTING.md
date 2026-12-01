@@ -1688,6 +1688,18 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.263: Push the amp: the Bard (harp support)
+
+1. Practice → Team → Push the amp → pick the **Bard** card (320 HP, holding a gold harp).
+   - [ ] Buttons read HARP / HEAL / TEMPO / DANCE.
+2. In the game:
+   - [ ] HARP: each tap sends a red note floating to the nearest enemy you're aiming at (gold and bigger on the beat).
+   - [ ] HEAL: green notes float to up to 3 hurt teammates nearby and heal them (+65 in green); you get a little too.
+   - [ ] TEMPO: a cyan ring; you and teammates near you get speed streaks and move faster for 4 s.
+   - [ ] DANCE: confetti ring; enemies near you spin and dance with notes over their heads for 2.5 s and can't move or fight.
+3. Practice dancers: about one in three plays the Bard (heals, speeds up, plinks notes from behind).
+4. Live (after the Render redeploy): about a third of the bots pick the Bard.
+
 ## v1.82.262: Push the amp: the Rock tank is now the Bassist
 
 1. Practice → Team → Push the amp.

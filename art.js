@@ -1029,12 +1029,18 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
       kit:[{k:"atk",n:"Bass hammer",d:"Swing the giant bass: 3-hit combo, the 3rd is an overhead smash that knocks back · on the beat = CRIT"},
            {k:"sp1",n:"Cab wall",d:"Hold: your speaker cab takes most hits from the front · let go: feedback slam"},
            {k:"sp2",n:"Sub drop",d:"Send a low wave rolling along the floor: it knocks over the first enemy it meets"},
-           {k:"sup",n:"The Drop",d:"The bass drops: everyone close is hurt and stunned · fire it on the downbeat for a bigger blast"}]}},
-    SOON:[{name:"Blade dancer",role:"Damage"},{name:"Bard",role:"Support · harp"}],
+           {k:"sup",n:"The Drop",d:"The bass drops: everyone close is hurt and stunned · fire it on the downbeat for a bigger blast"}]},
+      bard:{name:"Bard",role:"Support",hp:320,speed:5.0,
+      kit:[{k:"atk",n:"Harp strum",d:"Pluck a red note that floats to the nearest enemy you aim at · on the beat = CRIT"},
+           {k:"sp1",n:"Healing chord",d:"Green notes float to your hurt teammates and heal them (and you a little)"},
+           {k:"sp2",n:"Tempo",d:"Speed up: you and your teammates nearby move much faster for a few seconds"},
+           {k:"sup",n:"Dance party",d:"Every enemy near you can't help but dance for 2.5 seconds: they can't move or fight"}]}},
+    SOON:[{name:"Blade dancer",role:"Damage"},{name:"Drummer",role:"Damage"}],
     MAUL:[{dmg:40,r:1.8,arc:1.2},{dmg:40,r:1.8,arc:1.2},{dmg:75,r:2.1,arc:1.4,kb:1.9}],ATK_MS:260,CRIT:1.5,
     SLAM:{dmg:45,r:2.3,arc:1.1,kb:2.2,cd:5000,min:450,max:2000},WALL:{cut:0.25,arc:1.15,slow:0.45},
     ROCK:{dmg:70,v:9,range:11,r:0.65,kb:1.8,cd:7000},
-    SUP:{dmg:90,r:3.4,stun:1300,per:650,passive:0.012}};
+    SUP:{dmg:90,r:3.4,stun:1300,per:650,passive:0.012},
+    NOTE:{dmg:24,v:7.5,range:8,arc:0.9,life:2400,cd:340},HEAL:{amt:65,self:25,r:8,n:3,cd:6000,v:6.5},TEMPO:{r:5,ms:4000,mul:1.4,cd:10000},PARTY:{r:6.5,ms:2500}};
   /* the built-in map: Quarry Run (58 x 24). The track winds from the attackers' room on the left round two big blocks to the
      defenders' door on the right; cover along the way. Made here so the track always has a clear lane */
   PUSH.defaultMap=function(){var w=58,h=24,G=[],x,y;
@@ -1072,7 +1078,8 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
   PUSH.pick=function(st,id,c){if(!PUSH.CLASSES[c])c="bass";st.cls[id]=c;PUSH.teamOf(st,id);if(!(st.dead[id]>0))st.hp[id]=PUSH.CLASSES[c].hp;if(!st.sup[id])st.sup[id]=0;};
   PUSH.spawnOf=function(I,st,id){var t=PUSH.teamOf(st,id),ids=Object.keys(st.teams).filter(function(k){return st.teams[k]===t;}).sort(),s=I.spawn[t];return s[Math.max(0,ids.indexOf(id))%s.length].slice();};
   PUSH.alive=function(st,id,now){if(st.hp[id]===undefined)PUSH.pick(st,id,st.cls[id]||"bass");return !(st.dead[id]>now)&&st.hp[id]>0;};
-  PUSH.speed=function(st,id,now){if(!PUSH.alive(st,id,now)||(st.stun[id]||0)>now)return 0;return PUSH.clsOf(st,id).speed*(st.guard[id]?PUSH.WALL.slow:1);};
+  PUSH.held=function(st,id,now){return (st.stun[id]||0)>now||(st.dance&&(st.dance[id]||0)>now);};   /* stunned, or made to dance: can't move or fight */
+  PUSH.speed=function(st,id,now){if(!PUSH.alive(st,id,now)||PUSH.held(st,id,now))return 0;return PUSH.clsOf(st,id).speed*(st.guard[id]?PUSH.WALL.slow:1)*((st.fast&&(st.fast[id]||0)>now)?PUSH.TEMPO.mul:1);};
   PUSH.cdLeft=function(st,id,k,now){var c=st.cd[id];return c&&c[k]?Math.max(0,c[k]-now):0;};
   function pcd(st,id,k,until){(st.cd[id]=st.cd[id]||{})[k]=until;}
   /* someone is at x, y (tiles) */
@@ -1086,9 +1093,28 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
     ev.push({k:"hit",id:id,by:by,d:dmg,crit:crit?1:0,x:q?+q[0].toFixed(2):0,y:q?+q[1].toFixed(2):0});
     if(kb&&p&&q){var dx=q[0]-p[0],dy=q[1]-p[1],dd=Math.hypot(dx,dy)||1;ev.push({k:"kb",id:id,x:+(dx/dd*kb).toFixed(2),y:+(dy/dd*kb).toFixed(2)});(st.kbq=st.kbq||{})[id]=[dx/dd*kb,dy/dd*kb,now];}
     if(st.hp[id]<=0){st.hp[id]=0;st.dead[id]=now+PUSH.RESPAWN_MS;delete st.guard[id];delete st.stun[id];st.kos[by]=(st.kos[by]||0)+1;st.score[by]=(st.score[by]||0)+100;ev.push({k:"ko",id:id,by:by});}}
+  /* the Bard: notes float out of the harp. Red ones find an enemy and hurt; green ones find a hurt teammate and heal */
+  function heal(st,by,id,amt,now,ev){if(!PUSH.alive(st,id,now))return;var mx=PUSH.maxHp(st,id),got=Math.min(amt,mx-st.hp[id]);if(got<=0)return;st.hp[id]+=got;st.score[by]=(st.score[by]||0)+got;st.sup[by]=Math.min(1,(st.sup[by]||0)+got/PUSH.SUP.per);var q=st.pos[id];ev.push({k:"heal",id:id,by:by,d:Math.round(got),x:q?+q[0].toFixed(2):0,y:q?+q[1].toFixed(2):0});}
+  function bardAct(st,I,id,a,now,o,p,ang,ev){var t=st.teams[id];
+    if(a==="atk"){var N=PUSH.NOTE;if(PUSH.cdLeft(st,id,"atk",now)>0)return ev;pcd(st,id,"atk",now+N.cd);var tg=null,bd=1e9;
+      enemies(st,id,now,function(e,q){var dx=q[0]-p[0],dy=q[1]-p[1],d=Math.hypot(dx,dy);if(d>N.range)return;var da=Math.atan2(dy,dx)-ang;da=Math.abs(Math.atan2(Math.sin(da),Math.cos(da)));if(da>N.arc&&d>1.2)return;var sc=d+da*3;if(sc<bd){bd=sc;tg=e;}});
+      var c=Math.cos(ang),s2=Math.sin(ang),nt={i:++st.rid,k:"note",x:p[0]+c*0.5,y:p[1]+s2*0.5-0.3,vx:c*N.v,vy:s2*N.v,by:id,team:t,go:0,tgt:tg,dmg:N.dmg*(o.crit?PUSH.CRIT:1),crit:o.crit?1:0,t0:now};st.rocks.push(nt);
+      ev.push({k:"pluck",id:id,a:+ang.toFixed(2),crit:o.crit?1:0});}
+    else if(a==="heal"){var H=PUSH.HEAL;if(PUSH.cdLeft(st,id,"sp1",now)>0)return ev;pcd(st,id,"sp1",now+H.cd);var mates=[];
+      for(var m in st.pos){if(m===id||st.teams[m]!==t||!PUSH.alive(st,m,now))continue;var q=st.pos[m];if(now-q[2]>PUSH.FRESH_MS)continue;var d=Math.hypot(q[0]-p[0],q[1]-p[1]);if(d>H.r)continue;var miss=PUSH.maxHp(st,m)-st.hp[m];if(miss>0)mates.push([miss,m]);}
+      mates.sort(function(x,y){return y[0]-x[0];});mates.slice(0,H.n).forEach(function(mm,k){var a2=ang+(k-1)*0.7;st.rocks.push({i:++st.rid,k:"heal",x:p[0],y:p[1]-0.4,vx:Math.cos(a2)*3,vy:Math.sin(a2)*3-2,by:id,team:t,go:0,tgt:mm[1],amt:H.amt,t0:now});});
+      heal(st,id,id,H.self,now,ev);ev.push({k:"chord",id:id,n:Math.min(H.n,mates.length)});}
+    else if(a==="tempo"){var T=PUSH.TEMPO;if(PUSH.cdLeft(st,id,"sp2",now)>0)return ev;pcd(st,id,"sp2",now+T.cd);st.fast=st.fast||{};var ids=[];
+      for(var m2 in st.pos){if(st.teams[m2]!==t||!PUSH.alive(st,m2,now))continue;var q2=st.pos[m2];if(m2!==id&&(now-q2[2]>PUSH.FRESH_MS||Math.hypot(q2[0]-p[0],q2[1]-p[1])>T.r))continue;st.fast[m2]=now+T.ms;ids.push(m2);}
+      ev.push({k:"tempo",id:id,ids:ids,ms:T.ms,x:+p[0].toFixed(2),y:+p[1].toFixed(2)});}
+    else if(a==="sup"){if((st.sup[id]||0)<1)return ev;st.sup[id]=0;var D=PUSH.PARTY,got2=[];st.dance=st.dance||{};
+      enemies(st,id,now,function(e,q){if(Math.hypot(q[0]-p[0],q[1]-p[1])<=D.r){st.dance[e]=now+D.ms;delete st.guard[e];got2.push(e);}});
+      ev.push({k:"party",id:id,x:+p[0].toFixed(2),y:+p[1].toFixed(2),r:D.r,ids:got2,ms:D.ms});}
+    return ev;}
   /* a move: a = atk (o.n = 1..3, o.crit) / g1 (raise the wall) / g0 (let go: the slam) / rock / sup; o.a = the angle you face */
-  PUSH.act=function(st,I,id,a,now,o){o=o||{};var ev=[];if(!PUSH.alive(st,id,now)||(st.stun[id]||0)>now||st.win>=0)return ev;var p=st.pos[id];if(!p)return ev;
+  PUSH.act=function(st,I,id,a,now,o){o=o||{};var ev=[];if(!PUSH.alive(st,id,now)||PUSH.held(st,id,now)||st.win>=0)return ev;var p=st.pos[id];if(!p)return ev;
     var ang=isFinite(o.a)?+o.a:0;
+    if(st.cls[id]==="bard")return bardAct(st,I,id,a,now,o,p,ang,ev);
     if(a==="atk"){if(PUSH.cdLeft(st,id,"atk",now)>0||st.guard[id])return ev;pcd(st,id,"atk",now+PUSH.ATK_MS);var n=Math.max(1,Math.min(3,o.n|0||1)),M=PUSH.MAUL[n-1],cr=!!o.crit;
       ev.push({k:"swing",id:id,n:n,a:+ang.toFixed(2),crit:cr?1:0});
       enemies(st,id,now,function(e,q){if(inArc(p,q,ang,M.r,M.arc))hurt(st,I,id,e,M.dmg*(cr?PUSH.CRIT:1),now,ev,M.kb,cr);});}
@@ -1106,7 +1132,13 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
   /* the clock: boulders roll, a wall held too long slams by itself, the knocked out come back, the cart moves */
   PUSH.tick=function(st,I,now,dt){var ev=[];if(st.win>=0)return ev;
     for(var gid in st.guard)if(now-st.guard[gid].at>=PUSH.SLAM.max)ev=ev.concat(PUSH.act(st,I,gid,"g0",now,{a:st.guard[gid].a}));
-    for(var ri=st.rocks.length-1;ri>=0;ri--){var r=st.rocks[ri],sx=r.vx*dt,sy=r.vy*dt,gone=false;r.x+=sx;r.y+=sy;r.go+=Math.hypot(sx,sy);
+    for(var ni=st.rocks.length-1;ni>=0;ni--){var nr=st.rocks[ni];if(!nr.k||nr.k==="rock")continue;   /* the Bard's notes: they curve onto their target */
+      var tq=nr.tgt&&st.pos[nr.tgt],ok=tq&&PUSH.alive(st,nr.tgt,now)&&now-tq[2]<PUSH.FRESH_MS,V2=nr.k==="heal"?PUSH.HEAL.v:PUSH.NOTE.v;
+      if(ok){var dx=tq[0]-nr.x,dy=tq[1]-nr.y-0.2,dd=Math.hypot(dx,dy)||1,turn=Math.min(1,dt*(nr.k==="heal"?5:7));nr.vx+=(dx/dd*V2-nr.vx)*turn;nr.vy+=(dy/dd*V2-nr.vy)*turn;
+        if(dd<0.55){if(nr.k==="heal")heal(st,nr.by,nr.tgt,nr.amt,now,ev);else{var kp=st.pos[nr.by];st.pos[nr.by]=[nr.x-nr.vx*0.05,nr.y-nr.vy*0.05,now];hurt(st,I,nr.by,nr.tgt,nr.dmg,now,ev,0,!!nr.crit);if(kp)st.pos[nr.by]=kp;else delete st.pos[nr.by];}st.rocks.splice(ni,1);continue;}}
+      nr.x+=nr.vx*dt;nr.y+=nr.vy*dt;nr.go+=Math.hypot(nr.vx,nr.vy)*dt;
+      if(now-nr.t0>PUSH.NOTE.life||(!ok&&nr.go>PUSH.NOTE.range)||I.solid(nr.x,nr.y+0.3)){ev.push({k:"fizz",i:nr.i,x:+nr.x.toFixed(2),y:+nr.y.toFixed(2),h:nr.k==="heal"?1:0});st.rocks.splice(ni,1);}}
+    for(var ri=st.rocks.length-1;ri>=0;ri--){var r=st.rocks[ri];if(r.k&&r.k!=="rock")continue;var sx=r.vx*dt,sy=r.vy*dt,gone=false;r.x+=sx;r.y+=sy;r.go+=Math.hypot(sx,sy);
       if(I.solid(r.x,r.y)||r.go>PUSH.ROCK.range){ev.push({k:"crumble",i:r.i,x:+r.x.toFixed(2),y:+r.y.toFixed(2)});st.rocks.splice(ri,1);continue;}
       enemies(st,r.by,now,function(e,q){if(gone||st.teams[e]===r.team)return;if(Math.hypot(q[0]-r.x,q[1]-r.y)<PUSH.ROCK.r+0.35){gone=true;var keep=st.pos[r.by];st.pos[r.by]=[r.x-r.vx*0.05,r.y-r.vy*0.05,now];hurt(st,I,r.by,e,PUSH.ROCK.dmg,now,ev,PUSH.ROCK.kb,false);st.pos[r.by]=keep;}});
       if(gone){ev.push({k:"crumble",i:r.i,x:+r.x.toFixed(2),y:+r.y.toFixed(2)});st.rocks.splice(ri,1);}}
@@ -1127,7 +1159,8 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
   /* the time ran out with the cart short of the end: the defenders win */
   PUSH.timeUp=function(st){if(st.win<0){st.win=1;return[{k:"win",t:1}];}return[];};
   /* what the server sends everyone (times as ms left, so clocks don't matter) */
-  PUSH.pub=function(st,now){var o={teams:st.teams,cls:st.cls,hp:st.hp,sup:{},dead:{},stun:{},guard:{},cart:{d:+st.cart.d.toFixed(2),cp:st.cart.cp,s:st.cart.s},rocks:st.rocks.map(function(r){return[r.i,+r.x.toFixed(2),+r.y.toFixed(2),+r.vx.toFixed(2),+r.vy.toFixed(2)];}),score:{},kos:st.kos,win:st.win,cd:{}};
+  PUSH.pub=function(st,now){var o={teams:st.teams,cls:st.cls,hp:st.hp,sup:{},dead:{},stun:{},guard:{},cart:{d:+st.cart.d.toFixed(2),cp:st.cart.cp,s:st.cart.s},rocks:st.rocks.map(function(r){return[r.i,+r.x.toFixed(2),+r.y.toFixed(2),+r.vx.toFixed(2),+r.vy.toFixed(2),r.k==="note"?1:r.k==="heal"?2:0,r.tgt||0,r.crit?1:0];}),score:{},kos:st.kos,win:st.win,cd:{},fast:{},dance:{}};
+    for(var f in st.fast||{})if(st.fast[f]>now)o.fast[f]=st.fast[f]-now;for(var dz in st.dance||{})if(st.dance[dz]>now)o.dance[dz]=st.dance[dz]-now;
     for(var k in st.sup)o.sup[k]=+st.sup[k].toFixed(3);for(var d in st.dead)o.dead[d]=Math.max(0,st.dead[d]-now);for(var s in st.stun)if(st.stun[s]>now)o.stun[s]=st.stun[s]-now;
     for(var g in st.guard)o.guard[g]=+st.guard[g].a.toFixed(2);for(var sc in st.score)o.score[sc]=Math.round(st.score[sc]);
     for(var c in st.cd){var cc=st.cd[c],oc={};for(var ck in cc)if(cc[ck]>now)oc[ck]=cc[ck]-now;o.cd[c]=oc;}return o;};
@@ -1136,11 +1169,13 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
     if(m.dead){st.dead={};for(var d in m.dead)st.dead[d]=now+m.dead[d];}if(m.stun){st.stun={};for(var s in m.stun)st.stun[s]=now+m.stun[s];}
     if(m.guard){st.guard={};for(var g in m.guard)st.guard[g]={a:m.guard[g],at:now};}
     if(m.cart){st.cart.d=m.cart.d;st.cart.cp=m.cart.cp;st.cart.s=m.cart.s;}
-    if(m.rocks)st.rocks=m.rocks.map(function(r){return{i:r[0],x:r[1],y:r[2],vx:r[3],vy:r[4],go:0};});
+    if(m.rocks)st.rocks=m.rocks.map(function(r){return{i:r[0],x:r[1],y:r[2],vx:r[3],vy:r[4],go:0,k:r[5]===1?"note":r[5]===2?"heal":"rock",tgt:r[6]||null,crit:r[7]};});
+    if(m.fast){st.fast={};for(var f in m.fast)st.fast[f]=now+m.fast[f];}if(m.dance){st.dance={};for(var dz in m.dance)st.dance[dz]=now+m.dance[dz];}
     if(m.cd){st.cd={};for(var c in m.cd){var oc={};for(var ck in m.cd[c])oc[ck]=now+m.cd[c][ck];st.cd[c]=oc;}}};
   /* a bot's turn (server bots and practice dancers): b = {x, y, face(angle), wp, wpAt, cmb, atkAt, gAt, rockAt}. Returns
      [mx, my] (a direction to walk, length 0..1) and pushes any moves it makes onto acts as [a, opts] */
-  PUSH.bot=function(st,I,id,b,now,acts,skill){skill=skill===undefined?0.8:skill;var t=PUSH.teamOf(st,id);if(!PUSH.alive(st,id,now)||(st.stun[id]||0)>now)return[0,0];
+  PUSH.bot=function(st,I,id,b,now,acts,skill){skill=skill===undefined?0.8:skill;var t=PUSH.teamOf(st,id);if(!PUSH.alive(st,id,now)||PUSH.held(st,id,now))return[0,0];
+    if(st.cls[id]==="bard")return bardBot(st,I,id,b,now,acts,skill,t);
     var cp=PUSH.at(I,st.cart.d),best=null,bd=1e9,near=0;
     enemies(st,id,now,function(e,q){var d=Math.hypot(q[0]-b.x,q[1]-b.y);if(d<3)near++;if(d<bd){bd=d;best=q;}});
     var hp=st.hp[id]/PUSH.maxHp(st,id),goal;
@@ -1156,6 +1191,34 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
       if(Math.hypot(goal[0]-b.x,goal[1]-b.y)<0.6)return[0,0];}
     if(!b.wp||now>(b.wpAt||0)){b.wp=CTF.path(I,b.x,b.y,goal[0],goal[1],false);b.wpAt=now+300;}
     var dx=b.wp[0]-b.x,dy=b.wp[1]-b.y,dd=Math.hypot(dx,dy)||1;if(!(best&&bd<6))b.face=Math.atan2(dy,dx);return[dx/dd,dy/dd];};
+  /* the Bard bot: stays a few steps behind its team, heals whoever's hurt, speeds the team up at the cart, plinks notes at the nearest enemy */
+  function bardBot(st,I,id,b,now,acts,skill,t){var best=null,bd=1e9,near=0,hurtN=0,mates=0;
+    enemies(st,id,now,function(e,q){var d=Math.hypot(q[0]-b.x,q[1]-b.y);if(d<PUSH.PARTY.r*0.8)near++;if(d<bd){bd=d;best=q;}});
+    for(var m in st.pos){if(m===id||st.teams[m]!==t||!PUSH.alive(st,m,now))continue;var q=st.pos[m];if(Math.hypot(q[0]-b.x,q[1]-b.y)>PUSH.HEAL.r)continue;mates++;if(st.hp[m]<PUSH.maxHp(st,m)*0.65)hurtN++;}
+    var fa=best?Math.atan2(best[1]-b.y,best[0]-b.x):b.face;if(best&&bd<PUSH.NOTE.range)b.face=fa;
+    if((st.sup[id]||0)>=1&&near>=2)acts.push(["sup",{a:fa}]);
+    else if((hurtN||st.hp[id]<PUSH.maxHp(st,id)*0.5)&&PUSH.cdLeft(st,id,"sp1",now)<=0)acts.push(["heal",{a:fa}]);
+    else if(PUSH.cdLeft(st,id,"sp2",now)<=0&&mates>=1&&Math.random()<0.03*skill)acts.push(["tempo",{a:fa}]);
+    else if(best&&bd<PUSH.NOTE.range&&now>(b.atkAt||0)){acts.push(["atk",{a:fa,crit:Math.random()<0.25*skill}]);b.atkAt=now+420/Math.max(0.5,skill);}
+    var ahead=PUSH.at(I,st.cart.d+(t===0?-2.6:3.6)),goal=[ahead[0]+Math.sin(now/1000+id.length)*1.2,ahead[1]+Math.cos(now/1200+id.length)*1.2];
+    if(best&&bd<3){goal=[b.x-(best[0]-b.x),b.y-(best[1]-b.y)];}   /* too close: back off */
+    goal=[Math.max(1.5,Math.min(I.w-1.5,goal[0])),Math.max(1.5,Math.min(I.h-1.5,goal[1]))];if(I.solid(goal[0],goal[1]))goal=[ahead[0],ahead[1]];
+    if(Math.hypot(goal[0]-b.x,goal[1]-b.y)<0.6)return[0,0];
+    if(!b.wp||now>(b.wpAt||0)){b.wp=CTF.path(I,b.x,b.y,goal[0],goal[1],false);b.wpAt=now+300;}
+    var dx=b.wp[0]-b.x,dy=b.wp[1]-b.y,dd=Math.hypot(dx,dy)||1;if(!(best&&bd<PUSH.NOTE.range))b.face=Math.atan2(dy,dx);return[dx/dd,dy/dd];}
+  /* a floating note (red: hurts, green: heals): a pixel quaver with a glow, bobbing */
+  PUSH.drawNote=function(g,X,Y,s,kind,now,crit){var P=Math.max(1,Math.round(s/14))*(crit?2:1),col=kind==="heal"?"#4CC38A":"#E8505B",lt=kind==="heal"?"#b8ffd8":"#ffb0b6";X=Math.round(X);Y=Math.round(Y+Math.sin(now/120+X)*P);
+    var N=["..##","..#.#","..#..#","..#..","###..","###.."];g.globalAlpha=0.35;g.fillStyle=col;PX.disc(g,X+P*2,Y+P*3,P*5,P);g.globalAlpha=1;
+    N.forEach(function(r,j){for(var i=0;i<r.length;i++)if(r[i]==="#"){g.fillStyle="#120e1e";g.fillRect(X+i*P-P,Y+j*P-P,P*3,P*3);}});
+    N.forEach(function(r,j){for(var i=0;i<r.length;i++)if(r[i]==="#"){g.fillStyle=j===0?lt:col;g.fillRect(X+i*P,Y+j*P,P,P);}});};
+  /* the Bard's harp, held up in front: a gold frame (pillar, curved neck), a soundboard and strings that glow when plucked */
+  PUSH.drawHarp=function(g,X,Y,s,mir,glow){var P=Math.max(1,Math.round(s/12)),m=mir?-1:1;X=Math.round(X);Y=Math.round(Y);
+    var px=function(x,y,w,h,c){g.fillStyle=c;g.fillRect(m>0?X+x*P:X-(x+w)*P,Y+y*P,w*P,h*P);};
+    /* pillar down the front, a curved neck over the top, the soundboard as the long slope at the back, strings between */
+    var neck=[[0,1],[1,0],[2,0],[3,0],[4,1],[5,1],[6,2],[7,3]],sb=[[7,3],[6,4],[6,5],[5,6],[4,7],[3,8],[2,9],[1,10]];
+    px(-1,0,3,12,"#120e1e");neck.forEach(function(q){px(q[0]-1,q[1]-1,3,3,"#120e1e");});sb.forEach(function(q){px(q[0]-1,q[1]-1,3,3,"#120e1e");});
+    for(var k=1;k<7;k+=2){var top=k<=3?1:k<=5?2:3,bot=11-k;px(k,top,1,Math.max(1,bot-top),glow?"#ffffff":"#f0e6c0");}   /* strings */
+    px(0,0,1,11,"#e8b83a");px(0,11,2,1,"#c99a2a");neck.forEach(function(q){px(q[0],q[1],1,1,"#f5d36a");});sb.forEach(function(q){px(q[0],q[1],1,1,"#9a6a32");});};
   /* ---- drawing ---- */
   /* the track: sleepers and two rails along the path, the stretch behind the cart lit in the attackers' red; flags at the checkpoints */
   PUSH.drawTrack=function(g,I,v,st,now){var s=v.s,P=Math.max(1,Math.round(s/8)),dd=st?st.cart.d:0;
@@ -3345,6 +3408,6 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
 
   return{slice:kqSlice,windows:function(c,dur,per,lens){return kqWindows(c,dur,per,lens);}};
   })();
-  return{KQ:KQ,neonKey:neonKey,NEON_KEYS:["#3DF2FF","#FF3DA8","#B6FF3D","#FFE83D","#B98CFF","#FF8A3D"],elbows:elbows,BALLSIM:BALLSIM,neonOf:function(L){return NEON?neonCol(L):null;},SWIM:SWIMX,BAND:BANDX,emoteIcon:emoteIcon,EMOTES:["hearts","bigheart","clap","exclaim","confused","happy","excited","wow","omg","surprised"],UI:UI,PX:PX,MOSH:MOSHX,FIG:FIG,CTF:CTF,PUSH:PUSH,face8:face8,get neon(){return !!NEON;},setForce:function(f){FORCE=f||null;},get forcing(){return !!FORCE;},SKI:SK,PIPE:PP,KEEPY:{TYPES:KTYPES,make:keepyMake,advance:keepyAdvance,hit:keepyHit,draw:function(g,objs,P,sc,now){objs.forEach(function(o){withAdj("prop:"+o.type,g,function(){keepyDraw(g,[o],P,sc,now);});});}},rink:function(g,G0,now,k,ice){return withAdj(ice?"prop:ice":"prop:rink",g,function(){return rink(g,G0,now,k,ice);});},rinkGeom:rinkGeom,walkStep:walkStep,walkPose:walkPose,footShadow:footShadow,keyPad:keyPad,keyPadSpot:keyPadSpot,VERSION:"1.82.262",REACTS:REACTS,REACT_MS:REACT_MS,reactPose:reactPose,reactFx:reactFx,envPose:envPose,envFx:envFx,waterY:waterY,crowdPose:crowdPose,follower:follower,primeFx:primeFx,jumboFrame:jumboFrame,crowdFx:crowdFx,crowdLift:crowdLift,CROWD_MS:CROWD_MS,CROWD_KINDS:CROWD_KINDS,fxBack:fxBack,fxFront:fxFront,FX_DEFAULT:FX_DEFAULT,DANCES:DANCES,dance:dance,danceMove:danceMove,base:danceBase,DTWEAK:DTWEAK,maker:maker,drawChar:drawChar,wormPose:function(ph){return wPose(ph,0,0);},joints:joints,LIMB:LIMB,pixText:pixText,nameTag:nameTag,botIcon:botIcon,scene:scene,sceneP:sceneP,keyboard:function(g,x,y,p,l,c){return withAdj("prop:keyboard",g,function(){var r=PAINT.holes("keyboard",g,x,y,p,function(gg){return keyboard(PAINT.replaced("keyboard")?PAINT.dummy():gg,x,y,p,l,c);});PAINT.at(g,"keyboard",x,y,p);return r;});},micStand:function(g,x,y,p){return withAdj("prop:mic",g,function(){var r=PAINT.holes("mic",g,x,y,p,function(gg){return micStand(PAINT.replaced("mic")?PAINT.dummy():gg,x,y,p);});PAINT.at(g,"mic",x,y,p);return r;});},reloadAdj:adjLoad,paint:PAINT,isolate:function(p){ISO=p||null;},hideChars:function(b){HIDECHAR=!!b;},noAdj:function(b){NOADJ=!!b;},withAdj:withAdj,
+  return{KQ:KQ,neonKey:neonKey,NEON_KEYS:["#3DF2FF","#FF3DA8","#B6FF3D","#FFE83D","#B98CFF","#FF8A3D"],elbows:elbows,BALLSIM:BALLSIM,neonOf:function(L){return NEON?neonCol(L):null;},SWIM:SWIMX,BAND:BANDX,emoteIcon:emoteIcon,EMOTES:["hearts","bigheart","clap","exclaim","confused","happy","excited","wow","omg","surprised"],UI:UI,PX:PX,MOSH:MOSHX,FIG:FIG,CTF:CTF,PUSH:PUSH,face8:face8,get neon(){return !!NEON;},setForce:function(f){FORCE=f||null;},get forcing(){return !!FORCE;},SKI:SK,PIPE:PP,KEEPY:{TYPES:KTYPES,make:keepyMake,advance:keepyAdvance,hit:keepyHit,draw:function(g,objs,P,sc,now){objs.forEach(function(o){withAdj("prop:"+o.type,g,function(){keepyDraw(g,[o],P,sc,now);});});}},rink:function(g,G0,now,k,ice){return withAdj(ice?"prop:ice":"prop:rink",g,function(){return rink(g,G0,now,k,ice);});},rinkGeom:rinkGeom,walkStep:walkStep,walkPose:walkPose,footShadow:footShadow,keyPad:keyPad,keyPadSpot:keyPadSpot,VERSION:"1.82.263",REACTS:REACTS,REACT_MS:REACT_MS,reactPose:reactPose,reactFx:reactFx,envPose:envPose,envFx:envFx,waterY:waterY,crowdPose:crowdPose,follower:follower,primeFx:primeFx,jumboFrame:jumboFrame,crowdFx:crowdFx,crowdLift:crowdLift,CROWD_MS:CROWD_MS,CROWD_KINDS:CROWD_KINDS,fxBack:fxBack,fxFront:fxFront,FX_DEFAULT:FX_DEFAULT,DANCES:DANCES,dance:dance,danceMove:danceMove,base:danceBase,DTWEAK:DTWEAK,maker:maker,drawChar:drawChar,wormPose:function(ph){return wPose(ph,0,0);},joints:joints,LIMB:LIMB,pixText:pixText,nameTag:nameTag,botIcon:botIcon,scene:scene,sceneP:sceneP,keyboard:function(g,x,y,p,l,c){return withAdj("prop:keyboard",g,function(){var r=PAINT.holes("keyboard",g,x,y,p,function(gg){return keyboard(PAINT.replaced("keyboard")?PAINT.dummy():gg,x,y,p,l,c);});PAINT.at(g,"keyboard",x,y,p);return r;});},micStand:function(g,x,y,p){return withAdj("prop:mic",g,function(){var r=PAINT.holes("mic",g,x,y,p,function(gg){return micStand(PAINT.replaced("mic")?PAINT.dummy():gg,x,y,p);});PAINT.at(g,"mic",x,y,p);return r;});},reloadAdj:adjLoad,paint:PAINT,isolate:function(p){ISO=p||null;},hideChars:function(b){HIDECHAR=!!b;},noAdj:function(b){NOADJ=!!b;},withAdj:withAdj,
     looks:{OPTS:OPTS,KEYS:KEYS,count:count,pack:pack,unpack:unpack,random:random,fromColor:fromColor,topColor:topColor,colOf:colOf,SKIN:SKIN,HAIRCOL:HAIRCOL,CLOTH:CLOTH},shade:shade};
 })();
