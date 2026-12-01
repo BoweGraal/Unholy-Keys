@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.277 — Push the amp: picker by role, swap pads (server change)
+- The fighter picker is split into TANK (Bassist, Roadie), SUPPORT (Bard, Singer, Conductor) and DPS (Shredder, Drummer, Blade dancer, DJ, Keytar).
+- Each team's room has a SWAP pad in the corner away from where you spawn. Step on it mid-round and the picker opens as "SWITCH FIGHTER". Pick a card to switch on the spot, or walk off / tap BACK TO THE FIGHT to keep yours.
+- You can only switch on your pad (or while knocked out); the server checks. Switching gives you the new fighter's full health and ends any beam, solo or vanish you had going. Supers keep their charge.
+- The move stick and mini leaderboard hide while the picker is open, so they don't cover the cards.
+- Check: mid-round, walk back to your room, step on the SWAP pad, switch to another class, and walk off.
+
 ## v1.82.276 — Push the amp: 7 new classes (server change)
 All 10 classes are in the picker now. Aimed skills marked "queue" are tap, aim with the right stick, let go. Everything else is instant.
 - **Drummer** (Damage, 300): boomerang drumsticks (hit going out and coming back) · FILL roll + cymbal crash stun · KICK queue: cone blast-back · DRUM SOLO: rings of sticks every beat for 4 s.
