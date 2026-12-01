@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.303 — Roadie: aimed trap, visible speaker, wrench boost (server change)
+- TRAP is now a queued skill: tap it, hold the right stick and a line shows where it'll land (up to 4.5 tiles, stops at walls), let go to toss it there. On PC: press E, the coil lands where you click (up to 4.5 tiles).
+- The speaker turret no longer blends in: it's outlined in your team colour, has a team ring on the floor and a blinking light on top.
+- Smack your own speaker with the wrench and it fires twice as fast for 4 seconds ("FASTER!", its light blinks fast and the outline flashes yellow).
+- Check: as the Roadie, drop a trap with the stick; put up the speaker and hit it with the wrench.
+
 ## v1.82.302 — DJ Sound shield (replaces Scratch); phone UI fixes (server change)
 - DJ spell 2 is now **Sound shield**: you and every teammate within 4 tiles get a small shield that soaks 60 damage for 4 seconds (11 s cooldown).
   - It goes off as a little light show: coloured beams sweep round the circle, then sparkles.

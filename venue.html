@@ -28,16 +28,16 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.302"></script>
-<script src="tune.js?v=1.82.302"></script>
-<script src="gfx.js?v=1.82.302"></script>
-<script src="art.js?v=1.82.302"></script>
-<script src="chart2.js?v=1.82.302"></script>
-<script src="qr.js?v=1.82.302"></script>
-<script src="voice.js?v=1.82.302"></script>
-<script src="instruments.js?v=1.82.302"></script>
-<script src="kart.js?v=1.82.302"></script>
-<script src="explain.js?v=1.82.302"></script>
+<script src="px8.js?v=1.82.303"></script>
+<script src="tune.js?v=1.82.303"></script>
+<script src="gfx.js?v=1.82.303"></script>
+<script src="art.js?v=1.82.303"></script>
+<script src="chart2.js?v=1.82.303"></script>
+<script src="qr.js?v=1.82.303"></script>
+<script src="voice.js?v=1.82.303"></script>
+<script src="instruments.js?v=1.82.303"></script>
+<script src="kart.js?v=1.82.303"></script>
+<script src="explain.js?v=1.82.303"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8234,7 +8234,7 @@ var PUSHG=(function(){
   function aimAng(){if(stk.id!==null&&stk.a!==null)return stk.a;if(mouse.on&&FINEP&&lastV){var dx=mouse.x-lastV.X(me.x),dy=mouse.y-(lastV.Y(me.y)-lastV.s*0.5);if(Math.hypot(dx,dy)>8)return Math.atan2(dy,dx);}return face;}
   function input(){var x=(held.right?1:0)-(held.left?1:0),y=(held.down?1:0)-(held.up?1:0);if(joy.id!==null&&Math.hypot(joy.x,joy.y)>0.15){x=joy.x;y=joy.y;}var m=Math.hypot(x,y);if(m>1){x/=m;y/=m;}return{x:x,y:y};}
   function act(a,o){if(!on||!going()||pickOpen&&a!=="g0")return;var now=Date.now();o=o||{};if(o.a===undefined)o.a=aimAng();
-    var cl0=st&&st.cls[myId];if(FINEP&&mouse.on&&lastV&&o.n===undefined&&((a==="sp1"&&(cl0==="dj"||cl0==="cond"))||(a==="sup"&&cl0==="road")))o.n=Math.max(5,Math.round(Math.hypot(mouse.x-lastV.X(me.x),mouse.y-(lastV.Y(me.y)-lastV.s*0.5))/lastV.s*10));   /* PC: zones and the stage dive land under the cursor */
+    var cl0=st&&st.cls[myId];if(FINEP&&mouse.on&&lastV&&o.n===undefined&&((a==="sp1"&&(cl0==="dj"||cl0==="cond"))||(a==="sup"&&cl0==="road")||(a==="sp2"&&cl0==="road")))o.n=Math.max(5,Math.round(Math.hypot(mouse.x-lastV.X(me.x),mouse.y-(lastV.Y(me.y)-lastV.s*0.5))/lastV.s*10));   /* PC: zones and the stage dive land under the cursor */
     if(local()){st.pos[myId]=[me.x,me.y,now];events(P.act(st,I,myId,a,now,o));}
     else{wsSend({type:"push-act",a:a,o:{a:+o.a.toFixed(3),n:o.n|0,crit:o.crit?1:0,heal:o.heal?1:0}});
       if(a==="atk"){var am=anim[myId]=anim[myId]||{},pw2=am.sw,tn=performance.now();am.sw={n:o.n,at:tn,a:o.a,crit:o.crit,ch:!!(pw2&&o.n>1&&tn-pw2.at<1200)};if(o.n===3&&isBass()&&!local())slamFx(myId,o.a);}   /* show your own swing at once */
@@ -8247,7 +8247,7 @@ var PUSHG=(function(){
   var ARM={cab:{n:"CAB",h:"aim · let go: charge",c:"#8a7dff",len:5,cd:"sp1"},rock:{n:"SUB",h:"aim · let go",c:"#3DF2FF",len:8,cd:"sp2"},beam:{n:"BEAM",h:"hold · aim",c:"#ff6fae",len:0,cd:"sp2"}};
   /* the new seven: how each one's buttons work. atk: auto (hold to keep firing) / combo / charge (hold, let go to fire); s1/s2: i = instant, q = queues on the stick */
   var XC={drum:{atk:"auto",cd:520,s1:"i",s2:"q",q2:["KICK",2.6,"#F5C518"]},blade:{atk:"combo",cd:220,s1:"i",s2:"i"},dj:{atk:"auto",cd:380,s1:"q",s2:"i",q1:["DECK",6,"#ff6fae"]},
-    key:{atk:"charge",cd:1000,s1:"i",s2:"i"},sing:{atk:"auto",cd:520,s1:"q",s2:"i",q1:["MIC",7,"#F5C518"]},road:{atk:"auto",cd:480,s1:"i",s2:"i"},cond:{atk:"auto",cd:300,s1:"q",s2:"i",q1:["SHIFT",6,"#B98CFF"]}};
+    key:{atk:"charge",cd:1000,s1:"i",s2:"i"},sing:{atk:"auto",cd:520,s1:"q",s2:"i",q1:["MIC",7,"#F5C518"]},road:{atk:"auto",cd:480,s1:"i",s2:"q",q2:["TRAP",4.5,"#F5C518"]},cond:{atk:"auto",cd:300,s1:"q",s2:"i",q1:["SHIFT",6,"#B98CFF"]}};
   function xcls(){return st&&XC[st.cls[myId]]?st.cls[myId]:null;}
   var keyCh=0;
   function xAtk(){var c=xcls(),X=XC[c];if(dead||!going())return;var now=performance.now();if(X.atk==="charge"){if(!keyCh)keyCh=now;return;}if(now<swEnd)return;
@@ -8266,7 +8266,7 @@ var PUSHG=(function(){
     dj:[["RECORDS","Records that bounce off walls"],["DECK","Turntable: tap, aim, let go"],["SHIELD","Sound shield: a small shield for your team in the circle"],["DROP","Bass drop"]],
     key:[["KEYS","Hold to charge, let go to fire"],["ARP","Arpeggio: three quick shots"],["PAD","Synth pad: a wall shots stop at"],["GLISS","Glissando: a beam across the map"]],
     sing:[["SHOUT","Shout"],["MIC","Mic swing: tap, aim, let go to pull"],["HYPE","Hype: team takes less damage"],["ENCORE","Encore: bring your team back"]],
-    road:[["WRENCH","Wrench"],["SPEAKER","Speaker stack turret"],["TRAP","Cable trap"],["DIVE","Stage dive: aim where to land"]],
+    road:[["WRENCH","Wrench"],["SPEAKER","Speaker stack turret"],["TRAP","Cable trap: hold the stick to aim, let go to drop"],["DIVE","Stage dive: aim where to land"]],
     cond:[["BATON","Baton: heal a teammate or zap an enemy"],["SHIFT","Tempo shift: tap, aim, let go"],["CUE","Cue: a teammate does double"],["FERMATA","Fermata: freeze enemies"]]};
   function relabel(){var pb=$("pushBtns");if(pb)pb.classList.remove("stk2");var L=LABELS[st&&LABELS[st.cls[myId]]?st.cls[myId]:"bass"];
     if(FINEP){var mh=document.getElementById("moveHint"),mt="Move: WASD · aim with the mouse · hold left click: "+L[0][0]+" · Q: "+L[1][0]+" · E: "+L[2][0]+" · R: "+L[3][0]+" (ultimate)"+({bard:" · right click: HEAL notes",cond:" · right click: HEAL beam (left zaps)",shred:" · right click: hold the BEAM"}[st&&st.cls[myId]]||"")+" · aimed spells: press the key, then click (hold for the beam)";if(mh&&GAME.mode==="push"&&mh.textContent!==mt)mh.textContent=mt;}if(isBard()&&healMode)L=[["HEAL","Healing notes: push the stick toward a teammate"],["ATTACK","Back to attacking"],L[2],L[3]];["puAtk","puS1","puS2","puSup"].forEach(function(id,i){var b=$(id);if(!b||(i===0&&armed))return;var bb=b.querySelector("b");if(bb&&bb.textContent!==L[i][0])bb.textContent=L[i][0];b.setAttribute("aria-label",L[i][1]);});
@@ -8297,9 +8297,10 @@ var PUSHG=(function(){
     function reach(len){var d=0;while(d<len){var nd=d+0.2;if(I.solid(me.x+cc*nd,me.y+ss*nd))break;d=nd;}return d;}   /* how far before a wall */
     function line(len,w){var d=reach(len),n=Math.max(2,Math.round(d*V.s/(z*1.5)));g.globalAlpha=pul;g.fillStyle=ak.c;for(var i=0;i<=n;i++){var u=i/n*d*V.s;g.fillRect(Math.round(hx+cc*u)-w/2,Math.round(hy+ss*u)-w/2,w,w);}
       g.globalAlpha=pul+0.25;g.fillStyle="#fff";var ex=Math.round(hx+cc*d*V.s),ey=Math.round(hy+ss*d*V.s);g.fillRect(ex-w,ey-w,w*2,w*2);g.globalAlpha=1;return d;}
-    var kind=armed==="beam"?"beam":armed==="cab"?"dash":armed==="rock"?"line":c==="drum"?"cone":c==="sing"?"line":(c==="dj"||c==="cond")?"zone":"line";
+    var kind=armed==="beam"?"beam":armed==="cab"?"dash":armed==="rock"?"line":c==="drum"?"cone":c==="sing"?"line":(c==="dj"||c==="cond")?"zone":c==="road"?"trap":"line";
     if(kind==="beam"){var d=reach(P.BEAM.range),w=Math.max(z*2,Math.round(V.s/4));g.globalAlpha=pul*0.8;g.fillStyle=ak.c;var n=Math.max(2,Math.round(d*V.s/(z)));for(var i=0;i<=n;i++){var u=i/n*d*V.s;g.fillRect(Math.round(hx+cc*u)-w/2,Math.round(hy+ss*u)-w/2,w,w);}
       g.globalAlpha=pul*0.6;g.fillStyle="#fff";for(var j=0;j<=n;j+=2){var u2=j/n*d*V.s;g.fillRect(Math.round(hx+cc*u2)-z/2,Math.round(hy+ss*u2)-z/2,z,z);}g.globalAlpha=1;}
+    else if(kind==="trap"){var tdd=reach(P.TRAP.far);if(FINEP&&mouse.on){var tmw=Math.hypot(mouse.x-hx,mouse.y-hy)/V.s;tdd=Math.min(tdd,Math.max(0.5,tmw));}line(tdd,z);var tx2=V.X(me.x+cc*tdd),ty2=V.Y(me.y+ss*tdd);g.globalAlpha=pul+0.2;g.strokeStyle=ak.c;ART.PX.ringO(g,tx2,ty2,V.s*0.4,V.s*0.22,0,Math.max(2,z));g.globalAlpha=1;}   /* the trap lands at the end of the line */
     else if(kind==="dash")line(P.CHARGE.len,Math.max(z*2,Math.round(V.s/3)));
     else if(kind==="line")line(armed==="rock"?8:c==="sing"?P.MIC.range:ak.len||6,z*1.5);
     else if(kind==="cone"){var r=P.KICK.r*V.s,arc=P.KICK.arc;g.globalAlpha=pul;g.fillStyle=ak.c;for(var rr=0.35;rr<=1.001;rr+=0.2){var m=Math.max(6,Math.round(r*rr*arc*2/(z*1.5)));for(var k=0;k<=m;k++){var aa=a-arc+2*arc*k/m;g.fillRect(Math.round(hx+Math.cos(aa)*r*rr)-z/2,Math.round(hy+Math.sin(aa)*r*rr)-z/2,z,z);}}g.globalAlpha=1;}
@@ -8373,6 +8374,7 @@ var PUSHG=(function(){
       if(e.k==="slash"&&tq0)fx.push({k:"cone",x:tq0[0],y:tq0[1],a:e.a,r:1.5,t:now,col:e.crit?"#F5C518":"#e8eef8",thin:1});}
     else if(e.k==="crash"){fx.push({k:"quake",x:e.x,y:e.y,r:e.r,t:now});fx.push({k:"clang",x:e.x,y:e.y+0.6,t:now});}
     else if(e.k==="zone"){fx.push({k:"ring",x:e.x,y:e.y,r:1.5,t:now,col:"#ff6fae"});}
+    else if(e.k==="tboost"){fx.push({k:"ring",x:e.x,y:e.y,r:0.8,t:now,col:"#F5C518"});fx.push({k:"num",x:e.x,y:e.y-1,txt:"FASTER!",col:"#F5C518",t:now});}
     else if(e.k==="turret"){fx.push({k:"dust",x:e.x,y:e.y,t:now});if(e.id===myId)banner("SPEAKER UP","#F5C518");}
     else if(e.k==="trapset"&&e.id===myId)banner("TRAP SET","#F5C518");
     else if(e.k==="trip"){fx.push({k:"clang",x:e.x,y:e.y,t:now});fx.push({k:"num",x:e.x,y:e.y-0.4,txt:"TRIPPED!",col:"#F5C518",t:now,big:1});if(e.id===myId)banner("TRIPPED!","#F5C518");}
@@ -11511,7 +11513,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.302",SERVER_VERSION="";
+var PAGE_VERSION="1.82.303",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -12858,8 +12860,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.302"></script>
-<script src="keyquest.js?v=1.82.302"></script>
+<script src="lab.js?v=1.82.303"></script>
+<script src="keyquest.js?v=1.82.303"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>
