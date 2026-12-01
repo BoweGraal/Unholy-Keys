@@ -213,12 +213,21 @@ function cleanSki(c) {
 /* the Mars Rally track maths (shared with the pages): checks a track the performer built before passing it on */
 var KARTGEO = { clean: function() { return null; } }; try { KARTGEO = require("../kart.js").geo; } catch (e) {}
 /* capture the flag: the rules live in art.js (shared with every screen); the server is the referee */
-var CTF = null;
+var CTF = null, PUSH = null;
 try {
   var vmx = require("vm"), actx = { window: {}, document: { createElement: function() { return { getContext: function() { return null; } }; } }, localStorage: { getItem: function() { return null; }, setItem: function() {} }, Math: Math, Date: Date, Int32Array: Int32Array };
   vmx.createContext(actx); vmx.runInContext(fs.readFileSync(path.join(__dirname, "..", "art.js"), "utf8"), actx);
-  CTF = (actx.window.ART || actx.ART).CTF;
+  CTF = (actx.window.ART || actx.ART).CTF; PUSH = (actx.window.ART || actx.ART).PUSH || null;
 } catch (e) { console.log("capture the flag rules not loaded:", e.message); }
+/* Push the amp: the referee's state for everyone (the map goes in the round message only) */
+function pushPublic(c, withMap) { var o = PUSH.pub(c.st, Date.now()); if (withMap) o.map = c.map; return o; }
+function pushScores(code, c) { var r = rooms[code]; if (!r) return; for (var id in c.st.score) { var v = r.viewers.get(id); if (v) { v.roundScore = Math.round(c.st.score[id]); v.danced = true; } } }
+function pushSend(code, c, ev) { c.sentAt = Date.now(); var m = pushPublic(c, false); m.type = "push"; m.ev = ev || []; broadcast(code, m); }
+/* the referee's clock: boulders, respawns, the cart; the song ending with the cart short of the end is a win for the defenders */
+function pushTick(code) { var r = rooms[code], rd = r && r.round, c = rd && rd.push; if (!c) return; var now = Date.now(), dt = Math.min(0.25, (now - (c.t || now)) / 1000); c.t = now;
+  var ev = []; if (rd.phase === "play") ev = PUSH.tick(c.st, c.I, now, dt); else if (rd.phase === "tally" || rd.phase === "results") { ev = PUSH.timeUp(c.st); if (!ev.length) { clearInterval(c.timer); c.timer = null; return; } }
+  else return;
+  if (ev.length || now - (c.sentAt || 0) > 150) pushSend(code, c, ev); if (now - (c.scAt || 0) > 1000 || ev.length) { c.scAt = now; pushScores(code, c); } }
 function ctfPublic(c) { if (!c) return null; var nw = Date.now(), st = c.st, o = { map: c.map, teams: st.teams, flags: st.flags, caps: st.caps, rf: c.I.refills.map(function(q, i) { return CTF.refillLeft(st, i, nw); }) };
   if (st.kart) {   /* Kart Flag: ms left on timers (clocks differ), oil spots, who holds what */
     var left = function(m) { var r = {}; for (var k in m) { var l = (m[k] || 0) - nw; if (l > 0) r[k] = l; } return r; }, cd = {}; for (var id in st.cd) { var l2 = CTF.cdLeft(st, id, nw); if (l2 > 0) cd[id] = l2; }
@@ -266,7 +275,7 @@ function battleNow(rd) { var b = rd.battle; if (!b) return -1; var p = Date.now(
 
 function roundPublic(r) {
   var rd = r.round; if (!rd || rd.phase === "result" || rd.phase === "off") return null;
-  var o = { type: "round", phase: rd.phase, n: rd.n, mode: rd.mode, title: rd.title, chart: rd.chart, battle: !!rd.isBattle }; if (rd.ice) o.ice = 1; if (rd.link) o.link = rd.link; if (rd.track) o.track = rd.track; if (rd.ski) o.ski = rd.ski; if (rd.ctf) { o.ctf = ctfPublic(rd.ctf); if (rd.ctf.kart) o.kflag = 1; }
+  var o = { type: "round", phase: rd.phase, n: rd.n, mode: rd.mode, title: rd.title, chart: rd.chart, battle: !!rd.isBattle }; if (rd.ice) o.ice = 1; if (rd.link) o.link = rd.link; if (rd.track) o.track = rd.track; if (rd.ski) o.ski = rd.ski; if (rd.ctf) { o.ctf = ctfPublic(rd.ctf); if (rd.ctf.kart) o.kflag = 1; } if (rd.push) o.push = pushPublic(rd.push, true);
   if (rd.phase === "countdown") o.ms = Math.max(0, rd.startAt - Date.now());
   if (rd.phase === "play") { o.ts0 = rd.ts0; o.pos = rd.paused ? rd.pausePos : Date.now() - rd.playAt; if (rd.paused) o.paused = 1; if (rd.spot) { o.spot = rd.spot; o.ring = rd.ring; } if (rd.mode === "mosh") o.tug = rd.tug.s; if (rd.battle) o.b = battlePublic(rd); }
   if (rd.phase === "vote") { o.ms = Math.max(0, rd.voteEnd - Date.now()); o.dancers = rd.dancers; }
@@ -277,7 +286,7 @@ function totalsList(r) {
   out.sort(function(a, b) { return b.pts - a.pts || b.wins - a.wins; });
   return out.slice(0, 10);
 }
-function roundStop(r) { var rd = r.round; if (!rd) return; clearInterval(rd.tick); clearTimeout(rd.timer); clearTimeout(rd.spotTimer); clearTimeout(rd.tugTimer); clearTimeout(rd.tugSend); rd.tick = rd.timer = rd.spotTimer = null; (rd.battleTimers || []).forEach(clearTimeout); rd.battleTimers = []; if (r.ctfBot) BOTS.ctfEnd(r.ctfBot.room); }   /* the bot that evened up a CTF game leaves with it */
+function roundStop(r) { var rd = r.round; if (!rd) return; clearInterval(rd.tick); clearTimeout(rd.timer); clearTimeout(rd.spotTimer); clearTimeout(rd.tugTimer); clearTimeout(rd.tugSend); rd.tick = rd.timer = rd.spotTimer = null; (rd.battleTimers || []).forEach(clearTimeout); rd.battleTimers = []; if (rd.push && rd.push.timer) { clearInterval(rd.push.timer); rd.push.timer = null; } if (r.ctfBot) BOTS.ctfEnd(r.ctfBot.room); }   /* the bot that evened up a CTF game leaves with it */
 /* free dance: partway through the song, take who's dancing, shuffle them, and plan their spotlight turns */
 function spotLock(code) {
   var r = rooms[code], rd = r && r.round; if (!rd || rd.phase !== "play" || rd.spot) return;
@@ -354,7 +363,7 @@ function roundMessage(ws, msg) {
   var code = ws.room, r = rooms[code], rd = r.round;
   if (msg.type === "round-start") {
     if (r && r.stage && Object.keys(r.stage).length) stageClear(ws.room, "song");
-    var mode = msg.mode === "aim" || msg.mode === "free" || msg.mode === "keys" || msg.mode === "keys4" || msg.mode === "mosh" || msg.mode === "skate" || msg.mode === "keepy" || msg.mode === "kart" || msg.mode === "walk" || msg.mode === "pipe" || msg.mode === "ski" || msg.mode === "fish" || msg.mode === "boats" || msg.mode === "swim" || msg.mode === "ball" || msg.mode === "dragon" || msg.mode === "pond" || msg.mode === "dungeon" || msg.mode === "sweep" || (msg.mode === "ctf" && CTF) ? msg.mode : "step";
+    var mode = msg.mode === "aim" || msg.mode === "free" || msg.mode === "keys" || msg.mode === "keys4" || msg.mode === "mosh" || msg.mode === "skate" || msg.mode === "keepy" || msg.mode === "kart" || msg.mode === "walk" || msg.mode === "pipe" || msg.mode === "ski" || msg.mode === "fish" || msg.mode === "boats" || msg.mode === "swim" || msg.mode === "ball" || msg.mode === "dragon" || msg.mode === "pond" || msg.mode === "dungeon" || msg.mode === "sweep" || (msg.mode === "ctf" && CTF) || (msg.mode === "push" && PUSH) ? msg.mode : "step";
     roundStop(r);
     r.roundN = (r.roundN || 0) + 1;
     var ms = intIn(msg.countdown, 3000, 60000, 10000);
@@ -363,6 +372,8 @@ function roundMessage(ws, msg) {
     /* a linked second part (ice -> ski, fishing -> boats) carries on from the first: scores kept, and everyone's told where it came from (for the transition) */
     r.viewers.forEach(function(v) { if (msg.keep) v.roundBase = v.roundScore || 0; else { v.roundScore = 0; v.roundBase = 0; v.danced = false; } });
     var LINKS = ["skate", "ice", "fish", "ski", "boats"]; if (msg.link && LINKS.indexOf(msg.link) >= 0) rd.link = msg.link;
+    if (mode === "push") { var pmp = PUSH.defaultMap(), pmi = PUSH.info(pmp), pids = []; r.viewers.forEach(function(v, id) { if (!(v.ws && v.ws.watch)) pids.push(id); });
+      rd.push = { map: pmp, I: pmi, st: PUSH.newState(pmi, pids) }; pids.forEach(function(id) { PUSH.pick(rd.push.st, id, "bass"); }); rd.isBattle = false; rd.push.timer = setInterval(function() { pushTick(code); }, 100); }
     if (mode === "ctf") { BOTS.ctfEven(code); var kf = !!msg.kflag, cm = CTF.clean(msg.ctf) || (kf ? CTF.kartDefault() : CTF.defaultMap()); if (kf) cm = CTF.kartMap(cm); var ci = CTF.info(cm); rd.ctf = { map: cm, I: ci, kart: kf, st: CTF.newState(ci, Array.from(r.viewers.keys()), kf) }; rd.isBattle = false; }
     broadcast(code, roundPublic(r));
     return;
@@ -426,7 +437,7 @@ function roundMessage(ws, msg) {
 /* ── The crowd picks the next game ──
    The performer opens a vote between a few games (gvote-open); everyone taps one (gvote-pick); when time is up the
    game with the most votes wins (ties drawn at random, nobody voting = a random pick). Bots vote too. */
-var GV_MODES = ["step", "aim", "keys", "keys4", "mosh", "skate", "ice", "keepy", "kart", "walk", "pipe", "ski", "ctf", "kflag", "fish", "pond", "dungeon", "sweep", "boats", "swim", "ball", "dragon"];
+var GV_MODES = ["step", "aim", "keys", "keys4", "mosh", "skate", "ice", "keepy", "kart", "walk", "pipe", "ski", "ctf", "kflag", "fish", "pond", "dungeon", "sweep", "boats", "swim", "ball", "dragon", "push"];
 function gvotePublic(g) {
   var c = g.opts.map(function() { return 0; });
   g.picks.forEach(function(m) { var i = g.opts.indexOf(m); if (i >= 0) c[i]++; });
@@ -532,7 +543,7 @@ var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.260";
+var VERSION = "1.82.262";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);
@@ -1000,6 +1011,7 @@ function onMessage(ws, raw, isBinary) {
       if (msg.z !== undefined) pm2.z = unit(msg.z) || 0;                       /* half pipe: how high in the air (0..1) */
       if (msg.r !== undefined) pm2.r = intIn(msg.r, -1440, 1440, 0);           /* and how far they've spun (degrees) */
       broadcast(ws.room, pm2, ws);
+      var prd2 = rooms[ws.room].round; if (prd2 && prd2.push && prd2.phase === "play") { var pc2 = prd2.push; PUSH.step(pc2.st, pc2.I, ws.viewerId, x * pc2.I.w, y * pc2.I.h, Date.now()); }
       /* capture the flag: the referee checks pick-ups, captures and tags from where everyone is */
       var crd = rooms[ws.room].round;
       if (crd && crd.ctf && crd.phase === "play") {
@@ -1063,7 +1075,7 @@ function onMessage(ws, raw, isBinary) {
     if (msg.type === "score") {
       // a dancer's own running score for the current step or target round
       var srd = rooms[ws.room].round, sv = rooms[ws.room].viewers.get(ws.viewerId);
-      if (!srd || !sv || srd.mode === "free" || srd.mode === "ctf" || (srd.phase !== "play" && srd.phase !== "tally") || (!msg.fin && !allow(ws, "score", 6, 2))) return;
+      if (!srd || !sv || srd.mode === "free" || srd.mode === "ctf" || srd.mode === "push" || (srd.phase !== "play" && srd.phase !== "tally") || (!msg.fin && !allow(ws, "score", 6, 2))) return;
       var arrows = srd.chart ? srd.chart.arrows : 20000;
       sv.roundScore = intIn(msg.s, 0, srd.mode === "mosh" || srd.mode === "skate" || srd.mode === "keepy" || srd.mode === "kart" || srd.mode === "pipe" || srd.mode === "ski" || srd.mode === "fish" || srd.mode === "boats" || srd.mode === "swim" || srd.mode === "ball" || srd.mode === "dragon" || srd.mode === "pond" || srd.mode === "dungeon" || srd.mode === "sweep" ? 400000 : Math.round(arrows * 100 * (1 + arrows / 100)), 0) + (srd.link ? sv.roundBase || 0 : 0);   // no higher than a perfect run; a 2-parter's second half adds onto the first
       /* dance walk race: the server keeps the finish order so every screen agrees on the places;
@@ -1100,6 +1112,15 @@ function onMessage(ws, raw, isBinary) {
     if (msg.type === "vote") { castVote(ws, ws.viewerId, msg.id, 1); return; }
     if (msg.type === "gvote-pick") { if (allow(ws, "gv", 10, 2)) gvotePick(ws.room, ws.viewerId, msg.m); return; }
     if (msg.type === "svote-pick") { if (allow(ws, "sv", 10, 2)) svotePick(ws.room, ws.viewerId, msg.k); return; }
+    if (msg.type === "push-act" || msg.type === "push-pick") {   /* Push the amp: a move (maul, wall, boulder, super), or picking your class */
+      var prd3 = rooms[ws.room] && rooms[ws.room].round, pc3 = prd3 && prd3.push; if (!pc3 || !allow(ws, "pushact", 14, 8)) return;
+      if (msg.type === "push-pick") { if (prd3.phase === "countdown" || prd3.phase === "play") { PUSH.pick(pc3.st, ws.viewerId, String(msg.c || "bass")); pushSend(ws.room, pc3, []); } return; }
+      if (prd3.phase !== "play") return; var po = msg.o && typeof msg.o === "object" ? msg.o : {}, pa = String(msg.a || "");
+      if (["atk", "g1", "ga", "g0", "rock", "sup"].indexOf(pa) < 0) return;
+      var pev = PUSH.act(pc3.st, pc3.I, ws.viewerId, pa, Date.now(), { a: +po.a || 0, n: intIn(po.n, 1, 3, 1), crit: !!po.crit });
+      if (pev.length) { pushSend(ws.room, pc3, pev); pushScores(ws.room, pc3); }
+      return;
+    }
     if (msg.type === "ctf-act") {   /* Kart Flag: the pulse, or using your item */
       var ard = rooms[ws.room] && rooms[ws.room].round, ac = ard && ard.ctf;
       if (!ac || !ac.kart || ard.phase !== "play" || !allow(ws, "ctfact", 4, 2)) return;

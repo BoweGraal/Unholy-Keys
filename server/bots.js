@@ -131,6 +131,7 @@ module.exports = function(api) {
     if (playing && rd.mode === "dragon") { dragon(b, now); }
     if (playing && rd.mode === "mosh") { mosh(b, now, rd); }
     if (playing && rd.mode === "ctf") { ctf(b, now, rd); }
+    if (playing && rd.mode === "push") { push(b, now, rd); }
     if (playing && rd.mode === "keepy") { if (!b.hopAt && Math.random() < 0.05) b.hopAt = now; var hu = b.hopAt ? (now - b.hopAt) / 900 : 0; if (hu >= 1) { b.hopAt = 0; hu = 0; } b.skH = b.hopAt ? Math.round(24 * 4 * hu * (1 - hu)) : 0; }
 
     /* wander about (not while playing a step, target or highway round: they're busy with the game) */
@@ -164,7 +165,7 @@ module.exports = function(api) {
   /* in a round: dance along, report a score (bots are decent, rarely great), vote in battles, push in the mosh */
   function round(b, now) {
     var rd = b.rd, pos = now - rd.playAt, ch = rd.chart, bpm = ch && ch.bpm || 120;
-    var style = rd.mode === "free" || rd.mode === "mosh" || rd.mode === "skate" || rd.mode === "keepy" || rd.mode === "kart" || rd.mode === "walk" || rd.mode === "pipe" || rd.mode === "ski" || rd.mode === "ctf" || rd.mode === "fish" || rd.mode === "boats" || rd.mode === "swim" || rd.battle ? 4 : 5;
+    var style = rd.mode === "free" || rd.mode === "mosh" || rd.mode === "skate" || rd.mode === "keepy" || rd.mode === "kart" || rd.mode === "walk" || rd.mode === "pipe" || rd.mode === "ski" || rd.mode === "ctf" || rd.mode === "push" || rd.mode === "fish" || rd.mode === "boats" || rd.mode === "swim" || rd.battle ? 4 : 5;
     if (!b.dancing || b.style !== style) { b.dancing = true; b.style = style; b.act({ type: "dance", style: style }); }
     pose(b, now, bpm);
     var slot = -1, bs = rd.b && rd.b.slots, be = rd.b && rd.b.entrants;
@@ -173,7 +174,7 @@ module.exports = function(api) {
       if ((s.a >= 0 && be[s.a] && be[s.a].id === b.viewerId) || (s.b >= 0 && be[s.b] && be[s.b].id === b.viewerId)) slot = k;
       else if (rd.mode === "free" && !b.bvoted[k] && pos > s.start + rnd(3000, (s.end - s.start) * 0.8)) { b.bvoted[k] = 1; b.act({ type: "bvote", side: Math.random() < 0.5 ? 0 : 1 }); }
     }
-    if (rd.mode !== "free" && rd.mode !== "walk" && rd.mode !== "ski" && rd.mode !== "pipe" && rd.mode !== "mosh" && rd.mode !== "ctf" && now > b.scoreAt) {
+    if (rd.mode !== "free" && rd.mode !== "walk" && rd.mode !== "ski" && rd.mode !== "pipe" && rd.mode !== "mosh" && rd.mode !== "ctf" && rd.mode !== "push" && now > b.scoreAt) {
       /* a score that grows through the song at this bot's skill */
       if (b.rs0n !== rd.n) { b.rs0n = rd.n; b.rs0 = pos; b.score = 0; }   /* a game can start part way into the song (two games per song) */
       var arrows = ch && ch.arrows || 200, dur = ch && ch.dur || 180000, frac = Math.max(0, Math.min(1, (pos - b.rs0) / Math.max(60000, Math.min(150000, dur - b.rs0))));
@@ -423,6 +424,22 @@ module.exports = function(api) {
       if (st.held[id] && Math.random() < 0.15) b.act({ type: "ctf-act", a: "use" });
     }
     if (now - k.posAt > 110) { k.posAt = now; b.x = +(k.x / I.w).toFixed(4); b.y = +(k.y / I.h).toFixed(4); b.act({ type: "pos", x: b.x, y: b.y }); }
+  }
+  /* Push the amp: the referee's state (rooms[...].round.push) tells the bot everything; ART.PUSH.bot decides where to go and what to swing */
+  function push(b, now, rd) {
+    var r = rooms[b.room], srd = r && r.round, P = ARTX && ARTX.PUSH, C = ARTX && ARTX.CTF; if (!srd || !srd.push || !P) return;
+    var c = srd.push, I = c.I, st = c.st, id = b.viewerId; P.teamOf(st, id);
+    if (!b.pu || b.pu.n !== rd.n) { var sp = P.spawnOf(I, st, id); b.pu = { n: rd.n, x: sp[0], y: sp[1], t: now, face: 0, posAt: 0, kb: [0, 0], kbSeen: 0, dead: false }; }
+    var k = b.pu, dt = Math.min(0.25, (now - k.t) / 1000); k.t = now;
+    if (!P.alive(st, id, now)) { k.dead = true; return; }
+    if (k.dead) { k.dead = false; var s2 = P.spawnOf(I, st, id); k.x = s2[0]; k.y = s2[1]; k.kb = [0, 0]; k.wp = null; }
+    var q = st.kbq && st.kbq[id]; if (q && q[2] > k.kbSeen) { k.kbSeen = q[2]; k.kb = [q[0] * 5, q[1] * 5]; }   /* knocked back */
+    if (wkBeat(rd, now - rd.playAt) >= 8) {
+      var acts = [], mv = P.bot(st, I, id, k, now, acts, 0.5 + 0.4 * b.skill), sp2 = P.speed(st, id, now) * 0.9;
+      C.move(I, k, (mv[0] * sp2 + k.kb[0]) * dt, (mv[1] * sp2 + k.kb[1]) * dt); var dm = Math.pow(0.04, dt); k.kb = [k.kb[0] * dm, k.kb[1] * dm];
+      if (now - k.posAt > 110) { k.posAt = now; b.x = +(k.x / I.w).toFixed(4); b.y = +(k.y / I.h).toFixed(4); b.act({ type: "pos", x: b.x, y: b.y }); }
+      acts.forEach(function(a) { b.act({ type: "push-act", a: a[0], o: a[1] }); });
+    }
   }
   /* a groove: arms and legs swinging on the beat, in this bot's own style (sent about five times a second) */
   function pose(b, now, bpm) {
