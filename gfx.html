@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Unholy Keys · Graphics lab</title>
-<script src="px8.js?v=1.82.286"></script>
+<script src="px8.js?v=1.82.287"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:#0d0a1c;color:#e8e4f8;font:13px system-ui,sans-serif}
@@ -89,7 +89,7 @@ button.pe{background:#1f5f6e;box-shadow:inset -3px -3px 0 #0f3640,inset 3px 3px 
 </style></head><body>
 <div id="app">
  <div id="main">
-  <div id="top"><b>🎨 Graphics lab</b><button id="mStage" class="on">Stage &amp; Lights</button><button id="mAssets">Animations</button><button id="mPixel">Pixel Editor</button><a href="venue.html" style="color:#9d95c8;margin-left:auto">← back to the venue</a></div>
+  <div id="top"><b>🎨 Graphics lab</b><button id="mStage" class="on">Stage &amp; Lights</button><button id="mAssets">Animations</button><button id="mPixel">Pixel Editor</button><a href="anim.html" target="_blank" rel="noopener" style="color:#ff8ac8;margin-left:18px">🎬 Animation lab ↗</a><a href="venue.html" style="color:#9d95c8;margin-left:auto">← back to the venue</a></div>
   <div id="pxbar"></div>
   <div id="pxfab"><button id="pxU" title="Undo">&#8630;</button><button id="pxR" title="Redo">&#8631;</button></div>
   <div id="dnbar"></div>
@@ -104,9 +104,9 @@ button.pe{background:#1f5f6e;box-shadow:inset -3px -3px 0 #0f3640,inset 3px 3px 
    <div class="r"><button class="go" id="bCopy">Copy changes</button><button id="bTxt">✎ Text</button><button id="bApply">Apply pasted</button><button id="bReset">Reset everything</button></div></div>
  </div>
 </div>
-<script src="gfx.js?v=1.82.286"></script>
-<script src="art.js?v=1.82.286"></script>
-<script src="instruments.js?v=1.82.286"></script>
+<script src="gfx.js?v=1.82.287"></script>
+<script src="art.js?v=1.82.287"></script>
+<script src="instruments.js?v=1.82.287"></script>
 <script>
 (function(){
 /* pixel look: no emoji in any label (the lab writes a lot of its own text, so strip them as they appear) */
@@ -696,7 +696,7 @@ function assetPanel(){topTabs();
   var body=$("body");body.textContent="";loadAdj();var row=$("assetrow");row.textContent="";
   function sel(label,opts,val,on,edit){var l=mk("div","fld"),c=mk("div","ctl"),s=document.createElement("select");l.appendChild(mk("span","lb",label));opts.forEach(function(o){var e=document.createElement("option");e.value=o[0];e.textContent=o[1];s.appendChild(e);});s.value=val;s.onchange=function(){on(s.value);};c.appendChild(s);
     if(edit){var eb=mk("button","pe","Pixel edit");eb.title="Open this in the full screen pixel editor (beta)";eb.onclick=edit;c.appendChild(eb);}l.appendChild(c);row.appendChild(l);return s;}
-  if(AS.cat!=="pixel")sel("Animate",[["dance","Dance"],["moves","Game moves (Push the amp)"],["char","Character pose"],["inst","Instrument"],["prop","Prop / object"]],AS.cat,function(v){AS.cat=v;AS.lastCat=v;assetPanel();size();});
+  if(AS.cat!=="pixel")sel("Animate",[["dance","Dance"],["char","Character pose"],["inst","Instrument"],["prop","Prop / object"]],AS.cat,function(v){AS.cat=v;AS.lastCat=v;assetPanel();size();});
   if(AS.cat==="dance"){
     sel("Dance",ART.DANCES.map(function(d,i){return[i,d.name];}).slice(1),AS.style,function(v){AS.style=+v;AS.sub=0;assetPanel();});
     var subs=ART.DANCES[AS.style].subs||[];if(subs.length)sel("Variation",subs.map(function(s,i){return[i,s];}),AS.sub,function(v){AS.sub=+v;assetPanel();});
