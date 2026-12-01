@@ -1688,6 +1688,18 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.264: Push the amp: the Shredder (ranged damage)
+
+1. Practice → Team → Push the amp → pick the **Shredder** (280 HP, a pointed V guitar in your team colour).
+   - [ ] Buttons read BOLT / SLIDE / BEAM / SOLO.
+2. In the game:
+   - [ ] BOLT: tap or hold to fire bolts of sound where you aim (pink); on the beat they come out twice as fast and gold (CRIT).
+   - [ ] SLIDE: a quick knee slide the way you aim, sparks behind; anyone in the way takes a hit.
+   - [ ] BEAM (hold): a jagged pink feedback beam that thickens and hurts more the longer you hold (you slow down); stops at walls; lets go by itself after 3 s.
+   - [ ] SOLO: a flickering aura for 5 s; bolts fly faster, white-hot, and pass through enemies.
+3. PC: hold left click to keep firing; Q held = beam; E = slide; right click = solo.
+4. Practice dancers and live bots now spread over Bassist, Bard and Shredder.
+
 ## v1.82.263: Push the amp: the Bard (harp support)
 
 1. Practice → Team → Push the amp → pick the **Bard** card (320 HP, holding a gold harp).
