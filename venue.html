@@ -28,16 +28,16 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.296"></script>
-<script src="tune.js?v=1.82.296"></script>
-<script src="gfx.js?v=1.82.296"></script>
-<script src="art.js?v=1.82.296"></script>
-<script src="chart2.js?v=1.82.296"></script>
-<script src="qr.js?v=1.82.296"></script>
-<script src="voice.js?v=1.82.296"></script>
-<script src="instruments.js?v=1.82.296"></script>
-<script src="kart.js?v=1.82.296"></script>
-<script src="explain.js?v=1.82.296"></script>
+<script src="px8.js?v=1.82.297"></script>
+<script src="tune.js?v=1.82.297"></script>
+<script src="gfx.js?v=1.82.297"></script>
+<script src="art.js?v=1.82.297"></script>
+<script src="chart2.js?v=1.82.297"></script>
+<script src="qr.js?v=1.82.297"></script>
+<script src="voice.js?v=1.82.297"></script>
+<script src="instruments.js?v=1.82.297"></script>
+<script src="kart.js?v=1.82.297"></script>
+<script src="explain.js?v=1.82.297"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8531,7 +8531,7 @@ var PUSHG=(function(){
       /* the move animation (Graphics lab › Game moves): offsets on top of the stance while a move plays */
       if(mvo){arms=(arms||[0.15,-0.15,0,0]).slice();arms[0]+=mvo.armL||0;arms[1]+=mvo.armR||0;arms[2]=(arms[2]||0)+(mvo.legL||0);arms[3]=(arms[3]||0)+(mvo.legR||0);}
       var mvX=mvo?(mvo.dx||0)*sc*(Math.cos(ang)<0?-1:1):0,mvY=(mvo?(mvo.bob||0)*sc:0)+(!mv&&alive&&!dz&&!(o.mv&&now-o.mv.t0<(P.MOVE_DUR[o.mv.k]||400))?Math.round((Math.sin(now/430+(p.v.seed||0))*0.5+0.5)*1.2)*sc:0);   /* idle: a slight bob when standing still */
-      AVHEAD=mvo&&mvo.head?mvo.head:0;AVARMS=!bard&&!shr&&!xcl&&!dz&&arms?arms:null;   /* the Bassist's hands follow the bass */AVADD=mvo&&(mvo.armL||mvo.armR||mvo.legL||mvo.legR||mvo.rot)?{armL:mvo.armL||0,armR:mvo.armR||0,legL:mvo.legL||0,legR:mvo.legR||0,rot:mvo.rot||0}:null;
+      AVHEAD=mvo&&mvo.head?mvo.head:0;var swk=o.sw?(now-o.sw.at)/(SWDUR[o.sw.n]||260):9,armW=swk<0.22?swk/0.22:swk<1.15?1:swk<1.6?1-(swk-1.15)/0.45:0;AVARMS=!bard&&!shr&&!xcl&&!dz&&arms&&sw&&!sw.rest&&armW>0?arms.concat([armW]):null;   /* eased in at the start of a swing and back out after */   /* the Bassist's hands follow the bass while he swings; at rest they hang and it trails behind */AVADD=mvo&&(mvo.armL||mvo.armR||mvo.legL||mvo.legR||mvo.rot)?{armL:mvo.armL||0,armR:mvo.armR||0,legL:mvo.legL||0,legR:mvo.legR||0,rot:mvo.rot||0}:null;
       if(LAB&&isMe)LAB.cur={hd:mvo&&mvo.head?mvo.head:0,rot:mvo&&mvo.rot?mvo.rot:0,wx:mvo?(mvo.wx||0):0,wy:mvo?(mvo.wy||0):0,X:X+mvX,Y:Y+mvY,sc:sc,s:V.s,arms:[0.15+(mvo&&mvo.armL||0),-0.15+(mvo&&mvo.armR||0),mvo&&mvo.legL||0,mvo&&mvo.legR||0],ga:xcl?xa:shr?nA:sw?sw.a:ang,flipX:Math.cos(ang)<0?-1:1,mir:[3,6,7].indexOf(f)>=0};   /* the Animation lab's pull boxes read where the body is */
       drawAvatar(mvX+X+Math.cos(o.a||0)*slam*V.s*0.4,mvY+Y-11*sc-(dz?Math.abs(Math.sin(now/110))*sc*3:0)+(sliding?4*sc:0)-(bnc||0),tc,isMe?"":p.v.name,sc,false,false,dz?null:mv,0,p.v.seed||0,isMe,arms,9999,lk,null);
       AVSWORD=null;AVSHIELD=false;AVCAB=false;AVHEAD=0;AVADD=null;AVARMS=null;
@@ -11498,7 +11498,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.296",SERVER_VERSION="";
+var PAGE_VERSION="1.82.297",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -12305,7 +12305,7 @@ function drawAvatar(x,y,color,name,scale,isPerf,isPlaying,moving,dance,seed,isMe
   /* soft elbows on freely posed arms (not the robot, not a move that shapes its own arms) */
   var bnd=null;if(flex&&alL===undefined&&alR===undefined&&ART.elbows){var fk=(name||"")+"|"+(seed||0),fm=AVFLEX[fk]||(AVFLEX[fk]={});bnd=ART.elbows(armL,armR,fm,performance.now());}
   if(AVHEAD)hdA=(hdA||0)+AVHEAD;
-  if(AVARMS){armL=AVARMS[0];armR=AVARMS[1];bnd=null;}
+  if(AVARMS){var aw=AVARMS[4]!==undefined?AVARMS[4]:1;armL=armL*(1-aw)+AVARMS[0]*aw;armR=armR*(1-aw)+AVARMS[1]*aw;bnd=null;}
   if(AVADD){armL+=AVADD.armL||0;armR+=AVADD.armR||0;legL+=AVADD.legL||0;legR+=AVADD.legR||0;if(AVADD.rot)rot=(rot||0)+AVADD.rot;if(bnd&&(AVADD.armL||AVADD.armR))bnd=null;}
   ART.drawChar(ctx,cx,cy,s,look||ART.looks.fromColor(color,seed||1),{band:fdBand,wlift:wormV&&AVO&&AVO.r&&AVO.r.jump?bob*1.3:0,worm:wormV&&(!(AVO&&AVO.r)||AVO.r.jump)?wormV.worm:undefined,wface:wormV?wormV.wface*(AVDIR===3||AVDIR===6||AVDIR===7?-1:1):1,wcl:wormV?wormV.wcl:0,whl:wormV?wormV.whl:0,bendL:gBL!==undefined?gBL:bnd?bnd[0]:0,bendR:gBR!==undefined?gBR:bnd?bnd[1]:0,snorkel:!!(AVO&&AVO.snork),armL:armL,armR:armR,legL:legL,legR:legR,legLenL:lgL,legLenR:lgR,knee:knee,butt:butt,bj:bj,bsx:bsx,bsy:bsy,lenL:alL,lenR:alR,bob:bob,mouth:mouth,dx:dxs,rot:rot,sx:sxv,head:hdA,swing:swg,prop:AVSWORD?"sword":prA||(ART.neon&&!isMe?"glowstick":""),sword:AVSWORD,shield:AVSHIELD,cab:AVCAB,skates:!!sko&&!sko.ns?(ICE?"ice":true):false,dir:AVDIR});
   /* bumper boats only: a gold star over your own head, since you're hard to pick out on the water */
@@ -12845,8 +12845,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.296"></script>
-<script src="keyquest.js?v=1.82.296"></script>
+<script src="lab.js?v=1.82.297"></script>
+<script src="keyquest.js?v=1.82.297"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>

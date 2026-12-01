@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.297 — Bassist: rest pose restored, hands on the bass only while swinging
+- Back to the original rest pose: hands down, the bass held low and trailing behind (v1.82.296 had the hands reaching back for it).
+- During a swing both hands grip the bass and follow it (over the head on hit 1, up to vertical on hit 2, down on hit 3). They ease onto it in the first fifth of the swing and back to rest after, so there's no snap.
+- Check: anim.html › Bassist › Stance looks like before; Weapon › Hit 1–3 keep the hands on the bass.
+
 ## v1.82.296 — Bassist: both hands stay on the bass (true overhead)
 - The Bassist's arms now follow the bass. Before, the arms hung at his sides and the bass pivoted from his hip, so in the overhead the bass looked like it went behind his head. Now both hands grip it and go up over his head with it, then come down in front.
 - Applies to the rest pose and all three hits. Arm tweaks from the Animation lab add on top.
