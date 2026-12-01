@@ -1688,6 +1688,14 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.268: Shredder: shredder stance, endless bolts, beam stick
+
+1. Push the amp as the Shredder.
+   - [ ] The guitar is held across the body, neck angled up toward the fretting hand, the other hand strumming (it flicks with each shot); it stays that way whichever way you aim.
+   - [ ] Walking, a little bounce on every beat.
+   - [ ] Bolts fly until they hit a wall (no range limit); the aim line is long.
+   - [ ] BEAM is now a stick: grab it to start the beam, drag to aim it anywhere (you turn to face it), let go to stop.
+
 ## v1.82.267: Push the amp: 8-bit pass
 
 1. Push the amp, each class.
