@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.291 — Animation lab: stance + head
+- New first entry in the Move list: **Stance (how they stand, always on)**. One pose per fighter (hands, legs, body position, head, weapon) that applies all the time: standing, walking, and under every move. The bottom bar says STANCE instead of a timeline.
+- New **head** control everywhere: a "Head nod" slider and a purple pull box above the head (drag up/down).
+- Both play in game and go in the share box (MOVES-JSON, e.g. "bass.idle").
+- Check: anim.html › Bassist › Stance, drag the boxes (lower the body, nod the head), Save frame, then switch to Weapon: the stance stays under the swing.
+
 ## v1.82.290 — Animation lab: move the weapon on its own, starts frozen on frame 0
 - New white pull box on the weapon: drag it to move the bass (or any fighter's gear) on its own, without moving the hands. Two new sliders go with it: "Weapon forward / back" and "Weapon up / down". The pink box still turns it.
 - These play in game too (they're part of the move tweaks / MOVES-JSON).
