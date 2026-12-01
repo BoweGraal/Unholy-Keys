@@ -1688,6 +1688,14 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.284 — Push the amp on PC: aimed spells arm, then click; crosshair no longer freezes
+- Aimed spells now work on PC like on the phone: press the key (Q or E) and the spell is readied (the stick shows "X READY", the crosshair takes its colour). Then left click does it where you point.
+  - Shredder E (BEAM): press E, then click and hold. The beam follows the mouse while you hold and stops when you let go.
+  - Same for Bassist CAB / SUB, Drummer KICK, DJ DECK, Singer MIC, Conductor SHIFT.
+  - Instant spells (SLIDE, FILL, VANISH, etc.) still fire on the key press.
+- Fixed: holding the mouse button froze the crosshair (and aim) until you let go. It now follows the mouse while held, so you can sweep hold-attacks and the beam.
+- Check: on a computer as the Shredder, press E, then click-hold and sweep the beam around.
+
 ## v1.82.283 — Host page: bottom bar buttons fixed
 - TV mode, My bot, Play the game and Cast to TV had no style of their own, so they showed as plain white browser buttons with the text spilling out. They now match Stage & FX (dark purple, pixel border); My bot glows green when on, Play the game / Cast to TV pink when active.
 - Bar buttons no longer wrap or clip their text.
