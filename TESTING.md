@@ -1688,6 +1688,18 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.265: Push the amp: twin-stick aiming, Bard heal mode, home healing, zoom
+
+1. Phone, any class: the attack button is now a right stick.
+   - [ ] Push it any way: you face that way, a dotted aim line shows, and you keep attacking (Bard notes, Shredder bolts, Bassist combo) until you let go. A quick tap attacks the way you face.
+   - [ ] The left stick still moves you without turning you while the right stick aims.
+2. Bard: HEAL switches modes.
+   - [ ] "HEAL MODE": the stick label turns green, the HEAL button now reads ATTACK, and the stick sends green notes to the teammate you aim at (or the most hurt one near).
+   - [ ] Press ATTACK to go back to red notes.
+3. Walk into your team's room hurt: green pluses float up and your health fills fast.
+4. Sideways phone: the camera is further out (more of the map). Upright: a little closer than before.
+5. Upright: the health bar sits top right, not under the buttons; the Exit button no longer covers ATTACK / DEFEND.
+
 ## v1.82.264: Push the amp: the Shredder (ranged damage)
 
 1. Practice → Team → Push the amp → pick the **Shredder** (280 HP, a pointed V guitar in your team colour).
