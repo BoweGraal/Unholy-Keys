@@ -28,16 +28,16 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.304"></script>
-<script src="tune.js?v=1.82.304"></script>
-<script src="gfx.js?v=1.82.304"></script>
-<script src="art.js?v=1.82.304"></script>
-<script src="chart2.js?v=1.82.304"></script>
-<script src="qr.js?v=1.82.304"></script>
-<script src="voice.js?v=1.82.304"></script>
-<script src="instruments.js?v=1.82.304"></script>
-<script src="kart.js?v=1.82.304"></script>
-<script src="explain.js?v=1.82.304"></script>
+<script src="px8.js?v=1.82.305"></script>
+<script src="tune.js?v=1.82.305"></script>
+<script src="gfx.js?v=1.82.305"></script>
+<script src="art.js?v=1.82.305"></script>
+<script src="chart2.js?v=1.82.305"></script>
+<script src="qr.js?v=1.82.305"></script>
+<script src="voice.js?v=1.82.305"></script>
+<script src="instruments.js?v=1.82.305"></script>
+<script src="kart.js?v=1.82.305"></script>
+<script src="explain.js?v=1.82.305"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8450,7 +8450,7 @@ var PUSHG=(function(){
     h.innerHTML='<div class="pu-top"><span style="color:'+P.TEAM[team]+'">'+P.TNAME[team]+(team===0?" · PUSH IT →":" · ← PUSH IT")+'</span>'+(ck?'<span class="ck">⏱ '+ck+'</span>':'')+'</div><div class="pu-bar tug"><u style="background:'+P.TEAM[1]+'"></u><u style="right:-6px;left:auto;background:'+P.TEAM[0]+'"></u><i style="left:'+Math.min(50,pc)+'%;width:'+Math.abs(pc-50)+'%;background:'+lead+'"></i><em style="left:50%"></em><b style="left:'+pc+'%"></b></div><div class="pu-st" style="color:'+scol+'">'+stc+'</div>';}
   function btnHud(now){var hp=st.hp[myId]||0,mx=P.maxHp(st,myId);
     relabel();var bd2=isBard(),sh2=isShred();var hs1=$("puS1");if(hs1){hs1.classList.toggle("hm",bd2&&healMode);}var hat=$("puAtk");if(hat)hat.classList.toggle("hm",bd2&&healMode);
-    (function(){var XCD={drum:[P.FILL.cd,P.KICK.cd],blade:[P.PIRO.cd,P.HIDE.cd],dj:[P.TABLE.cd,P.SHIELD.cd],key:[P.ARP.cd,P.PAD.cd],sing:[P.MIC.cd,P.HYPE.cd],road:[P.TURRET.cd,P.TRAP.cd],cond:[P.SHIFT.cd,P.CUE.cd]}[st.cls[myId]];return [["puS1","sp1",XCD?XCD[0]:bd2?1:sh2?P.SLIDE.cd:P.CHARGE.cd],["puS2","sp2",XCD?XCD[1]:bd2?P.TEMPO.cd:sh2?P.BEAM.cd:P.ROCK.cd]];})().forEach(function(q){var b=$(q[0]);if(!b)return;var l=P.cdLeft(st,myId,q[1],now),i=b.querySelector("i"),s=b.querySelector("span");if(i)i.style.height=Math.round((1-Math.min(1,l/q[2]))*100)+"%";b.classList.toggle("ready",l<=0);if(s){var aq=armed&&ARM[armed]&&ARM[armed].cd===q[1]&&!bd2,tx=bd2&&q[1]==="sp1"?"switch":aq?"ready":beamOn&&sh2&&q[1]==="sp2"?"beaming":wallOn&&!sh2&&q[1]==="sp1"?"up":l>0?Math.ceil(l/1000)+"s":"tap";if(s.textContent!==tx)s.textContent=tx;}});
+    (function(){var XCD={drum:[P.FILL.cd,P.KICK.cd],blade:[P.PIRO.cd,P.HIDE.cd],dj:[P.TABLE.cd,P.SHIELD.cd],key:[P.ARP.cd,P.PAD.cd],sing:[P.MIC.cd,P.HYPE.cd],road:[P.TURRET.cd,P.TRAP.cd],cond:[P.SHIFT.cd,P.CUE.cd]}[st.cls[myId]];return [["puS1","sp1",XCD?XCD[0]:bd2?1:sh2?P.SLIDE.cd:P.CHARGE.cd],["puS2","sp2",XCD?XCD[1]:bd2?P.TEMPO.cd:sh2?P.BEAM.cd:P.ROCK.cd]];})().forEach(function(q){var b=$(q[0]);if(!b)return;var l=P.cdLeft(st,myId,q[1],now),chg=st.cls[myId]==="road"&&q[1]==="sp1"&&st.chg?P.charges(st,myId,Date.now()):null;if(chg){l=chg.n>0?0:Math.max(l,chg.next?chg.next-Date.now():0);}var i=b.querySelector("i"),s=b.querySelector("span");if(i)i.style.height=Math.round((1-Math.min(1,l/q[2]))*100)+"%";b.classList.toggle("ready",l<=0);if(s){var aq=armed&&ARM[armed]&&ARM[armed].cd===q[1]&&!bd2,tx=bd2&&q[1]==="sp1"?"switch":aq?"ready":chg?(chg.n>0?chg.n+"/2"+(chg.next?" · "+Math.ceil((chg.next-Date.now())/1000)+"s":""):"0/2 · "+Math.ceil(Math.max(0,chg.next-Date.now())/1000)+"s"):beamOn&&sh2&&q[1]==="sp2"?"beaming":wallOn&&!sh2&&q[1]==="sp1"?"up":l>0?Math.ceil(l/1000)+"s":"tap";if(s.textContent!==tx)s.textContent=tx;}});
     var sb=$("puSup");if(sb){var sv=st.sup[myId]||0,si=sb.querySelector("i");if(si)si.style.height=Math.round(sv*100)+"%";sb.classList.toggle("ready",sv>=1);var ss=sb.querySelector("span"),stx=sv>=1?"READY":Math.floor(sv*100)+"%";if(ss&&ss.textContent!==stx)ss.textContent=stx;}
     var ab=$("puAtk");if(ab&&!armed){var as=ab.querySelector("span"),atx=keyCh?"charging "+Math.min(100,Math.round((performance.now()-keyCh)/12))+"%":stk.id!==null&&stk.a!==null?"attacking":xcls()?(XC[xcls()].atk==="charge"?"hold":"tap"):sh2?(st.solo&&(st.solo[myId]||0)>now?"SOLO!":"hold"):!bd2&&performance.now()-swEnd<COMBO&&cmb>0&&cmb<3?"combo "+(cmb+1):"tap";if(as&&as.textContent!==atx)as.textContent=atx;}
     var hb=$("pushHp");if(hb){var hi=hb.querySelector("i"),hs=hb.querySelector("span");if(hi)hi.style.width=Math.round(hp/mx*100)+"%";var htx=dead?"KO · back in "+Math.max(0,Math.ceil(((st.dead[myId]||now)-now)/1000))+"s":hp+" / "+mx;if(hs&&hs.textContent!==htx)hs.textContent=htx;hb.classList.toggle("ko",dead);}
@@ -11513,7 +11513,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.304",SERVER_VERSION="";
+var PAGE_VERSION="1.82.305",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -12860,8 +12860,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.304"></script>
-<script src="keyquest.js?v=1.82.304"></script>
+<script src="lab.js?v=1.82.305"></script>
+<script src="keyquest.js?v=1.82.305"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>

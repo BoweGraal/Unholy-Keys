@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.305 — Roadie: speakers are charges, 2 out at once (server change)
+- SPEAKER works on charges: you start with 1, they refill one at a time every 12 s up to 2. Each tap uses one.
+- Up to 2 speakers can be out at once (a 3rd replaces your oldest).
+- The button shows the charges and the refill timer: "2/2", "1/2 · 8s", "0/2 · 5s".
+- Roadie bots only build when they have a charge.
+- Check: as the Roadie, place one, wait for the refill, then put two down side by side.
+
 ## v1.82.304 — Roadie: longer wrench swing (server change)
 - Wrench reach 1.7 → 2.3 tiles and a wider arc; the swing animation sweeps wider and a grey arc shows its reach on each swing (gold on a CRIT). The PC swing-area indicator follows. Roadie bots swing from the new range.
 - Check: as the Roadie, swing at an enemy just over 2 tiles away.
