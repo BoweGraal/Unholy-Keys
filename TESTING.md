@@ -1688,6 +1688,16 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.293 — Bassist: new rest pose, idle bob, new 3-hit combo
+- Rest / standard position: the bass is held low by the neck, trailing behind level with the floor (was propped up behind the shoulder).
+- Idle: every Push the amp fighter bobs slightly when standing still.
+- Combo, aimed the way you attack (mirrors when facing left):
+  1. Overhead swing: from behind, up over the head and down in front (320 ms).
+  2. Upward swing: brought back up to straight up, 90° (240 ms).
+  3. Down swing: straight down in front (360 ms).
+- Damage, reach and timing rules are unchanged; this is the look.
+- Check: anim.html › Bassist › Weapon, Hit 1 / 2 / 3, scrub; then in practice swing three times.
+
 ## v1.82.292 — Animation lab: arms and legs actually move; head / upper / lower / feet dots
 - Fixed: the arm and leg sliders (and boxes) did nothing. Push the amp fighters are drawn without a "dance", and that path threw the arm/leg pose away. They're now added on top of the drawn pose, so arms, legs and the new lean show in the lab and in game.
 - Dots on the fighter: purple HEAD (drag up/down to nod), orange UPPER BODY (drag left/right to lean), yellow LOWER BODY (drag to move the body), green FEET (legs), blue HANDS (arms), plus the weapon's pink (angle) and white (move) boxes.
