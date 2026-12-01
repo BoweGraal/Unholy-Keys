@@ -1117,7 +1117,7 @@ function onMessage(ws, raw, isBinary) {
       var prd3 = rooms[ws.room] && rooms[ws.room].round, pc3 = prd3 && prd3.push; if (!pc3 || !allow(ws, "pushact", 14, 8)) return;
       if (msg.type === "push-pick") { if (prd3.phase === "countdown" || prd3.phase === "play") { PUSH.pick(pc3.st, ws.viewerId, String(msg.c || "bass")); pushSend(ws.room, pc3, []); } return; }
       if (prd3.phase !== "play") return; var po = msg.o && typeof msg.o === "object" ? msg.o : {}, pa = String(msg.a || "");
-      if (["atk", "g1", "ga", "g0", "rock", "sup", "heal", "tempo", "slide", "cab", "b1", "ba", "b0"].indexOf(pa) < 0) return;
+      if (["atk", "g1", "ga", "g0", "rock", "sup", "heal", "tempo", "slide", "cab", "sp1", "sp2", "b1", "ba", "b0"].indexOf(pa) < 0) return;
       var pev = PUSH.act(pc3.st, pc3.I, ws.viewerId, pa, Date.now(), { a: +po.a || 0, n: intIn(po.n, 1, 3, 1), crit: !!po.crit, heal: !!po.heal });
       if (pev.length) { pushSend(ws.room, pc3, pev); pushScores(ws.room, pc3); }
       return;
