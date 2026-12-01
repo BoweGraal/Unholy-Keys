@@ -28,16 +28,16 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.254"></script>
-<script src="tune.js?v=1.82.254"></script>
-<script src="gfx.js?v=1.82.254"></script>
-<script src="art.js?v=1.82.254"></script>
-<script src="chart2.js?v=1.82.254"></script>
-<script src="qr.js?v=1.82.254"></script>
-<script src="voice.js?v=1.82.254"></script>
-<script src="instruments.js?v=1.82.254"></script>
-<script src="kart.js?v=1.82.254"></script>
-<script src="explain.js?v=1.82.254"></script>
+<script src="px8.js?v=1.82.257"></script>
+<script src="tune.js?v=1.82.257"></script>
+<script src="gfx.js?v=1.82.257"></script>
+<script src="art.js?v=1.82.257"></script>
+<script src="chart2.js?v=1.82.257"></script>
+<script src="qr.js?v=1.82.257"></script>
+<script src="voice.js?v=1.82.257"></script>
+<script src="instruments.js?v=1.82.257"></script>
+<script src="kart.js?v=1.82.257"></script>
+<script src="explain.js?v=1.82.257"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -5188,7 +5188,12 @@ var FISH=(function(){
   function rimPos(u){return standPos(u);}
   function slotAng(id){return slotU(id);}
   function set(s){st=s;stAt=performance.now();if(tut&&s==="net")setTimeout(function(){coachSay("\uD83E\uDD45 NET!","ok");},0);if(s!=="reel"&&s!=="net"&&typeof coachSay==="function")coachSay("");if(s!=="reel"){holdP=false;drag=null;reelHold=false;spaceHeld=false;reelR=0;}document.body.classList.toggle("fish-reel",on&&(s==="reel"||s==="rewind"||s==="wait"||s==="bite"));document.body.classList.toggle("fish-wait",on&&s==="wait");document.body.classList.toggle("fi-casting",on&&(s==="idle"||s==="aim"||s==="cast"||s==="wait"));perfUI();if(s==="rewind")D=castD;var te=$("fiTen");if(te)te.classList.toggle("on",on&&(s==="reel"||s==="net"));btn();}
-  function start(round){on=true;tuneShow();score=0;count=0;best=0;pops=[];botF={};ang=slotAng(myId);var mm=myId&&viewers[myId];from0=mm?[+mm.x||0.5,+mm.y||0.6]:null;set("idle");document.body.classList.add("gaming-fish");$("fishUI").classList.add("on");hud();banner("🎣 GONE FISHING");}
+  /* the fish everyone gets: a random sequence, but the same one on every phone (seeded by the round), so the 1st fish you hook
+     is the same species as everyone else's 1st, with the same fight (its runs and pauses), and so on */
+  var seqSeed=1,seqN=0,frng=Math.random;
+  function srng(a){a=a>>>0;return function(){a=(a+0x6D2B79F5)>>>0;var t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};}
+  function seqFish(n){var r=srng(seqSeed*2654435761+n*40503+17),W=[[0,5],[1,4],[2,3],[3,2],[4,1],[6,0.6]],t=0,i;W.forEach(function(w){t+=w[1];});var x=r()*t;for(i=0;i<W.length;i++){x-=W[i][1];if(x<=0)return W[i][0];}return 0;}
+  function start(round){on=true;tuneShow();score=0;count=0;best=0;pops=[];botF={};seqN=0;frng=Math.random;var sk=String(round&&round.n||0)+"|"+(round&&(round.title||round.song)||"")+"|"+(round&&round.chart&&round.chart.dur||0);seqSeed=0;for(var si=0;si<sk.length;si++)seqSeed=(Math.imul(seqSeed^sk.charCodeAt(si),16777619)+2166136261)>>>0;ang=slotAng(myId);var mm=myId&&viewers[myId];from0=mm?[+mm.x||0.5,+mm.y||0.6]:null;set("idle");document.body.classList.add("gaming-fish");$("fishUI").classList.add("on");hud();banner("🎣 GONE FISHING");}
   function stop(){on=false;sw=null;tut=false;coachSay("");var te=$("fiTen");if(te)te.classList.remove("on");document.body.classList.remove("gaming-fish","fish-reel","fish-wait");$("fishUI").classList.remove("on");if(typeof goalHL==="function")goalHL(null,"");}   /* clear the CAST / NET tag so it doesn't hang about after the game */
   function banner(t){var b=$("fiBanner");if(!b)return;PXEMO.set(b,t);b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");}
   function hud(){var h=$("fiScore");if(h)h.textContent=score.toLocaleString();var c=$("fiCount");if(c)c.textContent=count?"🐟 ×"+count:"";}
@@ -5378,7 +5383,7 @@ var FISH=(function(){
     if(st==="wait"){spinTick(now,dt);var wr=spinRpm>8?Math.min(1.2,spinRpm/PWR()):(spaceHeld||held.up?0.6:0);
       if(wr>0){castD=Math.max(0,castD-wr*FT("waitReel",0.16)*dt);D=castD;if(biteFish&&!marlinHook)scare(now),biteAt=noFish()?Infinity:biteAt;marlinHold=false;   /* moving the float spooks the one nosing at it */
         if(castD<0.3){castD=0.8;biteAt=Infinity;set("idle");pops.push({t:now,txt:"\u2714 READY",col:"#9cff4a"});}}
-      else if(noFish()&&!marlinHold&&!marlinHook){if(!biteFish){var nf=fishNear(now);if(nf){biteFish=nf;biteAt=now+(loud()?250:450)+Math.random()*500;}}
+      else if(noFish()&&!marlinHold&&!marlinHook){if(!biteFish){var nf=fishNear(now);if(nf){biteFish=nf;var nk=seqFish(seqN);nf.k=nk;nf.l=[3,4,5,6,7,0,8][nk];biteAt=now+(loud()?250:450)+Math.random()*500;}   /* the fish that swims up to take it is the next one in the sequence */}
         else if(Math.abs(biteFish.x*W-bobX())>W*0.09){biteFish=null;biteAt=Infinity;}}}
     if(st==="idle"){if(ready()&&Math.abs(inp.x)>0.2)ang=Math.max(0.05,Math.min(0.95,ang+inp.x*dt*0.35));}   /* walk along the edge */
     else if(st==="aim"){}
@@ -5390,14 +5395,14 @@ var FISH=(function(){
     else if(st==="wait"&&marlinHold){var mh=marlinNow();
       if(!mh){marlinHold=false;biteAt=noFish()?Infinity:now+900+Math.random()*1600;pops.push({t:now,txt:"\uD83D\uDC4B gone",col:"#9fd8ff"});}
       else if(Math.abs(bobX()-mh.x)<W*FT("marlinReach",0.11)){marlinHold=false;marlinHook=true;biteAt=now+150;}}
-    else if(st==="wait"&&now>=biteAt){kind=marlinHook?5:biteFish?biteFish.k:pickKind();if(biteFish){biteFish.gone=now;biteFish=null;}marlinHook=false;if(kind===5)banner("\uD83D\uDC1F MARLIN!");else if(kind===6)banner("\uD83D\uDC1F TUNA!");set("bite");biteSpin=spinRev;jerkBy=now+(tutWanted()?1e9:FT("jerkMs",kind>=5?1000:1200));if(tutWanted()&&typeof coachSay==="function")setTimeout(function(){coachSay("\u2757 JERK!","ok");},0);try{if(navigator.vibrate)navigator.vibrate(40);}catch(e){}}
+    else if(st==="wait"&&now>=biteAt){kind=marlinHook?5:seqFish(seqN);frng=srng(seqSeed^(seqN*2246822519+99));seqN++;   /* the next fish in everyone's sequence, and its fight */if(biteFish){biteFish.gone=now;biteFish=null;}marlinHook=false;if(kind===5)banner("\uD83D\uDC1F MARLIN!");else if(kind===6)banner("\uD83D\uDC1F TUNA!");set("bite");biteSpin=spinRev;jerkBy=now+(tutWanted()?1e9:FT("jerkMs",kind>=5?1000:1200));if(tutWanted()&&typeof coachSay==="function")setTimeout(function(){coachSay("\u2757 JERK!","ok");},0);try{if(navigator.vibrate)navigator.vibrate(40);}catch(e){}}
     else if(st==="wait"&&jerked(inp,now)&&now<biteAt-200){if(noFish()){scare(now);biteAt=Infinity;}else biteAt+=1400;pops.push({t:now,txt:"\u2716 TOO EARLY",col:"#ff8a8a"});}   /* jerking before the "!" scares the fish off a while */
     else if(st==="bite"&&now>jerkBy){var lostM=kind>=5;set("wait");biteAt=noFish()?Infinity:now+1400+Math.random()*1800;pops.push({t:now,txt:lostM?"\u2716 LOST":"\u2716 TOO SLOW",col:"#ff8a8a"});}
-    else if(st==="bite"&&(jerked(inp,now)||Math.abs(spinRev-biteSpin)>0.12)){pops.push({t:now,txt:"\u2714 HOOKED",col:"#9cff4a"});tut=tutWanted();tutRuns=0;if(tut)kind=Math.min(kind,1);set("reel");T=0.2;overT=0;slackT=0;reelR=0;winds={};rodA=0;fishX=0;burst=0.6;runDir=Math.random()<0.5?-1:1;burstAt=now+900;}
+    else if(st==="bite"&&(jerked(inp,now)||Math.abs(spinRev-biteSpin)>0.12)){pops.push({t:now,txt:"\u2714 HOOKED",col:"#9cff4a"});tut=tutWanted();tutRuns=0;if(tut)kind=Math.min(kind,1);set("reel");T=0.2;overT=0;slackT=0;reelR=0;winds={};rodA=0;fishX=0;burst=0.6;runDir=frng()<0.5?-1:1;burstAt=now+900;}
     else if(st==="reel"){var K=KINDS[kind],str=(tut?0.6:1)*FT("fishStr",1)*(kind===5?FT("marlinStr",0.9):kind===6?FT("seabassStr",0.8):0.35+kind*0.16);
       /* the fish: runs left or right in bursts, rests in between */
       if(tut&&age<2.6){burst=0.08;burstAt=Math.max(burstAt,now);}   /* the lesson: a calm start, then a run each way */
-      else if(now>burstAt){var big=tut&&tutRuns<3?tutRuns%2===0:Math.random()<FT("burst",0.62);if(tut&&tutRuns<3){tutRuns++;if(big){burst=0.9;runDir=tutRuns===1?-1:1;burstAt=now+2600;}else{burst=0.08;burstAt=now+1800;}}else {burst=big?0.5+Math.random()*0.5:0.08;if(big)runDir=Math.random()<0.5?-1:1;burstAt=now+(big?700+Math.random()*1300:600+Math.random()*900)/(0.8+kind*0.12);}}
+      else if(now>burstAt){var big=tut&&tutRuns<3?tutRuns%2===0:frng()<FT("burst",0.62);if(tut&&tutRuns<3){tutRuns++;if(big){burst=0.9;runDir=tutRuns===1?-1:1;burstAt=now+2600;}else{burst=0.08;burstAt=now+1800;}}else {burst=big?0.5+frng()*0.5:0.08;if(big)runDir=frng()<0.5?-1:1;burstAt=now+(big?700+frng()*1300:600+frng()*900)/(0.8+kind*0.12);}}
       fishX=Math.max(-1,Math.min(1,fishX+(runDir*0.85-fishX)*dt*burst*1.6));
       /* the rod: the left stick (or ← →, or the mouse beside you) pulls it round; it springs back to the middle */
       var rodT=Math.abs(inp.x)>0.1?inp.x:0;rodA+=(rodT-rodA)*Math.min(1,dt*8);
@@ -5615,7 +5620,7 @@ var FISH=(function(){
     g.drawImage(sp.c,Math.round(-sp.cx*cs),Math.round(-sp.cy*cs),w,h2);g.restore();}
   window.ukFishIcon=fishIcon;window.ukFishSpriteOf=fishSprite;   /* pool fishing draws its fish with these too */
   window.ukFishSprites=function(){var o=[];KINDS.forEach(function(K){var sp=fishSprite(K);o.push({n:K.n,w:sp&&sp.c.width,h:sp&&sp.c.height,url:sp&&sp.c.toDataURL()});});return o;};
-    window.ukFish=function(){var mq=myId&&viewers[myId];return{mx:mq?+(+mq.x).toFixed(3):null,ang:+ang.toFixed(3),aim:+aimX.toFixed(2),on:on,st:st,score:score,count:count,kind:kind,power:+power.toFixed(2),castD:+castD.toFixed(2),D:+D.toFixed(2),T:+T.toFixed(2),reel:+reelR.toFixed(2),rod:+rodA.toFixed(2),fishX:+fishX.toFixed(2),runDir:runDir,sw:sw?{u:+sw.uMax.toFixed(2)}:null,aim:aimX,marlin:marlinNow(),swoop:ready()?(function(){var m=myPx();return swGeo(m[0],m[1]);})():null,zoom:VZS.on?+VZS.Z.toFixed(2):1};};
+    window.ukFish=function(){var mq=myId&&viewers[myId];return{seqN:seqN,mx:mq?+(+mq.x).toFixed(3):null,ang:+ang.toFixed(3),aim:+aimX.toFixed(2),on:on,st:st,score:score,count:count,kind:kind,power:+power.toFixed(2),castD:+castD.toFixed(2),D:+D.toFixed(2),T:+T.toFixed(2),reel:+reelR.toFixed(2),rod:+rodA.toFixed(2),fishX:+fishX.toFixed(2),runDir:runDir,sw:sw?{u:+sw.uMax.toFixed(2)}:null,aim:aimX,marlin:marlinNow(),swoop:ready()?(function(){var m=myPx();return swGeo(m[0],m[1]);})():null,zoom:VZS.on?+VZS.Z.toFixed(2):1};};
   window.ukFishSwoop=function(ms,u,end){sw={id:-1,f:[0,0],uMax:u||0,t0:performance.now()-ms};set("aim");if(end)endSwoop();};   /* tests */
   window.ukFishForce=function(o){if(o.st)set(o.st);if(o.biteAt!==undefined)biteAt=performance.now()+o.biteAt;if(o.kind!==undefined)kind=o.kind;if(o.D!==undefined)D=o.D;if(o.T!==undefined)T=o.T;if(o.power!==undefined)power=o.power;if(o.aim!==undefined)aimX=o.aim;};window.ukFishMarlin=function(){var B=FT("marlinEvery",26000),t=mClock(),k=Math.floor(t/B);return{now:t,next:k*B+5000+hh(k)*(B-14000)};};
   window.ukFishScr=function(x,y){return VZS.on?[(x-VZS.cx)*VZS.Z+W/2,(y-VZS.cy)*VZS.Z+VZS.ay]:[x,y];};window.ukFishTut=function(){var b=$("fiTut");return{tut:tut,msg:b?b.textContent:"",cls:b?b.className:"",ghost:document.body.classList.contains("fish-tut-rod")};};window.ukFishReel=function(){wind(performance.now());};window.ukFishBeat=function(){return beatNow();};   /* test: one wind of the reel; the beat */
@@ -7626,9 +7631,10 @@ var SKI=(function(){
     /* phones: a smaller swoop in the middle (less to drag across), so the thumb travels less and the line can be fatter */
     var bw=TOUCHY?Math.min(W*0.5,H*0.95):W*0.8,bh=TOUCHY?H*0.46:H*0.62,cx2=W/2,cy2=H*0.5;
     return pts.map(function(p){return[cx2+(p[0]-(x0+x1)/2)/(x1-x0)*bw,cy2+(p[1]-(y0+y1)/2)/(y1-y0)*bh];});}
-  function djStart(st){var path=djPath(st);dj={st:st,path:path,idx:0,drag:false,samp:[],t0:performance.now(),tol:DJ[st].tol*Math.min(W,H)*(TOUCHY?1.9:1)};
+  var djPid=null;
+  function djStart(st){pointer=null;ta=a;var path=djPath(st);dj={st:st,path:path,idx:0,drag:false,samp:[],t0:performance.now(),tol:DJ[st].tol*Math.min(W,H)*(TOUCHY?1.9:1)};
     if(st===1)banner("🖐 DANCE JUMP! DRAG & FLICK","#FF5FD2");else{var bb=$("skiBanner");if(bb)bb.classList.remove("pop");}}   /* after the first, just the swoop: no banners or labels */
-  function djEnd(ok,txt,col){if(!dj)return;if(!ok){djLevel=1;air=Math.min(air,0.5);}djLast={st:dj.st,path:dj.path,idx:dj.idx,ok:ok,txt:txt,col:col,t:performance.now()};dj=null;}
+  function djEnd(ok,txt,col){if(!dj)return;pointer=null;ta=a;   /* hold the line you had: the swoop's finger isn't steering */if(!ok){djLevel=1;air=Math.min(air,0.5);}djLast={st:dj.st,path:dj.path,idx:dj.idx,ok:ok,txt:txt,col:col,t:performance.now()};dj=null;}
   function djDown(px,py){if(!dj)return false;var h=dj.path[0];if(Math.hypot(px-h[0],py-h[1])<Math.max(TOUCHY?64:44,dj.tol*1.6)){dj.drag=true;dj.samp=[[px,py,performance.now()]];}return true;}   /* while a swoop's up, touches are for it (not steering) */
   function djMove(px,py){if(!dj||!dj.drag)return;var now=performance.now();dj.samp.push([px,py,now]);while(dj.samp.length>2&&now-dj.samp[0][2]>90)dj.samp.shift();
     var best=-1,bd=1e9;for(var i=dj.idx;i<Math.min(dj.path.length,dj.idx+(TOUCHY?30:18));i++){var d=Math.hypot(px-dj.path[i][0],py-dj.path[i][1]);if(d<bd){bd=d;best=i;}}
@@ -7745,7 +7751,7 @@ var SKI=(function(){
     x=Math.max(-halfW(y)-260,Math.min(halfW(y)+260,x));
     /* air: a hop, or off a ramp; tricks in the air; land mid-trick and you crash */
     if(air>0){air-=dt*(dj?SLOWMO:1);djTick(dt);if(trick&&(now-trick.t0)/1000>=TRK[trick.k].dur){var tk=trick.k,vm=trickMul(tk);addPts(TRK[tk].pts*(1+airMax)*(!course&&SK.zoneAt(y).k==="jump"?1.5:1)*vm,TRK[tk].name+(vm<0.99?" \u00D7"+vm.toFixed(2):""),TRK[tk].col);trickUsed(tk);combo++;trick=null;airTricks.push(tk);}
-      if(air<=0){air=0;if(dj)djEnd(false,"LANDED","#aaa");var bigAir=airMax>0.6&&!hopAir,fr0=Math.abs(SK.frameOf(a));if(bigAir&&fr0>=3){trick=null;crash("SIDEWAYS LANDING!");}else if(trick&&(now-trick.t0)/1000<TRK[trick.k].dur*0.6)crash("WIPEOUT!");else if(trick){if(bigAir&&fr0<=1)addPts(50,"CLEAN LANDING","#9cff4a");trick=null;}   /* the landing: skis pointed down the hill (or close) lands clean; sideways wipes you out */
+      if(air<=0){air=0;if(dj)djEnd(false,"LANDED","#aaa");var bigAir=airMax>0.6&&!hopAir,fr0=Math.abs(SK.frameOf(a)),early=trick&&(now-trick.t0)/1000<TRK[trick.k].dur*0.6;if(bigAir&&fr0<=1&&!early)addPts(50,"CLEAN LANDING","#9cff4a");if(bigAir&&fr0>=3){trick=null;crash("SIDEWAYS LANDING!");}else if(early)crash("WIPEOUT!");else if(trick)trick=null;   /* the landing: skis pointed down the hill (or close) lands clean; sideways wipes you out */
         else{var dk=airTricks.filter(function(k,i){return airTricks.indexOf(k)===i;}).length;   /* two (or three) different tricks in one jump, landed: a bonus */
           if(dk>=2){addPts(200*(dk-1),dk>2?"TRIPLE COMBO":"TRICK COMBO","#FF5FD2");banner(dk>2?"TRIPLE COMBO!":"TRICK COMBO!","#FF5FD2");}
           if(swoop()){}
@@ -7875,10 +7881,10 @@ var SKI=(function(){
   }
   /* pointer: hover with a mouse, or touch and drag anywhere on the slope */
   function wire2(){var c=$("skiCv");if(c)c.style.touchAction="none";if(!c||c._w)return;c._w=1;
-    c.addEventListener("pointermove",function(e){if(!on)return;if(dj){djMove(e.clientX,e.clientY);return;}if(e.pointerType==="mouse"||e.buttons)pointer=[e.clientX,e.clientY];});
-    ["pointerup","pointercancel"].forEach(function(n){c.addEventListener(n,function(e){if(on&&dj)djUp();});});
+    c.addEventListener("pointermove",function(e){if(!on)return;if(dj){djMove(e.clientX,e.clientY);return;}if(e.pointerId===djPid)return;if(e.pointerType==="mouse"||e.buttons)pointer=[e.clientX,e.clientY];});   /* the finger that traced the swoop doesn't steer: lift it and touch again to steer */
+    ["pointerup","pointercancel"].forEach(function(n){c.addEventListener(n,function(e){if(e.pointerId===djPid)djPid=null;if(on&&dj)djUp();});});
     c.addEventListener("contextmenu",function(e){if(on)e.preventDefault();});hiTrick();
-    c.addEventListener("pointerdown",function(e){if(!on)return;if(dj&&djDown(e.clientX,e.clientY)){try{c.setPointerCapture(e.pointerId);}catch(x3){}return;}pointer=[e.clientX,e.clientY];if(e.pointerType==="mouse"){if(e.button===0&&air<=0)jump();return;}try{c.setPointerCapture(e.pointerId);}catch(x2){}});   /* on a computer: point to steer, click to hop */
+    c.addEventListener("pointerdown",function(e){if(!on)return;if(dj&&djDown(e.clientX,e.clientY)){djPid=e.pointerId;try{c.setPointerCapture(e.pointerId);}catch(x3){}return;}pointer=[e.clientX,e.clientY];if(e.pointerType==="mouse"){if(e.button===0&&air<=0)jump();return;}try{c.setPointerCapture(e.pointerId);}catch(x2){}});   /* on a computer: point to steer, click to hop */
     c.addEventListener("contextmenu",function(e){e.preventDefault();});}
   /* on a computer: left click hops, and in the air does the highlighted trick; right click picks the next trick */
   var tsel=1;
@@ -7886,7 +7892,7 @@ var SKI=(function(){
   window.ukSki=function(){return{pops:pops.map(function(q){return q.txt;}),others:Object.keys(others).map(function(id){return[viewers[id]?viewers[id].name:id,Math.round(others[id].x),Math.round(others[id].y)];}),on:on,x:Math.round(x),y:Math.round(y),a:+a.toFixed(2),v:Math.round(v),air:+air.toFixed(2),crashed:performance.now()<crashUntil,score:score,combo:combo,trick:trick?TRK[trick.k].name:null};};
   window.ukSkiAuto=function(o){window.__skAuto=!!o;};
   window.ukSkiToRamp=function(back){var r=null;objsNear(y,y+3000).forEach(function(o){if(o.k==="ramp"&&!r&&o.y>y+40)r=o;});if(!r)return null;x=camX=r.x;y=r.y-(back===undefined?80:back);v=200;a=ta=0;sweep=null;return{x:Math.round(r.x),y:Math.round(r.y)};};   /* testing: put the skier above the next ramp */
-  window.ukSkiJump=function(){jump();};
+  window.ukSkiJump=function(){jump();};window.ukSkiObjs=function(y0,y1){return objsNear(y0,y1).map(function(o){return[o.k,Math.round(o.x),Math.round(o.y)];});};   /* tests */
   window.ukSkiDJ=function(o){if(o&&o.level)djLevel=o.level;if(o&&o.start)djStart(o.start);if(o&&o.flick!==undefined&&dj){dj.idx=dj.path.length-1;djFlick(o.flick);}if(o&&o.air!==undefined){air=airMax=o.air;hopAir=false;}return{dj:dj?{st:dj.st,idx:dj.idx,n:dj.path.length,drag:dj.drag,path:dj.path.filter(function(p,i){return i%2===0||i===dj.path.length-1;}).map(function(p){return[Math.round(p[0]),Math.round(p[1])];}),tol:Math.round(dj.tol)}:null,last:djLast?{st:djLast.st,ok:djLast.ok,txt:djLast.txt}:null,level:djLevel,air:+air.toFixed(2),score:score};};
   return{start:start,stop:stop,tick:function(){wire2();if(window.__skAuto&&on){var V2=view(),ly=y+60,lx=lineX(ly,seed);pointer=[V2.sx(lx),V2.sy(ly)];if(air>0.3&&!trick)doTrick(1+Math.floor(Math.random()*3));}tick();},draw:draw,key:key,jump:jump,trick:doTrick,wire:wire,skiRound:skiRound,get on(){return on;}};
 })();
@@ -10897,7 +10903,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.254",SERVER_VERSION="";
+var PAGE_VERSION="1.82.257",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -12241,8 +12247,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.254"></script>
-<script src="keyquest.js?v=1.82.254"></script>
+<script src="lab.js?v=1.82.257"></script>
+<script src="keyquest.js?v=1.82.257"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>
