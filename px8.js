@@ -250,10 +250,13 @@ var PXEMO=(function(){
   /* device pixels per game pixel: the scene's pixel size (as ART uses) times the screen's density */
   function unit(c){var w=c.clientWidth,h=c.clientHeight;if(c.__pxU&&c.__pxW===w&&c.__pxH===h&&c.__pxD===c.width)return c.__pxU;var gp=Math.max(2,Math.round(Math.min(w/240,h/170))),d=c.width/(w||1);
     c.__pxW=w;c.__pxH=h;c.__pxD=c.width;return c.__pxU=Math.max(1,gp*d);}
+  /* the transform, read once and kept until it changes (reading it for every line of a path is slow) */
+  function tfOf(g){if(g.__tm&&g.__tmv===g.__tv)return g.__tm;g.__tmv=g.__tv;return g.__tm=g.getTransform();}
+  function bump(g){g.__tv=(g.__tv||0)+1;}
   function rec(g){return g.__pr||(g.__pr={c:[],b:[1e9,1e9,-1e9,-1e9]});}
   function grow(b,m,x,y,r){var X=m.a*x+m.c*y+m.e,Y=m.b*x+m.d*y+m.f,s=r?r*Math.max(Math.hypot(m.a,m.b),Math.hypot(m.c,m.d)):0;if(X-s<b[0])b[0]=X-s;if(Y-s<b[1])b[1]=Y-s;if(X+s>b[2])b[2]=X+s;if(Y+s>b[3])b[3]=Y+s;}
   P.beginPath=function(){var r=this.__pr;if(r){r.c.length=0;r.b[0]=r.b[1]=1e9;r.b[2]=r.b[3]=-1e9;}return N.beginPath.apply(this,arguments);};
-  PATH.forEach(function(k){P[k]=function(){var a=arguments;if(this.canvas&&!this.canvas.__nopx&&!this.__inPx){var r=rec(this),m=this.getTransform(),b=r.b;r.c.push([k,Array.prototype.slice.call(a),m]);
+  PATH.forEach(function(k){P[k]=function(){var a=arguments;if(this.canvas&&!this.canvas.__nopx&&!this.__inPx){var r=rec(this),m=tfOf(this),b=r.b;r.c.push([k,Array.prototype.slice.call(a),m]);
       if(k==="arc")grow(b,m,a[0],a[1],a[2]);else if(k==="ellipse")grow(b,m,a[0],a[1],Math.max(a[2],a[3]));else if(k==="rect"){grow(b,m,a[0],a[1]);grow(b,m,a[0]+a[2],a[1]+a[3]);grow(b,m,a[0]+a[2],a[1]);grow(b,m,a[0],a[1]+a[3]);}
       else if(k==="arcTo"){grow(b,m,a[0],a[1],a[4]);grow(b,m,a[2],a[3],a[4]);}else for(var i=0;i+1<a.length;i+=2)grow(b,m,a[i],a[i+1]);}
     return N[k].apply(this,a);};});
@@ -279,17 +282,39 @@ var PXEMO=(function(){
     g.__inPx=1;g.save();g.setTransform(1,0,0,1,0,0);g.fillStyle=col;
     for(var y in rows){var xs=rows[y].sort(function(a,b){return a-b;}),st=xs[0],pv=st;for(var i=1;i<=xs.length;i++){var x=xs[i];if(x===pv+1){pv=x;continue;}N.fillRect.call(g,st*U,(+y)*U,(pv-st+1)*U,U);st=pv=x;}}
     g.restore();g.__inPx=0;}
+  function solid(c){return /^#[0-9a-f]{6}$/i.test(c)||/^#[0-9a-f]{3}$/i.test(c)||/^rgb\(/i.test(c)||(/^rgba\(/i.test(c)&&/,\s*1(\.0+)?\s*\)$/.test(c));}
   function fastStroke(g,cmds,T,U){var col=g.strokeStyle;if(typeof col!=="string"||g.getLineDash().length)return false;var subs=flat(cmds,U);if(!subs.length)return true;
+    if(solid(col)&&g.globalAlpha>=0.999){var sc0=Math.max(Math.hypot(T.a,T.b),Math.hypot(T.c,T.d)),t0=Math.max(1,Math.round(g.lineWidth*sc0/U)),o0=-Math.floor((t0-1)/2),px=-1e9,py=-1e9;
+      g.__inPx=1;nSave.call(g);nSet.call(g,1,0,0,1,0,0);g.fillStyle=col;
+      for(var s4=0;s4<subs.length;s4++){var sb4=subs[s4],pts4=sb4.closed?sb4.concat([sb4[0]]):sb4;for(var i4=0;i4+1<pts4.length;i4++){var A4=pts4[i4],B4=pts4[i4+1],n4=Math.max(1,Math.ceil(Math.max(Math.abs(B4[0]-A4[0]),Math.abs(B4[1]-A4[1]))));
+          for(var j4=0;j4<=n4;j4++){var x4=Math.floor(A4[0]+(B4[0]-A4[0])*j4/n4),y4=Math.floor(A4[1]+(B4[1]-A4[1])*j4/n4);if(x4===px&&y4===py)continue;px=x4;py=y4;N.fillRect.call(g,(x4+o0)*U,(y4+o0)*U,t0*U,t0*U);}}}
+      nRest.call(g);g.__inPx=0;return true;}
     var sc=Math.max(Math.hypot(T.a,T.b),Math.hypot(T.c,T.d)),t=Math.max(1,Math.round(g.lineWidth*sc/U)),r0=-Math.floor((t-1)/2),cells=new Set(),cnt=0;
     for(var s2=0;s2<subs.length;s2++){var sb=subs[s2],pts=sb.closed?sb.concat([sb[0]]):sb;for(var i=0;i+1<pts.length;i++){var A=pts[i],B=pts[i+1],L=Math.hypot(B[0]-A[0],B[1]-A[1]),n=Math.max(1,Math.ceil(L*2));
         for(var j=0;j<=n;j++){var x=Math.floor(A[0]+(B[0]-A[0])*j/n),y=Math.floor(A[1]+(B[1]-A[1])*j/n);for(var by=0;by<t;by++)for(var bx=0;bx<t;bx++){cells.add(((y+r0+by)<<16)|((x+r0+bx+32768)&65535));}if(++cnt>60000)return false;}}}
     spans(g,cells,U,col);return true;}
-  function fastFill(g,cmds,U,rule){var col=g.fillStyle;if(typeof col!=="string")return false;var subs=flat(cmds,U);if(!subs.length)return true;var E=[],y0=1e9,y1=-1e9;
+  function fastFill(g,cmds,U,rule){var col=g.fillStyle;if(typeof col!=="string")return false;var sp=fillSpans(cmds,U,rule);if(sp===false)return false;if(!sp||!sp.length)return true;
+    g.__inPx=1;nSave.call(g);nSet.call(g,1,0,0,1,0,0);g.fillStyle=col;for(var i=0;i<sp.length;i+=3)N.fillRect.call(g,sp[i]*U,sp[i+2]*U,(sp[i+1]-sp[i])*U,U);nRest.call(g);g.__inPx=0;return true;}
+  function fillSpans(cmds,U,rule){var subs=flat(cmds,U);if(!subs.length)return null;var E=[],y0=1e9,y1=-1e9;
+    for(var s3=0;s3<subs.length;s3++){var sb=subs[s3];for(var i=0;i<sb.length;i++){var A=sb[i],B=sb[(i+1)%sb.length];if(A[1]===B[1])continue;E.push(A[1]<B[1]?[A[0],A[1],B[0],B[1],1]:[B[0],B[1],A[0],A[1],-1]);if(A[1]<y0)y0=A[1];if(B[1]<y0)y0=B[1];if(A[1]>y1)y1=A[1];if(B[1]>y1)y1=B[1];}}
+    if(!E.length||y1-y0>2000)return false;var out=[],ev=rule==="evenodd",xs=[];
+    for(var y=Math.floor(y0);y<=Math.ceil(y1);y++){var yc=y+0.5;xs.length=0;for(var i2=0;i2<E.length;i2++){var e=E[i2];if(yc<e[1]||yc>=e[3])continue;xs.push(e[0]+(yc-e[1])*(e[2]-e[0])/(e[3]-e[1]),e[4]);}
+      if(!xs.length)continue;var pr=[];for(var q=0;q<xs.length;q+=2)pr.push([xs[q],xs[q+1]]);pr.sort(function(a,b){return a[0]-b[0];});
+      var w=0;for(var k=0;k<pr.length-1;k++){w=ev?(w^1):w+pr[k][1];if(ev?w:w!==0){var xa=Math.round(pr[k][0]),xb=Math.round(pr[k+1][0]);if(xb>xa){if(out.length&&out[out.length-1]===y&&out[out.length-2]===xa)out[out.length-2]=xb;else out.push(xa,xb,y);}}}}
+    return out;}
+  function fillCells(cmds,U,rule){var subs=flat(cmds,U);if(!subs.length)return null;var E=[],y0=1e9,y1=-1e9;
     subs.forEach(function(sb){for(var i=0;i<sb.length;i++){var A=sb[i],B=sb[(i+1)%sb.length];if(A[1]===B[1])continue;E.push(A[1]<B[1]?[A[0],A[1],B[0],B[1],1]:[B[0],B[1],A[0],A[1],-1]);y0=Math.min(y0,A[1],B[1]);y1=Math.max(y1,A[1],B[1]);}});
     if(!E.length||y1-y0>2000)return false;var cells=new Set(),ev=rule==="evenodd";
     for(var y=Math.floor(y0);y<=Math.ceil(y1);y++){var yc=y+0.5,xs=[];for(var i2=0;i2<E.length;i2++){var e=E[i2];if(yc<e[1]||yc>=e[3])continue;xs.push([e[0]+(yc-e[1])*(e[2]-e[0])/(e[3]-e[1]),e[4]]);}
       if(!xs.length)continue;xs.sort(function(a,b){return a[0]-b[0];});var w=0;for(var k=0;k<xs.length-1;k++){w=ev?(w^1):w+xs[k][1];if(ev?w:w!==0){var xa=Math.round(xs[k][0]),xb=Math.round(xs[k+1][0]);for(var x=xa;x<xb;x++)cells.add((y<<16)|((x+32768)&65535));}}}
-    spans(g,cells,U,col);return true;}
+    return cells;}
+  /* a curved clip (a round window, an oval rink) cut on the game-pixel grid too, so what's inside it has stepped edges */
+  var nClip=P.clip;
+  P.clip=function(rule){var r=this.__pr;if((rule===undefined||typeof rule==="string")&&r&&r.c.length&&live(this)&&r.c.some(function(c){return c[0]==="arc"||c[0]==="ellipse"||c[0]==="quadraticCurveTo"||c[0]==="bezierCurveTo";})){
+      try{var U=unit(this.canvas),cells=fillCells(r.c,U,rule);if(cells&&cells.size){var rows={};cells.forEach(function(key){var y=key>>16,x=(key&65535)-32768;(rows[y]||(rows[y]=[])).push(x);});var T=this.getTransform();
+        N.beginPath.call(this);nSet.call(this,1,0,0,1,0,0);for(var y in rows){var xs=rows[y].sort(function(a,b){return a-b;}),st=xs[0],pv=st;for(var i=1;i<=xs.length;i++){var x=xs[i];if(x===pv+1){pv=x;continue;}N.rect.call(this,st*U,(+y)*U,(pv-st+1)*U,U);st=pv=x;}}
+        nSet.call(this,T);return nClip.call(this,"nonzero");}}catch(e){}}
+    return nClip.apply(this,arguments);};
   /* snap soft edges hard: a pixel fainter than half the strongest one around it goes; the rest take that strongest value */
   function snap(w,h){var id=O.getImageData(0,0,w,h),d=id.data,A=new Uint8Array(w*h),i,x,y;for(i=0;i<w*h;i++)A[i]=d[i*4+3];
     for(y=0;y<h;y++)for(x=0;x<w;x++){i=y*w+x;var a=A[i];if(!a)continue;var M=a;for(var dy=-1;dy<=1;dy++){var yy=y+dy;if(yy<0||yy>=h)continue;for(var dx=-1;dx<=1;dx++){var xx=x+dx;if(xx<0||xx>=w)continue;var v=A[yy*w+xx];if(v>M)M=v;}}
@@ -319,12 +344,14 @@ var PXEMO=(function(){
   /* whether the drawing is turned right now, kept up as it changes (save / restore / rotate / setTransform), so plain boxes never
      have to ask for the transform */
   var nSave=P.save,nRest=P.restore,nRot=P.rotate,nTf=P.transform,nSet=P.setTransform,nReset=P.resetTransform;
+  var nTr=P.translate,nSc=P.scale;
+  P.translate=function(){bump(this);return nTr.apply(this,arguments);};P.scale=function(){bump(this);return nSc.apply(this,arguments);};
   P.save=function(){(this.__rs||(this.__rs=[])).push(!!this.__rot);return nSave.apply(this,arguments);};
-  P.restore=function(){if(this.__rs&&this.__rs.length)this.__rot=this.__rs.pop();return nRest.apply(this,arguments);};
-  P.rotate=function(a){if(Math.abs(Math.sin(a))>1e-3)this.__rot=true;return nRot.apply(this,arguments);};
-  P.transform=function(a,b,c,d){if(Math.abs(b)>1e-3||Math.abs(c)>1e-3)this.__rot=true;return nTf.apply(this,arguments);};
-  P.setTransform=function(a,b,c,d){if(arguments.length>=4)this.__rot=Math.abs(b)>1e-3||Math.abs(c)>1e-3;else{var m=a||{};this.__rot=Math.abs(m.b||0)>1e-3||Math.abs(m.c||0)>1e-3;}return nSet.apply(this,arguments);};
-  if(nReset)P.resetTransform=function(){this.__rot=false;return nReset.apply(this,arguments);};
+  P.restore=function(){bump(this);if(this.__rs&&this.__rs.length)this.__rot=this.__rs.pop();return nRest.apply(this,arguments);};
+  P.rotate=function(a){bump(this);if(Math.abs(Math.sin(a))>1e-3)this.__rot=true;return nRot.apply(this,arguments);};
+  P.transform=function(a,b,c,d){bump(this);if(Math.abs(b)>1e-3||Math.abs(c)>1e-3)this.__rot=true;return nTf.apply(this,arguments);};
+  P.setTransform=function(a,b,c,d){bump(this);if(arguments.length>=4)this.__rot=Math.abs(b)>1e-3||Math.abs(c)>1e-3;else{var m=a||{};this.__rot=Math.abs(m.b||0)>1e-3||Math.abs(m.c||0)>1e-3;}return nSet.apply(this,arguments);};
+  if(nReset)P.resetTransform=function(){bump(this);this.__rot=false;return nReset.apply(this,arguments);};
   function mayTurn(g){return !!g.__rot;}
   /* a box drawn turned: through the same game-pixel grid, so its edges are pixels too */
   P.fillRect=function(x,y,w,h){if(mayTurn(this)&&live(this)){var m=this.getTransform();if(turned(m)){var b=[1e9,1e9,-1e9,-1e9];grow(b,m,x,y);grow(b,m,x+w,y);grow(b,m,x,y+h);grow(b,m,x+w,y+h);

@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.270 — 8-bit sweep part 2: pixel clips + speed
+- Curved clip areas (round portraits, masks) are now cut on the pixel grid, no smooth edges.
+- Pixel layer is faster: solid lines and fills draw as runs of blocks. Pipe 31→46 fps, boats 28→52, push/kart 60 on the test phone profile.
+- Check: half pipe, boats, push, dungeon look the same as v269 and run smoother. `?pxpath=0` still turns the pixel paths off.
+
 ## v1.82.269: 8-bit sweep, part 1: shapes, gradients, sliders everywhere
 
 Every page (phone, TV, host). Add ?pxpath=0 to the address to see the old smooth shapes for comparison.
