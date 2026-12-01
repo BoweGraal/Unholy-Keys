@@ -28,13 +28,13 @@
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="gfx.js?v=1.82.282"></script>
-<script src="px8.js?v=1.82.282"></script>
-<script src="art.js?v=1.82.282"></script>
-<script src="qr.js?v=1.82.282"></script>
-<script src="voice.js?v=1.82.282"></script>
-<script src="instruments.js?v=1.82.282"></script>
-<script src="kart.js?v=1.82.282"></script>
+<script src="gfx.js?v=1.82.284"></script>
+<script src="px8.js?v=1.82.284"></script>
+<script src="art.js?v=1.82.284"></script>
+<script src="qr.js?v=1.82.284"></script>
+<script src="voice.js?v=1.82.284"></script>
+<script src="instruments.js?v=1.82.284"></script>
+<script src="kart.js?v=1.82.284"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -84,7 +84,7 @@ body{background:var(--bg);color:var(--tx);font-family:'Segoe UI',system-ui,sans-
 #perfMaker .pm-f button{padding:8px 22px;border-radius:8px;border:none;background:linear-gradient(135deg,#D354A0,#7F77DD);color:#fff;font-weight:700;cursor:pointer}
 body.jset #app.jx #side-name{display:none}
 .nav-tools{margin:14px 14px 4px;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--tx3,#777)}
-a.nav-item{text-decoration:none}
+a.nav-item{text-decoration:none}button.nav-item{background:transparent;border:0;font-family:inherit}
 .nav-item{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:var(--r);cursor:pointer;color:var(--tx2);font-size:13px;font-weight:600;transition:all .12s;user-select:none;margin-bottom:2px}
 .nav-item:hover{background:var(--bg3);color:var(--tx)}
 .nav-item.active{background:linear-gradient(135deg,var(--pk),var(--pu));color:#fff}
@@ -305,6 +305,11 @@ a.nav-item{text-decoration:none}
 #jm #lsBar,#jm #jHangBar{bottom:66px}
 /* Stage button: the show effects panel (from Setup → Show), popped up over the toolbar */
 /* TV mode (a laptop on a TV, phones join): the join card, the sync check, and the screen kept clean */
+/* the bottom bar's newer buttons: the same dark pixel style as STAGE & FX (they had no style, so they showed as plain white browser buttons) */
+#jTvBtn,#jPbotBtn,#jPlayBtn,#jCastBtn{padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer;background:rgba(127,119,221,.14);border:2px solid rgba(127,119,221,.45);border-radius:var(--r);color:#cfc9ff;white-space:nowrap;line-height:1}
+#jTvBtn:hover,#jPbotBtn:hover,#jPlayBtn:hover,#jCastBtn:hover{background:rgba(127,119,221,.3);color:#fff}
+#jPbotBtn.on{background:#123326!important;border-color:#4CC38A!important;color:#bff5d8!important}#jPlayBtn.on,#jCastBtn.on{background:#3a1838!important;border-color:#ff8ac8!important;color:#ffd6ec!important}
+#jBotBar>button{white-space:nowrap;line-height:1}
 #jTvBtn.on{background:#3a1838!important;border-color:#ff8ac8!important}
 #tvJoin{display:none;position:fixed;right:18px;top:64px;z-index:100000;background:#140f26;border:3px solid #7F77DD;box-shadow:0 0 0 3px #07040f,6px 6px 0 #07040f;padding:10px 12px;flex-direction:column;align-items:center;gap:6px;font-family:'Silkscreen',ui-monospace,monospace;color:#fff;width:190px}
 body.tvmode #tvJoin{display:flex}
@@ -5049,7 +5054,7 @@ document.getElementById("liveStop").onclick=function(){endLive();};
 /* your own playing, for the lights that follow it (Show tab), in your previews and stage view */
 /* the version label at the bottom of the sidebar: this page's version, a warning if a cached script is older,
    and the server's version once you're live (so you can tell Render has the new build) */
-var PAGE_VERSION="1.82.282",SERVER_VERSION="";
+var PAGE_VERSION="1.82.284",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or

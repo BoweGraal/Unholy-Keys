@@ -28,16 +28,16 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.282"></script>
-<script src="tune.js?v=1.82.282"></script>
-<script src="gfx.js?v=1.82.282"></script>
-<script src="art.js?v=1.82.282"></script>
-<script src="chart2.js?v=1.82.282"></script>
-<script src="qr.js?v=1.82.282"></script>
-<script src="voice.js?v=1.82.282"></script>
-<script src="instruments.js?v=1.82.282"></script>
-<script src="kart.js?v=1.82.282"></script>
-<script src="explain.js?v=1.82.282"></script>
+<script src="px8.js?v=1.82.284"></script>
+<script src="tune.js?v=1.82.284"></script>
+<script src="gfx.js?v=1.82.284"></script>
+<script src="art.js?v=1.82.284"></script>
+<script src="chart2.js?v=1.82.284"></script>
+<script src="qr.js?v=1.82.284"></script>
+<script src="voice.js?v=1.82.284"></script>
+<script src="instruments.js?v=1.82.284"></script>
+<script src="kart.js?v=1.82.284"></script>
+<script src="explain.js?v=1.82.284"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8221,7 +8221,11 @@ var PUSHG=(function(){
   /* ---- input ---- */
   var mouse={on:false,x:0,y:0,held:false},kbHeld=false,FINEP=matchMedia("(pointer:fine)").matches;
   /* keyboard spells fire at the mouse straight away (no queueing on the stick) */
-  function kbSpell(k){if(xcls()){if(dead||!going())return;act(k,{a:aimAng()});return;}if(k==="sp1")wallDown();else boulder();}
+  /* keyboard spells: aimed (queued) ones arm like tapping the button, then left click does them where you point (click and hold for the beam);
+     the rest fire straight at the mouse */
+  function kbSpell(k){if(dead||!going())return;var c=st.cls[myId];
+    if(ARMQ(k)){if(xcls())return xSpell(k);if(c==="bass")return arm(k==="sp1"?"cab":"rock");if(c==="shred")return arm("beam");}
+    if(xcls()){act(k,{a:aimAng()});return;}if(k==="sp1")wallDown();else boulder();}
   var stk={id:null,a:null},stk2={id:null,a:null};
   function beamAng(){return aimAng();}   /* the right stick: push it the way you want to attack (a twin-stick shooter) */
   /* mouse aim: shots are drawn half a tile up (at hand height), and people's bodies are too, so aim from your hand height to the cursor:
@@ -8263,7 +8267,7 @@ var PUSHG=(function(){
     road:[["WRENCH","Wrench"],["SPEAKER","Speaker stack turret"],["TRAP","Cable trap"],["DIVE","Stage dive: aim where to land"]],
     cond:[["BATON","Baton: heal a teammate or zap an enemy"],["SHIFT","Tempo shift: tap, aim, let go"],["CUE","Cue: a teammate does double"],["FERMATA","Fermata: freeze enemies"]]};
   function relabel(){var pb=$("pushBtns");if(pb)pb.classList.remove("stk2");var L=LABELS[st&&LABELS[st.cls[myId]]?st.cls[myId]:"bass"];
-    if(FINEP){var mh=document.getElementById("moveHint"),mt="Move: WASD · aim with the mouse · hold left click: "+L[0][0]+" · Q: "+L[1][0]+" · E: "+L[2][0]+" · R: "+L[3][0]+" (ultimate)";if(mh&&GAME.mode==="push"&&mh.textContent!==mt)mh.textContent=mt;}if(isBard()&&healMode)L=[["HEAL","Healing notes: push the stick toward a teammate"],["ATTACK","Back to attacking"],L[2],L[3]];["puAtk","puS1","puS2","puSup"].forEach(function(id,i){var b=$(id);if(!b||(i===0&&armed))return;var bb=b.querySelector("b");if(bb&&bb.textContent!==L[i][0])bb.textContent=L[i][0];b.setAttribute("aria-label",L[i][1]);});
+    if(FINEP){var mh=document.getElementById("moveHint"),mt="Move: WASD · aim with the mouse · hold left click: "+L[0][0]+" · Q: "+L[1][0]+" · E: "+L[2][0]+" · R: "+L[3][0]+" (ultimate) · aimed spells: press the key, then click (hold for the beam)";if(mh&&GAME.mode==="push"&&mh.textContent!==mt)mh.textContent=mt;}if(isBard()&&healMode)L=[["HEAL","Healing notes: push the stick toward a teammate"],["ATTACK","Back to attacking"],L[2],L[3]];["puAtk","puS1","puS2","puSup"].forEach(function(id,i){var b=$(id);if(!b||(i===0&&armed))return;var bb=b.querySelector("b");if(bb&&bb.textContent!==L[i][0])bb.textContent=L[i][0];b.setAttribute("aria-label",L[i][1]);});
     var ab=$("puAtk"),k=armed&&ARM[armed];if(ab){ab.classList.toggle("armed",!!k);var abb=ab.querySelector("b"),abs=ab.querySelector("span");if(k&&abb)abb.textContent=k.n+" READY";if(abs){var st3=k?k.h:"aim";if(abs.textContent!==st3)abs.textContent=st3;}ab.style.setProperty("--armc",k?k.c:"transparent");}
     ["puS1","puS2"].forEach(function(id){var b=$(id);if(b)b.classList.toggle("armed",!!k&&((id==="puS1")===(armed==="cab"||armed==="xsp1")));});}
   function pluck(){if(dead)return;var now=performance.now();if(now<swEnd)return;swEnd=now+P.NOTE.cd;var a=aimAng();face=a;(anim[myId]=anim[myId]||{}).pl=now;act("atk",{a:a,crit:onBeat(),heal:healMode?1:0});}
@@ -8320,12 +8324,13 @@ var PUSHG=(function(){
       else if(e.code==="KeyQ"||e.code==="ShiftLeft"||e.code==="ShiftRight"||e.code==="KeyK"){e.preventDefault();if(!e.repeat)kbSpell("sp1");}   /* Q = spell 1 */
       else if(e.code==="KeyE"||e.code==="KeyL"){e.preventDefault();if(!e.repeat)kbSpell("sp2");}   /* E = spell 2 */
       else if(e.code==="KeyR"||e.code==="KeyF"){e.preventDefault();if(!e.repeat)superMove();}},true);
-    document.addEventListener("keyup",function(e){if(!on||GAME.mode!=="push")return;if(e.code==="Space"||e.code==="KeyJ"){kbHeld=false;atkUp();}if(e.code==="KeyE"||e.code==="KeyL")sp2Up();if(e.code==="KeyQ"||e.code==="ShiftLeft"||e.code==="ShiftRight"||e.code==="KeyK")wallUp();},true);
+    document.addEventListener("keyup",function(e){if(!on||GAME.mode!=="push")return;if(e.code==="Space"||e.code==="KeyJ"){kbHeld=false;atkUp();}if((e.code==="KeyE"||e.code==="KeyL")&&!isShred())sp2Up();if(e.code==="KeyQ"||e.code==="ShiftLeft"||e.code==="ShiftRight"||e.code==="KeyK")wallUp();},true);
     function onArena(e){var t=e.target;return !!t&&(t.id==="pushCv"||t===document.body)&&!pickOpen;}
-    window.addEventListener("mousemove",function(e){if(!on)return;mouse.on=true;mouse.x=e.clientX;mouse.y=e.clientY;});
-    window.addEventListener("pointerdown",function(e){if(!on||e.pointerType!=="mouse"||!onArena(e))return;e.preventDefault();e.stopPropagation();mouse.on=true;mouse.x=e.clientX;mouse.y=e.clientY;if(e.button===0){mouse.held=true;swing();}else if(e.button===2)superMove();},true);
-    window.addEventListener("pointerup",function(e){if(on&&e.pointerType==="mouse"&&e.button===0){mouse.held=false;atkUp();}},true);
-    window.addEventListener("blur",function(){mouse.held=false;kbHeld=false;});
+    /* pointermove, not mousemove: the pointerdown handler cancels the default, and that stops mousemove while a button is held (the crosshair froze) */
+    window.addEventListener("pointermove",function(e){if(!on||e.pointerType!=="mouse")return;mouse.on=true;mouse.x=e.clientX;mouse.y=e.clientY;},true);
+    window.addEventListener("pointerdown",function(e){if(!on||e.pointerType!=="mouse"||!onArena(e))return;e.preventDefault();e.stopPropagation();mouse.on=true;mouse.x=e.clientX;mouse.y=e.clientY;if(e.button===0){if(armed){mouse.arm=true;armA=aimAng();armDown();}else{mouse.held=true;swing();}}else if(e.button===2)superMove();},true);
+    window.addEventListener("pointerup",function(e){if(on&&e.pointerType==="mouse"&&e.button===0){if(mouse.arm){mouse.arm=false;armA=aimAng();if(armed)armUp();return;}mouse.held=false;atkUp();}},true);
+    window.addEventListener("blur",function(){mouse.held=false;kbHeld=false;if(mouse.arm){mouse.arm=false;if(armed)armUp();}});
     window.addEventListener("contextmenu",function(e){if(on&&onArena(e))e.preventDefault();});}
   /* ---- what happened (from the server, or the rules run here) ---- */
   function events(ev){var now=performance.now();(ev||[]).forEach(function(e){
@@ -8389,6 +8394,7 @@ var PUSHG=(function(){
     if(spect){var sc0=P.at(I,st.cart.d);me.x=sc0[0];me.y=sc0[1];return;}
     if(slideA){var sk=(now-slideA.t0)/(slideA.ms||200);if(sk>=1){me.x=slideA.x1;me.y=slideA.y1;slideA=null;}else{me.x=slideA.x0+(slideA.x1-slideA.x0)*sk;me.y=slideA.y0+(slideA.y1-slideA.y0)*sk;}}
     if(stk.id!==null&&stk.a!==null&&going()&&!dead){face=stk.a;if(isShred())shoot();else if(isBard())pluck();else if(xcls()&&XC[xcls()].atk==="charge"){if(!keyCh)keyCh=now;}else swing();}   /* the right stick pushed over: aim and keep attacking */
+    else if(mouse.arm&&armed){armA=aimAng();}
     else if((mouse.held||kbHeld)&&!dead&&going()&&!armed){face=aimAng();if(isShred())shoot();else if(isBard())pluck();else if(xcls()&&XC[xcls()].atk==="charge"){if(!keyCh)keyCh=now;}else swing();}   /* hold left click (or space): keep attacking */
     else if(atkHeld&&isShred()&&going())shoot();
     else if(atkHeld&&xcls()&&XC[xcls()].atk==="auto"&&going())xAtk();
@@ -11348,7 +11354,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.282",SERVER_VERSION="";
+var PAGE_VERSION="1.82.284",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -12692,8 +12698,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.282"></script>
-<script src="keyquest.js?v=1.82.282"></script>
+<script src="lab.js?v=1.82.284"></script>
+<script src="keyquest.js?v=1.82.284"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>
