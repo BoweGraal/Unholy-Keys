@@ -1013,11 +1013,11 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
   /* Kart Flag on a map with no power-up boxes: the sprint refills become boxes */
   CTF.kartMap=function(m){if(!m||m.t.indexOf("p")>=0)return m;return{name:m.name,w:m.w,h:m.h,t:m.t.replace(/s/g,"p")};};
   /* ---------------- PAYLOAD (push the amp) ----------------
-     Two teams. ATTACK pushes the cart (an amp stack on a mine cart) along the track to the end before the song runs out;
-     DEFEND stops them. The cart rolls while an attacker stands by it and no defender does; left alone for a few seconds it
-     creeps back (never past a checkpoint it reached). Everyone picks a class (the first is the Bassist) and fights with its
+     Two teams, tug of war. The cart (an amp stack on a mine cart, the performer on top) starts in the middle of the track.
+     It rolls toward BLUE's end while only RED stands by it, toward RED's end while only BLUE does, and stops when both or
+     neither are there. Push it all the way into their end to win; when the song ends, whoever has it on the other side wins. Everyone picks a class (the first is the Bassist) and fights with its
      four moves: a weapon, two spells and a super. The server runs the real game; practice runs these same rules on the phone. */
-  var PUSH={TEAM:["#E8505B","#3B7BE8"],TNAME:["ATTACK","DEFEND"],CART_R:2.1,CART_V:1.05,CART_BACK:0.4,BACK_MS:5000,RESPAWN_MS:4000,FRESH_MS:1500,
+  var PUSH={TEAM:["#E8505B","#3B7BE8"],TNAME:["RED","BLUE"],CART_R:2.1,CART_V:1.05,CART_BACK:0.4,BACK_MS:5000,RESPAWN_MS:4000,FRESH_MS:1500,
     CLASSES:{bass:{name:"Bassist",role:"Tank",hp:500,speed:4.4,
       kit:[{k:"atk",n:"Bass hammer",d:"Swing the giant bass: 3-hit combo, the 3rd is an overhead smash that knocks back · on the beat = CRIT"},
            {k:"sp1",n:"Cab charge",d:"Barrel forward behind your cab and shove anyone in the way · slam them into a wall to stun them"},
@@ -1067,7 +1067,7 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
     PUSHI.push({m:m,i:I});if(PUSHI.length>4)PUSHI.shift();return I;};
   /* where the cart is at distance d along the track: [x, y, angle] */
   PUSH.at=function(I,d){d=Math.max(0,Math.min(I.len,d));for(var i=0;i<I.segs.length;i++){var s=I.segs[i];if(d<=s.d0+s.l||i===I.segs.length-1){var u=d-s.d0;return[s.x+s.dx*u,s.y+s.dy*u,Math.atan2(s.dy,s.dx)];}}return[0,0,0];};
-  PUSH.newState=function(I,ids,rnd){rnd=rnd||Math.random;var st={teams:{},cls:{},hp:{},dead:{},stun:{},guard:{},cd:{},sup:{},rocks:[],score:{},kos:{},pos:{},cart:{d:0,cp:0,last:-1e9,s:"idle"},win:-1,rid:0};
+  PUSH.newState=function(I,ids,rnd){rnd=rnd||Math.random;var st={teams:{},cls:{},hp:{},dead:{},stun:{},guard:{},cd:{},sup:{},rocks:[],score:{},kos:{},pos:{},cart:{d:I.len/2,mid:I.len/2,cp:0,last:-1e9,s:"idle"},win:-1,rid:0};   /* tug of war: the amp starts in the middle */
     var a=(ids||[]).slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}   /* teams picked at random */
     a.forEach(function(id,k){st.teams[id]=k%2;});return st;};
   PUSH.teamOf=function(st,id){if(st.teams[id]===undefined){var n=[0,0];for(var k in st.teams)n[st.teams[k]]++;st.teams[id]=n[0]<=n[1]?0:1;}return st.teams[id];};
@@ -1376,7 +1376,7 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
       if(hurtM){acts.push(["atk",{a:Math.atan2(hurtM[1]-b.y,hurtM[0]-b.x),crit:cr}]);b.atkAt=now+380/Math.max(0.5,skill);}
       else if(cd2&&cueT&&best&&bd<8&&R()<0.05)acts.push(["sp2",{a:Math.atan2(cueT[1]-b.y,cueT[0]-b.x)}]);
       else if(best&&bd<PUSH.BATON.r){acts.push(["atk",{a:fa,crit:cr}]);b.atkAt=now+420/Math.max(0.5,skill);}}
-    var off=t===0?-1.6:2.6;if(cls==="key"||cls==="cond"||cls==="dj")off=t===0?-3:4;
+    var off=t===0?-1.6:1.6;if(cls==="key"||cls==="cond"||cls==="dj")off=t===0?-3:3;
     var ahead=PUSH.at(I,st.cart.d+off),goal=[ahead[0]+Math.sin(now/900+id.length)*1.3,ahead[1]+Math.cos(now/1100+id.length)*1.3];
     if(best&&bd<X.range+6){if(bd<X.keep)goal=[b.x-(best[0]-b.x),b.y-(best[1]-b.y)];else if(bd>X.range)goal=best;else goal=[b.x,b.y];}
     goal=[Math.max(1.5,Math.min(I.w-1.5,goal[0])),Math.max(1.5,Math.min(I.h-1.5,goal[1]))];if(I.solid(goal[0],goal[1]))goal=[ahead[0],ahead[1]];
@@ -1411,17 +1411,20 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
     /* the cart */
     var C=st.cart,cp=PUSH.at(I,C.d),na=0,nd=0,pushers=[];
     for(var id in st.pos){var q=st.pos[id];if(now-q[2]>PUSH.FRESH_MS||!PUSH.alive(st,id,now))continue;if(Math.hypot(q[0]-cp[0],q[1]-cp[1])>PUSH.CART_R)continue;if(st.teams[id]===0){na++;pushers.push(id);}else nd++;}
-    var floor=C.cp>0?I.cps[C.cp-1]:0,was=C.s;
+    /* tug of war: RED pushes it toward BLUE's end (up the track), BLUE pushes it back toward RED's end. Whoever is alone by it moves it */
+    var was=C.s,np=na?na:nd,sp=PUSH.CART_V*Math.min(1.45,1+0.15*(np-1))*dt;
     if(na&&nd)C.s="contest";
-    else if(na){C.s="push";C.last=now;C.d=Math.min(I.len,C.d+PUSH.CART_V*Math.min(1.45,1+0.15*(na-1))*dt);pushers.forEach(function(pid){st.score[pid]=(st.score[pid]||0)+dt*12;});}
-    else if(now-C.last>PUSH.BACK_MS&&C.d>floor){C.s="back";C.d=Math.max(floor,C.d-PUSH.CART_BACK*dt);}
-    else C.s=nd?"held":"idle";
-    if(was!==C.s&&(C.s==="contest"||C.s==="back"))ev.push({k:"cart",s:C.s});
-    while(C.cp<I.cps.length&&C.d>=I.cps[C.cp]){C.cp++;ev.push({k:"cp",n:C.cp});}
-    if(C.d>=I.len-0.01){st.win=0;ev.push({k:"win",t:0});}
+    else if(na){C.s="red";C.last=now;C.d=Math.min(I.len,C.d+sp);}
+    else if(nd){C.s="blue";C.last=now;C.d=Math.max(0,C.d-sp);}
+    else C.s="idle";
+    if(na&&!nd||nd&&!na)for(var pid2 in st.pos){var q2=st.pos[pid2];if(now-q2[2]>PUSH.FRESH_MS||!PUSH.alive(st,pid2,now)||Math.hypot(q2[0]-cp[0],q2[1]-cp[1])>PUSH.CART_R)continue;st.score[pid2]=(st.score[pid2]||0)+dt*12;}
+    if(was!==C.s&&(C.s==="contest"||((C.s==="red"||C.s==="blue")&&was!=="idle")))ev.push({k:"cart",s:C.s});
+    /* crossing the middle is news */
+    var side=C.d>C.mid+0.5?0:C.d<C.mid-0.5?1:-1;if(side>=0&&side!==C.side){C.side=side;ev.push({k:"half",t:side});}
+    if(C.d>=I.len-0.01){st.win=0;ev.push({k:"win",t:0});}else if(C.d<=0.01){st.win=1;ev.push({k:"win",t:1});}
     return ev;};
   /* the time ran out with the cart short of the end: the defenders win */
-  PUSH.timeUp=function(st){if(st.win<0){st.win=1;return[{k:"win",t:1}];}return[];};
+  PUSH.timeUp=function(st){if(st.win<0){var C=st.cart,m=C.mid!==undefined?C.mid:36;st.win=C.d>m+0.05?0:C.d<m-0.05?1:2;return[{k:"win",t:st.win,d:+(C.d-m).toFixed(1)}];}return[];};   /* song over: whoever has it on the other team's side wins; dead centre is a draw */
   /* what the server sends everyone (times as ms left, so clocks don't matter) */
   PUSH.pub=function(st,now){var o={teams:st.teams,cls:st.cls,hp:st.hp,sup:{},dead:{},stun:{},guard:{},cart:{d:+st.cart.d.toFixed(2),cp:st.cart.cp,s:st.cart.s},rocks:st.rocks.map(function(r){return[r.i,+r.x.toFixed(2),+r.y.toFixed(2),+r.vx.toFixed(2),+r.vy.toFixed(2),Math.max(0,XK.indexOf(r.k||"rock")),r.tgt||(r.k==="mic"?r.by:0),r.crit?1:0,r.pierce?1:0,r.big||r.back?1:0];}),score:{},kos:st.kos,win:st.win,cd:{},fast:{},dance:{}};
     for(var f in st.fast||{})if(st.fast[f]>now)o.fast[f]=st.fast[f]-now;o.beam={};for(var bq in st.beam||{})o.beam[bq]=[+st.beam[bq].a.toFixed(2),now-st.beam[bq].at,+(st.beam[bq].len||PUSH.BEAM.range).toFixed(1)];o.solo={};for(var so in st.solo||{})if(st.solo[so]>now)o.solo[so]=st.solo[so]-now;for(var dz in st.dance||{})if(st.dance[dz]>now)o.dance[dz]=st.dance[dz]-now;
@@ -1457,7 +1460,7 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
         else if(now>(b.atkAt||0)){b.cmb=(b.cmb||0)%3+1;acts.push(["atk",{a:fa,n:b.cmb,crit:Math.random()<0.25*skill}]);b.atkAt=now+(b.cmb===3?750:430)/Math.max(0.5,skill);}}
       else if(bd>2.6&&PUSH.cdLeft(st,id,"sp2",now)<=0&&Math.random()<0.02*skill)acts.push(["rock",{a:fa}]);
       if(bd<1.3)return[0,0];goal=best;}
-    else{var ahead=PUSH.at(I,st.cart.d+(t===0?-1.2:2.2));goal=[ahead[0]+Math.sin(now/900+id.length)*0.8,ahead[1]+Math.cos(now/1100+id.length)*0.8];   /* attackers by the back of the cart, defenders in front of it */
+    else{var ahead=PUSH.at(I,st.cart.d+(t===0?-1.2:1.2));goal=[ahead[0]+Math.sin(now/900+id.length)*0.8,ahead[1]+Math.cos(now/1100+id.length)*0.8];   /* attackers by the back of the cart, defenders in front of it */
       if(Math.hypot(goal[0]-b.x,goal[1]-b.y)<0.6)return[0,0];}
     if(!b.wp||now>(b.wpAt||0)){b.wp=CTF.path(I,b.x,b.y,goal[0],goal[1],false);b.wpAt=now+300;}
     var dx=b.wp[0]-b.x,dy=b.wp[1]-b.y,dd=Math.hypot(dx,dy)||1;if(!(best&&bd<6))b.face=Math.atan2(dy,dx);return[dx/dd,dy/dd];};
@@ -1471,7 +1474,7 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
       if(hm){acts.push(["atk",{a:Math.atan2(hm[1]-b.y,hm[0]-b.x),heal:1,crit:Math.random()<0.25*skill}]);b.atkAt=now+420/Math.max(0.5,skill);}}
     else if(PUSH.cdLeft(st,id,"sp2",now)<=0&&mates>=1&&Math.random()<0.03*skill)acts.push(["tempo",{a:fa}]);
     else if(best&&bd<PUSH.NOTE.range&&now>(b.atkAt||0)){acts.push(["atk",{a:fa,crit:Math.random()<0.25*skill}]);b.atkAt=now+420/Math.max(0.5,skill);}
-    var ahead=PUSH.at(I,st.cart.d+(t===0?-2.6:3.6)),goal=[ahead[0]+Math.sin(now/1000+id.length)*1.2,ahead[1]+Math.cos(now/1200+id.length)*1.2];
+    var ahead=PUSH.at(I,st.cart.d+(t===0?-2.6:2.6)),goal=[ahead[0]+Math.sin(now/1000+id.length)*1.2,ahead[1]+Math.cos(now/1200+id.length)*1.2];
     if(best&&bd<3){goal=[b.x-(best[0]-b.x),b.y-(best[1]-b.y)];}   /* too close: back off */
     goal=[Math.max(1.5,Math.min(I.w-1.5,goal[0])),Math.max(1.5,Math.min(I.h-1.5,goal[1]))];if(I.solid(goal[0],goal[1]))goal=[ahead[0],ahead[1]];
     if(Math.hypot(goal[0]-b.x,goal[1]-b.y)<0.6)return[0,0];
@@ -1487,7 +1490,7 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
       else if(bd<2&&PUSH.cdLeft(st,id,"sp1",now)<=0&&Math.random()<0.5)acts.push(["slide",{a:fa+Math.PI+(Math.random()-0.5)}]);
       else if(bd<PUSH.BEAM.range-1&&PUSH.cdLeft(st,id,"sp2",now)<=0&&Math.random()<0.02*skill)acts.push(["b1",{a:fa}]);
       else if(now>(b.atkAt||0)){acts.push(["atk",{a:fa+(Math.random()-0.5)*0.15,crit:Math.random()<0.25*skill}]);b.atkAt=now+380/Math.max(0.5,skill);}}
-    var ahead=PUSH.at(I,st.cart.d+(t===0?-2:3)),goal=[ahead[0]+Math.sin(now/950+id.length)*1.5,ahead[1]+Math.cos(now/1150+id.length)*1.5];
+    var ahead=PUSH.at(I,st.cart.d+(t===0?-2:2)),goal=[ahead[0]+Math.sin(now/950+id.length)*1.5,ahead[1]+Math.cos(now/1150+id.length)*1.5];
     if(best&&bd<4){goal=[b.x-(best[0]-b.x),b.y-(best[1]-b.y)];}else if(best&&bd<8)goal=[b.x,b.y];
     goal=[Math.max(1.5,Math.min(I.w-1.5,goal[0])),Math.max(1.5,Math.min(I.h-1.5,goal[1]))];if(I.solid(goal[0],goal[1]))goal=[ahead[0],ahead[1]];
     if(Math.hypot(goal[0]-b.x,goal[1]-b.y)<0.6)return[0,0];
@@ -1526,14 +1529,15 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
   PUSH.drawTrack=function(g,I,v,st,now){var s=v.s,P=Math.max(1,Math.round(s/8)),dd=st?st.cart.d:0;
     I.segs.forEach(function(sg){for(var u=0.25;u<sg.l;u+=0.5){var x=sg.x+sg.dx*u,y=sg.y+sg.dy*u,X=v.X(x),Y=v.Y(y),done=sg.d0+u<=dd;
       g.fillStyle=done?"#5a2a22":"#3b2a1e";var tw=s*0.85,th=Math.max(P,s*0.16);if(Math.abs(sg.dx)>0.5)g.fillRect(Math.round(X-th/2),Math.round(Y-tw/2),Math.round(th),Math.round(tw));else g.fillRect(Math.round(X-tw/2),Math.round(Y-th/2),Math.round(tw),Math.round(th));}});
+    var mid=I.len/2,lo=Math.min(mid,dd),hi=Math.max(mid,dd),lead=dd>mid?PUSH.TEAM[0]:PUSH.TEAM[1];   /* tug of war: the rails light up from the middle to the amp in the colour of whoever's winning */
     I.segs.forEach(function(sg){var nx=-sg.dy,ny=sg.dx;[-0.3,0.3].forEach(function(o){var a0=sg.d0,a1=sg.d0+sg.l;
-      [[a0,Math.min(a1,Math.max(a0,dd)),"#E8505B"],[Math.max(a0,Math.min(a1,dd)),a1,"#8a8fa6"]].forEach(function(r){if(r[1]-r[0]<=0.001)return;var u0=r[0]-sg.d0,u1=r[1]-sg.d0;g.fillStyle=r[2];
+      [[a0,a1,"#8a8fa6"],[Math.max(a0,lo),Math.min(a1,hi),lead]].forEach(function(r){if(r[1]-r[0]<=0.001)return;var u0=r[0]-sg.d0,u1=r[1]-sg.d0;g.fillStyle=r[2];
         var x0=v.X(sg.x+sg.dx*u0+nx*o),y0=v.Y(sg.y+sg.dy*u0+ny*o),x1=v.X(sg.x+sg.dx*u1+nx*o),y1=v.Y(sg.y+sg.dy*u1+ny*o);g.fillRect(Math.round(Math.min(x0,x1)-P/2),Math.round(Math.min(y0,y1)-P/2),Math.round(Math.abs(x1-x0)+P),Math.round(Math.abs(y1-y0)+P));});});});
-    I.cps.concat([I.len]).forEach(function(cd,i){var p=PUSH.at(I,cd),X=Math.round(v.X(p[0])+s*0.7),Y=Math.round(v.Y(p[1])),got=dd>=cd-0.01,end=i===I.cps.length,col=got?PUSH.TEAM[0]:end?"#F5C518":"#e8e4ff",pw=Math.max(P,Math.round(s/10)),ph=Math.round(s*1.7),fw=Math.round(s*0.7),fh=Math.round(s*0.45),wv=Math.round(Math.sin(now/200+i)*P);
+    /* flags: each end is the goal of the team pushing toward it (checkered, in that team's colour); a white flag marks the middle */
+    [[0,PUSH.TEAM[1],1],[mid,"#e8e4ff",0],[I.len,PUSH.TEAM[0],1]].forEach(function(F,i){var p=PUSH.at(I,F[0]),X=Math.round(v.X(p[0])+s*0.7),Y=Math.round(v.Y(p[1])),col=F[1],end=F[2],pw=Math.max(P,Math.round(s/10)),ph=Math.round(s*1.7),fw=Math.round(s*0.7),fh=Math.round(s*0.45),wv=Math.round(Math.sin(now/200+i)*P);
       g.fillStyle="rgba(0,0,0,.35)";g.fillRect(X-P*2,Y-P,P*5,P*2);g.fillStyle="#120e1e";g.fillRect(X-P,Y-ph-P,pw+2*P,ph+P);g.fillStyle="#9aa0b8";g.fillRect(X,Y-ph,pw,ph);   /* the pole */
       g.fillStyle="#120e1e";g.fillRect(X+pw,Y-ph+wv-P,fw+P,fh+2*P);g.fillStyle=col;g.fillRect(X+pw,Y-ph+wv,fw,fh);
-      if(end){g.fillStyle="#120e1e";for(var q=0;q<4;q++)for(var r2=0;r2<2;r2++)if((q+r2)%2)g.fillRect(Math.round(X+pw+q*fw/4),Y-ph+wv+Math.round(r2*fh/2),Math.ceil(fw/4),Math.ceil(fh/2));}
-      else if(typeof pixText==="function")pixText(g,String(i+1),X+pw+fw/2,Y-ph+wv+fh/2+P*0.5,Math.max(1,Math.round(s/22)),"#120e1e","center",null);});};
+      if(end){g.fillStyle="#120e1e";for(var q=0;q<4;q++)for(var r2=0;r2<2;r2++)if((q+r2)%2)g.fillRect(Math.round(X+pw+q*fw/4),Y-ph+wv+Math.round(r2*fh/2),Math.ceil(fw/4),Math.ceil(fh/2));}});};
   /* the payload: an iron mine cart carrying a speaker stack that thumps on the beat; a ring shows who has it */
   PUSH.drawCart=function(g,X,Y,s,ang,now,state,bk){var P=Math.max(1,Math.round(s/8)),side=Math.abs(Math.cos(ang))>0.5,w=side?s*1.9:s*1.35,h=side?s*1.1:s*1.5;X=Math.round(X);Y=Math.round(Y);
     var rc=state==="push"?PUSH.TEAM[0]:state==="contest"?(Math.floor(now/150)%2?"#ffffff":"#F5C518"):state==="back"||state==="held"?PUSH.TEAM[1]:"#6a6488";
@@ -3770,6 +3774,6 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
 
   return{slice:kqSlice,windows:function(c,dur,per,lens){return kqWindows(c,dur,per,lens);}};
   })();
-  return{KQ:KQ,neonKey:neonKey,NEON_KEYS:["#3DF2FF","#FF3DA8","#B6FF3D","#FFE83D","#B98CFF","#FF8A3D"],elbows:elbows,BALLSIM:BALLSIM,neonOf:function(L){return NEON?neonCol(L):null;},SWIM:SWIMX,BAND:BANDX,emoteIcon:emoteIcon,EMOTES:["hearts","bigheart","clap","exclaim","confused","happy","excited","wow","omg","surprised"],UI:UI,PX:PX,MOSH:MOSHX,FIG:FIG,CTF:CTF,PUSH:PUSH,face8:face8,get neon(){return !!NEON;},setForce:function(f){FORCE=f||null;},get forcing(){return !!FORCE;},SKI:SK,PIPE:PP,KEEPY:{TYPES:KTYPES,make:keepyMake,advance:keepyAdvance,hit:keepyHit,draw:function(g,objs,P,sc,now){objs.forEach(function(o){withAdj("prop:"+o.type,g,function(){keepyDraw(g,[o],P,sc,now);});});}},rink:function(g,G0,now,k,ice){return withAdj(ice?"prop:ice":"prop:rink",g,function(){return rink(g,G0,now,k,ice);});},rinkGeom:rinkGeom,walkStep:walkStep,walkPose:walkPose,footShadow:footShadow,keyPad:keyPad,keyPadSpot:keyPadSpot,VERSION:"1.82.278",REACTS:REACTS,REACT_MS:REACT_MS,reactPose:reactPose,reactFx:reactFx,envPose:envPose,envFx:envFx,waterY:waterY,crowdPose:crowdPose,follower:follower,primeFx:primeFx,jumboFrame:jumboFrame,crowdFx:crowdFx,crowdLift:crowdLift,CROWD_MS:CROWD_MS,CROWD_KINDS:CROWD_KINDS,fxBack:fxBack,fxFront:fxFront,FX_DEFAULT:FX_DEFAULT,DANCES:DANCES,dance:dance,danceMove:danceMove,base:danceBase,DTWEAK:DTWEAK,maker:maker,drawChar:drawChar,wormPose:function(ph){return wPose(ph,0,0);},joints:joints,LIMB:LIMB,pixText:pixText,nameTag:nameTag,botIcon:botIcon,scene:scene,sceneP:sceneP,keyboard:function(g,x,y,p,l,c){return withAdj("prop:keyboard",g,function(){var r=PAINT.holes("keyboard",g,x,y,p,function(gg){return keyboard(PAINT.replaced("keyboard")?PAINT.dummy():gg,x,y,p,l,c);});PAINT.at(g,"keyboard",x,y,p);return r;});},micStand:function(g,x,y,p){return withAdj("prop:mic",g,function(){var r=PAINT.holes("mic",g,x,y,p,function(gg){return micStand(PAINT.replaced("mic")?PAINT.dummy():gg,x,y,p);});PAINT.at(g,"mic",x,y,p);return r;});},reloadAdj:adjLoad,paint:PAINT,isolate:function(p){ISO=p||null;},hideChars:function(b){HIDECHAR=!!b;},noAdj:function(b){NOADJ=!!b;},withAdj:withAdj,
+  return{KQ:KQ,neonKey:neonKey,NEON_KEYS:["#3DF2FF","#FF3DA8","#B6FF3D","#FFE83D","#B98CFF","#FF8A3D"],elbows:elbows,BALLSIM:BALLSIM,neonOf:function(L){return NEON?neonCol(L):null;},SWIM:SWIMX,BAND:BANDX,emoteIcon:emoteIcon,EMOTES:["hearts","bigheart","clap","exclaim","confused","happy","excited","wow","omg","surprised"],UI:UI,PX:PX,MOSH:MOSHX,FIG:FIG,CTF:CTF,PUSH:PUSH,face8:face8,get neon(){return !!NEON;},setForce:function(f){FORCE=f||null;},get forcing(){return !!FORCE;},SKI:SK,PIPE:PP,KEEPY:{TYPES:KTYPES,make:keepyMake,advance:keepyAdvance,hit:keepyHit,draw:function(g,objs,P,sc,now){objs.forEach(function(o){withAdj("prop:"+o.type,g,function(){keepyDraw(g,[o],P,sc,now);});});}},rink:function(g,G0,now,k,ice){return withAdj(ice?"prop:ice":"prop:rink",g,function(){return rink(g,G0,now,k,ice);});},rinkGeom:rinkGeom,walkStep:walkStep,walkPose:walkPose,footShadow:footShadow,keyPad:keyPad,keyPadSpot:keyPadSpot,VERSION:"1.82.282",REACTS:REACTS,REACT_MS:REACT_MS,reactPose:reactPose,reactFx:reactFx,envPose:envPose,envFx:envFx,waterY:waterY,crowdPose:crowdPose,follower:follower,primeFx:primeFx,jumboFrame:jumboFrame,crowdFx:crowdFx,crowdLift:crowdLift,CROWD_MS:CROWD_MS,CROWD_KINDS:CROWD_KINDS,fxBack:fxBack,fxFront:fxFront,FX_DEFAULT:FX_DEFAULT,DANCES:DANCES,dance:dance,danceMove:danceMove,base:danceBase,DTWEAK:DTWEAK,maker:maker,drawChar:drawChar,wormPose:function(ph){return wPose(ph,0,0);},joints:joints,LIMB:LIMB,pixText:pixText,nameTag:nameTag,botIcon:botIcon,scene:scene,sceneP:sceneP,keyboard:function(g,x,y,p,l,c){return withAdj("prop:keyboard",g,function(){var r=PAINT.holes("keyboard",g,x,y,p,function(gg){return keyboard(PAINT.replaced("keyboard")?PAINT.dummy():gg,x,y,p,l,c);});PAINT.at(g,"keyboard",x,y,p);return r;});},micStand:function(g,x,y,p){return withAdj("prop:mic",g,function(){var r=PAINT.holes("mic",g,x,y,p,function(gg){return micStand(PAINT.replaced("mic")?PAINT.dummy():gg,x,y,p);});PAINT.at(g,"mic",x,y,p);return r;});},reloadAdj:adjLoad,paint:PAINT,isolate:function(p){ISO=p||null;},hideChars:function(b){HIDECHAR=!!b;},noAdj:function(b){NOADJ=!!b;},withAdj:withAdj,
     looks:{OPTS:OPTS,KEYS:KEYS,count:count,pack:pack,unpack:unpack,random:random,fromColor:fromColor,topColor:topColor,colOf:colOf,SKIN:SKIN,HAIRCOL:HAIRCOL,CLOTH:CLOTH},shade:shade};
 })();

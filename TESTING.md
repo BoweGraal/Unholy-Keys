@@ -1688,6 +1688,33 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.282 — Push the amp on PC: crosshair, melee area, exact aim
+- The mouse cursor over the arena is now a pixel crosshair (the system cursor hides). It dims when you point past your weapon's range (Bard, Drummer, DJ, Keytar), and takes the skill's colour while one is queued.
+- Melee classes (Bassist, Blade dancer, Roadie, Singer, and the Conductor's baton cone) also show their swing area in front of them, toward the cursor, as a dotted arc in the team colour.
+- Exact aim: aim is now measured from your hands (half a tile up, where shots are drawn) instead of your feet, so a shot's path on screen goes straight through where you clicked.
+- Check: on a computer, click right on an enemy's body and the shot should go through it; hover with a melee class and you see your swing area.
+
+## v1.82.281 — Push the amp on PC: hold to attack, Q / E / R
+- Hold left click (or Space) to keep attacking: every class auto-attacks while held. Keytar charges while held and fires when you let go.
+- Q = spell 1, E = spell 2, R = ultimate (right click still works for the ultimate too). Keyboard spells fire straight at the mouse, no queueing.
+- On PC the buttons show yellow key badges (LMB, Q, E, R), and the hint line under the game names your class's moves: "hold left click: STICKS · Q: FILL · E: KICK · R: SOLO (ultimate)".
+- Check: on a computer, hold left click on the arena and you keep attacking; tap Q, E, R.
+
+## v1.82.280 — Push the amp: hold a move to see what it does
+- Hold your finger on any move button (the attack stick, both spells, the super) for a second and an explainer pops up above it: the move's name, what it does, whether it queues on the stick, and its cooldown / super charge. Let go and it disappears.
+- Dragging the attack stick doesn't trigger it (only holding still).
+- The move still fires on the press as before, so holding a spell also uses it.
+- Check: hold each of the four buttons for a second on a phone.
+
+## v1.82.279 — Push the amp is now tug of war (server change)
+- The amp starts in the middle of the track. Teams are RED and BLUE (no more attack/defend).
+- It rolls toward BLUE's end while only RED is next to it, toward RED's end while only BLUE is, and stops when both (CONTESTED) or nobody are there. No roll-back, no checkpoints.
+- Push it all the way into the other team's end to win on the spot. When the song ends, whoever has it on the other team's side wins; dead centre is a draw.
+- Track: the rails light up from the middle to the amp in the leading team's colour. Checkered flags at each end in the colour of the team pushing toward it, a white flag in the middle.
+- HUD: "RED · PUSH IT →" / "BLUE · ← PUSH IT", a bar filled from the middle in the leading colour, and RED PUSHING / BLUE PUSHING / CONTESTED. A banner when the amp crosses the middle.
+- Bots on both teams go to their own side of the amp to push.
+- Check: start a round, the amp sits mid-track; stand by it alone and it rolls toward the other team's base.
+
 ## v1.82.278 — Push the amp: slimmer team-coloured health bars
 - Health bars are red for ATTACK and blue for DEFEND, about half as tall and a bit narrower, slightly see-through, sitting just above the head.
 - Damage just taken still shows as a white chunk; when someone is under 35% the thin frame blinks white.
