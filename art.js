@@ -1020,7 +1020,7 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
   var PUSH={TEAM:["#E8505B","#3B7BE8"],TNAME:["ATTACK","DEFEND"],CART_R:2.1,CART_V:1.05,CART_BACK:0.4,BACK_MS:5000,RESPAWN_MS:4000,FRESH_MS:1500,
     CLASSES:{bass:{name:"Bassist",role:"Tank",hp:500,speed:4.4,
       kit:[{k:"atk",n:"Bass hammer",d:"Swing the giant bass: 3-hit combo, the 3rd is an overhead smash that knocks back · on the beat = CRIT"},
-           {k:"sp1",n:"Cab wall",d:"Hold: your speaker cab takes most hits from the front · let go: feedback slam"},
+           {k:"sp1",n:"Cab charge",d:"Barrel forward behind your cab and shove anyone in the way · slam them into a wall to stun them"},
            {k:"sp2",n:"Sub drop",d:"Send a low wave rolling along the floor: it knocks over the first enemy it meets"},
            {k:"sup",n:"The Drop",d:"The bass drops: everyone close is hurt and stunned · fire it on the downbeat for a bigger blast"}]},
       bard:{name:"Bard",role:"Support",hp:320,speed:5.0,
@@ -1036,7 +1036,7 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
     SOON:[{name:"Blade dancer",role:"Damage"},{name:"Drummer",role:"Damage"}],
     BOLT:{dmg:16,v:13,range:200,r:0.45,cd:300,beat:150,solo:170},SLIDE:{len:4,dmg:20,r:0.8,cd:5000},BEAM:{range:7,w:0.55,d0:30,d1:130,ramp:2000,max:3000,cd:6000,slow:0.5,tickMs:250},SOLO:{ms:5000},
     MAUL:[{dmg:40,r:1.8,arc:1.2},{dmg:40,r:1.8,arc:1.2},{dmg:75,r:2.1,arc:1.4,kb:1.9}],ATK_MS:260,CRIT:1.5,
-    SLAM:{dmg:45,r:2.3,arc:1.1,kb:2.2,cd:5000,min:450,max:2000},WALL:{cut:0.25,arc:1.15,slow:0.45},
+    SLAM:{dmg:45,r:2.3,arc:1.1,kb:2.2,cd:5000,min:450,max:2000},CHARGE:{len:5,r:0.9,dmg:30,wall:40,stun:1600,kb:2.8,probe:1.8,cd:6000},WALL:{cut:0.25,arc:1.15,slow:0.45},
     ROCK:{dmg:70,v:9,range:11,r:0.65,kb:1.8,cd:7000},
     SUP:{dmg:90,r:3.4,stun:1300,per:1300,passive:0.006},
     NOTE:{dmg:24,v:7.5,range:8,arc:0.9,life:2400,cd:340},HEAL:{amt:65,self:25,r:8,n:3,cd:6000,v:6.5,note:20},TEMPO:{r:5,ms:4000,mul:1.4,cd:10000},PARTY:{r:6.5,ms:2500}};
@@ -1150,6 +1150,14 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
     if(a==="atk"){if(PUSH.cdLeft(st,id,"atk",now)>0||st.guard[id])return ev;pcd(st,id,"atk",now+PUSH.ATK_MS);var n=Math.max(1,Math.min(3,o.n|0||1)),M=PUSH.MAUL[n-1],cr=!!o.crit;
       ev.push({k:"swing",id:id,n:n,a:+ang.toFixed(2),crit:cr?1:0});
       enemies(st,id,now,function(e,q){if(inArc(p,q,ang,M.r,M.arc))hurt(st,I,id,e,M.dmg*(cr?PUSH.CRIT:1),now,ev,M.kb,cr);});}
+    /* CAB charge: barrel forward behind the cab; anyone in the way is shoved on, and if there's a wall right behind them they're slammed into it and stunned */
+    else if(a==="cab"){var CH=PUSH.CHARGE;if(PUSH.cdLeft(st,id,"sp1",now)>0)return ev;pcd(st,id,"sp1",now+CH.cd);var cc=Math.cos(ang),cs=Math.sin(ang),q2={x:p[0],y:p[1]};CTF.move(I,q2,cc*CH.len,cs*CH.len);
+      var hit2={};enemies(st,id,now,function(e,eq){for(var u=0;u<=1.2;u+=0.1){if(Math.hypot(p[0]+(q2.x-p[0])*u-eq[0],p[1]+(q2.y-p[1])*u-eq[1])<CH.r){hit2[e]=eq.slice();break;}}});
+      var from2=[p[0],p[1]];st.pos[id]=[q2.x,q2.y,now];(st.slid=st.slid||{})[id]=[q2.x,q2.y,now];
+      ev.push({k:"charge",id:id,a:+ang.toFixed(2),x0:+from2[0].toFixed(2),y0:+from2[1].toFixed(2),x1:+q2.x.toFixed(2),y1:+q2.y.toFixed(2)});
+      for(var e2 in hit2){var eq2=hit2[e2],pin=false;for(var pu=0.3;pu<=CH.probe;pu+=0.3)if(I.solid(eq2[0]+cc*pu,eq2[1]+cs*pu)){pin=true;break;}
+        var keep2=st.pos[id];st.pos[id]=[eq2[0]-cc,eq2[1]-cs,now];hurt(st,I,id,e2,CH.dmg+(pin?CH.wall:0),now,ev,pin?0.3:CH.kb,pin);st.pos[id]=keep2;
+        if(pin&&PUSH.alive(st,e2,now)){st.stun[e2]=now+CH.stun;ev.push({k:"stun",id:e2,ms:CH.stun});ev.push({k:"pin",id:e2,x:+eq2[0].toFixed(2),y:+eq2[1].toFixed(2)});}}}
     else if(a==="g1"){if(PUSH.cdLeft(st,id,"sp1",now)>0||st.guard[id])return ev;st.guard[id]={a:ang,at:now};ev.push({k:"wall",id:id,a:+ang.toFixed(2)});}
     else if(a==="ga"){if(st.guard[id])st.guard[id].a=ang;}   /* turning with the wall up */
     else if(a==="g0"){var gd=st.guard[id];if(!gd)return ev;delete st.guard[id];var held=now-gd.at;
@@ -1219,6 +1227,7 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
   PUSH.bot=function(st,I,id,b,now,acts,skill){skill=skill===undefined?0.8:skill;var t=PUSH.teamOf(st,id);if(!PUSH.alive(st,id,now)||PUSH.held(st,id,now))return[0,0];
     if(st.cls[id]==="bard")return bardBot(st,I,id,b,now,acts,skill,t);
     if(st.cls[id]==="shred")return shredBot(st,I,id,b,now,acts,skill,t);
+    var sl2=st.slid&&st.slid[id];if(sl2&&sl2[2]>(b.slSeen||0)){b.slSeen=sl2[2];b.x=sl2[0];b.y=sl2[1];b.wp=null;}   /* where its charge took it */
     var cp=PUSH.at(I,st.cart.d),best=null,bd=1e9,near=0;
     enemies(st,id,now,function(e,q){var d=Math.hypot(q[0]-b.x,q[1]-b.y);if(d<3)near++;if(d<bd){bd=d;best=q;}});
     var hp=st.hp[id]/PUSH.maxHp(st,id),goal;
@@ -1226,7 +1235,8 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
     if(st.guard[id]){if(best)acts.push(["ga",{a:Math.atan2(best[1]-b.y,best[0]-b.x)}]);if(now-st.guard[id].at>800+400*Math.random()||!best){acts.push(["g0",{a:b.face}]);}return best&&bd>1.2?[(best[0]-b.x)/bd*0.6,(best[1]-b.y)/bd*0.6]:[0,0];}
     if(best&&bd<6){var fa=Math.atan2(best[1]-b.y,best[0]-b.x);b.face=fa;
       if((st.sup[id]||0)>=1&&(near>=2||(near>=1&&hp<0.5)))acts.push(["sup",{a:fa,crit:Math.random()<0.3*skill}]);
-      else if(bd<1.6){if(hp<0.4&&PUSH.cdLeft(st,id,"sp1",now)<=0&&Math.random()<0.3)acts.push(["g1",{a:fa}]);
+      else if(bd>1.4&&bd<4.5&&PUSH.cdLeft(st,id,"sp1",now)<=0&&Math.random()<0.04*skill)acts.push(["cab",{a:fa}]);   /* charge them */
+      else if(bd<1.6){if(false)acts.push(["g1",{a:fa}]);
         else if(now>(b.atkAt||0)){b.cmb=(b.cmb||0)%3+1;acts.push(["atk",{a:fa,n:b.cmb,crit:Math.random()<0.25*skill}]);b.atkAt=now+(b.cmb===3?750:430)/Math.max(0.5,skill);}}
       else if(bd>2.6&&PUSH.cdLeft(st,id,"sp2",now)<=0&&Math.random()<0.02*skill)acts.push(["rock",{a:fa}]);
       if(bd<1.3)return[0,0];goal=best;}
@@ -3512,6 +3522,6 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
 
   return{slice:kqSlice,windows:function(c,dur,per,lens){return kqWindows(c,dur,per,lens);}};
   })();
-  return{KQ:KQ,neonKey:neonKey,NEON_KEYS:["#3DF2FF","#FF3DA8","#B6FF3D","#FFE83D","#B98CFF","#FF8A3D"],elbows:elbows,BALLSIM:BALLSIM,neonOf:function(L){return NEON?neonCol(L):null;},SWIM:SWIMX,BAND:BANDX,emoteIcon:emoteIcon,EMOTES:["hearts","bigheart","clap","exclaim","confused","happy","excited","wow","omg","surprised"],UI:UI,PX:PX,MOSH:MOSHX,FIG:FIG,CTF:CTF,PUSH:PUSH,face8:face8,get neon(){return !!NEON;},setForce:function(f){FORCE=f||null;},get forcing(){return !!FORCE;},SKI:SK,PIPE:PP,KEEPY:{TYPES:KTYPES,make:keepyMake,advance:keepyAdvance,hit:keepyHit,draw:function(g,objs,P,sc,now){objs.forEach(function(o){withAdj("prop:"+o.type,g,function(){keepyDraw(g,[o],P,sc,now);});});}},rink:function(g,G0,now,k,ice){return withAdj(ice?"prop:ice":"prop:rink",g,function(){return rink(g,G0,now,k,ice);});},rinkGeom:rinkGeom,walkStep:walkStep,walkPose:walkPose,footShadow:footShadow,keyPad:keyPad,keyPadSpot:keyPadSpot,VERSION:"1.82.274",REACTS:REACTS,REACT_MS:REACT_MS,reactPose:reactPose,reactFx:reactFx,envPose:envPose,envFx:envFx,waterY:waterY,crowdPose:crowdPose,follower:follower,primeFx:primeFx,jumboFrame:jumboFrame,crowdFx:crowdFx,crowdLift:crowdLift,CROWD_MS:CROWD_MS,CROWD_KINDS:CROWD_KINDS,fxBack:fxBack,fxFront:fxFront,FX_DEFAULT:FX_DEFAULT,DANCES:DANCES,dance:dance,danceMove:danceMove,base:danceBase,DTWEAK:DTWEAK,maker:maker,drawChar:drawChar,wormPose:function(ph){return wPose(ph,0,0);},joints:joints,LIMB:LIMB,pixText:pixText,nameTag:nameTag,botIcon:botIcon,scene:scene,sceneP:sceneP,keyboard:function(g,x,y,p,l,c){return withAdj("prop:keyboard",g,function(){var r=PAINT.holes("keyboard",g,x,y,p,function(gg){return keyboard(PAINT.replaced("keyboard")?PAINT.dummy():gg,x,y,p,l,c);});PAINT.at(g,"keyboard",x,y,p);return r;});},micStand:function(g,x,y,p){return withAdj("prop:mic",g,function(){var r=PAINT.holes("mic",g,x,y,p,function(gg){return micStand(PAINT.replaced("mic")?PAINT.dummy():gg,x,y,p);});PAINT.at(g,"mic",x,y,p);return r;});},reloadAdj:adjLoad,paint:PAINT,isolate:function(p){ISO=p||null;},hideChars:function(b){HIDECHAR=!!b;},noAdj:function(b){NOADJ=!!b;},withAdj:withAdj,
+  return{KQ:KQ,neonKey:neonKey,NEON_KEYS:["#3DF2FF","#FF3DA8","#B6FF3D","#FFE83D","#B98CFF","#FF8A3D"],elbows:elbows,BALLSIM:BALLSIM,neonOf:function(L){return NEON?neonCol(L):null;},SWIM:SWIMX,BAND:BANDX,emoteIcon:emoteIcon,EMOTES:["hearts","bigheart","clap","exclaim","confused","happy","excited","wow","omg","surprised"],UI:UI,PX:PX,MOSH:MOSHX,FIG:FIG,CTF:CTF,PUSH:PUSH,face8:face8,get neon(){return !!NEON;},setForce:function(f){FORCE=f||null;},get forcing(){return !!FORCE;},SKI:SK,PIPE:PP,KEEPY:{TYPES:KTYPES,make:keepyMake,advance:keepyAdvance,hit:keepyHit,draw:function(g,objs,P,sc,now){objs.forEach(function(o){withAdj("prop:"+o.type,g,function(){keepyDraw(g,[o],P,sc,now);});});}},rink:function(g,G0,now,k,ice){return withAdj(ice?"prop:ice":"prop:rink",g,function(){return rink(g,G0,now,k,ice);});},rinkGeom:rinkGeom,walkStep:walkStep,walkPose:walkPose,footShadow:footShadow,keyPad:keyPad,keyPadSpot:keyPadSpot,VERSION:"1.82.275",REACTS:REACTS,REACT_MS:REACT_MS,reactPose:reactPose,reactFx:reactFx,envPose:envPose,envFx:envFx,waterY:waterY,crowdPose:crowdPose,follower:follower,primeFx:primeFx,jumboFrame:jumboFrame,crowdFx:crowdFx,crowdLift:crowdLift,CROWD_MS:CROWD_MS,CROWD_KINDS:CROWD_KINDS,fxBack:fxBack,fxFront:fxFront,FX_DEFAULT:FX_DEFAULT,DANCES:DANCES,dance:dance,danceMove:danceMove,base:danceBase,DTWEAK:DTWEAK,maker:maker,drawChar:drawChar,wormPose:function(ph){return wPose(ph,0,0);},joints:joints,LIMB:LIMB,pixText:pixText,nameTag:nameTag,botIcon:botIcon,scene:scene,sceneP:sceneP,keyboard:function(g,x,y,p,l,c){return withAdj("prop:keyboard",g,function(){var r=PAINT.holes("keyboard",g,x,y,p,function(gg){return keyboard(PAINT.replaced("keyboard")?PAINT.dummy():gg,x,y,p,l,c);});PAINT.at(g,"keyboard",x,y,p);return r;});},micStand:function(g,x,y,p){return withAdj("prop:mic",g,function(){var r=PAINT.holes("mic",g,x,y,p,function(gg){return micStand(PAINT.replaced("mic")?PAINT.dummy():gg,x,y,p);});PAINT.at(g,"mic",x,y,p);return r;});},reloadAdj:adjLoad,paint:PAINT,isolate:function(p){ISO=p||null;},hideChars:function(b){HIDECHAR=!!b;},noAdj:function(b){NOADJ=!!b;},withAdj:withAdj,
     looks:{OPTS:OPTS,KEYS:KEYS,count:count,pack:pack,unpack:unpack,random:random,fromColor:fromColor,topColor:topColor,colOf:colOf,SKIN:SKIN,HAIRCOL:HAIRCOL,CLOTH:CLOTH},shade:shade};
 })();

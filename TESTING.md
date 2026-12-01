@@ -1688,6 +1688,15 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.275 — Push the amp: CAB charge, SLIDE instant again (server change)
+- Shredder SLIDE is an instant press again: slides the way you're aiming/facing.
+- Bassist CAB is now a charge: tap CAB (it queues on the right stick), aim, let go. He barrels 5 tiles behind his raised cab.
+  - Anyone in the way takes 30 and gets shoved on.
+  - If there's a wall right behind them they're SLAMMED into it: 70 damage and stunned for 1.6 s.
+- Bassist bots charge too. The old hold-to-wall is gone from the Bassist's buttons.
+- Desktop: E charges at the mouse.
+- Check: as the Bassist, catch a bot with its back to a wall and charge into it. You should see "SLAMMED!" and stun stars.
+
 ## v1.82.274 — Push the amp: skills queue onto the right stick, slower supers (server change)
 - Aimed skills are now tap-to-queue: tap the skill button and it flashes, and the right stick shows a coloured "SKILL READY" chip. The stick then does the skill the way you aim instead of attacking.
   - Bassist: CAB (hold the stick = wall up and aimed, let go = slam), SUB (aim, let go to throw).
