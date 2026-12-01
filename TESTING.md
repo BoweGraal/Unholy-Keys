@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.285 — Push the amp: see-through preview of a queued skill (server change: zones/dive land at the cursor)
+- Once a skill is queued (E for the Shredder's beam, Q for the Bassist's CAB, etc.) a see-through preview shows exactly where it will go, following the cursor (or the stick on a phone), stopping at walls:
+  - BEAM: the beam itself, faded. CAB: the charge path. SUB / MIC: the line and where it ends. KICK: the cone. DECK / SHIFT: the zone circle where it'll land.
+- On PC, the DJ's DECK, the Conductor's SHIFT and the Roadie's STAGE DIVE now land under the cursor (up to their max range) instead of always at max range.
+- Dashes (SLIDE, FILL, SPIN, CAB) go toward the cursor. If they didn't for you, it was the frozen-mouse bug fixed in v1.82.284: after holding the button the game still had the old cursor spot.
+- Check: on a computer, press E as the Shredder, move the mouse, see the faded beam, then click and hold.
+
 ## v1.82.284 — Push the amp on PC: aimed spells arm, then click; crosshair no longer freezes
 - Aimed spells now work on PC like on the phone: press the key (Q or E) and the spell is readied (the stick shows "X READY", the crosshair takes its colour). Then left click does it where you point.
   - Shredder E (BEAM): press E, then click and hold. The beam follows the mouse while you hold and stops when you let go.
