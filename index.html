@@ -28,13 +28,13 @@
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="gfx.js?v=1.82.257"></script>
-<script src="px8.js?v=1.82.257"></script>
-<script src="art.js?v=1.82.257"></script>
-<script src="qr.js?v=1.82.257"></script>
-<script src="voice.js?v=1.82.257"></script>
-<script src="instruments.js?v=1.82.257"></script>
-<script src="kart.js?v=1.82.257"></script>
+<script src="gfx.js?v=1.82.258"></script>
+<script src="px8.js?v=1.82.258"></script>
+<script src="art.js?v=1.82.258"></script>
+<script src="qr.js?v=1.82.258"></script>
+<script src="voice.js?v=1.82.258"></script>
+<script src="instruments.js?v=1.82.258"></script>
+<script src="kart.js?v=1.82.258"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -5043,7 +5043,7 @@ document.getElementById("liveStop").onclick=function(){endLive();};
 /* your own playing, for the lights that follow it (Show tab), in your previews and stage view */
 /* the version label at the bottom of the sidebar: this page's version, a warning if a cached script is older,
    and the server's version once you're live (so you can tell Render has the new build) */
-var PAGE_VERSION="1.82.257",SERVER_VERSION="";
+var PAGE_VERSION="1.82.258",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -7631,11 +7631,15 @@ var STREAM=(function(){
     err="";
     if(active){render();return;}
     if(!supported()){err="unsupported";render();return;}
-    navigator.mediaDevices.getDisplayMedia({video:{frameRate:1,width:320,height:180},audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},preferCurrentTab:true,selfBrowserSurface:"include",systemAudio:"exclude",surfaceSwitching:"exclude"}).then(function(ms){
+    var sw=Math.round((screen.width||1920)*(window.devicePixelRatio||1)),sh=Math.round((screen.height||1080)*(window.devicePixelRatio||1));
+    navigator.mediaDevices.getDisplayMedia({video:{frameRate:1,width:{ideal:sw},height:{ideal:sh}},audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},preferCurrentTab:true,selfBrowserSurface:"include",systemAudio:"exclude",surfaceSwitching:"exclude"}).then(function(ms){
       var at=ms.getAudioTracks()[0];
       if(!at){ms.getTracks().forEach(function(t){t.stop();});err="No sound was shared. Click Share sound and keep “Also share tab audio” switched on.";render();return;}
       cap=ms;at.onended=function(){if(active){err="Sound sharing was stopped.";stop();}};
-      ms.getVideoTracks().forEach(function(t){t.onended=at.onended;});
+      /* Only the sound is used. While a tab is capturing itself, Chrome shows fullscreen squeezed into the
+         capture size (it was 320x180, so everything looked huge). Dropping the picture lets fullscreen work normally;
+         the size above is the fallback if Chrome still squeezes it. */
+      ms.getVideoTracks().forEach(function(t){try{t.stop();}catch(e){}});
       sentBytes=0;active=true;startAudio(at);startVisuals();announce();render();
     }).catch(function(e){err=(e&&e.name==="NotAllowedError")?"Sound sharing was cancelled, so the audience only hears your notes.":"Couldn’t share sound: "+(e&&e.message||e);render();});
   }

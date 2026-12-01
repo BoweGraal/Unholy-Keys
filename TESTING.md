@@ -1688,6 +1688,14 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.258: Fullscreen while sharing sound
+
+1. On the host page, click Go Live and then Share sound, picking this tab with tab audio on.
+2. Click Fullscreen.
+   - [ ] The page fills the whole monitor at normal size, not a small letterboxed box with huge buttons.
+3. Play a backing track.
+   - [ ] The audience still hears it (sound sharing keeps going after fullscreen).
+
 ## v1.82.257: Fishing: everyone gets the same fish
 
 - **Same sequence for everyone:** each round has its own random run of fish, and every player gets the same one, worked out from the round number, the song and its length on every phone. Your 1st bite is the same species as everyone else's 1st, and so on. Each fish's fight (which way it runs first, how hard, and how long between runs) comes from that same fish's seed, so it fights the same for everyone.
