@@ -28,16 +28,16 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.281"></script>
-<script src="tune.js?v=1.82.281"></script>
-<script src="gfx.js?v=1.82.281"></script>
-<script src="art.js?v=1.82.281"></script>
-<script src="chart2.js?v=1.82.281"></script>
-<script src="qr.js?v=1.82.281"></script>
-<script src="voice.js?v=1.82.281"></script>
-<script src="instruments.js?v=1.82.281"></script>
-<script src="kart.js?v=1.82.281"></script>
-<script src="explain.js?v=1.82.281"></script>
+<script src="px8.js?v=1.82.282"></script>
+<script src="tune.js?v=1.82.282"></script>
+<script src="gfx.js?v=1.82.282"></script>
+<script src="art.js?v=1.82.282"></script>
+<script src="chart2.js?v=1.82.282"></script>
+<script src="qr.js?v=1.82.282"></script>
+<script src="voice.js?v=1.82.282"></script>
+<script src="instruments.js?v=1.82.282"></script>
+<script src="kart.js?v=1.82.282"></script>
+<script src="explain.js?v=1.82.282"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -263,7 +263,7 @@ body.ctf-kart #ctfDrift{display:block}body.ctf-kart #ctfSprint{width:80px;height
 #ctfTeam{display:none;position:absolute;right:14px;top:56px;font:700 14px 'Silkscreen',ui-monospace,monospace;text-shadow:2px 2px 0 #000}
 #ctfHint{position:absolute;left:50%;top:38px;transform:translateX(-50%);font:700 11px 'Silkscreen',ui-monospace,monospace;color:#fff;background:rgba(10,7,20,.8);padding:3px 10px;max-width:min(92vw,520px);white-space:normal;text-align:center;pointer-events:none}
 /* ── payload ── */
-#pushCv{display:none;position:fixed;inset:0;width:100%;height:100%;z-index:19;touch-action:none;image-rendering:pixelated}#pushCv.on{display:block}
+#pushCv{display:none;position:fixed;inset:0;width:100%;height:100%;z-index:19;touch-action:none;image-rendering:pixelated}#pushCv.on{display:block}@media (pointer:fine){#pushCv.on{cursor:none}}
 #pushUI{display:none;position:fixed;inset:0;z-index:21;pointer-events:none}#pushUI.on{display:block}
 @media (pointer:fine){#pushBtns button[data-key]::after{content:attr(data-key);position:absolute;left:4px;top:4px;min-width:16px;height:16px;padding:0 3px;background:#F5C518;color:#120e1e;font:10px/16px "Silkscreen",monospace;text-align:center;box-shadow:0 0 0 2px #000;z-index:3}}
 #puTip{display:none;position:fixed;z-index:90;max-width:min(78vw,300px);background:#120e22;box-shadow:0 0 0 3px #000,0 0 0 6px #6a5cff,6px 6px 0 6px rgba(0,0,0,.5);padding:10px 12px;color:#e8e4ff;font:12px/1.45 "Silkscreen",monospace;pointer-events:none}#puTip.on{display:block}
@@ -8224,7 +8224,9 @@ var PUSHG=(function(){
   function kbSpell(k){if(xcls()){if(dead||!going())return;act(k,{a:aimAng()});return;}if(k==="sp1")wallDown();else boulder();}
   var stk={id:null,a:null},stk2={id:null,a:null};
   function beamAng(){return aimAng();}   /* the right stick: push it the way you want to attack (a twin-stick shooter) */
-  function aimAng(){if(stk.id!==null&&stk.a!==null)return stk.a;if(mouse.on&&matchMedia("(pointer:fine)").matches&&lastV){var dx=mouse.x-lastV.X(me.x),dy=mouse.y-lastV.Y(me.y);if(Math.hypot(dx,dy)>8)return Math.atan2(dy,dx);}return face;}
+  /* mouse aim: shots are drawn half a tile up (at hand height), and people's bodies are too, so aim from your hand height to the cursor:
+     that way the shot's path on screen goes exactly through where you clicked */
+  function aimAng(){if(stk.id!==null&&stk.a!==null)return stk.a;if(mouse.on&&FINEP&&lastV){var dx=mouse.x-lastV.X(me.x),dy=mouse.y-(lastV.Y(me.y)-lastV.s*0.5);if(Math.hypot(dx,dy)>8)return Math.atan2(dy,dx);}return face;}
   function input(){var x=(held.right?1:0)-(held.left?1:0),y=(held.down?1:0)-(held.up?1:0);if(joy.id!==null&&Math.hypot(joy.x,joy.y)>0.15){x=joy.x;y=joy.y;}var m=Math.hypot(x,y);if(m>1){x/=m;y/=m;}return{x:x,y:y};}
   function act(a,o){if(!on||!going()||pickOpen&&a!=="g0")return;var now=Date.now();o=o||{};if(o.a===undefined)o.a=aimAng();
     if(local()){st.pos[myId]=[me.x,me.y,now];events(P.act(st,I,myId,a,now,o));}
@@ -8278,6 +8280,19 @@ var PUSHG=(function(){
   function downBeat(){var b=beat();if(b<0)return false;var n=Math.round(b);return Math.abs(b-n)<0.18&&n%4===0;}
   function superMove(){if(dead)return;act("sup",{a:aimAng(),crit:!isBard()&&!isShred()&&downBeat()});}
   var wired=false;
+  /* PC: a pixel crosshair on the cursor; melee classes also get their swing area drawn in front of them, toward the cursor */
+  var MELEE={bass:function(){return P.MAUL[0];},blade:function(){return P.BLADE[0];},road:function(){return P.WRENCH;},sing:function(){return P.SHOUT;},cond:function(){return {r:P.BATON.r,arc:P.BATON.arc};}};
+  var RANGE={bard:function(){return P.NOTE.range;},drum:function(){return P.STICK.out;},dj:function(){return P.DISC.range;},key:function(){return P.KEYS.range;}};
+  function drawAimMark(g,V,now){var c=st.cls[myId],a=aimAng(),mx=Math.round(mouse.x),my=Math.round(mouse.y),z=Math.max(2,Math.round(V.s/14)),hx=V.X(me.x),hy=V.Y(me.y)-V.s*0.5,col="#ffffff";
+    var M=MELEE[c]&&MELEE[c](),rg=RANGE[c]&&RANGE[c](),dist=Math.hypot(mx-hx,my-hy)/V.s;if(rg&&dist>rg+0.3)col="#8a85b0";   /* past your range: the crosshair dims */
+    if(armed&&ARM[armed]){col=ARM[armed].c;}
+    if(M){var r=M.r*V.s,arc=M.arc,n=Math.max(8,Math.round(r*arc*2/(z*2.2)));g.globalAlpha=0.55;g.fillStyle=P.TEAM[team];   /* the swing area: an arc of dots and its two edges */
+      for(var i=0;i<=n;i++){var aa=a-arc+2*arc*i/n;g.fillRect(Math.round(hx+Math.cos(aa)*r)-z/2,Math.round(hy+Math.sin(aa)*r)-z/2,z,z);}
+      [a-arc,a+arc].forEach(function(aa){for(var u=0.3;u<=1;u+=0.14)g.fillRect(Math.round(hx+Math.cos(aa)*r*u)-z/2,Math.round(hy+Math.sin(aa)*r*u)-z/2,z,z);});g.globalAlpha=1;}
+    /* the crosshair: four arms with a gap and a dot, outlined in black */
+    var L=z*3,G=z*2;[[0,-1],[0,1],[-1,0],[1,0]].forEach(function(d){var x0=mx+d[0]*G,y0=my+d[1]*G,w=d[0]?L:z,h=d[1]?L:z,x=d[0]<0?x0-L:d[0]>0?x0:x0-z/2,y=d[1]<0?y0-L:d[1]>0?y0:y0-z/2;
+      g.fillStyle="#000";g.fillRect(Math.round(x)-1,Math.round(y)-1,w+2,h+2);g.fillStyle=col;g.fillRect(Math.round(x),Math.round(y),w,h);});
+    g.fillStyle="#000";g.fillRect(mx-z/2-1,my-z/2-1,z+2,z+2);g.fillStyle=col;g.fillRect(mx-z/2,my-z/2,z,z);}
   /* hold a finger on a move for a second: a quick explainer for it pops up; it goes when you let go */
   function tipWire(){var SLOT={puAtk:"atk",puS1:"sp1",puS2:"sp2",puSup:"sup"},LB={atk:"WEAPON",sp1:"SPELL",sp2:"SPELL",sup:"SUPER"},tm=null,pid=null,x0=0,y0=0,tip=$("puTip");
     function hide(){clearTimeout(tm);tm=null;pid=null;if(tip)tip.classList.remove("on");}
@@ -8523,6 +8538,7 @@ var PUSHG=(function(){
       else if(e.k==="gliss"){var gc=Math.cos(e.a),gs=Math.sin(e.a),gz=Math.max(3,Math.round(V.s/(3+a*6)));g.globalAlpha=1-a;for(var gu=0.5;gu<80;gu+=0.35){var gx=V.X(e.x+gc*gu),gy=V.Y(e.y+gs*gu)-V.s*0.5;if(gx<-50||gx>Wc+50||gy<-50||gy>Hc+50)break;g.fillStyle=Math.floor(gu*3)%2?"#3DF2FF":"#ffffff";g.fillRect(Math.round(gx)-gz/2,Math.round(gy)-gz/2,gz,gz);}g.globalAlpha=1;}
       else if(e.k==="flash"){g.strokeStyle="rgba(232,80,91,"+(0.6*(1-a)).toFixed(3)+")";g.lineWidth=10;g.strokeRect(5,TOP+5,Wc-10,Hc-TOP-BOT-10);}
       return true;});
+    if(FINEP&&mouse.on&&!dead&&!spect&&!pickOpen)drawAimMark(g,V,now);
     bars.forEach(function(br){drawHpBar(g,br,V,now,br.t===team);});
     g.restore();
     /* healer: hurt teammates off screen get a marker at the edge */
@@ -11332,7 +11348,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.281",SERVER_VERSION="";
+var PAGE_VERSION="1.82.282",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -12676,8 +12692,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.281"></script>
-<script src="keyquest.js?v=1.82.281"></script>
+<script src="lab.js?v=1.82.282"></script>
+<script src="keyquest.js?v=1.82.282"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>

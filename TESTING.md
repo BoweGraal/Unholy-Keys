@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.282 — Push the amp on PC: crosshair, melee area, exact aim
+- The mouse cursor over the arena is now a pixel crosshair (the system cursor hides). It dims when you point past your weapon's range (Bard, Drummer, DJ, Keytar), and takes the skill's colour while one is queued.
+- Melee classes (Bassist, Blade dancer, Roadie, Singer, and the Conductor's baton cone) also show their swing area in front of them, toward the cursor, as a dotted arc in the team colour.
+- Exact aim: aim is now measured from your hands (half a tile up, where shots are drawn) instead of your feet, so a shot's path on screen goes straight through where you clicked.
+- Check: on a computer, click right on an enemy's body and the shot should go through it; hover with a melee class and you see your swing area.
+
 ## v1.82.281 — Push the amp on PC: hold to attack, Q / E / R
 - Hold left click (or Space) to keep attacking: every class auto-attacks while held. Keytar charges while held and fires when you let go.
 - Q = spell 1, E = spell 2, R = ultimate (right click still works for the ultimate too). Keyboard spells fire straight at the mouse, no queueing.
