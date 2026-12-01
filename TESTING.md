@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.280 — Push the amp: hold a move to see what it does
+- Hold your finger on any move button (the attack stick, both spells, the super) for a second and an explainer pops up above it: the move's name, what it does, whether it queues on the stick, and its cooldown / super charge. Let go and it disappears.
+- Dragging the attack stick doesn't trigger it (only holding still).
+- The move still fires on the press as before, so holding a spell also uses it.
+- Check: hold each of the four buttons for a second on a phone.
+
 ## v1.82.279 — Push the amp is now tug of war (server change)
 - The amp starts in the middle of the track. Teams are RED and BLUE (no more attack/defend).
 - It rolls toward BLUE's end while only RED is next to it, toward RED's end while only BLUE is, and stops when both (CONTESTED) or nobody are there. No roll-back, no checkpoints.

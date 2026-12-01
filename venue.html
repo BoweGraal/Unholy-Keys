@@ -28,16 +28,16 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.279"></script>
-<script src="tune.js?v=1.82.279"></script>
-<script src="gfx.js?v=1.82.279"></script>
-<script src="art.js?v=1.82.279"></script>
-<script src="chart2.js?v=1.82.279"></script>
-<script src="qr.js?v=1.82.279"></script>
-<script src="voice.js?v=1.82.279"></script>
-<script src="instruments.js?v=1.82.279"></script>
-<script src="kart.js?v=1.82.279"></script>
-<script src="explain.js?v=1.82.279"></script>
+<script src="px8.js?v=1.82.280"></script>
+<script src="tune.js?v=1.82.280"></script>
+<script src="gfx.js?v=1.82.280"></script>
+<script src="art.js?v=1.82.280"></script>
+<script src="chart2.js?v=1.82.280"></script>
+<script src="qr.js?v=1.82.280"></script>
+<script src="voice.js?v=1.82.280"></script>
+<script src="instruments.js?v=1.82.280"></script>
+<script src="kart.js?v=1.82.280"></script>
+<script src="explain.js?v=1.82.280"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -265,6 +265,8 @@ body.ctf-kart #ctfDrift{display:block}body.ctf-kart #ctfSprint{width:80px;height
 /* ── payload ── */
 #pushCv{display:none;position:fixed;inset:0;width:100%;height:100%;z-index:19;touch-action:none;image-rendering:pixelated}#pushCv.on{display:block}
 #pushUI{display:none;position:fixed;inset:0;z-index:21;pointer-events:none}#pushUI.on{display:block}
+#puTip{display:none;position:fixed;z-index:90;max-width:min(78vw,300px);background:#120e22;box-shadow:0 0 0 3px #000,0 0 0 6px #6a5cff,6px 6px 0 6px rgba(0,0,0,.5);padding:10px 12px;color:#e8e4ff;font:12px/1.45 "Silkscreen",monospace;pointer-events:none}#puTip.on{display:block}
+#puTip span{display:block;font-size:10px;color:#F5C518;letter-spacing:1px}#puTip b{display:block;font-size:15px;color:#fff;margin:2px 0 4px;text-shadow:2px 2px 0 #000}#puTip em{display:block;font-style:normal;margin-top:6px;font-size:10px;color:#8a85b0}
 body.gaming-push #reactBar,body.gaming-push #moveHint,body.gaming-push #actBtns,body.gaming-push #emoteW{display:none}
 body.gaming-push #moveCtl{display:flex;bottom:calc(var(--chatH) + 14px)}
 @media (pointer:fine){body.gaming-push #moveCtl{display:none}}
@@ -1130,7 +1132,7 @@ select option,select optgroup{background:#1a1530;color:#fff}select option:checke
   <div id="boatsUI"><div id="bbBanner">🚤 BUMPER BOATS</div><div id="bbScore">0</div><div id="bbHint"></div><button id="bbBoost" aria-label="Boost">BOOST<small>Space</small></button></div>
   <div id="swimUI"><div id="swBanner">🐠 COIN DIVE</div><div id="swScore">0</div><div id="swHint"></div><button id="swDash" aria-label="Dash">DASH<small>Space</small></button><div id="swStick" aria-label="Flick to dash"><div class="sw-knob"></div><b>FLICK</b></div></div>
   <canvas id="pushCv"></canvas>
-  <div id="pushUI"><div id="pushHud"></div><div id="pushBanner"></div><div id="pushHint"></div><div id="pushHp"><i></i><span></span></div>
+  <div id="pushUI"><div id="puTip"></div><div id="pushHud"></div><div id="pushBanner"></div><div id="pushHint"></div><div id="pushHp"><i></i><span></span></div>
     <div id="pushBtns"><button id="puAtk" aria-label="Attack stick: push the way to attack, tap to attack ahead"><b>BASS</b><em></em><span>aim</span></button><button id="puS1" aria-label="Cab charge"><i></i><b>CAB</b><span>hold</span></button><button id="puS2" aria-label="Sub drop"><i></i><em></em><b>SUB</b><span>tap</span></button><button id="puSup" aria-label="The Drop (super)"><i></i><b>DROP</b><span>0%</span></button></div>
     <div id="pushPick"></div></div>
   <canvas id="ctfCv"></canvas>
@@ -8272,7 +8274,19 @@ var PUSHG=(function(){
   function downBeat(){var b=beat();if(b<0)return false;var n=Math.round(b);return Math.abs(b-n)<0.18&&n%4===0;}
   function superMove(){if(dead)return;act("sup",{a:aimAng(),crit:!isBard()&&!isShred()&&downBeat()});}
   var wired=false;
-  function wire(){if(wired)return;wired=true;
+  /* hold a finger on a move for a second: a quick explainer for it pops up; it goes when you let go */
+  function tipWire(){var SLOT={puAtk:"atk",puS1:"sp1",puS2:"sp2",puSup:"sup"},LB={atk:"WEAPON",sp1:"SPELL",sp2:"SPELL",sup:"SUPER"},tm=null,pid=null,x0=0,y0=0,tip=$("puTip");
+    function hide(){clearTimeout(tm);tm=null;pid=null;if(tip)tip.classList.remove("on");}
+    function show(id){if(!tip||!st)return;var c=P.CLASSES[st.cls[myId]];if(!c)return;var k=SLOT[id],m=c.kit.filter(function(q){return q.k===k;})[0];if(!m)return;
+      var cdTx="",cdL=k==="sp1"||k==="sp2"?P.cdLeft(st,myId,k,Date.now()):0,q=ARMQ(k);if(cdL>0)cdTx="Ready in "+Math.ceil(cdL/1000)+"s";else if(k==="sup")cdTx=(st.sup[myId]||0)>=1?"Ready!":"Charging: "+Math.floor((st.sup[myId]||0)*100)+"%";
+      tip.innerHTML='<span>'+LB[k]+' · '+c.name.toUpperCase()+'</span><b>'+m.n+'</b>'+m.d+(q?'<em>Tap, then aim with the right stick and let go</em>':'')+(cdTx?'<em>'+cdTx+'</em>':'');tip.classList.add("on");
+      var r=$(id).getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight,lx=Math.max(10,Math.min(innerWidth-tw-10,r.left+r.width/2-tw/2)),ly=r.top-th-16;if(ly<10)ly=Math.min(innerHeight-th-10,r.bottom+16);tip.style.left=lx+"px";tip.style.top=ly+"px";}
+    Object.keys(SLOT).forEach(function(id){var b=$(id);if(!b)return;
+      b.addEventListener("pointerdown",function(e){hide();pid=e.pointerId;x0=e.clientX;y0=e.clientY;tm=setTimeout(function(){show(id);},1000);},true);
+      b.addEventListener("pointermove",function(e){if(e.pointerId!==pid||!tm)return;if(Math.hypot(e.clientX-x0,e.clientY-y0)>14){clearTimeout(tm);tm=null;}},true);   /* dragging the stick isn't a long press */
+      ["pointerup","pointercancel","lostpointercapture"].forEach(function(t){b.addEventListener(t,function(e){if(e.pointerId===pid)hide();},true);});});}
+  function ARMQ(k){var c=st&&st.cls[myId];if(c==="bass")return k==="sp1"||k==="sp2";if(c==="shred")return k==="sp2";var X=XC[c];if(!X)return false;return (k==="sp1"&&X.s1==="q")||(k==="sp2"&&X.s2==="q");}
+  function wire(){if(wired)return;wired=true;tipWire();
     function hold(id,dn,up){var b=$(id);if(!b)return;b.addEventListener("pointerdown",function(e){e.preventDefault();e.stopPropagation();try{b.setPointerCapture(e.pointerId);}catch(x){}b.classList.add("dn");dn();});
       ["pointerup","pointercancel","lostpointercapture"].forEach(function(ev){b.addEventListener(ev,function(){if(!b.classList.contains("dn"))return;b.classList.remove("dn");if(up)up();});});b.addEventListener("contextmenu",function(e){e.preventDefault();});}
     (function(){var b=$("puAtk"),kn=b.querySelector("em");
@@ -11312,7 +11326,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.279",SERVER_VERSION="";
+var PAGE_VERSION="1.82.280",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -12656,8 +12670,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.279"></script>
-<script src="keyquest.js?v=1.82.279"></script>
+<script src="lab.js?v=1.82.280"></script>
+<script src="keyquest.js?v=1.82.280"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>
