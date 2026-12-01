@@ -1688,6 +1688,16 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.274 — Push the amp: skills queue onto the right stick, slower supers (server change)
+- Aimed skills are now tap-to-queue: tap the skill button and it flashes, and the right stick shows a coloured "SKILL READY" chip. The stick then does the skill the way you aim instead of attacking.
+  - Bassist: CAB (hold the stick = wall up and aimed, let go = slam), SUB (aim, let go to throw).
+  - Shredder: SLIDE (aim, let go to slide that way), BEAM (hold the stick to beam and aim, let go to stop). BEAM is a normal button again (no second stick).
+  - Tap the flashing button again to cancel. Getting knocked out clears it.
+  - Instant skills stay instant: Bard HEAL switch, TEMPO, and all supers.
+- Supers charge half as fast (damage, healing and the passive trickle all count half).
+- Keyboard keys still fire skills straight away, aimed with the mouse.
+- Check: on a phone, tap SLIDE, drag the stick, let go, and you slide that way. Tap BEAM, hold the stick, sweep it around.
+
 ## v1.82.273 — Push the amp: bots fill what the team needs (server change)
 - Bots no longer all end up as the Bassist. Each team gets a healer (Bard) and a tank (Bassist), 1 of each per 4 players, and the rest are Shredders. Your own pick counts.
 - If you switch class and leave a gap (say you go Bard), a bot on your team swaps to cover it the next time it's knocked out.
