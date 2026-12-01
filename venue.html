@@ -28,16 +28,16 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.286"></script>
-<script src="tune.js?v=1.82.286"></script>
-<script src="gfx.js?v=1.82.286"></script>
-<script src="art.js?v=1.82.286"></script>
-<script src="chart2.js?v=1.82.286"></script>
-<script src="qr.js?v=1.82.286"></script>
-<script src="voice.js?v=1.82.286"></script>
-<script src="instruments.js?v=1.82.286"></script>
-<script src="kart.js?v=1.82.286"></script>
-<script src="explain.js?v=1.82.286"></script>
+<script src="px8.js?v=1.82.287"></script>
+<script src="tune.js?v=1.82.287"></script>
+<script src="gfx.js?v=1.82.287"></script>
+<script src="art.js?v=1.82.287"></script>
+<script src="chart2.js?v=1.82.287"></script>
+<script src="qr.js?v=1.82.287"></script>
+<script src="voice.js?v=1.82.287"></script>
+<script src="instruments.js?v=1.82.287"></script>
+<script src="kart.js?v=1.82.287"></script>
+<script src="explain.js?v=1.82.287"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8197,9 +8197,10 @@ var PUSHG=(function(){
     st=P.newState(I,Object.keys(viewers).filter(function(k){return viewers[k]!==PH;}));if(rp)P.mirror(st,rp,Date.now());
     team=P.teamOf(st,myId);P.pick(st,myId,picked);var sp=P.spawnOf(I,st,myId);me={x:sp[0],y:sp[1]};face=team?Math.PI:0;f8=ART.face8(Math.cos(face),Math.sin(face),0);kb=[0,0];armed=null;armA=null;bots={};anim={};fx=[];cmb=0;swEnd=0;wallOn=wantWall=false;dead=false;ptsSent=0;
     spect=!!TVSCREEN;   /* a TV just watches: no fighter, the camera follows the amp */
-    cv=$("pushCv");g=cv.getContext("2d");cv.classList.add("on");document.body.classList.add("gaming-push");$("pushUI").classList.add("on");if(!spect){wire();openPick();relabel();}hud();
+    cv=$("pushCv");g=cv.getContext("2d");cv.classList.add("on");document.body.classList.add("gaming-push");$("pushUI").classList.add("on");if(!spect){wire();if(!LAB)openPick();relabel();}hud();if(LAB)labBoot();
     if(!local()&&!spect)wsSend({type:"push-pick",c:picked});}
-  function stop(){on=false;document.body.classList.remove("gaming-push");var u=$("pushUI");if(u)u.classList.remove("on");var c=$("pushCv");if(c)c.classList.remove("on");closePick();}
+  function stop(){if(LAB){LAB.booted=false;var lp=$("labPanel");if(lp)lp.remove();setTimeout(function(){window.ukPushTest(0);},600);}   /* the lab keeps going when a practice round ends */
+    on=false;document.body.classList.remove("gaming-push");var u=$("pushUI");if(u)u.classList.remove("on");var c=$("pushCv");if(c)c.classList.remove("on");closePick();}
   /* ---- the loadout picker: the classes as cards, the four moves of the one you pick; it closes on GO ---- */
   function openPick(){var b=$("pushPick");if(!b)return;pickOpen=true;document.body.classList.add("pu-picking");b.classList.add("on");var tm="You're on <b style='color:"+P.TEAM[team]+"'>"+P.TNAME[team]+"</b>: tug of war. The amp starts in the middle: push it all the way into "+P.TNAME[1-team]+"'s end, or have it on their side when the song ends";
     var mid=going()&&!dead;if(mid)tm="Standing on your swap pad: pick a new fighter, or walk off to keep this one";
@@ -8415,7 +8416,7 @@ var PUSHG=(function(){
     else if(atkHeld&&xcls()&&XC[xcls()].atk==="auto"&&going())xAtk();
     if(beamOn&&now-lastTick>120){lastTick=now;var bA=beamAng();if(local()){if(st.beam&&st.beam[myId])st.beam[myId].a=bA;else beamOn=false;}else wsSend({type:"push-act",a:"ba",o:{a:+bA.toFixed(3)}});}
     dead=!P.alive(st,myId,dn);
-    if(go&&!spect){var onp=!dead&&P.onPad(I,st,myId,me.x,me.y);if(onp&&!wasPad){openPick();}else if(!onp&&wasPad&&pickOpen)closePick();wasPad=onp;}   /* the swap pad */
+    if(go&&!spect&&!LAB){var onp=!dead&&P.onPad(I,st,myId,me.x,me.y);if(onp&&!wasPad){openPick();}else if(!onp&&wasPad&&pickOpen)closePick();wasPad=onp;}   /* the swap pad */
     if(go&&!dead&&!slideA){var inp=input(),sp=P.speed(st,myId,dn);C.move(I,me,(inp.x*sp+kb[0])*dt,(inp.y*sp+kb[1])*dt);var dm=Math.pow(0.04,dt);kb=[kb[0]*dm,kb[1]*dm];
       if(Math.hypot(inp.x,inp.y)>0.2&&!(mouse.on&&matchMedia("(pointer:fine)").matches)&&!(stk.id!==null&&stk.a!==null))face=Math.atan2(inp.y,inp.x);
       if(mouse.on&&matchMedia("(pointer:fine)").matches)face=aimAng();
@@ -8471,7 +8472,7 @@ var PUSHG=(function(){
   function draw(){var show=pushRound()&&on,c=$("pushCv");if(!c)return;c.classList.toggle("on",show);if(!show)return;
     var dpr=Math.min(2,window.devicePixelRatio||1),Wc=c.clientWidth,Hc=c.clientHeight;if(c.width!==Math.round(Wc*dpr)||c.height!==Math.round(Hc*dpr)){c.width=Math.round(Wc*dpr);c.height=Math.round(Hc*dpr);}
     g.setTransform(dpr,0,0,dpr,0,0);g.imageSmoothingEnabled=false;g.fillStyle="#0c0816";g.fillRect(0,0,Wc,Hc);
-    var chatH=parseFloat(getComputedStyle(document.body).getPropertyValue("--chatH"))||0,TOP=36,BOT=chatH>0?chatH+4:0,now=performance.now(),dn=Date.now(),V=C.cam(I,Wc,Hc,TOP,BOT,me,false,window.ukGZ("push")*(Wc>Hc&&Hc<560?0.66:Wc<1000?1:1));   /* phone sideways: further out, so more of the fight shows; upright: a little closer */var shk=now-shakeAt<320?(1-(now-shakeAt)/320)*V.s*0.12:0;if(shk){V.ox+=Math.round((Math.random()-0.5)*2*shk);V.oy+=Math.round((Math.random()-0.5)*2*shk);}   /* a bit further out than capture the flag: more of the fight in view */lastV=V;
+    var chatH=parseFloat(getComputedStyle(document.body).getPropertyValue("--chatH"))||0,TOP=36,BOT=chatH>0?chatH+4:0,now=performance.now(),dn=Date.now(),V=C.cam(I,Wc,Hc,TOP,BOT,me,false,LAB?LAB.zoom:window.ukGZ("push")*(Wc>Hc&&Hc<560?0.66:Wc<1000?1:1));if(LAB)labFrame(now);   /* phone sideways: further out, so more of the fight shows; upright: a little closer */var shk=now-shakeAt<320?(1-(now-shakeAt)/320)*V.s*0.12:0;if(shk){V.ox+=Math.round((Math.random()-0.5)*2*shk);V.oy+=Math.round((Math.random()-0.5)*2*shk);}   /* a bit further out than capture the flag: more of the fight in view */lastV=V;
     g.save();g.beginPath();g.rect(0,TOP,Wc,Hc-TOP-BOT);g.clip();
     C.draw(g,map,I,V,now,null);P.drawTrack(g,I,V,st,now);
     [0,1].forEach(function(pt){var pp=P.padOf(I,pt);P.drawPad(g,V.X(pp[0]),V.Y(pp[1]),V.s,P.TEAM[pt],now,pt===team&&!spect);});
@@ -8498,7 +8499,7 @@ var PUSHG=(function(){
       if(shr&&st.beam&&st.beam[id])ang=isMe?beamAng():st.beam[id].a;
       var mvo=null;if(o.mv&&!dz){var mvt=(now-o.mv.t0)/(P.MOVE_DUR[o.mv.k]||400);if(mvt>=0&&mvt<1)mvo=P.movePose(st.cls[id],o.mv.k,mvt);}
       var xsw=xcl&&o.pl&&now-o.pl<200?(now-o.pl)/200:-1,xa=mvo&&xcl?ang+(mvo.ga||0)*(Math.cos(ang)<0?-1:1):xsw>=0&&(xcl==="blade"||xcl==="road"||xcl==="sing"||xcl==="drum")?ang-1.1+2.2*xsw:ang;   /* a swing / throw: the gear sweeps across */
-      var sw=bard||shr||xcl?null:maulOf(id,f,ang,now,tc),arms=dz?[1.6*Math.sin(now/110),-1.6*Math.cos(now/110),0.35*Math.sin(now/110),-0.35*Math.sin(now/110)]:xcl?DUNGEON.armsAim(f,xa-0.15,xa+0.15):bard?[0.9,-0.6,0,0]:shr?null:st.guard[id]?DUNGEON.guardFor(f):DUNGEON.twoHand(f,sw.a);
+      var sw=bard||shr||xcl?null:maulOf(id,f,ang,now,tc);if(sw&&mvo&&mvo.ga)sw=Object.assign({},sw,{a:sw.a+mvo.ga*(Math.cos(ang)<0?-1:1)});var arms=dz?[1.6*Math.sin(now/110),-1.6*Math.cos(now/110),0.35*Math.sin(now/110),-0.35*Math.sin(now/110)]:xcl?DUNGEON.armsAim(f,xa-0.15,xa+0.15):bard?[0.9,-0.6,0,0]:shr?null:st.guard[id]?DUNGEON.guardFor(f):DUNGEON.twoHand(f,sw.a);
       if(fast){g.fillStyle="#3DF2FF";for(var fl2=0;fl2<3;fl2++){var fo=((now/90+fl2*0.33)%1);g.globalAlpha=(1-fo)*0.8;g.fillRect(Math.round(X-Math.cos(ang)*V.s*(0.4+fo*0.6))-sc,Math.round(Y-V.s*(0.25+fl2*0.3)),Math.max(2,sc*3),Math.max(1,sc));}g.globalAlpha=alive?1:0.35;}   /* tempo: speed streaks */
       var hback=bard&&[2,5,6].indexOf(f)>=0,hmir=Math.cos(ang)<-0.2,hx0=X+(f===1?V.s*0.18:f===3?-V.s*0.18:hmir?-V.s*0.12:V.s*0.12),hy0=Y-V.s*0.95,hglow=o.pl&&now-o.pl<180;
       if(hback&&!dz)P.drawHarp(g,hx0,hy0,V.s,hmir,hglow);
@@ -8576,12 +8577,79 @@ var PUSHG=(function(){
     var ax=V.X(cp[0]),ay=V.Y(cp[1]);if(ax<10||ax>Wc-10||ay<TOP+10||ay>Hc-BOT-10){var cx=Wc/2,cy=TOP+(Hc-TOP-BOT)/2,dx=ax-cx,dy=ay-cy,k=Math.min((Wc/2-24)/Math.abs(dx||1e-6),((Hc-TOP-BOT)/2-24)/Math.abs(dy||1e-6)),mx=cx+dx*k,my=cy+dy*k,a=Math.atan2(dy,dx);
       g.fillStyle="#000";ART.PX.disc(g,mx,my,16,2);g.fillStyle="#F5C518";ART.PX.disc(g,mx,my,13,2);g.fillStyle="#fff";for(var ma=0;ma<7;ma++){var mr=14+ma*1.4,mw=Math.max(1,5-ma*0.7);for(var mw2=-mw;mw2<=mw;mw2+=1)g.fillRect(Math.round((mx+Math.cos(a)*mr-Math.sin(a)*mw2*2)/2)*2,Math.round((my+Math.sin(a)*mr+Math.cos(a)*mw2*2)/2)*2,2,2);}ART.pixText(g,"AMP",mx,my+1,1,"#000","center",null);}
     hud();
-    if(b<GO_BEAT&&!pickOpen){var n=Math.ceil(GO_BEAT-b);ART.pixText(g,b<0?"GET READY":n<=4?String(n):"GET READY",Wc/2,Hc*0.42,Math.max(3,Math.round(V.s/5)),"#fff","center","#000");}
-    if(won>=0){var wz=Math.max(2,Math.round(Math.min(V.s/6,Wc/180)));ART.pixText(g,won===2?"DEAD EVEN!":st.cart.d<=0.05||st.cart.d>=I.len-0.05?"PUSHED ALL THE WAY!":"TIME!",Wc/2,Hc*0.36,wz,"#fff","center","#000");ART.pixText(g,won===2?"IT'S A DRAW":P.TNAME[won]+" WINS"+(won===team?" - YOU WIN!":""),Wc/2,Hc*0.36+wz*9,wz,won===2?"#F5C518":P.TEAM[won],"center","#000");}}
+    if(b<GO_BEAT&&!pickOpen&&!LAB){var n=Math.ceil(GO_BEAT-b);ART.pixText(g,b<0?"GET READY":n<=4?String(n):"GET READY",Wc/2,Hc*0.42,Math.max(3,Math.round(V.s/5)),"#fff","center","#000");}
+    if(won>=0&&!LAB){var wz=Math.max(2,Math.round(Math.min(V.s/6,Wc/180)));ART.pixText(g,won===2?"DEAD EVEN!":st.cart.d<=0.05||st.cart.d>=I.len-0.05?"PUSHED ALL THE WAY!":"TIME!",Wc/2,Hc*0.36,wz,"#fff","center","#000");ART.pixText(g,won===2?"IT'S A DRAW":P.TNAME[won]+" WINS"+(won===team?" - YOU WIN!":""),Wc/2,Hc*0.36+wz*9,wz,won===2?"#F5C518":P.TEAM[won],"center","#000");}}
   window.ukPush=function(){return{on:on,scr:lastV?[Math.round(lastV.X(me.x)),Math.round(lastV.Y(me.y))]:null,me:{x:+me.x.toFixed(2),y:+me.y.toFixed(2)},team:team,cls:st&&st.cls[myId],hp:st&&st.hp,cart:st&&st.cart,score:st&&st.score,kos:st&&st.kos,teams:st&&st.teams,win:st?st.win:-1,dead:dead,sup:st&&st.sup[myId],pick:pickOpen,beat:+beat().toFixed(2),bots:Object.keys(bots).length};};
   window.ukPushTp=function(x,y){me.x=x;me.y=y;};   /* test hook */
   window.ukPushAct=function(a,o){if(a==="b0")sp2Up();else if(a==="atkup")atkUp();else if(a==="atk")swing();else if(a==="g1")wallDown();else if(a==="g0")wallUp();else if(a==="rock")boulder();else if(a==="sup")superMove();};
   window.ukPushSet=function(f){if(st)f(st,P,I);};   /* test hook: poke the state */
+  /* ---------- the Animation lab (venue.html?practice&animlab, or anim.html): one fighter, drawn by the real game renderer, doing one
+     move on a loop. Pick a fighter and a move, scrub it, nudge it with sliders, save frames; they play in game on this device and go
+     in the share box (MOVES-JSON) to send. ---------- */
+  var LAB=/[?&]animlab/.test(location.search)?{cls:"bass",slot:"atk",hit:1,q:0,play:true,speed:0.5,dir:0,orig:false,nud:{},zoom:2.6,last:0,booted:false}:null;
+  function labZero(){var o={};P.MOVE_FIELDS.forEach(function(f){o[f]=0;});return o;}
+  if(LAB)LAB.nud=labZero();
+  function labSpot(){var best=null,bs=-1;for(var y=3;y<I.h-3;y++)for(var x=3;x<I.w-3;x++){var ok=true;for(var dy=-2;dy<=2&&ok;dy++)for(var dx=-2;dx<=2;dx++)if(I.solid(x+dx+0.5,y+dy+0.5)){ok=false;break;}if(!ok)continue;
+      var tr=1e9;for(var d=0;d<=I.len;d+=0.5){var tp=P.at(I,d);tr=Math.min(tr,Math.hypot(tp[0]-x-0.5,tp[1]-y-0.5));}var sc=Math.min(tr,4)*10-Math.abs(x-I.w/2)*0.3-Math.abs(y-I.h/2)*0.5;if(sc>bs){bs=sc;best=[x+0.5,y+0.5];}}if(best)return best;
+    for(var y=Math.floor(I.h/2);y<I.h-2;y++)for(var x=Math.floor(I.w/2)-6;x<I.w-3;x++){var ok=true;for(var dy=-2;dy<=2&&ok;dy++)for(var dx=-3;dx<=3;dx++)if(I.solid(x+dx+0.5,y+dy+0.5)){ok=false;break;}if(ok)return[x+0.5,y+0.5];}return[I.w/2,I.h/2];}
+  function labDur(){if(LAB.slot==="atk"&&LAB.cls==="bass")return SWDUR[LAB.hit]||260;return P.MOVE_DUR[LAB.slot]||400;}
+  function labFrame(now){var dt=Math.min(100,now-(LAB.last||now));LAB.last=now;var D=labDur();
+    if(LAB.play){LAB.q+=dt/(D/LAB.speed);if(LAB.q>1.35)LAB.q=0;var sc=$("labQ");if(sc&&document.activeElement!==sc){sc.value=Math.min(1,LAB.q);$("labQv").textContent=Math.min(1,LAB.q).toFixed(2);}}
+    var q=Math.min(1,LAB.q);if(LAB.play&&LAB.q>1)q=0.9999;   /* a short pause at the end of each loop */
+    st.pos[myId]=[LAB.x,LAB.y,Date.now()];me.x=LAB.x;me.y=LAB.y;kb=[0,0];slideA=null;dead=false;st.hp[myId]=P.maxHp(st,myId);delete st.dead[myId];if(st.cls[myId]!==LAB.cls)P.pick(st,myId,LAB.cls);
+    face=[0,Math.PI/2,Math.PI,-Math.PI/2][LAB.dir];f8=ART.face8(Math.cos(face),Math.sin(face),0);
+    var a=anim[myId]=anim[myId]||{},t=q*D;a.mv=LAB.q>1.0001&&!LAB.play?null:{k:LAB.slot,t0:now-q*(P.MOVE_DUR[LAB.slot]||400)};
+    a.sw=null;a.pl=0;a.chg=0;
+    if(LAB.slot==="atk"){if(LAB.cls==="bass")a.sw={n:LAB.hit,at:now-t,a:face,crit:false};else a.pl=now-q*200;}
+    if(LAB.slot==="sp1"&&LAB.cls==="bass")a.chg=now-q*320;
+    P._nudge={k:LAB.cls+"."+LAB.slot,v:LAB.nud};P._orig=LAB.orig;}
+  function labBoot(){if(LAB.booted)return;LAB.booted=true;var sp=labSpot();LAB.x=sp[0];LAB.y=sp[1];closePick();document.body.classList.add("animlab");
+    var css=document.createElement("style");css.textContent='body.animlab #pushUI>*:not(#labPanel),body.animlab #moveCtl,body.animlab #miniLB,body.animlab .chat,body.animlab #chat,body.animlab #prBar,body.animlab #prDance,body.animlab #prQuit,body.animlab #actBtns,body.animlab #talkBtn,body.animlab #voiceBtn,body.animlab #moveHint{display:none!important}'+
+      '#labPanel{position:fixed;right:0;top:0;bottom:0;width:340px;z-index:95;background:#120e22;box-shadow:-3px 0 0 #000,-6px 0 0 #3a3170;color:#e8e4ff;font:12px/1.45 "Silkscreen",monospace;overflow:auto;padding:12px 14px;pointer-events:auto}'+
+      '#labPanel h2{font-size:15px;color:#ff6fae;margin:0 0 8px}#labPanel label{display:block;margin:10px 0 3px;color:#cfc9ff;font-size:11px}#labPanel select,#labPanel input[type=range]{width:100%}#labPanel select{background:#221a40;color:#fff;border:2px solid #5a4fa0;padding:5px;font:inherit}'+
+      '#labPanel button{background:#221a40;color:#e8e4ff;border:2px solid #5a4fa0;padding:6px 10px;margin:6px 6px 0 0;font:inherit;cursor:pointer}#labPanel button.go{background:#D354A0;border-color:#ff8ac8;color:#fff}#labPanel button.on{background:#3a2f70}'+
+      '#labPanel .d{color:#8a85b0;font-size:10px}#labPanel .row{display:flex;align-items:center;gap:6px}#labPanel .row span{min-width:46px;text-align:right;font-size:11px}#labPanel textarea{width:100%;height:90px;background:#0b0816;color:#cfc9ff;border:2px solid #3a3170;font:10px monospace}'+
+      '#labPanel .chips button{padding:3px 7px;font-size:10px}';
+    document.head.appendChild(css);var pn=document.createElement("div");pn.id="labPanel";$("pushUI").appendChild(pn);labUI();}
+  function labUI(){var pn=$("labPanel");if(!pn)return;var C2=P.CLASSES[LAB.cls],kit=C2.kit,m=kit.filter(function(x){return x.k===LAB.slot;})[0]||{},tw=P.MTWEAK.get(LAB.cls,LAB.slot);
+    var SL={armL:[-3.3,3.3,"Left arm"],armR:[-3.3,3.3,"Right arm"],legL:[-1.2,1.2,"Left leg"],legR:[-1.2,1.2,"Right leg"],bob:[-12,12,"Body up / down"],dx:[-14,14,"Body forward / back"],ga:[-3.2,3.2,"Weapon / gear angle"]};
+    var h='<h2>🎬 Animation lab</h2><div class="d">The real game renderer. Pick a fighter and a move, scrub or play it, nudge a moment with the sliders, then Save frame. Saved frames play in game on this device; send me the share box to bake them in.</div>'+
+      '<label>Fighter</label><select id="labC">'+Object.keys(P.CLASSES).map(function(k){return '<option value="'+k+'"'+(k===LAB.cls?" selected":"")+'>'+P.CLASSES[k].name+' ('+({tank:"Tank",heal:"Support",dps:"DPS"}[P.ROLE[k]]||"")+')</option>';}).join("")+'</select>'+
+      '<label>Move</label><select id="labM">'+kit.map(function(x){return '<option value="'+x.k+'"'+(x.k===LAB.slot?" selected":"")+'>'+({atk:"Weapon",sp1:"Spell 1 (Q)",sp2:"Spell 2 (E)",sup:"Super (R)"}[x.k])+': '+x.n+'</option>';}).join("")+'</select>'+
+      (LAB.cls==="bass"&&LAB.slot==="atk"?'<label>Combo hit (preview)</label><div>'+[1,2,3].map(function(n){return '<button data-hit="'+n+'" class="'+(LAB.hit===n?"on":"")+'">Hit '+n+'</button>';}).join("")+'</div>':'')+
+      '<div class="d" style="margin-top:6px">'+(m.d||"")+'</div>'+
+      '<label>Facing</label><div>'+["Right","Down","Left","Up"].map(function(n,i){return '<button data-dir="'+i+'" class="'+(LAB.dir===i?"on":"")+'">'+n+'</button>';}).join("")+'</div>'+
+      '<div><button id="labPlay" class="'+(LAB.play?"on":"")+'">'+(LAB.play?"⏸ Pause":"▶ Play")+'</button><button id="labOrig" class="'+(LAB.orig?"on":"")+'">'+(LAB.orig?"Showing: original":"Showing: with tweaks")+'</button></div>'+
+      '<label>Moment in the move (0 = start, 1 = end)</label><div class="row"><input type="range" id="labQ" min="0" max="1" step="0.01" value="'+Math.min(1,LAB.q)+'"><span id="labQv">'+Math.min(1,LAB.q).toFixed(2)+'</span></div>'+
+      '<label>Playback speed</label><div class="row"><input type="range" id="labS" min="0.1" max="1.5" step="0.05" value="'+LAB.speed+'"><span id="labSv">'+LAB.speed+'×</span></div>'+
+      '<label>Zoom</label><div class="row"><input type="range" id="labZ" min="1" max="4" step="0.1" value="'+LAB.zoom+'"><span id="labZv">'+LAB.zoom+'</span></div>'+
+      '<label>Saved frames</label><div class="chips">'+(tw.length?tw.map(function(e){return '<button data-q="'+e.q+'">at '+e.q+'</button>';}).join(""):'<span class="d">none yet</span>')+'</div>'+
+      '<label style="color:#F5C518">Nudge this moment (added on top)</label>'+P.MOVE_FIELDS.map(function(f){var r=SL[f];return '<label>'+r[2]+'</label><div class="row"><input type="range" data-f="'+f+'" min="'+r[0]+'" max="'+r[1]+'" step="0.01" value="'+(LAB.nud[f]||0)+'"><span id="labv_'+f+'">'+(LAB.nud[f]||0).toFixed(2)+'</span></div>';}).join("")+
+      '<div><button class="go" id="labSave">Save frame at this moment</button><button id="labZero">Zero sliders</button><button id="labRm">Remove frame</button><button id="labClr">Clear this move</button></div>'+
+      '<label>Share box: copy and send to me, or paste a set and Apply</label><textarea id="labTx"></textarea><div><button class="go" id="labCopy">Copy</button><button id="labApply">Apply pasted</button></div>'+
+      '<div class="d" style="margin-top:10px"><a href="gfx.html" style="color:#9d95c8">Graphics lab</a> · <a href="venue.html" style="color:#9d95c8">back to the venue</a></div>';
+    pn.innerHTML=h;labShare();
+    $("labC").onchange=function(){LAB.cls=this.value;LAB.slot="atk";LAB.nud=labZero();LAB.q=0;labUI();};
+    $("labM").onchange=function(){LAB.slot=this.value;LAB.nud=labZero();LAB.q=0;labUI();};
+    Array.prototype.forEach.call(pn.querySelectorAll("[data-hit]"),function(b){b.onclick=function(){LAB.hit=+b.getAttribute("data-hit");labUI();};});
+    Array.prototype.forEach.call(pn.querySelectorAll("[data-dir]"),function(b){b.onclick=function(){LAB.dir=+b.getAttribute("data-dir");labUI();};});
+    $("labPlay").onclick=function(){LAB.play=!LAB.play;if(!LAB.play&&LAB.q>1)LAB.q=1;labUI();};
+    $("labOrig").onclick=function(){LAB.orig=!LAB.orig;labUI();};
+    $("labQ").oninput=function(){LAB.play=false;LAB.q=+this.value;$("labQv").textContent=LAB.q.toFixed(2);var pb=$("labPlay");pb.textContent="▶ Play";pb.className="";};
+    $("labS").oninput=function(){LAB.speed=+this.value;$("labSv").textContent=LAB.speed+"×";};
+    $("labZ").oninput=function(){LAB.zoom=+this.value;$("labZv").textContent=LAB.zoom;};
+    Array.prototype.forEach.call(pn.querySelectorAll("[data-q]"),function(b){b.onclick=function(){var q=+b.getAttribute("data-q"),e=tw.filter(function(x){return x.q===q;})[0]||{};LAB.play=false;LAB.q=q;LAB.nud=labZero();labUI();};});
+    Array.prototype.forEach.call(pn.querySelectorAll("[data-f]"),function(sl){sl.oninput=function(){var f=sl.getAttribute("data-f");LAB.nud[f]=+sl.value;$("labv_"+f).textContent=(+sl.value).toFixed(2);};});
+    $("labSave").onclick=function(){var q=Math.min(1,LAB.q),cur={},ex=tw.filter(function(x){return Math.abs(x.q-Math.round(q*100)/100)<0.001;})[0]||{};P.MOVE_FIELDS.forEach(function(f){cur[f]=(ex[f]||0)+(LAB.nud[f]||0);});P.MTWEAK.set(LAB.cls,LAB.slot,q,cur);LAB.nud=labZero();labUI();};
+    $("labZero").onclick=function(){LAB.nud=labZero();labUI();};
+    $("labRm").onclick=function(){P.MTWEAK.set(LAB.cls,LAB.slot,Math.min(1,LAB.q),{});labUI();};
+    $("labClr").onclick=function(){if(confirm("Clear every saved frame on this move?")){P.MTWEAK.clear(LAB.cls,LAB.slot);labUI();}};
+    $("labCopy").onclick=function(){var ta=$("labTx");ta.select();try{document.execCommand("copy");}catch(e){}if(navigator.clipboard)navigator.clipboard.writeText(ta.value).catch(function(){});this.textContent="Copied ✓";};
+    $("labApply").onclick=function(){var m2=/MOVES-JSON:\s*(\{[^\n]*\})/.exec($("labTx").value);if(m2){try{P.MTWEAK.load(JSON.parse(m2[1]));}catch(e){}}labUI();};}
+  function labShare(){var mt=P.MTWEAK.all(),ks=Object.keys(mt),L=[];if(!ks.length){$("labTx").value="(no saved move frames yet)";return;}L.push("[Game move tweaks]");
+    ks.forEach(function(k){mt[k].forEach(function(e){L.push("MOVE "+k+" at "+e.q+": "+P.MOVE_FIELDS.filter(function(f){return e[f];}).map(function(f){return f+" "+(e[f]>0?"+":"")+e[f];}).join(", "));});});L.push("MOVES-JSON: "+JSON.stringify(mt));$("labTx").value=L.join("\n");}
+  if(LAB)window.addEventListener("load",function(){setTimeout(function(){window.ukPushTest(0);},700);});
+  window.ukAnimLab=function(){return LAB;};
   window.ukPushTest=function(nb){window.__testMode="push";ukWalkTest(nb===undefined?5:nb);};
   return{start:start,stop:stop,tick:tick,draw:draw,onMsg:onMsg,pushRound:pushRound,get on(){return on;}};
 })();
@@ -11374,7 +11442,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.286",SERVER_VERSION="";
+var PAGE_VERSION="1.82.287",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -12718,8 +12786,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.286"></script>
-<script src="keyquest.js?v=1.82.286"></script>
+<script src="lab.js?v=1.82.287"></script>
+<script src="keyquest.js?v=1.82.287"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>

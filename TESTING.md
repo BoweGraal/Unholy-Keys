@@ -1688,6 +1688,14 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.287 — Animation lab (its own page, the real game renderer)
+- New **Animation lab**: anim.html (also in the host menu under Creator tools, and a link at the top of the Graphics lab). Game moves moved out of the Graphics lab into it.
+- It runs the actual game drawing, so you see each move exactly as in a match: the Bassist's hammer swing (pick combo Hit 1 / 2 / 3), the cab charge, guitars, harp, every class's gear.
+- Panel: Fighter (all 10, with role), Move (Weapon / Spell 1 Q / Spell 2 E / Super R), facing (right / down / left / up), Play / Pause, scrub the moment, playback speed, zoom, "showing original / with tweaks".
+- Nudge sliders: left/right arm, left/right leg, body up/down, body forward/back, weapon/gear angle (this one turns the Bassist's hammer too). The fighter updates live as you drag. Save frame adds to any frame already at that moment; Remove frame; Clear this move.
+- Share box with Copy / Apply pasted (MOVES-JSON, same format as before).
+- Check: open anim.html, Bassist › Weapon, play: the hammer swings. Scrub to 0.5, drag "Weapon / gear angle", Save frame.
+
 ## v1.82.286 — Graphics lab: Game moves (every Push the amp attack, spell and super)
 - Graphics lab › Animations › Animate: **Game moves (Push the amp)**. Pick a Fighter (all 10) and a Move (Weapon, Spell 1, Spell 2, Super): 40 moves.
 - Each move now has a short body animation in game (arms, legs, bounce, shift forward/back, and the angle of the gear they hold), from simple shared templates: swing, throw, strum, cast, slam, dash, kick, point, big jump.
