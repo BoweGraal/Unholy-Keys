@@ -544,7 +544,7 @@ var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.276";
+var VERSION = "1.82.277";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);
@@ -1115,7 +1115,7 @@ function onMessage(ws, raw, isBinary) {
     if (msg.type === "svote-pick") { if (allow(ws, "sv", 10, 2)) svotePick(ws.room, ws.viewerId, msg.k); return; }
     if (msg.type === "push-act" || msg.type === "push-pick") {   /* Push the amp: a move (maul, wall, boulder, super), or picking your class */
       var prd3 = rooms[ws.room] && rooms[ws.room].round, pc3 = prd3 && prd3.push; if (!pc3 || !allow(ws, "pushact", 14, 8)) return;
-      if (msg.type === "push-pick") { if (prd3.phase === "countdown" || prd3.phase === "play") { PUSH.pick(pc3.st, ws.viewerId, String(msg.c || "bass")); pushSend(ws.room, pc3, []); } return; }
+      if (msg.type === "push-pick") { if (prd3.phase === "countdown" || (prd3.phase === "play" && (!PUSH.canSwap || PUSH.canSwap(pc3.I, pc3.st, ws.viewerId, Date.now())))) { PUSH.pick(pc3.st, ws.viewerId, String(msg.c || "bass")); pushSend(ws.room, pc3, []); } return; }
       if (prd3.phase !== "play") return; var po = msg.o && typeof msg.o === "object" ? msg.o : {}, pa = String(msg.a || "");
       if (["atk", "g1", "ga", "g0", "rock", "sup", "heal", "tempo", "slide", "cab", "sp1", "sp2", "b1", "ba", "b0"].indexOf(pa) < 0) return;
       var pev = PUSH.act(pc3.st, pc3.I, ws.viewerId, pa, Date.now(), { a: +po.a || 0, n: intIn(po.n, 1, 3, 1), crit: !!po.crit, heal: !!po.heal });
