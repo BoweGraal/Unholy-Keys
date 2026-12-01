@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.292 — Animation lab: arms and legs actually move; head / upper / lower / feet dots
+- Fixed: the arm and leg sliders (and boxes) did nothing. Push the amp fighters are drawn without a "dance", and that path threw the arm/leg pose away. They're now added on top of the drawn pose, so arms, legs and the new lean show in the lab and in game.
+- Dots on the fighter: purple HEAD (drag up/down to nod), orange UPPER BODY (drag left/right to lean), yellow LOWER BODY (drag to move the body), green FEET (legs), blue HANDS (arms), plus the weapon's pink (angle) and white (move) boxes.
+- New "Upper body lean" slider; the body sliders are now "Lower body up / down" and "Lower body forward / back".
+- Check: anim.html › Stance, drag the feet apart, raise a hand, lean the upper body; Save frame.
+
 ## v1.82.291 — Animation lab: stance + head
 - New first entry in the Move list: **Stance (how they stand, always on)**. One pose per fighter (hands, legs, body position, head, weapon) that applies all the time: standing, walking, and under every move. The bottom bar says STANCE instead of a timeline.
 - New **head** control everywhere: a "Head nod" slider and a purple pull box above the head (drag up/down).
