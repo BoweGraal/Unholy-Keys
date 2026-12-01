@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.289 — Animation lab: mouse pointer shows again
+- The game hides the system cursor over the arena on PC (it draws its own crosshair); the lab now shows the normal pointer instead.
+- Over a pull box it turns into a grab hand (grabbing while you drag); over the bottom timeline it shows left/right arrows.
+- Check: open anim.html, move the mouse over the fighter and the timeline.
+
 ## v1.82.288 — Animation lab: frame timeline + pull boxes
 - A frame timeline along the bottom of the Animation lab: drag (or click) anywhere on it to scrub the move; tick marks every 0.1, yellow markers on saved frames, pink playhead.
 - Pull boxes on the fighter: drag them to pose the moment.
