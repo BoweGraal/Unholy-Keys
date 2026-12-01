@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.299 — Hair: no tuft by the eye in the three-quarter view
+- In the three-quarter front view (turned toward the right), the little hair tuft on the face side, right by the eye, is gone. The tuft on the ear side stays. Front, side and back views are unchanged.
+- Applies to Short, Spiky, Long, Ponytail and every newer style that uses the same cap (bangs, pigtails, braid, etc.).
+- Check: the character maker preview turned to three-quarter: no blue column next to the eye.
+
 ## v1.82.298 — Bassist: hit 3 is a floor slam
 - The third hit winds up past straight up behind him, he rises with it, then it comes down hard (speeding up) into the floor in front of him and he drops into a crouch as it lands.
 - On impact: a shock ring, dust, a yellow ring where the bass head hits, and a screen shake if you're near.
