@@ -28,16 +28,16 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.265"></script>
-<script src="tune.js?v=1.82.265"></script>
-<script src="gfx.js?v=1.82.265"></script>
-<script src="art.js?v=1.82.265"></script>
-<script src="chart2.js?v=1.82.265"></script>
-<script src="qr.js?v=1.82.265"></script>
-<script src="voice.js?v=1.82.265"></script>
-<script src="instruments.js?v=1.82.265"></script>
-<script src="kart.js?v=1.82.265"></script>
-<script src="explain.js?v=1.82.265"></script>
+<script src="px8.js?v=1.82.266"></script>
+<script src="tune.js?v=1.82.266"></script>
+<script src="gfx.js?v=1.82.266"></script>
+<script src="art.js?v=1.82.266"></script>
+<script src="chart2.js?v=1.82.266"></script>
+<script src="qr.js?v=1.82.266"></script>
+<script src="voice.js?v=1.82.266"></script>
+<script src="instruments.js?v=1.82.266"></script>
+<script src="kart.js?v=1.82.266"></script>
+<script src="explain.js?v=1.82.266"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -6164,7 +6164,8 @@ var DUNGEON=(function(){
   }
   window.ukDungeon=function(){var m=me();return{bots:Object.keys(botS).map(function(k){return [+botS[k].x.toFixed(2),+botS[k].y.toFixed(2)];}),scroll:!!scrollAt,on:on,st:st,cmb:cmb,rev:rev,face:face,room:room,hearts:hearts,score:score,kills:kills,door:doorOpen,mobs:mobs.filter(function(o){return !o.dead;}).map(function(o){return[+o.x.toFixed(3),+o.y.toFixed(3),o.hp];}),me:m?[+m.x.toFixed(3),+m.y.toFixed(3)]:null};};
   window.ukDungeonForce=function(o){if(o.hearts!==undefined){hearts=o.hearts;hud();}if(o.down){hearts=0;set("down");downTo=performance.now()+4000;reviveT=0;}if(o.mobs)mobs=o.mobs.map(function(q){return{x:q[0],y:q[1],hp:q[2]||2,hopAt:0,fx:q[0],fy:q[1],tx:q[0],ty:q[1],flash:0,kb:null,dead:0,leg:0,big:0};});if(o.face!==undefined)face=o.face;if(o.me)setMe(o.me[0],o.me[1]);if(o.inv!==undefined)invTo=performance.now()+o.inv;if(o.hearts!==undefined){hearts=o.hearts;if(st==="down")set("idle");hud();}};
-  return{armsFor:armsFor,guardFor:guardFor,downOf:function(id,v){return bladeOf(id,v,performance.now()).s==="down";},fin:fin,dodge:dodge,guard:guard,guardUp:guardUp,aim:aim,aimEnd:aimEnd,swordOf:swordOf,shieldOf:shieldOf,lungeOf:lungeOf,leanOf:leanOf,maxY:function(){return Y1;},rollOf:rollOf,rollDir:rollDir,blockDown:blockDown,blockUp:blockUp,roll:roll,start:start,stop:stop,tick:tick,btnDown:down0,btnUp:up0,under:under,draw:draw,wire:wire,looks:looks,facing:facing,dunOn:dunOn,reset:function(){},get on(){return on;},get st(){return st;}};
+  function twoHand(f,a){var o=[0.25,-0.25,0,0];setArm(o,f,"L",a);setArm(o,f,"R",a);return o;}   /* both hands on one big weapon */
+  return{armsFor:armsFor,guardFor:guardFor,twoHand:twoHand,downOf:function(id,v){return bladeOf(id,v,performance.now()).s==="down";},fin:fin,dodge:dodge,guard:guard,guardUp:guardUp,aim:aim,aimEnd:aimEnd,swordOf:swordOf,shieldOf:shieldOf,lungeOf:lungeOf,leanOf:leanOf,maxY:function(){return Y1;},rollOf:rollOf,rollDir:rollDir,blockDown:blockDown,blockUp:blockUp,roll:roll,start:start,stop:stop,tick:tick,btnDown:down0,btnUp:up0,under:under,draw:draw,wire:wire,looks:looks,facing:facing,dunOn:dunOn,reset:function(){},get on(){return on;},get st(){return st;}};
 })();
 /* ============================================================
    SWEEP (supermarket sweep): the dance floor turns into a supermarket, seen from above. Everyone starts at the front
@@ -8201,8 +8202,8 @@ var PUSHG=(function(){
   function closePick(){pickOpen=false;var b=$("pushPick");if(b)b.classList.remove("on");}
   /* the class card's picture: you, in your team colour, with the maul and the stone shield */
   function portrait(c,k){var gg=c.getContext("2d");gg.clearRect(0,0,64,64);gg.imageSmoothingEnabled=false;var v=viewers[myId]||{},lk=Object.assign({},v.look||lookOf(null,v.color,v.name),{topHex:P.TEAM[team]}),saved=ctx,sd=AVDIR,s1=AVSWORD,s2=AVSHIELD,s3=AVCAB,bard=k==="bard";
-    ctx=gg;AVDIR=0;if(!bard){AVSWORD={a:-2.4,len:15,glow:false,tail:0,dir:1,spin:false,bass:true,col:P.TEAM[team],cv:1};AVSHIELD=true;AVCAB=true;}
-    try{drawAvatar(32,44,P.TEAM[team],"",2,false,false,null,0,v.seed||0,false,bard?[0.9,-0.6,0,0]:DUNGEON.armsFor(0,-2.4),9999,lk,null);if(bard)P.drawHarp(gg,37,30,26,false,false);}catch(e){}finally{ctx=saved;AVDIR=sd;AVSWORD=s1;AVSHIELD=s2;AVCAB=s3;}}
+    ctx=gg;AVDIR=0;if(!bard){AVSWORD={a:-2.4,len:15,glow:false,tail:0,dir:1,spin:false,bass:true,col:P.TEAM[team],cv:1};AVSHIELD=false;AVCAB=true;}
+    try{if(!bard)P.drawCabBack(gg,33,24,26,false);drawAvatar(32,44,P.TEAM[team],"",2,false,false,null,0,v.seed||0,false,bard?[0.9,-0.6,0,0]:DUNGEON.twoHand(0,-2.4),9999,lk,null);if(bard)P.drawHarp(gg,37,30,26,false,false);}catch(e){}finally{ctx=saved;AVDIR=sd;AVSWORD=s1;AVSHIELD=s2;AVCAB=s3;}}
   /* ---- input ---- */
   var mouse={on:false,x:0,y:0};
   var stk={id:null,a:null};   /* the right stick: push it the way you want to attack (a twin-stick shooter) */
@@ -8348,7 +8349,7 @@ var PUSHG=(function(){
       var shr=st.cls[id]==="shred",bard=st.cls[id]==="bard",dz=st.dance&&(st.dance[id]||0)>dn,fast=st.fast&&(st.fast[id]||0)>dn;
       if(dz){f=Math.floor(now/160)%8;f=[0,4,1,5,2,6,3,7][f];}   /* made to dance: spinning round, arms going */
       if(shr&&st.beam&&st.beam[id])ang=isMe?face:st.beam[id].a;
-      var sw=bard||shr?null:maulOf(id,f,ang,now,tc),arms=dz?[1.6*Math.sin(now/110),-1.6*Math.cos(now/110),0.35*Math.sin(now/110),-0.35*Math.sin(now/110)]:bard?[0.9,-0.6,0,0]:shr?[0.7,-0.7,0,0]:st.guard[id]?DUNGEON.guardFor(f):DUNGEON.armsFor(f,sw.a);
+      var sw=bard||shr?null:maulOf(id,f,ang,now,tc),arms=dz?[1.6*Math.sin(now/110),-1.6*Math.cos(now/110),0.35*Math.sin(now/110),-0.35*Math.sin(now/110)]:bard?[0.9,-0.6,0,0]:shr?[0.7,-0.7,0,0]:st.guard[id]?DUNGEON.guardFor(f):DUNGEON.twoHand(f,sw.a);
       if(fast){g.fillStyle="#3DF2FF";for(var fl2=0;fl2<3;fl2++){var fo=((now/90+fl2*0.33)%1);g.globalAlpha=(1-fo)*0.8;g.fillRect(Math.round(X-Math.cos(ang)*V.s*(0.4+fo*0.6))-sc,Math.round(Y-V.s*(0.25+fl2*0.3)),Math.max(2,sc*3),Math.max(1,sc));}g.globalAlpha=alive?1:0.35;}   /* tempo: speed streaks */
       var hback=bard&&[2,5,6].indexOf(f)>=0,hmir=Math.cos(ang)<-0.2,hx0=X+(f===1?V.s*0.18:f===3?-V.s*0.18:hmir?-V.s*0.12:V.s*0.12),hy0=Y-V.s*0.95,hglow=o.pl&&now-o.pl<180;
       if(hback&&!dz)P.drawHarp(g,hx0,hy0,V.s,hmir,hglow);
@@ -8357,10 +8358,13 @@ var PUSHG=(function(){
       if(gback&&!dz)P.drawGuitar(g,gx0,gy0,V.s,ang,tc,o.pl&&now-o.pl<90);
       var lk0=p.v.look||lookOf(null,p.v.color,p.v.name),lk=t===undefined?lk0:Object.assign({},lk0,{topHex:tc});
       var stun=(st.stun[id]||0)>dn,slam=o.slam&&now-o.slam<250?Math.sin((now-o.slam)/250*Math.PI):0;
-      AVDIR=f;AVSWORD=sw;AVSHIELD=bard||shr?false:st.guard[id]?"up":true;AVCAB=!bard&&!shr;
+      var cabBack=!bard&&!shr&&!st.guard[id],cbk=[2,5,6].indexOf(f)>=0;   /* the Bassist's cab rides on his back until he raises it */
+      if(cabBack&&!cbk)P.drawCabBack(g,X-Math.cos(ang)*V.s*0.12,Y-V.s*0.78,V.s,false);
+      AVDIR=f;AVSWORD=sw;AVSHIELD=bard||shr||cabBack?false:"up";AVCAB=!bard&&!shr;
       var sliding=shr&&(isMe?slideA:o.slide&&now-o.slide<220);
       drawAvatar(X+Math.cos(o.a||0)*slam*V.s*0.4,Y-11*sc-(dz?Math.abs(Math.sin(now/110))*sc*3:0)+(sliding?4*sc:0),tc,isMe?"":p.v.name,sc,false,false,dz?null:mv,0,p.v.seed||0,isMe,arms,9999,lk,null);
       AVSWORD=null;AVSHIELD=false;AVCAB=false;
+      if(cabBack&&cbk)P.drawCabBack(g,X,Y-V.s*0.72,V.s,true);
       if(bard&&!hback&&!dz)P.drawHarp(g,hx0,hy0,V.s,hmir,hglow);
       if(shr&&!gback&&!dz)P.drawGuitar(g,gx0,gy0+(sliding?4*sc:0),V.s,ang,tc,o.pl&&now-o.pl<90);
       if(dz){for(var dn2=0;dn2<2;dn2++){var na=now/300+dn2*3.1;P.drawNote(g,X+Math.cos(na)*V.s*0.5,Y-V.s*1.9+Math.sin(na*2)*V.s*0.1,V.s*0.7,dn2?"heal":"note",now);}}
@@ -11191,7 +11195,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.265",SERVER_VERSION="";
+var PAGE_VERSION="1.82.266",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -12535,8 +12539,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.265"></script>
-<script src="keyquest.js?v=1.82.265"></script>
+<script src="lab.js?v=1.82.266"></script>
+<script src="keyquest.js?v=1.82.266"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>

@@ -1688,6 +1688,14 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.266: Bassist: two-handed swings, cab on his back
+
+1. Push the amp as the Bassist.
+   - [ ] Both hands are on the bass for every swing.
+   - [ ] The speaker cab is slung on his back (a box behind him; from behind, the back panel with straps and a handle).
+   - [ ] Hold CAB: it comes off his back and up in front as the shield; let go and it goes back.
+   - [ ] The picker card shows him the same way.
+
 ## v1.82.265: Push the amp: twin-stick aiming, Bard heal mode, home healing, zoom
 
 1. Phone, any class: the attack button is now a right stick.
