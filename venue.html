@@ -28,16 +28,16 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.285"></script>
-<script src="tune.js?v=1.82.285"></script>
-<script src="gfx.js?v=1.82.285"></script>
-<script src="art.js?v=1.82.285"></script>
-<script src="chart2.js?v=1.82.285"></script>
-<script src="qr.js?v=1.82.285"></script>
-<script src="voice.js?v=1.82.285"></script>
-<script src="instruments.js?v=1.82.285"></script>
-<script src="kart.js?v=1.82.285"></script>
-<script src="explain.js?v=1.82.285"></script>
+<script src="px8.js?v=1.82.286"></script>
+<script src="tune.js?v=1.82.286"></script>
+<script src="gfx.js?v=1.82.286"></script>
+<script src="art.js?v=1.82.286"></script>
+<script src="chart2.js?v=1.82.286"></script>
+<script src="qr.js?v=1.82.286"></script>
+<script src="voice.js?v=1.82.286"></script>
+<script src="instruments.js?v=1.82.286"></script>
+<script src="kart.js?v=1.82.286"></script>
+<script src="explain.js?v=1.82.286"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8357,6 +8357,7 @@ var PUSHG=(function(){
     else if(e.k==="party"){fx.push({k:"party",x:e.x,y:e.y,r:e.r,t:now});if(e.ids.indexOf(myId)>=0)banner("DANCE!","#ff6fae");else if(e.id===myId)banner(e.ids.length?"DANCE PARTY! "+e.ids.length+" DANCING":"DANCE PARTY!","#ff6fae");}
     else if(e.k==="fizz")fx.push({k:"spark",x:e.x,y:e.y,t:now,col:e.h===2?"#ff6fae":e.h?"#4CC38A":"#E8505B"});
     else if(e.k==="bolt"){if(e.id!==myId||local())(anim[e.id]=anim[e.id]||{}).pl=now;}
+    else if(e.k==="mv"){(anim[e.id]=anim[e.id]||{}).mv={k:e.s,t0:now};}
     else if(e.k==="dash"){(anim[e.id]=anim[e.id]||{}).dash=now;for(var du=0;du<=1;du+=0.25)fx.push({k:"spark",x:e.x0+(e.x1-e.x0)*du,y:e.y0+(e.y1-e.y0)*du+0.2,t:now+du*150,col:"#d8d0ff"});if(e.id===myId&&!local()){slideA={x0:me.x,y0:me.y,x1:e.x1,y1:e.y1,t0:now,ms:180};}else if(e.id===myId){slideA={x0:e.x0,y0:e.y0,x1:e.x1,y1:e.y1,t0:now,ms:180};}if(bots[e.id]){bots[e.id].x=e.x1;bots[e.id].y=e.y1;}}
     else if(e.k==="warp"){fx.push({k:"ring",x:e.x,y:e.y,r:0.9,t:now,col:"#d8d0ff"});if(e.id===myId){slideA=null;me.x=e.x;me.y=e.y;kb=[0,0];}if(bots[e.id]){bots[e.id].x=e.x;bots[e.id].y=e.y;}}
     else if(e.k==="throw"||e.k==="zap"||e.k==="arp"||e.k==="shout"||e.k==="slash"||e.k==="kick"){if(e.id!==myId||local())(anim[e.id]=anim[e.id]||{}).pl=now;var tq0=st.pos[e.id];
@@ -8495,12 +8496,13 @@ var PUSHG=(function(){
       var shr=st.cls[id]==="shred",bard=st.cls[id]==="bard",dz=st.dance&&(st.dance[id]||0)>dn,fast=st.fast&&(st.fast[id]||0)>dn;
       if(dz){f=Math.floor(now/160)%8;f=[0,4,1,5,2,6,3,7][f];}   /* made to dance: spinning round, arms going */
       if(shr&&st.beam&&st.beam[id])ang=isMe?beamAng():st.beam[id].a;
-      var xsw=xcl&&o.pl&&now-o.pl<200?(now-o.pl)/200:-1,xa=xsw>=0&&(xcl==="blade"||xcl==="road"||xcl==="sing"||xcl==="drum")?ang-1.1+2.2*xsw:ang;   /* a swing / throw: the gear sweeps across */
+      var mvo=null;if(o.mv&&!dz){var mvt=(now-o.mv.t0)/(P.MOVE_DUR[o.mv.k]||400);if(mvt>=0&&mvt<1)mvo=P.movePose(st.cls[id],o.mv.k,mvt);}
+      var xsw=xcl&&o.pl&&now-o.pl<200?(now-o.pl)/200:-1,xa=mvo&&xcl?ang+(mvo.ga||0)*(Math.cos(ang)<0?-1:1):xsw>=0&&(xcl==="blade"||xcl==="road"||xcl==="sing"||xcl==="drum")?ang-1.1+2.2*xsw:ang;   /* a swing / throw: the gear sweeps across */
       var sw=bard||shr||xcl?null:maulOf(id,f,ang,now,tc),arms=dz?[1.6*Math.sin(now/110),-1.6*Math.cos(now/110),0.35*Math.sin(now/110),-0.35*Math.sin(now/110)]:xcl?DUNGEON.armsAim(f,xa-0.15,xa+0.15):bard?[0.9,-0.6,0,0]:shr?null:st.guard[id]?DUNGEON.guardFor(f):DUNGEON.twoHand(f,sw.a);
       if(fast){g.fillStyle="#3DF2FF";for(var fl2=0;fl2<3;fl2++){var fo=((now/90+fl2*0.33)%1);g.globalAlpha=(1-fo)*0.8;g.fillRect(Math.round(X-Math.cos(ang)*V.s*(0.4+fo*0.6))-sc,Math.round(Y-V.s*(0.25+fl2*0.3)),Math.max(2,sc*3),Math.max(1,sc));}g.globalAlpha=alive?1:0.35;}   /* tempo: speed streaks */
       var hback=bard&&[2,5,6].indexOf(f)>=0,hmir=Math.cos(ang)<-0.2,hx0=X+(f===1?V.s*0.18:f===3?-V.s*0.18:hmir?-V.s*0.12:V.s*0.12),hy0=Y-V.s*0.95,hglow=o.pl&&now-o.pl<180;
       if(hback&&!dz)P.drawHarp(g,hx0,hy0,V.s,hmir,hglow);
-      var gleft=[3,6,7,2].indexOf(f)>=0,nA=gleft?Math.PI+0.62:-0.62,strum=o.pl&&now-o.pl<120?Math.sin((now-o.pl)/120*Math.PI)*0.5:0;   /* the guitar across the body: neck up toward the fretting hand, held like a shredder */
+      var gleft=[3,6,7,2].indexOf(f)>=0,nA=(gleft?Math.PI+0.62:-0.62)+(mvo&&shr?(mvo.ga||0)*(gleft?-1:1):0),strum=o.pl&&now-o.pl<120?Math.sin((now-o.pl)/120*Math.PI)*0.5:0;   /* the guitar across the body: neck up toward the fretting hand, held like a shredder */
       if(shr&&!dz)arms=DUNGEON.armsAim(f,nA+(gleft?-0.25:0.25),nA+Math.PI+(gleft?0.5:-0.5)+strum);
       var bnc=shr&&moving?Math.abs(Math.sin(Math.max(0,beat())*Math.PI))*sc*2.5:0;   /* a little bounce to the beat as they walk */
       var gback=shr&&[2,5,6].indexOf(f)>=0,gx0=X+Math.cos(nA)*V.s*0.08,gy0=Y-V.s*0.62-bnc,solo=st.solo&&(st.solo[id]||0)>dn;
@@ -8514,7 +8516,10 @@ var PUSHG=(function(){
       var sliding=shr&&(isMe?slideA:o.slide&&now-o.slide<220);if(hid)g.globalAlpha=0.35;
       var xgx=X+Math.cos(xa)*V.s*0.32,xgy=Y-V.s*0.62+Math.sin(xa)*V.s*0.18,xback=xcl&&Math.sin(xa)<-0.35;
       if(xcl&&xback&&!dz)P.drawGear(g,xcl,xgx,xgy,V.s,xa,tc,xsw>=0);
-      drawAvatar(X+Math.cos(o.a||0)*slam*V.s*0.4,Y-11*sc-(dz?Math.abs(Math.sin(now/110))*sc*3:0)+(sliding?4*sc:0)-(bnc||0),tc,isMe?"":p.v.name,sc,false,false,dz?null:mv,0,p.v.seed||0,isMe,arms,9999,lk,null);
+      /* the move animation (Graphics lab › Game moves): offsets on top of the stance while a move plays */
+      if(mvo){arms=(arms||[0.15,-0.15,0,0]).slice();arms[0]+=mvo.armL||0;arms[1]+=mvo.armR||0;arms[2]=(arms[2]||0)+(mvo.legL||0);arms[3]=(arms[3]||0)+(mvo.legR||0);}
+      var mvX=mvo?(mvo.dx||0)*sc*(Math.cos(ang)<0?-1:1):0,mvY=mvo?(mvo.bob||0)*sc:0;
+      drawAvatar(mvX+X+Math.cos(o.a||0)*slam*V.s*0.4,mvY+Y-11*sc-(dz?Math.abs(Math.sin(now/110))*sc*3:0)+(sliding?4*sc:0)-(bnc||0),tc,isMe?"":p.v.name,sc,false,false,dz?null:mv,0,p.v.seed||0,isMe,arms,9999,lk,null);
       AVSWORD=null;AVSHIELD=false;AVCAB=false;
       if(cabBack&&cbk)P.drawCabBack(g,X,Y-V.s*0.72,V.s,true);
       if(bard&&!hback&&!dz)P.drawHarp(g,hx0,hy0,V.s,hmir,hglow);
@@ -11369,7 +11374,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.285",SERVER_VERSION="";
+var PAGE_VERSION="1.82.286",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -12713,8 +12718,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.285"></script>
-<script src="keyquest.js?v=1.82.285"></script>
+<script src="lab.js?v=1.82.286"></script>
+<script src="keyquest.js?v=1.82.286"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>

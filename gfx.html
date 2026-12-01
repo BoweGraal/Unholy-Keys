@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Unholy Keys · Graphics lab</title>
-<script src="px8.js?v=1.82.285"></script>
+<script src="px8.js?v=1.82.286"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:#0d0a1c;color:#e8e4f8;font:13px system-ui,sans-serif}
@@ -104,9 +104,9 @@ button.pe{background:#1f5f6e;box-shadow:inset -3px -3px 0 #0f3640,inset 3px 3px 
    <div class="r"><button class="go" id="bCopy">Copy changes</button><button id="bTxt">✎ Text</button><button id="bApply">Apply pasted</button><button id="bReset">Reset everything</button></div></div>
  </div>
 </div>
-<script src="gfx.js?v=1.82.285"></script>
-<script src="art.js?v=1.82.285"></script>
-<script src="instruments.js?v=1.82.285"></script>
+<script src="gfx.js?v=1.82.286"></script>
+<script src="art.js?v=1.82.286"></script>
+<script src="instruments.js?v=1.82.286"></script>
 <script>
 (function(){
 /* pixel look: no emoji in any label (the lab writes a lot of its own text, so strip them as they appear) */
@@ -121,13 +121,13 @@ var cv=$("cv"),g=cv.getContext("2d"),mode="stage",tab="lights";
 /* ---------- state ---------- */
 var FX={lights:"auto",fog:0,lasers:0,dark:0,weather:"none",sunset:0,fire:0,fireworks:0,burst:0,neon:0,disco:0,banner:0,follow:0};
 var SIM={bpm:128,playing:true,level:0.6,t0:performance.now()};
-var AS={cat:"dance",style:1,sub:0,q:0,play:true,speed:1,look:ART.looks.random(11),kind:"grand",midi:60,noteOn:true,
+var AS={mcls:"shred",mslot:"sp2",mq:0.3,mplay:true,mnudge:{armL:0,armR:0,legL:0,legR:0,bob:0,dx:0,ga:0},cat:"dance",style:1,sub:0,q:0,play:true,speed:1,look:ART.looks.random(11),kind:"grand",midi:60,noteOn:true,
   pose:{armL:0.15,armR:-0.15,legL:0,legR:0,bob:0,dx:0,rot:0},nudge:{armL:0,armR:0,legL:0,legR:0,bob:0,dx:0,rot:0},
   bg:"#1a1433",zoom:1,f:{bright:1,contrast:1,sat:1,hue:0},prop:"keyboard"};
 var ASSETADJ={};try{ASSETADJ=JSON.parse(localStorage.getItem("uk_assetadj")||"{}");}catch(e){}
 function saveAdj(){try{localStorage.setItem("uk_assetadj",JSON.stringify(ASSETADJ));}catch(e){}ART.reloadAdj();}
 ART.noAdj(true);   /* the lab shows the look being edited with its own filter, so the saved one is not applied twice */
-function assetKey(){return AS.cat==="dance"?"dance:"+AS.style+"."+AS.sub:AS.cat==="inst"?"inst:"+AS.kind:AS.cat==="prop"?"prop:"+AS.prop:"char";}
+function assetKey(){return AS.cat==="moves"?"move:"+AS.mcls+"."+AS.mslot:AS.cat==="dance"?"dance:"+AS.style+"."+AS.sub:AS.cat==="inst"?"inst:"+AS.kind:AS.cat==="prop"?"prop:"+AS.prop:"char";}
 function loadAdj(){var a=ASSETADJ[assetKey()];AS.f=a?{bright:a.bright||1,contrast:a.contrast||1,sat:a.sat||1,hue:a.hue||0}:{bright:1,contrast:1,sat:1,hue:0};}
 /* ---------- drawing ---------- */
 function size(){var v=$("view"),w=Math.max(300,v.clientWidth-8),h=Math.max(240,v.clientHeight-8);
@@ -157,6 +157,14 @@ function drawStage(now){
 function pose(){
   var p=AS.pose;return{armL:p.armL,armR:p.armR,legL:p.legL,legR:p.legR,bob:p.bob,dx:p.dx,rot:p.rot};
 }
+/* a fighter mid-move: the stance plus the move's offsets, holding its class's gear (Game moves) */
+function mvDraw(g,x,y,cs,off,alpha){var PU=ART.PUSH,c=AS.mcls,col=PU.TEAM[0],S=cs*16,feet=y+11*cs,ga=off.ga||0;if(alpha)g.globalAlpha=alpha;
+  var st={armL:0.15+(off.armL||0),armR:-0.15+(off.armR||0),legL:off.legL||0,legR:off.legR||0,bob:(off.bob||0)*cs,dx:(off.dx||0)*cs,dir:4};
+  ART.drawChar(g,x,y,cs,AS.look,st);var gx=x+(off.dx||0)*cs,gy=feet+(off.bob||0)*cs;
+  if(PU.drawGear&&PU.CLASSES[c]&&["bass","bard","shred"].indexOf(c)<0){var a=ga;PU.drawGear(g,c,gx+Math.cos(a)*S*0.32,gy-S*0.62+Math.sin(a)*S*0.18,S,a,col,false);}
+  else if(c==="shred"&&PU.drawGuitar)PU.drawGuitar(g,gx+S*0.05,gy-S*0.55,S,-0.62+ga,col,false);
+  else if(c==="bard"&&PU.drawHarp)PU.drawHarp(g,gx+S*0.15,gy-S*0.6,S,false,false);
+  g.globalAlpha=1;}
 function drawAsset(now){
   if(AS.cat==="pixel"){drawPixel(now);return;}
   var W=cv.width,H=cv.height,P=Math.max(2,Math.round(H/55*AS.zoom)),cs=P;
@@ -164,6 +172,10 @@ function drawAsset(now){
   g.strokeStyle="rgba(255,255,255,.05)";for(var x=0;x<W;x+=P*8){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke();}for(var y=0;y<H;y+=P*8){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke();}
   var bp=AS.q,cx=W/2,cy=H*0.62;
   if(AS.cat==="char"){ART.drawChar(g,cx,cy,cs,AS.look,pose());}
+  else if(AS.cat==="moves"){var PU=ART.PUSH,base=PU.moveBase(AS.mcls,AS.mslot,AS.mq),tw=PU.movePose(AS.mcls,AS.mslot,AS.mq),nd=Object.assign({},tw);PU.MOVE_FIELDS.forEach(function(f){nd[f]=(nd[f]||0)+(AS.mnudge[f]||0);});
+    var cm=Math.max(2,Math.round(Math.min(cs*0.75,W/(3.2*34))));mvDraw(g,W*0.2,cy,cm,base);mvDraw(g,W*0.5,cy,cm,nd,0.6);mvDraw(g,W*0.8,cy,cm,tw);
+    g.fillStyle="rgba(255,255,255,.55)";g.font="12px system-ui";g.textAlign="center";g.fillText("original",W*0.22,H*0.12);g.fillText("+ nudge (not saved yet)",W*0.5,H*0.12);g.fillText("with your saved tweaks",W*0.78,H*0.12);
+    var tl=W*0.15,tw2=W*0.7,ty=H*0.93;g.fillStyle="rgba(255,255,255,.15)";g.fillRect(tl,ty,tw2,4);PU.MTWEAK.get(AS.mcls,AS.mslot).forEach(function(e){g.fillStyle="#F5C518";g.fillRect(tl+tw2*e.q-3,ty-5,6,14);});g.fillStyle="#fff";g.fillRect(tl+tw2*AS.mq-2,ty-8,4,20);}
   else if(AS.cat==="dance"&&AS.dfs){dnDraw(g,W,H);}
   else if(AS.cat==="dance"){
     var c=[0,0,0,0],base=ART.base(AS.style,AS.sub,c,bp),tw=ART.dance(AS.style,AS.sub,c,bp);
@@ -190,6 +202,7 @@ function frame(now){
   requestAnimationFrame(frame);
   if(mode==="stage")drawStage(now);
   else{
+    if(AS.mplay&&AS.cat==="moves"){var mdur=ART.PUSH.MOVE_DUR[AS.mslot]||400;AS.mq=(AS.mq+((now-(last||now))/mdur)*0.35)%1.15;if(AS.mq>1)AS.mq=AS.mq>1.1?0:1;var ms=$("mqScrub");if(ms&&document.activeElement!==ms){ms.value=Math.min(1,AS.mq);$("mqOut").textContent=Math.min(1,AS.mq).toFixed(2);}}
     if(AS.play&&AS.cat==="dance"){AS.q=(AS.q+((now-(last||now))/(60000/SIM.bpm))*AS.speed)%4;var qs=$("qScrub");if(qs&&document.activeElement!==qs){qs.value=AS.q;$("qOut").textContent=AS.q.toFixed(2);}}
     if(AS.dfs)dnTick();
     drawAsset(now);
@@ -647,6 +660,24 @@ function adjPanel(body){
   slider(body,"Saturation","0 is greyscale.",AS.f.sat,0,3,0.02,function(v){AS.f.sat=v;});
   slider(body,"Hue shift","Rotates the colours.",AS.f.hue,-180,180,1,function(v){AS.f.hue=v;});
 }
+function mvZero(){return{armL:0,armR:0,legL:0,legR:0,bob:0,dx:0,ga:0};}
+/* Game moves: every fighter's weapon, spells and super as a short body animation. Scrub it, nudge a frame, save; it plays in game on this device
+   and goes in the share box (MOVES-JSON) for me to bake in */
+function movesPanel(body){var PU=ART.PUSH,c=PU.CLASSES[AS.mcls],m=c.kit.filter(function(x){return x.k===AS.mslot;})[0]||{},dur=PU.MOVE_DUR[AS.mslot];
+  var ab=mk("div","about");ab.appendChild(mk("div","","<b>"+c.name+" · "+(m.n||AS.mslot)+"</b>"));ab.lastChild.innerHTML="<b>"+c.name+" · "+(m.n||AS.mslot)+"</b> ("+dur+" ms, template: "+((PU.MOVE_TEMPLATES[AS.mcls]||{})[AS.mslot]||"none")+")";
+  ab.appendChild(mk("div","",(m.d||"")+". Left is the move as it ships, right is with your saved frames, the middle adds the nudge sliders below. Scrub to a moment (0 = start, 1 = end), nudge, then Save frame. Saved frames blend in and out, play in game on this device, and go in the share box."));
+  var pl=mk("button",AS.mplay?"on":"",AS.mplay?"⏸ Pause":"▶ Play");pl.style.marginTop="8px";pl.onclick=function(){AS.mplay=!AS.mplay;pl.textContent=AS.mplay?"⏸ Pause":"▶ Play";pl.className=AS.mplay?"on":"";};ab.appendChild(pl);body.appendChild(ab);
+  var qr=slider(body,"Moment in the move (0 to 1)","Scrub the move. Playing loops it slowly.",Math.min(1,AS.mq),0,1,0.01,function(v){AS.mplay=false;pl.textContent="▶ Play";pl.className="";AS.mq=v;$("mqOut")&&($("mqOut").textContent=v.toFixed(2));});qr.sl.id="mqScrub";qr.nu.style.display="none";
+  var qo=mk("div","d","");qo.id="mqOut";qo.textContent=Math.min(1,AS.mq).toFixed(2);qr.nu.parentNode.appendChild(qo);
+  var kf=PU.MTWEAK.get(AS.mcls,AS.mslot),chips=mk("div","chips");chips.appendChild(mk("span","d","Saved frames: "+(kf.length?"":"none")));
+  kf.forEach(function(e){var b=mk("button","","at "+e.q);b.onclick=function(){AS.mplay=false;AS.mq=e.q;PU.MOVE_FIELDS.forEach(function(f){AS.mnudge[f]=e[f]||0;});assetPanel();};chips.appendChild(b);});body.appendChild(chips);
+  var nd=mk("div","about","Nudge this moment: added on top of the move. Gear angle turns what they're holding (radians)."),sv=mk("button","go","Save frame at this moment");sv.style.marginTop="8px";
+  sv.onclick=function(){PU.MTWEAK.set(AS.mcls,AS.mslot,Math.min(1,AS.mq),AS.mnudge);AS.mnudge=mvZero();share();assetPanel();};
+  var rm=mk("button","","Remove frame");rm.style.cssText="margin:8px 0 0 6px";rm.onclick=function(){PU.MTWEAK.set(AS.mcls,AS.mslot,Math.min(1,AS.mq),{});share();assetPanel();};
+  var cl=mk("button","","Clear this move's tweaks");cl.style.cssText="margin:8px 0 0 6px";cl.onclick=function(){PU.MTWEAK.clear(AS.mcls,AS.mslot);share();assetPanel();};
+  nd.appendChild(sv);nd.appendChild(rm);nd.appendChild(cl);body.appendChild(nd);
+  var R={armL:[-3.3,3.3,"Left arm angle"],armR:[-3.3,3.3,"Right arm angle"],legL:[-1.2,1.2,"Left leg"],legR:[-1.2,1.2,"Right leg"],bob:[-12,12,"Body bounce (up/down)"],dx:[-14,14,"Shift forward / back"],ga:[-3.2,3.2,"Gear angle (what they hold)"]};
+  PU.MOVE_FIELDS.forEach(function(f){slider(body,R[f][2],"",AS.mnudge[f],R[f][0],R[f][1],0.01,function(v){AS.mnudge[f]=v;});});}
 function poseSliders(body,obj,onchg){
   var R={armL:[-3.3,3.3,"Left arm angle"],armR:[-3.3,3.3,"Right arm angle"],legL:[-1.2,1.2,"Left leg"],legR:[-1.2,1.2,"Right leg"],bob:[-12,12,"Body bounce (up/down)"],dx:[-14,14,"Sideways shift"],rot:[-0.6,0.6,"Body tilt"]};
   ART.DTWEAK.fields.forEach(function(f){slider(body,R[f][2],"",obj[f],R[f][0],R[f][1],0.01,function(v){obj[f]=v;if(onchg)onchg();});});
@@ -654,6 +685,7 @@ function poseSliders(body,obj,onchg){
 function dtText(){var all=ART.DTWEAK.all(),lines=[],k;for(k in all)all[k].forEach(function(e){var n=ART.DANCES[+k.split(".")[0]];lines.push("DANCE "+(n?n.name:k)+" ("+k+") beat "+e.q+": "+ART.DTWEAK.fields.filter(function(f){return e[f];}).map(function(f){return f+" "+(e[f]>0?"+":"")+e[f];}).join(", "));});return lines;}
 function share(){
   var ex=[],dl=dtText();if(dl.length){ex.push("[Dance frame tweaks]");ex=ex.concat(dl);ex.push("DANCE-JSON: "+JSON.stringify(ART.DTWEAK.all()));}
+  var mt=ART.PUSH.MTWEAK.all(),mk2=Object.keys(mt);if(mk2.length){ex.push("","[Game move tweaks]");mk2.forEach(function(k){mt[k].forEach(function(e){ex.push("MOVE "+k+" at "+e.q+": "+ART.PUSH.MOVE_FIELDS.filter(function(f){return e[f];}).map(function(f){return f+" "+(e[f]>0?"+":"")+e[f];}).join(", "));});});ex.push("MOVES-JSON: "+JSON.stringify(mt));}
   var ak=Object.keys(ASSETADJ);if(ak.length){ex.push("","[Asset looks]");ak.forEach(function(k){var a=ASSETADJ[k];ex.push("ASSET "+k+": brightness "+a.bright+", contrast "+a.contrast+", saturation "+a.sat+", hue "+a.hue);});ex.push("ASSET-JSON: "+JSON.stringify(ASSETADJ));}
   var pk=ART.paint.all(),pn=Object.keys(pk);if(pn.length){ex.push("","[Pixel edits]");pn.forEach(function(k){ex.push("PIXELS "+k+": "+Object.keys(pk[k]).length+" pixels");});ex.push("PIXELS-JSON: "+JSON.stringify(pk));}
   if(CUST.length)ex.push("","[My palettes]","PALETTES-JSON: "+JSON.stringify(CUST));
@@ -664,11 +696,13 @@ function assetPanel(){topTabs();
   var body=$("body");body.textContent="";loadAdj();var row=$("assetrow");row.textContent="";
   function sel(label,opts,val,on,edit){var l=mk("div","fld"),c=mk("div","ctl"),s=document.createElement("select");l.appendChild(mk("span","lb",label));opts.forEach(function(o){var e=document.createElement("option");e.value=o[0];e.textContent=o[1];s.appendChild(e);});s.value=val;s.onchange=function(){on(s.value);};c.appendChild(s);
     if(edit){var eb=mk("button","pe","Pixel edit");eb.title="Open this in the full screen pixel editor (beta)";eb.onclick=edit;c.appendChild(eb);}l.appendChild(c);row.appendChild(l);return s;}
-  if(AS.cat!=="pixel")sel("Animate",[["dance","Dance"],["char","Character pose"],["inst","Instrument"],["prop","Prop / object"]],AS.cat,function(v){AS.cat=v;AS.lastCat=v;assetPanel();size();});
+  if(AS.cat!=="pixel")sel("Animate",[["dance","Dance"],["moves","Game moves (Push the amp)"],["char","Character pose"],["inst","Instrument"],["prop","Prop / object"]],AS.cat,function(v){AS.cat=v;AS.lastCat=v;assetPanel();size();});
   if(AS.cat==="dance"){
     sel("Dance",ART.DANCES.map(function(d,i){return[i,d.name];}).slice(1),AS.style,function(v){AS.style=+v;AS.sub=0;assetPanel();});
     var subs=ART.DANCES[AS.style].subs||[];if(subs.length)sel("Variation",subs.map(function(s,i){return[i,s];}),AS.sub,function(v){AS.sub=+v;assetPanel();});
   }
+  if(AS.cat==="moves"){var PU=ART.PUSH;sel("Fighter",Object.keys(PU.CLASSES).map(function(k){return[k,PU.CLASSES[k].name];}),AS.mcls,function(v){AS.mcls=v;AS.mnudge=mvZero();assetPanel();});
+    var kit=PU.CLASSES[AS.mcls].kit;sel("Move",kit.map(function(m){return[m.k,{atk:"Weapon",sp1:"Spell 1",sp2:"Spell 2",sup:"Super"}[m.k]+": "+m.n];}),AS.mslot,function(v){AS.mslot=v;AS.mnudge=mvZero();assetPanel();});}
   if(AS.cat==="inst")sel("Instrument",ART.INST.KINDS.map(function(k){return[k,k];}),AS.kind,function(v){AS.kind=v;assetPanel();},function(){openPixel("inst",AS.kind);});
   if(AS.cat==="prop")sel("Object",[["keyboard","Keyboard"],["mic","Mic stand"],["keypad","Performer key panel"],["balloon","Keepy: balloon"],["ball","Keepy: ball"],["feather","Keepy: feather"],["rink","Roller rink"],["ice","Ice rink"],["disco","Disco ball"]],AS.prop,function(v){AS.prop=v;assetPanel();},(AS.prop==="keyboard"||AS.prop==="mic")?function(){openPixel(AS.prop,0);}:null);
   if(AS.cat!=="prop"){var rl=mk("button","","New character");rl.onclick=function(){AS.look=ART.looks.random((Math.random()*9999)|0);};row.appendChild(rl);}
@@ -692,6 +726,7 @@ function assetPanel(){topTabs();
     nd.appendChild(sv);nd.appendChild(rm);nd.appendChild(cl);body.appendChild(nd);AS.nudgeOn=true;poseSliders(body,AS.nudge);
     var cur=ART.dance(AS.style,AS.sub,[0,0,0,0],AS.q);body.appendChild(mk("div","d","Pose at this frame (with tweaks): "+ART.DTWEAK.fields.map(function(f){return f+" "+(cur[f]||0).toFixed(2);}).join(" · ")));
   }
+  if(AS.cat==="moves")movesPanel(body);
   if(AS.cat==="inst"){
     body.appendChild(mk("div","about","The instrument being played by the performer. Move the note up and down the range to see the hands move; turn the note off to see the resting pose."));
     slider(body,"Note (MIDI)","Which note is playing, 36 low to 96 high.",AS.midi,36,96,1,function(v){AS.midi=v;});
@@ -742,9 +777,10 @@ $("bApply").onclick=function(){
   var t=$("share").value,n=GFX.importText(t),m=/DANCE-JSON:\s*(\{[^\n]*\})/.exec(t),a=/ASSET-JSON:\s*(\{[^\n]*\})/.exec(t);
   if(m){try{ART.DTWEAK.load(JSON.parse(m[1]));}catch(e){}}if(a){try{ASSETADJ=JSON.parse(a[1])||{};saveAdj();}catch(e){}}
   var pl=/PALETTES-JSON:\s*(\[[^\n]*\])/.exec(t);if(pl){try{var pa=JSON.parse(pl[1]);if(Array.isArray(pa)){CUST=pa.filter(function(c){return c&&typeof c.name==="string"&&Array.isArray(c.cols);}).map(function(c){return{name:c.name.slice(0,40),cols:c.cols.filter(function(h){return/^#[0-9a-fA-F]{6}$/.test(h);}).slice(0,24)};});palSave();palRender();}}catch(e){}}
+  var mj=/MOVES-JSON:\s*(\{[^\n]*\})/.exec(t);if(mj){try{ART.PUSH.MTWEAK.load(JSON.parse(mj[1]));}catch(e){}}
   var pj=/PIXELS-JSON:\s*(\{[^\n]*\})/.exec(t);if(pj){try{ART.paint.load(JSON.parse(pj[1]));}catch(e){}}
   $("bApply").textContent="Loaded";setTimeout(function(){$("bApply").textContent="Apply pasted";},1500);build();};
-$("bReset").onclick=function(){if(confirm("Put every graphics value, dance tweak and asset look back to its default?")){GFX.resetAll();ART.DTWEAK.clear();ART.paint.clear();ASSETADJ={};saveAdj();build();}};
+$("bReset").onclick=function(){if(confirm("Put every graphics value, dance tweak and asset look back to its default?")){GFX.resetAll();ART.DTWEAK.clear();ART.PUSH.MTWEAK.clear();ART.paint.clear();ASSETADJ={};saveAdj();build();}};
 GFX.onChange(share);window.addEventListener("resize",size);
 window.ukGfxLab=function(){return{dn:DN,dnFull:dnFull,mode:mode,tab:tab,as:AS,fx:FX,changed:GFX.changed(),dtweaks:ART.DTWEAK.count(),px:PX,pxSpec:function(){return PX.spec;},pxSelect:pxSelect};};
 bindPixel();bindDance();size();fxRow();build();requestAnimationFrame(frame);
