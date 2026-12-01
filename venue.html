@@ -28,16 +28,16 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.292"></script>
-<script src="tune.js?v=1.82.292"></script>
-<script src="gfx.js?v=1.82.292"></script>
-<script src="art.js?v=1.82.292"></script>
-<script src="chart2.js?v=1.82.292"></script>
-<script src="qr.js?v=1.82.292"></script>
-<script src="voice.js?v=1.82.292"></script>
-<script src="instruments.js?v=1.82.292"></script>
-<script src="kart.js?v=1.82.292"></script>
-<script src="explain.js?v=1.82.292"></script>
+<script src="px8.js?v=1.82.293"></script>
+<script src="tune.js?v=1.82.293"></script>
+<script src="gfx.js?v=1.82.293"></script>
+<script src="art.js?v=1.82.293"></script>
+<script src="chart2.js?v=1.82.293"></script>
+<script src="qr.js?v=1.82.293"></script>
+<script src="voice.js?v=1.82.293"></script>
+<script src="instruments.js?v=1.82.293"></script>
+<script src="kart.js?v=1.82.293"></script>
+<script src="explain.js?v=1.82.293"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8180,7 +8180,7 @@ var CTFG=(function(){
 var PUSHG=(function(){
   var wasPad=false;var P=ART.PUSH,C=ART.CTF,on=false,map=null,I=null,st=null,me={x:0,y:0},face=0,f8=0,kb=[0,0],team=0,lastT=0,bots={},anim={},fx=[],picked="bass",pickOpen=false,cv=null,g=null,GO_BEAT=8,goCnt=-1,lastV=null,
       shakeAt=-1e9,cmb=0,swEnd=0,wallOn=false,wantWall=false,dead=false,deadSeen=0,hudSig="",won=-1,lastTick=0,ptsSent=0,spect=false;
-  var COMBO=600,SWDUR=[0,260,260,380];
+  var COMBO=600,SWDUR=[0,320,240,360];
   function $(id){return document.getElementById(id);}
   function pushRound(){return GAME.mode==="push"||(typeof ROUND!=="undefined"&&ROUND.mode==="push");}
   function songPos(){var p=ROUND.pos();return p>-1e8?p:-1e9;}
@@ -8448,8 +8448,11 @@ var PUSHG=(function(){
   /* the blade (the maul) for someone: swinging, raised, or resting */
   var RESTA={0:Math.PI/2+0.35,1:Math.PI/2-0.6,2:Math.PI/2-0.35,3:Math.PI/2+0.6,4:Math.PI/2-0.4,5:Math.PI/2-0.4,6:Math.PI/2+0.4,7:Math.PI/2+0.4};
   /* the bass (swung like a hammer) for someone: mid-swing, slung while the cab is up, or resting on the shoulder */
-  function maulOf(id,f,ang,now,col){var a=anim[id],sw=a&&a.sw,back=Math.cos(ang)>=0.2?-1:Math.cos(ang)<=-0.2?1:(f===2?1:-1),rest=-Math.PI/2+back*0.6;
-    if(sw){var D=SWDUR[sw.n]||260,k=(now-sw.at)/D;var a1=sw.n===2?sw.a+1.0:sw.n===3?sw.a-1.9:sw.a-1.2,sp=sw.n===2?-2.4:sw.n===3?2.0:2.3;   /* the 3rd: lifted high behind, then brought straight down in front */
+  /* the bass hammer: at rest it's held low by the neck, trailing behind, level with the floor. The combo:
+     1) an overhead swing, from behind up over the head and down in front; 2) swung back up to straight up; 3) brought straight down */
+  function maulOf(id,f,ang,now,col){var a=anim[id],sw=a&&a.sw,sg=Math.cos(ang)>=0.05?1:Math.cos(ang)<=-0.05?-1:(f===2?-1:1),rest=ang+Math.PI-0.1*sg,back=-sg;
+    if(sw){var D=SWDUR[sw.n]||260,k=(now-sw.at)/D,A=sw.a,s2=Math.cos(A)>=0.05?1:Math.cos(A)<=-0.05?-1:sg;
+      var a1=sw.n===2?A+0.6*s2:sw.n===3?A-Math.PI/2*s2:A+Math.PI-0.1*s2,sp=sw.n===2?-(Math.PI/2+0.6)*s2:sw.n===3?(Math.PI/2+0.9)*s2:(Math.PI+0.7)*s2;
       if(k<1){var e=sw.n===3?k*k:1-Math.pow(1-k,2);return{a:a1+sp*e,len:sw.n===3?27:24,glow:!!sw.crit,tail:0,dir:sp<0?-1:1,spin:false,bass:true,col:col,cv:1,cr:{a1:a1,a2:a1+sp*e,al:1,fl:0.62,rf:1}};}
       if(k<1.9)return{a:a1+sp,len:24,glow:false,tail:0,dir:1,spin:false,bass:true,col:col,cv:1,cr:k<1.6?{a1:a1,a2:a1+sp,al:1-(k-1)/0.6,fl:0.62,rf:1}:null};}
     if(st.guard[id])return{a:Math.PI/2+back*0.5,len:22,glow:false,tail:0,dir:1,spin:false,bass:true,col:col,rest:true};
@@ -8520,7 +8523,7 @@ var PUSHG=(function(){
       if(xcl&&xback&&!dz)P.drawGear(g,xcl,xgx,xgy,V.s,xa,tc,xsw>=0);
       /* the move animation (Graphics lab › Game moves): offsets on top of the stance while a move plays */
       if(mvo){arms=(arms||[0.15,-0.15,0,0]).slice();arms[0]+=mvo.armL||0;arms[1]+=mvo.armR||0;arms[2]=(arms[2]||0)+(mvo.legL||0);arms[3]=(arms[3]||0)+(mvo.legR||0);}
-      var mvX=mvo?(mvo.dx||0)*sc*(Math.cos(ang)<0?-1:1):0,mvY=mvo?(mvo.bob||0)*sc:0;
+      var mvX=mvo?(mvo.dx||0)*sc*(Math.cos(ang)<0?-1:1):0,mvY=(mvo?(mvo.bob||0)*sc:0)+(!mv&&alive&&!dz&&!(o.mv&&now-o.mv.t0<(P.MOVE_DUR[o.mv.k]||400))?Math.round((Math.sin(now/430+(p.v.seed||0))*0.5+0.5)*1.2)*sc:0);   /* idle: a slight bob when standing still */
       AVHEAD=mvo&&mvo.head?mvo.head:0;AVADD=mvo&&(mvo.armL||mvo.armR||mvo.legL||mvo.legR||mvo.rot)?{armL:mvo.armL||0,armR:mvo.armR||0,legL:mvo.legL||0,legR:mvo.legR||0,rot:mvo.rot||0}:null;
       if(LAB&&isMe)LAB.cur={hd:mvo&&mvo.head?mvo.head:0,rot:mvo&&mvo.rot?mvo.rot:0,wx:mvo?(mvo.wx||0):0,wy:mvo?(mvo.wy||0):0,X:X+mvX,Y:Y+mvY,sc:sc,s:V.s,arms:[0.15+(mvo&&mvo.armL||0),-0.15+(mvo&&mvo.armR||0),mvo&&mvo.legL||0,mvo&&mvo.legR||0],ga:xcl?xa:shr?nA:sw?sw.a:ang,flipX:Math.cos(ang)<0?-1:1,mir:[3,6,7].indexOf(f)>=0};   /* the Animation lab's pull boxes read where the body is */
       drawAvatar(mvX+X+Math.cos(o.a||0)*slam*V.s*0.4,mvY+Y-11*sc-(dz?Math.abs(Math.sin(now/110))*sc*3:0)+(sliding?4*sc:0)-(bnc||0),tc,isMe?"":p.v.name,sc,false,false,dz?null:mv,0,p.v.seed||0,isMe,arms,9999,lk,null);
@@ -11488,7 +11491,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.292",SERVER_VERSION="";
+var PAGE_VERSION="1.82.293",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -12834,8 +12837,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.292"></script>
-<script src="keyquest.js?v=1.82.292"></script>
+<script src="lab.js?v=1.82.293"></script>
+<script src="keyquest.js?v=1.82.293"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>
