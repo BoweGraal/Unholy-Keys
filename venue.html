@@ -28,16 +28,16 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.254"></script>
-<script src="tune.js?v=1.82.254"></script>
-<script src="gfx.js?v=1.82.254"></script>
-<script src="art.js?v=1.82.254"></script>
-<script src="chart2.js?v=1.82.254"></script>
-<script src="qr.js?v=1.82.254"></script>
-<script src="voice.js?v=1.82.254"></script>
-<script src="instruments.js?v=1.82.254"></script>
-<script src="kart.js?v=1.82.254"></script>
-<script src="explain.js?v=1.82.254"></script>
+<script src="px8.js?v=1.82.255"></script>
+<script src="tune.js?v=1.82.255"></script>
+<script src="gfx.js?v=1.82.255"></script>
+<script src="art.js?v=1.82.255"></script>
+<script src="chart2.js?v=1.82.255"></script>
+<script src="qr.js?v=1.82.255"></script>
+<script src="voice.js?v=1.82.255"></script>
+<script src="instruments.js?v=1.82.255"></script>
+<script src="kart.js?v=1.82.255"></script>
+<script src="explain.js?v=1.82.255"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -7626,9 +7626,10 @@ var SKI=(function(){
     /* phones: a smaller swoop in the middle (less to drag across), so the thumb travels less and the line can be fatter */
     var bw=TOUCHY?Math.min(W*0.5,H*0.95):W*0.8,bh=TOUCHY?H*0.46:H*0.62,cx2=W/2,cy2=H*0.5;
     return pts.map(function(p){return[cx2+(p[0]-(x0+x1)/2)/(x1-x0)*bw,cy2+(p[1]-(y0+y1)/2)/(y1-y0)*bh];});}
-  function djStart(st){var path=djPath(st);dj={st:st,path:path,idx:0,drag:false,samp:[],t0:performance.now(),tol:DJ[st].tol*Math.min(W,H)*(TOUCHY?1.9:1)};
+  var djPid=null;
+  function djStart(st){pointer=null;ta=a;var path=djPath(st);dj={st:st,path:path,idx:0,drag:false,samp:[],t0:performance.now(),tol:DJ[st].tol*Math.min(W,H)*(TOUCHY?1.9:1)};
     if(st===1)banner("🖐 DANCE JUMP! DRAG & FLICK","#FF5FD2");else{var bb=$("skiBanner");if(bb)bb.classList.remove("pop");}}   /* after the first, just the swoop: no banners or labels */
-  function djEnd(ok,txt,col){if(!dj)return;if(!ok){djLevel=1;air=Math.min(air,0.5);}djLast={st:dj.st,path:dj.path,idx:dj.idx,ok:ok,txt:txt,col:col,t:performance.now()};dj=null;}
+  function djEnd(ok,txt,col){if(!dj)return;pointer=null;ta=a;   /* hold the line you had: the swoop's finger isn't steering */if(!ok){djLevel=1;air=Math.min(air,0.5);}djLast={st:dj.st,path:dj.path,idx:dj.idx,ok:ok,txt:txt,col:col,t:performance.now()};dj=null;}
   function djDown(px,py){if(!dj)return false;var h=dj.path[0];if(Math.hypot(px-h[0],py-h[1])<Math.max(TOUCHY?64:44,dj.tol*1.6)){dj.drag=true;dj.samp=[[px,py,performance.now()]];}return true;}   /* while a swoop's up, touches are for it (not steering) */
   function djMove(px,py){if(!dj||!dj.drag)return;var now=performance.now();dj.samp.push([px,py,now]);while(dj.samp.length>2&&now-dj.samp[0][2]>90)dj.samp.shift();
     var best=-1,bd=1e9;for(var i=dj.idx;i<Math.min(dj.path.length,dj.idx+(TOUCHY?30:18));i++){var d=Math.hypot(px-dj.path[i][0],py-dj.path[i][1]);if(d<bd){bd=d;best=i;}}
@@ -7745,7 +7746,7 @@ var SKI=(function(){
     x=Math.max(-halfW(y)-260,Math.min(halfW(y)+260,x));
     /* air: a hop, or off a ramp; tricks in the air; land mid-trick and you crash */
     if(air>0){air-=dt*(dj?SLOWMO:1);djTick(dt);if(trick&&(now-trick.t0)/1000>=TRK[trick.k].dur){var tk=trick.k,vm=trickMul(tk);addPts(TRK[tk].pts*(1+airMax)*(!course&&SK.zoneAt(y).k==="jump"?1.5:1)*vm,TRK[tk].name+(vm<0.99?" \u00D7"+vm.toFixed(2):""),TRK[tk].col);trickUsed(tk);combo++;trick=null;airTricks.push(tk);}
-      if(air<=0){air=0;if(dj)djEnd(false,"LANDED","#aaa");var bigAir=airMax>0.6&&!hopAir,fr0=Math.abs(SK.frameOf(a));if(bigAir&&fr0>=3){trick=null;crash("SIDEWAYS LANDING!");}else if(trick&&(now-trick.t0)/1000<TRK[trick.k].dur*0.6)crash("WIPEOUT!");else if(trick){if(bigAir&&fr0<=1)addPts(50,"CLEAN LANDING","#9cff4a");trick=null;}   /* the landing: skis pointed down the hill (or close) lands clean; sideways wipes you out */
+      if(air<=0){air=0;if(dj)djEnd(false,"LANDED","#aaa");var bigAir=airMax>0.6&&!hopAir,fr0=Math.abs(SK.frameOf(a)),early=trick&&(now-trick.t0)/1000<TRK[trick.k].dur*0.6;if(bigAir&&fr0<=1&&!early)addPts(50,"CLEAN LANDING","#9cff4a");if(bigAir&&fr0>=3){trick=null;crash("SIDEWAYS LANDING!");}else if(early)crash("WIPEOUT!");else if(trick)trick=null;   /* the landing: skis pointed down the hill (or close) lands clean; sideways wipes you out */
         else{var dk=airTricks.filter(function(k,i){return airTricks.indexOf(k)===i;}).length;   /* two (or three) different tricks in one jump, landed: a bonus */
           if(dk>=2){addPts(200*(dk-1),dk>2?"TRIPLE COMBO":"TRICK COMBO","#FF5FD2");banner(dk>2?"TRIPLE COMBO!":"TRICK COMBO!","#FF5FD2");}
           if(swoop()){}
@@ -7875,10 +7876,10 @@ var SKI=(function(){
   }
   /* pointer: hover with a mouse, or touch and drag anywhere on the slope */
   function wire2(){var c=$("skiCv");if(c)c.style.touchAction="none";if(!c||c._w)return;c._w=1;
-    c.addEventListener("pointermove",function(e){if(!on)return;if(dj){djMove(e.clientX,e.clientY);return;}if(e.pointerType==="mouse"||e.buttons)pointer=[e.clientX,e.clientY];});
-    ["pointerup","pointercancel"].forEach(function(n){c.addEventListener(n,function(e){if(on&&dj)djUp();});});
+    c.addEventListener("pointermove",function(e){if(!on)return;if(dj){djMove(e.clientX,e.clientY);return;}if(e.pointerId===djPid)return;if(e.pointerType==="mouse"||e.buttons)pointer=[e.clientX,e.clientY];});   /* the finger that traced the swoop doesn't steer: lift it and touch again to steer */
+    ["pointerup","pointercancel"].forEach(function(n){c.addEventListener(n,function(e){if(e.pointerId===djPid)djPid=null;if(on&&dj)djUp();});});
     c.addEventListener("contextmenu",function(e){if(on)e.preventDefault();});hiTrick();
-    c.addEventListener("pointerdown",function(e){if(!on)return;if(dj&&djDown(e.clientX,e.clientY)){try{c.setPointerCapture(e.pointerId);}catch(x3){}return;}pointer=[e.clientX,e.clientY];if(e.pointerType==="mouse"){if(e.button===0&&air<=0)jump();return;}try{c.setPointerCapture(e.pointerId);}catch(x2){}});   /* on a computer: point to steer, click to hop */
+    c.addEventListener("pointerdown",function(e){if(!on)return;if(dj&&djDown(e.clientX,e.clientY)){djPid=e.pointerId;try{c.setPointerCapture(e.pointerId);}catch(x3){}return;}pointer=[e.clientX,e.clientY];if(e.pointerType==="mouse"){if(e.button===0&&air<=0)jump();return;}try{c.setPointerCapture(e.pointerId);}catch(x2){}});   /* on a computer: point to steer, click to hop */
     c.addEventListener("contextmenu",function(e){e.preventDefault();});}
   /* on a computer: left click hops, and in the air does the highlighted trick; right click picks the next trick */
   var tsel=1;
@@ -7886,7 +7887,7 @@ var SKI=(function(){
   window.ukSki=function(){return{pops:pops.map(function(q){return q.txt;}),others:Object.keys(others).map(function(id){return[viewers[id]?viewers[id].name:id,Math.round(others[id].x),Math.round(others[id].y)];}),on:on,x:Math.round(x),y:Math.round(y),a:+a.toFixed(2),v:Math.round(v),air:+air.toFixed(2),crashed:performance.now()<crashUntil,score:score,combo:combo,trick:trick?TRK[trick.k].name:null};};
   window.ukSkiAuto=function(o){window.__skAuto=!!o;};
   window.ukSkiToRamp=function(back){var r=null;objsNear(y,y+3000).forEach(function(o){if(o.k==="ramp"&&!r&&o.y>y+40)r=o;});if(!r)return null;x=camX=r.x;y=r.y-(back===undefined?80:back);v=200;a=ta=0;sweep=null;return{x:Math.round(r.x),y:Math.round(r.y)};};   /* testing: put the skier above the next ramp */
-  window.ukSkiJump=function(){jump();};
+  window.ukSkiJump=function(){jump();};window.ukSkiObjs=function(y0,y1){return objsNear(y0,y1).map(function(o){return[o.k,Math.round(o.x),Math.round(o.y)];});};   /* tests */
   window.ukSkiDJ=function(o){if(o&&o.level)djLevel=o.level;if(o&&o.start)djStart(o.start);if(o&&o.flick!==undefined&&dj){dj.idx=dj.path.length-1;djFlick(o.flick);}if(o&&o.air!==undefined){air=airMax=o.air;hopAir=false;}return{dj:dj?{st:dj.st,idx:dj.idx,n:dj.path.length,drag:dj.drag,path:dj.path.filter(function(p,i){return i%2===0||i===dj.path.length-1;}).map(function(p){return[Math.round(p[0]),Math.round(p[1])];}),tol:Math.round(dj.tol)}:null,last:djLast?{st:djLast.st,ok:djLast.ok,txt:djLast.txt}:null,level:djLevel,air:+air.toFixed(2),score:score};};
   return{start:start,stop:stop,tick:function(){wire2();if(window.__skAuto&&on){var V2=view(),ly=y+60,lx=lineX(ly,seed);pointer=[V2.sx(lx),V2.sy(ly)];if(air>0.3&&!trick)doTrick(1+Math.floor(Math.random()*3));}tick();},draw:draw,key:key,jump:jump,trick:doTrick,wire:wire,skiRound:skiRound,get on(){return on;}};
 })();
@@ -10897,7 +10898,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.254",SERVER_VERSION="";
+var PAGE_VERSION="1.82.255",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -12241,8 +12242,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.254"></script>
-<script src="keyquest.js?v=1.82.254"></script>
+<script src="lab.js?v=1.82.255"></script>
+<script src="keyquest.js?v=1.82.255"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>

@@ -1688,6 +1688,19 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.255: Ski jump fix: no hook after the flick, clear landings
+
+- **Fixed:** right after the swoop's flick, the skier hooked hard left and wiped out.
+  - Cause: the finger that traced the swoop was still on the screen and started steering toward the end of the swoop.
+  - Now the finger that traced the swoop doesn't steer. Lift it and touch again, or use the stick or keys.
+  - The skis hold their line through the trick unless you steer.
+- **CLEAN LANDING +50 now actually scores.** Before, it only counted if the trick was still playing at touchdown, and it never was.
+- **Every ramp has a clear landing corridor:** trees and rocks in line with a ramp, up to about 420 past it, are moved out to the side. The shorter jump was landing right in front of trees on the house mountain.
+- **Tested in a phone-sized browser** with a real drag along the swoop, a flick, and the finger left down afterwards:
+  - 5 of 5 jumps landed pointing downhill and rode on with no crash. Before the fix, the old version reproduced your crash: the skis swung fully sideways and wiped out.
+  - A small steer during the trick landed clean (+70).
+  - Leaving the swoop alone: "TOO SLOW" at 3.1 s, then a safe landing.
+
 ## v1.82.254: Ski jumps: slow-mo swoop, short trick, steer the landing
 
 - Off a ramp, when the swoop comes up, the game drops into **slow motion**: you barely travel while it's up. A bar with a timer ("SLOW-MO · 2.4s") gives you **3 seconds** to trace it and flick.
