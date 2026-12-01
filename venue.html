@@ -28,16 +28,16 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.294"></script>
-<script src="tune.js?v=1.82.294"></script>
-<script src="gfx.js?v=1.82.294"></script>
-<script src="art.js?v=1.82.294"></script>
-<script src="chart2.js?v=1.82.294"></script>
-<script src="qr.js?v=1.82.294"></script>
-<script src="voice.js?v=1.82.294"></script>
-<script src="instruments.js?v=1.82.294"></script>
-<script src="kart.js?v=1.82.294"></script>
-<script src="explain.js?v=1.82.294"></script>
+<script src="px8.js?v=1.82.295"></script>
+<script src="tune.js?v=1.82.295"></script>
+<script src="gfx.js?v=1.82.295"></script>
+<script src="art.js?v=1.82.295"></script>
+<script src="chart2.js?v=1.82.295"></script>
+<script src="qr.js?v=1.82.295"></script>
+<script src="voice.js?v=1.82.295"></script>
+<script src="instruments.js?v=1.82.295"></script>
+<script src="kart.js?v=1.82.295"></script>
+<script src="explain.js?v=1.82.295"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8379,7 +8379,7 @@ var PUSHG=(function(){
     else if(e.k==="vanish"){fx.push({k:"dust",x:e.x,y:e.y,t:now});if(e.id===myId)banner("VANISHED · NEXT HIT DOUBLE","#B98CFF");}
     else if(e.k==="scratch"){fx.push({k:"ring",x:e.x0,y:e.y0,r:1,t:now,col:"#ff6fae"});if(e.id===myId)banner("REWIND!","#ff6fae");}
     else if(e.k==="build"){if(e.id===myId)banner("THE BUILD...","#ff6fae");}
-    else if(e.k==="bdrop"){fx.push({k:"quake",x:e.x,y:e.y,r:e.r,t:now});fx.push({k:"party",x:e.x,y:e.y,r:e.r,t:now});if(Math.hypot(e.x-me.x,e.y-me.y)<e.r*2)shakeAt=now;if(e.id===myId)banner("DROP!","#ff6fae");}
+    else if(e.k==="bdrop"){fx.push({k:"quake",x:e.x,y:e.y,r:e.r,t:now});[1,0.7,0.45,0.25].forEach(function(rk,ri){fx.push({k:"ring",x:e.x,y:e.y,r:e.r*rk,t:now+ri*90,col:"#ff6fae"});});   /* rings closing in: it pulls */fx.push({k:"party",x:e.x,y:e.y,r:e.r,t:now});if(Math.hypot(e.x-me.x,e.y-me.y)<e.r*2)shakeAt=now;if(e.id===myId)banner("DROP!","#ff6fae");}
     else if(e.k==="dsolo"){if(e.id===myId)banner("DRUM SOLO!","#F5C518");}
     else if(e.k==="dbeat"){var dq=st.pos[e.id];if(dq)fx.push({k:"ring",x:dq[0],y:dq[1],r:0.9,t:now,col:"#F5C518"});}
     else if(e.k==="waltz"){for(var wu=0;wu<=1;wu+=0.2)fx.push({k:"spark",x:e.x0+(e.x-e.x0)*wu,y:e.y0+(e.y-e.y0)*wu,t:now+wu*120,col:"#B98CFF"});fx.push({k:"num",x:e.x,y:e.y-0.6,txt:"LAST WALTZ",col:"#B98CFF",t:now,big:1});}
@@ -11498,7 +11498,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.294",SERVER_VERSION="";
+var PAGE_VERSION="1.82.295",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -12844,8 +12844,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.294"></script>
-<script src="keyquest.js?v=1.82.294"></script>
+<script src="lab.js?v=1.82.295"></script>
+<script src="keyquest.js?v=1.82.295"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>

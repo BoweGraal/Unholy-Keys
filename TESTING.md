@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.295 — Push the amp: Roadie and DJ are support; Bass drop pulls in (server change)
+- Roadie and DJ move to SUPPORT in the picker (Tank is now just the Bassist). Bots fill roles the same way: the support slot can now be any of Bard, Singer, Conductor, Roadie or DJ.
+- DJ's Bass drop now sucks everyone near you in toward you (closer ones pulled less, so they land around you) instead of throwing them away. Rings close in when it drops.
+- Check: picker shows Bassist under Tank, Roadie and DJ under Support; as the DJ, ult in a crowd and they get pulled in.
+
 ## v1.82.294 — Push the amp on PC: right click is alt fire (server change)
 - Right click is now the alt fire where a class has one (hold to keep going); the ultimate is only on R.
   - Bard: left click = red attack notes, right click = green healing notes (no need to switch with Q on PC).
