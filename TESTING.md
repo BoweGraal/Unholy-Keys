@@ -1688,6 +1688,27 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.261: New game: Push the amp (payload)
+
+Needs the server redeployed on Render.
+
+1. Practice: Dance → Team → Push the amp, any song, a few practice dancers.
+   - [ ] PICK YOUR FIGHTER opens with your team (ATTACK or DEFEND), the Rock tank card and two "coming soon" cards, and the four moves.
+   - [ ] READY closes it; it also closes by itself on GO.
+2. Play on a phone (the stick moves; buttons on the right).
+   - [ ] MAUL: tapping in a rhythm runs the 3-hit combo (the button says "combo 2 / 3"); the 3rd is bigger and knocks back. On the beat the numbers are gold (CRIT).
+   - [ ] WALL: hold to raise the stone shield (you slow down, hits from the front do much less); let go after half a second for the SLAM lunge.
+   - [ ] ROCK: a boulder rolls the way you face and knocks over the first enemy.
+   - [ ] SUPER fills from damage dealt; at READY it slams the ground (ring of rocks, nearby enemies stunned with stars).
+3. The amp.
+   - [ ] The cart only moves while an attacker is next to it and no defender; "CONTESTED" when both are; it rolls back after a few seconds alone, never past a checkpoint.
+   - [ ] The bar at the top fills red; checkpoints flash a banner. The performer stands on top of the amp.
+   - [ ] Reaching the end: "THE AMP MADE IT! ATTACK WINS". Song over first: "HELD! DEFEND WINS".
+4. KOs: at 0 health you fade out with a countdown and come back at your team's room 4 s later.
+5. PC: WASD moves, the mouse aims, left click MAUL, hold E (or Shift) WALL, Q boulder, right click SUPER.
+6. Live show (after the redeploy): host → Team → Push the amp with bots on.
+   - [ ] Teams come out random; bots fight and push; scores land in the results.
+
 ## v1.82.260: Phone instrument: pitch slider on top, arrow keys low
 
 1. On a phone held sideways, open the instrument.
