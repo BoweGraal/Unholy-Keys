@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.256: Top colour window shows the face
+
+- Character → Top colour (the paint button): the zoomed preview now shows the face with the whole top and waist, so you see the colour on the character. Before, it cut off at the mouth.
+- The other colour windows are unchanged.
+
 ## v1.82.255: Ski jump fix: no hook after the flick, clear landings
 
 - **Fixed:** right after the swoop's flick, the skier hooked hard left and wiped out.
