@@ -28,16 +28,16 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.271"></script>
-<script src="tune.js?v=1.82.271"></script>
-<script src="gfx.js?v=1.82.271"></script>
-<script src="art.js?v=1.82.271"></script>
-<script src="chart2.js?v=1.82.271"></script>
-<script src="qr.js?v=1.82.271"></script>
-<script src="voice.js?v=1.82.271"></script>
-<script src="instruments.js?v=1.82.271"></script>
-<script src="kart.js?v=1.82.271"></script>
-<script src="explain.js?v=1.82.271"></script>
+<script src="px8.js?v=1.82.272"></script>
+<script src="tune.js?v=1.82.272"></script>
+<script src="gfx.js?v=1.82.272"></script>
+<script src="art.js?v=1.82.272"></script>
+<script src="chart2.js?v=1.82.272"></script>
+<script src="qr.js?v=1.82.272"></script>
+<script src="voice.js?v=1.82.272"></script>
+<script src="instruments.js?v=1.82.272"></script>
+<script src="kart.js?v=1.82.272"></script>
+<script src="explain.js?v=1.82.272"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8336,6 +8336,21 @@ var PUSHG=(function(){
       if(k<1.9)return{a:a1+sp,len:24,glow:false,tail:0,dir:1,spin:false,bass:true,col:col,cv:1,cr:k<1.6?{a1:a1,a2:a1+sp,al:1-(k-1)/0.6,fl:0.62,rf:1}:null};}
     if(st.guard[id])return{a:Math.PI/2+back*0.5,len:22,glow:false,tail:0,dir:1,spin:false,bass:true,col:col,rest:true};
     return{a:rest,len:22,glow:false,tail:0,dir:1,spin:false,bass:true,col:col,rest:true};}
+  /* health bars: big, coloured by how hurt (green / yellow / red), light frame for teammates, with a white chunk for damage just taken */
+  var hpLag={};
+  function hpCol(fr){return fr>0.6?"#4CE07A":fr>0.3?"#F5C518":"#FF4A4A";}
+  function drawHpBar(g,br,V,now,ally){var fr=Math.max(0,Math.min(1,br.hp/br.mx)),lag=hpLag[br.id];if(lag===undefined||lag<fr)lag=fr;else lag=Math.max(fr,lag-0.012);hpLag[br.id]=lag;
+    var hw=Math.round(V.s*1.4),hh=Math.max(8,Math.round(V.s/3.6)),hx=Math.round(br.X-hw/2),hy=Math.round(br.Y-V.s*2.05),fw=Math.max(2,Math.round(hh/3)),healer=ally&&isBard()&&!br.isMe;
+    var low=fr<0.35,flash=low&&Math.floor(now/180)%2;
+    g.fillStyle="#000";g.fillRect(hx-fw-1,hy-fw-1,hw+fw*2+2,hh+fw*2+2);
+    g.fillStyle=flash?"#FF4A4A":ally?"#e8e4ff":"#6a6080";g.fillRect(hx-fw,hy-fw,hw+fw*2,hh+fw*2);   /* light frame on your side, dim on theirs (the ring at their feet shows the team) */
+    g.fillStyle="#120e1e";g.fillRect(hx,hy,hw,hh);
+    if(lag>fr){g.fillStyle="#fff";g.fillRect(hx+Math.round(hw*fr),hy,Math.round(hw*(lag-fr)),hh);}
+    g.fillStyle=hpCol(fr);g.fillRect(hx,hy,Math.max(fr>0?fw:0,Math.round(hw*fr)),hh);   /* low: the frame flashes red, the fill stays readable */
+    g.fillStyle="rgba(255,255,255,0.35)";g.fillRect(hx,hy,Math.round(hw*fr),Math.max(1,Math.round(hh/4)));   /* a shine line along the top */
+    g.fillStyle="#000";for(var tk=100;tk<br.mx;tk+=100){var tx=hx+Math.round(hw*tk/br.mx);g.fillRect(tx,hy,Math.max(1,Math.round(fw/2)),hh);}   /* a notch every 100 health */
+    if(healer&&fr<1){var cz=Math.max(2,Math.round(hh/3)),cx=hx-fw-cz*4,cy=hy+Math.round(hh/2),pc=low?(flash?"#fff":"#4CE07A"):"#4CE07A";   /* the healer sees a green cross on anyone who needs it */
+      g.fillStyle="#000";g.fillRect(cx-cz*2-1,cy-cz/2-1-cz/2,cz*4+2,cz*2+2);g.fillRect(cx-cz/2-1-cz/2,cy-cz*2-1,cz*2+2,cz*4+2);g.fillStyle=pc;g.fillRect(cx-cz*2,cy-cz/2-cz/2,cz*4,cz*2);g.fillRect(cx-cz/2-cz/2,cy-cz*2,cz*2,cz*4);}}
   function draw(){var show=pushRound()&&on,c=$("pushCv");if(!c)return;c.classList.toggle("on",show);if(!show)return;
     var dpr=Math.min(2,window.devicePixelRatio||1),Wc=c.clientWidth,Hc=c.clientHeight;if(c.width!==Math.round(Wc*dpr)||c.height!==Math.round(Hc*dpr)){c.width=Math.round(Wc*dpr);c.height=Math.round(Hc*dpr);}
     g.setTransform(dpr,0,0,dpr,0,0);g.imageSmoothingEnabled=false;g.fillStyle="#0c0816";g.fillRect(0,0,Wc,Hc);
@@ -8348,7 +8363,7 @@ var PUSHG=(function(){
       var x=id===myId?me.x:vv.x*I.w,y=id===myId?me.y:vv.y*I.h,o=anim[id]||(anim[id]={});if(id!==myId){if(o.px!==undefined){var mx=x-o.px,my=y-o.py;if(Math.hypot(mx,my)>0.03)o.mv=Math.atan2(my,mx);o.sp=Math.hypot(mx,my);}o.px=x;o.py=y;}
       list.push({id:id,v:vv,x:x,y:y});});
     list.push({cart:1,y:cp[1]+0.3});list.sort(function(a,b){return a.y-b.y;});
-    var sc=Math.max(1,Math.round(V.s/16)),saved=ctx,sDir=AVDIR;ctx=g;
+    var sc=Math.max(1,Math.round(V.s/16)),saved=ctx,sDir=AVDIR,bars=[];ctx=g;
     try{list.forEach(function(p){if(p.cart){P.drawCart(g,V.X(cp[0]),V.Y(cp[1]),V.s,cp[2],now,st.cart.s,bk);
         if(perfHere()&&!window.__pushNoPerf){var psv=PERF_S;PERF_S=Math.max(1,Math.round(V.s/22));try{drawPerformer(V.X(cp[0])+V.s*0.15,V.Y(cp[1])-V.s*1.75);}finally{PERF_S=psv;}}return;}   /* the performer rides on top of the amp */
       var id=p.id,X=V.X(p.x),Y=V.Y(p.y),t=st.teams[id],tc=t===undefined?"#888":P.TEAM[t],isMe=id===myId,alive=P.alive(st,id,dn);
@@ -8385,7 +8400,7 @@ var PUSHG=(function(){
       if(stun){for(var si=0;si<3;si++){var sa=now/200+si*2.1;g.fillStyle="#F5C518";g.fillRect(Math.round(X+Math.cos(sa)*V.s*0.4)-sc,Math.round(Y-V.s*1.55+Math.sin(sa)*V.s*0.12),sc*2,sc*2);}}
       if(alive&&st.hp[id]<P.maxHp(st,id)&&P.inHome&&P.inHome(I,st,id,p.x,p.y)){for(var hz=0;hz<3;hz++){var hph=((now/600)+hz/3)%1;g.globalAlpha=1-hph;g.fillStyle="#4CC38A";var hzz=Math.max(2,sc),hzx=Math.round(X+(hz-1)*V.s*0.35),hzy=Math.round(Y-V.s*(0.4+hph*1.1));g.fillRect(hzx-hzz,hzy-hzz*3,hzz*2,hzz*6);g.fillRect(hzx-hzz*3,hzy-hzz,hzz*6,hzz*2);}g.globalAlpha=alive?1:0.35;}   /* healing up in your team's room */
       /* health over the head */
-      if(alive){var hw=Math.round(V.s*0.9),hh=Math.max(3,Math.round(V.s/9)),hx=Math.round(X-hw/2),hy=Math.round(Y-V.s*1.78),fr=Math.max(0,(st.hp[id]||0)/P.maxHp(st,id));g.fillStyle="#000";g.fillRect(hx-1,hy-1,hw+2,hh+2);g.fillStyle="#2a2440";g.fillRect(hx,hy,hw,hh);g.fillStyle=isMe?"#4CC38A":tc;g.fillRect(hx,hy,Math.round(hw*fr),hh);}
+      if(alive)bars.push({id:id,X:X,Y:Y,t:t,isMe:isMe,hp:st.hp[id]||0,mx:P.maxHp(st,id)});   /* drawn last, on top of everything */
       else ART.pixText(g,Math.max(0,Math.ceil(((st.dead[id]||dn)-dn)/1000))+"",X,Y-V.s*1.2,Math.max(2,Math.round(V.s/12)),"#fff","center","#000");});}
     finally{ctx=saved;AVDIR=sDir;AVSWORD=null;AVSHIELD=false;AVCAB=false;}
     /* boulders (rolling on between server updates), hits, dust, rings */
@@ -8405,7 +8420,13 @@ var PUSHG=(function(){
         for(var cf=0;cf<24;cf++){var ca5=cf*0.26+a*2,cr5=e.r*V.s*(0.2+0.8*((cf*37%10)/10))*Math.min(1,a*2.5);g.fillStyle=PC[cf%5];var z5=Math.max(2,Math.round(V.s/9));g.fillRect(Math.round(V.X(e.x)+Math.cos(ca5)*cr5),Math.round(V.Y(e.y)+Math.sin(ca5)*cr5*0.7+a*V.s*0.8),z5,z5);}g.globalAlpha=1;}
       else if(e.k==="flash"){g.strokeStyle="rgba(232,80,91,"+(0.6*(1-a)).toFixed(3)+")";g.lineWidth=10;g.strokeRect(5,TOP+5,Wc-10,Hc-TOP-BOT-10);}
       return true;});
+    bars.forEach(function(br){drawHpBar(g,br,V,now,br.t===team);});
     g.restore();
+    /* healer: hurt teammates off screen get a marker at the edge */
+    if(isBard()&&!dead)bars.forEach(function(br){if(br.isMe||br.t!==team||br.hp>=br.mx*0.7)return;var bx=br.X,by=br.Y-V.s;if(bx>=8&&bx<=Wc-8&&by>=TOP+8&&by<=Hc-BOT-8)return;
+      var cx=Wc/2,cy=TOP+(Hc-TOP-BOT)/2,dx=bx-cx,dy=by-cy,k=Math.min((Wc/2-30)/Math.abs(dx||1e-6),((Hc-TOP-BOT)/2-30)/Math.abs(dy||1e-6)),mx=Math.round(cx+dx*k),my=Math.round(cy+dy*k),fr=br.hp/br.mx,col=hpCol(fr),pl=fr<0.35&&Math.floor(now/200)%2;
+      g.fillStyle="#000";g.fillRect(mx-15,my-15,30,30);g.fillStyle=pl?"#fff":col;g.fillRect(mx-13,my-13,26,26);g.fillStyle="#000";g.fillRect(mx-3,my-9,6,18);g.fillRect(mx-9,my-3,18,6);
+      var a=Math.atan2(dy,dx);g.fillStyle=col;for(var ai=0;ai<5;ai++){var ar=17+ai*2,aw=Math.max(0,4-ai);for(var aw2=-aw;aw2<=aw;aw2++)g.fillRect(Math.round((mx+Math.cos(a)*ar-Math.sin(a)*aw2*2)/2)*2,Math.round((my+Math.sin(a)*ar+Math.cos(a)*aw2*2)/2)*2,2,2);}});
     /* the amp off screen: a marker at the edge pointing at it */
     var ax=V.X(cp[0]),ay=V.Y(cp[1]);if(ax<10||ax>Wc-10||ay<TOP+10||ay>Hc-BOT-10){var cx=Wc/2,cy=TOP+(Hc-TOP-BOT)/2,dx=ax-cx,dy=ay-cy,k=Math.min((Wc/2-24)/Math.abs(dx||1e-6),((Hc-TOP-BOT)/2-24)/Math.abs(dy||1e-6)),mx=cx+dx*k,my=cy+dy*k,a=Math.atan2(dy,dx);
       g.fillStyle="#000";ART.PX.disc(g,mx,my,16,2);g.fillStyle="#F5C518";ART.PX.disc(g,mx,my,13,2);g.fillStyle="#fff";for(var ma=0;ma<7;ma++){var mr=14+ma*1.4,mw=Math.max(1,5-ma*0.7);for(var mw2=-mw;mw2<=mw;mw2+=1)g.fillRect(Math.round((mx+Math.cos(a)*mr-Math.sin(a)*mw2*2)/2)*2,Math.round((my+Math.sin(a)*mr+Math.cos(a)*mw2*2)/2)*2,2,2);}ART.pixText(g,"AMP",mx,my+1,1,"#000","center",null);}
@@ -11208,7 +11229,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.271",SERVER_VERSION="";
+var PAGE_VERSION="1.82.272",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -12552,8 +12573,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.271"></script>
-<script src="keyquest.js?v=1.82.271"></script>
+<script src="lab.js?v=1.82.272"></script>
+<script src="keyquest.js?v=1.82.272"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>

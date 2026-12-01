@@ -1688,6 +1688,14 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.272 — Push the amp: health bars you can actually read
+- Bars over heads are bigger and drawn on top of everything, so swings, notes and beams no longer hide them.
+- The fill is coloured by health: green (over 60%), yellow (30–60%), red (under 30%). Under 35% the frame flashes red.
+- A white chunk shows damage just taken, then shrinks away. A notch marks every 100 health.
+- Teammates get a light frame, enemies a dim one.
+- As the Bard: hurt teammates get a green + next to their bar, and a hurt teammate off screen (under 70%) gets a green + marker at the screen edge pointing at them.
+- Check: play the Bard with bots, let teammates take hits, and see you can tell who needs healing at a glance.
+
 ## v1.82.271 — 8-bit sweep part 3: the editor pages
 - Note editor, Flag arena designer, Ski designer, Track builder and Graphics lab now load the same pixel layer as the game (pixel font, square corners, blocky lines and circles), so what you design looks like what plays.
 - Check: open each tool from the host page; drawing, dragging and saving still work.
