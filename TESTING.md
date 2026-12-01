@@ -1688,6 +1688,14 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.288 — Animation lab: frame timeline + pull boxes
+- A frame timeline along the bottom of the Animation lab: drag (or click) anywhere on it to scrub the move; tick marks every 0.1, yellow markers on saved frames, pink playhead.
+- Pull boxes on the fighter: drag them to pose the moment.
+  - Blue boxes: hands (arm angles). Green: feet (legs). Yellow: body (drag to move up/down and forward/back). Pink: the weapon/gear (turns it, including the Bassist's hammer).
+  - The sliders follow as you drag; Save frame stores it.
+- The game crosshair, swing arc and skill preview no longer show in the lab.
+- Check: open anim.html, scrub with the bottom timeline, drag the pink box to swing the hammer further, Save frame.
+
 ## v1.82.287 — Animation lab (its own page, the real game renderer)
 - New **Animation lab**: anim.html (also in the host menu under Creator tools, and a link at the top of the Graphics lab). Game moves moved out of the Graphics lab into it.
 - It runs the actual game drawing, so you see each move exactly as in a match: the Bassist's hammer swing (pick combo Hit 1 / 2 / 3), the cab charge, guitars, harp, every class's gear.
