@@ -1688,6 +1688,16 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.294 — Push the amp on PC: right click is alt fire (server change)
+- Right click is now the alt fire where a class has one (hold to keep going); the ultimate is only on R.
+  - Bard: left click = red attack notes, right click = green healing notes (no need to switch with Q on PC).
+  - Conductor: left click = zap enemies only, right click = heal teammates only.
+  - Shredder: right click held = the feedback beam, aimed at the mouse (E still works too).
+  - Everyone else: right click does nothing.
+- The hint line under the game names the right-click move for those classes.
+- Phones are unchanged.
+- Check: on a computer as the Bard, hold left (red notes) then hold right (green notes on a hurt teammate).
+
 ## v1.82.293 — Bassist: new rest pose, idle bob, new 3-hit combo
 - Rest / standard position: the bass is held low by the neck, trailing behind level with the floor (was propped up behind the shoulder).
 - Idle: every Push the amp fighter bobs slightly when standing still.
