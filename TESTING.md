@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.301 — Bassist: fast combos always land the 3rd hit (server change)
+- Fixed: attacking quickly dropped the 3rd swing. Hit 2 is a short swing, so the next click came before the referee's fixed attack cooldown was over and the slam was thrown away.
+- Each hit now has its own cooldown, shorter than its swing (260 / 180 / 320 ms), so mashing or holding attack runs 1 → 2 → 3 → 1 every time.
+- Check: mash attack as the Bassist, or hold left click: you get the overhead, the upswing and the slam in order.
+
 ## v1.82.300 — Bassist: hit 3 range fixed, boom right in front
 - Hit 3 now swings exactly your range: from straight up over his head (hands up holding it) down to level in front of him, at the floor.
 - The boom (shock ring, dust, shake) lands where the bass head comes down, just in front of him.
