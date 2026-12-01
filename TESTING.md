@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.304 — Roadie: longer wrench swing (server change)
+- Wrench reach 1.7 → 2.3 tiles and a wider arc; the swing animation sweeps wider and a grey arc shows its reach on each swing (gold on a CRIT). The PC swing-area indicator follows. Roadie bots swing from the new range.
+- Check: as the Roadie, swing at an enemy just over 2 tiles away.
+
 ## v1.82.303 — Roadie: aimed trap, visible speaker, wrench boost (server change)
 - TRAP is now a queued skill: tap it, hold the right stick and a line shows where it'll land (up to 4.5 tiles, stops at walls), let go to toss it there. On PC: press E, the coil lands where you click (up to 4.5 tiles).
 - The speaker turret no longer blends in: it's outlined in your team colour, has a team ring on the floor and a blinking light on top.
