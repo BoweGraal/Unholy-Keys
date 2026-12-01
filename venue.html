@@ -28,16 +28,16 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.272"></script>
-<script src="tune.js?v=1.82.272"></script>
-<script src="gfx.js?v=1.82.272"></script>
-<script src="art.js?v=1.82.272"></script>
-<script src="chart2.js?v=1.82.272"></script>
-<script src="qr.js?v=1.82.272"></script>
-<script src="voice.js?v=1.82.272"></script>
-<script src="instruments.js?v=1.82.272"></script>
-<script src="kart.js?v=1.82.272"></script>
-<script src="explain.js?v=1.82.272"></script>
+<script src="px8.js?v=1.82.273"></script>
+<script src="tune.js?v=1.82.273"></script>
+<script src="gfx.js?v=1.82.273"></script>
+<script src="art.js?v=1.82.273"></script>
+<script src="chart2.js?v=1.82.273"></script>
+<script src="qr.js?v=1.82.273"></script>
+<script src="voice.js?v=1.82.273"></script>
+<script src="instruments.js?v=1.82.273"></script>
+<script src="kart.js?v=1.82.273"></script>
+<script src="explain.js?v=1.82.273"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8311,7 +8311,7 @@ var PUSHG=(function(){
       var myS=Math.floor(st.score[myId]||0);if(myS>ptsSent){GAME.moshPts(myS-ptsSent);ptsSent=myS;}}   /* your damage, KOs and pushing time are your round score */
     try{btnHud(dn);}catch(e){}}
   /* practice: the practice dancers fight with the bots' brains */
-  function botTick(dt,now){Object.keys(viewers).forEach(function(id){if(id.indexOf("bot")!==0)return;var v=viewers[id],b=bots[id];P.teamOf(st,id);if(!st.cls[id])P.pick(st,id,["bass","bard","shred"][(+id.replace(/\D/g,"")||0)%3]);
+  function botTick(dt,now){Object.keys(viewers).forEach(function(id){if(id.indexOf("bot")!==0)return;var v=viewers[id],b=bots[id];P.teamOf(st,id);if(P.fill&&now-(st._fillAt||0)>500){st._fillAt=now;P.fill(st,Date.now(),function(k){return k.indexOf("bot")===0;});}
     if(!b){var sp=P.spawnOf(I,st,id);b=bots[id]={x:sp[0],y:sp[1],face:0,kb:[0,0]};}
     if(!P.alive(st,id,now)){v.dance=4;return;}
     var acts=[],mv=P.bot(st,I,id,b,now,acts,0.7),spd=P.speed(st,id,now);C.move(I,b,(mv[0]*spd*0.92+b.kb[0])*dt,(mv[1]*spd*0.92+b.kb[1])*dt);var dm=Math.pow(0.04,dt);b.kb=[b.kb[0]*dm,b.kb[1]*dm];
@@ -11229,7 +11229,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.272",SERVER_VERSION="";
+var PAGE_VERSION="1.82.273",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -12573,8 +12573,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.272"></script>
-<script src="keyquest.js?v=1.82.272"></script>
+<script src="lab.js?v=1.82.273"></script>
+<script src="keyquest.js?v=1.82.273"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>

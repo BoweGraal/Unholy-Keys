@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.273 — Push the amp: bots fill what the team needs (server change)
+- Bots no longer all end up as the Bassist. Each team gets a healer (Bard) and a tank (Bassist), 1 of each per 4 players, and the rest are Shredders. Your own pick counts.
+- If you switch class and leave a gap (say you go Bard), a bot on your team swaps to cover it the next time it's knocked out.
+- Works in practice (local bots) and on the server.
+- Check: start Push the amp with 8 bots, and each team should show a Bard, a Bassist and Shredders.
+
 ## v1.82.272 — Push the amp: health bars you can actually read
 - Bars over heads are bigger and drawn on top of everything, so swings, notes and beams no longer hide them.
 - The fill is coloured by health: green (over 60%), yellow (30–60%), red (under 30%). Under 35% the frame flashes red.
