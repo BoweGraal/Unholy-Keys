@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.283 — Host page: bottom bar buttons fixed
+- TV mode, My bot, Play the game and Cast to TV had no style of their own, so they showed as plain white browser buttons with the text spilling out. They now match Stage & FX (dark purple, pixel border); My bot glows green when on, Play the game / Cast to TV pink when active.
+- Bar buttons no longer wrap or clip their text.
+- The "Check for update" item at the bottom of the main menu was a white button too; it now matches the menu.
+- Check: host stage at full width, the bottom bar reads cleanly.
+
 ## v1.82.282 — Push the amp on PC: crosshair, melee area, exact aim
 - The mouse cursor over the arena is now a pixel crosshair (the system cursor hides). It dims when you point past your weapon's range (Bard, Drummer, DJ, Keytar), and takes the skill's colour while one is queued.
 - Melee classes (Bassist, Blade dancer, Roadie, Singer, and the Conductor's baton cone) also show their swing area in front of them, toward the cursor, as a dotted arc in the team colour.
