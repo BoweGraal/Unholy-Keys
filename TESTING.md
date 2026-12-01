@@ -1688,6 +1688,15 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.279 — Push the amp is now tug of war (server change)
+- The amp starts in the middle of the track. Teams are RED and BLUE (no more attack/defend).
+- It rolls toward BLUE's end while only RED is next to it, toward RED's end while only BLUE is, and stops when both (CONTESTED) or nobody are there. No roll-back, no checkpoints.
+- Push it all the way into the other team's end to win on the spot. When the song ends, whoever has it on the other team's side wins; dead centre is a draw.
+- Track: the rails light up from the middle to the amp in the leading team's colour. Checkered flags at each end in the colour of the team pushing toward it, a white flag in the middle.
+- HUD: "RED · PUSH IT →" / "BLUE · ← PUSH IT", a bar filled from the middle in the leading colour, and RED PUSHING / BLUE PUSHING / CONTESTED. A banner when the amp crosses the middle.
+- Bots on both teams go to their own side of the amp to push.
+- Check: start a round, the amp sits mid-track; stand by it alone and it rolls toward the other team's base.
+
 ## v1.82.278 — Push the amp: slimmer team-coloured health bars
 - Health bars are red for ATTACK and blue for DEFEND, about half as tall and a bit narrower, slightly see-through, sitting just above the head.
 - Damage just taken still shows as a white chunk; when someone is under 35% the thin frame blinks white.

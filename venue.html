@@ -28,16 +28,16 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.278"></script>
-<script src="tune.js?v=1.82.278"></script>
-<script src="gfx.js?v=1.82.278"></script>
-<script src="art.js?v=1.82.278"></script>
-<script src="chart2.js?v=1.82.278"></script>
-<script src="qr.js?v=1.82.278"></script>
-<script src="voice.js?v=1.82.278"></script>
-<script src="instruments.js?v=1.82.278"></script>
-<script src="kart.js?v=1.82.278"></script>
-<script src="explain.js?v=1.82.278"></script>
+<script src="px8.js?v=1.82.279"></script>
+<script src="tune.js?v=1.82.279"></script>
+<script src="gfx.js?v=1.82.279"></script>
+<script src="art.js?v=1.82.279"></script>
+<script src="chart2.js?v=1.82.279"></script>
+<script src="qr.js?v=1.82.279"></script>
+<script src="voice.js?v=1.82.279"></script>
+<script src="instruments.js?v=1.82.279"></script>
+<script src="kart.js?v=1.82.279"></script>
+<script src="explain.js?v=1.82.279"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -272,7 +272,7 @@ body.gaming-push #moveCtl{display:flex;bottom:calc(var(--chatH) + 14px)}
 #pushHud{position:absolute;left:50%;top:4px;transform:translateX(-50%);width:min(70vw,460px);font:700 13px/16px 'Silkscreen',ui-monospace,monospace;text-shadow:2px 2px 0 #000;color:#fff;text-align:center}
 #pushHud .pu-top{display:flex;justify-content:space-between}#pushHud .ck{color:#fff}
 #pushHud .pu-bar{position:relative;height:12px;margin-top:3px;background:#1a1430;box-shadow:0 0 0 2px #000,inset 0 0 0 2px #3a3058}#pushHud .pu-bar i{position:absolute;left:0;top:0;bottom:0;background:#E8505B}
-#pushHud .pu-bar em{position:absolute;top:-3px;bottom:-3px;width:3px;margin-left:-1px;background:#fff}#pushHud .pu-bar b{position:absolute;top:-5px;width:12px;height:20px;margin-left:-6px;background:#F5C518;box-shadow:0 0 0 2px #000}
+#pushHud .pu-bar u{position:absolute;left:-6px;top:-4px;bottom:-4px;width:6px;box-shadow:0 0 0 2px #000}#pushHud .pu-bar em{position:absolute;top:-3px;bottom:-3px;width:3px;margin-left:-1px;background:#fff}#pushHud .pu-bar b{position:absolute;top:-5px;width:12px;height:20px;margin-left:-6px;background:#F5C518;box-shadow:0 0 0 2px #000}
 #pushHud .pu-st{font-size:10px;line-height:14px;color:#F5C518;min-height:14px}
 #pushHint{position:absolute;left:50%;top:64px;transform:translateX(-50%);font:700 11px 'Silkscreen',ui-monospace,monospace;color:#fff;background:rgba(10,7,20,.8);padding:3px 10px;max-width:min(92vw,520px);text-align:center;pointer-events:none}
 #pushHp{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--chatH) + 10px);width:min(36vw,220px);height:18px;background:#1a1430;box-shadow:0 0 0 2px #000;font:700 10px/18px 'Silkscreen',ui-monospace,monospace;color:#fff;text-align:center;text-shadow:1px 1px 0 #000;pointer-events:none}
@@ -8198,7 +8198,7 @@ var PUSHG=(function(){
     if(!local()&&!spect)wsSend({type:"push-pick",c:picked});}
   function stop(){on=false;document.body.classList.remove("gaming-push");var u=$("pushUI");if(u)u.classList.remove("on");var c=$("pushCv");if(c)c.classList.remove("on");closePick();}
   /* ---- the loadout picker: the classes as cards, the four moves of the one you pick; it closes on GO ---- */
-  function openPick(){var b=$("pushPick");if(!b)return;pickOpen=true;document.body.classList.add("pu-picking");b.classList.add("on");var tm=team===0?"You're on <b style='color:"+P.TEAM[0]+"'>ATTACK</b>: push the amp to the end of the track":"You're on <b style='color:"+P.TEAM[1]+"'>DEFEND</b>: stop them getting the amp to the end";
+  function openPick(){var b=$("pushPick");if(!b)return;pickOpen=true;document.body.classList.add("pu-picking");b.classList.add("on");var tm="You're on <b style='color:"+P.TEAM[team]+"'>"+P.TNAME[team]+"</b>: tug of war. The amp starts in the middle: push it all the way into "+P.TNAME[1-team]+"'s end, or have it on their side when the song ends";
     var mid=going()&&!dead;if(mid)tm="Standing on your swap pad: pick a new fighter, or walk off to keep this one";
     var h='<div class="pk-h">'+(mid?"SWITCH FIGHTER":"PICK YOUR FIGHTER")+'</div><div class="pk-t">'+tm+'</div>';
     [["tank","TANK","#8a7dff"],["heal","SUPPORT","#4CC38A"],["dps","DPS","#E8505B"]].forEach(function(gp){var ks=Object.keys(P.CLASSES).filter(function(k){return (P.ROLE[k]||"dps")===gp[0];});if(!ks.length)return;
@@ -8344,7 +8344,7 @@ var PUSHG=(function(){
     else if(e.k==="crumble")fx.push({k:"dust",x:e.x,y:e.y,t:now});
     else if(e.k==="ko"){var kq=st.pos[e.id];if(kq)fx.push({k:"dust",x:kq[0],y:kq[1],t:now,big:1});if(e.id===myId){dead=true;wallOn=false;armed=null;armA=null;relabel();banner("KNOCKED OUT","#ff6b6b");}else if(e.by===myId)banner("KO! "+nameOf(e.id).toUpperCase(),"#F5C518");}
     else if(e.k==="spawn"){if(e.id===myId){dead=false;var sp=P.spawnOf(I,st,myId);me.x=sp[0];me.y=sp[1];kb=[0,0];banner("BACK IN!","#4CC38A");}else if(bots[e.id]){var s2=P.spawnOf(I,st,e.id);bots[e.id].x=s2[0];bots[e.id].y=s2[1];}}
-    else if(e.k==="cp")banner("CHECKPOINT "+e.n+"!",P.TEAM[0]);
+    else if(e.k==="half")banner(e.t===team?"IT'S ON THEIR SIDE!":"IT'S ON YOUR SIDE!",P.TEAM[e.t]);
     else if(e.k==="cart"&&e.s==="contest")banner("CONTESTED!","#F5C518");
     else if(e.k==="win"){won=e.t;if(local()&&team===e.t)GAME.moshPts(500);}});hud();}
   function onMsg(m){if(!on||!st)return;var ex=st.guard[myId];P.mirror(st,m,Date.now());if(wallOn&&ex&&!st.guard[myId]&&m.ev&&!m.ev.some(function(e){return e.k==="slam"||e.k==="wall0";}))st.guard[myId]=ex;team=P.teamOf(st,myId);events(m.ev);}
@@ -8378,15 +8378,16 @@ var PUSHG=(function(){
     v.x=v.tx=b.x/I.w;v.y=v.ty=b.y/I.h;v.dance=4;P.step(st,I,id,b.x,b.y,now);acts.forEach(function(a){events(P.act(st,I,id,a[0],now,a[1]));});});}
   /* the HUD: the track as a bar (checkpoints, the cart), the clock, your team */
   function hud(){var h=$("pushHud");if(!h||!st)return;var ck=clock(),pc=Math.round(st.cart.d/I.len*100),sig=pc+"|"+ck+"|"+team+"|"+st.cart.s+"|"+st.cart.cp;if(sig===hudSig)return;hudSig=sig;
-    var stc=st.cart.s==="push"?"PUSHING":st.cart.s==="contest"?"CONTESTED":st.cart.s==="back"?"ROLLING BACK":st.cart.s==="held"?"HELD":"";
-    h.innerHTML='<div class="pu-top"><span style="color:'+P.TEAM[team]+'">'+P.TNAME[team]+'</span>'+(ck?'<span class="ck">⏱ '+ck+'</span>':'')+'</div><div class="pu-bar"><i style="width:'+pc+'%"></i>'+I.cps.map(function(c){return '<em style="left:'+(c/I.len*100)+'%"></em>';}).join("")+'<b style="left:'+pc+'%"></b></div><div class="pu-st">'+stc+'</div>';}
+    var cs=st.cart.s,stc=cs==="red"?"RED PUSHING":cs==="blue"?"BLUE PUSHING":cs==="contest"?"CONTESTED":"",scol=cs==="red"?P.TEAM[0]:cs==="blue"?P.TEAM[1]:"#F5C518",lead=pc>50?P.TEAM[0]:P.TEAM[1];
+    /* tug of war bar: BLUE's goal on the left, RED's on the right, filled from the middle to the amp in the leading team's colour */
+    h.innerHTML='<div class="pu-top"><span style="color:'+P.TEAM[team]+'">'+P.TNAME[team]+(team===0?" · PUSH IT →":" · ← PUSH IT")+'</span>'+(ck?'<span class="ck">⏱ '+ck+'</span>':'')+'</div><div class="pu-bar tug"><u style="background:'+P.TEAM[1]+'"></u><u style="right:-6px;left:auto;background:'+P.TEAM[0]+'"></u><i style="left:'+Math.min(50,pc)+'%;width:'+Math.abs(pc-50)+'%;background:'+lead+'"></i><em style="left:50%"></em><b style="left:'+pc+'%"></b></div><div class="pu-st" style="color:'+scol+'">'+stc+'</div>';}
   function btnHud(now){var hp=st.hp[myId]||0,mx=P.maxHp(st,myId);
     relabel();var bd2=isBard(),sh2=isShred();var hs1=$("puS1");if(hs1){hs1.classList.toggle("hm",bd2&&healMode);}var hat=$("puAtk");if(hat)hat.classList.toggle("hm",bd2&&healMode);
     (function(){var XCD={drum:[P.FILL.cd,P.KICK.cd],blade:[P.PIRO.cd,P.HIDE.cd],dj:[P.TABLE.cd,P.SCRATCH.cd],key:[P.ARP.cd,P.PAD.cd],sing:[P.MIC.cd,P.HYPE.cd],road:[P.TURRET.cd,P.TRAP.cd],cond:[P.SHIFT.cd,P.CUE.cd]}[st.cls[myId]];return [["puS1","sp1",XCD?XCD[0]:bd2?1:sh2?P.SLIDE.cd:P.CHARGE.cd],["puS2","sp2",XCD?XCD[1]:bd2?P.TEMPO.cd:sh2?P.BEAM.cd:P.ROCK.cd]];})().forEach(function(q){var b=$(q[0]);if(!b)return;var l=P.cdLeft(st,myId,q[1],now),i=b.querySelector("i"),s=b.querySelector("span");if(i)i.style.height=Math.round((1-Math.min(1,l/q[2]))*100)+"%";b.classList.toggle("ready",l<=0);if(s){var aq=armed&&ARM[armed]&&ARM[armed].cd===q[1]&&!bd2,tx=bd2&&q[1]==="sp1"?"switch":aq?"ready":beamOn&&sh2&&q[1]==="sp2"?"beaming":wallOn&&!sh2&&q[1]==="sp1"?"up":l>0?Math.ceil(l/1000)+"s":"tap";if(s.textContent!==tx)s.textContent=tx;}});
     var sb=$("puSup");if(sb){var sv=st.sup[myId]||0,si=sb.querySelector("i");if(si)si.style.height=Math.round(sv*100)+"%";sb.classList.toggle("ready",sv>=1);var ss=sb.querySelector("span"),stx=sv>=1?"READY":Math.floor(sv*100)+"%";if(ss&&ss.textContent!==stx)ss.textContent=stx;}
     var ab=$("puAtk");if(ab&&!armed){var as=ab.querySelector("span"),atx=keyCh?"charging "+Math.min(100,Math.round((performance.now()-keyCh)/12))+"%":stk.id!==null&&stk.a!==null?"attacking":xcls()?(XC[xcls()].atk==="charge"?"hold":"tap"):sh2?(st.solo&&(st.solo[myId]||0)>now?"SOLO!":"hold"):!bd2&&performance.now()-swEnd<COMBO&&cmb>0&&cmb<3?"combo "+(cmb+1):"tap";if(as&&as.textContent!==atx)as.textContent=atx;}
     var hb=$("pushHp");if(hb){var hi=hb.querySelector("i"),hs=hb.querySelector("span");if(hi)hi.style.width=Math.round(hp/mx*100)+"%";var htx=dead?"KO · back in "+Math.max(0,Math.ceil(((st.dead[myId]||now)-now)/1000))+"s":hp+" / "+mx;if(hs&&hs.textContent!==htx)hs.textContent=htx;hb.classList.toggle("ko",dead);}
-    var hn=$("pushHint");if(hn){var early=beat()<GO_BEAT+14&&won<0;hn.style.display=early&&!pickOpen?"":"none";if(early)hn.textContent=(team===0?"Stand by the amp to push it":"Stand by the amp to stop it")+(xcls()?" · "+{drum:"sticks come back to you",blade:"VANISH, then strike",dj:"bounce records off walls",key:"hold the stick to charge",sing:"MIC pulls them in",road:"build, then hold the line",cond:"point the baton at a teammate to heal"}[xcls()]:bd2?" · HEAL switches the stick to green healing notes":sh2?" · keep your distance and fire":team===0?" · knock the defenders out of the way":" · don't let it reach the end");}}
+    var hn=$("pushHint");if(hn){var early=beat()<GO_BEAT+14&&won<0;hn.style.display=early&&!pickOpen?"":"none";if(early)hn.textContent="Tug of war: stand by the amp to push it into "+P.TNAME[1-team]+"'s end"+(xcls()?" · "+{drum:"sticks come back to you",blade:"VANISH, then strike",dj:"bounce records off walls",key:"hold the stick to charge",sing:"MIC pulls them in",road:"build, then hold the line",cond:"point the baton at a teammate to heal"}[xcls()]:bd2?" · HEAL switches the stick to green healing notes":sh2?" · keep your distance and fire":team===0?" · knock the defenders out of the way":" · don't let it reach the end");}}
   /* the blade (the maul) for someone: swinging, raised, or resting */
   var RESTA={0:Math.PI/2+0.35,1:Math.PI/2-0.6,2:Math.PI/2-0.35,3:Math.PI/2+0.6,4:Math.PI/2-0.4,5:Math.PI/2-0.4,6:Math.PI/2+0.4,7:Math.PI/2+0.4};
   /* the bass (swung like a hammer) for someone: mid-swing, slung while the cab is up, or resting on the shoulder */
@@ -8514,7 +8515,7 @@ var PUSHG=(function(){
       g.fillStyle="#000";ART.PX.disc(g,mx,my,16,2);g.fillStyle="#F5C518";ART.PX.disc(g,mx,my,13,2);g.fillStyle="#fff";for(var ma=0;ma<7;ma++){var mr=14+ma*1.4,mw=Math.max(1,5-ma*0.7);for(var mw2=-mw;mw2<=mw;mw2+=1)g.fillRect(Math.round((mx+Math.cos(a)*mr-Math.sin(a)*mw2*2)/2)*2,Math.round((my+Math.sin(a)*mr+Math.cos(a)*mw2*2)/2)*2,2,2);}ART.pixText(g,"AMP",mx,my+1,1,"#000","center",null);}
     hud();
     if(b<GO_BEAT&&!pickOpen){var n=Math.ceil(GO_BEAT-b);ART.pixText(g,b<0?"GET READY":n<=4?String(n):"GET READY",Wc/2,Hc*0.42,Math.max(3,Math.round(V.s/5)),"#fff","center","#000");}
-    if(won>=0){var wz=Math.max(2,Math.round(Math.min(V.s/6,Wc/180)));ART.pixText(g,won===0?"THE AMP MADE IT!":"HELD!",Wc/2,Hc*0.36,wz,"#fff","center","#000");ART.pixText(g,(won===0?"ATTACK":"DEFEND")+" WINS"+(won===team?" - YOU WIN!":""),Wc/2,Hc*0.36+wz*9,wz,P.TEAM[won],"center","#000");}}
+    if(won>=0){var wz=Math.max(2,Math.round(Math.min(V.s/6,Wc/180)));ART.pixText(g,won===2?"DEAD EVEN!":st.cart.d<=0.05||st.cart.d>=I.len-0.05?"PUSHED ALL THE WAY!":"TIME!",Wc/2,Hc*0.36,wz,"#fff","center","#000");ART.pixText(g,won===2?"IT'S A DRAW":P.TNAME[won]+" WINS"+(won===team?" - YOU WIN!":""),Wc/2,Hc*0.36+wz*9,wz,won===2?"#F5C518":P.TEAM[won],"center","#000");}}
   window.ukPush=function(){return{on:on,scr:lastV?[Math.round(lastV.X(me.x)),Math.round(lastV.Y(me.y))]:null,me:{x:+me.x.toFixed(2),y:+me.y.toFixed(2)},team:team,cls:st&&st.cls[myId],hp:st&&st.hp,cart:st&&st.cart,score:st&&st.score,kos:st&&st.kos,teams:st&&st.teams,win:st?st.win:-1,dead:dead,sup:st&&st.sup[myId],pick:pickOpen,beat:+beat().toFixed(2),bots:Object.keys(bots).length};};
   window.ukPushTp=function(x,y){me.x=x;me.y=y;};   /* test hook */
   window.ukPushAct=function(a,o){if(a==="b0")sp2Up();else if(a==="atkup")atkUp();else if(a==="atk")swing();else if(a==="g1")wallDown();else if(a==="g0")wallUp();else if(a==="rock")boulder();else if(a==="sup")superMove();};
@@ -9471,7 +9472,7 @@ var ROUND=(function(){
     var left=Math.max(0,Math.ceil((endAt-performance.now())/1000));
     try{EXPLAIN.tick(rd.mode,(endAt-performance.now())/1000,"r"+rd.n,{ice:ICE,battle:rd.isBattle,kflag:rd.kflag});}catch(e){}
     show([head(),mk("div","rb-title",rd.title),mk("div","rb-big",left>0?String(left):"GO!"),
-      mk("div","rb-sub",rd.isBattle?"Everyone dances; then it's 1 v 1s on the stage, knockout style, with the final at the end of the song."+(rd.mode==="free"?" The room votes each match.":" Highest score in each match goes through."):rd.mode==="free"?"Dance however you like. Everyone votes when the song ends.":rd.mode==="kart"?"The performer takes off in a UFO and the dance floor becomes a space race track! The stick is your speed and direction. Push it when the 2 lights up for a rocket start. Tap DRIFT to hop, swing into the turn and hold it for a boost. Distance, laps, boosts and overtakes all score.":rd.mode==="skate"?"Skate the rink! Build speed, JUMP (Space), hold directions for tricks, let go before you land.":rd.mode==="keepy"?"Keep the balloon, the ball and the feather off the floor! Jump, double jump for height. The feather and double-jump hits score most.":rd.mode==="dungeon"?"The floor becomes a dungeon full of spiders. Swing your sword; hold it to charge a spin attack. Clear each room and the door opens to the next.":rd.mode==="pond"?"The floor opens into a pool. Cast, then hold REEL to keep your glow on the fish while the stick slides it. Fill the meter and net it. Biggest catches win.":rd.mode==="fish"?"Swoop to cast \u00B7 jerk on the \u2757 \u00B7 spin the reel to the \u2669. Biggest catches win.":rd.mode==="push"?"Push the amp! Two teams, picked at random. ATTACK pushes the performer's amp stack along the track before the song ends; DEFEND holds them off. Pick your fighter, stand by the amp to move it, and knock the other team out of the way.":rd.mode==="dragon"?"Hell's gig! Ride your dragon through the burning sky. It breathes fire by itself: steer into the imps and skulls, dodge what hits back. Then the demon organist rises: everyone shoots the organ while the performer's notes fly out of its pipes.":rd.mode==="ball"?"The performer rolls a giant ball round the disk. Run! Get flattened and you sit out till the next of the 3 rounds. Points every second you're alive, a bonus for the last one standing.":rd.mode==="ctf"?(rd.kflag?"Grab their flag and drive it home. LAUNCH: hold, aim, let go. IMPACT knocks your flag home.":"Grab their flag and run it home. Tag their carrier; block everyone else with your body."):"Everyone gets the same steps. Highest score wins the round.")].concat(left>1&&(document.body.classList.contains("practice")||(myId&&roomCode&&roomCode!=="PRACTICE"&&!TVSCREEN))?[mk("button","rb-btn rb-skip",window.__skipPressed?(SKIPS&&SKIPS.n===rd.n&&SKIPS.stale?"\u26A0 Server needs updating":SKIPS&&SKIPS.need>1&&SKIPS.n===rd.n?"\u23E9 Waiting \u00B7 "+SKIPS.have+"/"+SKIPS.need+" ready":roomCode&&roomCode!=="PRACTICE"?"\u23E9 Waiting for host\u2026":"\u23E9 Starting\u2026"):"\u23E9 Skip timer"+(SKIPS&&SKIPS.have&&SKIPS.n===rd.n?" \u00B7 "+SKIPS.have+"/"+SKIPS.need:""))]:[]),"count");
+      mk("div","rb-sub",rd.isBattle?"Everyone dances; then it's 1 v 1s on the stage, knockout style, with the final at the end of the song."+(rd.mode==="free"?" The room votes each match.":" Highest score in each match goes through."):rd.mode==="free"?"Dance however you like. Everyone votes when the song ends.":rd.mode==="kart"?"The performer takes off in a UFO and the dance floor becomes a space race track! The stick is your speed and direction. Push it when the 2 lights up for a rocket start. Tap DRIFT to hop, swing into the turn and hold it for a boost. Distance, laps, boosts and overtakes all score.":rd.mode==="skate"?"Skate the rink! Build speed, JUMP (Space), hold directions for tricks, let go before you land.":rd.mode==="keepy"?"Keep the balloon, the ball and the feather off the floor! Jump, double jump for height. The feather and double-jump hits score most.":rd.mode==="dungeon"?"The floor becomes a dungeon full of spiders. Swing your sword; hold it to charge a spin attack. Clear each room and the door opens to the next.":rd.mode==="pond"?"The floor opens into a pool. Cast, then hold REEL to keep your glow on the fish while the stick slides it. Fill the meter and net it. Biggest catches win.":rd.mode==="fish"?"Swoop to cast \u00B7 jerk on the \u2757 \u00B7 spin the reel to the \u2669. Biggest catches win.":rd.mode==="push"?"Two random teams, tug of war: the performer's amp starts in the middle of the track. Push it all the way into the other team's end, or have it on their side when the song ends. Pick your fighter, stand by the amp to move it, and knock the other team out of the way.":rd.mode==="dragon"?"Hell's gig! Ride your dragon through the burning sky. It breathes fire by itself: steer into the imps and skulls, dodge what hits back. Then the demon organist rises: everyone shoots the organ while the performer's notes fly out of its pipes.":rd.mode==="ball"?"The performer rolls a giant ball round the disk. Run! Get flattened and you sit out till the next of the 3 rounds. Points every second you're alive, a bonus for the last one standing.":rd.mode==="ctf"?(rd.kflag?"Grab their flag and drive it home. LAUNCH: hold, aim, let go. IMPACT knocks your flag home.":"Grab their flag and run it home. Tag their carrier; block everyone else with your body."):"Everyone gets the same steps. Highest score wins the round.")].concat(left>1&&(document.body.classList.contains("practice")||(myId&&roomCode&&roomCode!=="PRACTICE"&&!TVSCREEN))?[mk("button","rb-btn rb-skip",window.__skipPressed?(SKIPS&&SKIPS.n===rd.n&&SKIPS.stale?"\u26A0 Server needs updating":SKIPS&&SKIPS.need>1&&SKIPS.n===rd.n?"\u23E9 Waiting \u00B7 "+SKIPS.have+"/"+SKIPS.need+" ready":roomCode&&roomCode!=="PRACTICE"?"\u23E9 Waiting for host\u2026":"\u23E9 Starting\u2026"):"\u23E9 Skip timer"+(SKIPS&&SKIPS.have&&SKIPS.n===rd.n?" \u00B7 "+SKIPS.have+"/"+SKIPS.need:""))]:[]),"count");
   }
   /* free dance spotlight: the plan, and who's on now */
   function setSpot(turns,ring){
@@ -11311,7 +11312,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.278",SERVER_VERSION="";
+var PAGE_VERSION="1.82.279",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -12655,8 +12656,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.278"></script>
-<script src="keyquest.js?v=1.82.278"></script>
+<script src="lab.js?v=1.82.279"></script>
+<script src="keyquest.js?v=1.82.279"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>
