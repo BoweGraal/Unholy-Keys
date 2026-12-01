@@ -1688,6 +1688,18 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.262: Push the amp: the Rock tank is now the Bassist
+
+1. Practice → Team → Push the amp.
+   - [ ] The picker shows the **Bassist** (Tank, 500 HP) holding a giant bass in your team colour, with a speaker cab; moves: Bass hammer, Cab wall, Sub drop, The Drop.
+2. In the game:
+   - [ ] Standing still, the bass rests on your shoulder; the cab is slung on your back.
+   - [ ] BASS: three swings with a purple sound arc; the 3rd lifts the bass high and smashes it down (knockback).
+   - [ ] CAB (hold): the speaker cab comes up in front; let go for the slam.
+   - [ ] SUB: a rolling ring of sound travels along the floor.
+   - [ ] DROP: rings of sound burst out and the screen shakes; fired right on the first beat of a bar it says BIG DROP and covers more ground.
+   - [ ] Checkpoints show as numbered flags on poles; health bars sit above heads.
+
 ## v1.82.261: New game: Push the amp (payload)
 
 Needs the server redeployed on Render.
