@@ -1688,6 +1688,15 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.257: Fishing: everyone gets the same fish
+
+- **Same sequence for everyone:** each round has its own random run of fish, and every player gets the same one, worked out from the round number, the song and its length on every phone. Your 1st bite is the same species as everyone else's 1st, and so on. Each fish's fight (which way it runs first, how hard, and how long between runs) comes from that same fish's seed, so it fights the same for everyone.
+- The fish that swims up to your bobber is drawn as that species.
+- **The cast no longer decides the fish:** a perfect cast is still a perfect cast (PERFECT), but it doesn't change which fish you get.
+- **The sequence moves on with every bite,** whether you hook it or not. Miss your 3rd and your next bite is the 4th.
+- The marlin event is unchanged.
+- **Tested:** two players in the same practice round each took 8 bites and got the identical sequence.
+
 ## v1.82.256: Top colour window shows the face
 
 - Character → Top colour (the paint button): the zoomed preview now shows the face with the whole top and waist, so you see the colour on the character. Before, it cut off at the mouth.
