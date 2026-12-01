@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.300 — Bassist: hit 3 range fixed, boom right in front
+- Hit 3 now swings exactly your range: from straight up over his head (hands up holding it) down to level in front of him, at the floor.
+- The boom (shock ring, dust, shake) lands where the bass head comes down, just in front of him.
+- Chained hits (2 after 1, 3 after 2) start with the hands already on the bass instead of easing from the rest pose.
+- Check: anim.html › Bassist › Weapon › Hit 3 from 0 to 1; in practice, swing three times and watch the boom spot.
+
 ## v1.82.299 — Hair: no tuft by the eye in the three-quarter view
 - In the three-quarter front view (turned toward the right), the little hair tuft on the face side, right by the eye, is gone. The tuft on the ear side stays. Front, side and back views are unchanged.
 - Applies to Short, Spiky, Long, Ponytail and every newer style that uses the same cap (bangs, pigtails, braid, etc.).
