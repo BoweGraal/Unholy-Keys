@@ -1688,6 +1688,16 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.302 — DJ Sound shield (replaces Scratch); phone UI fixes (server change)
+- DJ spell 2 is now **Sound shield**: you and every teammate within 4 tiles get a small shield that soaks 60 damage for 4 seconds (11 s cooldown).
+  - It goes off as a little light show: coloured beams sweep round the circle, then sparkles.
+  - Shielded fighters get a bubble that flickers through the light-show colours (blinks when it's about to run out) and a cyan strip on top of their health bar showing what's left. "SHIELD BROKE" when it's used up.
+  - DJ bots use it in fights.
+- Phone UI:
+  - The move explainer (hold a button) now shows up top in the middle, above the sticks, so the joystick no longer covers it and it no longer hides the other buttons.
+  - The hint line ("Push the amp into BLUE's end · …") is shorter and sits below the mini leaderboard instead of on top of it.
+- Check: as the DJ, tap SHIELD near teammates; on a phone, hold a button for the explainer.
+
 ## v1.82.301 — Bassist: fast combos always land the 3rd hit (server change)
 - Fixed: attacking quickly dropped the 3rd swing. Hit 2 is a short swing, so the next click came before the referee's fixed attack cooldown was over and the slam was thrown away.
 - Each hit now has its own cooldown, shorter than its swing (260 / 180 / 320 ms), so mashing or holding attack runs 1 → 2 → 3 → 1 every time.
