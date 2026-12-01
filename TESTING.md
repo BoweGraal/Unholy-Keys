@@ -1688,6 +1688,20 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.276 — Push the amp: 7 new classes (server change)
+All 10 classes are in the picker now. Aimed skills marked "queue" are tap, aim with the right stick, let go. Everything else is instant.
+- **Drummer** (Damage, 300): boomerang drumsticks (hit going out and coming back) · FILL roll + cymbal crash stun · KICK queue: cone blast-back · DRUM SOLO: rings of sticks every beat for 4 s.
+- **Blade dancer** (Damage, 280): fast 3-hit dagger combo · SPIN dash that cuts · VANISH 3 s invisible to enemies, next hit double · LAST WALTZ: aim at an enemy, 3 big hits and land behind them.
+- **DJ** (Control, 300): records that bounce off walls twice · DECK queue: turntable zone that slows and hurts · SCRATCH: rewind 2 s (place + health) · BASS DROP: 1.5 s build ring, then a big blast.
+- **Keytar** (Sniper, 240): hold the stick to charge, let go to fire (ring shows charge, 1 shot a second) · ARP: 3 quick shots · PAD: a wall that stops enemy shots · GLISSANDO: beam across the map through walls.
+- **Singer** (Frontman, 380): shout cone that pushes back · MIC queue: lasso pulls the first enemy to you · HYPE: team nearby takes a third less damage · ENCORE: knocked-out teammates come back next to you.
+- **Roadie** (Builder, 360): wrench · SPEAKER turret shoots for 12 s · TRAP: hidden cable coil, trips + stuns (2 max) · STAGE DIVE: leap, slam, barricade.
+- **Conductor** (Support, 300): baton heals the teammate you point at, zaps an enemy otherwise · SHIFT queue: slow zone · CUE: a teammate does double damage 4 s · FERMATA: freeze enemies near you 2 s.
+- Bots fill by role now: a healer (Bard/Conductor/Singer) and a tank (Bassist/Roadie) per 4 players, the rest damage, mixed up.
+- The picker is a grid of cards.
+- Numbers were tuned with a 12-game bot sim. Keytar and Drummer were cut down, Blade dancer and Singer were buffed. All rough; easy to reshape or cut.
+- Check: try each class in practice; queue skills (KICK, DECK, MIC, SHIFT) light up the stick.
+
 ## v1.82.275 — Push the amp: CAB charge, SLIDE instant again (server change)
 - Shredder SLIDE is an instant press again: slides the way you're aiming/facing.
 - Bassist CAB is now a charge: tap CAB (it queues on the right stick), aim, let go. He barrels 5 tiles behind his raised cab.
