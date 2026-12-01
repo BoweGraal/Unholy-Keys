@@ -1688,6 +1688,18 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.260: Phone instrument: pitch slider on top, arrow keys low
+
+1. On a phone held sideways, open the instrument.
+   - [ ] A bar across the top shows ROOT, SPACE, D, S+D, E, 3, from low to high, each with its notes. The stage sits under it and the arrow keys sit low on the right.
+2. Slide a finger along the bar, or tap a notch.
+   - [ ] The lit notch follows your finger and the held arrow note jumps to that level right away.
+   - [ ] Let go: the bar stays on that level until you move it again.
+3. Hold the phone upright.
+   - [ ] Bar on top, stage in the middle, arrow keys along the bottom.
+4. Jump on stage from the venue (guest instrument).
+   - [ ] The bar is on top and the keys sit under it without overlapping.
+
 ## v1.82.259: Phone instrument: arrow keys instead of the circle
 
 1. On a phone, open the instrument (Play an instrument, then Start playing).

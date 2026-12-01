@@ -28,13 +28,13 @@
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="gfx.js?v=1.82.259"></script>
-<script src="px8.js?v=1.82.259"></script>
-<script src="art.js?v=1.82.259"></script>
-<script src="qr.js?v=1.82.259"></script>
-<script src="voice.js?v=1.82.259"></script>
-<script src="instruments.js?v=1.82.259"></script>
-<script src="kart.js?v=1.82.259"></script>
+<script src="gfx.js?v=1.82.260"></script>
+<script src="px8.js?v=1.82.260"></script>
+<script src="art.js?v=1.82.260"></script>
+<script src="qr.js?v=1.82.260"></script>
+<script src="voice.js?v=1.82.260"></script>
+<script src="instruments.js?v=1.82.260"></script>
+<script src="kart.js?v=1.82.260"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -494,11 +494,20 @@ body.tvmode.tvidle #jBotBar,body.tvmode.tvidle #jSetupBtn,body.tvmode.tvidle #jF
 #mb-favGrid button small{font:700 10px var(--pxf);color:#a6a0c4}
 #mb-favGrid button.on{background:#c8407e!important;box-shadow:inset -3px -3px 0 #8d2a58,inset 3px 3px 0 #e46aa1!important}
 #mb-favGrid button:disabled{opacity:.35}
+/* the pitch slider along the top (one level per notch, it stays where you leave it), the stage under it, the arrow keys low on
+   the right where a resting hand sits. Upright: slider, stage, keys stacked */
+#mb-play{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr)}
+#mb-zones{width:auto!important;grid-column:1;grid-row:1;display:block}#mb-note{grid-column:1;grid-row:2}#mb-padWrap{grid-column:2;grid-row:1/3;align-self:end;align-items:flex-end}
+#mb-slide{position:relative;display:flex;gap:4px;height:clamp(54px,15vh,84px);touch-action:none;user-select:none;-webkit-user-select:none;padding:4px;background:#0b0818;box-shadow:inset 0 0 0 3px #000,inset 0 0 0 5px #2a2150}
+.mb-seg{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#161030;position:relative;pointer-events:none;box-shadow:inset 3px 3px 0 var(--sc,#7F77DD)55,inset -3px -3px 0 #000a}
+.mb-seg b{font:700 15px var(--pxf);color:#fff;text-shadow:2px 2px 0 #000;line-height:1}.mb-seg span{font:700 8px var(--pxf);color:#c9c3e6;text-shadow:1px 1px 0 #000;white-space:nowrap;overflow:hidden;max-width:100%}
+.mb-seg.on{background:var(--sc,#7F77DD);box-shadow:inset 3px 3px 0 #ffffff88,inset -3px -3px 0 #0006}.mb-seg.on span{color:#fff}
+.mb-seg.on::after{content:"";position:absolute;left:50%;bottom:-4px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:#fff;display:none}
+@media (orientation:portrait){#mb-play{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}#mb-zones{grid-row:1}#mb-note{grid-row:2;min-height:0}#mb-padWrap{grid-column:1;grid-row:3;justify-content:center}#mb-title{display:none}#mb-top{gap:6px}#mb-octLbl{margin-right:auto}.mb-seg span{display:none}.mb-seg b{font-size:12px}}
 #mb-bottom{height:40px;background:#161030;border-top:4px solid #000;box-shadow:0 -4px 0 #2a2150;display:flex;align-items:center;padding:0 16px;gap:12px;flex-shrink:0;padding-bottom:env(safe-area-inset-bottom)}
 #mb-reg-badge{padding:4px 10px;font:700 10px var(--pxf);background:#1c1536;box-shadow:inset -2px -2px 0 #0b0818,inset 2px 2px 0 #3a3058;text-shadow:1px 1px 0 #000}
 #mb-oct-disp{font:700 10px var(--pxf);color:#8f88b8}
 #mb-hint{font:700 9px var(--pxf);color:#8f88b8;margin-left:auto;text-align:right}
-@media (orientation:portrait){#mb-play{display:grid;grid-template-columns:38vw 1fr;grid-template-rows:minmax(0,1fr) auto}#mb-note{grid-column:1/3;grid-row:1;min-height:30vh}#mb-zones{width:auto;grid-column:1;grid-row:2}#mb-padWrap{min-width:0;grid-column:2;grid-row:2}#mb-pad{flex-shrink:0}#mb-title{display:none}#mb-top{gap:6px}#mb-octLbl{margin-right:auto}}
 /* a fullscreen button for the main page (top right) */
 #fsBtn{position:fixed;top:10px;right:12px;z-index:900;padding:6px 10px;font:600 12px system-ui;color:var(--tx2);background:var(--bg3);border:1px solid var(--bg4);border-radius:var(--r);cursor:pointer}
 #fsBtn:hover{color:#fff;border-color:var(--pk)}
@@ -1105,7 +1114,7 @@ select option,select optgroup{background:#1a1530;color:#fff}select option:checke
       </div></div>
     <div id="mb-favs"><div id="mb-favGrid"></div></div>
   </div>
-  <div id="mb-bottom"><div id="mb-reg-badge">Root</div><div id="mb-oct-disp">Oct 4</div><div id="mb-hint">D on the left edge, Space next to it, S+D under D (or hold both) for the top level · E and 3 above</div></div>
+  <div id="mb-bottom"><div id="mb-reg-badge">Root</div><div id="mb-oct-disp">Oct 4</div><div id="mb-hint">Slide the bar on top to change pitch · play on the arrow keys</div></div>
 </div>
 <button id="fsBtn" title="Fullscreen (F11 in jam)">&#9974; Fullscreen</button>
 <div id="fsTip">On iPhone, Safari can't make a web page fullscreen. For a fullscreen app: tap <b>Share</b>, then <b>Add to Home Screen</b>, and open Unholy Keys from your home screen.</div>
@@ -1954,7 +1963,7 @@ if(GUEST)(function(){var q=new URLSearchParams(location.search),rt=+q.get("root"
   window.addEventListener("message",function(e){var m=e.data;if(!m||!m.uk)return;if(m.uk==="gkey")key(+m.root,m.scale);if(m.uk==="gend")try{exitMobile();silenceNote();}catch(x){}});
   var o=document.createElement("div");o.id="gStart";o.innerHTML='<button id="gStartBtn">&#127929; Tap to start playing</button>';
   var st=document.createElement("style");st.textContent="#gStart{position:fixed;inset:0;z-index:99999;background:#0b0818;display:flex;align-items:center;justify-content:center}#gStartBtn{padding:18px 26px;border:0;color:#fff;background:#c8407e;font:700 18px Silkscreen,ui-monospace,monospace;cursor:pointer;box-shadow:inset -4px -4px 0 #8d2a58,inset 4px 4px 0 #e46aa1}"+
-    "html.guest #mb-note,html.guest #mb-fs,html.guest #mb-title{display:none!important}html.guest #mb-play{grid-template-rows:minmax(0,1fr)!important}html.guest #mb-zones,html.guest #mb-padWrap{grid-row:1!important}";
+    "html.guest #mb-note,html.guest #mb-fs,html.guest #mb-title{display:none!important}html.guest #mb-play{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr)!important}html.guest #mb-zones{grid-row:1!important;grid-column:1!important}html.guest #mb-padWrap{grid-row:2!important;grid-column:1!important;justify-content:center}";
   document.head.appendChild(st);
   function go(){document.body.appendChild(o);document.getElementById("gStartBtn").onclick=function(){o.remove();GUEST_FS=false;if(ins&&findInst(ins))try{selInst(ins);}catch(e){}enterMobile();key(rt,sc);};}
   if(document.body)go();else document.addEventListener("DOMContentLoaded",go);})();
@@ -2231,7 +2240,7 @@ var mbLoadT=null;
 function mbLoading(ins){
   if(!mobileOn)return;var d=document.getElementById("mb-hint");if(!d)return;
   d.textContent="Loading "+ins.l+"\u2026 (stand-in sound)";d.style.color="var(--am, #E0A030)";
-  clearInterval(mbLoadT);mbLoadT=setInterval(function(){if(samplers[ins.id]||!mobileOn){clearInterval(mbLoadT);mbLoadT=null;d.textContent="D on the left edge, Space next to it, S+D under D (or hold both) for the top level · E and 3 above";d.style.color="";mbInstLabel();}},500);
+  clearInterval(mbLoadT);mbLoadT=setInterval(function(){if(samplers[ins.id]||!mobileOn){clearInterval(mbLoadT);mbLoadT=null;d.textContent="Slide the bar on top to change pitch · play on the arrow keys";d.style.color="";mbInstLabel();}},500);
 }
 function mbUpdNote(nk,midi){if(!mobileOn)return;var nd=document.getElementById("mb-noteDisp"),fd=document.getElementById("mb-freqDisp");if(!nk||midi===null||midi===undefined){nd.textContent="\u2014";fd.textContent="Tap the arrow keys to play";nd.style.textShadow="3px 3px 0 #000";nd.style.color="#fff";return;}var mod=modKey(nk),clr=RCLR[mod]||"#7F77DD";nd.textContent=m2n(midi);nd.style.color=clr;nd.style.textShadow="3px 3px 0 #000";fd.textContent=Math.round(m2f(midi))+" Hz";}
 function mbUpdMode(){var mode=MODES.filter(function(m){return m.id===S.mode;})[0]||MODES[0];var icon=document.getElementById("mb-mode-icon"),lbl=document.getElementById("mb-mode-lbl"),tap=document.getElementById("mb-mode-tap");if(icon)icon.textContent=mode.icon;if(lbl)lbl.textContent=mode.l;if(tap){tap.className=(S.mode==="impact"||S.mode==="staccato")?"impact-mode":"sustain-mode";tap.id="mb-mode-tap";}var md=document.getElementById("mb-modeDisp");if(md){var clr=S.mode==="impact"?"var(--pk)":S.mode==="sustain"?"var(--tl)":S.mode==="staccato"?"var(--co)":"var(--pu)";md.textContent=mode.l;md.style.color=clr;}}
@@ -2245,8 +2254,8 @@ function mbCycleMode(){var idx=mbModeOrder.indexOf(S.mode);S.mode=mbModeOrder[(i
    a zone plays the root group. Top: octave down / up, your 9 hotkey favourites, fullscreen. */
 var MB_ZONES=[{reg:"space+3",n:6,k:"3"},{reg:"space+e",n:5,k:"E"},{reg:"d",n:3,k:"D"},{reg:"space+d",n:4,k:"S+D"},{reg:"space",n:2,k:"SPACE"}];   /* D is the side button; D and Space held together is both */
 var MB_ANG={right:0,down:Math.PI/2,left:Math.PI,up:-Math.PI/2};
-var mbZ={held:[]},mbP={id:null,dir:null};
-function mbReg(){if(!mbZ.held.length)return "none";var rs=mbZ.held.map(function(h){return h[1];});if(rs.indexOf("space+d")>=0||(rs.indexOf("d")>=0&&rs.indexOf("space")>=0))return "space+d";return rs[rs.length-1];}   /* a finger on each half of the peanut is both */
+var mbZ={held:[],reg:"none"},mbP={id:null,dir:null};
+function mbReg(){return mbZ.reg||"none";}
 function mbApplyMods(){var r=mbReg();mods.space=r.indexOf("space")===0;mods.d=(r==="d"||r==="space+d");mods.e=(r==="space+e");mods.three=(r==="space+3");updModInd();mbPaint();if(mbP.dir)refreshNote();}
 /* the lit slice of the circle, as pixel art: a stepped wedge with a dithered fill and a bright edge, in the note's colour */
 var MB_WEDGE={};
@@ -2257,16 +2266,19 @@ function mbWedge(c){if(MB_WEDGE[c])return MB_WEDGE[c];var N=40,cv=document.creat
   for(var y=0;y<N;y++)for(var x=0;x<N;x++){if(!inside(x,y))continue;var edge=!inside(x-1,y)||!inside(x+1,y)||!inside(x,y-1);
     g.fillStyle=edge?lit(0.55):((x+y)%2?"rgba("+r+","+gg+","+b+",.55)":"rgba("+r+","+gg+","+b+",.32)");g.fillRect(x,y,1,1);}
   return MB_WEDGE[c]=cv.toDataURL();}
+/* the slider runs low to high, whatever the scale: sort the notches by their lowest note */
+function mbSortSlide(){var sl=document.getElementById("mb-slide");if(!sl)return;var segs=Array.prototype.slice.call(sl.querySelectorAll(".mb-seg")),k=function(z){var m=layout[z.getAttribute("data-reg")+"-up"];return m===undefined?999:m;};
+  var srt=segs.slice().sort(function(a,b){return k(a)-k(b);});if(srt.some(function(z,i){return z!==segs[i];}))srt.forEach(function(z){sl.appendChild(z);});}
 function mbNoteName(reg,dir){var m=layout[reg+"-"+dir];return m===undefined?"":m2n(m);}
 function mbPaint(){
   if(!mobileOn)return;var reg=mbReg(),clr=RCLR[reg]||"#7F77DD";
-  Array.prototype.forEach.call(document.querySelectorAll("#mb-zones .mb-z"),function(z){var zr=z.getAttribute("data-reg"),on=zr===reg,c=RCLR[zr]||"#7F77DD";
-    z.classList.toggle("on",on);z.style.background=on?c+"aa":c+"26";z.style.boxShadow="inset 4px 4px 0 "+c+(on?"ff":"88")+",inset -4px -4px 0 #000000aa";
-    z.querySelector("span").textContent=DIRS.map(function(d){return mbNoteName(zr,d);}).join(" ");});
+  Array.prototype.forEach.call(document.querySelectorAll("#mb-slide .mb-seg"),function(z){var zr=z.getAttribute("data-reg");z.classList.toggle("on",zr===reg);z.style.setProperty("--sc",RCLR[zr]||"#7F77DD");
+    z.querySelector("span").textContent=["up","left","down","right"].map(function(d){return mbNoteName(zr,d);}).join(" ");});
+  mbSortSlide();
   DIRS.forEach(function(d){var el=document.getElementById("mb-l-"+d);el.innerHTML=mbNoteName(reg,d)+"<small>"+DARR[d]+"</small>";el.style.color=mbP.dir===d?"#fff":clr;});
   var hd={};for(var pk in mbK)hd[mbK[pk]]=1;
   Array.prototype.forEach.call(document.querySelectorAll("#mb-pad .mb-k"),function(k){var d=k.getAttribute("data-d");k.classList.toggle("on",d===mbP.dir);k.classList.toggle("held",!!hd[d]);k.style.setProperty("--kc",clr);});
-  var b=document.getElementById("mb-reg-badge");b.textContent=reg==="none"?"Root":"Zone "+(MB_ZONES.filter(function(z){return z.reg===reg;})[0]||{n:"?"}).n+" · "+RLBL[reg];b.style.color=clr;
+  var b=document.getElementById("mb-reg-badge");b.textContent=reg==="none"?"Root":RLBL[reg];b.style.color=clr;
   document.getElementById("mb-octLbl").textContent="Oct "+S.oct;document.getElementById("mb-oct-disp").textContent=ROOTS[S.root]+" "+S.scale;
 }
 function mbInstLabel(){var b=document.getElementById("mb-instBtn");if(!b)return;var ins=findInst(S.eng);b.innerHTML="&#127931; "+(ins?ins.l:"Instrument");}
@@ -2287,19 +2299,14 @@ function mbFavs(open){
 function mbOct(d){var o=S.oct+d;if(o<1||o>7)return;S.oct=o;if(typeof rememberOct==="function")rememberOct();rebuild();saveSession();if(mbP.dir){activeNoteKey=null;refreshNote();}mbPaint();}
 function initMobileSlider(){
   try{var rs=document.documentElement.style;rs.setProperty("--uiStick","url("+ART.UI.stick("#7F77DD")+")");rs.setProperty("--uiKnob","url("+ART.UI.knob("#E85AA8")+")");}catch(x){}
-  var zc=document.getElementById("mb-zones");
-  /* like a game's side trigger: D is a tall button down the left edge; next to it E and 3 on top (small) and Space below.
-     Four levels from D and Space: neither, D, Space, or both held together (two fingers) */
-  var col=document.createElement("div");col.id="mb-zcol";var zrow=document.createElement("div");zrow.className="mb-zrow";var pn=document.createElement("div");pn.id="mb-peanut";col.appendChild(zrow);col.appendChild(pn);
-  MB_ZONES.forEach(function(z){var d=document.createElement("div");d.className="mb-z mb-z-"+(z.reg==="d"?"d mb-side":z.reg==="space"?"s":"k");d.setAttribute("data-reg",z.reg);d.innerHTML="<b>"+z.k+"</b><span></span>";
-    if(z.reg==="d"||z.reg==="space+d"){var dc=document.getElementById("mb-dcol");if(!dc){dc=document.createElement("div");dc.id="mb-dcol";zc.appendChild(dc);}if(z.reg==="space+d")d.className="mb-z mb-z-sd";dc.appendChild(d);}   /* D down the left edge, S+D (both at once) as a small button under it */
-    else(z.reg==="space+e"||z.reg==="space+3"?zrow:pn).appendChild(d);});
-  zc.appendChild(col);
-  zrow.insertBefore(zrow.querySelector('[data-reg="space+e"]'),zrow.firstChild);
-  function zoneAt(e){var el=document.elementFromPoint(e.clientX,e.clientY);el=el&&el.closest?el.closest(".mb-z"):null;return el?el.getAttribute("data-reg"):null;}
-  zc.addEventListener("pointerdown",function(e){e.preventDefault();initAudio();var r=zoneAt(e);if(!r)return;try{zc.setPointerCapture(e.pointerId);}catch(x){}mbZ.held=mbZ.held.filter(function(h){return h[0]!==e.pointerId;});mbZ.held.push([e.pointerId,r]);mbApplyMods();});
-  zc.addEventListener("pointermove",function(e){var h=mbZ.held.filter(function(h){return h[0]===e.pointerId;})[0];if(!h)return;var r=zoneAt(e);if(r&&r!==h[1]){h[1]=r;mbApplyMods();}});      /* slide between zones */
-  ["pointerup","pointercancel","lostpointercapture"].forEach(function(ev){zc.addEventListener(ev,function(e){var n=mbZ.held.length;mbZ.held=mbZ.held.filter(function(h){return h[0]!==e.pointerId;});if(mbZ.held.length!==n)mbApplyMods();});});
+  var zc=document.getElementById("mb-zones"),sl=document.createElement("div");sl.id="mb-slide";zc.appendChild(sl);
+  ["none"].concat(MB_ZONES.map(function(z){return z.reg;})).forEach(function(r){var z=MB_ZONES.filter(function(q){return q.reg===r;})[0],d=document.createElement("div");d.className="mb-seg";d.setAttribute("data-reg",r);d.innerHTML="<b>"+(z?z.k:"ROOT")+"</b><span></span>";sl.appendChild(d);});
+  /* slide or tap along it to pick the level; it stays put when you let go */
+  function segAt(e){var segs=sl.querySelectorAll(".mb-seg"),best=null,bd=1e9;for(var i=0;i<segs.length;i++){var r=segs[i].getBoundingClientRect(),c=r.left+r.width/2,dd=Math.abs(e.clientX-c);if(dd<bd){bd=dd;best=segs[i];}}return best?best.getAttribute("data-reg"):null;}
+  var slId=null;function slSet(e){var r=segAt(e);if(r&&r!==mbZ.reg){mbZ.reg=r;mbApplyMods();}}
+  sl.addEventListener("pointerdown",function(e){e.preventDefault();initAudio();slId=e.pointerId;try{sl.setPointerCapture(e.pointerId);}catch(x){}slSet(e);});
+  sl.addEventListener("pointermove",function(e){if(e.pointerId===slId)slSet(e);});
+  ["pointerup","pointercancel","lostpointercapture"].forEach(function(ev){sl.addEventListener(ev,function(e){if(e.pointerId===slId)slId=null;});});
   var pad=document.getElementById("mb-pad");
   pad.addEventListener("pointerdown",function(e){e.preventDefault();initAudio();var d=mbKeyAt(e);if(!d)return;try{pad.setPointerCapture(e.pointerId);}catch(x){}
     delete mbK[e.pointerId];mbOrd=mbOrd.filter(function(p){return p!=e.pointerId;});mbK[e.pointerId]=d;mbOrd.push(e.pointerId);mbKeys();});
@@ -2307,8 +2314,8 @@ function initMobileSlider(){
   function mbUp(e){if(!mbK[e.pointerId])return;delete mbK[e.pointerId];mbKeys();}
   ["pointerup","pointercancel","lostpointercapture"].forEach(function(ev){pad.addEventListener(ev,mbUp);});
   /* iOS sometimes never sends the finger-up (a system swipe, a call, switching apps): let go of everything when that happens */
-  function mbLetGo(){var had=mbP.id!==null||mbZ.held.length>0;mbK={};mbOrd=[];mbKeys();if(mbZ.held.length){mbZ.held=[];mbApplyMods();}return had;}
-  ["pointerup","pointercancel"].forEach(function(ev){window.addEventListener(ev,function(e){mbUp(e);var n=mbZ.held.length;mbZ.held=mbZ.held.filter(function(h){return h[0]!==e.pointerId;});if(mbZ.held.length!==n)mbApplyMods();});});
+  function mbLetGo(){var had=mbP.id!==null||mbZ.held.length>0;mbK={};mbOrd=[];mbKeys();return had;}
+  ["pointerup","pointercancel"].forEach(function(ev){window.addEventListener(ev,function(e){mbUp(e);});});
   window.addEventListener("touchend",function(e){if(!e.touches||!e.touches.length)mbLetGo();},{passive:true});
   window.addEventListener("touchcancel",mbLetGo,{passive:true});
   window.addEventListener("blur",mbLetGo);window.addEventListener("pagehide",mbLetGo);window.addEventListener("orientationchange",mbLetGo);
@@ -2329,7 +2336,8 @@ function initMobileSlider(){
 }
 /* the circle as big as the space allows */
 function mbSize(){if(!mobileOn)return;var play=document.getElementById("mb-play"),h=play.clientHeight-20,w=play.clientWidth,port=innerHeight>innerWidth;
-  var sz=port?Math.min(w*0.56,(h-innerHeight*0.18)*0.95/0.68):Math.min(h/0.68,w*0.46);document.getElementById("mb-pad").style.setProperty("--pad",Math.max(160,Math.round(sz))+"px");setTimeout(function(){mbFitCanvas();mbPaint();},0);}
+  var gst=document.documentElement.classList.contains("guest"),sld=document.getElementById("mb-slide"),ah=gst?h-(sld?sld.offsetHeight:60)-12:h;   /* on stage there is no stage view: the keys go under the slider */
+  var sz=port?Math.min(w*0.86,gst?ah*0.95/0.68:h*0.36/0.68):Math.min(ah*0.98/0.68,w*(gst?0.6:0.46));document.getElementById("mb-pad").style.setProperty("--pad",Math.max(160,Math.round(sz))+"px");setTimeout(function(){mbFitCanvas();mbPaint();},0);}
 /* fullscreen, on any page: iPhones can't make a web page fullscreen, so they get the Home Screen tip instead */
 function toggleFullscreen(el){
   el=el||document.documentElement;
@@ -2389,7 +2397,7 @@ function mbStartCanvas(){mbSt.fit="";mbFitCanvas();if(mbAnim)cancelAnimationFram
     g.globalAlpha=1;}
   loop();}
 function enterMobile(){initAudio();mobileOn=true;mbSt.look=null;document.getElementById("mobileMode").classList.add("on");mbInstLabel();mbUpdMode();setTimeout(function(){mbSize();mbStartCanvas();mbPaint();},50);if(!GUEST)toggleFullscreen(document.documentElement);var tip=document.getElementById("fsTip");if(tip)tip.classList.remove("on");}
-function exitMobile(){mobileOn=false;document.getElementById("mobileMode").classList.remove("on");mbFavs(false);if(mbAnim){cancelAnimationFrame(mbAnim);mbAnim=null;}arrowStack=[];mbZ.held=[];mbK={};mbOrd=[];mbP.id=null;mbP.dir=null;mods.space=false;mods.d=false;mods.e=false;mods.three=false;silenceNote();updModInd();try{if(document.fullscreenElement)document.exitFullscreen();else if(document.webkitFullscreenElement)document.webkitExitFullscreen();}catch(e){}}
+function exitMobile(){mobileOn=false;document.getElementById("mobileMode").classList.remove("on");mbFavs(false);if(mbAnim){cancelAnimationFrame(mbAnim);mbAnim=null;}arrowStack=[];mbZ.held=[];mbZ.reg="none";mbK={};mbOrd=[];mbP.id=null;mbP.dir=null;mods.space=false;mods.d=false;mods.e=false;mods.three=false;silenceNote();updModInd();try{if(document.fullscreenElement)document.exitFullscreen();else if(document.webkitFullscreenElement)document.webkitExitFullscreen();}catch(e){}}
 
 function syncJamVideo(){YT.toJam();}
 /* a YouTube video is up in jam: it plays on the stage view's Jumbotron, in full view, with nothing over it (YouTube's embed rules) */
@@ -5041,7 +5049,7 @@ document.getElementById("liveStop").onclick=function(){endLive();};
 /* your own playing, for the lights that follow it (Show tab), in your previews and stage view */
 /* the version label at the bottom of the sidebar: this page's version, a warning if a cached script is older,
    and the server's version once you're live (so you can tell Render has the new build) */
-var PAGE_VERSION="1.82.259",SERVER_VERSION="";
+var PAGE_VERSION="1.82.260",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
