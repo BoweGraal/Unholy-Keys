@@ -28,16 +28,16 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.289"></script>
-<script src="tune.js?v=1.82.289"></script>
-<script src="gfx.js?v=1.82.289"></script>
-<script src="art.js?v=1.82.289"></script>
-<script src="chart2.js?v=1.82.289"></script>
-<script src="qr.js?v=1.82.289"></script>
-<script src="voice.js?v=1.82.289"></script>
-<script src="instruments.js?v=1.82.289"></script>
-<script src="kart.js?v=1.82.289"></script>
-<script src="explain.js?v=1.82.289"></script>
+<script src="px8.js?v=1.82.290"></script>
+<script src="tune.js?v=1.82.290"></script>
+<script src="gfx.js?v=1.82.290"></script>
+<script src="art.js?v=1.82.290"></script>
+<script src="chart2.js?v=1.82.290"></script>
+<script src="qr.js?v=1.82.290"></script>
+<script src="voice.js?v=1.82.290"></script>
+<script src="instruments.js?v=1.82.290"></script>
+<script src="kart.js?v=1.82.290"></script>
+<script src="explain.js?v=1.82.290"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8499,7 +8499,7 @@ var PUSHG=(function(){
       if(shr&&st.beam&&st.beam[id])ang=isMe?beamAng():st.beam[id].a;
       var mvo=null;if(o.mv&&!dz){var mvt=(now-o.mv.t0)/(P.MOVE_DUR[o.mv.k]||400);if(mvt>=0&&mvt<1)mvo=P.movePose(st.cls[id],o.mv.k,mvt);}
       var xsw=xcl&&o.pl&&now-o.pl<200?(now-o.pl)/200:-1,xa=mvo&&xcl?ang+(mvo.ga||0)*(Math.cos(ang)<0?-1:1):xsw>=0&&(xcl==="blade"||xcl==="road"||xcl==="sing"||xcl==="drum")?ang-1.1+2.2*xsw:ang;   /* a swing / throw: the gear sweeps across */
-      var sw=bard||shr||xcl?null:maulOf(id,f,ang,now,tc);if(sw&&mvo&&mvo.ga)sw=Object.assign({},sw,{a:sw.a+mvo.ga*(Math.cos(ang)<0?-1:1)});var arms=dz?[1.6*Math.sin(now/110),-1.6*Math.cos(now/110),0.35*Math.sin(now/110),-0.35*Math.sin(now/110)]:xcl?DUNGEON.armsAim(f,xa-0.15,xa+0.15):bard?[0.9,-0.6,0,0]:shr?null:st.guard[id]?DUNGEON.guardFor(f):DUNGEON.twoHand(f,sw.a);
+      var sw=bard||shr||xcl?null:maulOf(id,f,ang,now,tc);if(sw&&mvo&&(mvo.ga||mvo.wx||mvo.wy))sw=Object.assign({},sw,{a:sw.a+(mvo.ga||0)*(Math.cos(ang)<0?-1:1),ox:(mvo.wx||0)*(Math.cos(ang)<0?-1:1),oy:mvo.wy||0});var arms=dz?[1.6*Math.sin(now/110),-1.6*Math.cos(now/110),0.35*Math.sin(now/110),-0.35*Math.sin(now/110)]:xcl?DUNGEON.armsAim(f,xa-0.15,xa+0.15):bard?[0.9,-0.6,0,0]:shr?null:st.guard[id]?DUNGEON.guardFor(f):DUNGEON.twoHand(f,sw.a);
       if(fast){g.fillStyle="#3DF2FF";for(var fl2=0;fl2<3;fl2++){var fo=((now/90+fl2*0.33)%1);g.globalAlpha=(1-fo)*0.8;g.fillRect(Math.round(X-Math.cos(ang)*V.s*(0.4+fo*0.6))-sc,Math.round(Y-V.s*(0.25+fl2*0.3)),Math.max(2,sc*3),Math.max(1,sc));}g.globalAlpha=alive?1:0.35;}   /* tempo: speed streaks */
       var hback=bard&&[2,5,6].indexOf(f)>=0,hmir=Math.cos(ang)<-0.2,hx0=X+(f===1?V.s*0.18:f===3?-V.s*0.18:hmir?-V.s*0.12:V.s*0.12),hy0=Y-V.s*0.95,hglow=o.pl&&now-o.pl<180;
       if(hback&&!dz)P.drawHarp(g,hx0,hy0,V.s,hmir,hglow);
@@ -8515,12 +8515,12 @@ var PUSHG=(function(){
       if(cabBack&&!cbk)P.drawCabBack(g,X-Math.cos(ang)*V.s*0.12,Y-V.s*0.78,V.s,false);
       AVDIR=f;AVSWORD=sw;AVSHIELD=bard||shr||xcl||cabBack?false:"up";if(chg){f=ART.face8(Math.cos(o.a||ang),Math.sin(o.a||ang),f);AVDIR=f;}AVCAB=!bard&&!shr&&!xcl;
       var sliding=shr&&(isMe?slideA:o.slide&&now-o.slide<220);if(hid)g.globalAlpha=0.35;
-      var xgx=X+Math.cos(xa)*V.s*0.32,xgy=Y-V.s*0.62+Math.sin(xa)*V.s*0.18,xback=xcl&&Math.sin(xa)<-0.35;
+      var xgx=X+Math.cos(xa)*V.s*0.32+(mvo?(mvo.wx||0)*sc*(Math.cos(ang)<0?-1:1):0),xgy=Y-V.s*0.62+Math.sin(xa)*V.s*0.18+(mvo?(mvo.wy||0)*sc:0),xback=xcl&&Math.sin(xa)<-0.35;
       if(xcl&&xback&&!dz)P.drawGear(g,xcl,xgx,xgy,V.s,xa,tc,xsw>=0);
       /* the move animation (Graphics lab › Game moves): offsets on top of the stance while a move plays */
       if(mvo){arms=(arms||[0.15,-0.15,0,0]).slice();arms[0]+=mvo.armL||0;arms[1]+=mvo.armR||0;arms[2]=(arms[2]||0)+(mvo.legL||0);arms[3]=(arms[3]||0)+(mvo.legR||0);}
       var mvX=mvo?(mvo.dx||0)*sc*(Math.cos(ang)<0?-1:1):0,mvY=mvo?(mvo.bob||0)*sc:0;
-      if(LAB&&isMe)LAB.cur={X:X+mvX,Y:Y+mvY,sc:sc,s:V.s,arms:(arms||[0.15,-0.15,0,0]).slice(),ga:xcl?xa:shr?nA:sw?sw.a:ang,flipX:Math.cos(ang)<0?-1:1,mir:[3,6,7].indexOf(f)>=0};   /* the Animation lab's pull boxes read where the body is */
+      if(LAB&&isMe)LAB.cur={wx:mvo?(mvo.wx||0):0,wy:mvo?(mvo.wy||0):0,X:X+mvX,Y:Y+mvY,sc:sc,s:V.s,arms:(arms||[0.15,-0.15,0,0]).slice(),ga:xcl?xa:shr?nA:sw?sw.a:ang,flipX:Math.cos(ang)<0?-1:1,mir:[3,6,7].indexOf(f)>=0};   /* the Animation lab's pull boxes read where the body is */
       drawAvatar(mvX+X+Math.cos(o.a||0)*slam*V.s*0.4,mvY+Y-11*sc-(dz?Math.abs(Math.sin(now/110))*sc*3:0)+(sliding?4*sc:0)-(bnc||0),tc,isMe?"":p.v.name,sc,false,false,dz?null:mv,0,p.v.seed||0,isMe,arms,9999,lk,null);
       AVSWORD=null;AVSHIELD=false;AVCAB=false;
       if(cabBack&&cbk)P.drawCabBack(g,X,Y-V.s*0.72,V.s,true);
@@ -8588,7 +8588,7 @@ var PUSHG=(function(){
   /* ---------- the Animation lab (venue.html?practice&animlab, or anim.html): one fighter, drawn by the real game renderer, doing one
      move on a loop. Pick a fighter and a move, scrub it, nudge it with sliders, save frames; they play in game on this device and go
      in the share box (MOVES-JSON) to send. ---------- */
-  var LAB=/[?&]animlab/.test(location.search)?{cls:"bass",slot:"atk",hit:1,q:0,play:true,speed:0.5,dir:0,orig:false,nud:{},zoom:2.6,last:0,booted:false}:null;
+  var LAB=/[?&]animlab/.test(location.search)?{cls:"bass",slot:"atk",hit:1,q:0,play:false,speed:0.5,dir:0,orig:false,nud:{},zoom:2.6,last:0,booted:false}:null;
   function labZero(){var o={};P.MOVE_FIELDS.forEach(function(f){o[f]=0;});return o;}
   if(LAB)LAB.nud=labZero();
   function labSpot(){var best=null,bs=-1;for(var y=3;y<I.h-3;y++)for(var x=3;x<I.w-3;x++){var ok=true;for(var dy=-2;dy<=2&&ok;dy++)for(var dx=-2;dx<=2;dx++)if(I.solid(x+dx+0.5,y+dy+0.5)){ok=false;break;}if(!ok)continue;
@@ -8614,8 +8614,8 @@ var PUSHG=(function(){
       '#labPanel .chips button{padding:3px 7px;font-size:10px}';
     document.head.appendChild(css);var pn=document.createElement("div");pn.id="labPanel";$("pushUI").appendChild(pn);labUI();}
   function labUI(){var pn=$("labPanel");if(!pn)return;var C2=P.CLASSES[LAB.cls],kit=C2.kit,m=kit.filter(function(x){return x.k===LAB.slot;})[0]||{},tw=P.MTWEAK.get(LAB.cls,LAB.slot);
-    var SL={armL:[-3.3,3.3,"Left arm"],armR:[-3.3,3.3,"Right arm"],legL:[-1.2,1.2,"Left leg"],legR:[-1.2,1.2,"Right leg"],bob:[-12,12,"Body up / down"],dx:[-14,14,"Body forward / back"],ga:[-3.2,3.2,"Weapon / gear angle"]};
-    var h='<h2>🎬 Animation lab</h2><div class="d">The real game renderer. Pick a fighter and a move, scrub or play it, nudge a moment with the sliders, then Save frame. Saved frames play in game on this device; send me the share box to bake them in.</div>'+
+    var SL={armL:[-3.3,3.3,"Left arm"],armR:[-3.3,3.3,"Right arm"],legL:[-1.2,1.2,"Left leg"],legR:[-1.2,1.2,"Right leg"],bob:[-12,12,"Body up / down"],dx:[-14,14,"Body forward / back"],ga:[-3.2,3.2,"Weapon / gear angle"],wx:[-14,14,"Weapon forward / back (on its own)"],wy:[-14,14,"Weapon up / down (on its own)"]};
+    var h='<h2>🎬 Animation lab</h2><div class="d">The real game renderer. Pick a fighter and a move, scrub or play it, nudge a moment with the sliders, then Save frame. Saved frames play in game on this device; send me the share box to bake them in.</div><div class="d" style="margin-top:4px">Pull boxes: <b style="color:#3DF2FF">hands</b> · <b style="color:#B6FF3D">feet</b> · <b style="color:#F5C518">body</b> · <b style="color:#ff6fae">weapon angle</b> · <b style="color:#fff">weapon move</b> (on its own, hands stay)</div>'+
       '<label>Fighter</label><select id="labC">'+Object.keys(P.CLASSES).map(function(k){return '<option value="'+k+'"'+(k===LAB.cls?" selected":"")+'>'+P.CLASSES[k].name+' ('+({tank:"Tank",heal:"Support",dps:"DPS"}[P.ROLE[k]]||"")+')</option>';}).join("")+'</select>'+
       '<label>Move</label><select id="labM">'+kit.map(function(x){return '<option value="'+x.k+'"'+(x.k===LAB.slot?" selected":"")+'>'+({atk:"Weapon",sp1:"Spell 1 (Q)",sp2:"Spell 2 (E)",sup:"Super (R)"}[x.k])+': '+x.n+'</option>';}).join("")+'</select>'+
       (LAB.cls==="bass"&&LAB.slot==="atk"?'<label>Combo hit (preview)</label><div>'+[1,2,3].map(function(n){return '<button data-hit="'+n+'" class="'+(LAB.hit===n?"on":"")+'">Hit '+n+'</button>';}).join("")+'</div>':'')+
@@ -8658,7 +8658,8 @@ var PUSHG=(function(){
     H.push({k:"legS0",f:mir?"legR":"legL",neg:mir,o:hpL,a:lSL,p:tip(hpL,lSL,LG),col:"#B6FF3D",lb:"foot"});
     H.push({k:"legS1",f:mir?"legL":"legR",neg:mir,o:hpR,a:lSR,p:tip(hpR,lSR,LG),col:"#B6FF3D",lb:"foot"});
     H.push({k:"body",o:[X,Y-10*sc],p:[X,Y-10*sc],col:"#F5C518",lb:"body"});
-    var gp=[X,Y-c.s*0.62],gr=c.s*0.95;H.push({k:"gear",o:gp,a:c.ga,p:[gp[0]+Math.cos(c.ga)*gr,gp[1]+Math.sin(c.ga)*gr],col:"#ff6fae",lb:"weapon"});return H;}
+    var wox=(LAB.nudW?0:0),gp=[X+c.wx*c.sc*c.flipX,Y-c.s*0.62+c.wy*c.sc],gr=c.s*0.95;H.push({k:"gear",o:gp,a:c.ga,p:[gp[0]+Math.cos(c.ga)*gr,gp[1]+Math.sin(c.ga)*gr],col:"#ff6fae",lb:"weapon angle"});
+    H.push({k:"wmove",o:gp,p:[gp[0]+Math.cos(c.ga)*gr*0.5,gp[1]+Math.sin(c.ga)*gr*0.5],col:"#ffffff",lb:"weapon move"});return H;}
   function labTL(){var cw=($("pushCv")||{}).clientWidth||innerWidth,chh=($("pushCv")||{}).clientHeight||innerHeight,x0=30,x1=cw-370,y=chh-34;return{x0:x0,x1:Math.max(x0+100,x1),y:y};}
   function labOverlay(g,V,now){var H=labHandles(),z=Math.max(5,Math.round(V.s/9));
     H.forEach(function(h){var hot=LAB.drag&&LAB.drag.k===h.k;if(h.k!=="body"){g.globalAlpha=0.35;g.fillStyle=h.col;var n=8;for(var i=1;i<n;i++){var u=i/n;g.fillRect(Math.round(h.o[0]+(h.p[0]-h.o[0])*u)-1,Math.round(h.o[1]+(h.p[1]-h.o[1])*u)-1,2,2);}g.globalAlpha=1;}
@@ -8678,13 +8679,14 @@ var PUSHG=(function(){
       cv2.style.setProperty("cursor",LAB.drag.k==="tl"?"ew-resize":"grabbing","important");var m=at2(e),d=LAB.drag;
       if(d.k==="tl"){labSetQ(m[0]);return;}
       var h=labHandles().filter(function(x){return x.k===d.k;})[0];if(!h)return;
-      if(d.k==="body"){var sc=LAB.cur.sc;LAB.nud.dx=(LAB.nud.dx||0)+(m[0]-d.last[0])/sc*LAB.cur.flipX;LAB.nud.bob=(LAB.nud.bob||0)+(m[1]-d.last[1])/sc;d.last=m;}
+      if(d.k==="wmove"){var sw2=LAB.cur.sc;LAB.nud.wx=(LAB.nud.wx||0)+(m[0]-d.last[0])/sw2*LAB.cur.flipX;LAB.nud.wy=(LAB.nud.wy||0)+(m[1]-d.last[1])/sw2;d.last=m;}
+      else if(d.k==="body"){var sc=LAB.cur.sc;LAB.nud.dx=(LAB.nud.dx||0)+(m[0]-d.last[0])/sc*LAB.cur.flipX;LAB.nud.bob=(LAB.nud.bob||0)+(m[1]-d.last[1])/sc;d.last=m;}
       else if(d.k==="gear"){var na=Math.atan2(m[1]-h.o[1],m[0]-h.o[0]),da=na-h.a;da=Math.atan2(Math.sin(da),Math.cos(da));LAB.nud.ga=(LAB.nud.ga||0)+da*LAB.cur.flipX;}
       else{var na2=Math.atan2(-(m[0]-h.o[0]),m[1]-h.o[1]),da2=na2-h.a;da2=Math.atan2(Math.sin(da2),Math.cos(da2));LAB.nud[h.f]=(LAB.nud[h.f]||0)+(h.neg?-da2:da2);}
       labSync();});
     ["pointerup","pointercancel"].forEach(function(t){cv2.addEventListener(t,function(){if(LAB)LAB.drag=null;});});}
   function labSetQ(x){var T=labTL();LAB.q=Math.max(0,Math.min(1,(x-T.x0)/(T.x1-T.x0)));var sq=$("labQ");if(sq){sq.value=LAB.q;$("labQv").textContent=LAB.q.toFixed(2);}}
-  function labSync(){P.MOVE_FIELDS.forEach(function(f){var R2={armL:3.3,armR:3.3,legL:1.2,legR:1.2,bob:12,dx:14,ga:3.2}[f];LAB.nud[f]=Math.max(-R2,Math.min(R2,LAB.nud[f]||0));var sl=document.querySelector('#labPanel [data-f="'+f+'"]');if(sl){sl.value=LAB.nud[f];$("labv_"+f).textContent=LAB.nud[f].toFixed(2);}});}
+  function labSync(){P.MOVE_FIELDS.forEach(function(f){var R2={armL:3.3,armR:3.3,legL:1.2,legR:1.2,bob:12,dx:14,ga:3.2,wx:14,wy:14}[f];LAB.nud[f]=Math.max(-R2,Math.min(R2,LAB.nud[f]||0));var sl=document.querySelector('#labPanel [data-f="'+f+'"]');if(sl){sl.value=LAB.nud[f];$("labv_"+f).textContent=LAB.nud[f].toFixed(2);}});}
   function labShare(){var mt=P.MTWEAK.all(),ks=Object.keys(mt),L=[];if(!ks.length){$("labTx").value="(no saved move frames yet)";return;}L.push("[Game move tweaks]");
     ks.forEach(function(k){mt[k].forEach(function(e){L.push("MOVE "+k+" at "+e.q+": "+P.MOVE_FIELDS.filter(function(f){return e[f];}).map(function(f){return f+" "+(e[f]>0?"+":"")+e[f];}).join(", "));});});L.push("MOVES-JSON: "+JSON.stringify(mt));$("labTx").value=L.join("\n");}
   if(LAB)window.addEventListener("load",function(){setTimeout(function(){window.ukPushTest(0);},700);});
@@ -11481,7 +11483,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.289",SERVER_VERSION="";
+var PAGE_VERSION="1.82.290",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -12825,8 +12827,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.289"></script>
-<script src="keyquest.js?v=1.82.289"></script>
+<script src="lab.js?v=1.82.290"></script>
+<script src="keyquest.js?v=1.82.290"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>

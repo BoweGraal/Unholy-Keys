@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.290 — Animation lab: move the weapon on its own, starts frozen on frame 0
+- New white pull box on the weapon: drag it to move the bass (or any fighter's gear) on its own, without moving the hands. Two new sliders go with it: "Weapon forward / back" and "Weapon up / down". The pink box still turns it.
+- These play in game too (they're part of the move tweaks / MOVES-JSON).
+- The lab opens paused on frame 0 instead of playing.
+- Check: open anim.html, drag the white box on the bass, Save frame.
+
 ## v1.82.289 — Animation lab: mouse pointer shows again
 - The game hides the system cursor over the arena on PC (it draws its own crosshair); the lab now shows the normal pointer instead.
 - Over a pull box it turns into a grab hand (grabbing while you drag); over the bottom timeline it shows left/right arrows.
