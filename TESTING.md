@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.315 — Pit boss: tighter, harder Amp blast
+- Spread is about half as wide, so all 6 waves land up to ~3 tiles away (was ~1.5). Damage per wave 11 → 13 (78 if all land), reach 4.4 → 5 tiles, waves a bit faster.
+- The flash wedge shows the narrower spread.
+- **Shared rules changed: redeploy on Render.**
+
 ## v1.82.314 — Shots leave the gun
 - Every projectile in Push the amp is drawn leaving its weapon's muzzle (amp horn, keytar, guitar head, disc, sticks, mic, hook…) and eases onto its real path within a couple of tiles. Check all 8 aim directions: no more shots popping out of the body.
 - The aim dots under your stick start at the muzzle too, and the Amp blast flash comes out of the horn.
