@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.324 — Bots stay out of your base
+- Push the amp: bots no longer chase or shoot at a player who's inside their own team's room (your base). Step out and they come for you again. An enemy who walks into your base still gets chased by your bots.
+- **Shared rules changed: redeploy on Render.**
+
 ## v1.82.323 — Health packs
 - 4 health packs on the Push the amp map: two contested in the middle (top and bottom edges), one in each team's half. A white case with a red cross, bobbing.
 - Walk over one when you're hurt: +120 health (half under Wall of death), a green ring and "+120". Full health walks past it. It comes back after 18 s (a faint outline while it's gone).
