@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.319 — Controller: aimed skills fire with R1
+- With a controller: press a skill that aims (e.g. Pit boss L1 HOOK, Roadie L2 trap, DJ table, Keytar pad…), aim with the right stick (the preview follows), then **R1** fires it. Hold-type skills (beam) hold while R1 is held and stop on release. Before, R1 just attacked and the skill stayed queued forever.
+- Same on keyboard with J.
+
 ## v1.82.318 — PS4 button hints when a controller is in
 - Plug in a controller during Push the amp: the button badges switch from Q / E / R / LMB to **R1** (attack), **L1** (spell 1), **L2** (spell 2), **△** (ultimate), **✕** (jump), and the hint line under the game lists the PS layout with your class's move names (R2 alt fire shown for Bard, Conductor, Shredder, Drum tech). Unplug it and the keyboard hints come back.
 - Layout (PS names): ✕ jump · □ or L1 spell 1 · ○ or L2 spell 2 · △ ultimate · R1 fire · R2 alt fire · R stick aim. (✕ was attack in v316; it's jump now, matching "X = jump".)
