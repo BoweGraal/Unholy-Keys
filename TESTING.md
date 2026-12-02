@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.310 — "Play the game" no longer doubles the music
+- Go live, start a song, then hit "Play the game" on the stage page. You should hear the music once (your own page's sound), not a second, late copy from the game view.
+- A YouTube video on the Jumbotron inside the game view stays muted too.
+- Viewers should no longer hear an echo while you're in the game view (the doubled sound was getting captured into your stream).
+
 ## v1.82.309 — Chat bubbles keep lowercase
 - Say something in hang out / venue chat ("we can try a minigame"): the bubble shows it as typed, lower and upper case, in a matching pixel font (Tiny5). The rest of the UI stays in the all-caps pixel font.
 - Check it on the host screen (white bubble) and in the venue (dark bubble).
