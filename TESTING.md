@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.321 — Hold a controller button: what the move does
+- With a controller in Push the amp, hold a move's button for a second (R1 weapon, L1 / □ spell 1, L2 / ○ spell 2, △ super): the same explainer as a phone's long press pops up top. Let go and it closes. The move still happens as normal.
+- For aimed spells the explainer says "Press it, aim with the right stick, then R1" on a controller.
+
 ## v1.82.320 — No more hit wedges: the swing shows its reach
 - The big filled wedges and charge strips are gone (everyone saw them on every hit).
 - Swings now leave a thin **swoosh** along the very edge of their reach, sweeping end to end across exactly the arc that hits (cymbal, wrench, blade, gong, the Bassist's hits, the drummer's kick). Gold on a crit.
