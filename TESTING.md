@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.306 — Bard Dance party brings down the disco ball
+- The Bard's ultimate now drops a disco ball on its chain above the Bard. It spins (mirrored facets twinkling), throws coloured spots that swirl round the floor across the dance circle with a few light rays, and is pulled back up when the dance ends.
+- Check: as the Bard, fire DANCE near enemies.
+
 ## v1.82.305 — Roadie: speakers are charges, 2 out at once (server change)
 - SPEAKER works on charges: you start with 1, they refill one at a time every 12 s up to 2. Each tap uses one.
 - Up to 2 speakers can be out at once (a 3rd replaces your oldest).
