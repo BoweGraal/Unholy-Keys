@@ -1688,6 +1688,24 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.311 — Every attack shows where it hits
+- Melee swings flash a wedge the exact reach and width of the hit (bright edge + filled area): Drum tech cymbal, Bassist (each of the 3 hits, the slam is bigger), Roadie wrench, Blade (per hit), Singer shout, Drummer kick. Gold on a crit.
+- Charges show the strip they hit: Drum tech's drum charge and the Bassist's CAB charge draw both edges of the path.
+- Projectile attacks (sticks, discs, bolts, notes, rocks, turret shots) were already visible and are unchanged.
+
+## v1.82.310 — "Play the game" no longer doubles the music
+- Go live, start a song, then hit "Play the game" on the stage page. You should hear the music once (your own page's sound), not a second, late copy from the game view.
+- A YouTube video on the Jumbotron inside the game view stays muted too.
+- Viewers should no longer hear an echo while you're in the game view (the doubled sound was getting captured into your stream).
+
+## v1.82.309 — Chat bubbles keep lowercase
+- Say something in hang out / venue chat ("we can try a minigame"): the bubble shows it as typed, lower and upper case, in a matching pixel font (Tiny5). The rest of the UI stays in the all-caps pixel font.
+- Check it on the host screen (white bubble) and in the venue (dark bubble).
+
+## v1.82.308 — Instrument search works mid-jam
+- In a jam, open the instrument picker (any family, e.g. Woodwinds), click the search box and type: the letters show up and the list filters. Before, the jam's keyboard grabbed every key as a note.
+- Esc still closes things as before.
+
 ## v1.82.307 — Drum tech (new tank)
 - Pick **Drum tech** under TANK.
 - **Cymbal** (attack): short, wide swing.

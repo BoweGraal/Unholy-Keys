@@ -152,7 +152,7 @@ var PXEMO=(function(){
     function pxOf(g){var m=/(\d+(?:\.\d+)?)px/.exec(g.font);return m?+m[1]:12;}
     P.fillText=function(t,x,y,mw){if(typeof t==="string"&&TEST.test(t)&&!this.__px){this.__px=1;try{draw(this,t,x,y,pxOf(this),this.textAlign,this.fillStyle,null);}finally{this.__px=0;}return;}return f0.apply(this,arguments);};
     P.strokeText=function(t,x,y,mw){if(typeof t==="string"&&TEST.test(t)&&!this.__px){var tt=t.replace(new RegExp(RX.source,RX.flags),function(m0,k){return I[k]?"\u2002\u2002":"";});return s0.call(this,tt,x,y);}return s0.apply(this,arguments);};
-    if(fd&&fd.set)Object.defineProperty(P,"font",{get:fd.get,set:function(v){if(typeof v==="string"&&v.indexOf("Silkscreen")<0)v=v.replace(/(\d+(?:\.\d+)?px)(\/[^ ]+)?\s+.*$/,"$1 'Silkscreen',ui-monospace,monospace");fd.set.call(this,v);},configurable:true});})();
+    if(fd&&fd.set)Object.defineProperty(P,"font",{get:fd.get,set:function(v){if(typeof v==="string"&&v.indexOf("Silkscreen")<0&&v.indexOf("Tiny5")<0)v=v.replace(/(\d+(?:\.\d+)?px)(\/[^ ]+)?\s+.*$/,"$1 'Silkscreen',ui-monospace,monospace");fd.set.call(this,v);},configurable:true});})();
   /* the few symbols set in CSS (::before / ::after) get their pixel icon as a crisp background */
   (function(){var st=document.createElement("style"),u=function(k){return 'url("'+url(k)+'")';};
     st.textContent="#skiScore::before,#ppScore::before{content:\"\"!important;display:inline-block;width:18px;height:18px;margin-right:8px;vertical-align:-2px;background:"+u("⛷")+" center/contain no-repeat;image-rendering:pixelated}"+
