@@ -28,16 +28,16 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.320"></script>
-<script src="tune.js?v=1.82.320"></script>
-<script src="gfx.js?v=1.82.320"></script>
-<script src="art.js?v=1.82.320"></script>
-<script src="chart2.js?v=1.82.320"></script>
-<script src="qr.js?v=1.82.320"></script>
-<script src="voice.js?v=1.82.320"></script>
-<script src="instruments.js?v=1.82.320"></script>
-<script src="kart.js?v=1.82.320"></script>
-<script src="explain.js?v=1.82.320"></script>
+<script src="px8.js?v=1.82.321"></script>
+<script src="tune.js?v=1.82.321"></script>
+<script src="gfx.js?v=1.82.321"></script>
+<script src="art.js?v=1.82.321"></script>
+<script src="chart2.js?v=1.82.321"></script>
+<script src="qr.js?v=1.82.321"></script>
+<script src="voice.js?v=1.82.321"></script>
+<script src="instruments.js?v=1.82.321"></script>
+<script src="kart.js?v=1.82.321"></script>
+<script src="explain.js?v=1.82.321"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8356,8 +8356,9 @@ var PUSHG=(function(){
     function hide(){clearTimeout(tm);tm=null;pid=null;if(tip)tip.classList.remove("on");}
     function show(id){if(tip&&tip.parentNode!==document.body)document.body.appendChild(tip);if(!tip||!st)return;var c=P.CLASSES[st.cls[myId]];if(!c)return;var k=SLOT[id],m=c.kit.filter(function(q){return q.k===k;})[0];if(!m)return;
       var cdTx="",cdL=k==="sp1"||k==="sp2"?P.cdLeft(st,myId,k,Date.now()):0,q=ARMQ(k);if(cdL>0)cdTx="Ready in "+Math.ceil(cdL/1000)+"s";else if(k==="sup")cdTx=(st.sup[myId]||0)>=1?"Ready!":"Charging: "+Math.floor((st.sup[myId]||0)*100)+"%";
-      tip.innerHTML='<span>'+LB[k]+' · '+c.name.toUpperCase()+'</span><b>'+m.n+'</b>'+m.d+(q?'<em>Tap, then aim with the right stick and let go</em>':'')+(cdTx?'<em>'+cdTx+'</em>':'');tip.classList.add("on");
+      tip.innerHTML='<span>'+LB[k]+' · '+c.name.toUpperCase()+'</span><b>'+m.n+'</b>'+m.d+(q?'<em>'+(window.UKPAD&&UKPAD.on?'Press it, aim with the right stick, then R1':'Tap, then aim with the right stick and let go')+'</em>':'')+(cdTx?'<em>'+cdTx+'</em>':'');tip.classList.add("on");
       var tw=tip.offsetWidth,th=tip.offsetHeight,lx=Math.round((innerWidth-tw)/2),ly=innerHeight>innerWidth?Math.round(Math.max(200,innerHeight*0.3)):Math.round(Math.max(90,innerHeight*0.22));tip.style.left=lx+"px";tip.style.top=Math.min(ly,innerHeight-th-10)+"px";}   /* up top in the middle: never over the sticks or the buttons */
+    window.__puTip={show:show,hide:hide};   /* the controller holds a button for this too */
     Object.keys(SLOT).forEach(function(id){var b=$(id);if(!b)return;
       b.addEventListener("pointerdown",function(e){hide();pid=e.pointerId;x0=e.clientX;y0=e.clientY;tm=setTimeout(function(){show(id);},1000);},true);
       b.addEventListener("pointermove",function(e){if(e.pointerId!==pid||!tm)return;if(Math.hypot(e.clientX-x0,e.clientY-y0)>14){clearTimeout(tm);tm=null;}},true);   /* dragging the stick isn't a long press */
@@ -11588,7 +11589,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.320",SERVER_VERSION="";
+var PAGE_VERSION="1.82.321",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -11817,6 +11818,7 @@ var PAD=(function(){
   function btnMap(){var m=mode();
     var face=m==="step"||m==="keys4"?{0:"ArrowDown",1:"ArrowRight",2:"ArrowLeft",3:"ArrowUp"}:m==="free"?{0:"Space"}:{0:"Space",1:"KeyE",2:"KeyQ",3:"KeyF"};
     face[4]="Comma";face[5]="Period";face[6]="ShiftLeft";face[7]="ShiftLeft";if(m==="push"){face[0]="Space";face[1]="KeyE";face[2]="KeyQ";face[3]="KeyF";face[5]="KeyJ";face[7]="KeyV";face[4]="KeyQ";face[6]="KeyE";}   /* PS layout: ✕ jump, □ / L1 spell 1, ○ / L2 spell 2, △ ultimate, R1 fire, R2 alt fire */   /* Push the amp: R1 primary fire, R2 alt fire, L1 spell 1, L2 spell 2 (A attack, X spell 1, B spell 2, Y ultimate as before) */face[12]="ArrowUp";face[13]="ArrowDown";face[14]="ArrowLeft";face[15]="ArrowRight";return face;}
+  var holdTip={};
   function hintSwap(on){window.UKPAD=on?state:null;if(mode()!=="push")return;if(window.PUSHG&&PUSHG.relabel){PUSHG.relabel();return;}var h=document.getElementById("moveHint");if(!h)return;if(on){h.dataset.kb=h.textContent;h.textContent=PUSH_PAD_HINT;}else if(h.dataset.kb)h.textContent=h.dataset.kb;}   /* Push the amp: the button hints switch to the controller's */
   function pad(){var gs=navigator.getGamepads?navigator.getGamepads():[];for(var i=0;i<gs.length;i++)if(gs[i]&&gs[i].connected)return gs[i];return null;}
   function tick(){requestAnimationFrame(tick);var g=pad(),now=performance.now();
@@ -11838,7 +11840,9 @@ var PAD=(function(){
       if(b===8){if(is){key("Escape",true);key("Escape",false);}continue;}   /* Back */
       if(menu){if(!is)continue;if(b===0)press();else if(b===1){key("Escape",true);key("Escape",false);}else if(b===12)nav("u");else if(b===13)nav("d");else if(b===14)nav("l");else if(b===15)nav("r");continue;}
       if(mode()==="free"&&is&&(b===3||b===1)){cycle(b===3?"#fdUI [data-s]":"#fdUI [data-sub]");continue;}
-      var code=map[b];if(code){pressed[b]=code;key(code,is);}}
+      var code=map[b];if(code){pressed[b]=code;key(code,is);}
+      if(mode()==="push"){var TIPB={5:"puAtk",4:"puS1",2:"puS1",6:"puS2",1:"puS2",3:"puSup"}[b];if(TIPB){if(is)holdTip[b]=now;else{delete holdTip[b];if(window.__puTip)window.__puTip.hide();}}}}   /* hold a move's button: what it does */
+    if(mode()==="push")for(var hb in holdTip){if(holdTip[hb]&&now-holdTip[hb]>1000){holdTip[hb]=0;if(window.__puTip)window.__puTip.show({5:"puAtk",4:"puS1",2:"puS1",6:"puS2",1:"puS2",3:"puSup"}[hb]);}}
     /* the menus: the left stick moves the highlight too (a push, then repeats while held) */
     if(menu){var d=Math.abs(L[0])>Math.abs(L[1])?(L[0]>0.5?"r":L[0]<-0.5?"l":""):(L[1]>0.5?"d":L[1]<-0.5?"u":"");
       if(d&&(d!==navDir||now-navAt>(navDir===d?180:0))){nav(d);navAt=now+(d!==navDir?220:0);}navDir=d;}
@@ -12969,8 +12973,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.320"></script>
-<script src="keyquest.js?v=1.82.320"></script>
+<script src="lab.js?v=1.82.321"></script>
+<script src="keyquest.js?v=1.82.321"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>
