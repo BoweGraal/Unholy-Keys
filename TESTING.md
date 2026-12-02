@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.309 — Chat bubbles keep lowercase
+- Say something in hang out / venue chat ("we can try a minigame"): the bubble shows it as typed, lower and upper case, in a matching pixel font (Tiny5). The rest of the UI stays in the all-caps pixel font.
+- Check it on the host screen (white bubble) and in the venue (dark bubble).
+
 ## v1.82.308 — Instrument search works mid-jam
 - In a jam, open the instrument picker (any family, e.g. Woodwinds), click the search box and type: the letters show up and the list filters. Before, the jam's keyboard grabbed every key as a note.
 - Esc still closes things as before.

@@ -28,17 +28,17 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.308"></script>
-<script src="tune.js?v=1.82.308"></script>
-<script src="gfx.js?v=1.82.308"></script>
-<script src="art.js?v=1.82.308"></script>
-<script src="chart2.js?v=1.82.308"></script>
-<script src="qr.js?v=1.82.308"></script>
-<script src="voice.js?v=1.82.308"></script>
-<script src="instruments.js?v=1.82.308"></script>
-<script src="kart.js?v=1.82.308"></script>
-<script src="explain.js?v=1.82.308"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<script src="px8.js?v=1.82.309"></script>
+<script src="tune.js?v=1.82.309"></script>
+<script src="gfx.js?v=1.82.309"></script>
+<script src="art.js?v=1.82.309"></script>
+<script src="chart2.js?v=1.82.309"></script>
+<script src="qr.js?v=1.82.309"></script>
+<script src="voice.js?v=1.82.309"></script>
+<script src="instruments.js?v=1.82.309"></script>
+<script src="kart.js?v=1.82.309"></script>
+<script src="explain.js?v=1.82.309"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--bg:#0a0a0f;--bg2:#12121a;--bg3:#1a1a25;--bg4:#22222f;--tx:#e0e0e8;--tx2:#8888a0;--tx3:#555568;
@@ -11531,7 +11531,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.308",SERVER_VERSION="";
+var PAGE_VERSION="1.82.309",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -12368,7 +12368,7 @@ function pad2(n){var s=n.toString(16);return s.length<2?"0"+s:s;}
    ============================================================ */
 /* a speech bubble: the whole message, wrapped onto as many lines as it needs (nothing cut off) */
 function drawBubble(x,y,text){
-  ctx.font="12px 'Silkscreen',ui-monospace,monospace";
+  ctx.font="13px 'Tiny5','Silkscreen',ui-monospace,monospace";   /* chat keeps its own capitals (the UI font is all caps) */
   var maxW=Math.min(220,Math.max(140,W*0.3)),words=String(text).split(/\s+/),lines=[],line="";
   words.forEach(function(wd){
     while(ctx.measureText(wd).width>maxW-16&&wd.length>1){var k=wd.length;while(k>1&&ctx.measureText(wd.slice(0,k)).width>maxW-16)k--;if(line){lines.push(line);line="";}lines.push(wd.slice(0,k));wd=wd.slice(k);}
@@ -12878,8 +12878,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.308"></script>
-<script src="keyquest.js?v=1.82.308"></script>
+<script src="lab.js?v=1.82.309"></script>
+<script src="keyquest.js?v=1.82.309"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>

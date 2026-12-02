@@ -28,14 +28,14 @@
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="gfx.js?v=1.82.308"></script>
-<script src="px8.js?v=1.82.308"></script>
-<script src="art.js?v=1.82.308"></script>
-<script src="qr.js?v=1.82.308"></script>
-<script src="voice.js?v=1.82.308"></script>
-<script src="instruments.js?v=1.82.308"></script>
-<script src="kart.js?v=1.82.308"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<script src="gfx.js?v=1.82.309"></script>
+<script src="px8.js?v=1.82.309"></script>
+<script src="art.js?v=1.82.309"></script>
+<script src="qr.js?v=1.82.309"></script>
+<script src="voice.js?v=1.82.309"></script>
+<script src="instruments.js?v=1.82.309"></script>
+<script src="kart.js?v=1.82.309"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--bg:#0a0a0f;--bg2:#12121a;--bg3:#1a1a25;--bg4:#22222f;--tx:#e0e0e8;--tx2:#8888a0;--tx3:#555568;
@@ -5057,7 +5057,7 @@ document.getElementById("liveStop").onclick=function(){endLive();};
 /* your own playing, for the lights that follow it (Show tab), in your previews and stage view */
 /* the version label at the bottom of the sidebar: this page's version, a warning if a cached script is older,
    and the server's version once you're live (so you can tell Render has the new build) */
-var PAGE_VERSION="1.82.308",SERVER_VERSION="";
+var PAGE_VERSION="1.82.309",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -5332,7 +5332,7 @@ function audPerson(g,x,y,color,name,sc,dance,seed,glow,now,nameColor,walk,pose,h
   return y-19*p+bob;   /* top of the head, for the speech bubble */
 }
 function audBubble(g,x,headY,text,color,alpha,W){
-  g.font="12px system-ui,sans-serif";
+  g.font="13px 'Tiny5','Silkscreen',ui-monospace,monospace";   /* chat keeps its own capitals (the UI font is all caps) */
   var maxW=Math.min(220,Math.max(140,W*.3)),lines=audWrap(g,text,maxW-14,12),tw=0;   /* the whole message, however many lines */
   lines.forEach(function(l){tw=Math.max(tw,g.measureText(l).width);});
   var bw=tw+14,bh=lines.length*15+8,bx=Math.max(3,Math.min(W-bw-3,x-bw/2)),by=Math.max(3,headY-bh-9);
