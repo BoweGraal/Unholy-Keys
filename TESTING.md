@@ -1688,6 +1688,17 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.313 — PUSH IT as its own game (host / join, best of 3)
+- Main menu → **⚔ Push It** → **Host a match** or **Join a match**.
+- Host: your room is made and you land in the jam room with the **⚔ MATCH** panel open: room code, bots (No bots / 2v2 / 3v3 / 4v4, default 4v4), game length (3/4/5 min), optional music (+ Add songs; friends' songs go on the list too), **START THE MATCH · BEST OF 3**.
+- Everyone hangs out in the jam room until you start. Start: teams are made even (people split first, then bots) and stay the same all match.
+- Each game: countdown, then play until the amp reaches an end or time's up (whoever has it on the other side wins; dead centre is a draw and doesn't count). The game HUD shows "G2 1–0"; cards between games ("RED TAKES GAME 1", "GAME 3 · DECIDER"), then "BLUE WINS THE MATCH!" and everyone's back in the jam room.
+- Classes carry over between games. Songs on the list play back to back as background music during the match (no games of their own); no songs = no music, the match still runs.
+- **Join mid-match**: a bot steps aside and you take it over (its team, class, health and spot): "YOU TOOK OVER RUNE".
+- The host can end the match early from the MATCH panel.
+- **Walking feet match the movement**: in Push the amp, steps now follow the ground you actually cover. Tilt the stick a little (or move while attacking/slowed) and the feet step slowly; full speed looks like before. Same for everyone else on screen.
+- **Server change: redeploy on Render.**
+
 ## v1.82.312 — Pit boss (new tank)
 - Pick **Pit boss** under TANK (480 HP).
 - **Amp blast** (attack): shotgun spread of 6 sound waves. All 6 land up close (~66 dmg), only a couple at range.

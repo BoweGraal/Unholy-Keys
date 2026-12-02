@@ -65,7 +65,7 @@ module.exports = function(api) {
     var r = rooms[code]; if (!r) return;
     var fill = r.botFill || 0, real = realCount(r), bots = botsIn(r), want = Math.max(0, Math.min(MAX_FILL, fill - real));
     if (!fill) want = 0;
-    while (bots.length > want) removeBot(bots.pop());
+    while (bots.length > want) { var drop = api.pickDrop ? api.pickDrop(code, bots) : null; if (drop && bots.indexOf(drop) >= 0) { bots.splice(bots.indexOf(drop), 1); removeBot(drop); } else removeBot(bots.pop()); }   /* mid-game, the person who just joined takes over this bot */
     var tries = 0;
     while (bots.length < want && tries++ < MAX_FILL) { var nb = makeBot(code, r); if (!nb) break; bots.push(nb); }
     if (r.performer) api.send(r.performer, { type: "bots-info", fill: fill, bots: bots.length, real: real });
