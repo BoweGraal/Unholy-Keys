@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.316 — Controller aiming, R1/R2 fire, jump
+- **Controller in Push the amp:** the right stick aims (holds the aim for a moment after you let go; the character faces it). R1 (or A) = primary fire, R2 = alt fire (Bard heal notes, Conductor heal, Shredder beam, Drum tech shield; classes without an alt fire just attack). L1 = spell 1, L2 = spell 2, B = spell 2, Y = ultimate, **X = jump**.
+- **Jump (everyone):** Space on PC, X on a controller. A short hop (about half a second, the shadow stays on the floor): while you're up you clear the Roadie's traps and slow zones. Shows for everyone.
+- On PC, Space used to be attack (keyboard-only); attack is left click or J now. The move hint lists right click alt fire and Space jump.
+- **Server change (new jump action): redeploy on Render.**
+
 ## v1.82.315 — Pit boss: tighter, harder Amp blast
 - Spread is about half as wide, so all 6 waves land up to ~3 tiles away (was ~1.5). Damage per wave 11 → 13 (78 if all land), reach 4.4 → 5 tiles, waves a bit faster.
 - The flash wedge shows the narrower spread.
