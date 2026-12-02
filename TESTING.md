@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.322 — Weapons in the hand
+- Every Push the amp weapon (keytar, amp blaster, cymbal, wrench, sticks, DJ disc, mic, blade, baton) is now drawn gripped in the character's right hand, and the arms reach the way you're aiming, so nothing floats in front of the body any more. Facing away, it's behind them.
+- Shots still leave from the weapon's tip (it follows the hand now).
+- Check all 8 aim directions for each class; the Bassist, Shredder (guitar) and Bard (harp) are unchanged.
+
 ## v1.82.321 — Hold a controller button: what the move does
 - With a controller in Push the amp, hold a move's button for a second (R1 weapon, L1 / □ spell 1, L2 / ○ spell 2, △ super): the same explainer as a phone's long press pops up top. Let go and it closes. The move still happens as normal.
 - For aimed spells the explainer says "Press it, aim with the right stick, then R1" on a controller.
