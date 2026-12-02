@@ -1688,6 +1688,17 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.307 — Drum tech (new tank)
+- Pick **Drum tech** under TANK.
+- **Cymbal** (attack): short, wide swing.
+- **Drum shield** (spell 1): phone: tap DRUM, then hold the right stick and aim; let go to drop it. PC: hold Q or hold right click; the drum follows the mouse.
+  - Shots from the front stop on the drum for everyone behind you. Hits from the front land on the drum, not you. You move slower while it's up.
+  - The drum has 600 health (shown under it and on the button). When it breaks it's out for 5 s; it refills while lowered.
+- **Drum charge** (spell 2): tap, aim, let go. Charges 5 tiles and shoves enemies along in front of you. Drive one into a wall: extra damage and a 1.2 s stun ("SLAMMED!").
+- **Thunder roll** (super): a dome round you for 3 s; teammates inside take no damage.
+- Bots play it too (shield up while closing in, charge, dome when the team's stacked).
+- **Server change: redeploy on Render** (new actions sh1/sha/sh0).
+
 ## v1.82.306 — Bard Dance party brings down the disco ball
 - The Bard's ultimate now drops a disco ball on its chain above the Bard. It spins (mirrored facets twinkling), throws coloured spots that swirl round the floor across the dance circle with a few light rays, and is pulled back up when the dance ends.
 - Check: as the Bard, fire DANCE near enemies.
