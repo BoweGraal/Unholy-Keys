@@ -1688,6 +1688,16 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.312 — Pit boss (new tank)
+- Pick **Pit boss** under TANK (480 HP).
+- **Amp blast** (attack): shotgun spread of 6 sound waves. All 6 land up close (~66 dmg), only a couple at range.
+- **Get the hook** (spell 1): tap, aim, let go. The stage hook flies out on a rope; whoever it catches gets dragged right up to you ("GOT THE HOOK!").
+- **Gong mallet** (spell 2): the mallet comes off her back for one huge, wide swing ("BONNNG"). Everyone hit gets **FEEDBACK** (orange crackle over them): damage over time for 3 s.
+- **Wall of death** (super): charge forward through the crowd; everyone hit gets FEEDBACK and only gets half healing for 4 s.
+- **Crowd energy** (passive): FEEDBACK damage heals her. Shows as PASSIVE in the picker.
+- Bots play it (hook from mid range, gong up close, Wall of death into groups).
+- No server change needed (uses the existing atk/sp1/sp2/sup actions), but art.js rules changed: **redeploy on Render** so online games know the class.
+
 ## v1.82.311 — Every attack shows where it hits
 - Melee swings flash a wedge the exact reach and width of the hit (bright edge + filled area): Drum tech cymbal, Bassist (each of the 3 hits, the slam is bigger), Roadie wrench, Blade (per hit), Singer shout, Drummer kick. Gold on a crit.
 - Charges show the strip they hit: Drum tech's drum charge and the Bassist's CAB charge draw both edges of the path.
