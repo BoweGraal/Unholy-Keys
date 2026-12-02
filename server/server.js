@@ -228,7 +228,51 @@ function pushTick(code) { var r = rooms[code], rd = r && r.round, c = rd && rd.p
   if ((rd.phase === "countdown" || rd.phase === "play") && PUSH.fill && now - (c.fillAt || 0) > 500) { c.fillAt = now; var bset = {}; r.viewers.forEach(function(v) { if (v.ws && v.ws.bot) bset[v.ws.viewerId] = 1; }); PUSH.fill(c.st, now, function(id) { return !!bset[id]; }); }   /* bots take the classes the team is missing */
   var ev = []; if (rd.phase === "play") ev = PUSH.tick(c.st, c.I, now, dt); else if (rd.phase === "tally" || rd.phase === "results") { ev = PUSH.timeUp(c.st); if (!ev.length) { clearInterval(c.timer); c.timer = null; return; } }
   else return;
+  if (rd.phase === "play" && rd.match && (c.st.win >= 0 || now - rd.playAt >= rd.match.ms)) { ev = ev.concat(PUSH.timeUp(c.st)); pushSend(code, c, ev); pushScores(code, c); matchGameOver(code); return; }   /* a match game ends the moment the amp gets home (or time's up) */
   if (ev.length || now - (c.sentAt || 0) > 150) pushSend(code, c, ev); if (now - (c.scAt || 0) > 1000 || ev.length) { c.scAt = now; pushScores(code, c); } }
+/* ── PUSH IT match: best of 3, run by the server ──
+   The host starts it from the lobby (everyone hanging out in the jam room). Teams are made even once (people split first,
+   then bots) and kept for the whole match. Each game: a countdown, then play until the amp reaches a team's end or time's up
+   (whoever has it on the other side wins, dead centre is a draw and doesn't count). First to 2 wins; then back to the lobby.
+   Someone joining mid-match takes over a bot: its team, class, health and spot. */
+var MATCH_GAME_MS = 240000, MATCH_GAP_MS = 9000;
+function matchPublic(m) { return { g: m.g, wins: m.wins, best: 3, over: m.over ? 1 : 0, winner: m.winner === undefined ? -1 : m.winner, ms: m.ms }; }
+function matchTeams(r) { var hum = [], bot = [], t = {}; r.viewers.forEach(function(v, id) { if (v.ws && v.ws.watch) return; (v.ws && v.ws.bot ? bot : hum).push(id); });
+  [hum, bot].forEach(function(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } });
+  var n = [0, 0]; hum.concat(bot).forEach(function(id) { var k = n[0] <= n[1] ? 0 : 1; if (n[0] === n[1]) k = Math.random() < 0.5 ? 0 : 1; t[id] = k; n[k]++; });   /* people split first, then bots fill in evenly */
+  return t; }
+function matchStart(code, o) { var r = rooms[code]; if (!r || !PUSH) return; roundStop(r); if (r.round && r.round.push && r.round.push.timer) clearInterval(r.round.push.timer);
+  r.match = { g: 0, wins: [0, 0], ms: intIn(o && o.ms, 60000, 600000, MATCH_GAME_MS), teams: matchTeams(r) };
+  broadcast(code, { type: "push-match", m: matchPublic(r.match), start: 1 }); setTimeout(function() { matchGame(code); }, 1500); }
+function matchGame(code) { var r = rooms[code], m = r && r.match; if (!m || m.over) return;
+  m.g++; if (r.stage && Object.keys(r.stage).length) stageClear(code, "song"); roundStop(r); if (r.round && r.round.push && r.round.push.timer) clearInterval(r.round.push.timer);
+  r.roundN = (r.roundN || 0) + 1; var cd = m.g === 1 ? 12000 : 8000, beats = []; for (var b = 0; b < m.ms; b += 500) beats.push(b);   /* no song needed: a 120 bpm beat for the on-the-beat crits */
+  var rd = r.round = { n: r.roundN, mode: "push", isBattle: false, tug: { s: [0, 0], done: false }, title: "PUSH IT · Game " + m.g, phase: "countdown", chart: { bpm: 120, dur: m.ms, gameMs: m.ms, beats: beats, steps: [], arrows: 0, peaks: [], drop: 0, keys: [], sections: [], hand: 0 },
+    startAt: Date.now() + cd, ts0: null, playAt: 0, votes: new Map(), dancers: [], tick: null, timer: null, match: m };
+  r.viewers.forEach(function(v) { v.roundScore = 0; v.roundBase = 0; v.danced = false; });
+  var pmp = PUSH.defaultMap(), pmi = PUSH.info(pmp), pids = []; r.viewers.forEach(function(v, id) { if (!(v.ws && v.ws.watch)) pids.push(id); });
+  var st = PUSH.newState(pmi, []); pids.forEach(function(id) { if (m.teams[id] === undefined) m.teams[id] = PUSH.teamOf({ teams: m.teams }, id); st.teams[id] = m.teams[id]; });   /* the same teams every game */
+  rd.push = { map: pmp, I: pmi, st: st, humans: {} }; pids.forEach(function(id) { var v = r.viewers.get(id); if (!(v.ws && v.ws.bot)) rd.push.humans[id] = 1; PUSH.pick(st, id, (m.cls && m.cls[id]) || "bass"); });
+  rd.push.timer = setInterval(function() { pushTick(code); }, 100);
+  broadcast(code, { type: "push-match", m: matchPublic(m) }); broadcast(code, roundPublic(r));
+  rd.timer = setTimeout(function() { if (r.round !== rd || rd.phase !== "countdown") return; rd.phase = "play"; rd.playAt = Date.now(); broadcast(code, roundPublic(r)); rd.tick = setInterval(function() { roundStandings(code); }, 3000); }, cd); }
+function matchGameOver(code) { var r = rooms[code], rd = r && r.round, m = r && r.match; if (!rd || !m || rd.phase !== "play") return;
+  var w = rd.push.st.win; if (w === 0 || w === 1) m.wins[w]++; m.cls = rd.push.st.cls;   /* keep everyone's class for the next game */
+  if (m.wins[0] >= 2 || m.wins[1] >= 2 || m.g >= 5) { m.over = true; m.winner = m.wins[0] > m.wins[1] ? 0 : m.wins[1] > m.wins[0] ? 1 : 2; }
+  roundStop(r); rd.phase = "tally"; broadcast(code, { type: "round", phase: "tally", n: rd.n }); broadcast(code, { type: "push-match", m: matchPublic(m), game: w });
+  rd.timer = setTimeout(function() { roundFinish(code); }, 1500);
+  setTimeout(function() { var rr = rooms[code]; if (!rr || rr.match !== m) return; if (m.over) { rr.match = null; if (rr.round === rd && rd.phase === "result") { rd.phase = "off"; broadcast(code, { type: "round", phase: "off", n: rd.n }); } broadcast(code, { type: "push-match", m: matchPublic(m), done: 1 }); } else matchGame(code); }, m.over ? MATCH_GAP_MS + 4000 : MATCH_GAP_MS); }
+function matchStop(code) { var r = rooms[code]; if (!r || !r.match) return; var m = r.match; r.match = null; m.over = true; m.winner = -1; roundStop(r); if (r.round) { if (r.round.push && r.round.push.timer) clearInterval(r.round.push.timer); r.round.phase = "off"; broadcast(code, { type: "round", phase: "off", n: r.round.n }); } broadcast(code, { type: "push-match", m: matchPublic(m), done: 1, stopped: 1 }); }
+/* someone joined mid-game and a bot makes room for them: they take over a bot on the team that needs a person */
+function pushHandoff(code, bots) { var r = rooms[code], rd = r && r.round, c = rd && rd.push; if (!c || (rd.phase !== "play" && rd.phase !== "countdown") || !bots.length) return null;
+  var st = c.st, h = null; r.viewers.forEach(function(v, id) { if (!(v.ws && (v.ws.bot || v.ws.watch)) && !c.humans[id]) h = id; }); if (!h) return null;
+  var hn = [0, 0]; for (var k in c.humans) if (st.teams[k] === 0 || st.teams[k] === 1) hn[st.teams[k]]++;
+  var want = hn[0] <= hn[1] ? 0 : 1, b = bots.filter(function(x) { return st.teams[x.viewerId] === want; })[0] || bots[bots.length - 1], bid = b.viewerId, now = Date.now();
+  c.humans[h] = 1; st.teams[h] = st.teams[bid] !== undefined ? st.teams[bid] : want; st.cls[h] = st.cls[bid] || "bass"; st.hp[h] = st.hp[bid] !== undefined ? st.hp[bid] : PUSH.maxHp(st, h); st.sup[h] = st.sup[bid] || 0; st.score[h] = st.score[bid] || 0;
+  var q = st.pos[bid]; if (q) { st.pos[h] = [q[0], q[1], now]; (st.slid = st.slid || {})[h] = [q[0], q[1], now]; } if (st.dead && st.dead[bid] > now) st.dead[h] = st.dead[bid];
+  ["teams", "cls", "hp", "sup", "pos", "dead", "score"].forEach(function(f) { if (st[f]) delete st[f][bid]; }); if (r.match) { r.match.teams[h] = st.teams[h]; delete r.match.teams[bid]; }
+  var bv = r.viewers.get(bid), hv = r.viewers.get(h), ev = [{ k: "takeover", id: h, from: bid, name: bv ? bv.name : "", cls: st.cls[h], t: st.teams[h] }]; if (q) ev.push({ k: "warp", id: h, x: +q[0].toFixed(2), y: +q[1].toFixed(2) });
+  setImmediate(function() { pushSend(code, c, ev); }); return b; }
 function ctfPublic(c) { if (!c) return null; var nw = Date.now(), st = c.st, o = { map: c.map, teams: st.teams, flags: st.flags, caps: st.caps, rf: c.I.refills.map(function(q, i) { return CTF.refillLeft(st, i, nw); }) };
   if (st.kart) {   /* Kart Flag: ms left on timers (clocks differ), oil spots, who holds what */
     var left = function(m) { var r = {}; for (var k in m) { var l = (m[k] || 0) - nw; if (l > 0) r[k] = l; } return r; }, cd = {}; for (var id in st.cd) { var l2 = CTF.cdLeft(st, id, nw); if (l2 > 0) cd[id] = l2; }
@@ -276,7 +320,7 @@ function battleNow(rd) { var b = rd.battle; if (!b) return -1; var p = Date.now(
 
 function roundPublic(r) {
   var rd = r.round; if (!rd || rd.phase === "result" || rd.phase === "off") return null;
-  var o = { type: "round", phase: rd.phase, n: rd.n, mode: rd.mode, title: rd.title, chart: rd.chart, battle: !!rd.isBattle }; if (rd.ice) o.ice = 1; if (rd.link) o.link = rd.link; if (rd.track) o.track = rd.track; if (rd.ski) o.ski = rd.ski; if (rd.ctf) { o.ctf = ctfPublic(rd.ctf); if (rd.ctf.kart) o.kflag = 1; } if (rd.push) o.push = pushPublic(rd.push, true);
+  var o = { type: "round", phase: rd.phase, n: rd.n, mode: rd.mode, title: rd.title, chart: rd.chart, battle: !!rd.isBattle }; if (rd.ice) o.ice = 1; if (rd.link) o.link = rd.link; if (rd.track) o.track = rd.track; if (rd.ski) o.ski = rd.ski; if (rd.ctf) { o.ctf = ctfPublic(rd.ctf); if (rd.ctf.kart) o.kflag = 1; } if (rd.push) o.push = pushPublic(rd.push, true); if (rd.match) o.match = matchPublic(rd.match);
   if (rd.phase === "countdown") o.ms = Math.max(0, rd.startAt - Date.now());
   if (rd.phase === "play") { o.ts0 = rd.ts0; o.pos = rd.paused ? rd.pausePos : Date.now() - rd.playAt; if (rd.paused) o.paused = 1; if (rd.spot) { o.spot = rd.spot; o.ring = rd.ring; } if (rd.mode === "mosh") o.tug = rd.tug.s; if (rd.battle) o.b = battlePublic(rd); }
   if (rd.phase === "vote") { o.ms = Math.max(0, rd.voteEnd - Date.now()); o.dancers = rd.dancers; }
@@ -544,7 +588,7 @@ var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.312";
+var VERSION = "1.82.314";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);
@@ -804,6 +848,7 @@ function onMessage(ws, raw, isBinary) {
     if (msg.type === "round-start" || msg.type === "round-play" || msg.type === "round-end" || msg.type === "round-vote" || msg.type === "round-bvote") { roundMessage(ws, msg); return; }
     /* fill the room with bots up to this many people (0 = no bots) */
     if (msg.type === "bots") { BOTS.setFill(ws.room, msg.fill); return; }
+    if (msg.type === "push-match") { if (msg.op === "start") matchStart(ws.room, msg); else if (msg.op === "stop") matchStop(ws.room); return; }   /* PUSH IT: best of 3 */
     if (msg.type === "kq-open") { var kr = rooms[ws.room]; if (kr.kq) kr.kq.open = !!msg.open; return; }   /* Key Quest: the game started (closed to new players) or back to the lobby */
     if (msg.type === "pbot") { var pr = rooms[ws.room]; if (pr) { pr.pbotOn = !!msg.on; BOTS.perfBot(ws.room, pr.pbotOn && !pr.pPlayer); } return; }
     if (msg.type === "gvote-open") { gvoteOpen(ws.room, msg); return; }
@@ -1118,7 +1163,8 @@ function onMessage(ws, raw, isBinary) {
       if (msg.type === "push-pick") { if (prd3.phase === "countdown" || (prd3.phase === "play" && (!PUSH.canSwap || PUSH.canSwap(pc3.I, pc3.st, ws.viewerId, Date.now())))) { PUSH.pick(pc3.st, ws.viewerId, String(msg.c || "bass")); pushSend(ws.room, pc3, []); } return; }
       if (prd3.phase !== "play") return; var po = msg.o && typeof msg.o === "object" ? msg.o : {}, pa = String(msg.a || "");
       if (["atk", "g1", "ga", "g0", "rock", "sup", "heal", "tempo", "slide", "cab", "sp1", "sp2", "sh1", "sha", "sh0", "b1", "ba", "b0"].indexOf(pa) < 0) return;
-      var pev = PUSH.act(pc3.st, pc3.I, ws.viewerId, pa, Date.now(), { a: +po.a || 0, n: intIn(po.n, 1, 3, 1), crit: !!po.crit, heal: !!po.heal });
+      var pq3 = pc3.st.pos[ws.viewerId], px3 = +po.x, py3 = +po.y; if (pq3 && isFinite(px3) && isFinite(py3) && Math.hypot(px3 - pq3[0], py3 - pq3[1]) < 1.5 && !pc3.I.solid(px3, py3)) pc3.st.pos[ws.viewerId] = [px3, py3, Date.now()];   /* shots leave from where you are on your screen, not where your last position update had you */
+      var pev = PUSH.act(pc3.st, pc3.I, ws.viewerId, pa, Date.now(), { a: +po.a || 0, n: intIn(po.n, 0, 400, 1), crit: !!po.crit, heal: !!po.heal });   /* n: combo hit, charge, or how far away (tenths of a tile) a zone lands */
       if (pev.length) { pushSend(ws.room, pc3, pev); pushScores(ws.room, pc3); }
       return;
     }
@@ -1168,7 +1214,7 @@ function onClose(ws) {
 }
 
 /* bots that keep the room at the size the performer chose (see bots.js) */
-var BOTS = require("./bots.js")({ rooms: rooms, onMessage: onMessage, onClose: onClose, send: send });
+var BOTS = require("./bots.js")({ rooms: rooms, onMessage: onMessage, onClose: onClose, send: send, pickDrop: function(code, bots) { return pushHandoff(code, bots); } });
 
 wss.on("connection", function(ws, req) {
   ws.isAlive = true;

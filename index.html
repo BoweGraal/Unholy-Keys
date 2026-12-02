@@ -28,13 +28,13 @@
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="gfx.js?v=1.82.312"></script>
-<script src="px8.js?v=1.82.312"></script>
-<script src="art.js?v=1.82.312"></script>
-<script src="qr.js?v=1.82.312"></script>
-<script src="voice.js?v=1.82.312"></script>
-<script src="instruments.js?v=1.82.312"></script>
-<script src="kart.js?v=1.82.312"></script>
+<script src="gfx.js?v=1.82.314"></script>
+<script src="px8.js?v=1.82.314"></script>
+<script src="art.js?v=1.82.314"></script>
+<script src="qr.js?v=1.82.314"></script>
+<script src="voice.js?v=1.82.314"></script>
+<script src="instruments.js?v=1.82.314"></script>
+<script src="kart.js?v=1.82.314"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -4942,6 +4942,9 @@ window.ukParty={on:PARTY_ON,bots:function(n){if(n!==undefined)BOTFILL.set(n);ret
   state:function(){var st=window.__ukPL.party.state();return{code:this.code(),items:st.items,show:st.show,playing:typeof LSET!=="undefined"&&!!LSET.playing,tvUrl:this.code()?CAST.url(this.code()):""};},
   start:function(n){return window.__ukPL.party.start(n);},stop:function(){window.__ukPL.party.stop();},remove:function(i){window.__ukPL.party.remove(i);},move:function(i,d){window.__ukPL.party.move(i,d);},add:function(file){window.__ukPL.party.push(file);},
   skipBreak:function(){try{ROUNDS.skipCount();}catch(e){}},
+  /* PUSH IT: start / stop a best-of-3 match (the server runs it); the playlist, if any, plays as background music */
+  match:function(op,o){if(op==="start"){try{if(ROUNDS.current)ROUNDS.end();}catch(e){}liveSend({type:"push-match",op:"start",ms:o&&o.ms});if(o&&o.music)window.__ukPL.music.start();}else{liveSend({type:"push-match",op:"stop"});window.__ukPL.music.stop();}},
+  matchState:function(){return window.__ukMatch||null;},
   unlock:function(){try{Tone.start();}catch(e){}try{var c=Tone.getContext().rawContext;if(c&&c.resume)c.resume();}catch(e){}try{var a=new Audio();a.muted=true;a.play().catch(function(){});}catch(e){}},   /* called from the host's tap in the player screen */
   cast:function(){try{CAST.open();var b=document.querySelector("#castPane .cs-cast");if(b)b.click();}catch(e){}}};
 function goLive(rs){
@@ -5020,6 +5023,7 @@ function goLive(rs){
     if(msg.type==="round-all"){PSCORE.all(msg);return;}
     if(msg.type==="ctf"){CTFVIEW.msg(msg);return;}
     if(msg.type==="round"&&msg.ctf)CTFVIEW.msg(msg.ctf);
+    if(msg.type==="push-match"){window.__ukMatch=msg.done?null:msg.m;if(msg.done)try{window.__ukPL.music.stop();}catch(e){}}   /* PUSH IT match: the music stops with it */
     if(msg.type==="tug"){PMOSH.tug=[+msg.s[0]||0,+msg.s[1]||0];PMOSH.done=!!msg.done;return;}
     if(msg.type==="round"||msg.type==="round-scores"||msg.type==="round-votes"||msg.type==="spotlight"||msg.type==="battle"||msg.type==="bscore")ROUNDS.onMsg(msg);
     if(msg.type==="room-created"){ROUNDS.buttons();BOTFILL.send();VSONGS.send();window.CAST&&window.CAST.count(0);}
@@ -5057,7 +5061,7 @@ document.getElementById("liveStop").onclick=function(){endLive();};
 /* your own playing, for the lights that follow it (Show tab), in your previews and stage view */
 /* the version label at the bottom of the sidebar: this page's version, a warning if a cached script is older,
    and the server's version once you're live (so you can tell Render has the new build) */
-var PAGE_VERSION="1.82.312",SERVER_VERSION="";
+var PAGE_VERSION="1.82.314",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -5865,6 +5869,10 @@ var LSET=(function(){
       if(!PARTY_ON||typeof liveOn==="undefined"||!liveOn)return;liveSend({type:"pl-state",party:1,tv:PARTY_TV?1:0,items:queue.slice(0,40).map(function(x){return{t:x.title||"",by:x.by||""};}),show:{on:show.on?1:0,n:show.n,i:show.i,now:show.now||""}});}
     setInterval(function(){if(PARTY_ON)plState();},15000);   /* now and then, for anyone who missed it */
     if(PARTY_ON){var plFirst=setInterval(function(){if(typeof liveOn!=="undefined"&&liveOn&&LIVERC.room){clearInterval(plFirst);plState();}},300);}   /* as soon as the room is up: everyone knows it's a party (the video goes to the TV) */
+    /* PUSH IT match music: the playlist plays back to back as background music, no games of its own (the server runs the match) */
+    var mWas=null;
+    function musicStart(){if(mWas||!queue.length)return false;mWas={auto:cfg.auto,vote:cfg.vote,voteGame:cfg.voteGame,game:game,games:games.slice()};cfg.auto=true;cfg.vote=false;cfg.voteGame=false;game="off";games=[];playItem(queue[0],500);return true;}
+    function musicStop(){if(!mWas)return;var w=mWas;mWas=null;cfg.auto=w.auto;cfg.vote=w.vote;cfg.voteGame=w.voteGame;game=w.game;games=w.games;try{if(cur)end(false);}catch(e){}}
     function showStart(n){if(!queue.length)return false;cfgWas=cfgWas||{auto:cfg.auto,vote:cfg.vote,voteGame:cfg.voteGame};cfg.auto=true;cfg.vote=false;cfg.voteGame=true;
       show={on:true,n:Math.max(1,Math.min(n|0||queue.length,queue.length)),i:0,now:""};plState();showJamToast("\u{1F389} THE SHOW STARTS: "+show.n+" SONG"+(show.n>1?"S":""),"#F5C518",2600);playItem(queue[0],1500);return true;}
     var showGen=0,pendingIt=null;
@@ -5961,7 +5969,7 @@ var LSET=(function(){
     window.ukPL=function(){return{queue:queue.map(function(x){return x.title;}),reqs:reqs.map(function(r){return{title:r.title,from:r.name,got:r.got,n:r.n};}),lists:D.lists.map(function(L){return L.name+":"+L.items.length;}),history:D.history.map(function(h){return h.items.length;}),favs:Object.keys(D.favs).length,cfg:cfg};};
     window.ukPLadd=function(it){queue.push(it);save();render2();};
     window.ukPLapprove=function(){reqs.slice().forEach(approve);};window.ukPLend=function(){return ended(true);};
-    return{party:{start:showStart,stop:showHalt,state:function(){return{items:queue.map(function(x){return{t:x.title,by:x.by||""};}),show:show};},remove:function(i){if(queue[i]){queue.splice(i,1);save();render2();}},move:function(i,d){var j=i+d;if(queue[i]&&queue[j]){var t=queue[i];queue[i]=queue[j];queue[j]=t;save();render2();}},push:function(file){queue.push({key:"t:"+file,kind:"track",title:clean(file),f:{name:clean(file),filename:file,url:"songs/"+encodeURIComponent(file)},by:"host"});save();render2();}},
+    return{music:{start:musicStart,stop:musicStop,get on(){return !!mWas;}},party:{start:showStart,stop:showHalt,state:function(){return{items:queue.map(function(x){return{t:x.title,by:x.by||""};}),show:show};},remove:function(i){if(queue[i]){queue.splice(i,1);save();render2();}},move:function(i,d){var j=i+d;if(queue[i]&&queue[j]){var t=queue[i];queue[i]=queue[j];queue[j]=t;save();render2();}},push:function(file){queue.push({key:"t:"+file,kind:"track",title:clean(file),f:{name:clean(file),filename:file,url:"songs/"+encodeURIComponent(file)},by:"host"});save();render2();}},
       pick:toPick,hasLists:function(){return D.lists.length>0;},render:renderP,req:req,started:started,ended:ended,voted:voted,get queue(){return queue;},approveAll:function(){reqs.slice().forEach(approve);}};
   })();window.__ukPL=PL;
   window.ukLsetAdd=function(files){BACKING.addFiles(files);setTimeout(render,100);};   /* for testing: add song files as if picked */
