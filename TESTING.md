@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.311 — Every attack shows where it hits
+- Melee swings flash a wedge the exact reach and width of the hit (bright edge + filled area): Drum tech cymbal, Bassist (each of the 3 hits, the slam is bigger), Roadie wrench, Blade (per hit), Singer shout, Drummer kick. Gold on a crit.
+- Charges show the strip they hit: Drum tech's drum charge and the Bassist's CAB charge draw both edges of the path.
+- Projectile attacks (sticks, discs, bolts, notes, rocks, turret shots) were already visible and are unchanged.
+
 ## v1.82.310 — "Play the game" no longer doubles the music
 - Go live, start a song, then hit "Play the game" on the stage page. You should hear the music once (your own page's sound), not a second, late copy from the game view.
 - A YouTube video on the Jumbotron inside the game view stays muted too.
