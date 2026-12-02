@@ -28,16 +28,16 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.317"></script>
-<script src="tune.js?v=1.82.317"></script>
-<script src="gfx.js?v=1.82.317"></script>
-<script src="art.js?v=1.82.317"></script>
-<script src="chart2.js?v=1.82.317"></script>
-<script src="qr.js?v=1.82.317"></script>
-<script src="voice.js?v=1.82.317"></script>
-<script src="instruments.js?v=1.82.317"></script>
-<script src="kart.js?v=1.82.317"></script>
-<script src="explain.js?v=1.82.317"></script>
+<script src="px8.js?v=1.82.318"></script>
+<script src="tune.js?v=1.82.318"></script>
+<script src="gfx.js?v=1.82.318"></script>
+<script src="art.js?v=1.82.318"></script>
+<script src="chart2.js?v=1.82.318"></script>
+<script src="qr.js?v=1.82.318"></script>
+<script src="voice.js?v=1.82.318"></script>
+<script src="instruments.js?v=1.82.318"></script>
+<script src="kart.js?v=1.82.318"></script>
+<script src="explain.js?v=1.82.318"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -272,7 +272,10 @@ body.ctf-kart #ctfDrift{display:block}body.ctf-kart #ctfSprint{width:80px;height
 /* ── payload ── */
 #pushCv{display:none;position:fixed;inset:0;width:100%;height:100%;z-index:19;touch-action:none;image-rendering:pixelated}#pushCv.on{display:block}@media (pointer:fine){#pushCv.on{cursor:none}}
 #pushUI{display:none;position:fixed;inset:0;z-index:21;pointer-events:none}#pushUI.on{display:block}
-@media (pointer:fine){#pushBtns button[data-key]::after{content:attr(data-key);position:absolute;left:4px;top:4px;min-width:16px;height:16px;padding:0 3px;background:#F5C518;color:#120e1e;font:10px/16px "Silkscreen",monospace;text-align:center;box-shadow:0 0 0 2px #000;z-index:3}}
+body.pad-on #pushBtns button::after{position:absolute;left:4px;top:4px;min-width:18px;height:16px;padding:0 3px;background:#1a1530;color:#fff;font:700 10px/16px "Silkscreen",system-ui,sans-serif;text-align:center;box-shadow:0 0 0 2px #000;z-index:3;border-radius:3px}
+body.pad-on #puAtk::after{content:"R1"!important}body.pad-on #puS1::after{content:"L1"!important}body.pad-on #puS2::after{content:"L2"!important}
+body.pad-on #puSup::after{content:"\25B3"!important;color:#3ee0a0!important;font-size:12px!important}body.pad-on #puJump::after{content:"\2715"!important;color:#7aa8ff!important;font-size:12px!important}
+@media (pointer:fine){body:not(.pad-on) #pushBtns button[data-key]::after{content:attr(data-key);position:absolute;left:4px;top:4px;min-width:16px;height:16px;padding:0 3px;background:#F5C518;color:#120e1e;font:10px/16px "Silkscreen",monospace;text-align:center;box-shadow:0 0 0 2px #000;z-index:3}}
 #puTip{display:none;position:fixed;z-index:120;max-width:min(78vw,300px);background:#120e22;box-shadow:0 0 0 3px #000,0 0 0 6px #6a5cff,6px 6px 0 6px rgba(0,0,0,.5);padding:10px 12px;color:#e8e4ff;font:12px/1.45 "Silkscreen",monospace;pointer-events:none}#puTip.on{display:block}
 #puTip span{display:block;font-size:10px;color:#F5C518;letter-spacing:1px}#puTip b{display:block;font-size:15px;color:#fff;margin:2px 0 4px;text-shadow:2px 2px 0 #000}#puTip em{display:block;font-style:normal;margin-top:6px;font-size:10px;color:#8a85b0}
 body.gaming-push #reactBar,body.gaming-push #moveHint,body.gaming-push #actBtns,body.gaming-push #emoteW{display:none}
@@ -5010,7 +5013,7 @@ var GAME=(function(){
     lastFit=0;DEVICE.fit();
     document.getElementById("gameTitle").textContent=m==="push"?"🔊 Push the amp":m==="dragon"?"🐉 Dragon riders":m==="ball"?"⚪ Ball run":m==="swim"?"🐠 Coin dive":m==="fish"?"🎣 Fishing":m==="pond"?"🎣 Pool fishing":m==="dungeon"?"🗡 Dungeon":m==="sweep"?"🛒 The Big Sweep":m==="boats"?"🚤 Bumper boats":m==="ctf"?"🚩 Capture the flag":m==="ski"?"⛷ Ski":m==="pipe"?"🛹 Half pipe":m==="walk"?"💃 Dance walk race":m==="kart"?"🏍 Mars Rally":m==="keepy"?"🎈 Keepy uppy":m==="skate"?(ICE?"⛸ Ice rink":"🛼 Roller rink"):m==="mosh"?"🤘 Mosh pit":m==="free"?"🕺 Free dance":m==="aim"?"🎯 Target dance":m==="keys"?(four?"🥁 Note highway · 4 keys":"🎹 Note highway"):"⬆️ Step dance";
     if(m==="free")setTimeout(function(){if(fStyle<=0)fdPick(1);else fdRender();},0);   /* no blank freestyle: you start in the Two-step */
-    document.getElementById("moveHint").textContent=m==="push"?(matchMedia("(pointer:fine)").matches?"Move: WASD · aim with the mouse · hold left click: attack · right click: alt fire · Q: spell 1 · E: spell 2 · R: ultimate · Space: jump":"Move: the left stick · aim and attack with the right stick · tap a spell, hold any move to see what it does"):m==="dragon"?(matchMedia("(pointer:fine)").matches?"Fly: WASD / arrows · 🔥 left click (fuller bar = bigger) · eat fire notes, right click = SUPER · dodge the imps":"Fly: the stick · 🔥 FIRE (fuller bar = bigger) · eat fire notes, then SUPER · dodge the imps"):m==="ball"?"Run with the arrows / WASD or the stick · keep away from the giant ball · last one standing wins the round":m==="swim"?"Swim with the arrows / WASD or the stick · flick the stick or click to dash that way · on the beat = PERFECT · grab the notes (🎵 = double points)":m==="sweep"?"Push your cart: stick / arrows · GRAB (Space) takes the item in front of you (into the cart if it's close, else in your hands: GRAB at your cart drops it in) · CART (E) lets go / takes it back · full cart → the CHECKOUT at the front banks it · ☕ grinder & 🍬 candy bar ($1.00 ±3¢) bonuses · 🎈 inflatables pay out at the end":m==="dungeon"?"Move: stick / arrows · SWORD (Space) swings (on the beat = CRIT), hold to charge a spin · BLOCK (E, hold) raises your shield · ROLL (Q / Shift) dodges":m==="pond"?"CAST · hold REEL to rise, let go to sink · stick slides the box · stay on the fish · NET when it's over it":m==="fish"?"Drag the water to aim · swoop up to cast · 🐟 under the float bites: flick ← → to jerk the float, ⟳ pulls it in · ❗ turn the reel to hook · ⟳ to the beat ♩ · 🥅 net":m==="boats"?"Steer with the arrows / WASD or the stick · BOOST (Space) to ram · knock them off the edge, don't fall off yourself":m==="ctf"?"Arrows / WASD or the stick to run · hold SPRINT (Space) · grab their flag, bring it home · tag their carrier · block them with your body":m==="ski"?"Point to steer, click to hop · down the mountain; flag zones then jump zones; Space pops you up so you can cut onto a new line":m==="pipe"?"Tap BEAT (Space) on the beat to build speed · swipe at the lip for a dance trick · A/D to lean and spin":m==="walk"?"Keep your cursor in the circle to dance-walk to the finish":m==="kart"?"Push the stick (or WASD) the way you want to go, further is faster, pull back to reverse · Space taps DRIFT to hop, hold it through the turn":m==="keepy"?"Shuffle round with the arrows / WASD or the stick (push it right out sideways to T-step) · Space to jump, again in the air to double jump · Q spin · E twirl · head them up!":m==="skate"&&ICE?"Figure skating routine: you skate the path with everyone · Space (or TAP) on the beat · hold it to spin · arrows dance in the free dance · build speed, then jump on the drop":m==="skate"?"Skate with the arrows / WASD or the stick · JUMP with Space · in the air: hold a direction for tricks":m==="free"?(("ontouchstart" in window)?"Drag your hands and feet to dance · tap the floor to walk":"Drag your hands and feet (or D F J K) · click the floor or arrow keys to walk · Space to jump · Esc to stop"):m==="aim"?"Click each target as its ring closes on it · arrows or WASD walk · Space to stop":m==="keys"&&four?"Play each note on the beat: D F J K (or the arrows), or tap its key · Space to stop":m==="keys"?"Play each note as it lands: A S D F G H J, or tap its key · Space to stop":"Hit each arrow as it reaches the top: arrow keys or the pad · Space to stop";
+    document.getElementById("moveHint").textContent=m==="push"?(window.UKPAD&&UKPAD.on?PUSH_PAD_HINT:matchMedia("(pointer:fine)").matches?"Move: WASD · aim with the mouse · hold left click: attack · right click: alt fire · Q: spell 1 · E: spell 2 · R: ultimate · Space: jump":"Move: the left stick · aim and attack with the right stick · tap a spell, hold any move to see what it does"):m==="dragon"?(matchMedia("(pointer:fine)").matches?"Fly: WASD / arrows · 🔥 left click (fuller bar = bigger) · eat fire notes, right click = SUPER · dodge the imps":"Fly: the stick · 🔥 FIRE (fuller bar = bigger) · eat fire notes, then SUPER · dodge the imps"):m==="ball"?"Run with the arrows / WASD or the stick · keep away from the giant ball · last one standing wins the round":m==="swim"?"Swim with the arrows / WASD or the stick · flick the stick or click to dash that way · on the beat = PERFECT · grab the notes (🎵 = double points)":m==="sweep"?"Push your cart: stick / arrows · GRAB (Space) takes the item in front of you (into the cart if it's close, else in your hands: GRAB at your cart drops it in) · CART (E) lets go / takes it back · full cart → the CHECKOUT at the front banks it · ☕ grinder & 🍬 candy bar ($1.00 ±3¢) bonuses · 🎈 inflatables pay out at the end":m==="dungeon"?"Move: stick / arrows · SWORD (Space) swings (on the beat = CRIT), hold to charge a spin · BLOCK (E, hold) raises your shield · ROLL (Q / Shift) dodges":m==="pond"?"CAST · hold REEL to rise, let go to sink · stick slides the box · stay on the fish · NET when it's over it":m==="fish"?"Drag the water to aim · swoop up to cast · 🐟 under the float bites: flick ← → to jerk the float, ⟳ pulls it in · ❗ turn the reel to hook · ⟳ to the beat ♩ · 🥅 net":m==="boats"?"Steer with the arrows / WASD or the stick · BOOST (Space) to ram · knock them off the edge, don't fall off yourself":m==="ctf"?"Arrows / WASD or the stick to run · hold SPRINT (Space) · grab their flag, bring it home · tag their carrier · block them with your body":m==="ski"?"Point to steer, click to hop · down the mountain; flag zones then jump zones; Space pops you up so you can cut onto a new line":m==="pipe"?"Tap BEAT (Space) on the beat to build speed · swipe at the lip for a dance trick · A/D to lean and spin":m==="walk"?"Keep your cursor in the circle to dance-walk to the finish":m==="kart"?"Push the stick (or WASD) the way you want to go, further is faster, pull back to reverse · Space taps DRIFT to hop, hold it through the turn":m==="keepy"?"Shuffle round with the arrows / WASD or the stick (push it right out sideways to T-step) · Space to jump, again in the air to double jump · Q spin · E twirl · head them up!":m==="skate"&&ICE?"Figure skating routine: you skate the path with everyone · Space (or TAP) on the beat · hold it to spin · arrows dance in the free dance · build speed, then jump on the drop":m==="skate"?"Skate with the arrows / WASD or the stick · JUMP with Space · in the air: hold a direction for tricks":m==="free"?(("ontouchstart" in window)?"Drag your hands and feet to dance · tap the floor to walk":"Drag your hands and feet (or D F J K) · click the floor or arrow keys to walk · Space to jump · Esc to stop"):m==="aim"?"Click each target as its ring closes on it · arrows or WASD walk · Space to stop":m==="keys"&&four?"Play each note on the beat: D F J K (or the arrows), or tap its key · Space to stop":m==="keys"?"Play each note as it lands: A S D F G H J, or tap its key · Space to stop":"Hit each arrow as it reaches the top: arrow keys or the pad · Space to stop";
     var b=document.getElementById("danceBtn");b.classList.add("on");b.innerHTML="&#128131; Stop";
     closeMenu();foot();
     var mm=me();if(mm)mm.dance=myDance;
@@ -8196,6 +8199,7 @@ var CTFG=(function(){
    (weapon, two spells, a super); the first is the Bassist. The rules are ART.PUSH: the server runs the real game, practice
    runs it here with the practice dancers as bots.
    ============================================================ */
+var PUSH_PAD_HINT="\uD83C\uDFAE L stick: move \u00B7 R stick: aim \u00B7 R1: fire \u00B7 R2: alt fire \u00B7 L1 / \u25A1: spell 1 \u00B7 L2 / \u25CB: spell 2 \u00B7 \u25B3: ultimate \u00B7 \u2715: jump";
 var PUSHG=(function(){
   var wasPad=false;var P=ART.PUSH,C=ART.CTF,on=false,map=null,I=null,st=null,me={x:0,y:0},face=0,f8=0,kb=[0,0],team=0,lastT=0,bots={},anim={},MUZ={},RSP={},rspN=0,fx=[],picked="bass",pickOpen=false,cv=null,g=null,GO_BEAT=8,goCnt=-1,lastV=null,
       shakeAt=-1e9,cmb=0,swEnd=0,wallOn=false,wantWall=false,dead=false,deadSeen=0,hudSig="",won=-1,lastTick=0,ptsSent=0,spect=false;
@@ -8293,7 +8297,7 @@ var PUSHG=(function(){
     tech:[["CYMBAL","Cymbal swing"],["DRUM","Drum shield: hold to block shots for your team"],["CHARGE","Drum charge: tap, aim, let go"],["THUNDER","Thunder roll: a dome your team can't be hurt in"]],
     cond:[["BATON","Baton: heal a teammate or zap an enemy"],["SHIFT","Tempo shift: tap, aim, let go"],["CUE","Cue: a teammate does double"],["FERMATA","Fermata: freeze enemies"]]};
   function relabel(){var pb=$("pushBtns");if(pb)pb.classList.remove("stk2");var L=LABELS[st&&LABELS[st.cls[myId]]?st.cls[myId]:"bass"];
-    if(FINEP){var mh=document.getElementById("moveHint"),mt="Move: WASD · aim with the mouse · hold left click: "+L[0][0]+" · Q: "+L[1][0]+" · E: "+L[2][0]+" · R: "+L[3][0]+" (ultimate)"+({tech:" · right click / hold Q: raise the DRUM",bard:" · right click: HEAL notes",cond:" · right click: HEAL beam (left zaps)",shred:" · right click: hold the BEAM"}[st&&st.cls[myId]]||"")+" · aimed spells: press the key, then click (hold for the beam)";if(mh&&GAME.mode==="push"&&mh.textContent!==mt)mh.textContent=mt;}if(isBard()&&healMode)L=[["HEAL","Healing notes: push the stick toward a teammate"],["ATTACK","Back to attacking"],L[2],L[3]];["puAtk","puS1","puS2","puSup"].forEach(function(id,i){var b=$(id);if(!b||(i===0&&armed))return;var bb=b.querySelector("b");if(bb&&bb.textContent!==L[i][0])bb.textContent=L[i][0];b.setAttribute("aria-label",L[i][1]);});
+    var pdOn=window.UKPAD&&UKPAD.on;if(FINEP||pdOn){var mh=document.getElementById("moveHint"),alt0={tech:"raise the DRUM",bard:"HEAL notes",cond:"HEAL beam",shred:"the BEAM"}[st&&st.cls[myId]],mt=pdOn?"\uD83C\uDFAE R stick: aim · R1: "+L[0][0]+(alt0?" · R2: "+alt0:"")+" · L1 / \u25A1: "+L[1][0]+" · L2 / \u25CB: "+L[2][0]+" · \u25B3: "+L[3][0]+" (ultimate) · \u2715: jump":"Move: WASD · aim with the mouse · hold left click: "+L[0][0]+" · Q: "+L[1][0]+" · E: "+L[2][0]+" · R: "+L[3][0]+" (ultimate)"+(alt0?" · right click: "+alt0:"")+" · Space: jump · aimed spells: press the key, then click (hold for the beam)";if(mh&&GAME.mode==="push"&&mh.textContent!==mt)mh.textContent=mt;}if(isBard()&&healMode)L=[["HEAL","Healing notes: push the stick toward a teammate"],["ATTACK","Back to attacking"],L[2],L[3]];["puAtk","puS1","puS2","puSup"].forEach(function(id,i){var b=$(id);if(!b||(i===0&&armed))return;var bb=b.querySelector("b");if(bb&&bb.textContent!==L[i][0])bb.textContent=L[i][0];b.setAttribute("aria-label",L[i][1]);});
     var ab=$("puAtk"),k=armed&&ARM[armed];if(ab){ab.classList.toggle("armed",!!k);var abb=ab.querySelector("b"),abs=ab.querySelector("span");if(k&&abb)abb.textContent=k.n+" READY";if(abs){var st3=k?k.h:"aim";if(abs.textContent!==st3)abs.textContent=st3;}ab.style.setProperty("--armc",k?k.c:"transparent");}
     ["puS1","puS2"].forEach(function(id){var b=$(id);if(b)b.classList.toggle("armed",!!k&&((id==="puS1")===(armed==="cab"||armed==="xsp1")));});}
   function pluck(alt){if(dead)return;var now=performance.now();if(now<swEnd)return;swEnd=now+P.NOTE.cd;var a=aimAng();face=a;(anim[myId]=anim[myId]||{}).pl=now;act("atk",{a:a,crit:onBeat(),heal:(alt!==undefined?alt:healMode)?1:0});}
@@ -8790,7 +8794,7 @@ var PUSHG=(function(){
   if(LAB)window.addEventListener("load",function(){setTimeout(function(){window.ukPushTest(0);},700);});
   window.ukAnimLab=function(){return LAB;};
   window.ukPushTest=function(nb){window.__testMode="push";ukWalkTest(nb===undefined?5:nb);};
-  return{start:start,stop:stop,tick:tick,draw:draw,onMsg:onMsg,pushRound:pushRound,get on(){return on;}};
+  return{start:start,stop:stop,tick:tick,draw:draw,onMsg:onMsg,pushRound:pushRound,relabel:function(){if(on)relabel();},get on(){return on;}};
 })();
 var SKATE=(function(){
   var TRICKS=["","SUPERMAN","TUCK","KICK","SPLIT"];          /* up, down, left, right */
@@ -11582,7 +11586,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.317",SERVER_VERSION="";
+var PAGE_VERSION="1.82.318",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -11810,11 +11814,12 @@ var PAD=(function(){
   /* what each button is in this game */
   function btnMap(){var m=mode();
     var face=m==="step"||m==="keys4"?{0:"ArrowDown",1:"ArrowRight",2:"ArrowLeft",3:"ArrowUp"}:m==="free"?{0:"Space"}:{0:"Space",1:"KeyE",2:"KeyQ",3:"KeyF"};
-    face[4]="Comma";face[5]="Period";face[6]="ShiftLeft";face[7]="ShiftLeft";if(m==="push"){face[0]="KeyJ";face[2]="Space";face[5]="KeyJ";face[7]="KeyV";face[4]="KeyQ";face[6]="KeyE";}   /* Push the amp: R1 primary fire, R2 alt fire, L1 spell 1, L2 spell 2 (A attack, X spell 1, B spell 2, Y ultimate as before) */face[12]="ArrowUp";face[13]="ArrowDown";face[14]="ArrowLeft";face[15]="ArrowRight";return face;}
+    face[4]="Comma";face[5]="Period";face[6]="ShiftLeft";face[7]="ShiftLeft";if(m==="push"){face[0]="Space";face[1]="KeyE";face[2]="KeyQ";face[3]="KeyF";face[5]="KeyJ";face[7]="KeyV";face[4]="KeyQ";face[6]="KeyE";}   /* PS layout: ✕ jump, □ / L1 spell 1, ○ / L2 spell 2, △ ultimate, R1 fire, R2 alt fire */   /* Push the amp: R1 primary fire, R2 alt fire, L1 spell 1, L2 spell 2 (A attack, X spell 1, B spell 2, Y ultimate as before) */face[12]="ArrowUp";face[13]="ArrowDown";face[14]="ArrowLeft";face[15]="ArrowRight";return face;}
+  function hintSwap(on){window.UKPAD=on?state:null;if(mode()!=="push")return;if(window.PUSHG&&PUSHG.relabel){PUSHG.relabel();return;}var h=document.getElementById("moveHint");if(!h)return;if(on){h.dataset.kb=h.textContent;h.textContent=PUSH_PAD_HINT;}else if(h.dataset.kb)h.textContent=h.dataset.kb;}   /* Push the amp: the button hints switch to the controller's */
   function pad(){var gs=navigator.getGamepads?navigator.getGamepads():[];for(var i=0;i<gs.length;i++)if(gs[i]&&gs[i].connected)return gs[i];return null;}
   function tick(){requestAnimationFrame(tick);var g=pad(),now=performance.now();
-    if(!g){if(state.on){state.on=false;release();document.body.classList.remove("pad-on");}return;}
-    if(!state.on){state.on=true;state.id=g.id;document.body.classList.add("pad-on");toast("🎮 Controller connected"+(g.mapping==="standard"?"":" (basic layout)"));}
+    if(!g){if(state.on){state.on=false;release();document.body.classList.remove("pad-on");hintSwap(false);}return;}
+    if(!state.on){state.on=true;state.id=g.id;document.body.classList.add("pad-on");hintSwap(true);toast("🎮 Controller connected"+(g.mapping==="standard"?"":" (basic layout)"));}
     lastSeen=now;var ax=g.axes||[],L=dz(ax[0]||0,ax[1]||0),R=dz(ax[2]||0,ax[3]||0);state.lx=L[0];state.ly=L[1];state.rx=R[0];state.ry=R[1];
     var B=(g.buttons||[]).map(function(b){return typeof b==="object"?(b.pressed||b.value>0.5):b>0.5;});
     if(g.mapping!=="standard"){for(var q=B.length;q<16;q++)B[q]=false;if(ax.length>=6){B[14]=ax[ax.length-2]<-0.5;B[15]=ax[ax.length-2]>0.5;B[12]=ax[ax.length-1]<-0.5;B[13]=ax[ax.length-1]>0.5;}}   /* a d-pad reported as a hat on the last two axes */
@@ -11855,7 +11860,7 @@ var TVP=(function(){
   function legend(m){var L={step:"D-pad or X A Y B = ← ↓ ↑ →  ·  Start skips the timer",keys4:"D-pad or X A Y B = the 4 keys",
     free:"L stick: feet + walk at the edge  ·  R stick: hands  ·  A jump  ·  Y next dance  ·  B next move  ·  LB / RB turn",
     dragon:"L stick fly  ·  A fire (hold to charge)  ·  B super  ·  flick L ↑ then ↓ to spin",pond:"L stick slides the box  ·  A cast / hold to reel / net",sweep:"L stick push  ·  A grab / drop (hold at a bonus)  ·  B let go / take the cart",dungeon:"L stick move  ·  A sword (on the beat: CRIT; hold: spin)  ·  B shield (hold)  ·  X roll",
-    keepy:"L stick shuffle  ·  A jump (twice: double)  ·  X spin  ·  B twirl",ctf:"L stick run  ·  A or LT sprint",push:"L stick move  ·  R stick aim  ·  R1 or A fire  ·  R2 alt fire  ·  L1 or X spell 1  ·  L2 or B spell 2  ·  Y ultimate",kart:"L stick drive  ·  A drift",
+    keepy:"L stick shuffle  ·  A jump (twice: double)  ·  X spin  ·  B twirl",ctf:"L stick run  ·  A or LT sprint",push:"L stick move  ·  R stick aim  ·  R1 fire  ·  R2 alt fire  ·  L1 / \u25A1 spell 1  ·  L2 / \u25CB spell 2  ·  \u25B3 ultimate  ·  \u2715 jump",kart:"L stick drive  ·  A drift",
     boats:"L stick steer  ·  A boost",ball:"L stick run",swim:"L stick swim  ·  flick it to dash",skate:"L stick skate  ·  A jump",pipe:"A on the beat  ·  L stick lean",mosh:"L stick move  ·  A jump"};
     return "🎮 "+(L[m]||"L stick move  ·  A action  ·  Start skips the timer");}
   setInterval(function(){if(!on)return;var el=document.getElementById("padLegend"),m=(typeof GAME!=="undefined"&&GAME.mode)||"";if(el){var t=m?legend(m):"🎮 D-pad / L stick: move  ·  A: press  ·  B: back";if(el.textContent!==t)el.textContent=t;}
@@ -12962,8 +12967,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.317"></script>
-<script src="keyquest.js?v=1.82.317"></script>
+<script src="lab.js?v=1.82.318"></script>
+<script src="keyquest.js?v=1.82.318"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>

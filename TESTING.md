@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.318 — PS4 button hints when a controller is in
+- Plug in a controller during Push the amp: the button badges switch from Q / E / R / LMB to **R1** (attack), **L1** (spell 1), **L2** (spell 2), **△** (ultimate), **✕** (jump), and the hint line under the game lists the PS layout with your class's move names (R2 alt fire shown for Bard, Conductor, Shredder, Drum tech). Unplug it and the keyboard hints come back.
+- Layout (PS names): ✕ jump · □ or L1 spell 1 · ○ or L2 spell 2 · △ ultimate · R1 fire · R2 alt fire · R stick aim. (✕ was attack in v316; it's jump now, matching "X = jump".)
+
 ## v1.82.317 — Jump button on phones
 - Push the amp on a phone: a **JUMP** button above spell 2 (top of the right-hand buttons). Tap it to hop (clears traps and slow zones, same as Space / X).
 - Check it doesn't overlap anything on a small phone, in portrait and landscape.
