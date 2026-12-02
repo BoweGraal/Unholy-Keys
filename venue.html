@@ -28,16 +28,16 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.316"></script>
-<script src="tune.js?v=1.82.316"></script>
-<script src="gfx.js?v=1.82.316"></script>
-<script src="art.js?v=1.82.316"></script>
-<script src="chart2.js?v=1.82.316"></script>
-<script src="qr.js?v=1.82.316"></script>
-<script src="voice.js?v=1.82.316"></script>
-<script src="instruments.js?v=1.82.316"></script>
-<script src="kart.js?v=1.82.316"></script>
-<script src="explain.js?v=1.82.316"></script>
+<script src="px8.js?v=1.82.317"></script>
+<script src="tune.js?v=1.82.317"></script>
+<script src="gfx.js?v=1.82.317"></script>
+<script src="art.js?v=1.82.317"></script>
+<script src="chart2.js?v=1.82.317"></script>
+<script src="qr.js?v=1.82.317"></script>
+<script src="voice.js?v=1.82.317"></script>
+<script src="instruments.js?v=1.82.317"></script>
+<script src="kart.js?v=1.82.317"></script>
+<script src="explain.js?v=1.82.317"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -298,6 +298,7 @@ body.gaming-push #moveCtl{display:flex;bottom:calc(var(--chatH) + 14px)}
 #pushBtns #puAtk.armed{overflow:visible;outline:none;animation:none}#puAtk.armed::before{content:"";position:absolute;inset:-6px;border:5px dashed var(--armc);animation:puArm2 .5s steps(2) infinite;pointer-events:none}@keyframes puArm2{50%{border-style:solid}}
 #pushBtns #puAtk.armed b{top:2px!important;z-index:2;font-size:11px!important;left:50%!important;right:auto!important;transform:translateX(-50%);background:var(--armc);color:#000!important;text-shadow:none!important;padding:3px 8px;box-shadow:0 0 0 3px #000;white-space:nowrap}
 #pushBtns #puAtk.armed span{bottom:4px!important;z-index:2;color:var(--armc);text-shadow:2px 2px 0 #000;white-space:nowrap}
+#puJump{right:36px;bottom:234px;width:64px;height:58px;opacity:.85!important}#puJump b{font-size:11px!important}#puJump.dn{background:#4a3d86!important}
 #puS1{right:126px!important}#puS1.hm{background:#7a1f2a!important}#puAtk.hm b{color:#4CC38A}#puAtk.hm em{filter:hue-rotate(-170deg)}#puS2{bottom:126px!important}#puSup{right:126px!important;bottom:84px!important}
 body.practice #pushHud{left:calc(50% + 46px);width:min(56vw,420px)}
 @media (orientation:portrait){#pushHp{top:62px!important;bottom:auto!important;left:auto!important;right:10px;transform:none!important;width:42vw!important}#pushHint{top:168px!important;font-size:10px!important}#pushBanner{top:205px!important}}
@@ -1142,7 +1143,7 @@ select option,select optgroup{background:#1a1530;color:#fff}select option:checke
   <div id="swimUI"><div id="swBanner">🐠 COIN DIVE</div><div id="swScore">0</div><div id="swHint"></div><button id="swDash" aria-label="Dash">DASH<small>Space</small></button><div id="swStick" aria-label="Flick to dash"><div class="sw-knob"></div><b>FLICK</b></div></div>
   <canvas id="pushCv"></canvas>
   <div id="pushUI"><div id="puTip"></div><div id="pushHud"></div><div id="pushBanner"></div><div id="pushHint"></div><div id="pushHp"><i></i><span></span></div>
-    <div id="pushBtns"><button id="puAtk" data-key="LMB" aria-label="Attack stick: push the way to attack, tap to attack ahead"><b>BASS</b><em></em><span>aim</span></button><button id="puS1" data-key="Q" aria-label="Cab charge"><i></i><b>CAB</b><span>hold</span></button><button id="puS2" data-key="E" aria-label="Sub drop"><i></i><em></em><b>SUB</b><span>tap</span></button><button id="puSup" data-key="R" aria-label="The Drop (super)"><i></i><b>DROP</b><span>0%</span></button></div>
+    <div id="pushBtns"><button id="puAtk" data-key="LMB" aria-label="Attack stick: push the way to attack, tap to attack ahead"><b>BASS</b><em></em><span>aim</span></button><button id="puS1" data-key="Q" aria-label="Cab charge"><i></i><b>CAB</b><span>hold</span></button><button id="puS2" data-key="E" aria-label="Sub drop"><i></i><em></em><b>SUB</b><span>tap</span></button><button id="puSup" data-key="R" aria-label="The Drop (super)"><i></i><b>DROP</b><span>0%</span></button><button id="puJump" data-key="SPC" aria-label="Jump"><b>JUMP</b><span>&#11014;</span></button></div>
     <div id="pushPick"></div></div>
   <canvas id="ctfCv"></canvas>
   <div id="ctfUI"><div id="ctfBanner"></div><div id="ctfScore"></div><div id="ctfTeam"></div><div id="ctfHint"></div><button id="ctfSprint" aria-label="Sprint"><i></i><b>SPRINT</b><span>hold</span></button><button id="ctfItem" aria-label="Use item"><b>&middot;</b><span>item</span></button><button id="ctfDrift" aria-label="Jump and launch"><i></i><b>LAUNCH</b><span>hold &middot; aim &middot; let go</span></button></div>
@@ -8357,6 +8358,7 @@ var PUSHG=(function(){
       ["pointerup","pointercancel","lostpointercapture"].forEach(function(t){b.addEventListener(t,function(e){if(e.pointerId===pid)hide();},true);});});}
   function ARMQ(k){var c=st&&st.cls[myId];if(c==="bass")return k==="sp1"||k==="sp2";if(c==="shred")return k==="sp2";var X=XC[c];if(!X)return false;return (k==="sp1"&&(X.s1==="q"||X.s1==="hold"))||(k==="sp2"&&X.s2==="q");}
   function wire(){if(wired)return;wired=true;tipWire();
+    (function(){var jb=$("puJump");if(!jb)return;jb.addEventListener("pointerdown",function(e){e.preventDefault();e.stopPropagation();jb.classList.add("dn");jump();});["pointerup","pointercancel","pointerleave"].forEach(function(n){jb.addEventListener(n,function(){jb.classList.remove("dn");});});})();   /* the phone's jump button */
     function hold(id,dn,up){var b=$(id);if(!b)return;b.addEventListener("pointerdown",function(e){e.preventDefault();e.stopPropagation();try{b.setPointerCapture(e.pointerId);}catch(x){}b.classList.add("dn");dn();});
       ["pointerup","pointercancel","lostpointercapture"].forEach(function(ev){b.addEventListener(ev,function(){if(!b.classList.contains("dn"))return;b.classList.remove("dn");if(up)up();});});b.addEventListener("contextmenu",function(e){e.preventDefault();});}
     (function(){var b=$("puAtk"),kn=b.querySelector("em");
@@ -11580,7 +11582,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.316",SERVER_VERSION="";
+var PAGE_VERSION="1.82.317",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -12960,8 +12962,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.316"></script>
-<script src="keyquest.js?v=1.82.316"></script>
+<script src="lab.js?v=1.82.317"></script>
+<script src="keyquest.js?v=1.82.317"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>
