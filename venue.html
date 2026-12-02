@@ -28,16 +28,16 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.322"></script>
-<script src="tune.js?v=1.82.322"></script>
-<script src="gfx.js?v=1.82.322"></script>
-<script src="art.js?v=1.82.322"></script>
-<script src="chart2.js?v=1.82.322"></script>
-<script src="qr.js?v=1.82.322"></script>
-<script src="voice.js?v=1.82.322"></script>
-<script src="instruments.js?v=1.82.322"></script>
-<script src="kart.js?v=1.82.322"></script>
-<script src="explain.js?v=1.82.322"></script>
+<script src="px8.js?v=1.82.323"></script>
+<script src="tune.js?v=1.82.323"></script>
+<script src="gfx.js?v=1.82.323"></script>
+<script src="art.js?v=1.82.323"></script>
+<script src="chart2.js?v=1.82.323"></script>
+<script src="qr.js?v=1.82.323"></script>
+<script src="voice.js?v=1.82.323"></script>
+<script src="instruments.js?v=1.82.323"></script>
+<script src="kart.js?v=1.82.323"></script>
+<script src="explain.js?v=1.82.323"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8405,6 +8405,7 @@ var PUSHG=(function(){
     else if(e.k==="dash"){(anim[e.id]=anim[e.id]||{}).dash=now;   /* the strip it hits */for(var du=0;du<=1;du+=0.25)fx.push({k:"spark",x:e.x0+(e.x1-e.x0)*du,y:e.y0+(e.y1-e.y0)*du+0.2,t:now+du*150,col:"#d8d0ff"});if(e.id===myId&&!local()){slideA={x0:me.x,y0:me.y,x1:e.x1,y1:e.y1,t0:now,ms:180};}else if(e.id===myId){slideA={x0:e.x0,y0:e.y0,x1:e.x1,y1:e.y1,t0:now,ms:180};}if(bots[e.id]){bots[e.id].x=e.x1;bots[e.id].y=e.y1;}}
     else if(e.k==="shove"){if(e.id===myId){slideA={x0:me.x,y0:me.y,x1:e.x,y1:e.y,t0:now,ms:180};kb=[0,0];}else if(bots[e.id]){bots[e.id].x=e.x;bots[e.id].y=e.y;}}
     else if(e.k==="pin"){fx.push({k:"ring",x:e.x,y:e.y,r:1.2,t:now,col:"#F5C518"});fx.push({k:"clang",x:e.x,y:e.y,t:now});if(e.id===myId)banner("SLAMMED!","#F5C518");}
+    else if(e.k==="pack"){fx.push({k:"ring",x:e.x,y:e.y,r:1,t:now,col:"#4CC38A"});fx.push({k:"num",x:e.x,y:e.y-1,txt:"+"+P.PACK.hp,col:"#4CC38A",t:now});}
     else if(e.k==="jump"){if(e.id!==myId||!(anim[myId]&&performance.now()-anim[myId].jump<300))(anim[e.id]=anim[e.id]||{}).jump=performance.now();}
     else if(e.k==="takeover"){if(e.id===myId){team=e.t;closePick();banner("YOU TOOK OVER "+String(e.name||"A BOT").replace(/^\uD83E\uDD16\s*/,"").toUpperCase(),P.TEAM[e.t]);relabel();}}
     else if(e.k==="warp"){fx.push({k:"ring",x:e.x,y:e.y,r:0.9,t:now,col:"#d8d0ff"});if(e.id===myId){slideA=null;me.x=e.x;me.y=e.y;kb=[0,0];}if(bots[e.id]){bots[e.id].x=e.x;bots[e.id].y=e.y;}}
@@ -8542,6 +8543,7 @@ var PUSHG=(function(){
     g.save();g.beginPath();g.rect(0,TOP,Wc,Hc-TOP-BOT);g.clip();
     C.draw(g,map,I,V,now,null);P.drawTrack(g,I,V,st,now);
     [0,1].forEach(function(pt){var pp=P.padOf(I,pt);P.drawPad(g,V.X(pp[0]),V.Y(pp[1]),V.s,P.TEAM[pt],now,pt===team&&!spect);});
+    (I.packs||[]).forEach(function(pk,pi){var lf=((st.packs||[])[pi]||0)-dn;P.drawPack(g,V.X(pk[0]),V.Y(pk[1]),V.s,now,lf);});   /* health packs */
     for(var dmk in st.dome||{}){var dmv=st.dome[dmk];if(dmv[2]>dn)P.drawDome(g,V.X(dmv[0]),V.Y(dmv[1]),P.DOME.r*V.s,P.TEAM[dmv[3]],now,dmv[2]-dn);}
     (st.zones||[]).forEach(function(z){if(z.until>dn)P.drawZone(g,{k:z.k,r:z.r,until:z.until-dn+now},V.X(z.x),V.Y(z.y),V.s,now,P.TEAM[z.team]);});
     (st.props||[]).forEach(function(q){if(q.until<=dn||(q.k==="trap"&&q.team!==team&&!spect))return;P.drawProp(g,{k:q.k,x:q.x,y:q.y,x2:q.x2,y2:q.y2,bar:q.bar,until:q.until-dn+now},V,V.s,now,P.TEAM[q.team],q.team===team);});
@@ -11591,7 +11593,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.322",SERVER_VERSION="";
+var PAGE_VERSION="1.82.323",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -12975,8 +12977,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.322"></script>
-<script src="keyquest.js?v=1.82.322"></script>
+<script src="lab.js?v=1.82.323"></script>
+<script src="keyquest.js?v=1.82.323"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>

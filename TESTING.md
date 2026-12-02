@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.323 — Health packs
+- 4 health packs on the Push the amp map: two contested in the middle (top and bottom edges), one in each team's half. A white case with a red cross, bobbing.
+- Walk over one when you're hurt: +120 health (half under Wall of death), a green ring and "+120". Full health walks past it. It comes back after 18 s (a faint outline while it's gone).
+- Hurt bots (under ~35%) head for a nearby pack.
+- **Shared rules changed: redeploy on Render.**
+
 ## v1.82.322 — Weapons in the hand
 - Every Push the amp weapon (keytar, amp blaster, cymbal, wrench, sticks, DJ disc, mic, blade, baton) is now drawn gripped in the character's right hand, and the arms reach the way you're aiming, so nothing floats in front of the body any more. Facing away, it's behind them.
 - Shots still leave from the weapon's tip (it follows the hand now).
