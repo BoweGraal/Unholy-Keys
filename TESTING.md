@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.320 — No more hit wedges: the swing shows its reach
+- The big filled wedges and charge strips are gone (everyone saw them on every hit).
+- Swings now leave a thin **swoosh** along the very edge of their reach, sweeping end to end across exactly the arc that hits (cymbal, wrench, blade, gong, the Bassist's hits, the drummer's kick). Gold on a crit.
+- The Singer's shout is 3 sound waves rolling out to its reach, across its width.
+- The Amp blast shows just its waves; charges just their dust.
+- **Only you** see a faint outline of your own swing area: on PC under the mouse (lighter than before), on a phone while you hold the attack stick.
+
 ## v1.82.319 — Controller: aimed skills fire with R1
 - With a controller: press a skill that aims (e.g. Pit boss L1 HOOK, Roadie L2 trap, DJ table, Keytar pad…), aim with the right stick (the preview follows), then **R1** fires it. Hold-type skills (beam) hold while R1 is held and stop on release. Before, R1 just attacked and the skill stayed queued forever.
 - Same on keyboard with J.
