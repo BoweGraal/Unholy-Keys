@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.314 — Shots leave the gun
+- Every projectile in Push the amp is drawn leaving its weapon's muzzle (amp horn, keytar, guitar head, disc, sticks, mic, hook…) and eases onto its real path within a couple of tiles. Check all 8 aim directions: no more shots popping out of the body.
+- The aim dots under your stick start at the muzzle too, and the Amp blast flash comes out of the horn.
+- **Running and shooting**: online, shots now start from where you are on your own screen (the server used your last position update, so running away left shots trailing from behind you).
+- Fix: online, the Keytar's charged shot always did minimum damage, and PC zone placement (DJ, Conductor, Roadie) landed almost on top of you: the server was cutting the charge/distance value to 3. Now it goes through.
+- **Server change: redeploy on Render.**
+
 ## v1.82.313 — PUSH IT as its own game (host / join, best of 3)
 - Main menu → **⚔ Push It** → **Host a match** or **Join a match**.
 - Host: your room is made and you land in the jam room with the **⚔ MATCH** panel open: room code, bots (No bots / 2v2 / 3v3 / 4v4, default 4v4), game length (3/4/5 min), optional music (+ Add songs; friends' songs go on the list too), **START THE MATCH · BEST OF 3**.

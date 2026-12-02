@@ -28,16 +28,16 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.313"></script>
-<script src="tune.js?v=1.82.313"></script>
-<script src="gfx.js?v=1.82.313"></script>
-<script src="art.js?v=1.82.313"></script>
-<script src="chart2.js?v=1.82.313"></script>
-<script src="qr.js?v=1.82.313"></script>
-<script src="voice.js?v=1.82.313"></script>
-<script src="instruments.js?v=1.82.313"></script>
-<script src="kart.js?v=1.82.313"></script>
-<script src="explain.js?v=1.82.313"></script>
+<script src="px8.js?v=1.82.314"></script>
+<script src="tune.js?v=1.82.314"></script>
+<script src="gfx.js?v=1.82.314"></script>
+<script src="art.js?v=1.82.314"></script>
+<script src="chart2.js?v=1.82.314"></script>
+<script src="qr.js?v=1.82.314"></script>
+<script src="voice.js?v=1.82.314"></script>
+<script src="instruments.js?v=1.82.314"></script>
+<script src="kart.js?v=1.82.314"></script>
+<script src="explain.js?v=1.82.314"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8196,7 +8196,7 @@ var CTFG=(function(){
    runs it here with the practice dancers as bots.
    ============================================================ */
 var PUSHG=(function(){
-  var wasPad=false;var P=ART.PUSH,C=ART.CTF,on=false,map=null,I=null,st=null,me={x:0,y:0},face=0,f8=0,kb=[0,0],team=0,lastT=0,bots={},anim={},fx=[],picked="bass",pickOpen=false,cv=null,g=null,GO_BEAT=8,goCnt=-1,lastV=null,
+  var wasPad=false;var P=ART.PUSH,C=ART.CTF,on=false,map=null,I=null,st=null,me={x:0,y:0},face=0,f8=0,kb=[0,0],team=0,lastT=0,bots={},anim={},MUZ={},RSP={},rspN=0,fx=[],picked="bass",pickOpen=false,cv=null,g=null,GO_BEAT=8,goCnt=-1,lastV=null,
       shakeAt=-1e9,cmb=0,swEnd=0,wallOn=false,wantWall=false,dead=false,deadSeen=0,hudSig="",won=-1,lastTick=0,ptsSent=0,spect=false;
   var COMBO=600,SWDUR=[0,320,240,420];
   function $(id){return document.getElementById(id);}
@@ -8254,7 +8254,7 @@ var PUSHG=(function(){
   function act(a,o){if(!on||!going()||pickOpen&&a!=="g0")return;var now=Date.now();o=o||{};if(o.a===undefined)o.a=aimAng();
     var cl0=st&&st.cls[myId];if(FINEP&&mouse.on&&lastV&&o.n===undefined&&((a==="sp1"&&(cl0==="dj"||cl0==="cond"))||(a==="sup"&&cl0==="road")||(a==="sp2"&&cl0==="road")))o.n=Math.max(5,Math.round(Math.hypot(mouse.x-lastV.X(me.x),mouse.y-(lastV.Y(me.y)-lastV.s*0.5))/lastV.s*10));   /* PC: zones and the stage dive land under the cursor */
     if(local()){st.pos[myId]=[me.x,me.y,now];events(P.act(st,I,myId,a,now,o));}
-    else{wsSend({type:"push-act",a:a,o:{a:+o.a.toFixed(3),n:o.n|0,crit:o.crit?1:0,heal:o.heal?1:0}});
+    else{wsSend({type:"push-act",a:a,o:{a:+o.a.toFixed(3),n:o.n|0,crit:o.crit?1:0,heal:o.heal?1:0,x:+me.x.toFixed(2),y:+me.y.toFixed(2)}});
       if(a==="atk"){var am=anim[myId]=anim[myId]||{},pw2=am.sw,tn=performance.now();am.sw={n:o.n,at:tn,a:o.a,crit:o.crit,ch:!!(pw2&&o.n>1&&tn-pw2.at<1200)};if(o.n===3&&isBass()&&!local())slamFx(myId,o.a);}   /* show your own swing at once */
       if(a==="g1"){(st.guard[myId]={a:o.a,at:now});}if(a==="g0"){delete st.guard[myId];}}}
   function onBeat(){var b=beat();if(b<0)return false;var f=b-Math.floor(b);return f<0.18||f>0.88;}
@@ -8399,7 +8399,7 @@ var PUSHG=(function(){
       if(e.k==="slash"&&tq0){var bm=P.BLADE[Math.max(0,Math.min(2,(e.n||1)-1))];fx.push({k:"cone",x:tq0[0],y:tq0[1],a:e.a,r:bm.r,arc:bm.arc,t:now,col:e.crit?"#F5C518":"#e8eef8",thin:1});}}
     else if(e.k==="crash"){fx.push({k:"quake",x:e.x,y:e.y,r:e.r,t:now});fx.push({k:"clang",x:e.x,y:e.y+0.6,t:now});}
     else if(e.k==="zone"){fx.push({k:"ring",x:e.x,y:e.y,r:1.5,t:now,col:"#ff6fae"});}
-    else if(e.k==="ampb"){var abq=st.pos[e.id];if(abq)fx.push({k:"cone",x:abq[0],y:abq[1],a:e.a,r:1.2,arc:P.AMP.spread,t:now,col:e.crit?"#F5C518":"#ff8a3a"});if(abq&&Math.hypot(abq[0]-me.x,abq[1]-me.y)<1.5&&e.id===myId)shakeAt=now;}
+    else if(e.k==="ampb"){var abq=st.pos[e.id],amz=MUZ[e.id];if(abq)fx.push({k:"cone",x:abq[0],y:abq[1],ox:amz?amz.dx:0,oy:amz?amz.dy+0.5:0,a:e.a,r:1.2,arc:P.AMP.spread,t:now,col:e.crit?"#F5C518":"#ff8a3a"});if(abq&&Math.hypot(abq[0]-me.x,abq[1]-me.y)<1.5&&e.id===myId)shakeAt=now;}
     else if(e.k==="gong"){var gq=st.pos[e.id];(anim[e.id]=anim[e.id]||{}).gong=now;anim[e.id].ga=e.a;if(gq){fx.push({k:"cone",x:gq[0],y:gq[1],a:e.a,r:P.GONG.r,arc:P.GONG.arc,t:now,col:"#ff8a3a"});fx.push({k:"ring",x:gq[0]+Math.cos(e.a)*1.4,y:gq[1]+Math.sin(e.a)*1.4,r:1.6,t:now,col:"#F5C518"});fx.push({k:"num",x:gq[0]+Math.cos(e.a)*1.6,y:gq[1]+Math.sin(e.a)*1.6-0.8,txt:"BONNNG",col:"#F5C518",t:now,big:1});if(Math.hypot(gq[0]-me.x,gq[1]-me.y)<5)shakeAt=now;}}
     else if(e.k==="wod"){if(e.id===myId)banner("WALL OF DEATH!","#ff8a3a");}
     else if(e.k==="dblock"){fx.push({k:"clang",x:e.x,y:e.y,t:now});}
@@ -8582,6 +8582,7 @@ var PUSHG=(function(){
       if(cabBack&&cbk)P.drawCabBack(g,X,Y-V.s*0.72,V.s,true);
       if(bard&&!hback&&!dz)P.drawHarp(g,hx0,hy0,V.s,hmir,hglow);
       if(shr&&!gback&&!dz)P.drawGuitar(g,gx0,gy0+(sliding?4*sc:0),V.s,nA,tc,o.pl&&now-o.pl<90);
+      var mz=xcl?P.gearTip(xcl,xgx,xgy,V.s,xa):bard?[hx0+Math.cos(ang)*V.s*0.2,hy0]:shr?[gx0+Math.cos(nA)*V.s*0.75,gy0+Math.sin(nA)*V.s*0.75]:[X+Math.cos(ang)*V.s*0.4,Y-V.s*0.95+Math.sin(ang)*V.s*0.2];MUZ[id]={dx:(mz[0]-X)/V.s,dy:(mz[1]-Y)/V.s,x:p.x,y:p.y};   /* the point shots leave from */
       if(xcl&&!xback&&!dz&&gsw<0&&!(xcl==="tech"&&st.dsh&&st.dsh[id]&&st.dsh[id].up))P.drawGear(g,xcl,xgx,xgy,V.s,xa,tc,xsw>=0);
       if(gsw>=0)P.drawMallet(g,X,Y,V.s,o.ga!==undefined?o.ga:ang,gsw,tc);
       if(st.fb&&st.fb[id]&&st.fb[id].until>dn&&alive){g.fillStyle="#ff8a3a";for(var fbk=0;fbk<3;fbk++){var fbt=(now/500+fbk/3)%1;g.globalAlpha=1-fbt;g.fillRect(Math.round(X+Math.sin(fbk*2.1+now/300)*V.s*0.3)-2,Math.round(Y-V.s*(0.9+fbt*0.6)),4,4);}g.globalAlpha=1;}   /* FEEDBACK crackling off them */
@@ -8603,14 +8604,17 @@ var PUSHG=(function(){
       else ART.pixText(g,Math.max(0,Math.ceil(((st.dead[id]||dn)-dn)/1000))+"",X,Y-V.s*1.2,Math.max(2,Math.round(V.s/12)),"#fff","center","#000");});}
     finally{ctx=saved;AVDIR=sDir;AVSWORD=null;AVSHIELD=false;AVCAB=false;}
     /* boulders (rolling on between server updates), hits, dust, rings */
-    st.rocks.forEach(function(r){var X=V.X(r.x),Y=V.Y(r.y);if(r.k==="stick")P.drawStick(g,X,Y-V.s*0.5,V.s,now);else if(r.k==="disc")P.drawDisc(g,X,Y-V.s*0.5,V.s,now,r.crit);else if(r.k==="kbolt")P.drawKbolt(g,X,Y-V.s*0.5,V.s,r.vx,r.vy,r.big,r.crit);else if(r.k==="amp")P.drawAmpShot(g,X,Y-V.s*0.5,V.s,r.vx,r.vy,r.crit);
-      else if(r.k==="hook"){var ho=r.by===myId?me:r.by&&viewers[r.by]?{x:viewers[r.by].x*I.w,y:viewers[r.by].y*I.h}:st.pos[r.by]?{x:st.pos[r.by][0],y:st.pos[r.by][1]}:null;P.drawHook(g,X,Y-V.s*0.5,V.s,ho?V.X(ho.x):undefined,ho?V.Y(ho.y)-V.s*0.6:undefined,Math.atan2(r.vy,r.vx));}
-      else if(r.k==="mic"){var mo=r.by===myId?me:r.by&&viewers[r.by]?{x:viewers[r.by].x*I.w,y:viewers[r.by].y*I.h}:null;P.drawMic(g,X,Y-V.s*0.5,V.s,mo?V.X(mo.x):undefined,mo?V.Y(mo.y)-V.s*0.6:undefined);}
+    if(++rspN%90===0){var live={};st.rocks.forEach(function(r){live[r.i]=1;});for(var rk in RSP)if(!live[rk])delete RSP[rk];}
+    st.rocks.forEach(function(r){var X=V.X(r.x),Y=V.Y(r.y),sp0=RSP[r.i];
+      if(!sp0){var mo=r.by&&MUZ[r.by];sp0=RSP[r.i]={x:r.x,y:r.y,ox:mo?(V.X(mo.x)+mo.dx*V.s-X)/V.s:0,oy:mo?(V.Y(mo.y)+mo.dy*V.s-(Y-V.s*0.5))/V.s:0};}   /* how far the muzzle is from where the shot really is */
+      var fd=Math.max(0,1-Math.hypot(r.x-sp0.x,r.y-sp0.y)/1.8);fd=fd*fd*(3-2*fd);X+=sp0.ox*V.s*fd;Y+=sp0.oy*V.s*fd;   /* drawn from the muzzle, easing onto its real path */if(r.k==="stick")P.drawStick(g,X,Y-V.s*0.5,V.s,now);else if(r.k==="disc")P.drawDisc(g,X,Y-V.s*0.5,V.s,now,r.crit);else if(r.k==="kbolt")P.drawKbolt(g,X,Y-V.s*0.5,V.s,r.vx,r.vy,r.big,r.crit);else if(r.k==="amp")P.drawAmpShot(g,X,Y-V.s*0.5,V.s,r.vx,r.vy,r.crit);
+      else if(r.k==="hook"){var ho=r.by===myId?me:r.by&&viewers[r.by]?{x:viewers[r.by].x*I.w,y:viewers[r.by].y*I.h}:st.pos[r.by]?{x:st.pos[r.by][0],y:st.pos[r.by][1]}:null;var hm=MUZ[r.by];P.drawHook(g,X,Y-V.s*0.5,V.s,ho?V.X(ho.x)+(hm?hm.dx*V.s:0):undefined,ho?V.Y(ho.y)+(hm?hm.dy*V.s:-V.s*0.6):undefined,Math.atan2(r.vy,r.vx));}
+      else if(r.k==="mic"){var mo=r.by===myId?me:r.by&&viewers[r.by]?{x:viewers[r.by].x*I.w,y:viewers[r.by].y*I.h}:null;var mm2=MUZ[r.by];P.drawMic(g,X,Y-V.s*0.5,V.s,mo?V.X(mo.x)+(mm2?mm2.dx*V.s:0):undefined,mo?V.Y(mo.y)+(mm2?mm2.dy*V.s:-V.s*0.6):undefined);}
       else if(r.k==="note"||r.k==="heal")P.drawNote(g,X,Y,V.s,r.k,now,r.crit);else if(r.k==="bolt")P.drawBolt(g,X,Y,V.s,r.vx,r.vy,r.crit,r.pierce,now);else P.drawRock(g,X,Y,V.s,(r.x+r.y)*2);
       if(!local()){var tq=r.tgt&&(r.tgt===myId?[me.x,me.y]:viewers[r.tgt]?[viewers[r.tgt].x*I.w,viewers[r.tgt].y*I.h]:null);if(tq&&r.k!=="rock"&&r.k!=="bolt"){var dx=tq[0]-r.x,dy=tq[1]-r.y,dd=Math.hypot(dx,dy)||1,vv=r.k==="heal"?P.HEAL.v:P.NOTE.v;if(dd>0.4){r.vx+=(dx/dd*vv-r.vx)*0.1;r.vy+=(dy/dd*vv-r.vy)*0.1;}}r.x+=r.vx/60;r.y+=r.vy/60;}});
     if(armed&&!dead&&!LAB&&!(armed==="beam"&&beamOn))drawArmPreview(g,V,now);   /* a see-through preview of where the queued skill will go */
     if(armed&&!dead&&stk.id===null){var ak=ARM[armed];g.strokeStyle=ak.c;g.globalAlpha=0.5+0.4*(Math.floor(now/250)%2);ART.PX.ringO(g,V.X(me.x),V.Y(me.y)+2,V.s*0.75,V.s*0.34,0,Math.max(2,Math.round(V.s/12)));g.globalAlpha=1;}   /* a skill is queued: a ring at your feet */
-    if(stk.id!==null&&stk.a!==null&&!dead){var ak2=armed&&ARM[armed];g.fillStyle=ak2?ak2.c:isBard()&&healMode?"#4CC38A":P.TEAM[team];g.globalAlpha=0.7;var al=ak2?(armed==="slide"?P.SLIDE.len+0.8:armed==="beam"?P.BEAM.range:armed==="rock"?ak2.len:ak2.len):isShred()?9:isBard()?P.NOTE.range*0.5:2.2;for(var ad=0.8;ad<al;ad+=0.45){var az=Math.max(2,Math.round(V.s/10));g.fillRect(Math.round(V.X(me.x+Math.cos(stk.a)*ad))-az/2,Math.round(V.Y(me.y+Math.sin(stk.a)*ad)-V.s*0.4)-az/2,az,az);}g.globalAlpha=1;}   /* where you're aiming */
+    if(stk.id!==null&&stk.a!==null&&!dead){var ak2=armed&&ARM[armed];g.fillStyle=ak2?ak2.c:isBard()&&healMode?"#4CC38A":P.TEAM[team];g.globalAlpha=0.7;var al=ak2?(armed==="slide"?P.SLIDE.len+0.8:armed==="beam"?P.BEAM.range:armed==="rock"?ak2.len:ak2.len):isShred()?9:isBard()?P.NOTE.range*0.5:2.2;var amu=MUZ[myId];for(var ad=0.8;ad<al;ad+=0.45){var az=Math.max(2,Math.round(V.s/10)),afd=Math.max(0,1-(ad-0.6)/1.8);afd=afd*afd*(3-2*afd);g.fillRect(Math.round(V.X(me.x+Math.cos(stk.a)*ad)+(amu?amu.dx*V.s*afd:0))-az/2,Math.round(V.Y(me.y+Math.sin(stk.a)*ad)-V.s*0.4+(amu?(amu.dy+0.4)*V.s*afd:0))-az/2,az,az);}g.globalAlpha=1;}   /* where you're aiming */
     for(var bmid in st.beam||{}){var bm=st.beam[bmid],bv=bmid===myId?me:viewers[bmid]?{x:viewers[bmid].x*I.w,y:viewers[bmid].y*I.h}:null;if(!bv)continue;var ba=bmid===myId?beamAng():bm.a,bl=bm.len||P.BEAM.range;
       if(local()||bmid===myId){bl=P.BEAM.range;for(var bu=0.5;bu<P.BEAM.range;bu+=0.5)if(I.solid(bv.x+Math.cos(ba)*bu,bv.y+Math.sin(ba)*bu)){bl=bu;break;}}
       P.drawBeam(g,V.X(bv.x+Math.cos(ba)*0.5),V.Y(bv.y+Math.sin(ba)*0.5)-V.s*0.5,V.s,ba,bl-0.5,Math.min(1,(dn-bm.at)/P.BEAM.ramp),now);}
@@ -8637,7 +8641,7 @@ var PUSHG=(function(){
       else if(e.k==="band"){var bdx=e.x1-e.x0,bdy=e.y1-e.y0,bl=Math.hypot(bdx,bdy)||1,bnx=-bdy/bl,bny=bdx/bl,bz=Math.max(2,Math.round(V.s/10));g.fillStyle=e.col;
         for(var bs=-1;bs<=1;bs+=2){g.globalAlpha=(1-a)*0.85;for(var bu=0;bu<=1;bu+=bz/(bl*V.s)*1.6){g.fillRect(Math.round(V.X(e.x0+bdx*bu+bnx*e.r*bs))-bz/2,Math.round(V.Y(e.y0+bdy*bu+bny*e.r*bs)-V.s*0.5)-bz/2,bz,bz);}}   /* both edges of the charge */
         g.globalAlpha=(1-a)*0.15;for(var bu2=0;bu2<=1;bu2+=bz/(bl*V.s)*2)for(var bw=-e.r;bw<=e.r;bw+=bz/V.s*2)g.fillRect(Math.round(V.X(e.x0+bdx*bu2+bnx*bw))-bz/2,Math.round(V.Y(e.y0+bdy*bu2+bny*bw)-V.s*0.5)-bz/2,bz,bz);g.globalAlpha=1;}
-      else if(e.k==="cone"){var arc2=e.arc||0.66,cz=Math.max(2,Math.round(V.s/(e.thin?12:8))),grow=Math.min(1,a*3),cx0=V.X(e.x),cy0=V.Y(e.y)-V.s*0.5,full=e.r*V.s*(0.55+0.45*grow);
+      else if(e.k==="cone"){var arc2=e.arc||0.66,cz=Math.max(2,Math.round(V.s/(e.thin?12:8))),grow=Math.min(1,a*3),cx0=V.X(e.x)+(e.ox||0)*V.s,cy0=V.Y(e.y)-V.s*0.5+(e.oy||0)*V.s,full=e.r*V.s*(0.55+0.45*grow);
         var cA=a<0.55?1:(1-a)/0.45;g.fillStyle=e.col;g.globalAlpha=cA*0.32;for(var rr=cz;rr<full;rr+=cz)for(var wa=-arc2;wa<=arc2+1e-6;wa+=Math.max(0.08,cz/rr)){g.fillRect(Math.round(cx0+Math.cos(e.a+wa)*rr)-cz/2,Math.round(cy0+Math.sin(e.a+wa)*rr)-cz/2,cz,cz);}   /* the area it hits */
         g.globalAlpha=cA;var stp=Math.max(0.08,cz*1.2/full);for(var wa2=-arc2;wa2<=arc2+1e-6;wa2+=stp){g.fillRect(Math.round(cx0+Math.cos(e.a+wa2)*full)-cz/2,Math.round(cy0+Math.sin(e.a+wa2)*full)-cz/2,cz,cz);}   /* the edge of its reach */
         for(var se=-1;se<=1;se+=2)for(var sr=full*0.3;sr<full;sr+=cz*1.5)g.fillRect(Math.round(cx0+Math.cos(e.a+se*arc2)*sr)-cz/2,Math.round(cy0+Math.sin(e.a+se*arc2)*sr)-cz/2,cz,cz);
@@ -11567,7 +11571,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.313",SERVER_VERSION="";
+var PAGE_VERSION="1.82.314",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -12947,8 +12951,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.313"></script>
-<script src="keyquest.js?v=1.82.313"></script>
+<script src="lab.js?v=1.82.314"></script>
+<script src="keyquest.js?v=1.82.314"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>
