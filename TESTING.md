@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.308 — Instrument search works mid-jam
+- In a jam, open the instrument picker (any family, e.g. Woodwinds), click the search box and type: the letters show up and the list filters. Before, the jam's keyboard grabbed every key as a note.
+- Esc still closes things as before.
+
 ## v1.82.307 — Drum tech (new tank)
 - Pick **Drum tech** under TANK.
 - **Cymbal** (attack): short, wide swing.
