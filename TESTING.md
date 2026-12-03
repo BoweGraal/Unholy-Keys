@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.330
+- Free dance on a phone: tapping in the gaps between the dance buttons (left and right columns, and the variant row at the bottom) no longer walks you to that spot. Tapping the open floor still walks.
+
 ## v1.82.329
 Push character looks: pick one look per class.
 - Open push-looks.html. There are 12 classes with 4 looks each, shown front-on and side-on holding their weapon, each with a body type (Standard, Broad, Heavy, Slim and tall, Small) and a one-line idea.
