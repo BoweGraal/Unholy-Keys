@@ -28,20 +28,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.337"></script>
-<script src="tune.js?v=1.82.337"></script>
-<script src="gfx.js?v=1.82.337"></script>
-<script src="chip.js?v=1.82.337"></script>
-<script src="assets.js?v=1.82.337"></script>
-<script src="art.js?v=1.82.337"></script>
-<script src="hero.js?v=1.82.337"></script>
-<script src="slots-world.js?v=1.82.337"></script>
-<script src="chart2.js?v=1.82.337"></script>
-<script src="qr.js?v=1.82.337"></script>
-<script src="voice.js?v=1.82.337"></script>
-<script src="instruments.js?v=1.82.337"></script>
-<script src="kart.js?v=1.82.337"></script>
-<script src="explain.js?v=1.82.337"></script>
+<script src="px8.js?v=1.82.338"></script>
+<script src="tune.js?v=1.82.338"></script>
+<script src="gfx.js?v=1.82.338"></script>
+<script src="chip.js?v=1.82.338"></script>
+<script src="assets.js?v=1.82.338"></script>
+<script src="art.js?v=1.82.338"></script>
+<script src="hero.js?v=1.82.338"></script>
+<script src="slots-world.js?v=1.82.338"></script>
+<script src="chart2.js?v=1.82.338"></script>
+<script src="qr.js?v=1.82.338"></script>
+<script src="voice.js?v=1.82.338"></script>
+<script src="instruments.js?v=1.82.338"></script>
+<script src="kart.js?v=1.82.338"></script>
+<script src="explain.js?v=1.82.338"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8313,7 +8313,7 @@ var PUSHG=(function(){
     dj:[["RECORDS","Records that bounce off walls"],["DECK","Turntable: tap, aim, let go"],["SHIELD","Sound shield: a small shield for your team in the circle"],["DROP","Bass drop"]],
     key:[["KEYS","Hold to charge, let go to fire"],["ARP","Arpeggio: three quick shots"],["PAD","Synth pad: a wall shots stop at"],["GLISS","Glissando: a beam across the map"]],
     sing:[["SHOUT","Shout"],["MIC","Mic swing: tap, aim, let go to pull"],["HYPE","Hype: team takes less damage"],["ENCORE","Encore: bring your team back"]],
-    road:[["WRENCH","Wrench"],["SPEAKER","Speaker stack turret"],["TRAP","Cable trap: hold the stick to aim, let go to drop"],["DIVE","Stage dive: aim where to land"]],
+    road:[["WRENCH","Wrench"],["SPEAKER","Speaker stack turret"],["TRAP","Cable trap: drop one end, then drop again to run the cable"],["DIVE","Stage dive: aim where to land"]],
     pit:[["AMP","Amp blast: brutal up close"],["HOOK","Get the hook: tap, aim, let go"],["GONG","Gong mallet: huge swing, FEEDBACK"],["WALL","Wall of death: charge, FEEDBACK + half healing"]],
     tech:[["CYMBAL","Cymbal swing"],["DRUM","Drum shield: hold to block shots for your team"],["CHARGE","Drum charge: tap, aim, let go"],["THUNDER","Thunder roll: a dome your team can't be hurt in"]],
     cond:[["BATON","Baton: heal a teammate or zap an enemy"],["SHIFT","Tempo shift: tap, aim, let go"],["CUE","Cue: a teammate does double"],["FERMATA","Fermata: freeze enemies"]]};
@@ -8350,7 +8350,9 @@ var PUSHG=(function(){
     var kind=armed==="beam"?"beam":armed==="cab"?"dash":armed==="rock"?"line":c==="drum"?"cone":c==="sing"?"line":(c==="dj"||c==="cond")?"zone":c==="road"?"trap":c==="tech"?(armed==="xsp2"?"dash":"none"):"line";
     if(kind==="beam"){var d=reach(P.BEAM.range),w=Math.max(z*2,Math.round(V.s/4));g.globalAlpha=pul*0.8;g.fillStyle=ak.c;var n=Math.max(2,Math.round(d*V.s/(z)));for(var i=0;i<=n;i++){var u=i/n*d*V.s;g.fillRect(Math.round(hx+cc*u)-w/2,Math.round(hy+ss*u)-w/2,w,w);}
       g.globalAlpha=pul*0.6;g.fillStyle="#fff";for(var j=0;j<=n;j+=2){var u2=j/n*d*V.s;g.fillRect(Math.round(hx+cc*u2)-z/2,Math.round(hy+ss*u2)-z/2,z,z);}g.globalAlpha=1;}
-    else if(kind==="trap"){var tdd=reach(P.TRAP.far);if(FINEP&&mouse.on){var tmw=Math.hypot(mouse.x-hx,mouse.y-hy)/V.s;tdd=Math.min(tdd,Math.max(0.5,tmw));}line(tdd,z);var tx2=V.X(me.x+cc*tdd),ty2=V.Y(me.y+ss*tdd);g.globalAlpha=pul+0.2;g.strokeStyle=ak.c;ART.PX.ringO(g,tx2,ty2,V.s*0.4,V.s*0.22,0,Math.max(2,z));g.globalAlpha=1;}   /* the trap lands at the end of the line */
+    else if(kind==="trap"){var tdd=reach(P.TRAP.far);if(FINEP&&mouse.on){var tmw=Math.hypot(mouse.x-hx,mouse.y-hy)/V.s;tdd=Math.min(tdd,Math.max(0.5,tmw));}line(tdd,z);var tx2=V.X(me.x+cc*tdd),ty2=V.Y(me.y+ss*tdd);g.globalAlpha=pul+0.2;g.strokeStyle=ak.c;ART.PX.ringO(g,tx2,ty2,V.s*0.4,V.s*0.22,0,Math.max(2,z));g.globalAlpha=1;
+      var ce=(st.props||[]).filter(function(q){return q.k==="cab0"&&q.by===myId;})[0];if(ce){var ex=me.x+cc*tdd,ey=me.y+ss*tdd,cdx=ex-ce.x,cdy=ey-ce.y,cl=Math.hypot(cdx,cdy);if(cl>P.TRAP.len){ex=ce.x+cdx/cl*P.TRAP.len;ey=ce.y+cdy/cl*P.TRAP.len;}
+        g.globalAlpha=pul+0.25;g.strokeStyle=ak.c;g.lineWidth=Math.max(2,z);g.setLineDash([z*3,z*2]);g.beginPath();g.moveTo(V.X(ce.x),V.Y(ce.y));g.lineTo(V.X(ex),V.Y(ey));g.stroke();g.setLineDash([]);g.globalAlpha=1;}}   /* the trap lands at the end of the line; with one end down, the cable runs from it */
     else if(kind==="none"){}
     else if(kind==="dash")line(c==="tech"?P.DCH.len:P.CHARGE.len,Math.max(z*2,Math.round(V.s/3)));
     else if(kind==="line")line(armed==="rock"?8:c==="sing"?P.MIC.range:ak.len||6,z*1.5);
@@ -8444,7 +8446,7 @@ var PUSHG=(function(){
     else if(e.k==="dome"){fx.push({k:"quake",x:e.x,y:e.y,r:e.r,t:now});if(e.id===myId)banner("THUNDER ROLL!","#F5C518");else if(st.teams[e.id]===team&&Math.hypot(e.x-me.x,e.y-me.y)<=e.r)banner("UNDER THE DOME","#F5C518");if(Math.hypot(e.x-me.x,e.y-me.y)<5)shakeAt=now;}
     else if(e.k==="tboost"){fx.push({k:"ring",x:e.x,y:e.y,r:0.8,t:now,col:"#F5C518"});fx.push({k:"num",x:e.x,y:e.y-1,txt:"FASTER!",col:"#F5C518",t:now});}
     else if(e.k==="turret"){fx.push({k:"dust",x:e.x,y:e.y,t:now});if(e.id===myId)banner("SPEAKER UP","#F5C518");}
-    else if(e.k==="trapset"&&e.id===myId)banner("TRAP SET","#F5C518");
+    else if(e.k==="trapset"&&e.id===myId)banner("CABLE LAID","#F5C518");else if(e.k==="cable1"&&e.id===myId)banner("ONE END DOWN · DROP AGAIN","#F5C518");
     else if(e.k==="trip"){fx.push({k:"clang",x:e.x,y:e.y,t:now});fx.push({k:"num",x:e.x,y:e.y-0.4,txt:"TRIPPED!",col:"#F5C518",t:now,big:1});if(e.id===myId)banner("TRIPPED!","#F5C518");}
     else if(e.k==="vanish"){fx.push({k:"dust",x:e.x,y:e.y,t:now});if(e.id===myId)banner("VANISHED · NEXT HIT DOUBLE","#B98CFF");}
     else if(e.k==="shield"){fx.push({k:"lights",x:e.x,y:e.y,r:e.r,t:now});if(e.ids.indexOf(myId)>=0)banner("SHIELDED","#3DF2FF");}
@@ -8567,7 +8569,7 @@ var PUSHG=(function(){
     (I.packs||[]).forEach(function(pk,pi){var lf=((st.packs||[])[pi]||0)-dn;P.drawPack(g,V.X(pk[0]),V.Y(pk[1]),V.s,now,lf);});   /* health packs */
     for(var dmk in st.dome||{}){var dmv=st.dome[dmk];if(dmv[2]>dn)P.drawDome(g,V.X(dmv[0]),V.Y(dmv[1]),P.DOME.r*V.s,P.TEAM[dmv[3]],now,dmv[2]-dn);}
     (st.zones||[]).forEach(function(z){if(z.until>dn)P.drawZone(g,{k:z.k,r:z.r,until:z.until-dn+now},V.X(z.x),V.Y(z.y),V.s,now,P.TEAM[z.team]);});
-    (st.props||[]).forEach(function(q){if(q.until<=dn||(q.k==="trap"&&q.team!==team&&!spect))return;P.drawProp(g,{k:q.k,x:q.x,y:q.y,x2:q.x2,y2:q.y2,bar:q.bar,until:q.until-dn+now},V,V.s,now,P.TEAM[q.team],q.team===team);});
+    (st.props||[]).forEach(function(q){if(q.until<=dn||((q.k==="trap"||q.k==="cab0")&&q.team!==team&&!spect))return;P.drawProp(g,{k:q.k,x:q.x,y:q.y,x2:q.x2,y2:q.y2,bar:q.bar,until:q.until-dn+now},V,V.s,now,P.TEAM[q.team],q.team===team);});
     var b=beat(),bk=b>0?Math.max(0,1-(b-Math.floor(b))*3):0,cp=P.at(I,st.cart.d);
     /* everyone and the cart, back to front */
     var list=[];Object.keys(viewers).forEach(function(id){var vv=viewers[id];if(!vv||vv===PH||spect&&id===myId)return;if(id!==myId&&vv.dance!==4)return;if(st.teams[id]===undefined&&id!==myId)P.teamOf(st,id);
@@ -11614,7 +11616,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.337",SERVER_VERSION="";
+var PAGE_VERSION="1.82.338",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -12999,8 +13001,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.337"></script>
-<script src="keyquest.js?v=1.82.337"></script>
+<script src="lab.js?v=1.82.338"></script>
+<script src="keyquest.js?v=1.82.338"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>

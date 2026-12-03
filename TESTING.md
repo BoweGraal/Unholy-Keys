@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.338
+Roadie's cable trap is now a two-step tripwire. Server rules changed: redeploy Render.
+- First drop plants one end (a coil that blinks, with the banner "ONE END DOWN · DROP AGAIN"). There's no cooldown yet.
+- Second drop runs an audio cable from it to the new spot (up to 5 tiles; the aim preview shows the cable as a dashed line from the loose end), and the cooldown starts. Banner: "CABLE LAID".
+- The first enemy to walk across the cable trips: 30 damage and a 1.5 s stun, and the cable is used up. Jumping over it is safe.
+- A loose end left for 8 s is picked back up. Up to 2 cables at once; a third replaces the oldest. The enemy team can't see your cables.
+
 ## v1.82.337
 New game screen (main menu → New game, or story.html): a mock-up of a real game start.
 - Two characters side by side: YOU and YOUR PARTNER ♥. The partner panel and the middle column say plainly that your best friend becomes your romantic partner during the story, and that you make them whoever you'd like.
