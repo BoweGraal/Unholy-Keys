@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.348
+- DJ Bass drop: the pull now works reliably. Everyone caught (within 5 tiles) is stunned for 0.7 s so they can't walk against it, and is pulled to about a tile from the DJ wherever they started (before it was a small tug you could walk out of). Still 85 damage. Server rules changed: redeploy Render.
+
 ## v1.82.347
 - DJ Sound shield: now blocks 100 damage (was 60), still for 4 seconds; same 11 s cooldown. Server rules changed: redeploy Render.
 
