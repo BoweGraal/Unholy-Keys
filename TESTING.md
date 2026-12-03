@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.331
+Push heroes: unique characters with their own art, not built from the character creator.
+- hero.js: a new hero rig with real body types (Standard, Broad, Heavy, Slim and tall, Small have different shoulders, waist, belly, leg length and head size), its own parts library (helmets, horns, top hats, hoods, armour pads, spikes, capes, coats, robes, hi-vis, aprons, masks, war paint…), a team-colour panel on each outfit, and an automatic outline.
+- push-looks.html now shows 48 named heroes (4 per class, each with a different body type), holding their weapon. Tap to pick, then Copy picks. Red/Blue changes the team colour.
+
 ## v1.82.330
 - Free dance on a phone: tapping in the gaps between the dance buttons (left and right columns, and the variant row at the bottom) no longer walks you to that spot. Tapping the open floor still walks.
 

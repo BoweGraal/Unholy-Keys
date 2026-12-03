@@ -1,0 +1,117 @@
+/* Unholy Keys hero characters (global UKHERO): the Push it cast, drawn on their own rig, separate from the avatar creator.
+   A hero = a body type (real proportions) + parts (hair, headgear, face, outfit, extras) + colours.
+   Drawn front-on at art scale (44 x 52, feet at the bottom), then outlined. The team colour shows on a panel of the outfit. */
+var UKHERO=(function(){
+  var OUT="#120d1e";
+  function hex(c){c=c.replace("#","");var n=parseInt(c,16);return[(n>>16)&255,(n>>8)&255,n&255];}
+  function sh(c,k){var h=hex(c);return"rgb("+h.map(function(v){return Math.max(0,Math.min(255,Math.round(k<1?v*k:v+(255-v)*(k-1))));}).join(",")+")";}
+  /* body types: head, shoulders, waist, hips, torso and leg lengths, limb widths */
+  var BODY={
+    std:  {n:"Standard",hw:10,hh:10,sw:14,ww:11,hip:11,th:12,ll:12,lw:4,aw:3,al:12},
+    broad:{n:"Broad",hw:10,hh:9,sw:20,ww:13,hip:12,th:13,ll:11,lw:4,aw:4,al:12},
+    heavy:{n:"Heavy",hw:11,hh:10,sw:18,ww:19,hip:16,th:13,ll:10,lw:5,aw:4,al:11,belly:1},
+    slim: {n:"Slim and tall",hw:9,hh:10,sw:12,ww:9,hip:9,th:13,ll:15,lw:3,aw:2,al:13},
+    small:{n:"Small",hw:11,hh:11,sw:11,ww:10,hip:10,th:9,ll:8,lw:3,aw:3,al:9}};
+  function geo(b){var B=BODY[b]||BODY.std,G={cx:22,B:B,foot:50};G.legTop=G.foot-2-B.ll;G.torsoTop=G.legTop-B.th;G.headBot=G.torsoTop-1;G.headTop=G.headBot-B.hh;
+    G.hx0=G.cx-Math.floor(B.hw/2);G.hx1=G.hx0+B.hw;G.eyeY=G.headTop+Math.round(B.hh*0.55);return G;}
+  function rowW(G,y){var B=G.B,u=(y-G.torsoTop)/Math.max(1,B.th-1),w=B.sw+(B.ww-B.sw)*Math.min(1,u*1.3);if(B.belly&&u>0.35&&u<0.95)w+=2;return Math.round(w);}
+  function P(g){return function(x,y,w,h,c){if(!c)return;g.fillStyle=c;g.fillRect(x,y,w,h);};}
+
+  /* ---------- base body ---------- */
+  function base(g,G,c,o){var R=P(g),B=G.B,cx=G.cx;
+    /* legs and boots */
+    var gap=Math.max(1,B.hip-2*B.lw),lx=cx-Math.floor(gap/2)-B.lw,rx=cx+Math.ceil(gap/2);
+    if(o.bot!=="robe"){[lx,rx].forEach(function(x,i){R(x,G.legTop,B.lw,B.ll,c.bot);R(x+B.lw-1,G.legTop,1,B.ll,sh(c.bot,0.75));});
+      if(o.bot==="shorts"){[lx,rx].forEach(function(x){R(x,G.legTop+Math.round(B.ll*0.45),B.lw,B.ll-Math.round(B.ll*0.45),c.skin);});}
+      if(o.bot==="stripe"){[lx,rx].forEach(function(x){R(x+Math.floor(B.lw/2),G.legTop,1,B.ll,c.acc);});}}
+    var bw=B.lw+(o.boots==="big"?2:1),bh=o.boots==="big"?4:2;[lx,rx].forEach(function(x,i){R(i?x:x-(bw-B.lw),G.foot-bh,bw,bh,c.shoe);R(i?x:x-(bw-B.lw),G.foot-bh,bw,1,sh(c.shoe,1.35));});
+    /* torso */
+    for(var y=G.torsoTop;y<G.legTop;y++){var w=rowW(G,y),x0=cx-Math.floor(w/2);R(x0,y,w,1,c.top);R(x0+w-1,y,1,1,sh(c.top,0.72));}
+    R(cx-Math.floor(B.hip/2)-0,G.legTop-1,B.hip,1,sh(c.bot,0.8));
+    /* arms: sleeves then hands */
+    var sw=rowW(G,G.torsoTop),ax0=cx-Math.floor(sw/2)-B.aw,ax1=cx-Math.floor(sw/2)+sw,slv=o.sleeve==="none"?0:o.sleeve==="short"?Math.round(B.al*0.4):B.al-2;
+    [ax0,ax1].forEach(function(x){R(x,G.torsoTop+1,B.aw,B.al,c.skin);if(slv)R(x,G.torsoTop+1,B.aw,slv,o.sleeveCol?c[o.sleeveCol]:c.top);R(x,G.torsoTop+1,1,B.al,"rgba(255,255,255,.12)");R(x,G.torsoTop+B.al-1,B.aw,2,c.glove||c.skin);});
+    G.ax0=ax0;G.ax1=ax1;G.handY=G.torsoTop+B.al;
+    /* robe / long coat skirt */
+    if(o.bot==="robe"||o.coat){var top=o.coat?G.legTop-1:G.legTop-1,bot=o.bot==="robe"?G.foot-1:G.legTop+Math.round(B.ll*0.75),col=o.bot==="robe"?c.top:c.coat||c.top;
+      for(var y2=top;y2<bot;y2++){var ww=B.hip+2+Math.round((y2-top)*0.35);var X=cx-Math.floor(ww/2);if(o.coat&&!o.closed){R(X,y2,Math.floor(ww/2)-1,1,col);R(cx+1,y2,Math.ceil(ww/2)-1,1,col);}else R(X,y2,ww,1,col);R(X+ww-1,y2,1,1,sh(col,0.7));}}
+    /* neck and head */
+    R(cx-1,G.headBot,3,2,sh(c.skin,0.85));
+    var hw=B.hw,hh=B.hh;R(G.hx0,G.headTop,hw,hh,c.skin);R(G.hx0,G.headTop,1,1,null);g.clearRect(G.hx0,G.headTop,1,1);g.clearRect(G.hx1-1,G.headTop,1,1);g.clearRect(G.hx0,G.headBot-1,1,1);g.clearRect(G.hx1-1,G.headBot-1,1,1);
+    R(G.hx1-1,G.headTop+1,1,hh-2,sh(c.skin,0.85));
+    var ex=Math.max(2,Math.round(hw*0.22));R(cx-ex-1,G.eyeY,1,2,OUT);R(cx+ex,G.eyeY,1,2,OUT);R(cx-1,G.eyeY+3,2,1,sh(c.skin,0.7));}
+
+  /* ---------- parts ---------- */
+  var HAIR={
+    bald:function(){},
+    buzz:function(R,G,c){R(G.hx0,G.headTop,G.B.hw,2,c.hair);},
+    spikes:function(R,G,c){R(G.hx0,G.headTop-1,G.B.hw,3,c.hair);for(var x=G.hx0;x<G.hx1;x+=2)R(x,G.headTop-3,1,2,c.hair);},
+    mohawk:function(R,G,c){R(G.cx-1,G.headTop-6,3,8,c.hair);R(G.cx-1,G.headTop-6,1,8,sh(c.hair,1.3));},
+    long:function(R,G,c){R(G.hx0-1,G.headTop-1,G.B.hw+2,3,c.hair);R(G.hx0-1,G.headTop,2,G.B.hh+6,c.hair);R(G.hx1-1,G.headTop,2,G.B.hh+6,c.hair);},
+    afro:function(R,G,c){R(G.hx0-3,G.headTop-5,G.B.hw+6,8,c.hair);R(G.hx0-2,G.headTop-6,G.B.hw+4,1,c.hair);R(G.hx0-3,G.headTop+3,2,4,c.hair);R(G.hx1+1,G.headTop+3,2,4,c.hair);R(G.hx0-1,G.headTop-5,3,2,sh(c.hair,1.4));},
+    ponytail:function(R,G,c){R(G.hx0,G.headTop-1,G.B.hw,3,c.hair);R(G.cx-1,G.headTop-5,3,4,c.hair);R(G.cx+1,G.headTop-6,4,2,c.hair);R(G.cx+4,G.headTop-5,2,7,c.hair);},
+    bun:function(R,G,c){R(G.hx0,G.headTop-1,G.B.hw,3,c.hair);R(G.cx-2,G.headTop-5,5,4,c.hair);},
+    braids:function(R,G,c){R(G.hx0-1,G.headTop-1,G.B.hw+2,3,c.hair);for(var i=0;i<8;i++){R(G.hx0-1,G.headTop+2+i*2,2,1,c.hair);R(G.hx1-1,G.headTop+2+i*2,2,1,c.hair);R(G.hx0-1,G.headTop+3+i*2,2,1,sh(c.hair,0.75));R(G.hx1-1,G.headTop+3+i*2,2,1,sh(c.hair,0.75));}},
+    pomp:function(R,G,c){R(G.hx0,G.headTop-1,G.B.hw,3,c.hair);R(G.hx0+1,G.headTop-4,G.B.hw,3,c.hair);R(G.hx0+3,G.headTop-5,G.B.hw-3,1,sh(c.hair,1.3));},
+    dreads:function(R,G,c){R(G.hx0-1,G.headTop-2,G.B.hw+2,3,c.hair);for(var x=G.hx0-1;x<=G.hx1;x+=2)R(x,G.headTop+1,1,(x%4?9:12),c.hair);},
+    wild:function(R,G,c){R(G.hx0-2,G.headTop-3,G.B.hw+4,5,c.hair);[[-3,-1],[G.B.hw+1,0],[1,-5],[5,-4],[G.B.hw-2,-5]].forEach(function(p){R(G.hx0+p[0],G.headTop+p[1],2,2,c.hair);});},
+    swoop:function(R,G,c){R(G.hx0,G.headTop-1,G.B.hw,3,c.hair);R(G.hx0-1,G.headTop,4,6,c.hair);R(G.hx0+2,G.headTop+2,3,1,c.hair);},
+    pigtails:function(R,G,c){R(G.hx0,G.headTop-1,G.B.hw,3,c.hair);R(G.hx0-4,G.headTop+1,3,6,c.hair);R(G.hx1+1,G.headTop+1,3,6,c.hair);R(G.hx0-2,G.headTop+1,2,2,c.acc);R(G.hx1,G.headTop+1,2,2,c.acc);},
+    flame:function(R,G,c){R(G.hx0,G.headTop-1,G.B.hw,3,c.hair);for(var i=0;i<G.B.hw;i+=2)R(G.hx0+i,G.headTop-3-(i%4?3:1),2,4+(i%4?2:0),i%4?c.hair:sh(c.hair,1.35));}};
+  var HEAD={
+    helmet:function(R,G,c){R(G.hx0-1,G.headTop-2,G.B.hw+2,5,c.gear);R(G.hx0-1,G.headTop+2,G.B.hw+2,1,sh(c.gear,0.7));R(G.cx-1,G.headTop-3,2,1,c.acc);},
+    hardhat:function(R,G,c){R(G.hx0-2,G.headTop+1,G.B.hw+4,1,c.gear);R(G.hx0,G.headTop-3,G.B.hw,4,c.gear);R(G.cx,G.headTop-3,1,4,sh(c.gear,0.75));},
+    tophat:function(R,G,c){R(G.hx0-2,G.headTop,G.B.hw+4,1,c.gear);R(G.hx0+1,G.headTop-7,G.B.hw-2,7,c.gear);R(G.hx0+1,G.headTop-2,G.B.hw-2,1,c.acc);},
+    beanie:function(R,G,c){R(G.hx0,G.headTop-3,G.B.hw,5,c.gear);R(G.hx0,G.headTop+1,G.B.hw,1,sh(c.gear,0.7));R(G.cx-1,G.headTop-4,2,1,sh(c.gear,1.3));},
+    cap:function(R,G,c){R(G.hx0,G.headTop-2,G.B.hw,3,c.gear);R(G.hx1-1,G.headTop,4,1,c.gear);},
+    crown:function(R,G,c){R(G.hx0,G.headTop-2,G.B.hw,2,"#F5C518");for(var x=G.hx0;x<G.hx1;x+=3)R(x,G.headTop-4,1,2,"#F5C518");R(G.cx,G.headTop-2,1,1,"#E8505B");},
+    hood:function(R,G,c){R(G.hx0-2,G.headTop-2,G.B.hw+4,3,c.gear);R(G.hx0-2,G.headTop,2,G.B.hh+1,c.gear);R(G.hx1,G.headTop,2,G.B.hh+1,c.gear);},
+    phones:function(R,G,c){R(G.hx0-1,G.headTop-2,G.B.hw+2,1,c.gear);R(G.hx0-2,G.headTop+3,2,4,c.gear);R(G.hx1,G.headTop+3,2,4,c.gear);R(G.hx0-2,G.headTop+4,1,2,c.acc);R(G.hx1+1,G.headTop+4,1,2,c.acc);},
+    horns:function(R,G,c){R(G.hx0-2,G.headTop-1,2,2,c.gear);R(G.hx0-3,G.headTop-3,2,2,c.gear);R(G.hx1,G.headTop-1,2,2,c.gear);R(G.hx1+1,G.headTop-3,2,2,c.gear);},
+    bandana:function(R,G,c){R(G.hx0,G.headTop+1,G.B.hw,2,c.gear);R(G.hx1,G.headTop+2,2,1,c.gear);R(G.hx1+1,G.headTop+3,1,2,c.gear);},
+    goggles:function(R,G,c){R(G.hx0,G.headTop+1,G.B.hw,1,OUT);R(G.cx-4,G.headTop,3,3,c.gear);R(G.cx+1,G.headTop,3,3,c.gear);R(G.cx-3,G.headTop+1,1,1,"#ffffff");R(G.cx+2,G.headTop+1,1,1,"#ffffff");},
+    feather:function(R,G,c){R(G.hx0-1,G.headTop-2,G.B.hw+3,3,c.gear);R(G.hx1,G.headTop-6,2,5,c.acc);R(G.hx1+1,G.headTop-7,1,2,c.acc);},
+    beret:function(R,G,c){R(G.hx0-1,G.headTop-2,G.B.hw+3,3,c.gear);R(G.hx0+G.B.hw-1,G.headTop-3,2,1,c.gear);},
+    tiara:function(R,G,c){R(G.hx0+1,G.headTop,G.B.hw-2,1,"#C9CED8");R(G.cx-1,G.headTop-2,2,2,c.acc);},
+    visor:function(R,G,c){R(G.hx0-1,G.eyeY-1,G.B.hw+2,3,c.gear);R(G.hx0,G.eyeY,G.B.hw,1,c.acc);}};
+  var FACE={
+    beard:function(R,G,c){R(G.hx0,G.eyeY+3,G.B.hw,G.headBot-G.eyeY-1,c.hair);R(G.hx0+1,G.headBot,G.B.hw-2,2,c.hair);R(G.cx-1,G.eyeY+3,2,1,sh(c.skin,0.6));},
+    stache:function(R,G,c){R(G.cx-3,G.eyeY+3,6,1,c.hair);R(G.cx-4,G.eyeY+4,1,1,c.hair);R(G.cx+3,G.eyeY+4,1,1,c.hair);},
+    shades:function(R,G,c){R(G.hx0+1,G.eyeY,G.B.hw-2,2,OUT);R(G.hx0+2,G.eyeY,1,1,"#6a6a8a");R(G.cx+1,G.eyeY,1,1,"#6a6a8a");},
+    mask:function(R,G,c){R(G.hx0,G.eyeY+2,G.B.hw,G.headBot-G.eyeY-2,c.gear);R(G.hx0,G.eyeY+2,G.B.hw,1,sh(c.gear,1.3));},
+    patch:function(R,G,c){R(G.cx-4,G.eyeY-1,3,3,OUT);R(G.hx0,G.eyeY-2,G.B.hw,1,OUT);},
+    scar:function(R,G,c){R(G.cx+2,G.eyeY-2,1,5,"#c06070");},
+    paint:function(R,G,c){R(G.hx0+1,G.eyeY+2,2,1,c.acc);R(G.hx1-3,G.eyeY+2,2,1,c.acc);R(G.cx-1,G.headTop+2,2,2,c.acc);},
+    glasses:function(R,G,c){R(G.cx-4,G.eyeY-1,3,3,OUT);R(G.cx+1,G.eyeY-1,3,3,OUT);R(G.cx-3,G.eyeY,1,1,"#bfe8ff");R(G.cx+2,G.eyeY,1,1,"#bfe8ff");R(G.cx-1,G.eyeY,2,1,OUT);},
+    lips:function(R,G,c){R(G.cx-1,G.eyeY+3,2,1,"#c0306a");}};
+  var EXTRA={
+    pads:function(R,G,c){var w=rowW(G,G.torsoTop),x0=G.cx-Math.floor(w/2);R(x0-G.B.aw-1,G.torsoTop-1,G.B.aw+3,4,c.gear);R(x0+w-2,G.torsoTop-1,G.B.aw+3,4,c.gear);R(x0-G.B.aw-1,G.torsoTop-1,G.B.aw+3,1,sh(c.gear,1.35));R(x0+w-2,G.torsoTop-1,G.B.aw+3,1,sh(c.gear,1.35));},
+    spikes:function(R,G,c){var w=rowW(G,G.torsoTop),x0=G.cx-Math.floor(w/2);[x0-G.B.aw,x0+w+G.B.aw-1].forEach(function(x){R(x,G.torsoTop-3,1,3,"#C9CED8");R(x+(x<G.cx?1:-1),G.torsoTop-2,1,2,"#C9CED8");});},
+    belt:function(R,G,c){var w=rowW(G,G.legTop-2);R(G.cx-Math.floor(w/2),G.legTop-2,w,2,c.gear);R(G.cx-1,G.legTop-2,3,2,"#F5C518");},
+    chain:function(R,G,c){for(var i=0;i<6;i++)R(G.cx-3+i,G.torsoTop+2+Math.abs(i-2.5)|0,1,1,"#C9CED8");},
+    scarf:function(R,G,c){R(G.cx-4,G.torsoTop-1,9,2,c.acc);R(G.cx+2,G.torsoTop+1,2,5,c.acc);},
+    cape:function(R,G,c){var w=rowW(G,G.torsoTop)+4;R(G.cx-Math.floor(w/2),G.torsoTop,1,G.foot-G.torsoTop-3,c.acc);R(G.cx+Math.ceil(w/2)-1,G.torsoTop,1,G.foot-G.torsoTop-3,sh(c.acc,0.7));},
+    sash:function(R,G,c){for(var y=G.torsoTop;y<G.legTop;y++){var u=(y-G.torsoTop)/(G.legTop-G.torsoTop),w=rowW(G,y);R(Math.round(G.cx-w/2+u*(w-3)),y,3,1,c.team);}},
+    stripe:function(R,G,c){R(G.cx-1,G.torsoTop,3,G.legTop-G.torsoTop,c.team);},
+    vest:function(R,G,c){for(var y=G.torsoTop;y<G.legTop;y++){var w=rowW(G,y),x0=G.cx-Math.floor(w/2);R(x0,y,3,1,c.gear);R(x0+w-3,y,3,1,c.gear);}},
+    hivis:function(R,G,c){for(var y=G.torsoTop;y<G.legTop;y++){var w=rowW(G,y),x0=G.cx-Math.floor(w/2);R(x0+1,y,w-2,1,"#F5D03C");}R(G.cx-Math.floor(rowW(G,G.torsoTop+6)/2)+1,G.torsoTop+6,rowW(G,G.torsoTop+6)-2,1,"#C9CED8");R(G.cx,G.torsoTop,1,G.legTop-G.torsoTop,"#C9CED8");},
+    tie:function(R,G,c){R(G.cx-2,G.torsoTop,4,4,"#EDEDF5");R(G.cx-1,G.torsoTop+1,2,5,c.team);},
+    apron:function(R,G,c){var w=rowW(G,G.torsoTop+3)-4;R(G.cx-Math.floor(w/2),G.torsoTop+3,w,G.legTop-G.torsoTop+4,c.gear);R(G.cx-2,G.torsoTop+6,4,2,sh(c.gear,0.75));},
+    skull:function(R,G,c){var y=G.torsoTop+3;R(G.cx-2,y,4,3,"#EDEDF5");R(G.cx-1,y+3,2,1,"#EDEDF5");R(G.cx-1,y+1,1,1,OUT);R(G.cx+1,y+1,1,1,OUT);},
+    overalls:function(R,G,c){var y0=G.torsoTop+4;for(var y=y0;y<G.legTop;y++){var w=rowW(G,y)-2;R(G.cx-Math.floor(w/2),y,w,1,c.bot);}R(G.cx-Math.floor(rowW(G,G.torsoTop)/2)+2,G.torsoTop,2,4,c.bot);R(G.cx+Math.floor(rowW(G,G.torsoTop)/2)-3,G.torsoTop,2,4,c.bot);},
+    collar:function(R,G,c){R(G.cx-4,G.torsoTop-1,3,3,c.gear);R(G.cx+2,G.torsoTop-1,3,3,c.gear);},
+    tails:function(R,G,c){R(G.cx-4,G.legTop,3,Math.round(G.B.ll*0.6),c.top);R(G.cx+2,G.legTop,3,Math.round(G.B.ll*0.6),c.top);},
+    glow:function(R,G,c){R(G.cx-1,G.torsoTop+4,2,2,c.team);R(G.cx-2,G.torsoTop+5,4,1,c.team);}};
+  /* outline every shape */
+  function outline(cv){var g=cv.getContext("2d"),W=cv.width,H=cv.height,d=g.getImageData(0,0,W,H),s=d.data,o=g.createImageData(W,H),q=o.data,O=hex(OUT);
+    function a(x,y){return x>=0&&y>=0&&x<W&&y<H&&s[(y*W+x)*4+3]>40;}
+    for(var y=0;y<H;y++)for(var x=0;x<W;x++){var i=(y*W+x)*4;if(a(x,y)){q[i]=s[i];q[i+1]=s[i+1];q[i+2]=s[i+2];q[i+3]=255;}else if(a(x-1,y)||a(x+1,y)||a(x,y-1)||a(x,y+1)){q[i]=O[0];q[i+1]=O[1];q[i+2]=O[2];q[i+3]=255;}}
+    g.putImageData(o,0,0);return cv;}
+  /* d = {body, c:{skin,hair,top,bot,shoe,gear,acc,coat?,glove?}, hair, head, face:[..], extra:[..], o:{bot,sleeve,boots,coat}} */
+  function sprite(d,team){var cv=document.createElement("canvas");cv.width=44;cv.height=52;var g=cv.getContext("2d"),R=P(g),G=geo(d.body),c={};for(var k in d.c)c[k]=d.c[k];c.team=team||"#E8505B";if(!c.acc)c.acc=c.team;if(!c.gear)c.gear="#3a3458";
+    var o=d.o||{};(d.under||[]).forEach(function(k){EXTRA[k]&&EXTRA[k](R,G,c);});
+    base(g,G,c,o);(d.extra||[]).forEach(function(k){EXTRA[k]&&EXTRA[k](R,G,c);});
+    (HAIR[d.hair]||HAIR.bald)(R,G,c);(d.face||[]).forEach(function(k){FACE[k]&&FACE[k](R,G,c);});if(d.head&&HEAD[d.head])HEAD[d.head](R,G,c);
+    outline(cv);cv.hand=[G.ax1+Math.floor(G.B.aw/2),G.handY];return cv;}
+  return{BODY:BODY,sprite:sprite,parts:{HAIR:HAIR,HEAD:HEAD,FACE:FACE,EXTRA:EXTRA}};
+})();
