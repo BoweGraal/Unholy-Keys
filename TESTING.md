@@ -1688,6 +1688,35 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.336
+Push fighter picker (Pick your fighter / Switch fighter).
+- The cards show each class's hero in your team colour holding their weapon, with the hero's name under the class name.
+- Support is split into two rows: HEALERS (Bard, Conductor) and UTILITY (DJ, Singer, Roadie). Rows: Tank, Healers, Utility, DPS.
+- Only the menu changes; the game rules and roles are the same.
+
+## v1.82.335
+Hero polish: secondary motion on the walk.
+- Hair swings with the step and its ends lag behind the bob: long hair (Willow, Moog, Moose, Diva, Maestro), braids, dreads, Kage's ponytail and Neon's pigtails (each tail bounces on its own side's step).
+- Running side-on: Kage's ponytail and Maw's mohawk lean back, and Willow's cape and Maestro's coat tails stream behind.
+- Seen from behind, Willow's cape hem swings side to side.
+
+## v1.82.334
+Hero walk cycles (Push).
+- Side-on: each leg has a thigh and shin with a knee. The lifting foot bends the knee and trails back, the planted foot stays flat, and the stride follows the game's walk timing (wider when running). The far leg is darker.
+- Toward or away from you: feet lift in turn, the lifted shin reads shorter and shaded, and the body bobs.
+- Robes and long coats sway with the stride (Willow, Moog).
+- Check: walk each hero left/right and up/down; feet should plant and not slide.
+
+## v1.82.333
+Minigame categories reorganised, the same in dance practice and the live room picker. Six groups of about four:
+- Rhythm: Step dance, Target dance, Note highway, Highway 4 keys
+- Dance: Free dance, Mosh pit, Dance walk race, Keepy uppy
+- Ride & race: Mars Rally, Roller rink, Ice rink, Half pipe, Ski
+- Water (new): Fishing, Pool fishing, Bumper boats, Coin dive
+- Team: Capture the flag, Push the amp, Kart flag, Dungeon
+- Party: Key Quest (practice only), The Big Sweep, Ball run, Dragon riders
+Check: each tab shows only its own games, and picking a tab selects its first game.
+
 ## v1.82.332
 Push heroes are in the game. Everyone in Push now plays their class's hero instead of their own avatar:
 Bassist Ironside, Bard Willow, Shredder Static, Drummer Rimshot, Blade dancer Kage, DJ Neon, Keytar Moog, Singer Diva, Roadie Moose, Pit boss Maw, Drum tech Grease, Conductor Maestro.

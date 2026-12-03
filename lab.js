@@ -49,7 +49,7 @@
   function render(){
     var g=group();tabs.textContent="";body.className=tbl?"tbl":"";
     /* pick a game: grouped by kind, like the practice menu */
-    ["Rhythm","Dance","Ride & race","Team"].forEach(function(cat){var gs=TUNE.groups.filter(function(x){return (x.cat||"Dance")===cat;});if(!gs.length)return;tabs.appendChild(mk("div","cat",cat));
+    ["Rhythm","Dance","Ride & race","Water","Team","Party"].forEach(function(cat){var gs=TUNE.groups.filter(function(x){return (x.cat||"Dance")===cat;});if(!gs.length)return;tabs.appendChild(mk("div","cat",cat));
       gs.forEach(function(x){var b=mk("button",x.id===cur&&!q?"on":"",x.icon+" "+x.name);b.onclick=function(){cur=x.id;q="";srch.value="";render();};tabs.appendChild(b);});});
     body.textContent="";
     if(q){   /* search: every variable whose name, help or key matches, under its game */

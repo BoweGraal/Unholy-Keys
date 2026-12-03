@@ -21,8 +21,8 @@ var UKHERO=(function(){
   function base(g,G,c,o){var R=P(g),B=G.B,cx=G.cx;
     /* legs and boots */
     var gap=Math.max(1,B.hip-2*B.lw),lx=cx-Math.floor(gap/2)-B.lw,rx=cx+Math.ceil(gap/2);
-    var lift=[Math.max(0,Math.round(Math.sin(o.legL||0)*3)),Math.max(0,Math.round(Math.sin(o.legR||0)*3))];
-    if(o.bot!=="robe"){[lx,rx].forEach(function(x,i){R(x,G.legTop,B.lw,B.ll-lift[i],c.bot);R(x+B.lw-1,G.legTop,1,B.ll,sh(c.bot,0.75));});
+    var lift=[Math.max(0,Math.round(o.liftL||0)),Math.max(0,Math.round(o.liftR||0))];   /* how far each foot is off the floor */
+    if(o.bot!=="robe"){[lx,rx].forEach(function(x,i){R(x,G.legTop,B.lw,B.ll-lift[i],c.bot);R(x+B.lw-1,G.legTop,1,B.ll,sh(c.bot,0.75));if(lift[i]>0)R(x,G.legTop+B.ll-lift[i]-2,B.lw,2,sh(c.bot,0.7));});   /* a lifted leg: the shin swings toward you, so it reads shorter and shaded */
       if(o.bot==="shorts"){[lx,rx].forEach(function(x){R(x,G.legTop+Math.round(B.ll*0.45),B.lw,B.ll-Math.round(B.ll*0.45),c.skin);});}
       if(o.bot==="stripe"){[lx,rx].forEach(function(x){R(x+Math.floor(B.lw/2),G.legTop,1,B.ll,c.acc);});}}
     var bw=B.lw+(o.boots==="big"?2:1),bh=o.boots==="big"?4:2;[lx,rx].forEach(function(x,i){var L2=lift[i]||0;R(i?x:x-(bw-B.lw),G.foot-bh-L2,bw,bh,c.shoe);R(i?x:x-(bw-B.lw),G.foot-bh-L2,bw,1,sh(c.shoe,1.35));});
@@ -47,17 +47,17 @@ var UKHERO=(function(){
     bald:function(){},
     buzz:function(R,G,c){R(G.hx0,G.headTop,G.B.hw,2,c.hair);},
     spikes:function(R,G,c){R(G.hx0,G.headTop-1,G.B.hw,3,c.hair);for(var x=G.hx0;x<G.hx1;x+=2)R(x,G.headTop-3,1,2,c.hair);},
-    mohawk:function(R,G,c){R(G.cx-1,G.headTop-6,3,8,c.hair);R(G.cx-1,G.headTop-6,1,8,sh(c.hair,1.3));},
-    long:function(R,G,c){R(G.hx0-1,G.headTop-1,G.B.hw+2,3,c.hair);R(G.hx0-1,G.headTop,2,G.B.hh+6,c.hair);R(G.hx1-1,G.headTop,2,G.B.hh+6,c.hair);},
+    mohawk:function(R,G,c){var t=G.trail||0;R(G.cx-1,G.headTop-3,3,5,c.hair);R(G.cx-1-t,G.headTop-6,3,3,c.hair);R(G.cx-1-t,G.headTop-6,1,3,sh(c.hair,1.3));R(G.cx-1,G.headTop-3,1,5,sh(c.hair,1.3));},   /* the crest leans back when running */
+    long:function(R,G,c){var sw=G.sway||0,b=G.bnc||0,L=G.B.hh+6;R(G.hx0-1,G.headTop-1,G.B.hw+2,3,c.hair);[G.hx0-1,G.hx1-1].forEach(function(x){R(x,G.headTop,2,L-4,c.hair);R(x+sw,G.headTop+L-4+b,2,4-b,c.hair);});},   /* the ends swing with the step */
     afro:function(R,G,c){R(G.hx0-3,G.headTop-5,G.B.hw+6,8,c.hair);R(G.hx0-2,G.headTop-6,G.B.hw+4,1,c.hair);R(G.hx0-3,G.headTop+3,2,4,c.hair);R(G.hx1+1,G.headTop+3,2,4,c.hair);R(G.hx0-1,G.headTop-5,3,2,sh(c.hair,1.4));},
-    ponytail:function(R,G,c){R(G.hx0,G.headTop-1,G.B.hw,3,c.hair);R(G.cx-1,G.headTop-5,3,4,c.hair);R(G.cx+1,G.headTop-6,4,2,c.hair);R(G.cx+4,G.headTop-5,2,7,c.hair);},
+    ponytail:function(R,G,c){var sw=G.sway||0,b=G.bnc||0,tr=G.trail||0;R(G.hx0,G.headTop-1,G.B.hw,3,c.hair);R(G.cx-1,G.headTop-5,3,4,c.hair);R(G.cx+1-tr,G.headTop-6,4,2,c.hair);R(G.cx+4+sw-tr*2,G.headTop-5+b,2,4,c.hair);R(G.cx+4+sw*2-tr*3,G.headTop-1+b,2,3,c.hair);},   /* swings, bounces, and trails behind when running */
     bun:function(R,G,c){R(G.hx0,G.headTop-1,G.B.hw,3,c.hair);R(G.cx-2,G.headTop-5,5,4,c.hair);},
-    braids:function(R,G,c){R(G.hx0-1,G.headTop-1,G.B.hw+2,3,c.hair);for(var i=0;i<8;i++){R(G.hx0-1,G.headTop+2+i*2,2,1,c.hair);R(G.hx1-1,G.headTop+2+i*2,2,1,c.hair);R(G.hx0-1,G.headTop+3+i*2,2,1,sh(c.hair,0.75));R(G.hx1-1,G.headTop+3+i*2,2,1,sh(c.hair,0.75));}},
+    braids:function(R,G,c){var sw=G.sway||0;R(G.hx0-1,G.headTop-1,G.B.hw+2,3,c.hair);for(var i=0;i<8;i++){var o=i>4?sw:0;R(G.hx0-1+o,G.headTop+2+i*2,2,1,c.hair);R(G.hx1-1+o,G.headTop+2+i*2,2,1,c.hair);R(G.hx0-1+o,G.headTop+3+i*2,2,1,sh(c.hair,0.75));R(G.hx1-1+o,G.headTop+3+i*2,2,1,sh(c.hair,0.75));}},
     pomp:function(R,G,c){R(G.hx0,G.headTop-1,G.B.hw,3,c.hair);R(G.hx0+1,G.headTop-4,G.B.hw,3,c.hair);R(G.hx0+3,G.headTop-5,G.B.hw-3,1,sh(c.hair,1.3));},
-    dreads:function(R,G,c){R(G.hx0-1,G.headTop-2,G.B.hw+2,3,c.hair);for(var x=G.hx0-1;x<=G.hx1;x+=2)R(x,G.headTop+1,1,(x%4?9:12),c.hair);},
+    dreads:function(R,G,c){var sw=G.sway||0,b=G.bnc||0;R(G.hx0-1,G.headTop-2,G.B.hw+2,3,c.hair);for(var x=G.hx0-1;x<=G.hx1;x+=2){var n=x%4?9:12;R(x,G.headTop+1,1,n-4,c.hair);R(x+sw,G.headTop+n-3+b,1,4,c.hair);}},
     wild:function(R,G,c){R(G.hx0-2,G.headTop-3,G.B.hw+4,5,c.hair);[[-3,-1],[G.B.hw+1,0],[1,-5],[5,-4],[G.B.hw-2,-5]].forEach(function(p){R(G.hx0+p[0],G.headTop+p[1],2,2,c.hair);});},
     swoop:function(R,G,c){R(G.hx0,G.headTop-1,G.B.hw,3,c.hair);R(G.hx0-1,G.headTop,4,6,c.hair);R(G.hx0+2,G.headTop+2,3,1,c.hair);},
-    pigtails:function(R,G,c){R(G.hx0,G.headTop-1,G.B.hw,3,c.hair);R(G.hx0-4,G.headTop+1,3,6,c.hair);R(G.hx1+1,G.headTop+1,3,6,c.hair);R(G.hx0-2,G.headTop+1,2,2,c.acc);R(G.hx1,G.headTop+1,2,2,c.acc);},
+    pigtails:function(R,G,c){var b=G.bnc||0,sw=G.sway||0;R(G.hx0,G.headTop-1,G.B.hw,3,c.hair);R(G.hx0-4,G.headTop+1,3,3,c.hair);R(G.hx0-4+(sw<0?-1:0),G.headTop+4+(sw<0?b:0),3,3,c.hair);R(G.hx1+1,G.headTop+1,3,3,c.hair);R(G.hx1+1+(sw>0?1:0),G.headTop+4+(sw>0?b:0),3,3,c.hair);   /* each tail bounces on its own side's step */R(G.hx0-2,G.headTop+1,2,2,c.acc);R(G.hx1,G.headTop+1,2,2,c.acc);},
     flame:function(R,G,c){R(G.hx0,G.headTop-1,G.B.hw,3,c.hair);for(var i=0;i<G.B.hw;i+=2)R(G.hx0+i,G.headTop-3-(i%4?3:1),2,4+(i%4?2:0),i%4?c.hair:sh(c.hair,1.35));}};
   var HEAD={
     helmet:function(R,G,c){R(G.hx0-1,G.headTop-2,G.B.hw+2,5,c.gear);R(G.hx0-1,G.headTop+2,G.B.hw+2,1,sh(c.gear,0.7));R(G.cx-1,G.headTop-3,2,1,c.acc);},
@@ -91,7 +91,7 @@ var UKHERO=(function(){
     belt:function(R,G,c){var w=rowW(G,G.legTop-2);R(G.cx-Math.floor(w/2),G.legTop-2,w,2,c.gear);R(G.cx-1,G.legTop-2,3,2,"#F5C518");},
     chain:function(R,G,c){for(var i=0;i<6;i++)R(G.cx-3+i,G.torsoTop+2+Math.abs(i-2.5)|0,1,1,"#C9CED8");},
     scarf:function(R,G,c){R(G.cx-4,G.torsoTop-1,9,2,c.acc);R(G.cx+2,G.torsoTop+1,2,5,c.acc);},
-    cape:function(R,G,c){var w=rowW(G,G.torsoTop)+4;R(G.cx-Math.floor(w/2),G.torsoTop,1,G.foot-G.torsoTop-3,c.acc);R(G.cx+Math.ceil(w/2)-1,G.torsoTop,1,G.foot-G.torsoTop-3,sh(c.acc,0.7));},
+    cape:function(R,G,c){var w=rowW(G,G.torsoTop)+4,sw=G.sway||0,H=G.foot-G.torsoTop-3;[[G.cx-Math.floor(w/2),c.acc],[G.cx+Math.ceil(w/2)-1,sh(c.acc,0.7)]].forEach(function(e){R(e[0],G.torsoTop,1,H-4,e[1]);R(e[0]+sw,G.torsoTop+H-4,1,4,e[1]);});},
     sash:function(R,G,c){for(var y=G.torsoTop;y<G.legTop;y++){var u=(y-G.torsoTop)/(G.legTop-G.torsoTop),w=rowW(G,y);R(Math.round(G.cx-w/2+u*(w-3)),y,3,1,c.team);}},
     stripe:function(R,G,c){R(G.cx-1,G.torsoTop,3,G.legTop-G.torsoTop,c.team);},
     vest:function(R,G,c){for(var y=G.torsoTop;y<G.legTop;y++){var w=rowW(G,y),x0=G.cx-Math.floor(w/2);R(x0,y,3,1,c.gear);R(x0+w-3,y,3,1,c.gear);}},
@@ -101,7 +101,7 @@ var UKHERO=(function(){
     skull:function(R,G,c){var y=G.torsoTop+3;R(G.cx-2,y,4,3,"#EDEDF5");R(G.cx-1,y+3,2,1,"#EDEDF5");R(G.cx-1,y+1,1,1,OUT);R(G.cx+1,y+1,1,1,OUT);},
     overalls:function(R,G,c){var y0=G.torsoTop+4;for(var y=y0;y<G.legTop;y++){var w=rowW(G,y)-2;R(G.cx-Math.floor(w/2),y,w,1,c.bot);}R(G.cx-Math.floor(rowW(G,G.torsoTop)/2)+2,G.torsoTop,2,4,c.bot);R(G.cx+Math.floor(rowW(G,G.torsoTop)/2)-3,G.torsoTop,2,4,c.bot);},
     collar:function(R,G,c){R(G.cx-4,G.torsoTop-1,3,3,c.gear);R(G.cx+2,G.torsoTop-1,3,3,c.gear);},
-    tails:function(R,G,c){R(G.cx-4,G.legTop,3,Math.round(G.B.ll*0.6),c.top);R(G.cx+2,G.legTop,3,Math.round(G.B.ll*0.6),c.top);},
+    tails:function(R,G,c){var n=Math.round(G.B.ll*0.6),sw=G.sway||0;[G.cx-4,G.cx+2].forEach(function(x){R(x,G.legTop,3,n-2,c.top);R(x+sw,G.legTop+n-2,3,2,c.top);});},
     glow:function(R,G,c){R(G.cx-1,G.torsoTop+4,2,2,c.team);R(G.cx-2,G.torsoTop+5,4,1,c.team);}};
   /* outline every shape */
   function outline(cv){var g=cv.getContext("2d"),W=cv.width,H=cv.height,d=g.getImageData(0,0,W,H),s=d.data,o=g.createImageData(W,H),q=o.data,O=hex(OUT);
@@ -138,17 +138,24 @@ var UKHERO=(function(){
     (d.extra||[]).forEach(function(k){if(!FRONTONLY[k]&&EXTRA[k])EXTRA[k](R,G,c);});
     var skinBack=d.hair==="bald"||d.hair==="mohawk";R(G.hx0,G.headTop,G.B.hw,G.B.hh,skinBack?c.skin:c.hair);if(skinBack)R(G.hx0,G.eyeY,G.B.hw,3,c.skin);
     (HAIR[d.hair]||HAIR.bald)(R,G,c);if(d.head&&HEAD[d.head]&&d.head!=="visor"&&d.head!=="goggles")HEAD[d.head](R,G,c);
-    if((d.under||[]).indexOf("cape")>=0){var w=rowW(G,G.torsoTop)+2;for(var y=G.torsoTop;y<G.foot-3;y++){var ww=w+Math.round((y-G.torsoTop)*0.25);R(G.cx-Math.floor(ww/2),y,ww,1,y%4?c.acc:sh(c.acc,0.85));}}}
+    if((d.under||[]).indexOf("cape")>=0){var w=rowW(G,G.torsoTop)+2;for(var y=G.torsoTop;y<G.foot-3;y++){var ww=w+Math.round((y-G.torsoTop)*0.25),so=Math.round((G.sway||0)*Math.max(0,(y-G.torsoTop)/(G.foot-3-G.torsoTop)-0.5)*3);R(G.cx-Math.floor(ww/2)+so,y,ww,1,y%4?c.acc:sh(c.acc,0.85));}}}
   function sideView(g,G,d,c,o){var R=P(g),B=G.B,cx=G.cx,tw=Math.max(5,Math.round(B.sw*0.5)),robe=o.bot==="robe";
-    if((d.under||[]).indexOf("cape")>=0)R(cx-Math.floor(tw/2)-2,G.torsoTop,3,G.foot-3-G.torsoTop,c.acc);
-    if(d.extra.indexOf("tails")>=0)R(cx-Math.floor(tw/2)-1,G.legTop,2,Math.round(B.ll*0.6),c.top);
+    if((d.under||[]).indexOf("cape")>=0){var ch=G.foot-3-G.torsoTop,tr=G.trail||0;for(var cy=0;cy<ch;cy++){var u=cy/ch,ox=Math.round(u*u*(1+tr*2)+(G.bnc&&u>0.6?1:0));R(cx-Math.floor(tw/2)-2-ox,G.torsoTop+cy,3,1,cy%4?c.acc:sh(c.acc,0.85));}}   /* the cape streams back, more when running */
+    if(d.extra.indexOf("tails")>=0){var tn=Math.round(B.ll*0.6),tt=G.trail||0;R(cx-Math.floor(tw/2)-1,G.legTop,2,tn-2,c.top);R(cx-Math.floor(tw/2)-1-tt,G.legTop+tn-2,2,2,c.top);}
     /* legs: the far one darker; walking swings them */
-    var sw=[Math.round(Math.sin(o.legL||0)*3),Math.round(Math.sin(o.legR||0)*3)];
-    if(!robe)[0,1].forEach(function(i){var x=cx-Math.floor(B.lw/2)+sw[i],col=i?c.bot:sh(c.bot,0.75);R(x,G.legTop,B.lw,B.ll,col);if(o.bot==="shorts")R(x,G.legTop+Math.round(B.ll*0.45),B.lw,B.ll-Math.round(B.ll*0.45),i?c.skin:sh(c.skin,0.85));
-      var bh=o.boots==="big"?4:2;R(x,G.foot-bh,B.lw+2,bh,i?c.shoe:sh(c.shoe,0.8));});
+    /* legs: hip, knee, foot. The game's walk cycle gives each leg a swing angle and how high its foot lifts; a lifting foot
+       bends the knee (the shin trails back), the planted one stays straight with its foot flat. The far leg is darker */
+    var hemX=0;
+    function leg(i){var a=(i?o.legR:o.legL)||0,lf=Math.max(0,(i?o.liftR:o.liftL)||0),th=Math.ceil(B.ll/2),sn=B.ll-th,bend=lf*0.32,
+        hx=cx-0.5,hy=G.legTop,kx=hx-Math.sin(a)*th*1.6,ky=hy+Math.cos(a)*th-lf*0.35,fx=kx-Math.sin(a+bend)*sn*1.6,fy=Math.min(G.foot-1,ky+Math.cos(a+bend)*sn),col=i?c.bot:sh(c.bot,0.72),
+        skn=o.bot==="shorts";hemX+=(fx-hx)/2;
+      function seg(x0,y0,x1,y1,cl){var n=Math.max(1,Math.ceil(Math.hypot(x1-x0,y1-y0)));for(var k=0;k<=n;k++){var u=k/n;R(Math.round(x0+(x1-x0)*u-B.lw/2),Math.round(y0+(y1-y0)*u),B.lw,1,cl);}}
+      if(!robe){seg(hx,hy,kx,ky,col);seg(kx,ky,fx,fy,skn?(i?c.skin:sh(c.skin,0.85)):col);}
+      var bh=o.boots==="big"?4:2,bx=Math.round(fx-B.lw/2),by=Math.round(fy)-bh+1;R(bx,by,B.lw+2,bh,i?c.shoe:sh(c.shoe,0.8));if(lf>1.5)R(bx+B.lw+1,by+bh-1,1,1,null);}
+    leg(0);leg(1);
     /* torso, with the belly in front */
     for(var y=G.torsoTop;y<G.legTop;y++){var u=(y-G.torsoTop)/Math.max(1,B.th-1),bel=B.belly&&u>0.3&&u<0.95?3:0,x0=cx-Math.floor(tw/2);R(x0,y,tw+bel,1,c.top);R(x0,y,1,1,sh(c.top,0.75));}
-    if(robe||o.coat){var top=G.legTop-1,bot=robe?G.foot-1:G.legTop+Math.round(B.ll*0.75),col=robe?c.top:c.coat||c.top;for(var y2=top;y2<bot;y2++){var ww=tw+1+Math.round((y2-top)*0.3);R(cx-Math.floor(tw/2)-1,y2,ww,1,col);R(cx-Math.floor(tw/2)-1,y2,1,1,sh(col,0.7));}}
+    if(robe||o.coat){var top=G.legTop-1,bot=robe?G.foot-2:G.legTop+Math.round(B.ll*0.75),col=robe?c.top:c.coat||c.top;for(var y2=top;y2<bot;y2++){var ww=tw+1+Math.round((y2-top)*0.3),sx=Math.round(hemX*0.5*(y2-top)/Math.max(1,bot-top));R(cx-Math.floor(tw/2)-1+sx,y2,ww,1,col);R(cx-Math.floor(tw/2)-1+sx,y2,1,1,sh(col,0.7));}}
     var X0=cx-Math.floor(tw/2);
     d.extra.forEach(function(k){if(k==="stripe"||k==="sash")R(X0+tw-3,G.torsoTop,2,B.th,c.team);else if(k==="belt")R(X0,G.legTop-2,tw+(B.belly?2:0),2,c.gear);else if(k==="pads"){R(cx-3,G.torsoTop-1,6,4,c.gear);R(cx-3,G.torsoTop-1,6,1,sh(c.gear,1.35));}
       else if(k==="spikes"){R(cx-1,G.torsoTop-4,1,3,"#C9CED8");R(cx+1,G.torsoTop-3,1,2,"#C9CED8");}else if(k==="apron")R(X0+tw-2+(B.belly?3:0),G.torsoTop+3,2,B.th+3,c.gear);else if(k==="tie")R(X0+tw-1,G.torsoTop,1,5,c.team);else if(k==="glow")R(X0+tw-1,G.torsoTop+4,1,2,c.team);else if(k==="skull")R(X0+tw-1+(B.belly?3:0),G.torsoTop+3,1,3,"#EDEDF5");});
@@ -156,18 +163,21 @@ var UKHERO=(function(){
     R(cx-1,G.headBot,3,2,sh(c.skin,0.85));var hs=B.hw-1,hx0=cx-Math.floor(hs/2),G2={};for(var k in G)G2[k]=G[k];G2.hx0=hx0;G2.hx1=hx0+hs;G2.B={};for(var k2 in B)G2.B[k2]=B[k2];G2.B.hw=hs;
     R(hx0,G.headTop,hs,B.hh,c.skin);g.clearRect(hx0,G.headTop,1,1);g.clearRect(hx0+hs-1,G.headTop,1,1);g.clearRect(hx0,G.headBot-1,1,1);R(hx0+hs,G.eyeY+1,1,2,c.skin);
     (HAIR[d.hair]||HAIR.bald)(R,G2,c);
-    var fx=hx0+Math.floor(hs/2);if(d.hair!=="bald"&&d.hair!=="buzz")R(fx,G.eyeY-1,hx0+hs-fx,G.headBot-G.eyeY+1,c.skin);if(["long","braids","dreads","pigtails","afro"].indexOf(d.hair)>=0)R(hx0-1,G.headTop+2,3,B.hh+2,c.hair);
+    var fx=hx0+Math.floor(hs/2);if(d.hair!=="bald"&&d.hair!=="buzz")R(fx,G.eyeY-1,hx0+hs-fx,G.headBot-G.eyeY+1,c.skin);if(["long","braids","dreads","pigtails","afro"].indexOf(d.hair)>=0){R(hx0-1,G.headTop+2,3,B.hh-2,c.hair);R(hx0-1-(G.trail||0),G.headTop+B.hh+(G.bnc||0),3,4-(G.bnc||0),c.hair);}
     var ex=hx0+hs-3;R(ex,G.eyeY,1,2,OUT);R(hx0+hs-2,G.eyeY+3,2,1,sh(c.skin,0.7));
     (d.face||[]).forEach(function(f){if(f==="beard"){R(fx-1,G.eyeY+3,hx0+hs-fx+1,G.headBot-G.eyeY-1,c.hair);R(fx,G.headBot,hx0+hs-fx,2,c.hair);}else if(f==="mask")R(fx-1,G.eyeY+2,hx0+hs-fx+2,G.headBot-G.eyeY-2,c.gear);
       else if(f==="shades"){R(ex-1,G.eyeY,3,2,OUT);R(hx0,G.eyeY,hs-3,1,OUT);}else if(f==="glasses"){R(ex-1,G.eyeY-1,3,3,OUT);R(ex,G.eyeY,1,1,"#bfe8ff");R(hx0,G.eyeY,ex-hx0-1,1,OUT);}else if(f==="stache")R(hx0+hs-3,G.eyeY+3,3,1,c.hair);else if(f==="lips")R(hx0+hs-2,G.eyeY+3,2,1,"#c0306a");});
     if(d.head&&HEAD[d.head])HEAD[d.head](R,G2,c);if(d.head==="phones")R(cx-1,G.headTop+3,3,4,c.gear);}
   /* dir: 0 front, 1 facing right, 2 back. legL/legR swing the legs. Returns the canvas and where its arms join (relative to the body centre the game uses) */
-  function view(cls,dir,legL,legR,team){var d=CAST[cls];if(!d)return null;var qa=function(v){return Math.round((v||0)*4)/4;},key=cls+"|"+dir+"|"+qa(legL)+"|"+qa(legR)+"|"+team;if(VC[key])return VC[key];
-    var cv=document.createElement("canvas");cv.width=44;cv.height=52;var g=cv.getContext("2d"),G=geo(d.body),c=colsOf(d,team),o={};for(var k in d.o)o[k]=d.o[k];o.noArms=1;o.legL=legL;o.legR=legR;
+  function view(cls,dir,legL,legR,team,lenL,lenR){var d=CAST[cls];if(!d)return null;var qa=function(v){return Math.round((v||0)*12)/12;},lL=Math.round(Math.max(0,7-(lenL===undefined?7:lenL))),lR=Math.round(Math.max(0,7-(lenR===undefined?7:lenR))),key=cls+"|"+dir+"|"+qa(legL)+"|"+qa(legR)+"|"+lL+"|"+lR+"|"+team;if(VC[key])return VC[key];
+    var cv=document.createElement("canvas");cv.width=44;cv.height=52;var g=cv.getContext("2d"),G=geo(d.body),c=colsOf(d,team),o={};for(var k in d.o)o[k]=d.o[k];o.noArms=1;o.legL=qa(legL);o.legR=qa(legR);o.liftL=lL;o.liftR=lR;
+    /* secondary motion from the walk cycle: sway = which foot is up, bounce = mid-stride (the body's up, so loose hair lags down), trail = moving side-on at a stride */
+    G.sway=lL>lR?-1:lR>lL?1:0;G.bnc=Math.max(lL,lR)>=2?1:0;G.trail=dir===1?(Math.abs(qa(legL)-qa(legR))>0.25||Math.max(lL,lR)>=2?1:0):0;
+    if(dir===2)G.sway=-G.sway;
     if(dir===1)sideView(g,G,d,c,o);else if(dir===2)backView(g,G,d,c,o);else{var R=P(g);(d.under||[]).forEach(function(k){EXTRA[k]&&EXTRA[k](R,G,c);});base(g,G,c,o);d.extra.forEach(function(k){EXTRA[k]&&EXTRA[k](R,G,c);});(HAIR[d.hair]||HAIR.bald)(R,G,c);d.face.forEach(function(k){FACE[k]&&FACE[k](R,G,c);});if(d.head&&HEAD[d.head])HEAD[d.head](R,G,c);}
     outline(cv);var B=G.B,swd=rowW(G,G.torsoTop);
     var v={c:cv,ox:G.cx,oy:OY,hsh:Math.floor(swd/2)+B.aw/2,hsy:G.torsoTop+1-OY,hal:Math.min(11,B.al-1),aw:B.aw,sleeve:o.sleeve==="none"?0:o.sleeve==="short"?0.4:0.85,top:c.top,skin:c.skin,glove:c.glove||c.skin};
-    var n=0;for(var k3 in VC)n++;if(n>600)VC={};return VC[key]=v;}
+    var n=0;for(var k3 in VC)n++;if(n>3000)VC={};return VC[key]=v;}
   /* the top of a hero (hair and hats included), relative to the body centre, for health bars and names */
   var TOPS={};function top(cls){if(TOPS[cls]!==undefined)return TOPS[cls];var v=view(cls,0,0,0,"#E8505B");if(!v)return -20;var d=v.c.getContext("2d").getImageData(0,0,44,52).data;
     for(var y=0;y<52;y++)for(var x=0;x<44;x++)if(d[(y*44+x)*4+3]>40)return TOPS[cls]=y-OY;return TOPS[cls]=-20;}
