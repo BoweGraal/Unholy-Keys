@@ -9,9 +9,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Unholy Keys">
 <title>Unholy Keys</title>
-<script>/* a phone opening the host's page gets the phone menu (it has Host a room); ?host, ?instrument, ?guest etc. stay here */
-(function(){try{var q=location.search,ph=matchMedia("(pointer:coarse)").matches&&Math.min(screen.width,screen.height)<760;
-  if(ph&&!/[?&](host|instrument|guest|embed|tv|lab|test)\b/.test(q)&&window===window.top)location.replace("venue.html"+(q||""));}catch(e){}})();
+<script>/* opening the site lands on the main menu (venue.html), on a PC as well as a phone. The studio (this page) opens with ?studio,
+   or ?host, ?instrument, ?guest etc. (the main menu's Studio button, hosting, the phone instrument) */
+(function(){try{var q=location.search;
+  if(!/[?&](studio|host|instrument|guest|embed|tv|lab|test|party|kq)\b/.test(q)&&window===window.top)location.replace("venue.html"+(q||""));}catch(e){}})();
 </script>
 <script>/* iPhones can't make a web page fullscreen (and the Home Screen app already is), so the fullscreen buttons are hidden there */
 (function(){try{var d=document.documentElement,ios=/iPhone|iPod/.test(navigator.userAgent),api=!!(d.requestFullscreen||d.webkitRequestFullscreen),app=window.navigator.standalone||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);if(ios||!api||app)d.classList.add("no-fs");}catch(e){}})();</script>
@@ -28,16 +29,16 @@
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="chip.js?v=1.82.340"></script>
-<script src="gfx.js?v=1.82.340"></script>
-<script src="px8.js?v=1.82.340"></script>
-<script src="assets.js?v=1.82.340"></script>
-<script src="art.js?v=1.82.340"></script>
-<script src="slots-world.js?v=1.82.340"></script>
-<script src="qr.js?v=1.82.340"></script>
-<script src="voice.js?v=1.82.340"></script>
-<script src="instruments.js?v=1.82.340"></script>
-<script src="kart.js?v=1.82.340"></script>
+<script src="chip.js?v=1.82.341"></script>
+<script src="gfx.js?v=1.82.341"></script>
+<script src="px8.js?v=1.82.341"></script>
+<script src="assets.js?v=1.82.341"></script>
+<script src="art.js?v=1.82.341"></script>
+<script src="slots-world.js?v=1.82.341"></script>
+<script src="qr.js?v=1.82.341"></script>
+<script src="voice.js?v=1.82.341"></script>
+<script src="instruments.js?v=1.82.341"></script>
+<script src="kart.js?v=1.82.341"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -643,6 +644,7 @@ select option,select optgroup{background:#1a1530;color:#fff}select option:checke
       <button type="button" id="perfLookBtn">&#128085; Your character</button></div>
     <div id="perfMaker" role="dialog" aria-label="Your character"><div class="pm-box"><div class="pm-h">Your character on stage</div><div id="perfMakerUi"></div><div class="pm-f"><button type="button" id="perfMakerDone">Done</button></div></div></div>
     <div id="side-nav">
+      <a class="nav-item" href="venue.html" style="text-decoration:none"><span class="nav-icon">&#9664;</span>Main menu</a>
       <div class="nav-item active" data-sec="play" onclick="setSection('play')"><span class="nav-icon">&#9835;</span>Play</div>
       <div class="nav-item" data-sec="inst" onclick="setSection('inst')"><span class="nav-icon">&#127928;</span>Instruments</div>
       <div class="nav-item" data-sec="presets" onclick="setSection('presets')"><span class="nav-icon">&#128190;</span>Presets &amp; FX</div>
@@ -866,7 +868,7 @@ select option,select optgroup{background:#1a1530;color:#fff}select option:checke
     <button id="pkOpenBtn" class="btn" style="padding:10px 16px;font-size:13px;font-weight:700">Browse instruments</button>
     <button id="pkFavBtn" class="btn" style="padding:10px 16px;font-size:13px;font-weight:700">&#9733; Favourites</button>
   </div>
-  <details id="classicInst"><summary style="cursor:pointer;font-size:11px;color:var(--tx3);margin-bottom:8px">Show the classic list</summary>
+  <details id="classicInst" open><summary style="cursor:pointer;font-size:11px;color:var(--tx3);margin-bottom:8px">The classic list</summary>
   <input type="text" id="inst-search" placeholder="Search instruments by name..." oninput="filterInstruments(this.value)">
   <div id="instCols"></div>
   <div id="instBox"></div></details>
@@ -5067,7 +5069,7 @@ document.getElementById("liveStop").onclick=function(){endLive();};
 /* your own playing, for the lights that follow it (Show tab), in your previews and stage view */
 /* the version label at the bottom of the sidebar: this page's version, a warning if a cached script is older,
    and the server's version once you're live (so you can tell Render has the new build) */
-var PAGE_VERSION="1.82.340",SERVER_VERSION="";
+var PAGE_VERSION="1.82.341",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
