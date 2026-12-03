@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.336
+Push fighter picker (Pick your fighter / Switch fighter).
+- The cards show each class's hero in your team colour holding their weapon, with the hero's name under the class name.
+- Support is split into two rows: HEALERS (Bard, Conductor) and UTILITY (DJ, Singer, Roadie). Rows: Tank, Healers, Utility, DPS.
+- Only the menu changes; the game rules and roles are the same.
+
 ## v1.82.335
 Hero polish: secondary motion on the walk.
 - Hair swings with the step and its ends lag behind the bob: long hair (Willow, Moog, Moose, Diva, Maestro), braids, dreads, Kage's ponytail and Neon's pigtails (each tail bounces on its own side's step).
