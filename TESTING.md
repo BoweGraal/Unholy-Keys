@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.334
+Hero walk cycles (Push).
+- Side-on: each leg has a thigh and shin with a knee. The lifting foot bends the knee and trails back, the planted foot stays flat, and the stride follows the game's walk timing (wider when running). The far leg is darker.
+- Toward or away from you: feet lift in turn, the lifted shin reads shorter and shaded, and the body bobs.
+- Robes and long coats sway with the stride (Willow, Moog).
+- Check: walk each hero left/right and up/down; feet should plant and not slide.
+
 ## v1.82.333
 Minigame categories reorganised, the same in dance practice and the live room picker. Six groups of about four:
 - Rhythm: Step dance, Target dance, Note highway, Highway 4 keys
