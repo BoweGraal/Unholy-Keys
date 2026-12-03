@@ -3,51 +3,167 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Unholy Keys · Story preview</title>
+<title>Unholy Keys · New game</title>
 <link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Tiny5&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0b0814;color:#e8e4ff;font:16px/1.4 Tiny5,monospace}
-.wrap{max-width:520px;margin:0 auto;padding:24px 18px;display:flex;flex-direction:column;gap:14px;align-items:stretch}
-h1{font:24px Silkscreen,monospace;margin:4px 0;color:#FF3DA8;text-align:center}.sub{color:#8a84a8;text-align:center;margin:0}
-.pair{display:flex;gap:12px}.who{flex:1;background:#17122a;border:1px solid #2a2244;border-radius:8px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:8px}
-.who canvas{image-rendering:pixelated;width:96px;height:96px}.who b{font:13px Silkscreen,monospace;color:#c9c2ea}
-input{font:inherit;width:100%;background:#0b0814;color:#fff;border:1px solid #2a2244;border-radius:6px;padding:8px;text-align:center}
-button{font:16px Silkscreen,monospace;background:#4a1240;color:#fff;border:1px solid #FF3DA8;border-radius:8px;padding:12px;cursor:pointer}button.sm{font-size:12px;padding:6px 8px;background:#17122a;border-color:#2a2244}
-a{color:#8a84a8}.note{color:#8a84a8;font-size:14px;text-align:center}
+:root{--bg:#0b0814;--card:#17122a;--line:#2a2244;--ink:#e8e4ff;--dim:#8a84a8;--p1:#FF3DA8;--p2:#3DB2FF;--love:#ff5d8f}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:15px/1.35 Tiny5,monospace}
+header{text-align:center;padding:14px 12px 4px}h1{font:22px Silkscreen,monospace;margin:0;color:#F5C518;letter-spacing:2px}
+.modes{display:flex;gap:6px;justify-content:center;margin:8px 0 2px}.modes button{font:12px Silkscreen,monospace;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}.modes button.on{border-color:#F5C518;color:#F5C518}
+.sub{color:var(--dim);font-size:13px;margin:4px 0 0}
+.stage{display:grid;grid-template-columns:1fr 220px 1fr;gap:12px;max-width:1180px;margin:10px auto;padding:0 12px 20px;align-items:start}
+@media (max-width:900px){.stage{grid-template-columns:1fr;max-width:560px}.mid{order:2}#pB{order:3}}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:10px;position:relative}
+.panel.p1{border-color:#5a2050}.panel.p2{border-color:#204a6a}.panel.ready{box-shadow:0 0 0 2px #4CC38A inset}
+.ph{display:flex;align-items:center;gap:8px;margin-bottom:6px}.ph b{font:15px Silkscreen,monospace}.p1 .ph b{color:var(--p1)}.p2 .ph b{color:var(--p2)}
+.ph .who{margin-left:auto;font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:4px;padding:2px 6px}
+.rel{font-size:12px;color:var(--love);margin:-2px 0 6px}
+.view{display:flex;gap:10px;align-items:center}
+.view canvas{image-rendering:pixelated;width:150px;height:150px;background:radial-gradient(ellipse at 50% 88%,#2a2244 0 24%,transparent 52%);flex:none}
+.stats{flex:1;display:flex;flex-direction:column;gap:3px}.stats .st{display:flex;align-items:center;gap:6px;font-size:12px}.stats .st span{width:72px;color:var(--dim)}
+.pips{display:flex;gap:2px}.pips i{width:12px;height:8px;background:#2a2244;display:block}.pips i.on{background:#F5C518}.pips i.bonus{background:#4CC38A}
+.knack{font-size:12px;color:#F5C518;margin-top:2px}
+.rows{margin-top:8px;display:flex;flex-direction:column;gap:3px}
+.row{display:grid;grid-template-columns:96px 30px 1fr 30px;align-items:center;gap:4px;padding:2px 4px;border:2px solid transparent;border-radius:6px}
+.row label{font-size:12px;color:var(--dim)}.row .v{text-align:center;font-size:13px;display:flex;align-items:center;justify-content:center;gap:6px;min-height:22px}
+.row .sw{width:16px;height:16px;border:2px solid #000;display:inline-block}
+.row button{font:14px Silkscreen,monospace;background:#0b0814;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:2px 0;cursor:pointer}
+.row.cur1{border-color:var(--p1)}.row.cur2{border-color:var(--p2)}.row.cur1.cur2{border-color:#F5C518}
+.row input{font:inherit;width:100%;background:#0b0814;color:#fff;border:1px solid var(--line);border-radius:4px;padding:3px 6px;text-align:center}
+.row.ready .v{font:13px Silkscreen,monospace}
+.mid{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding-top:40px}
+.heart{width:64px;height:58px;image-rendering:pixelated}
+.mid .t{font:13px Silkscreen,monospace;color:var(--love)}.mid p{margin:0;font-size:13px;color:var(--dim)}
+.team{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px;width:100%}.team b{font:12px Silkscreen,monospace;color:#F5C518}
+.team .st{display:flex;justify-content:space-between;font-size:12px;margin-top:3px}.team .st span:first-child{color:var(--dim)}
+#start{font:15px Silkscreen,monospace;background:#4a1240;color:#fff;border:2px solid var(--p1);border-radius:8px;padding:12px 14px;cursor:pointer;width:100%}#start:disabled{opacity:.45;cursor:default}
+.keys{font-size:12px;color:var(--dim);line-height:1.5}.keys b{color:var(--ink)}
+.join{position:absolute;inset:0;background:rgba(11,8,20,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-radius:8px;text-align:center;padding:16px}
+.join b{font:15px Silkscreen,monospace;color:var(--p2)}.join span{color:var(--dim);font-size:13px}
+a{color:var(--dim)}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>Story preview</h1>
-  <p class="sub">The opening, with placeholder art and dialogue</p>
-  <div class="pair">
-    <div class="who"><b>You</b><canvas id="cYou" width="48" height="48"></canvas><input id="nYou" maxlength="16" placeholder="Your name"></div>
-    <div class="who"><b>Your friend</b><canvas id="cPal" width="48" height="48"></canvas><input id="nPal" maxlength="16" placeholder="Their name"><button class="sm" id="reroll">New look</button></div>
+<header><h1>NEW GAME</h1>
+  <div class="modes"><button data-m="1" class="on">1 player</button><button data-m="2">2 players</button></div>
+  <p class="sub" id="modeNote"></p></header>
+<div class="stage">
+  <div class="panel p1" id="pA"></div>
+  <div class="mid">
+    <canvas class="heart" id="heart" width="11" height="10"></canvas>
+    <div class="t">Best friends → partners</div>
+    <p>Your partner starts the summer as your best friend and becomes your <b style="color:var(--love)">romantic partner</b> as the story goes on. Make them whoever you'd like.</p>
+    <div class="team" id="team"></div>
+    <button id="start" disabled>Start the summer</button>
+    <div class="keys" id="keys"></div>
+    <p><a href="assets.html">Art slots</a> · <a href="venue.html">Main menu</a></p>
   </div>
-  <button id="go">&#9654; Play the opening</button>
-  <p class="note">Tap, Space or ✕ to continue · Esc or Start to skip<br>Your look comes from the main menu's Character screen.</p>
-  <p class="note"><a href="assets.html">Art slots</a> · <a href="venue.html">Main menu</a></p>
+  <div class="panel p2" id="pB"></div>
 </div>
-<script src="px8.js?v=1.82.336"></script>
-<script src="assets.js?v=1.82.336"></script>
-<script src="art.js?v=1.82.336"></script>
-<script src="slots-world.js?v=1.82.336"></script>
-<script src="cutscene.js?v=1.82.336"></script>
-<script src="story-opening.js?v=1.82.336"></script>
+<script src="px8.js?v=1.82.340"></script>
+<script src="assets.js?v=1.82.340"></script>
+<script src="art.js?v=1.82.340"></script>
+<script src="slots-world.js?v=1.82.340"></script>
+<script src="cutscene.js?v=1.82.340"></script>
+<script src="story-opening.js?v=1.82.340"></script>
 <script>
 (function(){
+  var LK=ART.looks,O=LK.OPTS;
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){}return null;}
-  var you=null;try{you=ART.looks.unpack(ls("uk_look"));}catch(e){}if(!you)you=ART.looks.random(11);
-  var seed=+(ls("uk_story_pal")||0)||Math.floor(Math.random()*1e6),pal=ART.looks.random(seed);
-  document.getElementById("nYou").value=ls("uk_name")||"";document.getElementById("nPal").value=ls("uk_story_pal_name")||"Riley";
-  function show(id,L){var c=document.getElementById(id),g=c.getContext("2d");g.clearRect(0,0,48,48);ART.drawChar(g,24,40,1,L,{dir:0});}
-  show("cYou",you);show("cPal",pal);
-  document.getElementById("reroll").onclick=function(){seed=Math.floor(Math.random()*1e6);pal=ART.looks.random(seed);show("cPal",pal);};
-  function go(){var ny=document.getElementById("nYou").value.trim()||"You",np=document.getElementById("nPal").value.trim()||"Riley";
-    ls("uk_story_pal",String(seed));ls("uk_story_pal_name",np);if(document.getElementById("nYou").value.trim())ls("uk_name",ny);
-    UKCS.play(UKSTORY.opening(),{names:{you:ny,partner:np},looks:{you:you,partner:pal,youHair:ART.looks.colOf(you,"hair"),partnerHair:ART.looks.colOf(pal,"hair")}});}
-  document.getElementById("go").onclick=go;
-  if(/[?&]play\b/.test(location.search))setTimeout(go,300);
+  /* strengths: five stats, 0-5. A knack sets the base; the bonus point is yours to place */
+  var STATS=[["str","Strength"],["craft","Carpentry"],["fish","Fishing"],["smith","Smithing"],["music","Music"]];
+  var KNACK={handy:{n:"Handy",d:"Grew up fixing things",s:{str:3,craft:4,fish:1,smith:2,music:1}},angler:{n:"Angler",d:"Happiest on the water",s:{str:2,craft:2,fish:4,smith:1,music:2}},
+    brawny:{n:"Brawny",d:"Hauls logs, swings hammers",s:{str:4,craft:2,fish:1,smith:3,music:1}},musician:{n:"Musician",d:"Never without an instrument",s:{str:1,craft:2,fish:2,smith:1,music:4}},
+    outdoors:{n:"Outdoorsy",d:"Knows the woods and the weather",s:{str:3,craft:2,fish:3,smith:1,music:2}}};
+  var KK=Object.keys(KNACK),PRON=["they/them","she/her","he/him"],NAMES=["Riley","Sam","Jordan","Alex","Casey","Morgan","Quinn","Rowan","Avery","Jesse","Charlie","Sky","Remy","Dana","Kit","Robin"];
+  /* the customise rows: name, pronouns, knack, bonus point, then every look option, then ready */
+  var LOOKROWS=["skin","hair","hairCol","face","top","topCol","bottom","botCol","shoes","hat","extra"];
+  var ROWS=["name","pron","knack","bonus"].concat(LOOKROWS,["ready"]);
+  var RL={name:"Name",pron:"Pronouns",knack:"Strength",bonus:"Bonus point",ready:""};
+  function fresh(seed,nm){var lk=LK.random(seed);lk.held=0;return{look:lk,name:nm,pron:0,knack:KK[seed%KK.length],bonus:"str",ready:false};}
+  var save=null;try{save=JSON.parse(ls("uk_story_new")||"null");}catch(e){}
+  var you=null;try{you=LK.unpack(ls("uk_look"));}catch(e){}
+  var C=save&&save.c?save.c:[fresh(11,ls("uk_name")||""),fresh(Math.floor(Math.random()*1e6),"Riley")];if(you&&!(save&&save.c))C[0].look=you;C.forEach(function(c){c.ready=false;c.look.held=0;});
+  var MODE=save&&save.mode===2?2:1;
+  /* cursors: one per player. 1 player: one cursor that can hop between the two panels; 2 players: each has their own panel */
+  var CUR=[{p:0,r:0},{p:1,r:0}],joined2=MODE===2;
+  function stats(c){var b=KNACK[c.knack].s,o={};STATS.forEach(function(s){o[s[0]]=b[s[0]]+(c.bonus===s[0]?1:0);});return o;}
+  function optLabel(k,v){var o=O[k];if(o.names)return o.names[v];return"";}
+  function lookCount(k){return O[k].n||(O[k].names?O[k].names.length:1);}
+  function change(pi,row,d){var c=C[pi];c.ready=false;
+    if(row==="pron")c.pron=(c.pron+d+PRON.length)%PRON.length;
+    else if(row==="knack")c.knack=KK[(KK.indexOf(c.knack)+d+KK.length)%KK.length];
+    else if(row==="bonus"){var ix=STATS.map(function(s){return s[0];}).indexOf(c.bonus);c.bonus=STATS[(ix+d+STATS.length)%STATS.length][0];}
+    else if(row==="name"){if(d)c.name=NAMES[(NAMES.indexOf(c.name)+(d>0?1:NAMES.length-1)+NAMES.length)%NAMES.length]||NAMES[0];}
+    else if(row==="ready"){}
+    else{var n=lookCount(row),v=c.look[row]|0;for(var t=0;t<n;t++){v=(v+d+n)%n;if(!O[row].names||!/^test/i.test(O[row].names[v]))break;}c.look[row]=v;   /* skips the unfinished test options */if(row==="hairCol")delete c.look.hairHex;if(row==="topCol")delete c.look.topHex;if(row==="botCol")delete c.look.botHex;}
+    persist();render();}
+  function persist(){ls("uk_story_new",JSON.stringify({mode:MODE,c:C.map(function(c){return{look:c.look,name:c.name,pron:c.pron,knack:c.knack,bonus:c.bonus};})}));}
+  function rowHTML(pi,r){var c=C[pi],k=ROWS[r],cls="row"+(CUR[0].p===pi&&CUR[0].r===r?" cur1":"")+(MODE===2&&joined2&&CUR[1].p===pi&&CUR[1].r===r?" cur2":"")+(k==="ready"?" ready":"");
+    var v="";if(k==="name")v='<input data-p="'+pi+'" maxlength="16" placeholder="'+(pi?"Their name":"Your name")+'" value="'+(c.name||"").replace(/"/g,"")+'">';
+    else if(k==="pron")v=PRON[c.pron];else if(k==="knack")v=KNACK[c.knack].n;else if(k==="bonus")v="+1 "+STATS.filter(function(s){return s[0]===c.bonus;})[0][1];
+    else if(k==="ready")v=c.ready?'<span style="color:#4CC38A">✓ READY</span>':'<span style="color:#F5C518">PRESS ✕ / ENTER WHEN DONE</span>';
+    else{var o=O[k];if(o.col){v='<span class="sw" style="background:'+o.col[c.look[k]|0]+'"></span><span style="color:#8a84a8">'+((c.look[k]|0)+1)+' / '+o.col.length+'</span>';}else v=optLabel(k,c.look[k]|0)||"—";}
+    var lab=RL[k]!==undefined?RL[k]:(O[k].label||k);
+    if(k==="ready")return '<div class="'+cls+'" data-p="'+pi+'" data-r="'+r+'" style="grid-template-columns:1fr"><div class="v">'+v+'</div></div>';
+    return '<div class="'+cls+'" data-p="'+pi+'" data-r="'+r+'"><label>'+lab+'</label>'+(k==="name"?'<button data-d="-1">‹</button>':'<button data-d="-1">‹</button>')+'<div class="v">'+v+'</div><button data-d="1">›</button></div>';}
+  function panelHTML(pi){var c=C[pi],s=stats(c),kn=KNACK[c.knack];
+    var h='<div class="ph"><b>'+(pi?"YOUR PARTNER ♥":"YOU")+'</b><span class="who">'+ctrlName(pi)+'</span></div>';
+    if(pi)h+='<div class="rel">Your best friend… and later, your romantic partner</div>';
+    h+='<div class="view"><canvas width="40" height="40" id="cv'+pi+'"></canvas><div class="stats">';
+    STATS.forEach(function(st){var base=kn.s[st[0]],b=c.bonus===st[0];h+='<div class="st"><span>'+st[1]+'</span><div class="pips">';for(var i=0;i<5;i++)h+='<i class="'+(i<base?"on":i<base+(b?1:0)?"bonus":"")+'"></i>';h+='</div></div>';});
+    h+='<div class="knack">'+kn.n+': '+kn.d+'</div></div></div><div class="rows">';for(var r=0;r<ROWS.length;r++)h+=rowHTML(pi,r);h+='</div>';
+    if(pi===1&&MODE===2&&!joined2)h+='<div class="join"><b>PLAYER 2</b><span>Press ✕ on a second controller, or Enter on the keyboard, to join and make your character</span></div>';
+    return h;}
+  function ctrlName(pi){if(MODE===1)return pi?"you make them too":"player 1";var pads=padList();return pi?(pads[1]?"🎮 controller 2":"⌨ arrows + Enter"):(pads[0]?"🎮 controller 1":"⌨ WASD + E");}
+  function teamHTML(){var a=stats(C[0]),b=stats(C[1]),h='<b>TOGETHER</b>';STATS.forEach(function(s){var t=a[s[0]]+b[s[0]],pp='';for(var i=0;i<10;i++)pp+='<i style="width:6px;height:8px;display:inline-block;margin-left:1px;background:'+(i<a[s[0]]?'#FF3DA8':i<t?'#3DB2FF':'#2a2244')+'"></i>';h+='<div class="st"><span>'+s[1]+'</span><span>'+pp+'</span></div>';});return h+'<div style="font-size:11px;color:#8a84a8;margin-top:4px">pink: you · blue: your partner</div>';}
+  function render(){var ae=document.activeElement,af=ae&&ae.tagName==="INPUT"?ae.getAttribute("data-p"):null,pos=af!==null?ae.selectionStart:0;
+    document.getElementById("pA").innerHTML=panelHTML(0);document.getElementById("pB").innerHTML=panelHTML(1);
+    document.getElementById("pA").classList.toggle("ready",C[0].ready);document.getElementById("pB").classList.toggle("ready",C[1].ready);
+    document.getElementById("team").innerHTML=teamHTML();document.getElementById("start").disabled=!(C[0].ready&&C[1].ready);
+    document.querySelectorAll(".modes button").forEach(function(b){b.classList.toggle("on",+b.dataset.m===MODE);});
+    document.getElementById("modeNote").textContent=MODE===1?"You make both characters. In the game you switch between them; the computer plays the other.":"Each player makes their own character on the same screen. Online co-op uses the same screen.";
+    document.getElementById("keys").innerHTML=MODE===1?"<b>Move</b> ↑↓ or stick · <b>Change</b> ←→ · <b>Switch character</b> Tab / L1 R1 · <b>Ready</b> ✕ / Enter · <b>Random</b> △ / R":"<b>P1</b> WASD, E ready, Q random<br><b>P2</b> arrows, Enter ready, Shift random<br>Controllers: stick or d-pad, ✕ ready, △ random";
+    wire();if(af!==null){var inp=document.querySelector('input[data-p="'+af+'"]');if(inp){inp.focus();try{inp.setSelectionRange(pos,pos);}catch(e){}}}}
+  function wire(){document.querySelectorAll(".row").forEach(function(el){var pi=+el.dataset.p,r=+el.dataset.r;el.onclick=function(e){var who=MODE===2&&pi===1?1:0;CUR[who].p=pi;CUR[who].r=r;var d=e.target.dataset&&e.target.dataset.d;if(d)change(pi,ROWS[r],+d);else if(ROWS[r]==="ready")toggleReady(pi);else render();};});
+    document.querySelectorAll(".row input").forEach(function(inp){inp.onclick=function(e){e.stopPropagation();};inp.oninput=function(){C[+inp.dataset.p].name=inp.value;C[+inp.dataset.p].ready=false;persist();document.getElementById("pA").classList.toggle("ready",C[0].ready);document.getElementById("pB").classList.toggle("ready",C[1].ready);};
+      inp.onkeydown=function(e){if(e.key==="Enter"||e.key==="Escape"||e.key==="ArrowDown"||e.key==="ArrowUp"){inp.blur();}e.stopPropagation();};});}
+  function toggleReady(pi){var c=C[pi];if(!c.name||!c.name.trim())c.name=pi?NAMES[Math.floor(Math.random()*NAMES.length)]:"You";c.ready=!c.ready;persist();render();if(C[0].ready&&C[1].ready&&MODE===2)setTimeout(start,500);}
+  function randomize(pi){var c=C[pi];c.look=LK.random(Math.floor(Math.random()*1e6));c.look.held=0;c.knack=KK[Math.floor(Math.random()*KK.length)];c.ready=false;persist();render();}
+  /* input: who moves which cursor */
+  function nav(who,act){var cu=CUR[who];if(MODE===2&&who===1&&!joined2){if(act==="ok"){joined2=true;render();}return;}
+    if(MODE===2)cu.p=who;
+    if(act==="up")cu.r=(cu.r+ROWS.length-1)%ROWS.length;else if(act==="down")cu.r=(cu.r+1)%ROWS.length;
+    else if(act==="left"||act==="right"){if(ROWS[cu.r]==="ready")return;change(cu.p,ROWS[cu.r],act==="left"?-1:1);return;}
+    else if(act==="ok"){if(ROWS[cu.r]==="name"){var inp=document.querySelector('input[data-p="'+cu.p+'"]');if(inp&&!padUsed){inp.focus();return;}}if(ROWS[cu.r]==="ready")toggleReady(cu.p);else{cu.r=ROWS.length-1;}}
+    else if(act==="rand")randomize(cu.p);else if(act==="swap"&&MODE===1){cu.p=1-cu.p;}
+    else if(act==="start"){if(C[0].ready&&C[1].ready)start();else{cu.r=ROWS.length-1;}}
+    render();}
+  var padUsed=false;
+  document.addEventListener("keydown",function(e){if(document.activeElement&&document.activeElement.tagName==="INPUT")return;var k=e.code,two=MODE===2,a=null,who=0;
+    var P1={KeyW:"up",KeyS:"down",KeyA:"left",KeyD:"right",KeyE:"ok",Space:"ok",KeyQ:"rand"},P2={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right",Enter:"ok",ShiftRight:"rand",ShiftLeft:"rand"};
+    if(two){if(P1[k]){a=P1[k];who=0;}else if(P2[k]){a=P2[k];who=1;}}else{a=P1[k]||P2[k]||(k==="KeyR"?"rand":k==="Tab"?"swap":null);}
+    if(a){e.preventDefault();padUsed=false;nav(who,a);}});
+  function padList(){var out=[],gp=navigator.getGamepads?navigator.getGamepads():[];for(var i=0;i<gp.length;i++)if(gp[i]&&gp[i].connected)out.push(gp[i]);return out;}
+  var PREV=[{},{}],REP=[{},{}];
+  function pollPads(now){var pads=padList();pads.slice(0,2).forEach(function(p,i){var who=MODE===2?i:0,b=function(n){return p.buttons[n]&&p.buttons[n].pressed;},ax=p.axes||[];
+      var st={up:b(12)||ax[1]<-0.55,down:b(13)||ax[1]>0.55,left:b(14)||ax[0]<-0.55,right:b(15)||ax[0]>0.55,ok:b(0),rand:b(3),swap:b(4)||b(5),start:b(9)};
+      if(i===1&&MODE===1&&st.ok&&!PREV[i].ok){MODE=2;joined2=true;persist();render();}   /* a second controller pressing ✕ makes it a 2-player game */
+      for(var k in st){var was=PREV[i][k];if(st[k]&&(!was||(["up","down","left","right"].indexOf(k)>=0&&now-REP[i][k]>(REP[i][k+"_n"]?110:380)))){if(was)REP[i][k+"_n"]=1;else REP[i][k+"_n"]=0;REP[i][k]=now;padUsed=true;nav(who,k);}}
+      PREV[i]=st;});}
+  /* the previews turn slowly; the heart beats */
+  var DIRS=[0,4,1,5,2,6,3,7];
+  function frame(t){pollPads(t);[0,1].forEach(function(pi){var cv=document.getElementById("cv"+pi);if(!cv)return;var g=cv.getContext("2d");g.clearRect(0,0,40,40);var d=DIRS[Math.floor(t/900+pi*4)%8],bob=Math.sin(t/400+pi)>0.6?1:0;
+      ART.drawChar(g,20,26-bob*0,1,C[pi].look,{dir:d});});
+    var h=document.getElementById("heart").getContext("2d"),HP=[".XX...XX..","XXXX.XXXX.","XXXXXXXXX.","XXXXXXXXX.",".XXXXXXX..","..XXXXX...","...XXX....","....X....."],beat=Math.floor(t/500)%2;h.clearRect(0,0,11,10);
+    HP.forEach(function(r,y){for(var x=0;x<r.length;x++)if(r[x]==="X"){h.fillStyle=(x===1&&y===1)||(x===2&&y===1)?"#ffd0e0":beat?"#ff5d8f":"#e8406f";h.fillRect(x+(beat?0:0),y+1,1,1);}});
+    requestAnimationFrame(frame);}
+  document.querySelectorAll(".modes button").forEach(function(b){b.onclick=function(){MODE=+b.dataset.m;joined2=MODE===2&&padList().length<2?joined2:MODE===2;CUR[0].p=0;persist();render();};});
+  function start(){var c0=C[0],c1=C[1];ls("uk_name",c0.name||"You");persist();
+    UKCS.play(UKSTORY.opening(),{names:{you:c0.name||"You",partner:c1.name||"Riley"},looks:{you:c0.look,partner:c1.look,youHair:LK.colOf(c0.look,"hair"),partnerHair:LK.colOf(c1.look,"hair")},
+      onDone:function(){C[0].ready=C[1].ready=false;render();}});}
+  document.getElementById("start").onclick=start;window.__newgame={C:C,nav:nav,get mode(){return MODE;}};
+  render();requestAnimationFrame(frame);
 })();
 </script>
 </body>

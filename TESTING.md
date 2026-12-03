@@ -1688,6 +1688,34 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.340
+Conductor's baton aims with a crosshair, not a cone. Server rules changed: redeploy Render.
+- PC: it hits whoever's closest to the point under the cursor (within 1.5 tiles of it, up to 7 tiles away). Phone or controller: whoever's closest to the aim line.
+- Healing comes first: a hurt teammate near the crosshair is healed even if an enemy is a little closer. It only zaps when an enemy is clearly the target, or nobody nearby needs healing. Right click still heals only.
+- The cone outline is gone. Corner brackets mark whoever the baton will hit (green: heal, red: zap) with a faint line to them, under the PC crosshair and while holding the phone attack stick. The crosshair dims past the baton's range.
+
+## v1.82.339
+Turrets, bots and the live cable. Server rules changed: redeploy Render.
+- Roadie's speaker turrets have 160 health and can be destroyed. Every enemy shot (records, sticks, bolts, notes, amp pellets, keytar shots, rocks) and melee swing (bass, wrench, blades, gong, mic…) hurts them. A damaged turret shows a health bar; hits and the kill puff dust.
+- Bots attack enemy turrets: ranged bots shoot them, melee bots walk up and smash them. Near the amp, every bot type tested destroyed a turret in 1.5–7 s.
+- Bots put the push first: they only chase someone who's within 3.5 tiles of them or within 7 tiles of the amp. Anyone further away they still shoot if in range, but they stay with the amp instead of following.
+- Cable trap: after it trips someone, the cable stays down and goes live until it runs out (20 s from laying). Current runs along it and the enemy team can now see it. Enemies standing on it move at 55% speed; your team on it moves at 130%. Jumping over it is still safe.
+
+## v1.82.338
+Roadie's cable trap is now a two-step tripwire. Server rules changed: redeploy Render.
+- First drop plants one end (a coil that blinks, with the banner "ONE END DOWN · DROP AGAIN"). There's no cooldown yet.
+- Second drop runs an audio cable from it to the new spot (up to 5 tiles; the aim preview shows the cable as a dashed line from the loose end), and the cooldown starts. Banner: "CABLE LAID".
+- The first enemy to walk across the cable trips: 30 damage and a 1.5 s stun, and the cable is used up. Jumping over it is safe.
+- A loose end left for 8 s is picked back up. Up to 2 cables at once; a third replaces the oldest. The enemy team can't see your cables.
+
+## v1.82.337
+New game screen (main menu → New game, or story.html): a mock-up of a real game start.
+- Two characters side by side: YOU and YOUR PARTNER ♥. The partner panel and the middle column say plainly that your best friend becomes your romantic partner during the story, and that you make them whoever you'd like.
+- Each character has: name, pronouns (they/she/he), strength (Handy, Angler, Brawny, Musician, Outdoorsy), a bonus point, and every look option (skin, hair, colours, face, clothes, shoes, hat, extra). The preview turns slowly.
+- Stats: Strength, Carpentry, Fishing, Smithing, Music as pips, with the bonus point in green. TOGETHER shows both characters combined (pink you, blue partner).
+- 1 player: you make both (Tab or L1/R1 switches character). 2 players: each edits their own panel at once. P1 uses WASD + E (Q random), P2 arrows + Enter (Shift random). Controller 1 and 2 use stick or d-pad, ✕ ready, △ random. Pressing ✕ on a second controller switches to 2 players.
+- When both are ready, Start the summer plays the opening with your names and looks. Choices are remembered on this device.
+
 ## v1.82.336
 Push fighter picker (Pick your fighter / Switch fighter).
 - The cards show each class's hero in your team colour holding their weapon, with the hero's name under the class name.
