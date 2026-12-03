@@ -1688,6 +1688,14 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.327
+Story preview: the cutscene player and a first draft of the opening.
+- Main menu: new Story preview button (or open story.html). Name yourself and your friend, reroll the friend's look, then Play the opening.
+- Tap, click, Space, Enter or ✕ advances dialogue (the first tap finishes the line). Esc, Start or the top-right Skip ends it.
+- Scenes: the arcade (title card, dialogue, emotes, walk-off) → "Tutorial goes here" card → the trail (camera follows) → Last spring (storm, rain, lightning, shake, the cabin wrecked) → the boat ride at dusk (boat moves with both of you on it) → arriving at the ruined cabin → Day 1.
+- Portraits use your hair colour and your friend's. The dialogue box moves to the top when it would cover someone.
+- Every picture is an art slot, so Ygor's PNGs show up here automatically. All dialogue is placeholder (edit story-opening.js).
+
 ## v1.82.326
 Art slots: real art can replace the drawn placeholders one file at a time.
 - Open assets.html: every slot is listed with its size, frame count, notes and a placeholder preview. 35 slots so far: the 10 Push held-gear sprites plus 25 story placeholders (tiles, props, items, cabin ruined/fixed, three portraits, two cutscene backdrops).

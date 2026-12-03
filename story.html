@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Unholy Keys · Story preview</title>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Tiny5&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0b0814;color:#e8e4ff;font:16px/1.4 Tiny5,monospace}
+.wrap{max-width:520px;margin:0 auto;padding:24px 18px;display:flex;flex-direction:column;gap:14px;align-items:stretch}
+h1{font:24px Silkscreen,monospace;margin:4px 0;color:#FF3DA8;text-align:center}.sub{color:#8a84a8;text-align:center;margin:0}
+.pair{display:flex;gap:12px}.who{flex:1;background:#17122a;border:1px solid #2a2244;border-radius:8px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.who canvas{image-rendering:pixelated;width:96px;height:96px}.who b{font:13px Silkscreen,monospace;color:#c9c2ea}
+input{font:inherit;width:100%;background:#0b0814;color:#fff;border:1px solid #2a2244;border-radius:6px;padding:8px;text-align:center}
+button{font:16px Silkscreen,monospace;background:#4a1240;color:#fff;border:1px solid #FF3DA8;border-radius:8px;padding:12px;cursor:pointer}button.sm{font-size:12px;padding:6px 8px;background:#17122a;border-color:#2a2244}
+a{color:#8a84a8}.note{color:#8a84a8;font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Story preview</h1>
+  <p class="sub">The opening, with placeholder art and dialogue</p>
+  <div class="pair">
+    <div class="who"><b>You</b><canvas id="cYou" width="48" height="48"></canvas><input id="nYou" maxlength="16" placeholder="Your name"></div>
+    <div class="who"><b>Your friend</b><canvas id="cPal" width="48" height="48"></canvas><input id="nPal" maxlength="16" placeholder="Their name"><button class="sm" id="reroll">New look</button></div>
+  </div>
+  <button id="go">&#9654; Play the opening</button>
+  <p class="note">Tap, Space or ✕ to continue · Esc or Start to skip<br>Your look comes from the main menu's Character screen.</p>
+  <p class="note"><a href="assets.html">Art slots</a> · <a href="venue.html">Main menu</a></p>
+</div>
+<script src="px8.js?v=1.82.327"></script>
+<script src="assets.js?v=1.82.327"></script>
+<script src="art.js?v=1.82.327"></script>
+<script src="slots-world.js?v=1.82.327"></script>
+<script src="cutscene.js?v=1.82.327"></script>
+<script src="story-opening.js?v=1.82.327"></script>
+<script>
+(function(){
+  function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){}return null;}
+  var you=null;try{you=ART.looks.unpack(ls("uk_look"));}catch(e){}if(!you)you=ART.looks.random(11);
+  var seed=+(ls("uk_story_pal")||0)||Math.floor(Math.random()*1e6),pal=ART.looks.random(seed);
+  document.getElementById("nYou").value=ls("uk_name")||"";document.getElementById("nPal").value=ls("uk_story_pal_name")||"Riley";
+  function show(id,L){var c=document.getElementById(id),g=c.getContext("2d");g.clearRect(0,0,48,48);ART.drawChar(g,24,40,1,L,{dir:0});}
+  show("cYou",you);show("cPal",pal);
+  document.getElementById("reroll").onclick=function(){seed=Math.floor(Math.random()*1e6);pal=ART.looks.random(seed);show("cPal",pal);};
+  function go(){var ny=document.getElementById("nYou").value.trim()||"You",np=document.getElementById("nPal").value.trim()||"Riley";
+    ls("uk_story_pal",String(seed));ls("uk_story_pal_name",np);if(document.getElementById("nYou").value.trim())ls("uk_name",ny);
+    UKCS.play(UKSTORY.opening(),{names:{you:ny,partner:np},looks:{you:you,partner:pal,youHair:ART.looks.colOf(you,"hair"),partnerHair:ART.looks.colOf(pal,"hair")}});}
+  document.getElementById("go").onclick=go;
+  if(/[?&]play\b/.test(location.search))setTimeout(go,300);
+})();
+</script>
+</body>
+</html>

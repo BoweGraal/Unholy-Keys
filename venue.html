@@ -28,19 +28,19 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.326"></script>
-<script src="tune.js?v=1.82.326"></script>
-<script src="gfx.js?v=1.82.326"></script>
-<script src="chip.js?v=1.82.326"></script>
-<script src="assets.js?v=1.82.326"></script>
-<script src="art.js?v=1.82.326"></script>
-<script src="slots-world.js?v=1.82.326"></script>
-<script src="chart2.js?v=1.82.326"></script>
-<script src="qr.js?v=1.82.326"></script>
-<script src="voice.js?v=1.82.326"></script>
-<script src="instruments.js?v=1.82.326"></script>
-<script src="kart.js?v=1.82.326"></script>
-<script src="explain.js?v=1.82.326"></script>
+<script src="px8.js?v=1.82.327"></script>
+<script src="tune.js?v=1.82.327"></script>
+<script src="gfx.js?v=1.82.327"></script>
+<script src="chip.js?v=1.82.327"></script>
+<script src="assets.js?v=1.82.327"></script>
+<script src="art.js?v=1.82.327"></script>
+<script src="slots-world.js?v=1.82.327"></script>
+<script src="chart2.js?v=1.82.327"></script>
+<script src="qr.js?v=1.82.327"></script>
+<script src="voice.js?v=1.82.327"></script>
+<script src="instruments.js?v=1.82.327"></script>
+<script src="kart.js?v=1.82.327"></script>
+<script src="explain.js?v=1.82.327"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -88,6 +88,7 @@ body.sr-ok #songReqBtn{display:block}
 .pxi{display:inline-block;image-rendering:pixelated;background-repeat:no-repeat;background-size:100% 100%;flex:none}
 .mm-btn{position:relative}.mm-btn>.pxi{position:absolute;left:18px;top:50%;transform:translateY(-50%)}
 .mm-back{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:8px;font-family:'Silkscreen',ui-monospace,monospace!important;font-weight:700}
+.mm-story{background:#122a3a!important;border-color:#3DB2FF!important}
 .mm-push{background:#4a1220!important;border-color:#E8505B!important;box-shadow:0 0 12px rgba(232,80,91,.45)}
 #pmChip{position:fixed;top:6px;left:50%;transform:translateX(-50%);z-index:260;display:none;font:700 12px 'Silkscreen',ui-monospace,monospace;background:#120e22;border:3px solid #F5C518;box-shadow:3px 3px 0 #000;padding:3px 10px;color:#fff;white-space:nowrap;pointer-events:none}
 #pmChip.on{display:block}#pmChip .r{color:#ff6b6b}#pmChip .b{color:#5aa8ff}
@@ -1067,6 +1068,7 @@ select option,select optgroup{background:#1a1530;color:#fff}select option:checke
       <button class="mm-btn mm-kq" id="mmKQ">&#128477; Key Quest<small>party board game · collect the Unholy Keys</small></button>
       <button class="mm-btn mm-prac" id="mmPrac"><i class="pxi" data-pxi="dance"></i> Practice<small>the practice zone, no show needed</small></button>
       <button class="mm-btn mm-tvp" id="mmTvp">🎮 TV practice<small>practice on a big screen with a controller</small></button>
+      <button class="mm-btn mm-story" id="mmStory">&#128214; Story preview<small>the opening scenes · placeholder art</small></button>
       <button class="mm-btn mm-char" id="mmChar"><i class="pxi" data-pxi="palette"></i> Character<small>change your look</small></button>
       <button class="mm-btn mm-party" id="mmHostAny">&#127908; Host<small>start a room · friends join with the code</small></button>
       <button class="mm-btn mm-inst" id="mmInst"><i class="pxi" data-pxi="keys"></i> Instrument<small>play the phone instrument</small></button>
@@ -2169,6 +2171,7 @@ var MENU=(function(){
     document.body.appendChild(d);d.addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b&&ev.target!==d)return;var h=b?b.getAttribute("data-h"):"x";d.remove();
       if(h==="host")PARTYHOST.start({tv:false,push:true});else if(h==="join")view("join");});};   /* host (public / private), find a game, join with a code, or practice */
   document.getElementById("mmTvp").onclick=function(){saveName();TVP.enter();};
+  document.getElementById("mmStory").onclick=function(){saveName();location.href="story.html";};
   Array.prototype.forEach.call(js.querySelectorAll("[data-to]"),function(b){b.onclick=function(){view(b.getAttribute("data-to"));};});
   var mkW=document.getElementById("mkWarn");function mkLeave(){mkW.style.display="none";view("menu");}
   document.getElementById("mkSave").onclick=function(){mkCommit();mkLeave();};
@@ -11597,7 +11600,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.326",SERVER_VERSION="";
+var PAGE_VERSION="1.82.327",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -12981,8 +12984,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.326"></script>
-<script src="keyquest.js?v=1.82.326"></script>
+<script src="lab.js?v=1.82.327"></script>
+<script src="keyquest.js?v=1.82.327"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>
