@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.340
+Conductor's baton aims with a crosshair, not a cone. Server rules changed: redeploy Render.
+- PC: it hits whoever's closest to the point under the cursor (within 1.5 tiles of it, up to 7 tiles away). Phone or controller: whoever's closest to the aim line.
+- Healing comes first: a hurt teammate near the crosshair is healed even if an enemy is a little closer. It only zaps when an enemy is clearly the target, or nobody nearby needs healing. Right click still heals only.
+- The cone outline is gone. Corner brackets mark whoever the baton will hit (green: heal, red: zap) with a faint line to them, under the PC crosshair and while holding the phone attack stick. The crosshair dims past the baton's range.
+
 ## v1.82.339
 Turrets, bots and the live cable. Server rules changed: redeploy Render.
 - Roadie's speaker turrets have 160 health and can be destroyed. Every enemy shot (records, sticks, bolts, notes, amp pellets, keytar shots, rocks) and melee swing (bass, wrench, blades, gong, mic…) hurts them. A damaged turret shows a health bar; hits and the kill puff dust.
