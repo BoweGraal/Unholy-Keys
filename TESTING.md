@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.345
+- Main menu order: Join game, Character, Practice, then Push It, Key Quest, TV practice, New game, Host. On PC the grid has Join across the top, then Character and Practice side by side.
+
 ## v1.82.344
 Free dance with a controller: L2 / R2 grab the hands.
 - Hold L2: the left stick moves just the left hand, the same as holding the little hand ring. R2 does the same for the right hand with the right stick. The ring lights up and its dot follows the stick.
