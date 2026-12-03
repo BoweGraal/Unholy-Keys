@@ -1,0 +1,78 @@
+/* Story-mode starter slots: placeholder art drawn in code for the arcade-to-cabin opening.
+   Each one is replaced by dropping Assets/slots/<id>.png in (see assets.js and assets.html). */
+(function(){if(typeof UKA==="undefined")return;
+  function P(g){return function(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w||1,h||1);};}
+  function hash(x,y,s){var n=Math.sin(x*127.1+y*311.7+(s||0)*74.7)*43758.5453;return n-Math.floor(n);}
+  /* a picture from rows of characters and a palette; "." is see-through */
+  function map(g,rows,pal,ox,oy){for(var y=0;y<rows.length;y++)for(var x=0;x<rows[y].length;x++){var c=pal[rows[y][x]];if(c){g.fillStyle=c;g.fillRect((ox||0)+x,(oy||0)+y,1,1);}}}
+  var OUT="#120d1e";
+  function slot(id,o){UKA.slot(id,o);}
+
+  /* ---------- ground tiles, 16 x 16, must tile seamlessly ---------- */
+  var T="Story: ground tiles";
+  slot("tile_grass",{w:16,h:16,group:T,note:"Tiles seamlessly",draw:function(g){var R=P(g);R(0,0,16,16,"#3f8a3a");for(var y=0;y<16;y++)for(var x=0;x<16;x++){var h=hash(x,y,1);if(h>0.86)R(x,y,1,1,"#5aa84a");else if(h<0.08)R(x,y,1,1,"#2f6e30");}
+    [[3,4],[11,9],[6,13]].forEach(function(p){R(p[0],p[1],1,2,"#6cc055");R(p[0]+1,p[1]+1,1,1,"#6cc055");});}});
+  slot("tile_dirt",{w:16,h:16,group:T,note:"Path; tiles seamlessly",draw:function(g){var R=P(g);R(0,0,16,16,"#8a6a44");for(var y=0;y<16;y++)for(var x=0;x<16;x++){var h=hash(x,y,2);if(h>0.88)R(x,y,1,1,"#a8865a");else if(h<0.1)R(x,y,1,1,"#6e5236");}R(4,6,2,1,"#b8b0a0");R(12,12,1,1,"#b8b0a0");}});
+  slot("tile_sand",{w:16,h:16,group:T,note:"Shore; tiles seamlessly",draw:function(g){var R=P(g);R(0,0,16,16,"#e0c98a");for(var y=0;y<16;y++)for(var x=0;x<16;x++){var h=hash(x,y,3);if(h>0.9)R(x,y,1,1,"#f2e0a8");else if(h<0.07)R(x,y,1,1,"#c4a868");}}});
+  slot("tile_water",{w:16,h:16,frames:4,fps:3,group:T,note:"Lake; 4 frames, loops; tiles seamlessly",draw:function(g,f){var R=P(g);R(0,0,16,16,"#2a6a9a");for(var y=0;y<16;y++)for(var x=0;x<16;x++){var h=hash(x,y,4);if(h>0.93)R(x,y,1,1,"#3a82b4");}
+    for(var k=0;k<3;k++){var yy=(k*5+f*2)%16,xx=(k*7+f)%16;R(xx,yy,4,1,"#7ab8e0");R((xx+4)%16,yy,1,1,"#4a96c8");}}});
+  slot("tile_dock",{w:16,h:16,group:T,note:"Dock planks running left-right",draw:function(g){var R=P(g);for(var r=0;r<4;r++){R(0,r*4,16,4,r%2?"#9a6e3e":"#a8784a");R(0,r*4+3,16,1,"#5a3a1e");R((r*5+3)%16,r*4,1,3,"#5a3a1e");R((r*5+9)%16,r*4+1,1,1,"#2a1a10");}}});
+  slot("tile_floor",{w:16,h:16,group:T,note:"Cabin floorboards, repaired",draw:function(g){var R=P(g);for(var c=0;c<4;c++){R(c*4,0,4,16,c%2?"#b08458":"#a07448");R(c*4+3,0,1,16,"#6a4628");R(c*4,(c*7+4)%16,3,1,"#6a4628");}}});
+  slot("tile_floor_broken",{w:16,h:16,group:T,note:"Cabin floorboards before repair: gaps, rot",draw:function(g){var R=P(g);for(var c=0;c<4;c++){R(c*4,0,4,16,c%2?"#7a6448":"#6e5a40");R(c*4+3,0,1,16,"#3a2a1a");}R(5,4,6,5,"#1a120c");R(6,5,4,3,"#0e0a08");R(1,12,3,3,"#1a120c");R(9,13,1,1,"#4a8a3a");R(10,12,1,2,"#4a8a3a");}});
+
+  /* ---------- nature and camp props ---------- */
+  var N="Story: props";
+  slot("prop_pine",{w:16,h:32,group:N,note:"Base of the trunk at the bottom middle",draw:function(g){var R=P(g);R(7,26,3,6,"#5a3a1e");R(7,26,1,6,"#3a2412");
+    for(var t=0;t<4;t++){var y0=2+t*6,hw=2+t*2;for(var y=0;y<8;y++){var w=Math.round(hw*(y+1)/8)+1;R(8-w,y0+y,w*2,1,"#1f5a34");R(8-w,y0+y,1,1,OUT);R(8+w-1,y0+y,1,1,OUT);if(y%3===1)R(9,y0+y,w-2,1,"#2f7a46");}}R(7,1,2,1,OUT);}});
+  slot("prop_rock",{w:16,h:16,group:N,draw:function(g){map(g,["................","................","................","................","................","......OOOO......",".....OlllgO.....","....OlllgggO....","...OllggggggO...","...OlgggggggdO..","..OggggggggdddO.","..OgggggggddddO.","..OggggddddddO..","...OOdddddddOO..",".....OOOOOOO....","................"],{O:OUT,l:"#b8b4c0",g:"#8a8698",d:"#5e5a6c"});}});
+  slot("prop_log",{w:16,h:8,group:N,note:"A cut log you carry",draw:function(g){var R=P(g);R(1,1,13,6,"#7a4e2a");R(1,1,13,1,"#9a6a3a");R(1,6,13,1,"#4a2e16");R(12,1,3,6,"#c9a46a");R(13,3,1,2,"#9a7a4a");R(0,1,1,6,OUT);R(15,1,1,6,OUT);R(1,0,14,1,OUT);R(1,7,14,1,OUT);}});
+  slot("prop_tent",{w:32,h:24,group:N,note:"Where you sleep until the bedroom is fixed",draw:function(g){var R=P(g);for(var y=0;y<20;y++){var hw=Math.round(y*0.8)+1;R(16-hw,3+y,hw*2,1,y%5===0?"#c8682a":"#e07e3a");R(16-hw,3+y,1,1,OUT);R(16+hw-1,3+y,1,1,OUT);}
+    for(var y2=8;y2<20;y2++){var w2=Math.round((y2-8)*0.45);R(16-w2,3+y2,w2*2+1,1,"#2a1a12");}R(15,1,2,3,"#6a4628");R(2,23,28,1,"rgba(0,0,0,.3)");}});
+  slot("prop_campfire",{w:16,h:16,frames:3,fps:8,group:N,note:"3 frames, loops",draw:function(g,f){var R=P(g);R(2,12,12,2,"#5a3a1e");R(3,11,10,1,"#7a4e2a");R(4,13,8,2,"#3a2412");[[3,14],[11,14],[7,15]].forEach(function(p){R(p[0],p[1],2,1,"#8a8698");});
+    var fl=[[6,2,4],[5,4,6],[4,6,8],[4,8,8],[5,10,6]],sh=[0,1,-1][f];fl.forEach(function(r,i){R(r[0]+(i<2?sh:0),r[1]+1,r[2],2,i<2?"#ffd86a":"#ff8a3a");});R(6+sh,4,4,5,"#fff3b0");R(7,8,2,3,"#ffd86a");}});
+  slot("prop_boat",{w:40,h:20,group:N,note:"Grandpa's boat, side view, bow to the right",draw:function(g){var R=P(g);for(var x=2;x<38;x++){var d=x<32?0:Math.round((x-32)*0.9);R(x,9+d,1,7-d,"#a8784a");R(x,9+d,1,1,"#e8d2a0");R(x,15,1,1,"#5a3a1e");}
+    R(2,9,1,7,OUT);R(4,11,30,1,"#7a4e2a");R(14,4,2,6,"#5a3a1e");R(16,5,6,1,"#8a8698");R(30,7,4,2,"#2a2440");R(31,6,2,1,"#c9ced8");R(0,16,40,2,"rgba(42,106,154,.55)");}});
+
+  /* ---------- tools and story items ---------- */
+  var I="Story: items";
+  slot("item_plans",{w:16,h:12,group:I,note:"Grandpa's building plans, rolled",draw:function(g){var R=P(g);R(1,3,14,6,"#e8dcb8");R(1,3,14,1,"#f5ecd0");R(1,8,14,1,"#c4b48a");R(0,2,2,8,"#d8c89a");R(14,2,2,8,"#d8c89a");R(6,4,4,4,"#3a5aa8");R(7,5,2,2,"#e8dcb8");R(4,5,1,2,"#8a3a2a");R(11,5,1,2,"#8a3a2a");}});
+  slot("item_toolbox",{w:16,h:12,group:I,note:"Grandpa's old toolbox",draw:function(g){var R=P(g);R(5,0,6,1,OUT);R(5,1,1,3,OUT);R(10,1,1,3,OUT);R(1,3,14,8,"#a83a2a");R(1,3,14,1,"#d85a3a");R(1,7,14,1,"#6a2a1a");R(7,6,2,3,"#c9ced8");R(0,3,1,8,OUT);R(15,3,1,8,OUT);R(1,11,14,1,OUT);R(3,9,1,1,"#5a1a12");R(12,4,2,1,"#7a6a5a");}});
+  slot("item_axe",{w:12,h:16,group:I,note:"Handle points down",draw:function(g){var R=P(g);R(5,3,2,13,"#9a6a3a");R(5,3,1,13,"#c9a46a");R(2,1,8,5,"#8a8fa0");R(1,2,1,3,"#c9ced8");R(2,1,8,1,"#c9ced8");R(7,2,3,3,"#5e6274");}});
+  slot("item_rod",{w:16,h:16,group:I,note:"Fishing rod, diagonal",draw:function(g){var R=P(g);for(var i=0;i<13;i++)R(1+i,14-i,1,1,i<4?"#2a2440":"#c9a46a");R(3,11,2,2,"#8a8fa0");R(14,1,1,6,"#e8eef8");R(13,7,3,2,"#E8505B");}});
+  slot("item_fish",{w:16,h:8,group:I,note:"A lake fish, head to the right",draw:function(g){map(g,["....OOOOOO......","O..OssssssOO....","OO.OsbsbsssssOO.","OsOsssssssssswO.","OsOsssssssssssO.","OO.OlllllllllO..","O...OOOOOOOOO...","................"],{O:OUT,s:"#6a9a6a",b:"#4a7a4a",l:"#d8e8c8",w:"#ffffff"});}});
+
+  /* ---------- buildings ---------- */
+  var B="Story: buildings";
+  function cabin(g,broken){var R=P(g);
+    R(4,24,56,32,broken?"#6e5236":"#8a5a32");for(var y=26;y<56;y+=4)R(4,y,56,1,broken?"#4a3622":"#5e3a1e");
+    for(var y2=0;y2<22;y2++){var hw=Math.round(y2*1.45)+2;R(32-hw,2+y2,hw*2,1,broken?(y2%3?"#4a4450":"#3a3440"):(y2%3?"#5a3a4a":"#4a2a3a"));}
+    R(42,4,6,12,"#7a6a6a");R(41,3,8,2,"#5a4a4a");
+    R(26,38,12,18,"#3a2412");R(27,39,10,17,broken?"#2a1a10":"#6a4026");R(35,47,1,2,"#c9a46a");
+    [[9,32],[45,32]].forEach(function(w){R(w[0],w[1],10,9,OUT);R(w[0]+1,w[1]+1,8,7,broken?"#1a1a24":"#ffd86a");R(w[0]+4,w[1]+1,1,7,OUT);R(w[0]+1,w[1]+4,8,1,OUT);});
+    if(broken){R(18,8,10,6,"#0e0a10");R(20,9,3,3,"#2a2440");R(44,0,4,4,"rgba(0,0,0,0)");R(9,32,10,9,OUT);R(10,33,3,3,"#1a1a24");R(14,36,4,4,"#1a1a24");R(47,33,6,1,"#9a6a3a");R(46,36,8,1,"#9a6a3a");
+      R(2,52,8,4,"#4a8a3a");R(54,50,8,6,"#4a8a3a");R(56,48,3,2,"#5aa84a");R(5,50,2,2,"#5aa84a");R(60,30,3,26,"#6e5236");}
+    else{R(43,0,2,3,"#d8d8e0");R(46,-1,2,2,"#c8c8d0");R(24,56,16,1,"#5a3a1e");}
+    R(0,23,64,1,OUT);}
+  slot("bld_cabin_ruined",{w:64,h:56,group:B,note:"Grandpa's cabin on arrival: storm damage, holes, overgrown",draw:function(g){cabin(g,true);}});
+  slot("bld_cabin_fixed",{w:64,h:56,group:B,note:"The same cabin, restored; same footprint as the ruined one",draw:function(g){cabin(g,false);}});
+
+  /* ---------- dialogue portraits, 32 x 32 ---------- */
+  var F="Story: portraits";
+  function face(g,o){var R=P(g);R(0,0,32,32,o.bg);R(6,26,20,6,o.top);R(4,28,24,4,o.top);R(13,22,6,5,o.skin);
+    R(9,8,14,16,o.skin);R(8,10,1,10,OUT);R(23,10,1,10,OUT);R(9,24,14,1,OUT);
+    R(12,15,2,2,OUT);R(18,15,2,2,OUT);R(12,15,1,1,"#ffffff");R(18,15,1,1,"#ffffff");R(14,20,4,1,o.mouth||"#8a3a3a");R(15,17,2,2,o.shade);
+    o.hair(R);}
+  slot("portrait_player",{w:32,h:32,tint:1,group:F,note:"Dialogue face; magenta = the player's chosen hair colour",draw:function(g){face(g,{bg:"#1e1830",top:"#3a6ac8",skin:"#e8b48a",shade:"#c8946a",hair:function(R){R(8,5,16,6,"#ff00ff");R(8,5,2,10,"#ff00ff");R(22,5,2,8,"#ff00ff");R(10,4,12,1,"#cc00cc");R(12,6,6,1,"#ff66ff");}});}});
+  slot("portrait_partner",{w:32,h:32,tint:1,group:F,note:"Dialogue face for your partner; magenta = their hair colour",draw:function(g){face(g,{bg:"#1e1830",top:"#c84a6a",skin:"#c88a5a",shade:"#a86a3a",mouth:"#a83a4a",hair:function(R){R(7,5,18,6,"#ff00ff");R(6,8,3,18,"#ff00ff");R(23,8,3,18,"#ff00ff");R(9,4,14,1,"#cc00cc");R(14,6,5,1,"#ff66ff");}});}});
+  slot("portrait_grandpa",{w:32,h:32,group:F,note:"Grandpa: grey beard, old work cap (seen in photos and flashbacks)",draw:function(g){face(g,{bg:"#2a2018",top:"#6a5a3a",skin:"#d8a07a",shade:"#b8805a",mouth:"#d8d8e0",hair:function(R){R(7,4,18,5,"#3a5a3a");R(5,8,22,2,"#2a4a2a");R(9,18,14,6,"#d8d8e0");R(8,20,16,4,"#c0c0cc");R(13,19,6,1,"#a8a8b4");R(11,13,4,1,"#e8e8f0");R(17,13,4,1,"#e8e8f0");}});}});
+
+  /* ---------- cutscene backdrops, 160 x 90 ---------- */
+  var C="Story: cutscene backdrops";
+  slot("bg_lake_dusk",{w:160,h:90,group:C,note:"Opening boat ride: sunset over the lake, mountains behind",draw:function(g){var R=P(g),sky=["#2a1a4a","#4a2a6a","#7a3a7a","#b8506a","#e8785a","#f5a85a"];
+    for(var i=0;i<6;i++)R(0,i*8,160,8,sky[i]);R(110,30,18,18,"#ffd86a");R(112,28,14,22,"#ffd86a");R(108,32,22,14,"#ffd86a");
+    for(var x=0;x<160;x++){var h=Math.round(18+Math.sin(x*0.06)*7+Math.sin(x*0.17)*3);R(x,52-h,1,h,"#3a2a5a");var h2=Math.round(9+Math.sin(x*0.09+2)*4);R(x,52-h2,1,h2,"#2a1e40");}
+    R(0,52,160,38,"#2a3a6a");for(var y=52;y<90;y+=3)for(var k=0;k<6;k++){var xx=Math.floor(hash(k,y,9)*150);R(xx,y,6+k,1,y<70?"#e8785a":"#4a5a8a");}R(112,54,14,1,"#ffd86a");R(114,58,10,1,"#ffd86a");R(116,62,6,1,"#ffd86a");}});
+  slot("bg_arcade",{w:160,h:90,group:C,note:"Opening scene: the arcade/event center, the music show cabinet",draw:function(g){var R=P(g);R(0,0,160,90,"#120e1e");R(0,62,160,28,"#1e1830");for(var x=0;x<160;x+=10)for(var y=64;y<90;y+=10)R(x+((y/10)%2)*5,y,5,5,"#2a2244");
+    var cols=["#3DF2FF","#FF3DA8","#B6FF3D","#FFE83D"];for(var i=0;i<4;i++){var x0=12+i*38;R(x0,22,26,42,"#2a2440");R(x0+3,26,20,14,cols[i]);R(x0+4,27,18,12,"#0b0814");for(var k=0;k<5;k++)R(x0+5+k*3,34-((k*3+i)%5),2,4,cols[i]);R(x0,20,26,3,cols[i]);R(x0+5,46,16,3,"#3a3458");R(x0+7,45,3,2,"#E8505B");R(x0+15,45,3,2,"#4CC38A");}
+    R(40,4,80,10,"#2a2440");R(42,6,76,6,"#FF3DA8");R(44,7,72,4,"#ff8ad0");}});
+})();

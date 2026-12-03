@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unholy Keys · Art slots</title>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Tiny5&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0814;--card:#17122a;--line:#2a2244;--ink:#e8e4ff;--dim:#8a84a8;--ok:#4CC38A;--try:#F5C518;--hot:#FF3DA8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Tiny5,monospace}
+header{position:sticky;top:0;background:#0b0814ee;border-bottom:1px solid var(--line);padding:12px 16px;z-index:2;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+h1{font:20px Silkscreen,monospace;margin:0 12px 0 0}h2{font:15px Silkscreen,monospace;color:var(--hot);margin:28px 16px 10px}
+.stat{color:var(--dim)}.stat b{color:var(--ok)}
+button,select{font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:6px 10px;border-radius:6px;cursor:pointer}button:hover{border-color:var(--hot)}
+.help{margin:12px 16px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:8px;color:var(--dim)}.help b{color:var(--ink)}.help code{color:var(--try)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.card.drag{border-color:var(--try)}
+.view{background:repeating-conic-gradient(#1e1830 0 25%,#241d3a 0 50%) 0 0/16px 16px;border-radius:4px;min-height:110px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.view canvas{image-rendering:pixelated}
+.id{font:13px Silkscreen,monospace;word-break:break-all}.meta{color:var(--dim);font-size:13px}
+.badge{display:inline-block;font-size:12px;padding:1px 6px;border-radius:4px;margin-right:4px}.b-ok{background:var(--ok);color:#0b0814}.b-ph{background:#3a3458}.b-try{background:var(--try);color:#0b0814}.b-tint{background:#ff00ff;color:#fff}
+.row{display:flex;gap:6px;flex-wrap:wrap}.row button{font-size:13px;padding:4px 8px}
+</style>
+</head>
+<body>
+<header><h1>Art slots</h1><span class="stat" id="stat"></span>
+<select id="zoom"><option value="0">Auto zoom</option><option>1</option><option>2</option><option>4</option><option>6</option></select>
+<button id="tint">Team colour preview: off</button><button id="md">Download checklist</button></header>
+<div class="help"><b>How to replace a placeholder:</b> draw the slot at exactly the size shown, one pixel per pixel. Animated slots have their frames side by side, left to right. On slots marked <span class="badge b-tint">team colour</span>, paint the parts that follow the player's colour in shades of pure magenta <code>#ff00ff</code>. Save as <code>Assets/slots/&lt;id&gt;.png</code> and add the id to <code>Assets/slots/manifest.json</code>.<br><b>Try before committing:</b> drag a PNG onto any card to see it in place (only on this page, nothing is saved). <b>Template</b> downloads the current placeholder at 1x to draw over.</div>
+<div id="out"></div>
+<script src="px8.js?v=1.82.327"></script>
+<script src="assets.js?v=1.82.327"></script>
+<script src="art.js?v=1.82.327"></script>
+<script src="slots-world.js?v=1.82.327"></script>
+<script>
+(function(){var out=document.getElementById("out"),TINT=false,TC=["#E8505B","#3DF2FF","#4CC38A","#F5C518"];
+  function zoomFor(m){var z=+document.getElementById("zoom").value;if(z)return z;var big=Math.max(m.w*m.frames,m.h);return big>=120?1:big>=48?2:big>=24?4:6;}
+  function save(c,name){c.toBlob(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},2000);});}
+  function render(){var slots=UKA.slots(),groups={},real=0;slots.forEach(function(m){(groups[m.group||"Other"]=groups[m.group||"Other"]||[]).push(m);if(UKA.has(m.id))real++;});
+    document.getElementById("stat").innerHTML="<b>"+real+"</b> of "+slots.length+" replaced with real art";
+    out.innerHTML="";Object.keys(groups).forEach(function(gname){var h=document.createElement("h2");h.textContent=gname+" ("+groups[gname].length+")";out.appendChild(h);
+      var grid=document.createElement("div");grid.className="grid";out.appendChild(grid);
+      groups[gname].forEach(function(m){var card=document.createElement("div");card.className="card";var z=zoomFor(m),view=document.createElement("div");view.className="view";
+        var st=UKA.previewing(m.id)?'<span class="badge b-try">trying a PNG</span>':UKA.has(m.id)?'<span class="badge b-ok">real art</span>':'<span class="badge b-ph">placeholder</span>';
+        var reps=TINT&&m.tint?TC:[null];reps.forEach(function(col){var c=document.createElement("canvas");c.width=m.w*m.frames*z;c.height=m.h*z;var g=c.getContext("2d");g.imageSmoothingEnabled=false;
+          for(var f=0;f<m.frames;f++){var fc=UKA.get(m.id,f,col);if(fc)g.drawImage(fc,f*m.w*z,0,m.w*z,m.h*z);}c.style.margin="2px";view.appendChild(c);});
+        if(reps.length>1)view.style.flexWrap="wrap";
+        card.innerHTML='<div class="id">'+m.id+'</div>';card.appendChild(view);
+        var meta=document.createElement("div");meta.className="meta";meta.innerHTML=st+(m.tint?'<span class="badge b-tint">team colour</span>':"")+"<br>"+m.w+" × "+m.h+" px"+(m.frames>1?" · "+m.frames+" frames ("+m.w*m.frames+" × "+m.h+" strip)":"")+(m.note?"<br>"+m.note:"");card.appendChild(meta);
+        var row=document.createElement("div");row.className="row";var bt=document.createElement("button");bt.textContent="Template";bt.onclick=function(){var c=UKA.fallback(m.id);if(c)save(c,m.id+".png");};row.appendChild(bt);
+        if(UKA.previewing(m.id)){var bx=document.createElement("button");bx.textContent="Stop trying";bx.onclick=function(){UKA.preview(m.id,null);};row.appendChild(bx);}
+        card.appendChild(row);
+        card.addEventListener("dragover",function(e){e.preventDefault();card.classList.add("drag");});card.addEventListener("dragleave",function(){card.classList.remove("drag");});
+        card.addEventListener("drop",function(e){e.preventDefault();card.classList.remove("drag");var f=e.dataTransfer.files[0];if(!f)return;var im=new Image();im.onload=function(){
+          if(im.width!==m.w*m.frames||im.height!==m.h)alertSize(m,im);UKA.preview(m.id,im);};im.src=URL.createObjectURL(f);});
+        grid.appendChild(card);});});}
+  function alertSize(m,im){var d=document.createElement("div");d.className="help";d.style.borderColor="#F5C518";d.innerHTML="<b>"+m.id+":</b> that PNG is "+im.width+" × "+im.height+"; the slot wants "+(m.w*m.frames)+" × "+m.h+". It's shown stretched to fit.";out.parentNode.insertBefore(d,out);setTimeout(function(){d.remove();},6000);}
+  document.getElementById("zoom").onchange=render;
+  document.getElementById("tint").onclick=function(){TINT=!TINT;this.textContent="Team colour preview: "+(TINT?"on":"off");render();};
+  document.getElementById("md").onclick=function(){var L=["# Unholy Keys art slots","","Save each as `Assets/slots/<id>.png` and add the id to `Assets/slots/manifest.json`. Team colour slots: paint the team-coloured parts in shades of #ff00ff.",""],gs={};
+    UKA.slots().forEach(function(m){(gs[m.group||"Other"]=gs[m.group||"Other"]||[]).push(m);});
+    Object.keys(gs).forEach(function(k){L.push("## "+k,"","| Done | Slot | Size | Frames | Team colour | Notes |","|---|---|---|---|---|---|");gs[k].forEach(function(m){L.push("| "+(UKA.has(m.id)?"x":" ")+" | `"+m.id+"` | "+m.w+"×"+m.h+" | "+m.frames+" | "+(m.tint?"yes":"")+" | "+(m.note||"")+" |");});L.push("");});
+    var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([L.join("\n")],{type:"text/markdown"}));a.download="art-slots.md";a.click();};
+  UKA.onChange(render);render();})();
+</script>
+</body>
+</html>
