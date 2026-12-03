@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.349
+- Bard: the harp is held properly. One hand holds the harp's pillar (the harp sits in that hand) and the other hand is in the strings. When she plays (attacks or heals), the plucking hand flicks quickly across the strings; idle, it rests and sways a little. Facing left, everything mirrors. Facing away, the harp is in front of her, out of sight.
+- New drawing option for characters: put each hand at a point and the arm angle and length follow (works for avatars and heroes). Used for the harp now; it can be used for any two-handed prop later.
+
 ## v1.82.348
 - DJ Bass drop: the pull now works reliably. Everyone caught (within 5 tiles) is stunned for 0.7 s so they can't walk against it, and is pulled to about a tile from the DJ wherever they started (before it was a small tug you could walk out of). Still 85 damage. Server rules changed: redeploy Render.
 
