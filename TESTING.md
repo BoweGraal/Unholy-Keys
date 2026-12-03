@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.347
+- DJ Sound shield: now blocks 100 damage (was 60), still for 4 seconds; same 11 s cooldown. Server rules changed: redeploy Render.
+
 ## v1.82.346
 Push: aim-and-drop for almost every ability, and stick distance sets range. Server rules changed: redeploy Render.
 - Now tap, aim, let go: DJ Sound shield (dropped where you aim; radius 3), Roadie Speaker stack (placed where you aim, up to 5 tiles), Keytar Synth pad (the wall goes up where you aim, up to 5), Keytar Arpeggio, Conductor Cue, Shredder Power slide, Drummer Fill, Blade dancer Pirouette. Each shows a preview while queued: drop ring, dash line or the wall itself.
