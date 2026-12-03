@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.342
+Studio sidebar condensed: the top row is just Jam ▾ and Live.
+- Jam ▾ opens a small menu: Jam (your instrument, fullscreen), Dance (the dance games to a backing track) and Play round (greyed until you're live). Click outside or press Esc to close it.
+- The Mobile button is hidden on PC (it still shows on touch screens).
+
 ## v1.82.341
 PC opens on the main menu.
 - Opening the site on a PC (the address with nothing after it, or with ?ws=…) lands on the main menu, the same as a phone. Your custom server (?ws=) carries over.

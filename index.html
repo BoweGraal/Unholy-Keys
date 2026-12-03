@@ -29,16 +29,16 @@
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="chip.js?v=1.82.341"></script>
-<script src="gfx.js?v=1.82.341"></script>
-<script src="px8.js?v=1.82.341"></script>
-<script src="assets.js?v=1.82.341"></script>
-<script src="art.js?v=1.82.341"></script>
-<script src="slots-world.js?v=1.82.341"></script>
-<script src="qr.js?v=1.82.341"></script>
-<script src="voice.js?v=1.82.341"></script>
-<script src="instruments.js?v=1.82.341"></script>
-<script src="kart.js?v=1.82.341"></script>
+<script src="chip.js?v=1.82.342"></script>
+<script src="gfx.js?v=1.82.342"></script>
+<script src="px8.js?v=1.82.342"></script>
+<script src="assets.js?v=1.82.342"></script>
+<script src="art.js?v=1.82.342"></script>
+<script src="slots-world.js?v=1.82.342"></script>
+<script src="qr.js?v=1.82.342"></script>
+<script src="voice.js?v=1.82.342"></script>
+<script src="instruments.js?v=1.82.342"></script>
+<script src="kart.js?v=1.82.342"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -54,6 +54,13 @@ body{background:var(--bg);color:var(--tx);font-family:'Segoe UI',system-ui,sans-
 #side-actions{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--bg4)}
 #side-actions .jbtn,#side-actions .mbtn{padding:7px 0;font-size:11px;flex:1;text-align:center}
 #side-actions{flex-wrap:wrap}
+/* the sidebar's top row, condensed: one Jam button opens a little menu (jam, dance, play the round); Mobile is for touch screens only */
+#side-actions{position:relative}#bjam,#bDance,#bPlayRound{display:none!important}#bJamMenu{flex:1 1 0}#bLive{flex:1 1 0}
+@media (pointer:fine){#bMobile{display:none!important}}
+#jamMenu{display:none;position:absolute;left:12px;right:12px;top:calc(100% - 6px);z-index:60;background:#17142a;border:2px solid #6a4fc4;box-shadow:0 8px 24px rgba(0,0,0,.6);padding:4px}
+#jamMenu.on{display:block}#jamMenu button{display:block;width:100%;text-align:left;background:none;border:0;color:#fff;padding:9px 10px;cursor:pointer;font:700 11px 'Silkscreen',ui-monospace,monospace;letter-spacing:1px}
+#jamMenu button:hover,#jamMenu button:focus{background:#2a2244;outline:none}#jamMenu button small{display:block;font:10px 'Tiny5',monospace;color:#8a84a8;letter-spacing:0;margin-top:2px;text-transform:none}
+#jamMenu button.off{opacity:.45}
 #side-actions #bDance{flex-basis:100%;background:linear-gradient(135deg,#F5C518,#E0A030);color:#1a1300}
 /* ── Dance practice: the audience page's practice mode, shown over the whole app ── */
 #danceOv{display:none;position:fixed;inset:0;z-index:10050;background:#0a0a0f}
@@ -633,9 +640,11 @@ select option,select optgroup{background:#1a1530;color:#fff}select option:checke
     <div id="jSetHdr"><button class="btn" id="jSetClose" title="Back to jamming (Esc or M)">&#10005; Close <span class="hk">Esc</span></button></div>
     <div id="side-actions">
       <button class="mbtn" id="bMobile">Mobile</button>
+      <button class="jbtn" id="bJamMenu" title="Jam, dance or play the live round">&#127929; Jam &#9662;</button>
       <button class="jbtn" id="bjam">Jam</button>
       <button class="jbtn" id="bLive" style="background:linear-gradient(135deg,#D354A0,#FF4444)">Live</button>
       <span id="srvBadge" class="srv-badge"></span>
+      <div id="jamMenu"><button data-j="bjam">&#127929; Jam<small>your instrument, fullscreen</small></button><button data-j="bDance">&#128131; Dance<small>play the dance games to a backing track</small></button><button data-j="bPlayRound" id="jmRound">&#127918; Play round<small>play the room's round yourself (once you're live)</small></button></div>
       <button class="jbtn" id="bDance" title="Play the dance games yourself to a song from your Backing Tracks. Works without going live.">&#128131; Dance</button>
       <button class="jbtn" id="bPlayRound" title="Play the round the room is playing, yourself, instead of your instrument. Close it to go back to the instrument.">&#127918; Play round</button>
     </div>
@@ -1965,6 +1974,10 @@ document.addEventListener("keyup",function(e){if(HANG.on&&HANG.key(e,false))retu
 window.addEventListener("blur",function(){if(spaceGraceTimer){clearTimeout(spaceGraceTimer);spaceGraceTimer=null;}mods.space=false;mods.d=false;mods.e=false;mods.three=false;arrowStack=[];silenceNote();updModInd();});
 document.addEventListener("click",function(){initAudio();});
 document.getElementById("bjam").onclick=function(){enterJam();};
+(function(){var jb=document.getElementById("bJamMenu"),jm=document.getElementById("jamMenu");if(!jb||!jm)return;
+  jb.onclick=function(e){e.stopPropagation();var live=/^[A-Za-z0-9]{4}$/.test(((document.getElementById("liveCode")||{}).textContent||"").trim());document.getElementById("jmRound").classList.toggle("off",!live);jm.classList.toggle("on");};
+  Array.prototype.forEach.call(jm.querySelectorAll("button[data-j]"),function(b){b.onclick=function(e){e.stopPropagation();jm.classList.remove("on");document.getElementById(b.getAttribute("data-j")).click();};});
+  document.addEventListener("click",function(){jm.classList.remove("on");});document.addEventListener("keydown",function(e){if(e.key==="Escape")jm.classList.remove("on");});})();   /* the Jam menu */
 document.getElementById("jx").onclick=function(){exitJam();};
 /* Loop recorder UI removed - coming soon */
 document.getElementById("bMobile").onclick=function(){enterMobile();};
@@ -5069,7 +5082,7 @@ document.getElementById("liveStop").onclick=function(){endLive();};
 /* your own playing, for the lights that follow it (Show tab), in your previews and stage view */
 /* the version label at the bottom of the sidebar: this page's version, a warning if a cached script is older,
    and the server's version once you're live (so you can tell Render has the new build) */
-var PAGE_VERSION="1.82.341",SERVER_VERSION="";
+var PAGE_VERSION="1.82.342",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
