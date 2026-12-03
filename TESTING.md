@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.343
+- Hair, three-quarter view turned LEFT: the tuft by the eye is gone there too (it was only fixed for turned right). The ear-side tuft now shows on the correct side. Short, Spiky, Long, Ponytail and the styles sharing that cap.
+- Check: the character maker preview turning round. Both three-quarter front views should match as mirror images (Short hair is now pixel-identical when mirrored).
+
 ## v1.82.342
 Studio sidebar condensed: the top row is just Jam ▾ and Live.
 - Jam ▾ opens a small menu: Jam (your instrument, fullscreen), Dance (the dance games to a backing track) and Play round (greyed until you're live). Click outside or press Esc to close it.
