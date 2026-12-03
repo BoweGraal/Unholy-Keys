@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.329
+Push character looks: pick one look per class.
+- Open push-looks.html. There are 12 classes with 4 looks each, shown front-on and side-on holding their weapon, each with a body type (Standard, Broad, Heavy, Slim and tall, Small) and a one-line idea.
+- Tap a card to pick it (green). Picks are remembered on this device. Copy picks puts a line on the clipboard to paste back to Claude.
+- Red/Blue switches the team colour on the weapons.
+- Body types are a mock-up: the body is stretched below the neck. Real body types get built once picked.
+
 ## v1.82.328
 Drummer juggles; phone landscape controls fixed. Server rules changed: redeploy Render.
 - Drummer: one stick in each hand. Throws alternate right, left, right… and each stick comes back to the hand that threw it. Hold fire standing still: both sticks stay in the air in a steady loop, and you see a hand go empty while its stick is out and the stick fly back into it. Backing away fast can cost a beat. If both sticks are out, fire waits.
