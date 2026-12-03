@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.335
+Hero polish: secondary motion on the walk.
+- Hair swings with the step and its ends lag behind the bob: long hair (Willow, Moog, Moose, Diva, Maestro), braids, dreads, Kage's ponytail and Neon's pigtails (each tail bounces on its own side's step).
+- Running side-on: Kage's ponytail and Maw's mohawk lean back, and Willow's cape and Maestro's coat tails stream behind.
+- Seen from behind, Willow's cape hem swings side to side.
+
 ## v1.82.334
 Hero walk cycles (Push).
 - Side-on: each leg has a thigh and shin with a knee. The lifting foot bends the knee and trails back, the planted foot stays flat, and the stride follows the game's walk timing (wider when running). The far leg is darker.
