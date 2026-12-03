@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.332
+Push heroes are in the game. Everyone in Push now plays their class's hero instead of their own avatar:
+Bassist Ironside, Bard Willow, Shredder Static, Drummer Rimshot, Blade dancer Kage, DJ Neon, Keytar Moog, Singer Diva, Roadie Moose, Pit boss Maw, Drum tech Grease, Conductor Maestro.
+- Each hero has front, side and back views with walking legs. Arms are drawn to the hero's own shoulders and reach to the same hand points the weapons use, so aiming, swings, shields, the Drummer's juggling and shot origins all line up with the new bodies.
+- Health bars sit just above each hero's head, including hats and hair.
+- Bots are heroes too. The jam room and other games still use your own avatar.
+
 ## v1.82.331
 Push heroes: unique characters with their own art, not built from the character creator.
 - hero.js: a new hero rig with real body types (Standard, Broad, Heavy, Slim and tall, Small have different shoulders, waist, belly, leg length and head size), its own parts library (helmets, horns, top hats, hoods, armour pads, spikes, capes, coats, robes, hi-vis, aprons, masks, war paint…), a team-colour panel on each outfit, and an automatic outline.
