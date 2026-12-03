@@ -1688,6 +1688,14 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.341
+PC opens on the main menu.
+- Opening the site on a PC (the address with nothing after it, or with ?ws=…) lands on the main menu, the same as a phone. Your custom server (?ws=) carries over.
+- On a PC screen the menu is wide: your character and name on the left; Join game across the top, then the modes in two columns on the right. No scrolling.
+- A new Studio button (PC only; it replaces the phone Instrument button there) opens the instrument page: instruments, live show, recording and the creator tools. Address: index.html?studio.
+- The Studio has a ◀ Main menu link at the top of its sidebar. Hosting (?host) and the phone instrument (?instrument) still open directly.
+- Studio → Instruments: the classic list is open from the start.
+
 ## v1.82.340
 Conductor's baton aims with a crosshair, not a cone. Server rules changed: redeploy Render.
 - PC: it hits whoever's closest to the point under the cursor (within 1.5 tiles of it, up to 7 tiles away). Phone or controller: whoever's closest to the aim line.
