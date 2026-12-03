@@ -1688,6 +1688,16 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.333
+Minigame categories reorganised, the same in dance practice and the live room picker. Six groups of about four:
+- Rhythm: Step dance, Target dance, Note highway, Highway 4 keys
+- Dance: Free dance, Mosh pit, Dance walk race, Keepy uppy
+- Ride & race: Mars Rally, Roller rink, Ice rink, Half pipe, Ski
+- Water (new): Fishing, Pool fishing, Bumper boats, Coin dive
+- Team: Capture the flag, Push the amp, Kart flag, Dungeon
+- Party: Key Quest (practice only), The Big Sweep, Ball run, Dragon riders
+Check: each tab shows only its own games, and picking a tab selects its first game.
+
 ## v1.82.332
 Push heroes are in the game. Everyone in Push now plays their class's hero instead of their own avatar:
 Bassist Ironside, Bard Willow, Shredder Static, Drummer Rimshot, Blade dancer Kage, DJ Neon, Keytar Moog, Singer Diva, Roadie Moose, Pit boss Maw, Drum tech Grease, Conductor Maestro.
