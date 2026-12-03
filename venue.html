@@ -28,20 +28,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.343"></script>
-<script src="tune.js?v=1.82.343"></script>
-<script src="gfx.js?v=1.82.343"></script>
-<script src="chip.js?v=1.82.343"></script>
-<script src="assets.js?v=1.82.343"></script>
-<script src="art.js?v=1.82.343"></script>
-<script src="hero.js?v=1.82.343"></script>
-<script src="slots-world.js?v=1.82.343"></script>
-<script src="chart2.js?v=1.82.343"></script>
-<script src="qr.js?v=1.82.343"></script>
-<script src="voice.js?v=1.82.343"></script>
-<script src="instruments.js?v=1.82.343"></script>
-<script src="kart.js?v=1.82.343"></script>
-<script src="explain.js?v=1.82.343"></script>
+<script src="px8.js?v=1.82.344"></script>
+<script src="tune.js?v=1.82.344"></script>
+<script src="gfx.js?v=1.82.344"></script>
+<script src="chip.js?v=1.82.344"></script>
+<script src="assets.js?v=1.82.344"></script>
+<script src="art.js?v=1.82.344"></script>
+<script src="hero.js?v=1.82.344"></script>
+<script src="slots-world.js?v=1.82.344"></script>
+<script src="chart2.js?v=1.82.344"></script>
+<script src="qr.js?v=1.82.344"></script>
+<script src="voice.js?v=1.82.344"></script>
+<script src="instruments.js?v=1.82.344"></script>
+<script src="kart.js?v=1.82.344"></script>
+<script src="explain.js?v=1.82.344"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -4356,7 +4356,15 @@ var GAME=(function(){
         fCtl[i*2]+=(kx*mag-fCtl[i*2])*ek;fCtl[i*2+1]+=(ky*mag-fCtl[i*2+1])*ek;moved=true;}}   /* held keys ease the dot that way: a tap sways, holding pushes it out */
     for(var i=0;i<2;i++)if(fHeld[i]===null&&!Object.keys(fkHeld).some(function(kc){return FKEYS[kc][0]===i;})&&(fCtl[i*2]||fCtl[i*2+1])){fCtl[i*2]*=0.82;fCtl[i*2+1]*=0.82;if(Math.abs(fCtl[i*2])<0.02&&Math.abs(fCtl[i*2+1])<0.02){fCtl[i*2]=0;fCtl[i*2+1]=0;}moved=true;}
     if(window.__fdStick){fCtl[0]=window.__fdStick[0];fCtl[1]=window.__fdStick[1];moved=true;}   /* tests: hold the left stick somewhere */
-    if(window.UKPAD&&UKPAD.on&&fStyle>0){var PS=UKPAD,pv=[[PS.lx,PS.ly],[PS.rx,PS.ry]];for(var pi=0;pi<2;pi++)if(pv[pi][0]||pv[pi][1]){fCtl[pi*2]=pv[pi][0];fCtl[pi*2+1]=pv[pi][1];moved=true;}}   /* a controller: left stick = the left ring, right stick = the right (let go and they drift home) */
+    if(window.UKPAD&&UKPAD.on&&fStyle>0){var PS=UKPAD,pv=[[PS.lx,PS.ly],[PS.rx,PS.ry]],trig=[PS.l2,PS.r2];
+      for(var pi=0;pi<2;pi++){
+        /* L2 / R2 held: that side's stick grabs the hand instead (like holding the little hand ring), so you move just that hand while the dance carries on */
+        if(trig[pi]){var hx=pv[pi][0],hy=pv[pi][1],hd2=Math.hypot(hx,hy),ring=document.querySelector('#fdUI .fd-hand[data-h="'+pi+'"]'),dot2=ring&&ring.firstChild;
+          if(fHandP[pi]===null){fHandP[pi]="pad";if(ring)ring.classList.add("on");}
+          if(hd2<0.15)fHand[pi]=0;else{if(hd2>1){hx/=hd2;hy/=hd2;}fHand[pi]=Math.round((pi===0?Math.atan2(-hx,hy):-Math.atan2(hx,hy))*100*(pi===0?1:-1));}
+          if(dot2&&ring){var rr=ring.clientWidth/2;dot2.style.transform="translate("+(hx*rr*0.7).toFixed(1)+"px,"+(hy*rr*0.7).toFixed(1)+"px)";}moved=true;continue;}
+        if(fHandP[pi]==="pad"){fHand[pi]=null;fHandP[pi]=null;var ring2=document.querySelector('#fdUI .fd-hand[data-h="'+pi+'"]');if(ring2){ring2.classList.remove("on");if(ring2.firstChild)ring2.firstChild.style.transform="";}moved=true;}   /* let go of the trigger: the hand goes back to the dance */
+        if(pv[pi][0]||pv[pi][1]){fCtl[pi*2]=pv[pi][0];fCtl[pi*2+1]=pv[pi][1];moved=true;}}}   /* a controller: left stick = the left ring, right stick = the right (let go and they drift home) */
     if(moved){fdShow();applyToMe();sendPose();}
     /* the left stick walks you around the floor while the dance loop keeps going (the dance reads the same stick, so the footwork follows) */
     var fm=me(),fdt=Math.min(0.1,(nowS-(fdSpring.t||nowS))/1000);fdSpring.t=nowS;
@@ -11635,7 +11643,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.343",SERVER_VERSION="";
+var PAGE_VERSION="1.82.344",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -11863,7 +11871,7 @@ var PAD=(function(){
   /* what each button is in this game */
   function btnMap(){var m=mode();
     var face=m==="step"||m==="keys4"?{0:"ArrowDown",1:"ArrowRight",2:"ArrowLeft",3:"ArrowUp"}:m==="free"?{0:"Space"}:{0:"Space",1:"KeyE",2:"KeyQ",3:"KeyF"};
-    face[4]="Comma";face[5]="Period";face[6]="ShiftLeft";face[7]="ShiftLeft";if(m==="push"){face[0]="Space";face[1]="KeyE";face[2]="KeyQ";face[3]="KeyF";face[5]="KeyJ";face[7]="KeyV";face[4]="KeyQ";face[6]="KeyE";}   /* PS layout: ✕ jump, □ / L1 spell 1, ○ / L2 spell 2, △ ultimate, R1 fire, R2 alt fire */   /* Push the amp: R1 primary fire, R2 alt fire, L1 spell 1, L2 spell 2 (A attack, X spell 1, B spell 2, Y ultimate as before) */face[12]="ArrowUp";face[13]="ArrowDown";face[14]="ArrowLeft";face[15]="ArrowRight";return face;}
+    face[4]="Comma";face[5]="Period";face[6]="ShiftLeft";face[7]="ShiftLeft";if(m==="free"){delete face[6];delete face[7];}   /* free dance: L2 / R2 grab the hands (read straight off the pad) */if(m==="push"){face[0]="Space";face[1]="KeyE";face[2]="KeyQ";face[3]="KeyF";face[5]="KeyJ";face[7]="KeyV";face[4]="KeyQ";face[6]="KeyE";}   /* PS layout: ✕ jump, □ / L1 spell 1, ○ / L2 spell 2, △ ultimate, R1 fire, R2 alt fire */   /* Push the amp: R1 primary fire, R2 alt fire, L1 spell 1, L2 spell 2 (A attack, X spell 1, B spell 2, Y ultimate as before) */face[12]="ArrowUp";face[13]="ArrowDown";face[14]="ArrowLeft";face[15]="ArrowRight";return face;}
   var holdTip={};
   function hintSwap(on){window.UKPAD=on?state:null;if(mode()!=="push")return;if(window.PUSHG&&PUSHG.relabel){PUSHG.relabel();return;}var h=document.getElementById("moveHint");if(!h)return;if(on){h.dataset.kb=h.textContent;h.textContent=PUSH_PAD_HINT;}else if(h.dataset.kb)h.textContent=h.dataset.kb;}   /* Push the amp: the button hints switch to the controller's */
   function pad(){var gs=navigator.getGamepads?navigator.getGamepads():[];for(var i=0;i<gs.length;i++)if(gs[i]&&gs[i].connected)return gs[i];return null;}
@@ -11871,7 +11879,7 @@ var PAD=(function(){
     if(!g){if(state.on){state.on=false;release();document.body.classList.remove("pad-on");hintSwap(false);}return;}
     if(!state.on){state.on=true;state.id=g.id;document.body.classList.add("pad-on");hintSwap(true);toast("🎮 Controller connected"+(g.mapping==="standard"?"":" (basic layout)"));}
     lastSeen=now;var ax=g.axes||[],L=dz(ax[0]||0,ax[1]||0),R=dz(ax[2]||0,ax[3]||0);state.lx=L[0];state.ly=L[1];state.rx=R[0];state.ry=R[1];
-    var B=(g.buttons||[]).map(function(b){return typeof b==="object"?(b.pressed||b.value>0.5):b>0.5;});
+    var B=(g.buttons||[]).map(function(b){return typeof b==="object"?(b.pressed||b.value>0.5):b>0.5;});state.l2=!!B[6];state.r2=!!B[7];   /* the triggers, for free dance's hand grab */
     if(g.mapping!=="standard"){for(var q=B.length;q<16;q++)B[q]=false;if(ax.length>=6){B[14]=ax[ax.length-2]<-0.5;B[15]=ax[ax.length-2]>0.5;B[12]=ax[ax.length-1]<-0.5;B[13]=ax[ax.length-1]>0.5;}}   /* a d-pad reported as a hat on the last two axes */
     var menu=!playing();
     /* the sticks */
@@ -13020,8 +13028,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.343"></script>
-<script src="keyquest.js?v=1.82.343"></script>
+<script src="lab.js?v=1.82.344"></script>
+<script src="keyquest.js?v=1.82.344"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>

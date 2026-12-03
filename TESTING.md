@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.344
+Free dance with a controller: L2 / R2 grab the hands.
+- Hold L2: the left stick moves just the left hand, the same as holding the little hand ring. R2 does the same for the right hand with the right stick. The ring lights up and its dot follows the stick.
+- While a trigger is held, that stick doesn't steer the dance or walk you. Let go and the hand goes back to the dance.
+- L2/R2 no longer send Shift in free dance.
+
 ## v1.82.343
 - Hair, three-quarter view turned LEFT: the tuft by the eye is gone there too (it was only fixed for turned right). The ear-side tuft now shows on the correct side. Short, Spiky, Long, Ponytail and the styles sharing that cap.
 - Check: the character maker preview turning round. Both three-quarter front views should match as mirror images (Short hair is now pixel-identical when mirrored).
