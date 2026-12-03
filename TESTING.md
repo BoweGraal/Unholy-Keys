@@ -1688,6 +1688,14 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.337
+New game screen (main menu → New game, or story.html): a mock-up of a real game start.
+- Two characters side by side: YOU and YOUR PARTNER ♥. The partner panel and the middle column say plainly that your best friend becomes your romantic partner during the story, and that you make them whoever you'd like.
+- Each character has: name, pronouns (they/she/he), strength (Handy, Angler, Brawny, Musician, Outdoorsy), a bonus point, and every look option (skin, hair, colours, face, clothes, shoes, hat, extra). The preview turns slowly.
+- Stats: Strength, Carpentry, Fishing, Smithing, Music as pips, with the bonus point in green. TOGETHER shows both characters combined (pink you, blue partner).
+- 1 player: you make both (Tab or L1/R1 switches character). 2 players: each edits their own panel at once. P1 uses WASD + E (Q random), P2 arrows + Enter (Shift random). Controller 1 and 2 use stick or d-pad, ✕ ready, △ random. Pressing ✕ on a second controller switches to 2 players.
+- When both are ready, Start the summer plays the opening with your names and looks. Choices are remembered on this device.
+
 ## v1.82.336
 Push fighter picker (Pick your fighter / Switch fighter).
 - The cards show each class's hero in your team colour holding their weapon, with the hero's name under the class name.
