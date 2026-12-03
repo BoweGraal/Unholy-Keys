@@ -1688,6 +1688,16 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.325 — Chiptune instrument collection
+- Instrument picker → collection **Chiptune** (or search "chip"): 41 new instruments built like the real sound chips (chip.js), plus the old 8-bit five.
+  - **Chip Leads (13):** Pulse 12.5% / 25% / Square 50%, Duty Cycle (steps through the widths), PWM (sweeping width, SID style), Vibrato (fades in on held notes), Slide (slides up into notes), Echo (the old fake-echo trick), Pluck, Staccato Blip, Handheld Lead (Game Boy wave), Octave Lead, Detuned Duo.
+  - **Chip Chords & Arps (8):** Major, Minor, Seventh, Sus, Power, Octave arps (one key = a fast 60 Hz arpeggio chord), Trill, Slow Arp Up.
+  - **Chip Bass & Waves (9):** NES stepped Triangle Bass, Triangle Kick Bass, Pulse Bass, Handheld Bass, SID Saw Bass (filter sweep), FM Bass, Wave Organ, Wave Vox, Wave Saw.
+  - **FM, SID & Noise (7):** SID Filter Lead, FM Brass, FM E-Piano, FM Bell, FM Lead, Pitched Noise (NES long mode), Metallic Noise (NES short mode).
+  - **Chip Drums & FX (2 kits):** Drum kit: C kick · C# rim · D snare · D# clap · E/F/G toms · F# closed hat · G# pedal hat · A# open hat · A crash · B cowbell (any octave). Sound FX: C coin · C# jump · D laser · D# power-up · E 1-up · F hit · F# explosion · G select · G# warp · A falling bomb · A# chime · B rumble.
+- Check: each plays, holds and stops cleanly; arps/vibrato/slides move while you hold; drums and FX play out fully on a tap; levels feel even between instruments.
+- Viewers hear the same chip sound when their stream falls back to local notes.
+
 ## v1.82.324 — Bots stay out of your base
 - Push the amp: bots no longer chase or shoot at a player who's inside their own team's room (your base). Step out and they come for you again. An enemy who walks into your base still gets chased by your bots.
 - **Shared rules changed: redeploy on Render.**
