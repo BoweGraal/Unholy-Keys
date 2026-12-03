@@ -28,19 +28,19 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.327"></script>
-<script src="tune.js?v=1.82.327"></script>
-<script src="gfx.js?v=1.82.327"></script>
-<script src="chip.js?v=1.82.327"></script>
-<script src="assets.js?v=1.82.327"></script>
-<script src="art.js?v=1.82.327"></script>
-<script src="slots-world.js?v=1.82.327"></script>
-<script src="chart2.js?v=1.82.327"></script>
-<script src="qr.js?v=1.82.327"></script>
-<script src="voice.js?v=1.82.327"></script>
-<script src="instruments.js?v=1.82.327"></script>
-<script src="kart.js?v=1.82.327"></script>
-<script src="explain.js?v=1.82.327"></script>
+<script src="px8.js?v=1.82.328"></script>
+<script src="tune.js?v=1.82.328"></script>
+<script src="gfx.js?v=1.82.328"></script>
+<script src="chip.js?v=1.82.328"></script>
+<script src="assets.js?v=1.82.328"></script>
+<script src="art.js?v=1.82.328"></script>
+<script src="slots-world.js?v=1.82.328"></script>
+<script src="chart2.js?v=1.82.328"></script>
+<script src="qr.js?v=1.82.328"></script>
+<script src="voice.js?v=1.82.328"></script>
+<script src="instruments.js?v=1.82.328"></script>
+<script src="kart.js?v=1.82.328"></script>
+<script src="explain.js?v=1.82.328"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -307,6 +307,12 @@ body.gaming-push #moveCtl{display:flex;bottom:calc(var(--chatH) + 14px)}
 #pushBtns #puAtk.armed span{bottom:4px!important;z-index:2;color:var(--armc);text-shadow:2px 2px 0 #000;white-space:nowrap}
 #puJump{right:36px;bottom:234px;width:64px;height:58px;opacity:.85!important}#puJump b{font-size:11px!important}#puJump.dn{background:#4a3d86!important}
 #puS1{right:126px!important}#puS1.hm{background:#7a1f2a!important}#puAtk.hm b{color:#4CC38A}#puAtk.hm em{filter:hue-rotate(-170deg)}#puS2{bottom:126px!important}#puSup{right:126px!important;bottom:84px!important}
+/* phone sideways: both sticks the same size, tucked into the bottom corners, the buttons in a tidy cluster round the fire stick */
+@media (pointer:coarse) and (orientation:landscape){body.gaming-push #pushBtns{transform:none!important}body.gaming-push #moveCtl{left:calc(30px + env(safe-area-inset-left,0px))!important;right:auto!important;bottom:calc(18px + env(safe-area-inset-bottom,0px))!important}body.gaming-push #actBtns{display:none!important}
+  body.gaming-push #moveCtl.dim{opacity:1!important}body.gaming-push #dpad{width:150px!important;height:150px!important}body.gaming-push #dpad .joy-knob{width:62px!important;height:62px!important;margin:-31px 0 0 -31px!important}
+  body.gaming-push #pushBtns{right:calc(30px + env(safe-area-inset-right,0px))!important;bottom:calc(18px + env(safe-area-inset-bottom,0px))!important;width:260px;height:250px}#pushBtns #puAtk{width:150px;height:150px}#puAtk em{width:60px;height:60px;margin:-30px 0 0 -30px}
+  #pushBtns #puS1{right:160px!important;bottom:0;width:68px;height:68px}#pushBtns #puS2{right:41px;bottom:160px!important;width:68px;height:68px}#pushBtns #puSup{right:160px!important;bottom:76px!important;width:68px;height:56px}
+  #pushBtns #puJump{right:160px;bottom:140px;width:68px;height:46px}#pushBtns.stk2 #puS2{width:86px!important;height:86px!important;right:32px}#pushHp{width:min(26vw,200px)!important}}
 body.practice #pushHud{left:calc(50% + 46px);width:min(56vw,420px)}
 @media (orientation:portrait){#pushHp{top:62px!important;bottom:auto!important;left:auto!important;right:10px;transform:none!important;width:42vw!important}#pushHint{top:168px!important;font-size:10px!important}#pushBanner{top:205px!important}}
 #puS1{right:112px;bottom:0;width:76px;height:76px}#puS2{right:22px;bottom:112px;width:76px;height:76px}#puSup{right:112px;bottom:84px;width:76px;height:76px;background:#3a2a10!important}#puSup.ready{background:#F5C518!important;color:#2a1a00}#puSup.ready b{text-shadow:none}
@@ -8208,7 +8214,7 @@ var CTFG=(function(){
    ============================================================ */
 var PUSH_PAD_HINT="\uD83C\uDFAE L stick: move \u00B7 R stick: aim \u00B7 R1: fire \u00B7 R2: alt fire \u00B7 L1 / \u25A1: spell 1 \u00B7 L2 / \u25CB: spell 2 \u00B7 \u25B3: ultimate \u00B7 \u2715: jump";
 var PUSHG=(function(){
-  var wasPad=false;var P=ART.PUSH,C=ART.CTF,on=false,map=null,I=null,st=null,me={x:0,y:0},face=0,f8=0,kb=[0,0],team=0,lastT=0,bots={},anim={},MUZ={},RSP={},rspN=0,fx=[],picked="bass",pickOpen=false,cv=null,g=null,GO_BEAT=8,goCnt=-1,lastV=null,
+  var wasPad=false;var P=ART.PUSH,C=ART.CTF,on=false,map=null,I=null,st=null,me={x:0,y:0},face=0,f8=0,kb=[0,0],team=0,lastT=0,bots={},anim={},MUZ={},HANDS={},RSP={},rspN=0,fx=[],picked="bass",pickOpen=false,cv=null,g=null,GO_BEAT=8,goCnt=-1,lastV=null,
       shakeAt=-1e9,cmb=0,swEnd=0,wallOn=false,wantWall=false,dead=false,deadSeen=0,hudSig="",won=-1,lastTick=0,ptsSent=0,spect=false;
   var COMBO=600,SWDUR=[0,320,240,420];
   function $(id){return document.getElementById(id);}
@@ -8603,14 +8609,14 @@ var PUSHG=(function(){
       var slk=!bard&&!shr&&!xcl&&o.sw&&o.sw.n===3?(now-o.sw.at)/SWDUR[3]:-1,slamB=slk<0||slk>1.5?0:slk<0.6?-Math.sin(slk/0.6*Math.PI/2)*2.5*sc:slk<0.85?-2.5*sc*(1-(slk-0.6)/0.25):slk<1.5?Math.sin((slk-0.85)/0.65*Math.PI)*3*sc:0;   /* the slam: rise up with it, then drop into a crouch as it lands */
       var mvX=mvo?(mvo.dx||0)*sc*(Math.cos(ang)<0?-1:1):0,mvY=slamB+(mvo?(mvo.bob||0)*sc:0)+(!mv&&alive&&!dz&&!(o.mv&&now-o.mv.t0<(P.MOVE_DUR[o.mv.k]||400))?Math.round((Math.sin(now/430+(p.v.seed||0))*0.5+0.5)*1.2)*sc:0);   /* idle: a slight bob when standing still */
       AVHEAD=mvo&&mvo.head?mvo.head:0;var swk=o.sw?(now-o.sw.at)/(SWDUR[o.sw.n]||260):9,armW=swk<0.22?(o.sw&&o.sw.ch?1:swk/0.22):swk<1.15?1:swk<1.6?1-(swk-1.15)/0.45:0;AVARMS=!bard&&!shr&&!xcl&&!dz&&arms&&sw&&!sw.rest&&armW>0?arms.concat([armW]):null;
-      var gearHeld=xcl&&!dz&&!(xcl==="tech"&&st.dsh&&st.dsh[id]&&st.dsh[id].up)&&!(xcl==="pit"&&o.gong&&now-o.gong<420);if(gearHeld){AVARMS=arms.concat([1]);AVGEAR={cls:xcl,a:xa,col:tc,glow:xsw>=0};P.lastGear=null;}   /* the weapon in the hand: arms reach the way it's aimed, the weapon drawn at the hand */   /* eased in at the start of a swing and back out after */   /* the Bassist's hands follow the bass while he swings; at rest they hang and it trails behind */AVADD=mvo&&(mvo.armL||mvo.armR||mvo.legL||mvo.legR||mvo.rot)?{armL:mvo.armL||0,armR:mvo.armR||0,legL:mvo.legL||0,legR:mvo.legR||0,rot:mvo.rot||0}:null;
+      var gearHeld=xcl&&!dz&&!(xcl==="tech"&&st.dsh&&st.dsh[id]&&st.dsh[id].up)&&!(xcl==="pit"&&o.gong&&now-o.gong<420);if(gearHeld){AVARMS=arms.concat([1]);AVGEAR={cls:xcl,a:xa,col:tc,glow:xsw>=0};P.lastGear=null;}if(gearHeld&&xcl==="drum"){var dho=[1,1];st.rocks.forEach(function(rr){if(rr.k==="stick"&&rr.by===id&&rr.hand!==undefined)dho[rr.hand]=0;});AVGEAR.hold=dho;P.lastHands=null;}   /* the Drummer juggles: a hand with its stick in the air is empty */   /* the weapon in the hand: arms reach the way it's aimed, the weapon drawn at the hand */   /* eased in at the start of a swing and back out after */   /* the Bassist's hands follow the bass while he swings; at rest they hang and it trails behind */AVADD=mvo&&(mvo.armL||mvo.armR||mvo.legL||mvo.legR||mvo.rot)?{armL:mvo.armL||0,armR:mvo.armR||0,legL:mvo.legL||0,legR:mvo.legR||0,rot:mvo.rot||0}:null;
       if(LAB&&isMe)LAB.cur={hd:mvo&&mvo.head?mvo.head:0,rot:mvo&&mvo.rot?mvo.rot:0,wx:mvo?(mvo.wx||0):0,wy:mvo?(mvo.wy||0):0,X:X+mvX,Y:Y+mvY,sc:sc,s:V.s,arms:[0.15+(mvo&&mvo.armL||0),-0.15+(mvo&&mvo.armR||0),mvo&&mvo.legL||0,mvo&&mvo.legR||0],ga:xcl?xa:shr?nA:sw?sw.a:ang,flipX:Math.cos(ang)<0?-1:1,mir:[3,6,7].indexOf(f)>=0};   /* the Animation lab's pull boxes read where the body is */
       drawAvatar(mvX+X+Math.cos(o.a||0)*slam*V.s*0.4,mvY+Y-11*sc-(dz?Math.abs(Math.sin(now/110))*sc*3:0)+(sliding?4*sc:0)-(bnc||0),tc,isMe?"":p.v.name,sc,false,false,dz?null:mv,0,p.v.seed||0,isMe,arms,9999,lk,null);
       var gearAt=AVGEAR&&P.lastGear;AVSWORD=null;AVSHIELD=false;AVCAB=false;AVHEAD=0;AVADD=null;AVARMS=null;AVGEAR=null;
       if(cabBack&&cbk)P.drawCabBack(g,X,Y-V.s*0.72,V.s,true);
       if(bard&&!hback&&!dz)P.drawHarp(g,hx0,hy0,V.s,hmir,hglow);
       if(shr&&!gback&&!dz)P.drawGuitar(g,gx0,gy0+(sliding?4*sc:0),V.s,nA,tc,o.pl&&now-o.pl<90);
-      var mz=xcl?P.gearTip(xcl,gearAt?gearAt.x:xgx,gearAt?gearAt.y:xgy,V.s,xa):bard?[hx0+Math.cos(ang)*V.s*0.2,hy0]:shr?[gx0+Math.cos(nA)*V.s*0.75,gy0+Math.sin(nA)*V.s*0.75]:[X+Math.cos(ang)*V.s*0.4,Y-V.s*0.95+Math.sin(ang)*V.s*0.2];MUZ[id]={dx:(mz[0]-X)/V.s,dy:(mz[1]-Y)/V.s,x:p.x,y:p.y};   /* the point shots leave from */
+      var mz=xcl?P.gearTip(xcl,gearAt?gearAt.x:xgx,gearAt?gearAt.y:xgy,V.s,xa):bard?[hx0+Math.cos(ang)*V.s*0.2,hy0]:shr?[gx0+Math.cos(nA)*V.s*0.75,gy0+Math.sin(nA)*V.s*0.75]:[X+Math.cos(ang)*V.s*0.4,Y-V.s*0.95+Math.sin(ang)*V.s*0.2];MUZ[id]={dx:(mz[0]-X)/V.s,dy:(mz[1]-Y)/V.s,x:p.x,y:p.y};if(gearAt&&xcl==="drum"&&P.lastHands)HANDS[id]={x:p.x,y:p.y,h:P.lastHands.map(function(h){return[(h[0]-X)/V.s,(h[1]-Y)/V.s];})};else delete HANDS[id];   /* the point shots leave from */
 
       if(gsw>=0)P.drawMallet(g,X,Y,V.s,o.ga!==undefined?o.ga:ang,gsw,tc);
       if(st.fb&&st.fb[id]&&st.fb[id].until>dn&&alive){g.fillStyle="#ff8a3a";for(var fbk=0;fbk<3;fbk++){var fbt=(now/500+fbk/3)%1;g.globalAlpha=1-fbt;g.fillRect(Math.round(X+Math.sin(fbk*2.1+now/300)*V.s*0.3)-2,Math.round(Y-V.s*(0.9+fbt*0.6)),4,4);}g.globalAlpha=1;}   /* FEEDBACK crackling off them */
@@ -8635,8 +8641,8 @@ var PUSHG=(function(){
     window.__pushMe=[V.X(me.x),V.Y(me.y)];   /* tests: where you are on screen */
     if(++rspN%90===0){var live={};st.rocks.forEach(function(r){live[r.i]=1;});for(var rk in RSP)if(!live[rk])delete RSP[rk];}
     st.rocks.forEach(function(r){var X=V.X(r.x),Y=V.Y(r.y),sp0=RSP[r.i];
-      if(!sp0){var mo=r.by&&MUZ[r.by];sp0=RSP[r.i]={x:r.x,y:r.y,ox:mo?(V.X(mo.x)+mo.dx*V.s-X)/V.s:0,oy:mo?(V.Y(mo.y)+mo.dy*V.s-(Y-V.s*0.5))/V.s:0};}   /* how far the muzzle is from where the shot really is */
-      var fd=Math.max(0,1-Math.hypot(r.x-sp0.x,r.y-sp0.y)/1.8);fd=fd*fd*(3-2*fd);X+=sp0.ox*V.s*fd;Y+=sp0.oy*V.s*fd;   /* drawn from the muzzle, easing onto its real path */if(r.k==="stick")P.drawStick(g,X,Y-V.s*0.5,V.s,now);else if(r.k==="disc")P.drawDisc(g,X,Y-V.s*0.5,V.s,now,r.crit);else if(r.k==="kbolt")P.drawKbolt(g,X,Y-V.s*0.5,V.s,r.vx,r.vy,r.big,r.crit);else if(r.k==="amp")P.drawAmpShot(g,X,Y-V.s*0.5,V.s,r.vx,r.vy,r.crit);
+      if(!sp0){var mo=r.by&&MUZ[r.by],hh0=r.k==="stick"&&r.hand!==undefined&&r.by&&HANDS[r.by];if(hh0)mo={x:hh0.x,y:hh0.y,dx:hh0.h[r.hand][0],dy:hh0.h[r.hand][1]};sp0=RSP[r.i]={x:r.x,y:r.y,ox:mo?(V.X(mo.x)+mo.dx*V.s-X)/V.s:0,oy:mo?(V.Y(mo.y)+mo.dy*V.s-(Y-V.s*0.5))/V.s:0};}   /* how far the muzzle is from where the shot really is */
+      var fd=Math.max(0,1-Math.hypot(r.x-sp0.x,r.y-sp0.y)/1.8);fd=fd*fd*(3-2*fd);X+=sp0.ox*V.s*fd;Y+=sp0.oy*V.s*fd;if(r.k==="stick"&&r.back&&r.hand!==undefined&&r.by&&HANDS[r.by]){var Hh=HANDS[r.by],hdd=Math.hypot(r.x-Hh.x,r.y-Hh.y),hk=Math.max(0,1-hdd/2.2);hk=hk*hk*(3-2*hk);X+=(V.X(Hh.x)+Hh.h[r.hand][0]*V.s-X)*hk;Y+=(V.Y(Hh.y)+Hh.h[r.hand][1]*V.s+V.s*0.5-Y)*hk;}   /* a stick coming home flies into the hand it left */   /* drawn from the muzzle, easing onto its real path */if(r.k==="stick")P.drawStick(g,X,Y-V.s*0.5,V.s,now);else if(r.k==="disc")P.drawDisc(g,X,Y-V.s*0.5,V.s,now,r.crit);else if(r.k==="kbolt")P.drawKbolt(g,X,Y-V.s*0.5,V.s,r.vx,r.vy,r.big,r.crit);else if(r.k==="amp")P.drawAmpShot(g,X,Y-V.s*0.5,V.s,r.vx,r.vy,r.crit);
       else if(r.k==="hook"){var ho=r.by===myId?me:r.by&&viewers[r.by]?{x:viewers[r.by].x*I.w,y:viewers[r.by].y*I.h}:st.pos[r.by]?{x:st.pos[r.by][0],y:st.pos[r.by][1]}:null;var hm=MUZ[r.by];P.drawHook(g,X,Y-V.s*0.5,V.s,ho?V.X(ho.x)+(hm?hm.dx*V.s:0):undefined,ho?V.Y(ho.y)+(hm?hm.dy*V.s:-V.s*0.6):undefined,Math.atan2(r.vy,r.vx));}
       else if(r.k==="mic"){var mo=r.by===myId?me:r.by&&viewers[r.by]?{x:viewers[r.by].x*I.w,y:viewers[r.by].y*I.h}:null;var mm2=MUZ[r.by];P.drawMic(g,X,Y-V.s*0.5,V.s,mo?V.X(mo.x)+(mm2?mm2.dx*V.s:0):undefined,mo?V.Y(mo.y)+(mm2?mm2.dy*V.s:-V.s*0.6):undefined);}
       else if(r.k==="note"||r.k==="heal")P.drawNote(g,X,Y,V.s,r.k,now,r.crit);else if(r.k==="bolt")P.drawBolt(g,X,Y,V.s,r.vx,r.vy,r.crit,r.pierce,now);else P.drawRock(g,X,Y,V.s,(r.x+r.y)*2);
@@ -11600,7 +11606,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.327",SERVER_VERSION="";
+var PAGE_VERSION="1.82.328",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -12967,7 +12973,8 @@ function renderLoop(){
   drawFxFront(bp,feat,perfPx,perfPy);
   GAME.drawHandles(ctx);
   /* standing behind the buttons: fade them so you can see yourself */
-  if(myId&&viewers[myId]){var mv=viewers[myId],mx=mv.x*W,my=mv.y*H;["reactBar","moveCtl"].forEach(function(id){var el=document.getElementById(id);if(!el||!el.offsetWidth)return;var r=el.getBoundingClientRect(),hit=mx>r.left-14&&mx<r.right+14&&my>r.top-6&&my-46<r.bottom;el.classList.toggle("dim",hit);});}
+  var inGame=/\bgaming-/.test(document.body.className);   /* a game is on: its stick never fades (your hangout spot behind it doesn't count) */
+  if(myId&&viewers[myId]){var mv=viewers[myId],mx=mv.x*W,my=mv.y*H;["reactBar","moveCtl"].forEach(function(id){var el=document.getElementById(id);if(!el||!el.offsetWidth)return;if(inGame){el.classList.remove("dim");return;}var r=el.getBoundingClientRect(),hit=mx>r.left-14&&mx<r.right+14&&my>r.top-6&&my-46<r.bottom;el.classList.toggle("dim",hit);});}
 
   if(vzOn)ctx.restore();
   NOTESNOW.draw(ctx);   /* the performer's notes, falling as snow on the rink and the slopes */
@@ -12984,8 +12991,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.327"></script>
-<script src="keyquest.js?v=1.82.327"></script>
+<script src="lab.js?v=1.82.328"></script>
+<script src="keyquest.js?v=1.82.328"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>

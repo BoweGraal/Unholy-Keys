@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.328
+Drummer juggles; phone landscape controls fixed. Server rules changed: redeploy Render.
+- Drummer: one stick in each hand. Throws alternate right, left, right… and each stick comes back to the hand that threw it. Hold fire standing still: both sticks stay in the air in a steady loop, and you see a hand go empty while its stick is out and the stick fly back into it. Backing away fast can cost a beat. If both sticks are out, fire waits.
+- Phone sideways (Push): the move stick no longer fades out (a jam room rule was dimming it when your hangout spot was behind it; now it never dims during a game). The move and fire sticks are the same size (150px) in the bottom corners; skill buttons are smaller and grouped beside the fire stick; the health bar is narrower so nothing overlaps.
+
 ## v1.82.327
 Story preview: the cutscene player and a first draft of the opening.
 - Main menu: new Story preview button (or open story.html). Name yourself and your friend, reroll the friend's look, then Play the opening.
