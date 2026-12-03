@@ -1688,6 +1688,15 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.326
+Art slots: real art can replace the drawn placeholders one file at a time.
+- Open assets.html: every slot is listed with its size, frame count, notes and a placeholder preview. 35 slots so far: the 10 Push held-gear sprites plus 25 story placeholders (tiles, props, items, cabin ruined/fixed, three portraits, two cutscene backdrops).
+- Drag a PNG onto a card: it shows in place (this page only). A wrong size gives a warning.
+- Template downloads the placeholder at 1x to draw over. Download checklist gives a markdown table.
+- Team colour preview: magenta parts show in four team colours.
+- To ship art: put Assets/slots/<id>.png in, run node tools/slots_manifest.js, commit. Held gear PNGs show in Push straight away (magenta follows the team colour). Story slots aren't used in a game yet.
+- No PNGs yet, so the game looks the same as before.
+
 ## v1.82.325 — Chiptune instrument collection
 - Instrument picker → collection **Chiptune** (or search "chip"): 41 new instruments built like the real sound chips (chip.js), plus the old 8-bit five.
   - **Chip Leads (13):** Pulse 12.5% / 25% / Square 50%, Duty Cycle (steps through the widths), PWM (sweeping width, SID style), Vibrato (fades in on held notes), Slide (slides up into notes), Echo (the old fake-echo trick), Pluck, Staccato Blip, Handheld Lead (Game Boy wave), Octave Lead, Detuned Duo.
