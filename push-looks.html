@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unholy Keys · Push character looks</title>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Tiny5&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0814;--card:#17122a;--line:#2a2244;--ink:#e8e4ff;--dim:#8a84a8;--hot:#FF3DA8;--ok:#4CC38A}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.35 Tiny5,monospace;padding-bottom:90px}
+header{padding:14px 16px 4px}h1{font:20px Silkscreen,monospace;margin:0;color:var(--hot)}header p{margin:6px 0 0;color:var(--dim)}
+h2{font:16px Silkscreen,monospace;margin:22px 16px 8px;display:flex;gap:10px;align-items:baseline}h2 small{font:13px Tiny5,monospace;color:var(--dim)}
+.row{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:10px;padding:0 16px;overflow-x:auto}
+.card{background:var(--card);border:2px solid var(--line);border-radius:8px;padding:8px;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-width:150px}
+.card.pick{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok) inset}
+.card canvas{image-rendering:pixelated;width:100%;height:auto;background:radial-gradient(ellipse at 50% 85%,#2a2244 0 30%,transparent 60%)}
+.card b{font:12px Silkscreen,monospace}.card .bt{color:var(--hot);font-size:13px}.card .ds{color:var(--dim);font-size:13px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#0b0814f2;border-top:1px solid var(--line);padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar span{flex:1;min-width:200px;color:var(--dim);font-size:13px}.bar span b{color:var(--ink)}
+button{font:13px Silkscreen,monospace;background:#4a1240;color:#fff;border:1px solid var(--hot);border-radius:6px;padding:8px 12px;cursor:pointer}
+.tm{display:flex;gap:6px;padding:8px 16px 0}.tm button{background:var(--card);border-color:var(--line)}.tm button.on{border-color:var(--hot)}
+</style>
+</head>
+<body>
+<header><h1>Push it · character looks</h1><p>Each class gets one fixed look. Tap your favourite of the four for each one, then Copy picks and paste it to Claude. Body types are a mock-up (the body stretched below the neck) until they're built properly.</p></header>
+<div class="tm">Team colour: <button data-t="#E8505B" class="on">Red</button><button data-t="#4A9BE8">Blue</button></div>
+<div id="out"></div>
+<div class="bar"><span id="sum"></span><button id="copy">Copy picks</button></div>
+<script src="px8.js?v=1.82.330"></script>
+<script src="assets.js?v=1.82.330"></script>
+<script src="art.js?v=1.82.330"></script>
+<script>
+(function(){
+  /* option numbers: hair 0 Bald 1 Short 2 Spiky 3 Long 4 Mohawk 5 Afro 6 Ponytail 7 Beanie 8 Bob 10 Bun 11 Pigtails 12 Braid 13 Curly 14 Side swoop 15 Long waves 16 Pixie 17 Buzz 18 Bowl 19 Quiff 20 Messy 21 Shoulder 22 High ponytail 23 Flame spikes 24 Widow's peak 25 Long locks 26 Bob&band 28 Fluffy mop 29 Wild crop 30 Swept mop 31 Crew cut
+     top 0 Tee 1 Tank 2 Hoodie 3 Jacket 4 Striped 5 Suit 6 Waistcoat 7 Hi-vis 8 Jersey 11 Leather 12 Tux 13 Polo 14 Doublet 15 Robe 16 Turtleneck 17 Flannel 18 Band tee 19 Uniform 20 Crop 21 Open coat
+     bottom 0 Jeans 1 Shorts 2 Skirt 3 Track 4 Overalls 5 Long dress 6 Hose 7 Cargo 8 Kilt 9 Bell-bottoms 10 Ripped 11 Shorts&leggings 12 Mini skirt
+     extra 1 Shades 2 Headphones 3 Cap 4 Bandana 5 Mask · shoes 0 Sneakers 1 White 2 Red 3 Boots 4 High-tops 5 Dress 6 Sandals 7 Pointy 8 Rain 9 Platforms
+     hat 1 Hard hat 4 Police cap 5 Top hat 6 Cowboy 7 Wizard 8 Crown 9 Beret 10 Feathered 11 Hood 13 Goggles · face 1 Moustache 2 Beard 3 Goatee 4 Glasses 5 Round glasses 6 Eye patch 7 Freckles 8 Blush 9 Stubble */
+  var BODY={std:{n:"Standard",w:1,h:1},broad:{n:"Broad",w:1.28,h:1.04},heavy:{n:"Heavy",w:1.4,h:0.96},slim:{n:"Slim and tall",w:0.86,h:1.12},small:{n:"Small",w:0.94,h:0.84}};
+  function near(list,hex){var n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,bi=0,bd=1e9;list.forEach(function(c,i){var m=parseInt(c.slice(1),16),d=Math.pow((m>>16)-r,2)+Math.pow((m>>8&255)-g,2)+Math.pow((m&255)-b,2);if(d<bd){bd=d;bi=i;}});return bi;}
+  function L(skin,hair,hc,tc,bc,o){o=o||{};var top=o.t||0,bot=o.b||0;var CL=ART.looks.CLOTH,HC=ART.looks.HAIRCOL;return{skin:skin,hair:hair,hairCol:near(HC,hc),hairHex:hc,top:top,topCol:near(CL,tc),topHex:tc,bottom:bot,botCol:near(CL,bc),botHex:bc,extra:o.x||0,shoes:o.sh||0,hat:o.hat||0,face:o.f||0,held:0};}
+  var C=[
+   ["bass","Bassist","Tank · bass hammer",[
+     ["A","broad","Biker roadhouse: bald, big beard, black leather",L(2,0,"#1E1A24","#26222F","#5A5670",{t:11,b:7,x:1,sh:3,f:2})],
+     ["B","heavy","Punk bruiser: red mohawk, band tee, ripped jeans",L(1,4,"#E8505B","#26222F","#2D4E9B",{t:18,b:10,sh:4,f:9})],
+     ["C","std","Lumberjack: long locks, flannel, work boots",L(3,25,"#5A3A22","#B83A3A","#2D4E9B",{t:17,b:0,sh:3,f:2})],
+     ["D","broad","Powerlifter: high ponytail, tank top, overalls",L(4,22,"#1E1A24","#EDEDF5","#2F5A8F",{t:1,b:4,sh:3})]]],
+   ["bard","Bard","Support · harp",[
+     ["A","slim","Wandering minstrel: long golden waves, green robe",L(0,15,"#E0B850","#2F8F6A","#2F8F6A",{t:15,b:5,sh:6})],
+     ["B","std","Court bard: curls, doublet, feathered cap",L(1,13,"#9A6034","#9B3A6A","#3a2a4a",{t:14,b:6,sh:7,hat:10})],
+     ["C","small","Folk busker: braid, open coat, freckles",L(0,12,"#E8505B","#9A7040","#5A3A22",{t:21,b:2,sh:3,f:7})],
+     ["D","heavy","Old druid: beard, beret, robe and kilt",L(2,1,"#D8D8E0","#4A6A3A","#3a5a2a",{t:15,b:8,sh:6,hat:9,f:2})]]],
+   ["shred","Shredder","Damage · guitar beam",[
+     ["A","slim","Glam metal: long black hair, leather, shades",L(0,3,"#1E1A24","#26222F","#26222F",{t:11,b:10,sh:3,x:1})],
+     ["B","std","Hair-metal star: flame spikes, crop top, platforms",L(1,23,"#F5D03C","#D354A0","#26222F",{t:20,b:9,sh:9})],
+     ["C","broad","Thrash: mohawk, band tee, bandana",L(3,4,"#4CC38A","#26222F","#5A5670",{t:18,b:7,sh:4,x:4})],
+     ["D","small","Bedroom shredder: messy hair, striped tee, headphones",L(0,20,"#5A3A22","#E8505B","#26222F",{t:4,b:11,sh:1,x:2})]]],
+   ["drum","Drummer","Damage · juggled sticks",[
+     ["A","std","Sweat and tank top: shorts, cap, high-tops",L(2,1,"#1E1A24","#EDEDF5","#26222F",{t:1,b:1,sh:4,x:3})],
+     ["B","broad","Hardcore: buzz cut, band tee, beard",L(4,17,"#1E1A24","#26222F","#5A5670",{t:18,b:3,sh:4,f:2})],
+     ["C","heavy","Funk pocket: big afro, hoodie, cargo pants",L(4,5,"#1E1A24","#F0A040","#5A5670",{t:2,b:7,sh:0})],
+     ["D","small","Speed demon: pigtails, jersey, mini skirt",L(1,11,"#F28AC0","#4A9BE8","#26222F",{t:8,b:12,sh:4})]]],
+   ["blade","Blade dancer","Damage · dancer with blades",[
+     ["A","slim","Street ninja: high ponytail, crop top, mask",L(1,22,"#1E1A24","#26222F","#26222F",{t:20,b:3,sh:0,x:5})],
+     ["B","slim","Ballet assassin: side swoop, open coat, hose",L(0,14,"#D8D8E0","#EDEDF5","#26222F",{t:21,b:6,sh:7})],
+     ["C","std","Tango: bun, turtleneck, skirt, sandals",L(3,10,"#1E1A24","#B83A3A","#26222F",{t:16,b:2,sh:7})],
+     ["D","broad","Flamenco duelist: widow's peak, waistcoat, moustache",L(2,24,"#1E1A24","#26222F","#26222F",{t:6,b:9,sh:5,f:1})]]],
+   ["dj","DJ","Control · bouncing records",[
+     ["A","std","Club resident: hoodie, headphones, white kicks",L(2,1,"#1E1A24","#26222F","#26222F",{t:2,b:3,sh:1,x:2})],
+     ["B","heavy","Hip-hop legend: afro, track jacket, shades",L(5,5,"#1E1A24","#F5D03C","#26222F",{t:3,b:0,sh:4,x:1})],
+     ["C","slim","Rave queen: bob and headband, crop top, platforms",L(0,26,"#3FC8B8","#D354A0","#9B7FE0",{t:20,b:12,sh:9,x:2})],
+     ["D","broad","Block-party: crew cut, polo, cargo, cap",L(3,31,"#1E1A24","#4CC38A","#5A5670",{t:13,b:7,sh:0,x:3})]]],
+   ["key","Keytar","Sniper · charged shots",[
+     ["A","slim","New wave: quiff, sharp suit, shades",L(0,19,"#E0B850","#EDEDF5","#26222F",{t:5,b:0,sh:7,x:1})],
+     ["B","small","Synth nerd: bowl cut, striped tee, round glasses",L(1,18,"#5A3A22","#4A9BE8","#2D4E9B",{t:4,b:1,sh:1,f:5})],
+     ["C","std","Retro future: pixie, silver jacket, goggles",L(0,16,"#9B7FE0","#C9CED8","#26222F",{t:3,b:9,sh:9,hat:13})],
+     ["D","heavy","Prog wizard: swept mop, turtleneck, glasses",L(2,30,"#9A6034","#26222F","#2D4E9B",{t:16,b:0,sh:3,f:4})]]],
+   ["sing","Singer","Frontman · mic lasso",[
+     ["A","std","Pop diva: long waves, open coat, mini skirt",L(1,15,"#F28AC0","#F5D03C","#26222F",{t:21,b:12,sh:9})],
+     ["B","slim","Crooner: side swoop, tuxedo",L(2,14,"#1E1A24","#26222F","#26222F",{t:12,b:0,sh:5})],
+     ["C","broad","Rock frontman: shoulder-length hair, leather, shades",L(0,21,"#E0B850","#26222F","#2D4E9B",{t:11,b:10,sh:3,x:1})],
+     ["D","heavy","Soul belter: crown, robe, big presence",L(4,13,"#1E1A24","#9B3A6A","#9B3A6A",{t:15,b:5,sh:5,hat:8})]]],
+   ["road","Roadie","Builder · turrets and traps",[
+     ["A","broad","Stage crew chief: hard hat, hi-vis, cargo",L(2,17,"#1E1A24","#F5D03C","#5A5670",{t:7,b:7,sh:3,hat:1})],
+     ["B","heavy","Old-school roadie: beanie, band tee, beard",L(1,7,"#5A3A22","#26222F","#2D4E9B",{t:18,b:0,sh:3,f:2})],
+     ["C","small","Tech runner: ponytail, overalls, cap",L(3,6,"#E8505B","#EDEDF5","#2F5A8F",{t:0,b:4,sh:0,x:3})],
+     ["D","slim","Rigger: flannel, stubble, work boots",L(0,20,"#9A6034","#2F8F6A","#5A5670",{t:17,b:7,sh:3,f:9})]]],
+   ["pit","Pit boss","Tank · amp blast, hook, gong",[
+     ["A","heavy","Mosh pit king: mohawk, leather, kilt, mask",L(2,4,"#E8505B","#26222F","#5A3A22",{t:11,b:8,sh:3,x:5})],
+     ["B","broad","Bouncer: bald, tank top, beard",L(4,0,"#1E1A24","#26222F","#5A5670",{t:1,b:7,sh:3,f:2})],
+     ["C","broad","Warrior queen: braid, waistcoat, eye patch",L(1,12,"#D8D8E0","#5A3A22","#26222F",{t:6,b:10,sh:3,f:6})],
+     ["D","std","Street brawler: wild crop, hoodie, bandana",L(3,29,"#1E1A24","#B83A3A","#26222F",{t:2,b:3,sh:4,x:4})]]],
+   ["tech","Drum tech","Tank · drum shield",[
+     ["A","broad","Crew uniform: crew cut, cargo, headphones",L(2,31,"#1E1A24","#2D4E9B","#5A5670",{t:19,b:7,sh:3,x:2})],
+     ["B","heavy","Gearhead: beanie, overalls, beard",L(1,7,"#B83A3A","#5A5670","#2F5A8F",{t:0,b:4,sh:3,f:2})],
+     ["C","std","Fixer: bun, jacket, goggles",L(3,10,"#5A3A22","#F0A040","#26222F",{t:3,b:3,sh:3,hat:13})],
+     ["D","small","Apprentice: buzz cut, polo, cap",L(0,17,"#5A3A22","#4CC38A","#26222F",{t:13,b:1,sh:0,x:3})]]],
+   ["cond","Conductor","Support · heal beam",[
+     ["A","slim","Maestro: tuxedo, widow's peak, moustache",L(0,24,"#D8D8E0","#26222F","#26222F",{t:12,b:6,sh:5,f:1})],
+     ["B","small","Prodigy: bob, waistcoat, round glasses",L(1,8,"#1E1A24","#9B3A6A","#26222F",{t:6,b:2,sh:7,f:5})],
+     ["C","heavy","Grand old master: top hat, suit, beard",L(2,0,"#D8D8E0","#26222F","#26222F",{t:5,b:0,sh:5,hat:5,f:2})],
+     ["D","std","Rebel composer: long locks, open coat, boots",L(4,25,"#1E1A24","#9B7FE0","#26222F",{t:21,b:9,sh:3})]]]];
+  var TEAM="#E8505B",picks={};try{picks=JSON.parse(localStorage.getItem("uk_push_looks")||"{}");}catch(e){}
+  /* draw at art scale, then stretch the body below the neck for the body type; the head stays its own size */
+  function render(look,body,cls,dir){var W=64,H=64,cx=32,cy=44,a=document.createElement("canvas");a.width=W;a.height=H;var g=a.getContext("2d");
+    var arm=dir===1?-1.25:0,st={dir:dir};if(dir===1){st.prop="gear";st.gear={cls:cls,a:-0.15,col:TEAM,hold:[1,1]};st.armL=arm;st.armR=arm;}
+    ART.drawChar(g,cx,cy,1,look,st);
+    var B=BODY[body],neck=cy-9,out=document.createElement("canvas"),OW=46,OH=46;out.width=OW;out.height=OH;var o=out.getContext("2d");o.imageSmoothingEnabled=false;
+    var nbw=Math.round(W*B.w),foot=OH-3,floorY=cy+14,bTop=foot-Math.round((floorY-neck)*B.h);
+    o.drawImage(a,0,neck,W,floorY-neck,Math.round(OW/2-nbw/2),bTop,nbw,Math.round((floorY-neck)*B.h));
+    o.drawImage(a,0,0,W,neck,OW/2-W/2,bTop-neck,W,neck);
+    return out;}
+  function sheet(look,body,cls){var c=document.createElement("canvas"),f=render(look,body,cls,0),s=render(look,body,cls,1);c.width=f.width*2+2;c.height=f.height;var g=c.getContext("2d");g.drawImage(f,-2,0);g.drawImage(s,f.width-4,0);return c;}
+  function draw(){var out=document.getElementById("out");out.innerHTML="";
+    C.forEach(function(cl){var h=document.createElement("h2");h.innerHTML=cl[1]+" <small>"+cl[2]+"</small>";out.appendChild(h);var row=document.createElement("div");row.className="row";out.appendChild(row);
+      cl[3].forEach(function(v){var card=document.createElement("div");card.className="card"+(picks[cl[0]]===v[0]?" pick":"");var cv=sheet(v[3],v[1],cl[0]);
+        card.appendChild(cv);card.insertAdjacentHTML("beforeend","<b>"+v[0]+"</b><div class='bt'>"+BODY[v[1]].n+"</div><div class='ds'>"+v[2]+"</div>");
+        card.onclick=function(){picks[cl[0]]=picks[cl[0]]===v[0]?undefined:v[0];try{localStorage.setItem("uk_push_looks",JSON.stringify(picks));}catch(e){}draw();};row.appendChild(card);});});
+    var n=C.filter(function(c){return picks[c[0]];}).length;document.getElementById("sum").innerHTML="<b>"+n+" of "+C.length+"</b> picked · "+C.map(function(c){return c[1]+" "+(picks[c[0]]||"–");}).join(" · ");}
+  document.getElementById("copy").onclick=function(){var t="Push looks: "+C.map(function(c){return c[1]+" "+(picks[c[0]]||"none");}).join(", ");try{navigator.clipboard.writeText(t);this.textContent="Copied";var b=this;setTimeout(function(){b.textContent="Copy picks";},1500);}catch(e){prompt("Copy this:",t);}};
+  document.querySelectorAll(".tm button").forEach(function(b){b.onclick=function(){TEAM=b.dataset.t;document.querySelectorAll(".tm button").forEach(function(x){x.classList.toggle("on",x===b);});draw();};});
+  draw();
+})();
+</script>
+</body>
+</html>
