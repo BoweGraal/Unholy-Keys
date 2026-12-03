@@ -28,19 +28,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.331"></script>
-<script src="tune.js?v=1.82.331"></script>
-<script src="gfx.js?v=1.82.331"></script>
-<script src="chip.js?v=1.82.331"></script>
-<script src="assets.js?v=1.82.331"></script>
-<script src="art.js?v=1.82.331"></script>
-<script src="slots-world.js?v=1.82.331"></script>
-<script src="chart2.js?v=1.82.331"></script>
-<script src="qr.js?v=1.82.331"></script>
-<script src="voice.js?v=1.82.331"></script>
-<script src="instruments.js?v=1.82.331"></script>
-<script src="kart.js?v=1.82.331"></script>
-<script src="explain.js?v=1.82.331"></script>
+<script src="px8.js?v=1.82.332"></script>
+<script src="tune.js?v=1.82.332"></script>
+<script src="gfx.js?v=1.82.332"></script>
+<script src="chip.js?v=1.82.332"></script>
+<script src="assets.js?v=1.82.332"></script>
+<script src="art.js?v=1.82.332"></script>
+<script src="hero.js?v=1.82.332"></script>
+<script src="slots-world.js?v=1.82.332"></script>
+<script src="chart2.js?v=1.82.332"></script>
+<script src="qr.js?v=1.82.332"></script>
+<script src="voice.js?v=1.82.332"></script>
+<script src="instruments.js?v=1.82.332"></script>
+<script src="kart.js?v=1.82.332"></script>
+<script src="explain.js?v=1.82.332"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8538,7 +8539,7 @@ var PUSHG=(function(){
   var hpLag={};
   function hpCol(fr){return fr>0.6?"#4CE07A":fr>0.3?"#F5C518":"#FF4A4A";}
   function drawHpBar(g,br,V,now,ally){var fr=Math.max(0,Math.min(1,br.hp/br.mx)),lag=hpLag[br.id];if(lag===undefined||lag<fr)lag=fr;else lag=Math.max(fr,lag-0.012);hpLag[br.id]=lag;
-    var hw=Math.round(V.s*1.1),hh=Math.max(4,Math.round(V.s/7)),hx=Math.round(br.X-hw/2),hy=Math.round(br.Y-V.s*2.05),fw=Math.max(1,Math.round(hh/4)),healer=ally&&!br.isMe&&(P.ROLE[st.cls[myId]]==="heal");
+    var hw=Math.round(V.s*1.1),hh=Math.max(4,Math.round(V.s/7)),hx=Math.round(br.X-hw/2),hy=br.ht!=null?Math.round(br.Y+(br.ht-11-3)*Math.max(1,Math.round(V.s/16))-hh):Math.round(br.Y-V.s*2.05),   /* a hero: just above the top of its head (hats and hair included) */fw=Math.max(1,Math.round(hh/4)),healer=ally&&!br.isMe&&(P.ROLE[st.cls[myId]]==="heal");
     var low=fr<0.35,flash=low&&Math.floor(now/180)%2,tcol=br.t===undefined?"#aaa":P.TEAM[br.t];
     g.globalAlpha=0.9;g.fillStyle=flash?"#ffffff":"#000";g.fillRect(hx-fw,hy-fw,hw+fw*2,hh+fw*2);   /* a thin dark frame; it blinks white when they're low */
     g.fillStyle="#1a1426";g.fillRect(hx,hy,hw,hh);
@@ -8612,7 +8613,7 @@ var PUSHG=(function(){
       AVHEAD=mvo&&mvo.head?mvo.head:0;var swk=o.sw?(now-o.sw.at)/(SWDUR[o.sw.n]||260):9,armW=swk<0.22?(o.sw&&o.sw.ch?1:swk/0.22):swk<1.15?1:swk<1.6?1-(swk-1.15)/0.45:0;AVARMS=!bard&&!shr&&!xcl&&!dz&&arms&&sw&&!sw.rest&&armW>0?arms.concat([armW]):null;
       var gearHeld=xcl&&!dz&&!(xcl==="tech"&&st.dsh&&st.dsh[id]&&st.dsh[id].up)&&!(xcl==="pit"&&o.gong&&now-o.gong<420);if(gearHeld){AVARMS=arms.concat([1]);AVGEAR={cls:xcl,a:xa,col:tc,glow:xsw>=0};P.lastGear=null;}if(gearHeld&&xcl==="drum"){var dho=[1,1];st.rocks.forEach(function(rr){if(rr.k==="stick"&&rr.by===id&&rr.hand!==undefined)dho[rr.hand]=0;});AVGEAR.hold=dho;P.lastHands=null;}   /* the Drummer juggles: a hand with its stick in the air is empty */   /* the weapon in the hand: arms reach the way it's aimed, the weapon drawn at the hand */   /* eased in at the start of a swing and back out after */   /* the Bassist's hands follow the bass while he swings; at rest they hang and it trails behind */AVADD=mvo&&(mvo.armL||mvo.armR||mvo.legL||mvo.legR||mvo.rot)?{armL:mvo.armL||0,armR:mvo.armR||0,legL:mvo.legL||0,legR:mvo.legR||0,rot:mvo.rot||0}:null;
       if(LAB&&isMe)LAB.cur={hd:mvo&&mvo.head?mvo.head:0,rot:mvo&&mvo.rot?mvo.rot:0,wx:mvo?(mvo.wx||0):0,wy:mvo?(mvo.wy||0):0,X:X+mvX,Y:Y+mvY,sc:sc,s:V.s,arms:[0.15+(mvo&&mvo.armL||0),-0.15+(mvo&&mvo.armR||0),mvo&&mvo.legL||0,mvo&&mvo.legR||0],ga:xcl?xa:shr?nA:sw?sw.a:ang,flipX:Math.cos(ang)<0?-1:1,mir:[3,6,7].indexOf(f)>=0};   /* the Animation lab's pull boxes read where the body is */
-      drawAvatar(mvX+X+Math.cos(o.a||0)*slam*V.s*0.4,mvY+Y-11*sc-(dz?Math.abs(Math.sin(now/110))*sc*3:0)+(sliding?4*sc:0)-(bnc||0),tc,isMe?"":p.v.name,sc,false,false,dz?null:mv,0,p.v.seed||0,isMe,arms,9999,lk,null);
+      drawAvatar(mvX+X+Math.cos(o.a||0)*slam*V.s*0.4,mvY+Y-11*sc-(dz?Math.abs(Math.sin(now/110))*sc*3:0)+(sliding?4*sc:0)-(bnc||0),tc,isMe?"":p.v.name,sc,false,false,dz?null:mv,0,p.v.seed||0,isMe,arms,9999,window.UKHERO&&UKHERO.CAST[st.cls[id]]?{hero:st.cls[id],team:tc}:lk,null);   /* in Push everyone plays their class's hero */
       var gearAt=AVGEAR&&P.lastGear;AVSWORD=null;AVSHIELD=false;AVCAB=false;AVHEAD=0;AVADD=null;AVARMS=null;AVGEAR=null;
       if(cabBack&&cbk)P.drawCabBack(g,X,Y-V.s*0.72,V.s,true);
       if(bard&&!hback&&!dz)P.drawHarp(g,hx0,hy0,V.s,hmir,hglow);
@@ -8635,7 +8636,7 @@ var PUSHG=(function(){
       if(stun){for(var si=0;si<3;si++){var sa=now/200+si*2.1;g.fillStyle="#F5C518";g.fillRect(Math.round(X+Math.cos(sa)*V.s*0.4)-sc,Math.round(Y-V.s*1.55+Math.sin(sa)*V.s*0.12),sc*2,sc*2);}}
       if(alive&&st.hp[id]<P.maxHp(st,id)&&P.inHome&&P.inHome(I,st,id,p.x,p.y)){for(var hz=0;hz<3;hz++){var hph=((now/600)+hz/3)%1;g.globalAlpha=1-hph;g.fillStyle="#4CC38A";var hzz=Math.max(2,sc),hzx=Math.round(X+(hz-1)*V.s*0.35),hzy=Math.round(Y-V.s*(0.4+hph*1.1));g.fillRect(hzx-hzz,hzy-hzz*3,hzz*2,hzz*6);g.fillRect(hzx-hzz*3,hzy-hzz,hzz*6,hzz*2);}g.globalAlpha=alive?1:0.35;}   /* healing up in your team's room */
       /* health over the head */
-      if(alive)bars.push({id:id,X:X,Y:Y,t:t,isMe:isMe,hp:st.hp[id]||0,mx:P.maxHp(st,id),sh:st.shield&&st.shield[id]&&st.shield[id][1]>dn?st.shield[id][0]:0});   /* drawn last, on top of everything */
+      if(alive)bars.push({id:id,X:X,Y:Y,t:t,isMe:isMe,ht:window.UKHERO&&UKHERO.CAST[st.cls[id]]?UKHERO.top(st.cls[id]):null,hp:st.hp[id]||0,mx:P.maxHp(st,id),sh:st.shield&&st.shield[id]&&st.shield[id][1]>dn?st.shield[id][0]:0});   /* drawn last, on top of everything */
       else ART.pixText(g,Math.max(0,Math.ceil(((st.dead[id]||dn)-dn)/1000))+"",X,Y-V.s*1.2,Math.max(2,Math.round(V.s/12)),"#fff","center","#000");});}
     finally{ctx=saved;AVDIR=sDir;AVSWORD=null;AVSHIELD=false;AVCAB=false;}
     /* boulders (rolling on between server updates), hits, dust, rings */
@@ -11607,7 +11608,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.331",SERVER_VERSION="";
+var PAGE_VERSION="1.82.332",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -12992,8 +12993,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.331"></script>
-<script src="keyquest.js?v=1.82.331"></script>
+<script src="lab.js?v=1.82.332"></script>
+<script src="keyquest.js?v=1.82.332"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>
