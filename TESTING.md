@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.346
+Push: aim-and-drop for almost every ability, and stick distance sets range. Server rules changed: redeploy Render.
+- Now tap, aim, let go: DJ Sound shield (dropped where you aim; radius 3), Roadie Speaker stack (placed where you aim, up to 5 tiles), Keytar Synth pad (the wall goes up where you aim, up to 5), Keytar Arpeggio, Conductor Cue, Shredder Power slide, Drummer Fill, Blade dancer Pirouette. Each shows a preview while queued: drop ring, dash line or the wall itself.
+- Still instant: Pit boss Gong mallet (melee), Blade Vanish, Bard Tempo and Heal mode, Singer Hype (buffs on you or your team around you). Drum tech's shield is still hold to use.
+- Distance: on a phone, how far you push the attack stick sets how far a drop lands (right out = full range, eased toward the middle = closer). The controller's right stick works the same. On PC it's still the cursor. Applies to every drop: Turntable, Sound shield, Tempo shift, Speaker, Cable trap, Synth pad.
+- Bots still cast these on themselves or straight ahead, as before.
+
 ## v1.82.345
 - Main menu order: Join game, Character, Practice, then Push It, Key Quest, TV practice, New game, Host. On PC the grid has Join across the top, then Character and Practice side by side.
 
