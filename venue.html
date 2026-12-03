@@ -28,20 +28,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.338"></script>
-<script src="tune.js?v=1.82.338"></script>
-<script src="gfx.js?v=1.82.338"></script>
-<script src="chip.js?v=1.82.338"></script>
-<script src="assets.js?v=1.82.338"></script>
-<script src="art.js?v=1.82.338"></script>
-<script src="hero.js?v=1.82.338"></script>
-<script src="slots-world.js?v=1.82.338"></script>
-<script src="chart2.js?v=1.82.338"></script>
-<script src="qr.js?v=1.82.338"></script>
-<script src="voice.js?v=1.82.338"></script>
-<script src="instruments.js?v=1.82.338"></script>
-<script src="kart.js?v=1.82.338"></script>
-<script src="explain.js?v=1.82.338"></script>
+<script src="px8.js?v=1.82.339"></script>
+<script src="tune.js?v=1.82.339"></script>
+<script src="gfx.js?v=1.82.339"></script>
+<script src="chip.js?v=1.82.339"></script>
+<script src="assets.js?v=1.82.339"></script>
+<script src="art.js?v=1.82.339"></script>
+<script src="hero.js?v=1.82.339"></script>
+<script src="slots-world.js?v=1.82.339"></script>
+<script src="chart2.js?v=1.82.339"></script>
+<script src="qr.js?v=1.82.339"></script>
+<script src="voice.js?v=1.82.339"></script>
+<script src="instruments.js?v=1.82.339"></script>
+<script src="kart.js?v=1.82.339"></script>
+<script src="explain.js?v=1.82.339"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8476,6 +8476,7 @@ var PUSHG=(function(){
     else if(e.k==="quake"){fx.push({k:"quake",x:e.x,y:e.y,r:e.r,t:now});fx.push({k:"quake",x:e.x,y:e.y,r:e.r*0.6,t:now+90});var mq=Math.hypot(e.x-me.x,e.y-me.y);if(mq<e.r*2.5)shakeAt=now;if(e.id===myId)banner(e.big?"BIG DROP!":"THE DROP!",e.big?"#3DF2FF":"#F5C518");}
     else if(e.k==="stun"&&e.id===myId)banner("STUNNED","#8a7dff");
     else if(e.k==="crumble")fx.push({k:"dust",x:e.x,y:e.y,t:now});
+    else if(e.k==="tdie"){fx.push({k:"dust",x:e.x,y:e.y,t:now});fx.push({k:"dust",x:e.x+0.3,y:e.y-0.2,t:now+60});banner&&0;}else if(e.k==="thit")fx.push({k:"dust",x:e.x,y:e.y-0.3,t:now});   /* a turret hit, and destroyed */
     else if(e.k==="ko"){var kq=st.pos[e.id];if(kq)fx.push({k:"dust",x:kq[0],y:kq[1],t:now,big:1});if(e.id===myId){dead=true;wallOn=false;armed=null;armA=null;relabel();banner("KNOCKED OUT","#ff6b6b");}else if(e.by===myId)banner("KO! "+nameOf(e.id).toUpperCase(),"#F5C518");}
     else if(e.k==="spawn"){if(e.id===myId){dead=false;var sp=P.spawnOf(I,st,myId);me.x=sp[0];me.y=sp[1];kb=[0,0];banner("BACK IN!","#4CC38A");}else if(bots[e.id]){var s2=P.spawnOf(I,st,e.id);bots[e.id].x=s2[0];bots[e.id].y=s2[1];}}
     else if(e.k==="half")banner(e.t===team?"IT'S ON THEIR SIDE!":"IT'S ON YOUR SIDE!",P.TEAM[e.t]);
@@ -8569,7 +8570,7 @@ var PUSHG=(function(){
     (I.packs||[]).forEach(function(pk,pi){var lf=((st.packs||[])[pi]||0)-dn;P.drawPack(g,V.X(pk[0]),V.Y(pk[1]),V.s,now,lf);});   /* health packs */
     for(var dmk in st.dome||{}){var dmv=st.dome[dmk];if(dmv[2]>dn)P.drawDome(g,V.X(dmv[0]),V.Y(dmv[1]),P.DOME.r*V.s,P.TEAM[dmv[3]],now,dmv[2]-dn);}
     (st.zones||[]).forEach(function(z){if(z.until>dn)P.drawZone(g,{k:z.k,r:z.r,until:z.until-dn+now},V.X(z.x),V.Y(z.y),V.s,now,P.TEAM[z.team]);});
-    (st.props||[]).forEach(function(q){if(q.until<=dn||((q.k==="trap"||q.k==="cab0")&&q.team!==team&&!spect))return;P.drawProp(g,{k:q.k,x:q.x,y:q.y,x2:q.x2,y2:q.y2,bar:q.bar,until:q.until-dn+now},V,V.s,now,P.TEAM[q.team],q.team===team);});
+    (st.props||[]).forEach(function(q){if(q.until<=dn||((q.k==="trap"&&!q.live||q.k==="cab0")&&q.team!==team&&!spect))return;P.drawProp(g,{k:q.k,x:q.x,y:q.y,x2:q.x2,y2:q.y2,bar:q.bar,until:q.until-dn+now,hp:q.hp,live:q.live},V,V.s,now,P.TEAM[q.team],q.team===team);});
     var b=beat(),bk=b>0?Math.max(0,1-(b-Math.floor(b))*3):0,cp=P.at(I,st.cart.d);
     /* everyone and the cart, back to front */
     var list=[];Object.keys(viewers).forEach(function(id){var vv=viewers[id];if(!vv||vv===PH||spect&&id===myId)return;if(id!==myId&&vv.dance!==4)return;if(st.teams[id]===undefined&&id!==myId)P.teamOf(st,id);
@@ -11616,7 +11617,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.338",SERVER_VERSION="";
+var PAGE_VERSION="1.82.339",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13001,8 +13002,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.338"></script>
-<script src="keyquest.js?v=1.82.338"></script>
+<script src="lab.js?v=1.82.339"></script>
+<script src="keyquest.js?v=1.82.339"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>

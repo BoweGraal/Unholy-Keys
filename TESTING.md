@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.339
+Turrets, bots and the live cable. Server rules changed: redeploy Render.
+- Roadie's speaker turrets have 160 health and can be destroyed. Every enemy shot (records, sticks, bolts, notes, amp pellets, keytar shots, rocks) and melee swing (bass, wrench, blades, gong, mic…) hurts them. A damaged turret shows a health bar; hits and the kill puff dust.
+- Bots attack enemy turrets: ranged bots shoot them, melee bots walk up and smash them. Near the amp, every bot type tested destroyed a turret in 1.5–7 s.
+- Bots put the push first: they only chase someone who's within 3.5 tiles of them or within 7 tiles of the amp. Anyone further away they still shoot if in range, but they stay with the amp instead of following.
+- Cable trap: after it trips someone, the cable stays down and goes live until it runs out (20 s from laying). Current runs along it and the enemy team can now see it. Enemies standing on it move at 55% speed; your team on it moves at 130%. Jumping over it is still safe.
+
 ## v1.82.338
 Roadie's cable trap is now a two-step tripwire. Server rules changed: redeploy Render.
 - First drop plants one end (a coil that blinks, with the banner "ONE END DOWN · DROP AGAIN"). There's no cooldown yet.
