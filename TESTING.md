@@ -1688,6 +1688,18 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.354
+- New game screen: no 1 player / 2 players picker. You make both characters; a second player joins whenever they're there: press ✕ on a second controller, or tap "+ Player 2 join" on the partner's panel (keyboard player 2 then uses arrows + Enter). "Leave" hands the partner back to you.
+
+## v1.82.353
+New game screen fixes.
+- Fixed: v1.82.352 broke the page (both panels empty) because of a quoting slip in the gender symbol's font. It loads again.
+- No more accidental zooming on phones: pinch and double-tap zoom are off, and tapping the name box doesn't zoom in. Same for the hero looks and art slots pages.
+- No strength or bonus pickers. Each character has their own strengths: YOU are Handy (grew up round Grandpa's tools: Strength 4, Carpentry 4, Fishing 2, Smithing 2, Music 1). YOUR PARTNER is Angler and musician (Strength 2, Carpentry 1, Fishing 4, Smithing 2, Music 4). Rows are now Name, Gender, then the look.
+
+## v1.82.352
+- New game screen: pronouns replaced by a simple Gender row: ♂, ♀ or ⚲ (neither), shown as a symbol. Older saved choices carry over.
+
 ## v1.82.351
 - Push: the fire stick's knob swells very slightly (up to 6%, about 2 px) on each beat. It's biggest inside the crit window and normal between beats, so you can time a crit. It still moves with your thumb as before.
 
