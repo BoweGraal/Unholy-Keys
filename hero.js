@@ -183,7 +183,18 @@ var UKHERO=(function(){
     /* secondary motion from the walk cycle: sway = which foot is up, bounce = mid-stride (the body's up, so loose hair lags down), trail = moving side-on at a stride */
     G.sway=lL>lR?-1:lR>lL?1:0;G.bnc=Math.max(lL,lR)>=2?1:0;G.trail=dir===1?(Math.abs(qa(legL)-qa(legR))>0.25||Math.max(lL,lR)>=2?1:0):0;
     if(dir===2)G.sway=-G.sway;
-    if(dir===1)sideView(g,G,d,c,o);else if(dir===2)backView(g,G,d,c,o);else{var R=P(g);(d.under||[]).forEach(function(k){EXTRA[k]&&EXTRA[k](R,G,c);});base(g,G,c,o);d.extra.forEach(function(k){EXTRA[k]&&EXTRA[k](R,G,c);});(HAIR[d.hair]||HAIR.bald)(R,G,c);d.face.forEach(function(k){FACE[k]&&FACE[k](R,G,c);});if(d.head&&HEAD[d.head])HEAD[d.head](R,G,c);}
+    function frontV(gg,GG){var R=P(gg);(d.under||[]).forEach(function(k){EXTRA[k]&&EXTRA[k](R,GG,c);});base(gg,GG,c,o);d.extra.forEach(function(k){EXTRA[k]&&EXTRA[k](R,GG,c);});(HAIR[d.hair]||HAIR.bald)(R,GG,c);d.face.forEach(function(k){FACE[k]&&FACE[k](R,GG,c);});if(d.head&&HEAD[d.head])HEAD[d.head](R,GG,c);}
+    if(dir===1)sideView(g,G,d,c,o);else if(dir===2)backView(g,G,d,c,o);
+    else if(dir===3||dir===4){   /* three-quarter views (turned to the right; the left ones are mirrored): the body from the front (or back), turned:
+         the far side narrows a pixel and falls into shadow; the head from the side view (the face and nose looking the way they turn), or from behind shifted round */
+      var mk=function(){var x=document.createElement("canvas");x.width=44;x.height=52;return x;},cA=mk(),cB=mk(),GA=geo(d.body),GB=geo(d.body);GA.sway=GB.sway=G.sway;GA.bnc=GB.bnc=G.bnc;GA.trail=GB.trail=0;
+      if(dir===3){frontV(cA.getContext("2d"),GA);sideView(cB.getContext("2d"),GB,d,c,o);}else{backView(cA.getContext("2d"),GA,d,c,o);backView(cB.getContext("2d"),GB,d,c,o);}
+      var a=cA.getContext("2d").getImageData(0,0,44,52),b=cB.getContext("2d").getImageData(0,0,44,52),out=g.createImageData(44,52),neck=G.headBot+1,cx=G.cx,tw=rowW(G,G.torsoTop),dk=cx+Math.floor(tw/2)-2;
+      for(var y=0;y<52;y++)for(var x=0;x<44;x++){var si,src;if(y<neck){src=b;var sx=x-(dir===3?1:1);if(sx<0)continue;si=(y*44+sx)*4;}else{src=a;var sx2=x>cx+1?x+1:x;if(sx2>43)continue;si=(y*44+sx2)*4;}
+        var di=(y*44+x)*4,al=src.data[si+3];if(!al)continue;var f=(y>=neck&&x>=dk)||(dir===4&&y<neck&&x>=cx+2)?0.78:1;out.data[di]=src.data[si]*f;out.data[di+1]=src.data[si+1]*f;out.data[di+2]=src.data[si+2]*f;out.data[di+3]=al;}
+      g.putImageData(out,0,0);
+      if(dir===4){var R4=P(g),hs4=G.B.hw;R4(cx+Math.floor(hs4/2),G.headTop+Math.round(G.B.hh*0.45),1,Math.max(2,Math.round(G.B.hh*0.35)),c.skin);}}   /* turned away: a sliver of cheek and ear shows */
+    else frontV(g,G);
     outline(cv);var B=G.B,swd=rowW(G,G.torsoTop);
     var v={c:cv,ox:G.cx,oy:OY,hsh:Math.floor(swd/2)+B.aw/2,hsy:G.torsoTop+1-OY,hal:Math.min(11,B.al-1),aw:B.aw,sleeve:o.sleeve==="none"?0:o.sleeve==="short"?0.4:0.85,top:c.top,skin:c.skin,glove:c.glove||c.skin};
     var n=0;for(var k3 in VC)n++;if(n>3000)VC={};return VC[key]=v;}

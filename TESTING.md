@@ -1688,6 +1688,25 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.412 (shared rules: needs the Render redeploy)
+- Kart soccer: the sticky dribble is gone. A ball on top of your kart just sits on the hood with grip. Drive straight and it travels with you. Turn and the kart slides out from under it, so it rolls off the side (a gentle turn keeps it under a second, a sharp turn drops it in about a quarter second). Hop with it on the hood to pop it up. Enemies knock it off by hitting it like any ball.
+
+## v1.82.411
+- Real 8-way facing everywhere:
+  - The Push it heroes only had front, side and back pictures, so the diagonals showed the straight front or back (it looked like 4 directions). They now have proper three-quarter turns. Front-diagonal: the body turned with the far side narrowed and in shadow, the head in profile looking the way they're facing, the far arm tucked behind. Back-diagonal: the body turned away with the far side shaded and a sliver of cheek/ear. The left diagonals are mirrored.
+  - The player characters (everyone's own avatar) had three-quarter turns that were too subtle to read. They're stronger now: the face turns 2 px, the far side of the body is in shadow, and the far arm and far leg tuck behind. From behind, more of the cheek shows.
+
+## v1.82.410 (shared rules: needs the Render redeploy)
+- Bassist The Drop is dramatic now. Ironside leaps high into the air, hangs, then slams down hard (0.65 s). A red ring on the floor shows exactly where it'll hit and fills in as he comes down (cyan for an on-beat BIG DROP). Damage and stun land on the slam, round where he comes down.
+- 3-hit combos (Bassist, Blade dancer): holding attack now takes a short breather (0.38 s) after the 3rd hit before the combo starts again.
+- Every hero's move descriptions rewritten short and to the point (kit cards, alt weapons, alt skills, Support DJ). Examples: "3-hit combo · last hit knocks back · beat = CRIT", "AOE shield (100) for your team", "Leap up, slam down · AOE damage + STUN".
+
+## v1.82.409
+- Rewards loadout (Heroes screen and the fighter picker): locked choices show a small gold pixel padlock before the name. The emoji lock didn't show in the pixel font on some devices.
+
+## v1.82.408
+- Blade dancer Vanish: while cloaked there's no team-coloured circle under them and no signature trail, so nothing gives them away. Enemies still only see the faint shimmer up close. You see yourself faded as before.
+
 ## v1.82.407
 - Jam room Heroes screen: the list is now just the heroes. Tapping one opens that hero's own page: big portrait, name, role, HP, level, "Your pick for the next game", their kit, the rewards track and the loadout choices. "← ALL HEROES" (or Esc) goes back to the list, and DONE closes. No more scrolling past the whole list to reach the track.
 
