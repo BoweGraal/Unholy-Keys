@@ -28,20 +28,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.362"></script>
-<script src="tune.js?v=1.82.362"></script>
-<script src="gfx.js?v=1.82.362"></script>
-<script src="chip.js?v=1.82.362"></script>
-<script src="assets.js?v=1.82.362"></script>
-<script src="art.js?v=1.82.362"></script>
-<script src="hero.js?v=1.82.362"></script>
-<script src="slots-world.js?v=1.82.362"></script>
-<script src="chart2.js?v=1.82.362"></script>
-<script src="qr.js?v=1.82.362"></script>
-<script src="voice.js?v=1.82.362"></script>
-<script src="instruments.js?v=1.82.362"></script>
-<script src="kart.js?v=1.82.362"></script>
-<script src="explain.js?v=1.82.362"></script>
+<script src="px8.js?v=1.82.363"></script>
+<script src="tune.js?v=1.82.363"></script>
+<script src="gfx.js?v=1.82.363"></script>
+<script src="chip.js?v=1.82.363"></script>
+<script src="assets.js?v=1.82.363"></script>
+<script src="art.js?v=1.82.363"></script>
+<script src="hero.js?v=1.82.363"></script>
+<script src="slots-world.js?v=1.82.363"></script>
+<script src="chart2.js?v=1.82.363"></script>
+<script src="qr.js?v=1.82.363"></script>
+<script src="voice.js?v=1.82.363"></script>
+<script src="instruments.js?v=1.82.363"></script>
+<script src="kart.js?v=1.82.363"></script>
+<script src="explain.js?v=1.82.363"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8316,7 +8316,8 @@ var PUSHG=(function(){
   /* keyboard spells fire at the mouse straight away (no queueing on the stick) */
   /* keyboard spells: aimed (queued) ones arm like tapping the button, then left click does them where you point (click and hold for the beam);
      the rest fire straight at the mouse */
-  function kbSpell(k){if(dead||!going())return;var c=st.cls[myId];if(c==="tech"&&k==="sp1"){kbShield=true;act("sh1",{a:aimAng()});return;}
+  function drumToggle(){if(dead||!going())return;var d=st.dsh&&st.dsh[myId];if(d&&d.up)act("sh0",{});else act("sh1",{a:aimAng()});}   /* the Drum tech's drum: an on/off switch */
+  function kbSpell(k){if(dead||!going())return;var c=st.cls[myId];if(c==="tech"&&k==="sp1"){drumToggle();return;}
     if(ARMQ(k)){if(xcls())return xSpell(k);if(c==="bass")return arm(k==="sp1"?"cab":"rock");if(c==="shred")return arm(k==="sp1"?"slide":"beam");}
     if(xcls()){act(k,{a:aimAng()});return;}if(k==="sp1")wallDown();else boulder();}
   var stk={id:null,a:null},stk2={id:null,a:null};
@@ -8356,7 +8357,7 @@ var PUSHG=(function(){
   function xAtk(){var c=xcls(),X=XC[c];if(dead||!going())return;var now=performance.now();if(X.atk==="charge"){if(!keyCh)keyCh=now;return;}if(now<swEnd)return;
     if(X.atk==="combo"){cmb=now-swEnd<COMBO&&cmb<3?cmb+1:1;swEnd=now+(cmb===3?X.cd*1.6:X.cd);}else swEnd=now+X.cd;atkHeld=true;var a=aimAng();face=a;(anim[myId]=anim[myId]||{}).pl=now;act("atk",{a:a,n:c==="cond"&&FINEP&&mouse.on&&lastV?Math.min(400,10+Math.round(Math.hypot(mouse.x-lastV.X(me.x),mouse.y-(lastV.Y(me.y)-lastV.s*0.5))/lastV.s*10)):cmb,crit:onBeat()});}   /* the Conductor aims at a point: n = 10 + tenths of a tile to the cursor */
   function keyFire(){if(!keyCh)return;var now=performance.now(),ch=Math.min(100,Math.round((now-keyCh)/12));keyCh=0;if(dead||!going())return;var a=aimAng();face=a;(anim[myId]=anim[myId]||{}).pl=now;act("atk",{a:a,n:ch,crit:onBeat()});}
-  function xSpell(k){var c=xcls(),X=XC[c],q=X[k==="sp1"?"s1":"s2"];if(q==="hold"){ARM["x"+k]={n:"DRUM",h:"hold · aim",c:"#ff6fae",len:0,cd:k,hold:true};arm("x"+k);return;}   /* a held skill (the drum shield): queues, then holding the stick holds it up */if(q==="q"){var info=X[k==="sp1"?"q1":"q2"];ARM["x"+k]={n:info[0],h:"aim · let go",c:info[2],len:info[1],cd:k,act:k};arm("x"+k);return;}if(dead)return;act(k,{a:aimAng()});}
+  function xSpell(k){var c=xcls(),X=XC[c],q=X[k==="sp1"?"s1":"s2"];if(q==="hold"){drumToggle();return;}   /* a held skill (the drum shield): queues, then holding the stick holds it up */if(q==="q"){var info=X[k==="sp1"?"q1":"q2"];ARM["x"+k]={n:info[0],h:"aim · let go",c:info[2],len:info[1],cd:k,act:k};arm("x"+k);return;}if(dead)return;act(k,{a:aimAng()});}
   function arm(k){if(dead||!going())return;if(armed===k){armed=null;relabel();return;}if(!ARM[k].hold&&P.cdLeft(st,myId,ARM[k].cd,Date.now())>0)return;armed=k;relabel();}
   function armDown(){if(armed==="beam")beamDown();else if(ARM[armed]&&ARM[armed].hold)act("sh1",{a:aimAng()});}
   function armUp(){var k=armed,a=armA!==null?armA:face;armed=null;armA=null;relabel();face=a;if(ARM[k]&&ARM[k].hold){act("sh0",{a:a});return;}
@@ -8381,7 +8382,7 @@ var PUSHG=(function(){
   /* PC alt fire on the right mouse button, where a class has a natural one: Bard heal notes, Conductor heal beam, Shredder feedback beam.
      Left click is then the plain attack (Bard red notes, Conductor zap). Everyone else: right click does nothing (R is the ultimate). */
   var ALT={bard:1,cond:1,shred:1,tech:1};
-  function altDown(){var c=st&&st.cls[myId];if(!ALT[c]||dead||!going())return false;if(c==="tech"){act("sh1",{a:aimAng()});mouse.altSh=true;return true;}if(c==="shred"){beamDown();mouse.altB=true;return true;}mouse.alt=true;altFire();return true;}
+  function altDown(){var c=st&&st.cls[myId];if(!ALT[c]||dead||!going())return false;if(c==="tech"){drumToggle();return true;}if(c==="shred"){beamDown();mouse.altB=true;return true;}mouse.alt=true;altFire();return true;}
   function altFire(){var c=st.cls[myId];if(c==="bard")pluck(true);else if(c==="cond"){var now=performance.now();if(now<swEnd)return;swEnd=now+XC.cond.cd;var a=aimAng();face=a;(anim[myId]=anim[myId]||{}).pl=now;act("atk",{a:a,heal:1,n:FINEP&&mouse.on&&lastV?Math.min(400,10+Math.round(Math.hypot(mouse.x-lastV.X(me.x),mouse.y-(lastV.Y(me.y)-lastV.s*0.5))/lastV.s*10)):undefined,crit:onBeat()});}}
   function altUp(){if(mouse.altB){mouse.altB=false;beamUp();}if(mouse.altSh){mouse.altSh=false;act("sh0",{});}mouse.alt=false;}
   function shoot(){if(dead)return;var now=performance.now();if(now<swEnd)return;var cr=onBeat(),so=st.solo&&(st.solo[myId]||0)>Date.now();swEnd=now+(so?P.BOLT.solo:cr?P.BOLT.beat:P.BOLT.cd);var a=aimAng();face=a;(anim[myId]=anim[myId]||{}).pl=now;act("atk",{a:a,crit:cr});}
@@ -11709,7 +11710,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.362",SERVER_VERSION="";
+var PAGE_VERSION="1.82.363",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13094,8 +13095,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.362"></script>
-<script src="keyquest.js?v=1.82.362"></script>
+<script src="lab.js?v=1.82.363"></script>
+<script src="keyquest.js?v=1.82.363"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>

@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.363
+- Push, Drum tech: the drum shield is an on/off switch. Tap DRUM (Q / right click / the button) to stand it up, tap again to put it down; it turns to wherever you aim while it's up.
+- The drum is drawn as a full-size bass drum: big front head with lugs and the team logo, the shell and spurs showing when side-on.
+
 ## v1.82.362
 - Push, Singer is now a healer (Healers row, 340 HP).
   - **Song** replaces Shout: she brings the mic up to her mouth in both hands and sings; a wave of music rolls out in a fan (3.6 tiles, about half a second to get there). It hurts each enemy it reaches (22) and heals each teammate it reaches (16), once each · on the beat = CRIT.
