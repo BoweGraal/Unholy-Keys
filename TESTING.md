@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.359
+- Push, Drummer: the Kick drum is now a **Drum roll**: tap (no aiming) for six quick hits 0.1 s apart on anyone right in front of you (1.9 tiles), 12 each (72 total), the last one knocks back. Cooldown 4 s (was 6.5 s).
+
 ## v1.82.358
 - Push: second map, **Deep Shaft** (mine). Tall and narrow (32 x 50): RED's lift room at the top, BLUE's at the bottom, the track switchbacks down the shaft. Dirt floors, rock walls with glinting ore, timber props, flickering lanterns. Same track length as Quarry Run and point-symmetric, so neither side has the easier push.
 - Maps take turns: online, game 1 of a match is Quarry Run, game 2 Deep Shaft, and so on. In practice, pick the map in the practice panel (shows when the game is Push), or leave it on "Maps take turns". `?pmap=shaft` forces it too.
