@@ -591,7 +591,7 @@ var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.371";
+var VERSION = "1.82.372";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);
@@ -1065,7 +1065,7 @@ function onMessage(ws, raw, isBinary) {
       var crd = rooms[ws.room].round;
       if (crd && crd.ctf && crd.phase === "play") {
         var cc = crd.ctf, ev = CTF.step(cc.st, cc.I, ws.viewerId, x * cc.I.w, y * cc.I.h, Date.now());
-        if (cc.soc && cc.st.soc) { var svx = +msg.vx, svy = +msg.vy; cc.st.soc.vel[ws.viewerId] = [isFinite(svx) ? Math.max(-30, Math.min(30, svx)) : 0, isFinite(svy) ? Math.max(-30, Math.min(30, svy)) : 0]; return; }   /* kart soccer: the ball tick sends the news */
+        if (cc.soc && cc.st.soc) { var svx = +msg.vx, svy = +msg.vy; cc.st.soc.vel[ws.viewerId] = [isFinite(svx) ? Math.max(-30, Math.min(30, svx)) : 0, isFinite(svy) ? Math.max(-30, Math.min(30, svy)) : 0]; var skz = +msg.kz; if (isFinite(skz)) (cc.st.soc.kz = cc.st.soc.kz || {})[ws.viewerId] = [Math.max(0, Math.min(6, skz)), Date.now()]; return; }   /* kart soccer: the ball tick sends the news */
         for (var sid in cc.st.score) { var sv2 = rooms[ws.room].viewers.get(sid); if (sv2) { sv2.roundScore = cc.st.score[sid]; sv2.danced = true; } }
         if (ev.length || cc.kart || cc.st.flags.some(function(f) { return f.at; })) {
           var now2 = Date.now();

@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.372
+- Kart soccer controls and feel:
+  - **Jump and boost are separate.** Jump: X (Cross) on a controller, Space, left click, or the JUMP button. Boost: Square or L1 (also L2/R2), Shift or Q, right click, or the BOOST button (shows the meter).
+  - Jump, then jump again in the air: a **front flip** (the kart tips end over end the way you're pointing) that kicks the ball hard.
+  - Jump and *don't* flip, then hold boost: you lean back and **fly** on the boost (slowly rising, up to about 2.4 tiles) until you let go or the meter runs out; then you drop. Real kart height is sent to the server, so aerial hits count.
+  - **The ball pops more**: lower gravity, bouncier floor, a hop hit sends it way up, fast hits lift it, flip kicks loft it.
+
 ## v1.82.371
 - **Hero rewards tracks** (Push): every hero has a 10-level track. Playing a hero earns it XP (time played + your points + a win bonus, saved on this device; practice counts). It's in the fighter picker under the hero's kit: XP bar, the 10 rewards (got / next / locked) and your loadout switches.
   1. Encore skin · 2. Title "Opening act" · 3. **Alternate weapon** · 4. Midnight skin · 5. Spell 1 upgrade (-15% cooldown) · 6. Signature trail (DJ: **Support DJ**) · 7. Spell 2 upgrade · 8. Gold record skin · 9. Title "Headliner" · 10. Super upgrade (charges 20% faster) + Platinum skin.
