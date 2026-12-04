@@ -250,7 +250,7 @@ function matchGame(code) { var r = rooms[code], m = r && r.match; if (!m || m.ov
   var rd = r.round = { n: r.roundN, mode: "push", isBattle: false, tug: { s: [0, 0], done: false }, title: "PUSH IT · Game " + m.g, phase: "countdown", chart: { bpm: 120, dur: m.ms, gameMs: m.ms, beats: beats, steps: [], arrows: 0, peaks: [], drop: 0, keys: [], sections: [], hand: 0 },
     startAt: Date.now() + cd, ts0: null, playAt: 0, votes: new Map(), dancers: [], tick: null, timer: null, match: m };
   r.viewers.forEach(function(v) { v.roundScore = 0; v.roundBase = 0; v.danced = false; });
-  var pmp = PUSH.defaultMap(), pmi = PUSH.info(pmp), pids = []; r.viewers.forEach(function(v, id) { if (!(v.ws && v.ws.watch)) pids.push(id); });
+  var pmp = PUSH.mapFor ? PUSH.mapFor((m.g || 1) - 1) : PUSH.defaultMap(), pmi = PUSH.info(pmp), pids = []; r.viewers.forEach(function(v, id) { if (!(v.ws && v.ws.watch)) pids.push(id); });
   var st = PUSH.newState(pmi, []); pids.forEach(function(id) { if (m.teams[id] === undefined) m.teams[id] = PUSH.teamOf({ teams: m.teams }, id); st.teams[id] = m.teams[id]; });   /* the same teams every game */
   rd.push = { map: pmp, I: pmi, st: st, humans: {} }; pids.forEach(function(id) { var v = r.viewers.get(id); if (!(v.ws && v.ws.bot)) rd.push.humans[id] = 1; PUSH.pick(st, id, (m.cls && m.cls[id]) || "bass"); });
   rd.push.timer = setInterval(function() { pushTick(code); }, 100);
@@ -417,7 +417,7 @@ function roundMessage(ws, msg) {
     /* a linked second part (ice -> ski, fishing -> boats) carries on from the first: scores kept, and everyone's told where it came from (for the transition) */
     r.viewers.forEach(function(v) { if (msg.keep) v.roundBase = v.roundScore || 0; else { v.roundScore = 0; v.roundBase = 0; v.danced = false; } });
     var LINKS = ["skate", "ice", "fish", "ski", "boats"]; if (msg.link && LINKS.indexOf(msg.link) >= 0) rd.link = msg.link;
-    if (mode === "push") { var pmp = PUSH.defaultMap(), pmi = PUSH.info(pmp), pids = []; r.viewers.forEach(function(v, id) { if (!(v.ws && v.ws.watch)) pids.push(id); });
+    if (mode === "push") { r.pushMapN = (r.pushMapN || 0) + 1; var pmp = PUSH.mapFor ? PUSH.mapFor(msg.pmap && PUSH.MAPKEYS.indexOf(msg.pmap) >= 0 ? msg.pmap : r.pushMapN - 1) : PUSH.defaultMap(), pmi = PUSH.info(pmp), pids = []; r.viewers.forEach(function(v, id) { if (!(v.ws && v.ws.watch)) pids.push(id); });
       rd.push = { map: pmp, I: pmi, st: PUSH.newState(pmi, pids) }; pids.forEach(function(id) { PUSH.pick(rd.push.st, id, "bass"); }); rd.isBattle = false; rd.push.timer = setInterval(function() { pushTick(code); }, 100); }
     if (mode === "ctf") { BOTS.ctfEven(code); var kf = !!msg.kflag, cm = CTF.clean(msg.ctf) || (kf ? CTF.kartDefault() : CTF.defaultMap()); if (kf) cm = CTF.kartMap(cm); var ci = CTF.info(cm); rd.ctf = { map: cm, I: ci, kart: kf, st: CTF.newState(ci, Array.from(r.viewers.keys()), kf) }; rd.isBattle = false; }
     broadcast(code, roundPublic(r));
@@ -588,7 +588,7 @@ var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.354";
+var VERSION = "1.82.363";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);

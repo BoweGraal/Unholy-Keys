@@ -1688,6 +1688,48 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.363
+- Push, Drum tech: the drum shield is an on/off switch. Tap DRUM (Q / right click / the button) to stand it up, tap again to put it down; it turns to wherever you aim while it's up.
+- The drum is drawn as a full-size bass drum: big front head with lugs and the team logo, the shell and spurs showing when side-on.
+
+## v1.82.362
+- Push, Singer is now a healer (Healers row, 340 HP).
+  - **Song** replaces Shout: she brings the mic up to her mouth in both hands and sings; a wave of music rolls out in a fan (3.6 tiles, about half a second to get there). It hurts each enemy it reaches (22) and heals each teammate it reaches (16), once each · on the beat = CRIT.
+  - **Hype**: the full 5-tile circle shows instantly on cast (filled, then fades), so you can see who got the damage cut.
+  - Bots playing Singer sing at hurt teammates to heal them.
+
+## v1.82.361
+- Push, Conductor:
+  - **Tuba player** replaces Tempo shift: tap, aim, let go. A tuba player pops up there for 5 s and alternates notes: red ones at the nearest enemy (16 each), green ones healing the most-hurt teammate (18 each), within 6 tiles. 110 HP: enemies can knock him out. Cooldown 10 s.
+  - **Orchestra** replaces Fermata (ult): tap, aim, let go. Musicians sit down in a ring (radius 2.6) where you aim; for 3.5 s nobody walks in or out (both teams) and shots don't get through. Anyone standing right on the line as it goes up can walk free.
+- Check: trap enemies inside with you outside; trap your team inside to protect them.
+
+## v1.82.360
+- Push, Shredder: the guitar is slung low at the hip with the neck angled down; one hand is on the frets, the other picks at the body (idle strum on the beat, a fast strum on each shot). Facing away, it's behind him as before.
+- Guitar solo (ult): neck thrown up high, the fretting hand runs up and down the neck, tremolo picking, headbanging, sparks flying off the neck, and the strings flash.
+
+## v1.82.359
+- Push, Drummer: the Kick drum is now a **Drum roll**: tap (no aiming) for six quick hits 0.1 s apart on anyone right in front of you (1.9 tiles), 12 each (72 total), the last one knocks back. Cooldown 4 s (was 6.5 s).
+
+## v1.82.358
+- Push: second map, **Deep Shaft** (mine). Tall and narrow (32 x 50): RED's lift room at the top, BLUE's at the bottom, the track switchbacks down the shaft. Dirt floors, rock walls with glinting ore, timber props, flickering lanterns. Same track length as Quarry Run and point-symmetric, so neither side has the easier push.
+- Maps take turns: online, game 1 of a match is Quarry Run, game 2 Deep Shaft, and so on. In practice, pick the map in the practice panel (shows when the game is Push), or leave it on "Maps take turns". `?pmap=shaft` forces it too.
+- Check: phone upright shows a lot more of the shaft; bots find their way round the switchbacks.
+
+## v1.82.357
+- Push now tracks kills, assists and deaths for everyone (bots too).
+  - Assist: you hurt the fallen enemy in the last 10 s, or you healed the killer in the last 10 s.
+  - Your K / A / D sits under the tug bar.
+  - PC: hold Tab for the live scoreboard.
+  - End of game: leaderboard pops up ~2 s after the win (winning team first, MVP = most points), stays up until DONE, even after the round closes.
+
+## v1.82.356
+- Push fighter picker: the confirm button (READY / BACK TO THE FIGHT) is now top right, green, and stays pinned there while you scroll the list.
+
+## v1.82.355
+- Push, DJ Bass drop: the pull now happens the moment you fire it. Everyone within 5 tiles is yanked in to about a tile from you and held there through the build, then the boom lands (85 damage + 0.7 s stun).
+- Check: fire it with enemies 3-5 tiles away; they should slide in straight away, stay put, then take the hit ~1.5 s later.
+
 ## v1.82.354
 - New game screen: no 1 player / 2 players picker. You make both characters; a second player joins whenever they're there: press ✕ on a second controller, or tap "+ Player 2 join" on the partner's panel (keyboard player 2 then uses arrows + Enter). "Leave" hands the partner back to you.
 
