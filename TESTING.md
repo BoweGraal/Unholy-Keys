@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.387
+- Jam room HEROES button (in the button stack, next to Dance / Start game; hidden during games). It opens a screen with every hero, grouped Tanks / Support / Damage, each showing their level (LV n). Tap a hero to see their kit and full rewards track (XP bar, the 10 levels, what's unlocked) and choose their loadout: skin, weapon, skill 2, kit (variant) and trail. Locked options say "play this hero to unlock it". The hero you leave selected becomes your pick for the next Push it game, and each hero keeps its own loadout. Esc or DONE closes it.
+
 ## v1.82.386
 - Pit boss Wall of death: the charge now leaves a burning trail on the ground along the whole path (glowing orange band, scorch marks, embers) for 3.5 s. Enemies standing in it take 11 every half second (jumping over it dodges). Maw and every teammate she charges past get a 90-point shield for 3.5 s ("SHIELDED"). The hit, FEEDBACK and half-healing on whoever she rams are unchanged.
 

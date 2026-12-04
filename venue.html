@@ -28,20 +28,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.386"></script>
-<script src="tune.js?v=1.82.386"></script>
-<script src="gfx.js?v=1.82.386"></script>
-<script src="chip.js?v=1.82.386"></script>
-<script src="assets.js?v=1.82.386"></script>
-<script src="art.js?v=1.82.386"></script>
-<script src="hero.js?v=1.82.386"></script>
-<script src="slots-world.js?v=1.82.386"></script>
-<script src="chart2.js?v=1.82.386"></script>
-<script src="qr.js?v=1.82.386"></script>
-<script src="voice.js?v=1.82.386"></script>
-<script src="instruments.js?v=1.82.386"></script>
-<script src="kart.js?v=1.82.386"></script>
-<script src="explain.js?v=1.82.386"></script>
+<script src="px8.js?v=1.82.387"></script>
+<script src="tune.js?v=1.82.387"></script>
+<script src="gfx.js?v=1.82.387"></script>
+<script src="chip.js?v=1.82.387"></script>
+<script src="assets.js?v=1.82.387"></script>
+<script src="art.js?v=1.82.387"></script>
+<script src="hero.js?v=1.82.387"></script>
+<script src="slots-world.js?v=1.82.387"></script>
+<script src="chart2.js?v=1.82.387"></script>
+<script src="qr.js?v=1.82.387"></script>
+<script src="voice.js?v=1.82.387"></script>
+<script src="instruments.js?v=1.82.387"></script>
+<script src="kart.js?v=1.82.387"></script>
+<script src="explain.js?v=1.82.387"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -221,7 +221,8 @@ body.tvplay #prGames button.tv-no{opacity:.35;filter:grayscale(1)}body.tvplay #p
 #actBtns button{font:700 18px/1 'Silkscreen',ui-monospace,monospace;color:#fff;background:rgba(20,18,32,.78);border:1px solid rgba(127,119,221,.45);border-radius:12px;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 /* jump on stage: your instrument fills the bottom half of the screen (a panel on a computer) */
 #stageBtn.on{background:#c8407e!important;border-color:#ff8ac8!important}#stageBtn:disabled{opacity:.45;cursor:default}
-body.practice #stageBtn,body.gaming #stageBtn{display:none!important}
+body.practice #stageBtn,body.gaming #stageBtn{display:none!important}body.gaming #heroBtn,body[class*="gaming"] #heroBtn{display:none!important}
+#pushPick.jam{position:fixed;z-index:900}#pushPick .pk-c sup{position:absolute;top:4px;right:6px;color:#F5C518;font-size:10px}#pushPick .pk-c{position:relative}
 #gStage{display:none;position:fixed;left:0;right:0;bottom:0;height:52vh;z-index:60;background:#0b0818;border-top:3px solid #ff8ac8;box-shadow:0 -4px 0 #07040f;flex-direction:column}
 #gStage.on{display:flex}
 #gStage .gs-hd{display:flex;align-items:center;gap:10px;padding:5px 10px;background:#140f26;font:700 11px 'Silkscreen',ui-monospace,monospace;color:#fff}#gStage .gs-hd b{color:#F5C518}#gStage .gs-hd span{flex:1;color:#9a93d8;font-size:9px}
@@ -1169,6 +1170,7 @@ select option,select optgroup{background:#1a1530;color:#fff}select option:checke
       <button id="voiceBtn" title="Voice chat between songs: your mic switches off while a song plays">&#127897; Voice</button>
       <button id="danceBtn" title="Dance (Space)">&#128131; Dance</button>
       <button id="stageBtn" title="Jump on stage and play an instrument between songs (up to 3 at a time; a song starting sends you back to the floor)">&#127908; Jump on stage</button>
+      <button id="heroBtn" title="Your heroes: rewards tracks, and pick the skin, weapon, skill and kit each one uses in Push it">&#127942; Heroes</button>
       <button id="prStart" title="Pick a mini game and a song">&#127918; Start game</button>
       <button id="prSkip" title="Skip the countdown">&#9193; Skip timer</button>
       <a id="prExit" href="?" title="Leave practice and go back to joining a show">&#10005; Leave practice</a>
@@ -8370,7 +8372,7 @@ var PUSHG=(function(){
   function stop(){if(LAB){LAB.booted=false;var lp=$("labPanel");if(lp)lp.remove();setTimeout(function(){window.ukPushTest(0);},600);}   /* the lab keeps going when a practice round ends */
     on=false;document.body.classList.remove("gaming-push");var u=$("pushUI");if(u)u.classList.remove("on");var c=$("pushCv");if(c)c.classList.remove("on");closePick();}
   /* ---- the loadout picker: the classes as cards, the four moves of the one you pick; it closes on GO ---- */
-  function openPick(){var b=$("pushPick");if(!b)return;pickOpen=true;document.body.classList.add("pu-picking");b.classList.add("on");var tm="You're on <b style='color:"+P.TEAM[team]+"'>"+P.TNAME[team]+"</b>: tug of war. The amp starts in the middle: push it all the way into "+P.TNAME[1-team]+"'s end, or have it on their side when the song ends";
+  function openPick(){var b=$("pushPick");if(!b)return;if(b.classList.contains("jam"))closeRewards();pickOpen=true;document.body.classList.add("pu-picking");b.classList.add("on");var tm="You're on <b style='color:"+P.TEAM[team]+"'>"+P.TNAME[team]+"</b>: tug of war. The amp starts in the middle: push it all the way into "+P.TNAME[1-team]+"'s end, or have it on their side when the song ends";
     var mid=going()&&!dead;if(mid)tm="Standing on your swap pad: pick a new fighter, or walk off to keep this one";
     var h='<button class="pk-go">'+(mid?"\u2713 BACK TO THE FIGHT":"\u2713 READY")+'</button><div class="pk-h">'+(mid?"SWITCH FIGHTER":"PICK YOUR FIGHTER")+'</div><div class="pk-t">'+tm+'</div>';
     /* rows: tanks, healers, utility (the rest of the support side), damage */
@@ -8448,6 +8450,23 @@ var PUSHG=(function(){
     else if(e.k==="botq"&&e.by===myId){banner(String(nameOf(e.id)).toUpperCase()+": "+P.CLASSES[e.c].name.toUpperCase()+" NEXT LIFE","#4CC38A");if(pickOpen)openPick();}
     else if(e.k==="pickok"&&e.by===myId){if(pickOpen)openPick();}
     else if(e.k==="botswap"&&e.for===myId){banner(nameOf(e.id).toUpperCase()+" TAKES "+P.CLASSES[e.c].name.toUpperCase(),"#4CC38A");}}
+  /* the jam room's HEROES screen: every hero's rewards track, and the loadout (skin, weapon, skill 2, kit, trail) each one takes into Push it.
+     It's the same panel as the in-game picker, lifted out of the game so it works between rounds */
+  var rwHero=null,rwHome=null;
+  function openRewards(c){var b=$("pushPick");if(!b)return;if(!rwHome){rwHome=b.parentNode;}if(b.parentNode!==document.body)document.body.appendChild(b);
+    var ks=Object.keys(P.CLASSES);try{rwHero=c||rwHero||localStorage.getItem("uk_push_cls")||ks[0];}catch(e){rwHero=c||ks[0];}if(!P.CLASSES[rwHero])rwHero=ks[0];
+    var h='<button class="pk-go" style="float:right">\u2713 DONE</button><div class="pk-h">YOUR HEROES</div><div class="pk-t">Play a hero in Push it to level up their rewards track. Tap a hero to make them your pick for the next game, then choose what they use: that\'s what you take in.</div>';
+    [["tank","TANKS","#3DF2FF"],["heal","SUPPORT","#4CC38A"],["dps","DAMAGE","#E8505B"]].forEach(function(gp){var row=ks.filter(function(k){return P.R2(k)===gp[0];});if(!row.length)return;h+='<div class="pk-g" style="color:'+gp[2]+'">'+gp[1]+'</div><div class="pk-row">';
+      row.forEach(function(k){var cl=P.CLASSES[k],lv=P.tierOf(xpOf(k));h+='<button class="pk-c'+(k===rwHero?' on':'')+'" data-c="'+k+'"><sup>LV '+lv+'</sup><canvas width="64" height="64"></canvas><b>'+cl.name+'</b>'+(window.UKHERO&&UKHERO.CAST[k]?'<em>'+UKHERO.CAST[k].name+'</em>':'')+'<i>'+cl.role+' · '+cl.hp+' HP</i></button>';});h+='</div>';});
+    var ml=myLoad(rwHero),LB={atk:"WEAPON",sp1:"SPELL",sp2:"SPELL",sup:"SUPER",pas:"PASSIVE"};h+='<div class="pk-kit">';P.CLASSES[rwHero].kit.forEach(function(m){var A2=m.k==="atk"&&ml.w&&P.ALTW[rwHero]?P.ALTW[rwHero]:m.k==="sp2"&&ml.a&&P.ALTS[rwHero]?P.ALTS[rwHero]:null;h+='<div class="pk-m"><span>'+LB[m.k]+'</span><b>'+(A2?A2.n:m.n)+'</b><i>'+(A2?A2.d:m.d)+'</i></div>';});h+='</div>'+rewardsHtml(rwHero);
+    var keepY=b.classList.contains("jam")?b.scrollTop:0;b.innerHTML=h;b.classList.add("on","jam");b.scrollTop=keepY;   /* picking something doesn't jump you back to the top */
+    Array.prototype.forEach.call(b.querySelectorAll(".pk-c[data-c]"),function(el){var cc=el.querySelector("canvas"),k=el.getAttribute("data-c"),sk=myLoad(k).sk;if(cc)portrait(cc,k+(sk?"~"+sk:""));el.onclick=function(){try{localStorage.setItem("uk_push_cls",k);}catch(e){}openRewards(k);};});   /* the hero you leave picked here is the one you start your next game as */
+    Array.prototype.forEach.call(b.querySelectorAll(".rw-b"),function(el){el.onclick=function(){if(el.classList.contains("lock")){banner("PLAY THIS HERO TO UNLOCK IT","#c9c3e6");return;}var pt={};pt[el.getAttribute("data-rw")]=+el.getAttribute("data-v");setMyLoad(rwHero,pt);openRewards(rwHero);};});
+    b.querySelector(".pk-go").onclick=closeRewards;}
+  function closeRewards(){var b=$("pushPick");if(!b)return;b.classList.remove("on","jam");b.innerHTML="";if(rwHome&&b.parentNode!==rwHome)rwHome.appendChild(b);}
+  window.ukHeroes=openRewards;
+  (function(){var hb=document.getElementById("heroBtn");if(hb)hb.onclick=function(e){e.preventDefault();hb.blur();openRewards();};})();
+  window.addEventListener("keydown",function(e){if(e.key==="Escape"){var b=$("pushPick");if(b&&b.classList.contains("jam"))closeRewards();}});
   function closePick(){pickOpen=false;pickFor=null;document.body.classList.remove("pu-picking");var b=$("pushPick");if(b)b.classList.remove("on");}
   /* the class card's picture: you, in your team colour, with the maul and the stone shield */
   function portrait(c,k){if(window.UKHERO&&UKHERO.CAST[String(k).split("~")[0]]){heroPortrait(c,k);return;}var gg=c.getContext("2d");gg.clearRect(0,0,64,64);gg.imageSmoothingEnabled=false;var v=viewers[myId]||{},lk=Object.assign({},v.look||lookOf(null,v.color,v.name),{topHex:P.TEAM[team]}),saved=ctx,sd=AVDIR,s1=AVSWORD,s2=AVSHIELD,s3=AVCAB,bard=k==="bard";
@@ -11869,7 +11888,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.386",SERVER_VERSION="";
+var PAGE_VERSION="1.82.387",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13254,8 +13273,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.386"></script>
-<script src="keyquest.js?v=1.82.386"></script>
+<script src="lab.js?v=1.82.387"></script>
+<script src="keyquest.js?v=1.82.387"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>
