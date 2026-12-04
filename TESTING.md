@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.391
+- Phone sideways (Push it): the fire stick and its button cluster sit about 70 px further right, out into the corner (they no longer leave the notch-side safe margin empty). Never closer than 6 px to the edge.
+
 ## v1.82.390
 - Every aimed ability is now queued (tap, see a preview of exactly where it'll go, aim with the right stick / mouse, let go / click). Newly queued:
   - Keytar Glissando (super): the beam's path and width.
