@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.416
+- Kart soccer: hold R1 (or E / Ctrl on a keyboard) to ease off and turn sharper. Top speed drops to about 72% and turning is nearly twice as quick while you hold it. Good for lining up shots and getting round the ball.
+- Goal top brought forward halfway, so the lean-back depth is subtler.
+
 ## v1.82.415
 - Kart soccer goals: the top of the goal (roof and crossbar) is set back toward the wall, so the posts lean back and the side nets show as slanted panels. The goal reads as a 3D box with depth, not a flat rectangle.
 

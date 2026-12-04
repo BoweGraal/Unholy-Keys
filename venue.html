@@ -39,20 +39,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.415"></script>
-<script src="tune.js?v=1.82.415"></script>
-<script src="gfx.js?v=1.82.415"></script>
-<script src="chip.js?v=1.82.415"></script>
-<script src="assets.js?v=1.82.415"></script>
-<script src="art.js?v=1.82.415"></script>
-<script src="hero.js?v=1.82.415"></script>
-<script src="slots-world.js?v=1.82.415"></script>
-<script src="chart2.js?v=1.82.415"></script>
-<script src="qr.js?v=1.82.415"></script>
-<script src="voice.js?v=1.82.415"></script>
-<script src="instruments.js?v=1.82.415"></script>
-<script src="kart.js?v=1.82.415"></script>
-<script src="explain.js?v=1.82.415"></script>
+<script src="px8.js?v=1.82.416"></script>
+<script src="tune.js?v=1.82.416"></script>
+<script src="gfx.js?v=1.82.416"></script>
+<script src="chip.js?v=1.82.416"></script>
+<script src="assets.js?v=1.82.416"></script>
+<script src="art.js?v=1.82.416"></script>
+<script src="hero.js?v=1.82.416"></script>
+<script src="slots-world.js?v=1.82.416"></script>
+<script src="chart2.js?v=1.82.416"></script>
+<script src="qr.js?v=1.82.416"></script>
+<script src="voice.js?v=1.82.416"></script>
+<script src="instruments.js?v=1.82.416"></script>
+<script src="kart.js?v=1.82.416"></script>
+<script src="explain.js?v=1.82.416"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8099,6 +8099,7 @@ var CTFG=(function(){
     C2.K_SPEED=T("kf.speed");C2.K_AIM_MS=T("kf.aim");C2.K_LAUNCH_CD=T("kf.launchCd");C2.K_PULSE_R=T("kf.impactR");C2.K_PULSE_MS=T("kf.impactCd");C2.K_SPIN_MS=T("kf.spin");C2.K_BOX_MS=T("kf.box");C2.K_SHIELD_MS=T("kf.shield");C2.K_NITRO_MS=T("kf.nitro");C2.K_TILE=T("kf.tile");
     if(ART.MOSH)ART.MOSH.TUG_MS=T("mp.tugMs");}
   setTimeout(function(){ctfTune();TUNE.onChange(ctfTune);},0);
+  var sTight=false;   /* kart soccer: R1 held, a little slower, much sharper turning */
   var soc=false,sZ=0,sVz=0,sBoostHeld=false,sFlipped=false,sHop=-1e9,sFlip=-1e9,sFlipA=0,sHeld=false,sBoost=1,sBoosting=false,sLastSrv=0,sBall=null,sPred=0,C=ART.CTF,kart=false,ka=0,ma=0,kv=0,nitroT=0,kfx=[],drift=false,dCharge=0,dDir=0,boostT=0,launchCd=0,hopT=0,sparks=[],spr={e:1,on:false},sprWant=false,on=false,map=null,I=null,st=null,me={x:0,y:0},push=[0,0],hold=0,lastT=0,team=0,others={},bots={},banT=0,roundN=0,face=0,cv=null,g=null,GO_BEAT=8;
   function $(id){return document.getElementById(id);}
   function ctfRound(){return GAME.mode==="ctf"||(typeof ROUND!=="undefined"&&ROUND.mode==="ctf");}
@@ -8185,8 +8186,9 @@ var CTFG=(function(){
     document.addEventListener("keydown",function(e){if(on&&kart&&(e.code==="KeyE"||e.code==="KeyF"||e.code==="Enter")){e.preventDefault();act("use");}});
     var dn=function(e){e.preventDefault();if(kart){if(soc)socPress(true);else act("pulse");b.classList.add("dn");return;}sprWant=true;b.classList.add("dn");try{b.setPointerCapture(e.pointerId);}catch(x){}},up=function(){sprWant=false;b.classList.remove("dn");};
     b.addEventListener("pointerdown",dn);b.addEventListener("pointerup",up);b.addEventListener("pointercancel",up);b.addEventListener("contextmenu",function(e){e.preventDefault();});
-    document.addEventListener("keydown",function(e){if(on&&soc&&(e.code==="Space"||e.code==="KeyX")){e.preventDefault();if(!e.repeat)socPress(true);return;}if(on&&soc&&(e.code==="ShiftLeft"||e.code==="ShiftRight"||e.code==="KeyC")){e.preventDefault();if(!e.repeat)driftOn(true);return;}if(on&&soc&&(e.code==="KeyQ"||e.code==="Comma")){e.preventDefault();socBoost(true);return;}if(on&&(e.code==="Space"||e.code==="ShiftLeft"||e.code==="ShiftRight")){if(kart){if(!e.repeat){if(e.code==="Space")act("pulse");else driftOn(true);}return;}sprWant=true;}if(on&&kart&&e.code==="KeyX"&&!e.repeat)driftOn(true);});
-    document.addEventListener("keyup",function(e){if(e.code==="Space"||e.code==="ShiftLeft"||e.code==="ShiftRight"||e.code==="KeyX"){sprWant=false;if(soc&&(e.code==="Space"||e.code==="KeyX"))socPress(false);}if(soc&&(e.code==="ShiftLeft"||e.code==="ShiftRight"||e.code==="KeyC"))driftOn(false);if(soc&&(e.code==="KeyQ"||e.code==="Comma"))socBoost(false);});
+    document.addEventListener("keydown",function(e){if(on&&soc&&(e.code==="Period"||e.code==="KeyE"||e.code==="ControlLeft")){e.preventDefault();sTight=true;return;}   /* R1 (or E / Ctrl): ease off and turn sharper */
+      if(on&&soc&&(e.code==="Space"||e.code==="KeyX")){e.preventDefault();if(!e.repeat)socPress(true);return;}if(on&&soc&&(e.code==="ShiftLeft"||e.code==="ShiftRight"||e.code==="KeyC")){e.preventDefault();if(!e.repeat)driftOn(true);return;}if(on&&soc&&(e.code==="KeyQ"||e.code==="Comma")){e.preventDefault();socBoost(true);return;}if(on&&(e.code==="Space"||e.code==="ShiftLeft"||e.code==="ShiftRight")){if(kart){if(!e.repeat){if(e.code==="Space")act("pulse");else driftOn(true);}return;}sprWant=true;}if(on&&kart&&e.code==="KeyX"&&!e.repeat)driftOn(true);});
+    document.addEventListener("keyup",function(e){if(e.code==="Period"||e.code==="KeyE"||e.code==="ControlLeft")sTight=false;if(e.code==="Space"||e.code==="ShiftLeft"||e.code==="ShiftRight"||e.code==="KeyX"){sprWant=false;if(soc&&(e.code==="Space"||e.code==="KeyX"))socPress(false);}if(soc&&(e.code==="ShiftLeft"||e.code==="ShiftRight"||e.code==="KeyC"))driftOn(false);if(soc&&(e.code==="KeyQ"||e.code==="Comma"))socBoost(false);});
     var up2=function(){if(soc)socPress(false);};b.addEventListener("pointerup",up2);b.addEventListener("pointercancel",up2);}
   function respawn(){var sp=C.spawnOf(I,st,myId);me.x=sp[0];me.y=sp[1];push=[0,0];hold=performance.now()+1500;}
   function nameOf(id){return id===myId?"You":(viewers[id]&&viewers[id].name)||"Someone";}
@@ -8241,9 +8243,9 @@ var CTFG=(function(){
           if(mg>0.2){var ta1=Math.atan2(inp2.y,inp2.x);ka+=Math.atan2(Math.sin(ta1-ka),Math.cos(ta1-ka))*Math.min(1,dt*(hopT>0?7:10));face=ART.face8(Math.cos(ka),Math.sin(ka),face);}
           if(hopT>0)hopT=Math.max(0,hopT-dt);else kv*=Math.pow(0.3,dt);dCharge=Math.min(C.K_AIM_MS/1000,dCharge+dt);sBoost=Math.min(1,sBoost+dt*0.09);}
         else if(inF){ka=ma=sFlipA;kv=Math.max(kv,C.K_SPEED*1.25);}   /* the front flip: a dive the way you pointed */
-        else{if(mg>0.2){var sta=Math.atan2(inp2.y,inp2.x),sda=Math.atan2(Math.sin(sta-ka),Math.cos(sta-ka)),str=dt*(inA?C.SOC.AIR_TURN:(7-3*Math.min(1,kv/C.K_SPEED)));ka+=Math.max(-str,Math.min(str,sda));face=ART.face8(Math.cos(ka),Math.sin(ka),face);}
+        else{if(mg>0.2){var sta=Math.atan2(inp2.y,inp2.x),sda=Math.atan2(Math.sin(sta-ka),Math.cos(sta-ka)),str=dt*(inA?C.SOC.AIR_TURN:(7-3*Math.min(1,kv/C.K_SPEED)))*(soc&&sTight?1.9:1);ka+=Math.max(-str,Math.min(str,sda));face=ART.face8(Math.cos(ka),Math.sin(ka),face);}
           if(sBoosting){sBoost=Math.max(0,sBoost-dt*0.5);ma=ka;kv+=(C.K_SPEED*C.SOC.BOOSTX-kv)*Math.min(1,dt*3);}   /* BOOST */
-          else{sBoost=Math.min(1,sBoost+dt*0.09);var stv=C.K_SPEED*Math.min(1,mg);if(sn<boostT)stv=Math.max(stv,kv);if(!inA)kv+=(stv-kv)*Math.min(1,dt*(sn<boostT?0.9:stv>kv?2.4:3.2));}}}
+          else{sBoost=Math.min(1,sBoost+dt*0.09);var stv=C.K_SPEED*Math.min(1,mg)*(sTight?0.72:1);if(sn<boostT)stv=Math.max(stv,kv);if(!inA)kv+=(stv-kv)*Math.min(1,dt*(sn<boostT?0.9:stv>kv?2.4:3.2));}}}
       else if(going&&!spin){var da=0;
         if(drift){   /* LAUNCH held: the same hop as Mars Rally, then you land in a slide that slows down while you aim with the stick; the charge builds while you hold */
           if(mg>0.2){var ta0=Math.atan2(inp2.y,inp2.x);ka+=Math.atan2(Math.sin(ta0-ka),Math.cos(ta0-ka))*Math.min(1,dt*(hopT>0?7:10));face=ART.face8(Math.cos(ka),Math.sin(ka),face);}
@@ -8379,7 +8381,7 @@ var CTFG=(function(){
     var b=beat();if(b<GO_BEAT){var n=Math.ceil(GO_BEAT-b);ART.pixText(g,b<0?"GET READY":n<=4?String(n):"GET READY",Wc/2,Hc*0.42,Math.max(3,Math.round(V.s/5)),"#fff","center","#000");}
     else if(b<GO_BEAT+1.5)ART.pixText(g,"GO!",Wc/2,Hc*0.42,Math.max(4,Math.round(V.s/4)),"#F5C518","center","#000");
     var hn=$("ctfHint");if(hn){var cf2=C.carrying(st,myId),early=beat()<GO_BEAT+16;hn.style.display=early||now<hold?"":"none";   /* just at the start (and when tagged), so it never sits over the game */
-      hn.textContent=soc?(matchMedia("(pointer:fine)").matches?"Point to drive · Space / left click: jump, again: front flip · Q / right click: boost (jump then boost to fly) · Shift: slide, let go to hop + launch · a ball on your hood rides along if you drive straight":"Drive with the stick · JUMP, again in the air: front flip · hold BOOST (jump then boost to fly) · hold SLIDE, aim, let go: hop + launch"):now<hold?"Tagged! Back in a moment…":cf2>=0?"You've got the flag! Get it back to your base":kart?(matchMedia("(pointer:fine)").matches?"Point to drive · hold left click: drift & aim, let go: LAUNCH · right click: IMPACT":"Grab their flag · LAUNCH: hold, aim, let go · IMPACT knocks your flag home"):st.flags[team].at?"They've got your flag! Tag the carrier to send it home":"Grab the "+C.TNAME[1-team].toLowerCase()+" flag · "+(matchMedia("(pointer:fine)").matches?"point to run · hold click to sprint":"block them with your body · hold SPRINT (Space)");}
+      hn.textContent=soc?(matchMedia("(pointer:fine)").matches?"Point to drive · Space / left click: jump, again: front flip · Q / right click: boost (jump then boost to fly) · Shift: slide, let go to hop + launch · E / Ctrl (R1): ease off and turn sharper · a ball on your hood rides along if you drive straight":"Drive with the stick · JUMP, again in the air: front flip · hold BOOST (jump then boost to fly) · hold SLIDE, aim, let go: hop + launch"):now<hold?"Tagged! Back in a moment…":cf2>=0?"You've got the flag! Get it back to your base":kart?(matchMedia("(pointer:fine)").matches?"Point to drive · hold left click: drift & aim, let go: LAUNCH · right click: IMPACT":"Grab their flag · LAUNCH: hold, aim, let go · IMPACT knocks your flag home"):st.flags[team].at?"They've got your flag! Tag the carrier to send it home":"Grab the "+C.TNAME[1-team].toLowerCase()+" flag · "+(matchMedia("(pointer:fine)").matches?"point to run · hold click to sprint":"block them with your body · hold SPRINT (Space)");}
   }
   window.ukCtf=function(){return{spr:{e:+spr.e.toFixed(2),on:spr.on},refill:st&&st.refill,on:on,me:{x:+me.x.toFixed(2),y:+me.y.toFixed(2)},team:team,caps:st&&st.caps,flags:st&&st.flags,score:st&&st.score,teams:st&&st.teams,beat:+beat().toFixed(2),pos:st&&st.pos,bots:Object.keys(bots).reduce(function(o,k){o[k]=[bots[k].x,bots[k].y];return o;},{})};};
   window.ukCtfTp=function(x,y){if(!/[?&]practice/.test(location.search))return;me.x=x;me.y=y;};   /* test hook: move yourself (test runs only) */
@@ -11993,7 +11995,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.415",SERVER_VERSION="";
+var PAGE_VERSION="1.82.416",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13378,8 +13380,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.415"></script>
-<script src="keyquest.js?v=1.82.415"></script>
+<script src="lab.js?v=1.82.416"></script>
+<script src="keyquest.js?v=1.82.416"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>
