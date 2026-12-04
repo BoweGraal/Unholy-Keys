@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.378
+- Rewards tracks are a slower grind: about 33 games (5 min each) to finish one hero. Each tier costs roughly 0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 6 and 8 games. Total XP for tiers 1-10: 600 · 1,800 · 3,600 · 6,000 · 9,000 · 12,600 · 17,400 · 23,400 · 30,600 · 40,200. XP already earned is kept (so levels may drop to match the new costs).
+
 ## v1.82.377
 - Kart soccer **TUNE** menu (button top left, in game): sliders for zoom, kart speed, boost power, jump height, air boost lift, kart gravity, ball gravity, ball bounce, wall bounce, ball rolling drag, hit pop and flip kick power, plus Reset all. Saved on this device. In practice everything applies; online the server runs the ball, so only your kart and the zoom change.
 - Kick-off: everyone is lined up on their kick-off spot (facing the other goal) until GO and again for each kick-off after a goal, and a big bouncing **YOU** arrow sits over your kart at the start and every kick-off.
