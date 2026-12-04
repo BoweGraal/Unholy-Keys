@@ -28,20 +28,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.383"></script>
-<script src="tune.js?v=1.82.383"></script>
-<script src="gfx.js?v=1.82.383"></script>
-<script src="chip.js?v=1.82.383"></script>
-<script src="assets.js?v=1.82.383"></script>
-<script src="art.js?v=1.82.383"></script>
-<script src="hero.js?v=1.82.383"></script>
-<script src="slots-world.js?v=1.82.383"></script>
-<script src="chart2.js?v=1.82.383"></script>
-<script src="qr.js?v=1.82.383"></script>
-<script src="voice.js?v=1.82.383"></script>
-<script src="instruments.js?v=1.82.383"></script>
-<script src="kart.js?v=1.82.383"></script>
-<script src="explain.js?v=1.82.383"></script>
+<script src="px8.js?v=1.82.384"></script>
+<script src="tune.js?v=1.82.384"></script>
+<script src="gfx.js?v=1.82.384"></script>
+<script src="chip.js?v=1.82.384"></script>
+<script src="assets.js?v=1.82.384"></script>
+<script src="art.js?v=1.82.384"></script>
+<script src="hero.js?v=1.82.384"></script>
+<script src="slots-world.js?v=1.82.384"></script>
+<script src="chart2.js?v=1.82.384"></script>
+<script src="qr.js?v=1.82.384"></script>
+<script src="voice.js?v=1.82.384"></script>
+<script src="instruments.js?v=1.82.384"></script>
+<script src="kart.js?v=1.82.384"></script>
+<script src="explain.js?v=1.82.384"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8524,7 +8524,7 @@ var PUSHG=(function(){
   /* PC alt fire on the right mouse button, where a class has a natural one: Bard heal notes, Conductor heal beam, Shredder feedback beam.
      Left click is then the plain attack (Bard red notes, Conductor zap). Everyone else: right click does nothing (R is the ultimate). */
   var ALT={bard:1,cond:1,shred:1,tech:1};
-  function altDown(){var c=st&&st.cls[myId];if(!ALT[c]||dead||!going())return false;if(c==="tech"){drumToggle();return true;}if(c==="shred"){beamDown();mouse.altB=true;return true;}mouse.alt=true;altFire();return true;}
+  function altDown(){var c=st&&st.cls[myId];if(ALT[c]&&c!=="tech"&&c!=="shred"&&(dead||!going())){mouse.alt=true;return true;}if(!ALT[c]||dead||!going())return false;   /* held through the countdown or a respawn: it starts firing the moment you can */if(c==="tech"){drumToggle();return true;}if(c==="shred"){beamDown();mouse.altB=true;return true;}mouse.alt=true;altFire();return true;}
   function altFire(){var c=st.cls[myId];if(c==="bard")pluck(true);else if(c==="cond"){var now=performance.now();if(now<swEnd)return;swEnd=now+XC.cond.cd;var a=aimAng();face=a;(anim[myId]=anim[myId]||{}).pl=now;act("atk",{a:a,heal:1,n:FINEP&&mouse.on&&lastV?Math.min(400,10+Math.round(Math.hypot(mouse.x-lastV.X(me.x),mouse.y-(lastV.Y(me.y)-lastV.s*0.5))/lastV.s*10)):undefined,crit:onBeat()});}}
   function altUp(){if(mouse.altB){mouse.altB=false;beamUp();}if(mouse.altSh){mouse.altSh=false;act("sh0",{});}mouse.alt=false;}
   function shoot(){if(dead)return;var now=performance.now();if(now<swEnd)return;var cr=onBeat(),so=st.solo&&(st.solo[myId]||0)>Date.now();var BW=P.W(st,myId,"BOLT");swEnd=now+(so?BW.solo:cr?BW.beat:BW.cd);var a=aimAng();face=a;(anim[myId]=anim[myId]||{}).pl=now;act("atk",{a:a,crit:cr});}
@@ -11859,7 +11859,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.383",SERVER_VERSION="";
+var PAGE_VERSION="1.82.384",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13244,8 +13244,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.383"></script>
-<script src="keyquest.js?v=1.82.383"></script>
+<script src="lab.js?v=1.82.384"></script>
+<script src="keyquest.js?v=1.82.384"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>

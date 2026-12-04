@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.384
+- Conductor heal (and every held attack) dropping out: your game and the server both used the exact same cooldown, so whenever a press reached the server even a few ms early (normal network jitter) it was thrown away silently. In a test with ordinary jitter, 1 in 3 of the Conductor's heals went missing, and a lag spike could drop several in a row. Now an attack up to 70 ms early still counts: 200 of 200 heals land in the same test.
+- Holding R2 / right click (heal) during the countdown or while knocked out now starts healing the moment you can, instead of doing nothing (or switching to the normal baton) until you let go and press again.
+- Alternate skills (rewards tier 6) did nothing online: the server didn't accept that move at all. Fixed (worked in practice only before).
+
 ## v1.82.383
 - Kart soccer: after a goal the whole field resets for the kick-off. The ball goes back to the middle, every kart (players and bots) snaps to its kick-off spot facing the other goal and waits there for the countdown, all four boost pick-ups come back, and your boost refills. Jumps, flips and slides in progress are cancelled. Bots used to drive slowly back to their spots instead.
 
