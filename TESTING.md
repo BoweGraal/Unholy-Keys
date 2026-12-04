@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.352
+- New game screen: pronouns replaced by a simple Gender row: ♂, ♀ or ⚲ (neither), shown as a symbol. Older saved choices carry over.
+
 ## v1.82.351
 - Push: the fire stick's knob swells very slightly (up to 6%, about 2 px) on each beat. It's biggest inside the crit window and normal between beats, so you can time a crit. It still moves with your thumb as before.
 
