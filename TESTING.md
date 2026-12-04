@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.393
+- Rewards loadout (picker and jam room Heroes screen): the line under WEAPON / SKILL 2 / KIT now describes whichever option is selected, with its name in front. With Standard picked you see the normal weapon (e.g. "Charged shot: hold the stick to charge…"); with the alternative picked you see that one ("Arpeggiator: no charging…"). Before, it always showed the alternative's text, even on Standard.
+
 ## v1.82.392
 - One of each hero per team. In the fighter picker, heroes your teammates are playing are greyed out with that teammate's name on them and can't be picked (tapping says who's playing it). Picking for one of your bots works the same way (your own hero counts as taken). The picker redraws if a teammate changes hero while it's open.
 - The rule is enforced by the referee too: picking a hero a teammate already has is refused. If a bot on your team has it, the bot moves to another hero of the same role that nobody has, and you get it.
