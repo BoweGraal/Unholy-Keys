@@ -39,20 +39,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.399"></script>
-<script src="tune.js?v=1.82.399"></script>
-<script src="gfx.js?v=1.82.399"></script>
-<script src="chip.js?v=1.82.399"></script>
-<script src="assets.js?v=1.82.399"></script>
-<script src="art.js?v=1.82.399"></script>
-<script src="hero.js?v=1.82.399"></script>
-<script src="slots-world.js?v=1.82.399"></script>
-<script src="chart2.js?v=1.82.399"></script>
-<script src="qr.js?v=1.82.399"></script>
-<script src="voice.js?v=1.82.399"></script>
-<script src="instruments.js?v=1.82.399"></script>
-<script src="kart.js?v=1.82.399"></script>
-<script src="explain.js?v=1.82.399"></script>
+<script src="px8.js?v=1.82.400"></script>
+<script src="tune.js?v=1.82.400"></script>
+<script src="gfx.js?v=1.82.400"></script>
+<script src="chip.js?v=1.82.400"></script>
+<script src="assets.js?v=1.82.400"></script>
+<script src="art.js?v=1.82.400"></script>
+<script src="hero.js?v=1.82.400"></script>
+<script src="slots-world.js?v=1.82.400"></script>
+<script src="chart2.js?v=1.82.400"></script>
+<script src="qr.js?v=1.82.400"></script>
+<script src="voice.js?v=1.82.400"></script>
+<script src="instruments.js?v=1.82.400"></script>
+<script src="kart.js?v=1.82.400"></script>
+<script src="explain.js?v=1.82.400"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8548,6 +8548,8 @@ var PUSHG=(function(){
      that way the shot's path on screen goes exactly through where you clicked */
   var padA=null,padAt=0;
   function jump(){if(dead||!going()||!st||P.cdLeft(st,myId,"jump",Date.now())>0||(st.stun[myId]||0)>Date.now())return;(anim[myId]=anim[myId]||{}).jump=performance.now();act("jump",{});}
+  /* the drum roll goes off the moment you push the stick (no waiting for the release); keep holding it to sweep the roll round */
+  function goNow(){return armed==="xsp2"&&st&&st.cls[myId]==="drum";}
   function aimAng(){if(stk.id!==null&&stk.a!==null)return stk.a;var UP=window.UKPAD;if(UP&&UP.on){var pn=performance.now();if(Math.hypot(UP.rx,UP.ry)>0.3){padA=Math.atan2(UP.ry,UP.rx);padAt=pn;}if(padA!==null&&pn-padAt<1500)return padA;}   /* a controller: the right stick aims (and holds its aim a moment after you let go) */
     if(mouse.on&&FINEP&&lastV){var dx=mouse.x-lastV.X(me.x),dy=mouse.y-(lastV.Y(me.y)-lastV.s*0.5);if(Math.hypot(dx,dy)>8)return Math.atan2(dy,dx);}return face;}
   function input(){var x=(held.right?1:0)-(held.left?1:0),y=(held.down?1:0)-(held.up?1:0);if(joy.id!==null&&Math.hypot(joy.x,joy.y)>0.15){x=joy.x;y=joy.y;}var m=Math.hypot(x,y);if(m>1){x/=m;y/=m;}return{x:x,y:y};}
@@ -8698,8 +8700,8 @@ var PUSHG=(function(){
     function hold(id,dn,up){var b=$(id);if(!b)return;b.addEventListener("pointerdown",function(e){e.preventDefault();e.stopPropagation();try{b.setPointerCapture(e.pointerId);}catch(x){}b.classList.add("dn");dn();});
       ["pointerup","pointercancel","lostpointercapture"].forEach(function(ev){b.addEventListener(ev,function(){if(!b.classList.contains("dn"))return;b.classList.remove("dn");if(up)up();});});b.addEventListener("contextmenu",function(e){e.preventDefault();});}
     (function(){var b=$("puAtk"),kn=b.querySelector("em");
-      function at(e){var r=b.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy),R=r.width*0.32;stk.a=d>R*0.35?Math.atan2(dy,dx):null;if(armed&&stk.a!==null){armA=stk.a;armM=Math.min(1,Math.max(0,(d/R-0.35)/0.65));}var m=Math.min(1,d/R);kn.style.transform=d>2?"translate("+Math.round(dx/(d||1)*m*R)+"px,"+Math.round(dy/(d||1)*m*R)+"px)":"";}
-      b.addEventListener("pointerdown",function(e){e.preventDefault();e.stopPropagation();try{b.setPointerCapture(e.pointerId);}catch(x){}stk.id=e.pointerId;b.classList.add("dn");at(e);if(stk.a!==null)face=stk.a;if(armed){armA=stk.a;armDown();}else swing();});
+      function at(e){var r=b.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy),R=r.width*0.32;stk.a=d>R*0.35?Math.atan2(dy,dx):null;if(armed&&stk.a!==null){armA=stk.a;armM=Math.min(1,Math.max(0,(d/R-0.35)/0.65));if(goNow())armUp();}var m=Math.min(1,d/R);kn.style.transform=d>2?"translate("+Math.round(dx/(d||1)*m*R)+"px,"+Math.round(dy/(d||1)*m*R)+"px)":"";}
+      b.addEventListener("pointerdown",function(e){e.preventDefault();e.stopPropagation();try{b.setPointerCapture(e.pointerId);}catch(x){}stk.id=e.pointerId;b.classList.add("dn");var wa=!!armed;at(e);if(stk.a!==null)face=stk.a;if(armed){armA=stk.a;armDown();}else if(!wa)swing();});
       b.addEventListener("pointermove",function(e){if(e.pointerId!==stk.id)return;at(e);});
       ["pointerup","pointercancel","lostpointercapture"].forEach(function(ev){b.addEventListener(ev,function(e){if(e.pointerId!==stk.id)return;var wasArmed=!!armed;if(wasArmed)armUp();stk.id=null;stk.a=null;kn.style.transform="";b.classList.remove("dn");atkUp();});});
       b.addEventListener("contextmenu",function(e){e.preventDefault();});})();hold("puS1",function(){if(isBard()||isShred()||xcls())return wallDown();arm("cab");});hold("puSup",superMove);hold("puS2",function(){if(altSk()||isBard()||xcls())return boulder();arm(isShred()?"beam":"rock");});
@@ -8801,6 +8803,7 @@ var PUSHG=(function(){
   /* ---- the frame ---- */
   var pickSig="";
   function tick(){if(!on)return;var now=performance.now(),dn=Date.now(),dt=Math.min(0.05,(now-(lastT||now))/1000);lastT=now;
+    if(goNow()&&window.UKPAD&&UKPAD.on&&Math.hypot(UKPAD.rx,UKPAD.ry)>0.45){armA=Math.atan2(UKPAD.ry,UKPAD.rx);armUp();}   /* a controller: same, the right stick starts the roll */
     if(pickOpen&&st){var sg=Object.keys(st.teams).filter(function(k){return st.teams[k]===team;}).sort().map(function(k){return st.cls[k];}).join(",");if(sg!==pickSig){var fresh=!pickSig;pickSig=sg;if(!fresh)openPick();}}else pickSig="";   /* a teammate changed hero while you're picking: redraw, so what's taken is right */
     var bnow=beat(),go=going();
     var cnt=bnow>=GO_BEAT?0:bnow>=GO_BEAT-4?Math.ceil(GO_BEAT-bnow):bnow>-50?9:-1;if(cnt!==goCnt){if(cnt===0&&goCnt>0){banner("GO!","#4CC38A");closePick();}else if(cnt>0&&cnt<=4)banner(String(cnt),"#F5C518");goCnt=cnt;}
@@ -11965,7 +11968,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.399",SERVER_VERSION="";
+var PAGE_VERSION="1.82.400",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13350,8 +13353,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.399"></script>
-<script src="keyquest.js?v=1.82.399"></script>
+<script src="lab.js?v=1.82.400"></script>
+<script src="keyquest.js?v=1.82.400"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>

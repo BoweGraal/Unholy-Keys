@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.400
+- Drum roll: after tapping ROLL, the roll starts the moment you push the right stick (touch stick or controller), in that direction. You no longer wait to let go. Keep holding the stick to sweep it round. Mouse/keyboard still aims and clicks as before.
+
 ## v1.82.399 (server: needs the Render redeploy)
 - Server updates no longer strand people. When Render swaps in a new server it now tells every room first ("Server updating: reconnecting you in a moment…"). The host's room comes back under the same code, and players rejoin it automatically ("Back in!"). The game in progress restarts, but nobody has to find the room again.
 - Network readout: F3 or ` on a keyboard, three fingers on a phone screen, or ?net in the address. It shows ping, how often game updates arrive (and the worst gap), fps, compression, and low detail. Tap it to turn low detail on/off.
