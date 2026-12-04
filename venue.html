@@ -39,20 +39,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.411"></script>
-<script src="tune.js?v=1.82.411"></script>
-<script src="gfx.js?v=1.82.411"></script>
-<script src="chip.js?v=1.82.411"></script>
-<script src="assets.js?v=1.82.411"></script>
-<script src="art.js?v=1.82.411"></script>
-<script src="hero.js?v=1.82.411"></script>
-<script src="slots-world.js?v=1.82.411"></script>
-<script src="chart2.js?v=1.82.411"></script>
-<script src="qr.js?v=1.82.411"></script>
-<script src="voice.js?v=1.82.411"></script>
-<script src="instruments.js?v=1.82.411"></script>
-<script src="kart.js?v=1.82.411"></script>
-<script src="explain.js?v=1.82.411"></script>
+<script src="px8.js?v=1.82.412"></script>
+<script src="tune.js?v=1.82.412"></script>
+<script src="gfx.js?v=1.82.412"></script>
+<script src="chip.js?v=1.82.412"></script>
+<script src="assets.js?v=1.82.412"></script>
+<script src="art.js?v=1.82.412"></script>
+<script src="hero.js?v=1.82.412"></script>
+<script src="slots-world.js?v=1.82.412"></script>
+<script src="chart2.js?v=1.82.412"></script>
+<script src="qr.js?v=1.82.412"></script>
+<script src="voice.js?v=1.82.412"></script>
+<script src="instruments.js?v=1.82.412"></script>
+<script src="kart.js?v=1.82.412"></script>
+<script src="explain.js?v=1.82.412"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8379,7 +8379,7 @@ var CTFG=(function(){
     var b=beat();if(b<GO_BEAT){var n=Math.ceil(GO_BEAT-b);ART.pixText(g,b<0?"GET READY":n<=4?String(n):"GET READY",Wc/2,Hc*0.42,Math.max(3,Math.round(V.s/5)),"#fff","center","#000");}
     else if(b<GO_BEAT+1.5)ART.pixText(g,"GO!",Wc/2,Hc*0.42,Math.max(4,Math.round(V.s/4)),"#F5C518","center","#000");
     var hn=$("ctfHint");if(hn){var cf2=C.carrying(st,myId),early=beat()<GO_BEAT+16;hn.style.display=early||now<hold?"":"none";   /* just at the start (and when tagged), so it never sits over the game */
-      hn.textContent=soc?(matchMedia("(pointer:fine)").matches?"Point to drive · Space / left click: jump, again: front flip · Q / right click: boost (jump then boost to fly) · Shift: slide, let go to hop + launch · drop the ball on your hood to dribble":"Drive with the stick · JUMP, again in the air: front flip · hold BOOST (jump then boost to fly) · hold SLIDE, aim, let go: hop + launch"):now<hold?"Tagged! Back in a moment…":cf2>=0?"You've got the flag! Get it back to your base":kart?(matchMedia("(pointer:fine)").matches?"Point to drive · hold left click: drift & aim, let go: LAUNCH · right click: IMPACT":"Grab their flag · LAUNCH: hold, aim, let go · IMPACT knocks your flag home"):st.flags[team].at?"They've got your flag! Tag the carrier to send it home":"Grab the "+C.TNAME[1-team].toLowerCase()+" flag · "+(matchMedia("(pointer:fine)").matches?"point to run · hold click to sprint":"block them with your body · hold SPRINT (Space)");}
+      hn.textContent=soc?(matchMedia("(pointer:fine)").matches?"Point to drive · Space / left click: jump, again: front flip · Q / right click: boost (jump then boost to fly) · Shift: slide, let go to hop + launch · a ball on your hood rides along if you drive straight":"Drive with the stick · JUMP, again in the air: front flip · hold BOOST (jump then boost to fly) · hold SLIDE, aim, let go: hop + launch"):now<hold?"Tagged! Back in a moment…":cf2>=0?"You've got the flag! Get it back to your base":kart?(matchMedia("(pointer:fine)").matches?"Point to drive · hold left click: drift & aim, let go: LAUNCH · right click: IMPACT":"Grab their flag · LAUNCH: hold, aim, let go · IMPACT knocks your flag home"):st.flags[team].at?"They've got your flag! Tag the carrier to send it home":"Grab the "+C.TNAME[1-team].toLowerCase()+" flag · "+(matchMedia("(pointer:fine)").matches?"point to run · hold click to sprint":"block them with your body · hold SPRINT (Space)");}
   }
   window.ukCtf=function(){return{spr:{e:+spr.e.toFixed(2),on:spr.on},refill:st&&st.refill,on:on,me:{x:+me.x.toFixed(2),y:+me.y.toFixed(2)},team:team,caps:st&&st.caps,flags:st&&st.flags,score:st&&st.score,teams:st&&st.teams,beat:+beat().toFixed(2),pos:st&&st.pos,bots:Object.keys(bots).reduce(function(o,k){o[k]=[bots[k].x,bots[k].y];return o;},{})};};
   window.ukCtfTp=function(x,y){if(!/[?&]practice/.test(location.search))return;me.x=x;me.y=y;};   /* test hook: move yourself (test runs only) */
@@ -11993,7 +11993,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.411",SERVER_VERSION="";
+var PAGE_VERSION="1.82.412",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13378,8 +13378,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.411"></script>
-<script src="keyquest.js?v=1.82.411"></script>
+<script src="lab.js?v=1.82.412"></script>
+<script src="keyquest.js?v=1.82.412"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>

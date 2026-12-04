@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.412 (shared rules: needs the Render redeploy)
+- Kart soccer: the sticky dribble is gone. A ball on top of your kart just sits on the hood with grip. Drive straight and it travels with you. Turn and the kart slides out from under it, so it rolls off the side (a gentle turn keeps it under a second, a sharp turn drops it in about a quarter second). Hop with it on the hood to pop it up. Enemies knock it off by hitting it like any ball.
+
 ## v1.82.411
 - Real 8-way facing everywhere:
   - The Push it heroes only had front, side and back pictures, so the diagonals showed the straight front or back (it looked like 4 directions). They now have proper three-quarter turns. Front-diagonal: the body turned with the far side narrowed and in shadow, the head in profile looking the way they're facing, the far arm tucked behind. Back-diagonal: the body turned away with the far side shaded and a sliver of cheek/ear. The left diagonals are mirrored.
