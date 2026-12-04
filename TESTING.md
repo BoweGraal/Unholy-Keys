@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.415
+- Kart soccer goals: the top of the goal (roof and crossbar) is set back toward the wall, so the posts lean back and the side nets show as slanted panels. The goal reads as a 3D box with depth, not a flat rectangle.
+
 ## v1.82.414 (shared rules: needs the Render redeploy)
 - Kart soccer bots rotate instead of ball-chasing. Each bot ranks its whole team (players too) the same way:
   - the one best placed (closest to the spot behind the ball, on the right side of it) attacks;
