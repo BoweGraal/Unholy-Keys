@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.361
+- Push, Conductor:
+  - **Tuba player** replaces Tempo shift: tap, aim, let go. A tuba player pops up there for 5 s and alternates notes: red ones at the nearest enemy (16 each), green ones healing the most-hurt teammate (18 each), within 6 tiles. 110 HP: enemies can knock him out. Cooldown 10 s.
+  - **Orchestra** replaces Fermata (ult): tap, aim, let go. Musicians sit down in a ring (radius 2.6) where you aim; for 3.5 s nobody walks in or out (both teams) and shots don't get through. Anyone standing right on the line as it goes up can walk free.
+- Check: trap enemies inside with you outside; trap your team inside to protect them.
+
 ## v1.82.360
 - Push, Shredder: the guitar is slung low at the hip with the neck angled down; one hand is on the frets, the other picks at the body (idle strum on the beat, a fast strum on each shot). Facing away, it's behind him as before.
 - Guitar solo (ult): neck thrown up high, the fretting hand runs up and down the neck, tremolo picking, headbanging, sparks flying off the neck, and the strings flash.
