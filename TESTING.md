@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.381
+- Kart soccer boost pick-ups: one in each corner of the pitch (a gold pad with a bobbing lightning bolt). Drive over a lit one (on the ground or a low hop) to fill your boost to 100% ("BOOST FULL!"). It goes dark and a gold ring fills back up round it; it's back 10 s later. The referee (server) decides who got it, so everyone sees the same pads.
+
 ## v1.82.380
 - Kart soccer LIFT + BOOST: jump, then hold Square / L1 / Q / right click. You climb at the same steady rate every time (it doesn't matter whether you were rising or falling when you pressed it) up to a ceiling a bit higher than before, hold there while the boost lasts, and speed up the way you point. Turning in the air is quicker, and while boosting you go straight where the nose points (no sliding sideways). Let go and you drop as normal. A front flip still cancels the lift.
 - TUNE menu: "Air boost lift" is now the climb speed, plus a new "Air turning" slider.

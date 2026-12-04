@@ -28,20 +28,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.380"></script>
-<script src="tune.js?v=1.82.380"></script>
-<script src="gfx.js?v=1.82.380"></script>
-<script src="chip.js?v=1.82.380"></script>
-<script src="assets.js?v=1.82.380"></script>
-<script src="art.js?v=1.82.380"></script>
-<script src="hero.js?v=1.82.380"></script>
-<script src="slots-world.js?v=1.82.380"></script>
-<script src="chart2.js?v=1.82.380"></script>
-<script src="qr.js?v=1.82.380"></script>
-<script src="voice.js?v=1.82.380"></script>
-<script src="instruments.js?v=1.82.380"></script>
-<script src="kart.js?v=1.82.380"></script>
-<script src="explain.js?v=1.82.380"></script>
+<script src="px8.js?v=1.82.381"></script>
+<script src="tune.js?v=1.82.381"></script>
+<script src="gfx.js?v=1.82.381"></script>
+<script src="chip.js?v=1.82.381"></script>
+<script src="assets.js?v=1.82.381"></script>
+<script src="art.js?v=1.82.381"></script>
+<script src="hero.js?v=1.82.381"></script>
+<script src="slots-world.js?v=1.82.381"></script>
+<script src="chart2.js?v=1.82.381"></script>
+<script src="qr.js?v=1.82.381"></script>
+<script src="voice.js?v=1.82.381"></script>
+<script src="instruments.js?v=1.82.381"></script>
+<script src="kart.js?v=1.82.381"></script>
+<script src="explain.js?v=1.82.381"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8135,6 +8135,7 @@ var CTFG=(function(){
   function nameOf(id){return id===myId?"You":(viewers[id]&&viewers[id].name)||"Someone";}
   function events(ev){(ev||[]).forEach(function(e){
     if(soc){if(e.k==="goal"){banner((e.by===myId?"YOU SCORED! ":e.own?"OWN GOAL! ":"")+C.TNAME[e.t]+" "+e.s[0]+" - "+e.s[1],C.TEAM[e.t]);if(e.by===myId&&PRACTICE.on)GAME.moshPts(500);setTimeout(function(){if(!on||!soc)return;var sp=C.spawnOf(I,st,myId);me.x=sp[0];me.y=sp[1];kv=0;ka=ma=team?Math.PI:0;sBoost=1;sZ=0;sVz=0;sFlipped=false;},1400);}   /* back to your spot for the kick-off */
+      else if(e.k==="bpad"){var pq=C.socPads(I)[e.i];if(pq)kfx.push({x:pq[0],y:pq[1],r:1.2,t:performance.now(),col:"#F5C518"});if(st.soc){st.soc.pads=st.soc.pads||[0,0,0,0];st.soc.pads[e.i]=Date.now()+C.SOC.PAD_MS;}if(e.id===myId){sBoost=1;banner("BOOST FULL!","#F5C518");}}
       else if(e.k==="kick"){kfx.push({x:st.soc.b.x,y:st.soc.b.y,r:0.9,t:performance.now(),col:"#F5C518"});if(e.id===myId)banner("FLIP KICK!","#F5C518");}
       else if(e.k==="bank"){kfx.push({x:e.x,y:e.y,r:0.7,t:performance.now(),col:"#3DF2FF"});}   /* off the boards: a flash where it hit */
       else if(e.k==="drib"&&e.id===myId)banner("ON THE HOOD! HOP OR FLIP TO RELEASE","#4CC38A");
@@ -8265,7 +8266,7 @@ var CTFG=(function(){
     /* the centre stage: the song's video lies on the ground in the middle of the arena (it shows through a hole in this canvas, so everyone drives over it) */
     var CS=C.stage(I),vidOn=!soc&&!!(JT&&JT.video)&&perfHere();V.hole=vidOn?CS.vid:null;
     if(vidOn){var hx=V.X(CS.vid.x),hy=V.Y(CS.vid.y),hw=CS.vid.w*V.s,hh=CS.vid.h*V.s;g.clearRect(hx,hy,hw,hh);ctfScreen(hx,hy,hw,hh);}else ctfScreen(null);
-    if(soc)C.drawSoc(g,I,V,now,Math.max(0,beat()));else C.draw(g,map,I,V,now,st);
+    if(soc)C.drawSoc(g,I,V,now,Math.max(0,beat()),st);else C.draw(g,map,I,V,now,st);
     var sb=soc&&st.soc?st.soc.b:null;if(sb&&sb.z<0.6)C.drawDisco(g,V,sb.x,sb.y,sb.z,now,st.soc.drib===myId);   /* the ball on the floor goes under the karts */
     if(vidOn){var bw=Math.max(2,Math.round(V.s/8));g.strokeStyle="#2a2440";g.lineWidth=bw;g.strokeRect(V.X(CS.vid.x)-bw/2,V.Y(CS.vid.y)-bw/2,CS.vid.w*V.s+bw,CS.vid.h*V.s+bw);}
     if(perfHere()&&!soc){C.platform(g,V,CS.plat,now);var psv=PERF_S,pc=ctx;PERF_S=Math.max(1,Math.round(V.s/16));ctx=g;try{drawPerformer(V.X(CS.px),V.Y(CS.py));}finally{PERF_S=psv;ctx=pc;}}   /* the performer, in the middle of the arena on a little stage */
@@ -8324,7 +8325,7 @@ var CTFG=(function(){
   window.ukCtfTp=function(x,y){if(!/[?&]practice/.test(location.search))return;me.x=x;me.y=y;};   /* test hook: move yourself (test runs only) */
   window.ukKsocTest=function(nb){window.__testKsoc=1;window.__testMode="ctf";ukWalkTest(nb===undefined?5:nb);window.__testKsoc=0;};
   window.ukSocZ=function(){return +sZ.toFixed(2)+(sBoosting?" boosting":"");};
-  window.ukSoc=function(){return st&&st.soc?{b:st.soc.b,s:st.soc.score,d:st.soc.drib,me:me,team:team,ko:st.soc.ko-Date.now()}:null;};
+  window.ukSoc=function(){return st&&st.soc?{b:st.soc.b,s:st.soc.score,d:st.soc.drib,me:me,team:team,ko:st.soc.ko-Date.now(),pads:st.soc.pads,boost:sBoost}:null;};
   window.ukKflagTest=function(nb){window.__testKflag=1;window.__testMode="ctf";ukWalkTest(nb===undefined?5:nb);window.__testKflag=0;};
   window.ukCtfTest=function(nb){window.__testMode="ctf";ukWalkTest(nb===undefined?5:nb);};
   return{start:start,stop:stop,tick:tick,draw:draw,onMsg:onMsg,ctfRound:ctfRound,get on(){return on;}};
@@ -11855,7 +11856,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.380",SERVER_VERSION="";
+var PAGE_VERSION="1.82.381",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13240,8 +13241,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.380"></script>
-<script src="keyquest.js?v=1.82.380"></script>
+<script src="lab.js?v=1.82.381"></script>
+<script src="keyquest.js?v=1.82.381"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>
