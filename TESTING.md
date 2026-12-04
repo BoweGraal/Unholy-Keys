@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.385
+- End-of-game XP tracker: under the "+XP · hero · Level" line there's now a bar for your current level. It fills from where you were to where you are (the part you already had is darker, this game's XP slides in bright green; after a level up it fills from empty). Above it: LEVEL n · XP into this level / XP the level needs · LEVEL n+1. Below it: how much XP is left, what the next level unlocks, and about how many more games like this one that is. At level 10 it shows TRACK COMPLETE.
+
 ## v1.82.384
 - Conductor heal (and every held attack) dropping out: your game and the server both used the exact same cooldown, so whenever a press reached the server even a few ms early (normal network jitter) it was thrown away silently. In a test with ordinary jitter, 1 in 3 of the Conductor's heals went missing, and a lag spike could drop several in a row. Now an attack up to 70 ms early still counts: 200 of 200 heals land in the same test.
 - Holding R2 / right click (heal) during the countdown or while knocked out now starts healing the moment you can, instead of doing nothing (or switching to the normal baton) until you let go and press again.
