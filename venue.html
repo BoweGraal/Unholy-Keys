@@ -28,20 +28,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.350"></script>
-<script src="tune.js?v=1.82.350"></script>
-<script src="gfx.js?v=1.82.350"></script>
-<script src="chip.js?v=1.82.350"></script>
-<script src="assets.js?v=1.82.350"></script>
-<script src="art.js?v=1.82.350"></script>
-<script src="hero.js?v=1.82.350"></script>
-<script src="slots-world.js?v=1.82.350"></script>
-<script src="chart2.js?v=1.82.350"></script>
-<script src="qr.js?v=1.82.350"></script>
-<script src="voice.js?v=1.82.350"></script>
-<script src="instruments.js?v=1.82.350"></script>
-<script src="kart.js?v=1.82.350"></script>
-<script src="explain.js?v=1.82.350"></script>
+<script src="px8.js?v=1.82.351"></script>
+<script src="tune.js?v=1.82.351"></script>
+<script src="gfx.js?v=1.82.351"></script>
+<script src="chip.js?v=1.82.351"></script>
+<script src="assets.js?v=1.82.351"></script>
+<script src="art.js?v=1.82.351"></script>
+<script src="hero.js?v=1.82.351"></script>
+<script src="slots-world.js?v=1.82.351"></script>
+<script src="chart2.js?v=1.82.351"></script>
+<script src="qr.js?v=1.82.351"></script>
+<script src="voice.js?v=1.82.351"></script>
+<script src="instruments.js?v=1.82.351"></script>
+<script src="kart.js?v=1.82.351"></script>
+<script src="explain.js?v=1.82.351"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8316,6 +8316,7 @@ var PUSHG=(function(){
   function onBeat(){var b=beat();if(b<0)return false;var f=b-Math.floor(b);return f<0.18||f>0.88;}
   function isBard(){return st&&st.cls[myId]==="bard";}
   function isShred(){return st&&st.cls[myId]==="shred";}
+  var pulseEm=null;
   var atkHeld=false,beamOn=false,slideA=null,healMode=false,armed=null,armA=null,armM=null;   /* armM: how far the aim stick is pushed (0-1) while a skill's queued */
   /* where a dropped skill lands: under the cursor on PC; with a stick, how far it's pushed (right out = full range, eased back = closer); short of any wall */
   var DROPS={"dj:xsp1":function(){return P.TABLE.far;},"dj:xsp2":function(){return P.SHIELD.far;},"cond:xsp1":function(){return P.SHIFT.far;},"road:xsp1":function(){return P.TURRET.far;},"road:xsp2":function(){return P.TRAP.far;},"key:xsp2":function(){return P.PAD.far;}};
@@ -8694,6 +8695,8 @@ var PUSHG=(function(){
     finally{ctx=saved;AVDIR=sDir;AVSWORD=null;AVSHIELD=false;AVCAB=false;}
     /* boulders (rolling on between server updates), hits, dust, rings */
     window.__pushMe=[V.X(me.x),V.Y(me.y)];   /* tests: where you are on screen */
+    /* the fire stick's knob swells the tiniest bit on the beat: at its biggest inside the crit window, normal between beats */
+    if(!pulseEm)pulseEm=document.querySelector("#puAtk em");if(pulseEm){var bb=beat(),bf=bb<0?-1:bb-Math.floor(bb),pz=bf<0?0:bf<0.18?1-bf/0.18:bf>0.88?(bf-0.88)/0.12:0;pulseEm.style.scale=pz>0?(1+0.06*pz).toFixed(3):"";}
     if(++rspN%90===0){var live={};st.rocks.forEach(function(r){live[r.i]=1;});for(var rk in RSP)if(!live[rk])delete RSP[rk];}
     st.rocks.forEach(function(r){var X=V.X(r.x),Y=V.Y(r.y),sp0=RSP[r.i];
       if(!sp0){var mo=r.by&&MUZ[r.by],hh0=r.k==="stick"&&r.hand!==undefined&&r.by&&HANDS[r.by];if(hh0)mo={x:hh0.x,y:hh0.y,dx:hh0.h[r.hand][0],dy:hh0.h[r.hand][1]};sp0=RSP[r.i]={x:r.x,y:r.y,ox:mo?(V.X(mo.x)+mo.dx*V.s-X)/V.s:0,oy:mo?(V.Y(mo.y)+mo.dy*V.s-(Y-V.s*0.5))/V.s:0};}   /* how far the muzzle is from where the shot really is */
@@ -11661,7 +11664,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.350",SERVER_VERSION="";
+var PAGE_VERSION="1.82.351",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13046,8 +13049,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.350"></script>
-<script src="keyquest.js?v=1.82.350"></script>
+<script src="lab.js?v=1.82.351"></script>
+<script src="keyquest.js?v=1.82.351"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>
