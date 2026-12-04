@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.386
+- Pit boss Wall of death: the charge now leaves a burning trail on the ground along the whole path (glowing orange band, scorch marks, embers) for 3.5 s. Enemies standing in it take 11 every half second (jumping over it dodges). Maw and every teammate she charges past get a 90-point shield for 3.5 s ("SHIELDED"). The hit, FEEDBACK and half-healing on whoever she rams are unchanged.
+
 ## v1.82.385
 - End-of-game XP tracker: under the "+XP · hero · Level" line there's now a bar for your current level. It fills from where you were to where you are (the part you already had is darker, this game's XP slides in bright green; after a level up it fills from empty). Above it: LEVEL n · XP into this level / XP the level needs · LEVEL n+1. Below it: how much XP is left, what the next level unlocks, and about how many more games like this one that is. At level 10 it shows TRACK COMPLETE.
 
