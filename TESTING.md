@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.356
+- Push fighter picker: the confirm button (READY / BACK TO THE FIGHT) is now top right, green, and stays pinned there while you scroll the list.
+
 ## v1.82.355
 - Push, DJ Bass drop: the pull now happens the moment you fire it. Everyone within 5 tiles is yanked in to about a tile from you and held there through the build, then the boom lands (85 damage + 0.7 s stun).
 - Check: fire it with enemies 3-5 tiles away; they should slide in straight away, stay put, then take the hit ~1.5 s later.
