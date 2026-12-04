@@ -9,6 +9,17 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Unholy Keys Play">
 <title>Unholy Keys — Live</title>
+<script>/* low detail mode: drawing at 1x instead of the screen's 2x is 4 times fewer pixels a frame, the biggest win on an
+   older phone (pixel art barely changes). Turned on from the network readout, or by itself when a game keeps dropping frames */
+var UKLOW=false;try{UKLOW=localStorage.getItem("uk_low")==="1";}catch(e){}
+function UKDPR(){return UKLOW?1:Math.min(2,window.devicePixelRatio||1);}
+/* game errors go to the server's log (a few at most), so crashes testers don't mention still get seen */
+(function(){var sent=0,seen={};function rep(m,src,ln,col,st){if(sent>=8)return;var k=String(m).slice(0,120)+ln;if(seen[k])return;seen[k]=1;sent++;
+  try{var u=String(typeof LIVE_URL!=="undefined"?LIVE_URL:"").replace(/^ws/,"http").replace(/\/+$/,"");if(!u)return;var b=JSON.stringify({m:String(m).slice(0,300),s:String(src||"").split("/").pop().slice(0,80),l:ln|0,c:col|0,st:String(st||"").slice(0,600),v:document.title.slice(0,40),p:location.pathname.split("/").pop(),ua:navigator.userAgent.slice(0,120)});
+    if(navigator.sendBeacon)navigator.sendBeacon(u+"/err",b);else fetch(u+"/err",{method:"POST",body:b,keepalive:true});}catch(e){}}
+  window.addEventListener("error",function(e){rep(e.message,e.filename,e.lineno,e.colno,e.error&&e.error.stack);});
+  window.addEventListener("unhandledrejection",function(e){var r=e.reason;rep("unhandled: "+(r&&r.message||r),"",0,0,r&&r.stack);});})();
+</script>
 <script>/* iPhones can't make a web page fullscreen (and the Home Screen app already is), so the fullscreen buttons are hidden there */
 (function(){try{var d=document.documentElement,ios=/iPhone|iPod/.test(navigator.userAgent),api=!!(d.requestFullscreen||d.webkitRequestFullscreen),app=window.navigator.standalone||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);if(ios||!api||app)d.classList.add("no-fs");}catch(e){}})();</script>
 <style>html.no-fs #vFsBtn,html.no-fs #vFsTip,html.no-fs #jFsBtn,html.no-fs #mb-fs,html.no-fs #fsBtn,html.no-fs #fsTip{display:none!important}html.no-fs #prExit{left:10px!important}html.no-fs #hudTL{left:14px!important}@media (orientation:landscape) and (max-height:520px){#skiHint{left:150px!important;right:380px;transform:none!important;bottom:calc(var(--chatH) + 14px)!important;max-width:none!important;font-size:11px!important}}   /* short landscape: the ski hint sits between the stick and the buttons */#fdUI .fd-subs button{border-color:#3DF2FF;color:#3DF2FF}#fdUI .fd-subs button.on{background:#3DF2FF;color:#0a1020;border-color:#fff}   /* sub-styles are cyan everywhere, styles are pink */
@@ -28,20 +39,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.398"></script>
-<script src="tune.js?v=1.82.398"></script>
-<script src="gfx.js?v=1.82.398"></script>
-<script src="chip.js?v=1.82.398"></script>
-<script src="assets.js?v=1.82.398"></script>
-<script src="art.js?v=1.82.398"></script>
-<script src="hero.js?v=1.82.398"></script>
-<script src="slots-world.js?v=1.82.398"></script>
-<script src="chart2.js?v=1.82.398"></script>
-<script src="qr.js?v=1.82.398"></script>
-<script src="voice.js?v=1.82.398"></script>
-<script src="instruments.js?v=1.82.398"></script>
-<script src="kart.js?v=1.82.398"></script>
-<script src="explain.js?v=1.82.398"></script>
+<script src="px8.js?v=1.82.399"></script>
+<script src="tune.js?v=1.82.399"></script>
+<script src="gfx.js?v=1.82.399"></script>
+<script src="chip.js?v=1.82.399"></script>
+<script src="assets.js?v=1.82.399"></script>
+<script src="art.js?v=1.82.399"></script>
+<script src="hero.js?v=1.82.399"></script>
+<script src="slots-world.js?v=1.82.399"></script>
+<script src="chart2.js?v=1.82.399"></script>
+<script src="qr.js?v=1.82.399"></script>
+<script src="voice.js?v=1.82.399"></script>
+<script src="instruments.js?v=1.82.399"></script>
+<script src="kart.js?v=1.82.399"></script>
+<script src="explain.js?v=1.82.399"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -2561,8 +2572,9 @@ function connectWS(){
     handleMsg(msg);
   };
   var sock=ws;
-  ws.onclose=function(){
+  ws.onclose=function(ev){
     if(ws!==sock)return; /* an older socket closing must not restart a newer one */
+    if(ev&&ev.code===1012&&!RESTARTING){RESTARTING=Date.now()+120000;netToast("Server updating: reconnecting you in a moment\u2026","#F5C518");}   /* closed for an update */
     wsReady=false;
     RECON.n++;if(!stopReconnect)setTimeout(function(){if(!stopReconnect)connectWS();},RECON.n<3?1200:3000);   /* quick first retries after a blip */
   };
@@ -2653,7 +2665,32 @@ function sendPos(x,y,ex){
   wsSend(pm);
 }
 
+var RESTARTING=0;   /* the server told us it's updating: rejoin quietly until the room's back */
+/* ── the network / performance readout ──
+   Ping (round trip to the server), how old the latest game update is, frames a second, compression, low detail.
+   Open it with F3 or ` on a keyboard, three fingers on the screen, or ?net in the address. It also measures your ping
+   for the server's fair-hit check, so pings go out whether or not it's showing (one tiny message every 2 s). */
+var NETM=(function(){var rtt=0,lastGame=0,age=[],fr=0,fps=60,lowT=0,on=false,el=null,autoLow=false,userSet=false;try{userSet=localStorage.getItem("uk_low")!==null;on=/[?&]net\b/.test(location.search)||localStorage.getItem("uk_net")==="1";}catch(e){}
+  function ping(){try{if(typeof ws!=="undefined"&&ws&&ws.readyState===1)ws.send(JSON.stringify({type:"ping",t:Math.round(performance.now()),rtt:rtt||undefined}));}catch(e){}}
+  setInterval(ping,2000);
+  function pong(m){var r=performance.now()-(+m.t||0);if(r>=0&&r<5000)rtt=rtt?Math.round(rtt*0.6+r*0.4):Math.round(r);}
+  function seen(t){if(t==="push"||t==="ctf"||t==="batch"||t==="pos"){var n=performance.now();if(lastGame)age.push(n-lastGame);if(age.length>40)age.shift();lastGame=n;}}
+  var last=performance.now();(function loop(){fr++;var n=performance.now();if(n-last>=1000){fps=Math.round(fr*1000/(n-last));fr=0;last=n;tick();}requestAnimationFrame(loop);})();
+  function inGame(){return /gaming/.test(document.body.className);}
+  function tick(){
+    if(inGame()&&!UKLOW&&!userSet&&document.visibilityState==="visible"){if(fps<38)lowT++;else lowT=0;if(lowT>=6){UKLOW=true;autoLow=true;netToast("Low detail on for smoother play (tap it in the network readout to change)","#3DB2FF");try{window.dispatchEvent(new Event("resize"));}catch(e){}}}   /* keeps dropping frames: draw at 1x */
+    if(!on)return;if(!el){el=document.createElement("div");el.id="netHud";el.style.cssText="position:fixed;left:6px;bottom:6px;z-index:99998;background:rgba(10,8,20,.82);border:1px solid #3a2f63;color:#cfe;font:11px/1.5 ui-monospace,monospace;padding:5px 8px;white-space:pre;pointer-events:auto";
+      el.onclick=function(){UKLOW=!UKLOW;autoLow=false;userSet=true;try{localStorage.setItem("uk_low",UKLOW?"1":"0");}catch(e){}tick();};document.body.appendChild(el);}
+    var gap=age.length?Math.round(age.reduce(function(a,b){return a+b;},0)/age.length):0,mx=age.length?Math.round(Math.max.apply(null,age)):0,since=lastGame?Math.round(performance.now()-lastGame):0,cmp=typeof ws!=="undefined"&&ws&&/deflate/.test(ws.extensions||"");
+    var col=function(v,a,b){return v<=a?"#4CC38A":v<=b?"#F5C518":"#E8505B";};
+    el.innerHTML='<span style="color:'+col(rtt,80,160)+'">ping '+(rtt||"–")+' ms</span>\n<span style="color:'+col(mx,120,300)+'">updates every '+gap+' ms (worst '+mx+')</span>'+(inGame()&&since>800?' <span style="color:#E8505B">late '+since+' ms</span>':'')+'\n<span style="color:'+col(60-fps,10,25)+'">'+fps+' fps</span>  '+(cmp?'compressed':'uncompressed')+'\n<u style="cursor:pointer">low detail: '+(UKLOW?(autoLow?"on (auto)":"on"):"off")+'</u>';}
+  function toggle(){on=!on;try{localStorage.setItem("uk_net",on?"1":"0");}catch(e){}if(!on&&el){el.remove();el=null;}else tick();}
+  window.addEventListener("keydown",function(e){if(e.key==="F3"||e.key==="`"){e.preventDefault();toggle();}});
+  window.addEventListener("touchstart",function(e){if(e.touches&&e.touches.length===3)toggle();},{passive:true});
+  return{pong:pong,seen:seen,rtt:function(){return rtt;},toggle:toggle};})();
+function netToast(t,c){var d=document.getElementById("netToast");if(!d){d=document.createElement("div");d.id="netToast";d.style.cssText="position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99999;padding:8px 14px;background:#120d1e;border:2px solid #F5C518;color:#fff;font:12px 'Press Start 2P',monospace;pointer-events:none;transition:opacity .4s";document.body.appendChild(d);}d.textContent=t;d.style.borderColor=c||"#F5C518";d.style.opacity="1";clearTimeout(d._t);d._t=setTimeout(function(){d.style.opacity="0";},5000);}
 function handleMsg(msg){
+  NETM.seen(msg.type);if(msg.type==="pong"){NETM.pong(msg);return;}
   if(msg.type==="batch"){(msg.m||[]).forEach(function(x){if(x&&x.type==="pos"&&x.id===myId)return;handleMsg(x);});return;}   /* the server's gathered positions: everyone else's latest */
   if(msg.type==="song-req-res"){SONGREQ.result(msg);return;}
   if(msg.type==="ball"){BALL.msg(msg);return;}
@@ -2667,13 +2704,15 @@ function handleMsg(msg){
   if(msg.type==="kq-act"){if(window.KQ)KQ.live.act(msg);return;}
   if(msg.type==="count-skips"){SKIPS={have:msg.have|0,need:msg.need|0,n:ROUND.n};return;}
   var t=msg.type;
+  if(t==="server-restart"){RESTARTING=Date.now()+120000;netToast("Server updating: reconnecting you in a moment\u2026","#F5C518");return;}
+  if(t==="error"&&RESTARTING>Date.now()&&/not found/i.test(String(msg.msg||""))){setTimeout(function(){try{ws&&ws.close();}catch(e){}},2500);return;}   /* the host's room isn't back yet: keep trying quietly */
   if(t==="error"){
     /* e.g. "Room not found": this used to be ignored, leaving you alone in an empty venue */
     backToJoin(safeText(msg.msg,80)||"Could not join that room");
     return;
   }
   if(t==="room-state"){if(msg.av!==undefined)TVSYNC.av(msg.av);if(msg.tvp)TVSYNC.set(msg.tvp);if(msg.band)ART.BAND.set(msg.band.m,msg.band.p);if(msg.stage)setTimeout(function(){STAGEUP.onList(msg.stage);},0);SRV.reported(msg.host,msg.hostName);if(msg.round&&msg.round.tug)setTimeout(function(){MOSH.onTug({s:msg.round.tug});},0);if(msg.version){SERVER_VERSION=String(msg.version).slice(0,20);showVersion();}
-    myId=msg.yourId||msg.myId;
+    myId=msg.yourId||msg.myId;if(RESTARTING){RESTARTING=0;netToast("Back in! (the server updated)","#4CC38A");}
     viewers={}; /* fresh list: after a reconnect the old one still held everyone, including a stale copy of you */
     if(Array.isArray(msg.viewers)){
       msg.viewers.forEach(function(v){
@@ -5000,7 +5039,7 @@ var GAME=(function(){
     if(mode==="free")return;
     meCv=meCv||document.getElementById("gameMe");if(!meCv||!meCv.offsetWidth)return;
     meG=meG||meCv.getContext("2d");
-    var dpr=Math.min(2,window.devicePixelRatio||1),w=meCv.clientWidth,h=meCv.clientHeight;
+    var dpr=UKDPR(),w=meCv.clientWidth,h=meCv.clientHeight;
     if(meCv.width!==Math.round(w*dpr)||meCv.height!==Math.round(h*dpr)){meCv.width=Math.round(w*dpr);meCv.height=Math.round(h*dpr);}
     meG.setTransform(dpr,0,0,dpr,0,0);meG.clearRect(0,0,w,h);
     var m=me();if(!m)return;
@@ -5018,7 +5057,7 @@ var GAME=(function(){
     }finally{ctx=saved;}
   }
   function size(){
-    var dpr=Math.min(2,window.devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;
+    var dpr=UKDPR(),w=cv.clientWidth,h=cv.clientHeight;
     if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);}
     CW=w;CH=h;g.setTransform(dpr,0,0,dpr,0,0);
   }
@@ -6754,7 +6793,7 @@ var SWEEP=(function(){
     FIN={t0:performance.now(),list:list,win:best,el:el};el.classList.add("on");requestAnimationFrame(finFrame);}
   function money(n){return "$"+Math.round(n).toLocaleString();}
   function finFrame(){if(!FIN)return;var now=performance.now(),t=(now-FIN.t0)/1000;if(t>13){FIN.el.classList.remove("on");FIN=null;return;}
-    var cv=FIN.el.querySelector("canvas"),dpr=Math.min(2,window.devicePixelRatio||1),CW=Math.round(innerWidth*dpr),CH=Math.round(innerHeight*dpr);if(cv.width!==CW||cv.height!==CH){cv.width=CW;cv.height=CH;}
+    var cv=FIN.el.querySelector("canvas"),dpr=UKDPR(),CW=Math.round(innerWidth*dpr),CH=Math.round(innerHeight*dpr);if(cv.width!==CW||cv.height!==CH){cv.width=CW;cv.height=CH;}
     var g=cv.getContext("2d");g.imageSmoothingEnabled=false;var L=FIN.list,n=L.length,slot=CW/(n+1.3),q=Math.max(1,Math.floor(Math.min(slot/26,CH/150))),fy=Math.round(CH*0.46);
     /* the store behind: pink wall, signs, the floor */
     g.fillStyle="#e8c7bf";g.fillRect(0,0,CW,fy);g.fillStyle="#cfa79c";g.fillRect(0,fy-4*q,CW,4*q);g.fillStyle="#e6e3dc";g.fillRect(0,fy,CW,CH-fy);
@@ -7294,7 +7333,7 @@ var WALK=(function(){
     });
   }
   function drawPad(now,b,c,r,d,f,tripped){
-    if(!pad)return;var dpr=Math.min(2,window.devicePixelRatio||1),w=pad.clientWidth,hh=pad.clientHeight;
+    if(!pad)return;var dpr=UKDPR(),w=pad.clientWidth,hh=pad.clientHeight;
     if(pad.width!==Math.round(w*dpr)||pad.height!==Math.round(hh*dpr)){pad.width=Math.round(w*dpr);pad.height=Math.round(hh*dpr);}
     var g=pg;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,hh);
     var S=Math.min(w,hh)/2,cx=w/2,cy=hh/2,si=b>=GO_BEAT?styleAt(b):order[0],st=STY[si],beatK=1-((b%1)+1)%1;
@@ -7973,7 +8012,7 @@ var SKI=(function(){
     fadeK+=((show?1:0)-fadeK)*0.06;c.classList.toggle("on",fadeK>0.02);c.style.opacity=fadeK.toFixed(3);
     var mc=$("mainCanvas");if(mc){var tl=show&&fadeK<0.98;if(tl!==tilted){tilted=tl;mc.classList.toggle("ski-tilt",tl);}}
     if(fadeK<=0.02)return;
-    var dpr=Math.min(2,window.devicePixelRatio||1);if(c.width!==Math.round(W*dpr)||c.height!==Math.round(H*dpr)){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);}
+    var dpr=UKDPR();if(c.width!==Math.round(W*dpr)||c.height!==Math.round(H*dpr)){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);}
     g=c.getContext("2d");g.setTransform(dpr,0,0,dpr,0,0);g.imageSmoothingEnabled=false;
     var V=view(),z=V.z,now=performance.now(),y0=y-H*0.5/z-40,y1=y+H*0.58/z+60;
     SK.ground(g,W,H,z,V.sx,V.sy,camX,y0,y1);
@@ -8271,7 +8310,7 @@ var CTFG=(function(){
   function socZ(id,now){var S=st&&st.soc;if(!S)return 0;if(id===myId)return sZ;if(S.kzR&&S.kzR[id]!==undefined)return S.kzR[id];if(S.kz&&S.kz[id]&&Date.now()-S.kz[id][1]<400)return S.kz[id][0];var left=id===myId?C.SOC.HOP_MS-(performance.now()-sHop):((S.hopR&&S.hopR[id])||(S.hop&&S.hop[id])||0)-Date.now();if(left<=0||left>C.SOC.HOP_MS)return 0;var u=1-left/C.SOC.HOP_MS;return 4*u*(1-u)*C.SOC.HOP_Z;}
   function draw(){
     var show=ctfRound()&&on,c=$("ctfCv");if(!c)return;c.classList.toggle("on",show);if(!show)return;
-    var dpr=Math.min(2,window.devicePixelRatio||1),Wc=c.clientWidth,Hc=c.clientHeight;if(c.width!==Math.round(Wc*dpr)||c.height!==Math.round(Hc*dpr)){c.width=Math.round(Wc*dpr);c.height=Math.round(Hc*dpr);}
+    var dpr=UKDPR(),Wc=c.clientWidth,Hc=c.clientHeight;if(c.width!==Math.round(Wc*dpr)||c.height!==Math.round(Hc*dpr)){c.width=Math.round(Wc*dpr);c.height=Math.round(Hc*dpr);}
     g.setTransform(dpr,0,0,dpr,0,0);g.imageSmoothingEnabled=false;g.fillStyle="#07041a";g.fillRect(0,0,Wc,Hc);
     var chatH=parseFloat(getComputedStyle(document.body).getPropertyValue("--chatH"))||0,TOP=36,BOT=chatH>0?chatH+4:0,V=C.cam(I,Wc,Hc,TOP,BOT,me,kart,window.ukGZ(soc?"ksoc":kart?"kflag":"ctf")),now=performance.now();lastV=V;
     g.save();g.beginPath();g.rect(0,TOP,Wc,Hc-TOP-BOT);g.clip();   /* the arena stays in its window as the camera follows you */
@@ -8839,7 +8878,7 @@ var PUSHG=(function(){
     if(healer&&fr<1){var cz=Math.max(2,Math.round(hh/3)),cx=hx-fw-cz*4,cy=hy+Math.round(hh/2),pc=low?(flash?"#fff":"#4CE07A"):"#4CE07A";   /* the healer sees a green cross on anyone who needs it */
       g.fillStyle="#000";g.fillRect(cx-cz*2-1,cy-cz/2-1-cz/2,cz*4+2,cz*2+2);g.fillRect(cx-cz/2-1-cz/2,cy-cz*2-1,cz*2+2,cz*4+2);g.fillStyle=pc;g.fillRect(cx-cz*2,cy-cz/2-cz/2,cz*4,cz*2);g.fillRect(cx-cz/2-cz/2,cy-cz*2,cz*2,cz*4);}}
   function draw(){var show=pushRound()&&on,c=$("pushCv");if(!c)return;c.classList.toggle("on",show);if(!show)return;
-    var dpr=Math.min(2,window.devicePixelRatio||1),Wc=c.clientWidth,Hc=c.clientHeight;if(c.width!==Math.round(Wc*dpr)||c.height!==Math.round(Hc*dpr)){c.width=Math.round(Wc*dpr);c.height=Math.round(Hc*dpr);}
+    var dpr=UKDPR(),Wc=c.clientWidth,Hc=c.clientHeight;if(c.width!==Math.round(Wc*dpr)||c.height!==Math.round(Hc*dpr)){c.width=Math.round(Wc*dpr);c.height=Math.round(Hc*dpr);}
     g.setTransform(dpr,0,0,dpr,0,0);g.imageSmoothingEnabled=false;g.fillStyle="#0c0816";g.fillRect(0,0,Wc,Hc);
     var chatH=parseFloat(getComputedStyle(document.body).getPropertyValue("--chatH"))||0,TOP=36,BOT=chatH>0?chatH+4:0,now=performance.now(),dn=Date.now(),V=C.cam(I,Wc,Hc,TOP,BOT,me,false,LAB?LAB.zoom:window.ukGZ("push")*(Wc>Hc&&Hc<560?0.66:Wc<1000?1:1));if(LAB)labFrame(now);   /* phone sideways: further out, so more of the fight shows; upright: a little closer */var shk=now-shakeAt<320?(1-(now-shakeAt)/320)*V.s*0.12:0;if(shk){V.ox+=Math.round((Math.random()-0.5)*2*shk);V.oy+=Math.round((Math.random()-0.5)*2*shk);}   /* a bit further out than capture the flag: more of the fight in view */lastV=V;
     g.save();g.beginPath();g.rect(0,TOP,Wc,Hc-TOP-BOT);g.clip();
@@ -11926,7 +11965,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.398",SERVER_VERSION="";
+var PAGE_VERSION="1.82.399",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13311,8 +13350,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.398"></script>
-<script src="keyquest.js?v=1.82.398"></script>
+<script src="lab.js?v=1.82.399"></script>
+<script src="keyquest.js?v=1.82.399"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>

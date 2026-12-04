@@ -1688,6 +1688,16 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.399 (server: needs the Render redeploy)
+- Server updates no longer strand people. When Render swaps in a new server it now tells every room first ("Server updating: reconnecting you in a moment…"). The host's room comes back under the same code, and players rejoin it automatically ("Back in!"). The game in progress restarts, but nobody has to find the room again.
+- Network readout: F3 or ` on a keyboard, three fingers on a phone screen, or ?net in the address. It shows ping, how often game updates arrive (and the worst gap), fps, compression, and low detail. Tap it to turn low detail on/off.
+- Low detail mode draws at 1x instead of 2x (4 times fewer pixels a frame). It turns itself on if a game stays under ~38 fps for 6 seconds (unless you've chosen yourself).
+- Fair hits in Push it: the server keeps the last second of everyone's positions. Swings, cones, beams and stuns are checked against where targets were on the attacker's screen (half their ping plus 60 ms, at most 200 ms). Projectiles are unchanged.
+- Speed check in Push it: a move faster than the hero can go (allowing for knockbacks, dashes, respawns and lag bursts) is cut short on the server.
+- Kart soccer ball: 30 updates a second (was 20).
+- Game errors on players' devices are sent to the server (8 per page at most). /health shows clientErrors, the last 5, movesCapped, and timer lag.
+- Load test: 10 soccer rooms x 6 players at 30 Hz, about a third of one CPU core, timer lag p99 3.3 ms. Restart test: SIGTERM, everyone told, host room restored, players rejoined.
+
 ## v1.82.398 (server: needs the Render redeploy)
 - Live server networking for real-time play:
   - Compression (permessage-deflate) on every game connection. Browsers handle it automatically. In a load test, kart soccer traffic went from 8 KB/s to 1.7 KB/s per player (about 4.5-6.7x smaller). The live audio/visual stream is sent uncompressed as before (it's already compact).
