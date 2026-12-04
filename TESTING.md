@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.360
+- Push, Shredder: the guitar is slung low at the hip with the neck angled down; one hand is on the frets, the other picks at the body (idle strum on the beat, a fast strum on each shot). Facing away, it's behind him as before.
+- Guitar solo (ult): neck thrown up high, the fretting hand runs up and down the neck, tremolo picking, headbanging, sparks flying off the neck, and the strings flash.
+
 ## v1.82.359
 - Push, Drummer: the Kick drum is now a **Drum roll**: tap (no aiming) for six quick hits 0.1 s apart on anyone right in front of you (1.9 tiles), 12 each (72 total), the last one knocks back. Cooldown 4 s (was 6.5 s).
 
