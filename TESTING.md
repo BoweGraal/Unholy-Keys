@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.379
+- Kart soccer flip kick: a front flip that touches the ball now sends it straight the way you flipped (your kart's own speed barely bends it) and pops it up a little. A flipping kart reaches a bit further and all the way down to the floor, so flipping from a jump still catches a ball on the ground. Online, your screen shows the kick straight away instead of waiting for the server.
+
 ## v1.82.378
 - Rewards tracks are a slower grind: about 33 games (5 min each) to finish one hero. Each tier costs roughly 0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 6 and 8 games. Total XP for tiers 1-10: 600 · 1,800 · 3,600 · 6,000 · 9,000 · 12,600 · 17,400 · 23,400 · 30,600 · 40,200. XP already earned is kept (so levels may drop to match the new costs).
 
