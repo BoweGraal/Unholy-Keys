@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.368
+- Push: holding fire (R1 on a controller, or holding the attack stick on a phone) no longer pops up the weapon's help box. Holding a spell or super button still shows its help.
+- (Groundwork for Kart soccer in the shared rules; not playable yet.)
+
 ## v1.82.367
 - Push: pick your bots' heroes. The fighter picker has tabs along the top (YOU, then each bot on your team); pick a tab, then a hero. Same team rules as people (tank cap, keep a tank and a healer: moving your only healer bot off healer hands the job to another bot, or is refused if there isn't one).
   - Before the start it's instant. Mid-fight (on your swap pad) the bot switches the next time it's down or back in your room; its tab shows "Keytar → Drummer" until then.

@@ -28,20 +28,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.367"></script>
-<script src="tune.js?v=1.82.367"></script>
-<script src="gfx.js?v=1.82.367"></script>
-<script src="chip.js?v=1.82.367"></script>
-<script src="assets.js?v=1.82.367"></script>
-<script src="art.js?v=1.82.367"></script>
-<script src="hero.js?v=1.82.367"></script>
-<script src="slots-world.js?v=1.82.367"></script>
-<script src="chart2.js?v=1.82.367"></script>
-<script src="qr.js?v=1.82.367"></script>
-<script src="voice.js?v=1.82.367"></script>
-<script src="instruments.js?v=1.82.367"></script>
-<script src="kart.js?v=1.82.367"></script>
-<script src="explain.js?v=1.82.367"></script>
+<script src="px8.js?v=1.82.368"></script>
+<script src="tune.js?v=1.82.368"></script>
+<script src="gfx.js?v=1.82.368"></script>
+<script src="chip.js?v=1.82.368"></script>
+<script src="assets.js?v=1.82.368"></script>
+<script src="art.js?v=1.82.368"></script>
+<script src="hero.js?v=1.82.368"></script>
+<script src="slots-world.js?v=1.82.368"></script>
+<script src="chart2.js?v=1.82.368"></script>
+<script src="qr.js?v=1.82.368"></script>
+<script src="voice.js?v=1.82.368"></script>
+<script src="instruments.js?v=1.82.368"></script>
+<script src="kart.js?v=1.82.368"></script>
+<script src="explain.js?v=1.82.368"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8458,7 +8458,7 @@ var PUSHG=(function(){
       g.fillStyle="#000";g.fillRect(Math.round(x)-1,Math.round(y)-1,w+2,h+2);g.fillStyle=col;g.fillRect(Math.round(x),Math.round(y),w,h);});
     g.fillStyle="#000";g.fillRect(mx-z/2-1,my-z/2-1,z+2,z+2);g.fillStyle=col;g.fillRect(mx-z/2,my-z/2,z,z);}
   /* hold a finger on a move for a second: a quick explainer for it pops up; it goes when you let go */
-  function tipWire(){var SLOT={puAtk:"atk",puS1:"sp1",puS2:"sp2",puSup:"sup"},LB={atk:"WEAPON",sp1:"SPELL",sp2:"SPELL",sup:"SUPER"},tm=null,pid=null,x0=0,y0=0,tip=$("puTip");
+  function tipWire(){var SLOT={puS1:"sp1",puS2:"sp2",puSup:"sup"},LB={atk:"WEAPON",sp1:"SPELL",sp2:"SPELL",sup:"SUPER"},tm=null,pid=null,x0=0,y0=0,tip=$("puTip");
     function hide(){clearTimeout(tm);tm=null;pid=null;if(tip)tip.classList.remove("on");}
     function show(id){if(tip&&tip.parentNode!==document.body)document.body.appendChild(tip);if(!tip||!st)return;var c=P.CLASSES[st.cls[myId]];if(!c)return;var k=SLOT[id],m=c.kit.filter(function(q){return q.k===k;})[0];if(!m)return;
       var cdTx="",cdL=k==="sp1"||k==="sp2"?P.cdLeft(st,myId,k,Date.now()):0,q=ARMQ(k);if(cdL>0)cdTx="Ready in "+Math.ceil(cdL/1000)+"s";else if(k==="sup")cdTx=(st.sup[myId]||0)>=1?"Ready!":"Charging: "+Math.floor((st.sup[myId]||0)*100)+"%";
@@ -11730,7 +11730,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.367",SERVER_VERSION="";
+var PAGE_VERSION="1.82.368",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -11982,8 +11982,8 @@ var PAD=(function(){
       if(menu){if(!is)continue;if(b===0)press();else if(b===1){key("Escape",true);key("Escape",false);}else if(b===12)nav("u");else if(b===13)nav("d");else if(b===14)nav("l");else if(b===15)nav("r");continue;}
       if(mode()==="free"&&is&&(b===3||b===1)){cycle(b===3?"#fdUI [data-s]":"#fdUI [data-sub]");continue;}
       var code=map[b];if(code){pressed[b]=code;key(code,is);}
-      if(mode()==="push"){var TIPB={5:"puAtk",4:"puS1",2:"puS1",6:"puS2",1:"puS2",3:"puSup"}[b];if(TIPB){if(is)holdTip[b]=now;else{delete holdTip[b];if(window.__puTip)window.__puTip.hide();}}}}   /* hold a move's button: what it does */
-    if(mode()==="push")for(var hb in holdTip){if(holdTip[hb]&&now-holdTip[hb]>1000){holdTip[hb]=0;if(window.__puTip)window.__puTip.show({5:"puAtk",4:"puS1",2:"puS1",6:"puS2",1:"puS2",3:"puSup"}[hb]);}}
+      if(mode()==="push"){var TIPB={4:"puS1",2:"puS1",6:"puS2",1:"puS2",3:"puSup"}[b];if(TIPB){if(is)holdTip[b]=now;else{delete holdTip[b];if(window.__puTip)window.__puTip.hide();}}}}   /* hold a move's button: what it does */
+    if(mode()==="push")for(var hb in holdTip){if(holdTip[hb]&&now-holdTip[hb]>1000){holdTip[hb]=0;if(window.__puTip)window.__puTip.show({4:"puS1",2:"puS1",6:"puS2",1:"puS2",3:"puSup"}[hb]);}}
     /* the menus: the left stick moves the highlight too (a push, then repeats while held) */
     if(menu){var d=Math.abs(L[0])>Math.abs(L[1])?(L[0]>0.5?"r":L[0]<-0.5?"l":""):(L[1]>0.5?"d":L[1]<-0.5?"u":"");
       if(d&&(d!==navDir||now-navAt>(navDir===d?180:0))){nav(d);navAt=now+(d!==navDir?220:0);}navDir=d;}
@@ -13115,8 +13115,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.367"></script>
-<script src="keyquest.js?v=1.82.367"></script>
+<script src="lab.js?v=1.82.368"></script>
+<script src="keyquest.js?v=1.82.368"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>

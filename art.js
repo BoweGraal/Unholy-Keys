@@ -988,6 +988,114 @@ var ART=(function(){
     function hit(x,y){return I.solid(x-r,y-r)||I.solid(x+r,y-r)||I.solid(x-r,y+r)||I.solid(x+r,y+r);}
     if(I.rings&&hit(p.x,p.y)){var R0=I.rings;I.rings=null;if(!hit(p.x,p.y)){CTF.move(I,p,dx,dy);I.rings=R0;return p;}I.rings=R0;}   /* caught in a wall as it went up: walk free of it */
     var n=Math.ceil(Math.max(Math.abs(dx),Math.abs(dy))/0.25)||1;for(var s=0;s<n;s++){if(!hit(p.x+dx/n,p.y))p.x+=dx/n;if(!hit(p.x,p.y+dy/n))p.y+=dy/n;}return p;};
+  /* ── Kart soccer (st.soc): the Kart flag karts on a dance-floor pitch, a disco ball for the ball, a goal at each end.
+     The referee (the server, or this device in practice) runs the ball. Moves: HOP (a little jump; touch the ball in the
+     air and it pops up), a second press in the air FLIPS (a dive that kicks the ball hard the way you point), hold after a hop
+     to BOOST. Drive under a dropping ball and it settles on your hood: a DRIBBLE until you hop, flip, swerve hard or get hit.
+     Red defends the left goal (its R tiles sit inside it), blue the right. Units: tiles and seconds. */
+  CTF.SOC={BR:0.42,KR:0.62,FRIC:0.5,AIRF:0.08,G:22,REST:0.72,KICK:2.6,FLIP_V:17,FLIP_MS:420,HOP_MS:520,HOP_Z:0.95,KO_MS:2600,MAXV:22,DRIB_MAX:10.5,TURN_DROP:5.5,MOUTH:3};
+  CTF.socMap=function(){var w=52,h=30,G=[],x,y,cy=h/2;for(y=0;y<h;y++){G[y]=[];for(x=0;x<w;x++)G[y][x]=(x===0||y===0||x===w-1||y===h-1)?"#":".";}
+    function both(x0,y0,x1,y1,c){for(var yy=y0;yy<=y1;yy++)for(var xx=x0;xx<=x1;xx++){if(xx<=0||yy<=0||xx>=w-1||yy>=h-1)continue;G[yy][xx]=c;var mc=c==="R"?"B":c==="r"?"b":c;G[h-1-yy][w-1-xx]=mc;}}
+    both(1,1,2,h-2,"#");both(1,cy-CTF.SOC.MOUTH,2,cy+CTF.SOC.MOUTH-1,"R");   /* the goals: a pocket in each end wall */
+    both(3,1,3,1,"#");both(3,h-2,3,h-2,"#");both(4,1,4,1,"#");   /* rounded corners so nothing gets stuck in them */
+    [[10,cy-6],[10,cy+5],[14,cy-2],[14,cy+1],[8,cy-1],[8,cy]].forEach(function(p){G[p[1]][p[0]]="r";G[h-1-p[1]][w-1-p[0]]="b";});
+    return{name:"Disco Pitch",w:w,h:h,t:G.map(function(r){return r.join("");}).join("")};};
+  CTF.socInit=function(st,I,now){st.soc={b:{x:I.w/2,y:I.h/2,z:0,vx:0,vy:0,vz:0},score:[0,0],ko:(now||0)+1500,drib:null,last:null,hop:{},flip:{},vel:{},head:{}};st.caps=st.soc.score;return st;};
+  CTF.socKick=function(st,I,now){var S=st.soc,b=S.b;b.x=I.w/2;b.y=I.h/2;b.z=0;b.vx=b.vy=b.vz=0;S.drib=null;S.ko=now+CTF.SOC.KO_MS;};
+  /* a hop or a flip (o.a: the way you point) */
+  CTF.socAct=function(st,id,a,o,now){var S=st.soc,ev=[];if(!S||st.teams[id]===undefined)return ev;o=o||{};
+    if(a==="hop"){if((S.hop[id]||0)>now)return ev;S.hop[id]=now+CTF.SOC.HOP_MS;ev.push({k:"hop",id:id});
+      if(S.drib===id){S.drib=null;S.b.vz=7.5;S.last=id;ev.push({k:"pop",id:id});}}
+    else if(a==="flip"){if(!((S.hop[id]||0)>now)||S.flip[id]&&S.flip[id].until>now)return ev;var fa=+o.a||0;S.flip[id]={until:now+CTF.SOC.FLIP_MS,dx:Math.cos(fa),dy:Math.sin(fa)};S.hop[id]=now+CTF.SOC.FLIP_MS;ev.push({k:"flip",id:id,a:+fa.toFixed(2)});
+      if(S.drib===id){var b=S.b;S.drib=null;b.vx=Math.cos(fa)*CTF.SOC.FLIP_V;b.vy=Math.sin(fa)*CTF.SOC.FLIP_V;b.vz=4;S.last=id;delete S.flip[id];ev.push({k:"kick",id:id,v:CTF.SOC.FLIP_V});}}
+    return ev;};
+  /* the ball, every frame: carried on a hood, or rolling, bouncing off the boards and the karts; goals */
+  CTF.socTick=function(st,I,now,dt,pred){var S=st.soc,ev=[],K=CTF.SOC;if(!S||dt<=0)return ev;var b=S.b;dt=Math.min(dt,0.06);   /* pred: a player's own guess between the referee's updates (no goals, no dribbles) */
+    if(S.ko>now){b.x=I.w/2;b.y=I.h/2;b.z=0;b.vx=b.vy=b.vz=0;return ev;}
+    var karts=[];for(var id in st.pos){if(st.teams[id]===undefined)continue;var q=st.pos[id];if(now-q[2]>600)continue;var v=S.vel[id]||[0,0];karts.push({id:id,x:q[0],y:q[1],vx:v[0],vy:v[1],air:(S.hop[id]||0)>now,flip:S.flip[id]&&S.flip[id].until>now?S.flip[id]:null});}
+    if(S.drib&&pred){var dc=st.pos[S.drib];if(dc){b.x=dc[0];b.y=dc[1];b.z=1;}return ev;}
+    if(S.drib){var cr=null;karts.forEach(function(k){if(k.id===S.drib)cr=k;});
+      if(!cr){S.drib=null;}else{var sp=Math.hypot(cr.vx,cr.vy),hd=sp>0.4?Math.atan2(cr.vy,cr.vx):(S.head[cr.id]||0),ph=S.head[cr.id];S.head[cr.id]=hd;
+        var turn=ph===undefined?0:Math.abs(Math.atan2(Math.sin(hd-ph),Math.cos(hd-ph)))/dt;
+        if(sp>K.DRIB_MAX||turn>K.TURN_DROP&&sp>3){S.drib=null;b.vx=cr.vx*0.8;b.vy=cr.vy*0.8;b.vz=1.5;ev.push({k:"drop",id:cr.id});}   /* too fast or too sharp a turn: it rolls off */
+        else{b.x=cr.x+Math.cos(hd)*0.12;b.y=cr.y+Math.sin(hd)*0.12;b.z=1.0+Math.sin(now/180)*0.05;b.vx=cr.vx;b.vy=cr.vy;b.vz=0;
+          karts.forEach(function(k){if(k.id===cr.id||st.teams[k.id]===st.teams[cr.id])return;if(Math.hypot(k.x-b.x,k.y-b.y)<K.KR+K.BR+0.1){var nx=b.x-k.x,ny=b.y-k.y,nd=Math.hypot(nx,ny)||1;S.drib=null;b.vx=nx/nd*8+k.vx*0.5;b.vy=ny/nd*8+k.vy*0.5;b.vz=3;S.last=k.id;ev.push({k:"steal",id:k.id,from:cr.id});}});   /* knocked off by an enemy */
+          if(S.drib)return ev;}}}
+    /* in the air: gravity; on the floor: rolling friction */
+    b.vz-=K.G*dt;b.z+=b.vz*dt;if(b.z<=0){b.z=0;if(b.vz<-2.2){b.vz=-b.vz*0.5;}else b.vz=0;}
+    var fr=Math.exp(-(b.z>0.05?K.AIRF:K.FRIC)*dt);b.vx*=fr;b.vy*=fr;
+    /* move, bouncing off the boards (axis by axis, small steps) */
+    var n=Math.max(1,Math.ceil(Math.hypot(b.vx,b.vy)*dt/0.2)),r=K.BR,solid=function(x,y){return I.at(x,y)==="#";};
+    for(var s=0;s<n;s++){var nx=b.x+b.vx*dt/n,ny=b.y+b.vy*dt/n;
+      if(solid(nx+(b.vx>0?r:-r),b.y-r*0.6)||solid(nx+(b.vx>0?r:-r),b.y+r*0.6)){b.vx=-b.vx*K.REST;}else b.x=nx;
+      if(solid(b.x-r*0.6,ny+(b.vy>0?r:-r))||solid(b.x+r*0.6,ny+(b.vy>0?r:-r))){b.vy=-b.vy*K.REST;}else b.y=ny;}
+    /* karts */
+    karts.forEach(function(k){var dx=b.x-k.x,dy=b.y-k.y,d=Math.hypot(dx,dy),kz=k.air?K.HOP_Z:0;if(d>=K.KR+K.BR||d<1e-4)return;if(b.z>kz+1.5)return;   /* sails over */
+      var nx=dx/d,ny=dy/d;S.last=k.id;
+      if(k.flip&&!pred){var f=k.flip;b.vx=f.dx*K.FLIP_V+k.vx*0.3;b.vy=f.dy*K.FLIP_V+k.vy*0.3;b.vz=4.5;delete S.flip[k.id];ev.push({k:"kick",id:k.id,v:K.FLIP_V});}   /* the flip kick */
+      else if(!pred&&!k.air&&b.z>0.45&&b.z<1.9&&b.vz<=0.5&&Math.hypot(k.vx,k.vy)<K.DRIB_MAX&&!S.drib){S.drib=k.id;S.head[k.id]=Math.atan2(k.vy,k.vx);ev.push({k:"drib",id:k.id});return;}   /* dropped onto the hood: dribble */
+      else{var rv=(b.vx-k.vx)*nx+(b.vy-k.vy)*ny;if(rv<0){b.vx-=(1+K.REST)*rv*nx;b.vy-=(1+K.REST)*rv*ny;}
+        var out=b.vx*nx+b.vy*ny,want=K.KICK+Math.hypot(k.vx,k.vy)*0.25;if(out<want){b.vx+=(want-out)*nx;b.vy+=(want-out)*ny;}
+        if(k.air)b.vz=Math.max(b.vz,6);else if(Math.hypot(k.vx,k.vy)>6)b.vz=Math.max(b.vz,2.2);   /* a hop pops it up; a fast hit lifts it a little */
+        ev.push({k:"touch",id:k.id});}
+      b.x=k.x+nx*(K.KR+K.BR);b.y=k.y+ny*(K.KR+K.BR);});
+    var spd=Math.hypot(b.vx,b.vy);if(spd>K.MAXV){b.vx*=K.MAXV/spd;b.vy*=K.MAXV/spd;}
+    /* goals: over the line inside the pocket */
+    var cy=I.h/2,inMouth=Math.abs(b.y-cy)<K.MOUTH-0.1;
+    if(!pred&&inMouth&&(b.x<3-r*0.2||b.x>I.w-3+r*0.2)){var t=b.x<I.w/2?1:0;S.score[t]++;st.caps=S.score;var sc=S.last&&st.teams[S.last]===t?S.last:null;if(sc)st.score[sc]=(st.score[sc]||0)+100;
+      ev.push({k:"goal",t:t,by:sc,own:S.last&&!sc?S.last:null,s:S.score.slice()});CTF.socKick(st,I,now);}
+    return ev;};
+  CTF.socPub=function(st,now){var S=st.soc;if(!S)return null;var b=S.b,f=function(v){return +v.toFixed(2);};
+    var hop={},flip={};for(var h in S.hop)if(S.hop[h]>now)hop[h]=S.hop[h]-now;for(var fl in S.flip)if(S.flip[fl].until>now)flip[fl]=1;
+    return{b:[f(b.x),f(b.y),f(b.z),f(b.vx),f(b.vy),f(b.vz)],s:S.score,ko:Math.max(0,S.ko-now),d:S.drib,hop:hop,flip:flip};};
+  CTF.socMirror=function(st,m,now){if(!m)return;var S=st.soc||(st.soc={b:{x:0,y:0,z:0,vx:0,vy:0,vz:0},score:[0,0],ko:0,drib:null,hop:{},flip:{},vel:{},head:{}});
+    var b=m.b||[];S.srv={x:b[0],y:b[1],z:b[2],vx:b[3],vy:b[4],vz:b[5],t:now};S.score=m.s||S.score;st.caps=S.score;S.ko=now+(m.ko||0);S.drib=m.d||null;S.hopR={};for(var h in m.hop||{})S.hopR[h]=now+m.hop[h];S.flipR=m.flip||{};};
+  /* the bot: get behind the ball (on the line from the goal it's attacking), then drive through it; hop and flip when lined up.
+     One bot in three hangs back between the ball and its own goal when the ball is in its half */
+  CTF.socBot=function(st,I,id,k,now,skill){var S=st.soc,t=st.teams[id];if(!S)return{x:0,y:0,act:null};var b=S.b,K=CTF.SOC,gx=t===0?I.w-2:2,gy=I.h/2,ox=t===0?2:I.w-2;
+    if(S.ko>now){var sp=CTF.spawnOf(I,st,id);return{x:sp[0]-k.x,y:sp[1]-k.y,sp:0.5,act:null};}
+    if(S.drib===id){var ax=gx-k.x,ay=gy-k.y,ad=Math.hypot(ax,ay);return{x:ax,y:ay,sp:0.55,act:ad<12&&Math.random()<0.04*skill?"hop":null,flipA:Math.atan2(ay,ax)};}   /* dribbling: walk it toward goal, then pop and flip */
+    var ownHalf=t===0?b.x<I.w/2:b.x>I.w/2,mates=Object.keys(st.teams).filter(function(q){return st.teams[q]===t;}).sort(),def=mates.length>=3&&mates.indexOf(id)%3===2;
+    if(def&&!ownHalf){var hx=ox+(b.x-ox)*0.3,hy=gy+(b.y-gy)*0.3;return{x:hx-k.x,y:hy-k.y,sp:Math.hypot(hx-k.x,hy-k.y)>1?0.7:0,act:null};}
+    var dgx=gx-b.x,dgy=gy-b.y,dg=Math.hypot(dgx,dgy)||1,ux=dgx/dg,uy=dgy/dg,px=b.x-ux*1.2,py=b.y-uy*1.2;   /* the spot behind the ball */
+    var tox=b.x-k.x,toy=b.y-k.y,tod=Math.hypot(tox,toy)||1,align=(tox*ux+toy*uy)/tod;
+    if(align<0.55&&tod<3){var sx=-uy,sy=ux;if((k.x-b.x)*sx+(k.y-b.y)*sy<0){sx=-sx;sy=-sy;}px+=sx*1.3;py+=sy*1.3;}   /* on the wrong side: swing round it */
+    var go=align>0.75||Math.hypot(px-k.x,py-k.y)<0.7,tx=go?b.x+b.vx*0.15:px,ty=go?b.y+b.vy*0.15:py,act=null;
+    if(go&&tod<2.2&&align>0.85&&b.z<0.8&&Math.random()<0.06*skill)act="hop";
+    return{x:tx-k.x,y:ty-k.y,sp:go?0.9:0.8,act:act,flipA:Math.atan2(uy,ux)};};
+  /* Kart soccer pictures: the pitch is a disco dance floor (panels that light up in patterns on the beat), white pitch
+     lines, a net in each goal pocket with posts in the team colours; the ball is a mirror ball throwing light about */
+  CTF.drawSoc=function(g,I,V,now,beat){var s=V.s,w=I.w,h=I.h,cy=h/2,K=CTF.SOC,P=Math.max(1,Math.round(s/16)),bt=Math.floor(beat||now/500),ph=(beat||now/500)%1;
+    var PAL=["#2a1650","#14285a","#4a1548","#123f4a","#3a2a10"],LIT=["#b04dff","#3d8bff","#ff4fb0","#2fe0c0","#ffc23d"];
+    var x0=Math.max(0,Math.floor((0-V.ox)/s)-1),x1=Math.min(w,Math.ceil((V.vw-V.ox)/s)+1),y0=Math.max(0,Math.floor((V.vt-V.oy)/s)-1),y1=Math.min(h,Math.ceil((V.vt+V.vh-V.oy)/s)+1);
+    for(var y=y0;y<y1;y++)for(var x=x0;x<x1;x++){var c=I.at(x+0.5,y+0.5),X=Math.round(V.X(x)),Y=Math.round(V.Y(y)),S2=Math.round(V.X(x+1))-X;
+      if(c==="#"){g.fillStyle="#1a1230";g.fillRect(X,Y,S2,S2);g.fillStyle="#3a2c66";g.fillRect(X,Y,S2,P*2);g.fillStyle="#0b0816";g.fillRect(X,Y+S2-P*2,S2,P*2);continue;}
+      var inGoal=x<3||x>=w-3;if(inGoal){g.fillStyle=(x+y)%2?"#16122a":"#1b1632";g.fillRect(X,Y,S2,S2);continue;}
+      var hsh=Math.sin(x*12.9898+y*78.233+bt*3.7)*43758.5453;hsh-=Math.floor(hsh);var pat=((x>>1)+(y>>1)+bt)%5,lit=hsh<0.16||(bt%4===0&&((x+y)%6===bt%6));   /* a pattern that changes every beat */
+      var ci=(pat+((x+y)&1))%5;g.fillStyle=PAL[ci];g.fillRect(X,Y,S2,S2);
+      if(lit){g.globalAlpha=0.55*(1-ph*0.7);g.fillStyle=LIT[ci];g.fillRect(X+P,Y+P,S2-P*2,S2-P*2);g.globalAlpha=1;}
+      g.fillStyle="rgba(0,0,0,.35)";g.fillRect(X,Y+S2-P,S2,P);g.fillRect(X+S2-P,Y,P,S2);}   /* the seams between panels */
+    /* the lines */
+    var L=Math.max(2,P*2);g.fillStyle="rgba(255,255,255,.75)";var lx=function(xa,ya,xb,yb){g.fillRect(Math.round(V.X(xa))-L/2,Math.round(V.Y(ya))-L/2,Math.max(L,Math.round((xb-xa)*s)+L),Math.max(L,Math.round((yb-ya)*s)+L));};
+    lx(w/2,1,w/2,h-1);lx(3,1,3,h-1);lx(w-3,1,w-3,h-1);lx(3,1,w-3,1);lx(3,h-1,w-3,h-1);
+    lx(3,cy-7,9,cy-7);lx(3,cy+7,9,cy+7);lx(9,cy-7,9,cy+7);lx(w-9,cy-7,w-3,cy-7);lx(w-9,cy+7,w-3,cy+7);lx(w-9,cy-7,w-9,cy+7);   /* the boxes */
+    g.strokeStyle="rgba(255,255,255,.75)";g.lineWidth=L;g.beginPath();g.arc(V.X(w/2),V.Y(cy),4*s,0,Math.PI*2);g.stroke();g.beginPath();g.arc(V.X(w/2),V.Y(cy),0.25*s,0,Math.PI*2);g.fillStyle="#fff";g.fill();
+    /* the goals: a net in the pocket, posts in the team colours */
+    [0,1].forEach(function(t){var gx0=t===0?1:w-3,gx1=gx0+2,ya=cy-K.MOUTH,yb=cy+K.MOUTH;g.strokeStyle="rgba(220,220,240,.45)";g.lineWidth=Math.max(1,P);
+      for(var nx=gx0;nx<=gx1+0.01;nx+=0.5){g.beginPath();g.moveTo(V.X(nx),V.Y(ya));g.lineTo(V.X(nx),V.Y(yb));g.stroke();}for(var ny=ya;ny<=yb+0.01;ny+=0.5){g.beginPath();g.moveTo(V.X(gx0),V.Y(ny));g.lineTo(V.X(gx1),V.Y(ny));g.stroke();}
+      var px=t===0?3:w-3,pz=Math.max(3,P*4);g.fillStyle="#000";[ya,yb].forEach(function(py){g.fillRect(Math.round(V.X(px))-pz/2-P,Math.round(V.Y(py))-pz/2-P,pz+P*2,pz+P*2);});g.fillStyle=CTF.TEAM[t];[ya,yb].forEach(function(py){g.fillRect(Math.round(V.X(px))-pz/2,Math.round(V.Y(py))-pz/2,pz,pz);});
+      g.globalAlpha=0.35;g.fillStyle=CTF.TEAM[t];g.fillRect(Math.round(V.X(px))-L,Math.round(V.Y(ya)),L*2,Math.round((yb-ya)*s));g.globalAlpha=1;});};
+  /* the mirror ball, z tiles up: its shadow stays on the floor and shrinks as it rises */
+  CTF.drawDisco=function(g,V,x,y,z,now,glow){var s=V.s,R=CTF.SOC.BR*s*1.15,X=V.X(x),Y=V.Y(y),P=Math.max(1,Math.round(s/14)),zz=z*s*0.85,a=Math.max(0.15,0.55-z*0.15);
+    g.globalAlpha=a;g.fillStyle="#000";g.beginPath();g.ellipse(X,Y+R*0.35,R*Math.max(0.5,1-z*0.15),R*0.45*Math.max(0.5,1-z*0.15),0,0,Math.PI*2);g.fill();g.globalAlpha=1;
+    var by=Y-zz;   /* light flecks it throws on the floor round it */
+    for(var i=0;i<10;i++){var fa=i*0.63+now/900,fr=R*(2.2+1.4*((i*37)%5)/5),fx=X+Math.cos(fa)*fr,fy=Y+Math.sin(fa)*fr*0.6;g.globalAlpha=0.35+0.25*Math.sin(now/150+i);g.fillStyle=["#fff","#ff9ae0","#9ad8ff","#fff3a0"][i%4];g.fillRect(Math.round(fx),Math.round(fy),P*2,P*2);}g.globalAlpha=1;
+    g.fillStyle="#000";g.beginPath();g.arc(X,by,R+P,0,Math.PI*2);g.fill();g.fillStyle="#9aa3c0";g.beginPath();g.arc(X,by,R,0,Math.PI*2);g.fill();
+    g.save();g.beginPath();g.arc(X,by,R,0,Math.PI*2);g.clip();var f=Math.max(2,Math.round(R/3.2)),off=(now/60)%(f*2);   /* the mirror tiles turning */
+    for(var fy2=-R;fy2<R;fy2+=f)for(var fx2=-R-f*2;fx2<R;fx2+=f){var k=Math.floor((fx2+off)/f)+Math.floor(fy2/f);g.fillStyle=k%3===0?"#e8ecff":k%3===1?"#6c7494":"#c0c6e0";g.fillRect(Math.round(X+fx2+off%f),Math.round(by+fy2),f-1,f-1);}
+    g.fillStyle="rgba(255,255,255,.8)";g.fillRect(Math.round(X-R*0.45),Math.round(by-R*0.55),Math.max(2,Math.round(R*0.35)),Math.max(2,Math.round(R*0.3)));g.restore();
+    for(var sp=0;sp<3;sp++){var sa=now/400+sp*2.1,sx=X+Math.cos(sa)*R*1.25,sy=by+Math.sin(sa)*R*0.9,ss=P*(1+((now/120+sp)%2|0));g.globalAlpha=0.8;g.fillStyle="#fff";g.fillRect(Math.round(sx)-ss,Math.round(sy),ss*2+1,1+P-1||1);g.fillRect(Math.round(sx),Math.round(sy)-ss,1+P-1||1,ss*2+1);}g.globalAlpha=1;   /* twinkles */
+    if(glow){g.globalAlpha=0.25;g.strokeStyle="#F5C518";g.lineWidth=P*2;g.beginPath();g.arc(X,by,R*1.5,0,Math.PI*2);g.stroke();g.globalAlpha=1;}};
   /* the game state; the server keeps the real one and everyone else mirrors it */
   CTF.newState=function(I,ids,kart){var st={kart:!!kart,held:{},cd:{},shield:{},mega:{},spin:{},oil:[],box:I.boxes.map(function(){return 0;}),teams:{},flags:[{t:0,x:I.base[0][0],y:I.base[0][1],at:null},{t:1,x:I.base[1][0],y:I.base[1][1],at:null}],caps:[0,0],score:{},pos:{},cool:{},tagged:{},refill:I.refills.map(function(){return 0;})};
     (ids||[]).slice().sort().forEach(function(id,k){st.teams[id]=k%2;});return st;};
@@ -1000,6 +1108,7 @@ var ART=(function(){
     if(st.tagged[id]&&now-st.tagged[id]<1500)return ev;        /* just tagged: on the way back to spawn */
     var pp=st.pos[id],px=x,py=y;if(pp&&now-pp[2]<600&&Math.hypot(pp[0]-x,pp[1]-y)<4){px=pp[0];py=pp[1];}   /* where they were a moment ago, for the swept touch test below */
     st.pos[id]=[x,y,now,px,py];
+    if(st.soc)return ev;   /* kart soccer: just where everyone is (the ball does the rest) */
     /* sprint refills: run over one that's there and it's yours (it comes back after REFILL_MS) */
     if(!st.refill)st.refill=I.refills.map(function(){return 0;});
     if(!st.kart)for(var ri=0;ri<I.refills.length;ri++){var rp=I.refills[ri];if(now-(st.refill[ri]||0)>=CTF.REFILL_MS&&Math.hypot(x-rp[0],y-rp[1])<CTF.REFILL_R){st.refill[ri]=now;ev.push({k:"refill",id:id,i:ri});}}
@@ -4132,6 +4241,6 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
 
   return{slice:kqSlice,windows:function(c,dur,per,lens){return kqWindows(c,dur,per,lens);}};
   })();
-  return{KQ:KQ,neonKey:neonKey,NEON_KEYS:["#3DF2FF","#FF3DA8","#B6FF3D","#FFE83D","#B98CFF","#FF8A3D"],elbows:elbows,BALLSIM:BALLSIM,neonOf:function(L){return NEON?neonCol(L):null;},SWIM:SWIMX,BAND:BANDX,emoteIcon:emoteIcon,EMOTES:["hearts","bigheart","clap","exclaim","confused","happy","excited","wow","omg","surprised"],UI:UI,PX:PX,MOSH:MOSHX,FIG:FIG,CTF:CTF,PUSH:PUSH,face8:face8,get neon(){return !!NEON;},setForce:function(f){FORCE=f||null;},get forcing(){return !!FORCE;},SKI:SK,PIPE:PP,KEEPY:{TYPES:KTYPES,make:keepyMake,advance:keepyAdvance,hit:keepyHit,draw:function(g,objs,P,sc,now){objs.forEach(function(o){withAdj("prop:"+o.type,g,function(){keepyDraw(g,[o],P,sc,now);});});}},rink:function(g,G0,now,k,ice){return withAdj(ice?"prop:ice":"prop:rink",g,function(){return rink(g,G0,now,k,ice);});},rinkGeom:rinkGeom,walkStep:walkStep,walkPose:walkPose,footShadow:footShadow,keyPad:keyPad,keyPadSpot:keyPadSpot,VERSION:"1.82.367",REACTS:REACTS,REACT_MS:REACT_MS,reactPose:reactPose,reactFx:reactFx,envPose:envPose,envFx:envFx,waterY:waterY,crowdPose:crowdPose,follower:follower,primeFx:primeFx,jumboFrame:jumboFrame,crowdFx:crowdFx,crowdLift:crowdLift,CROWD_MS:CROWD_MS,CROWD_KINDS:CROWD_KINDS,fxBack:fxBack,fxFront:fxFront,FX_DEFAULT:FX_DEFAULT,DANCES:DANCES,dance:dance,danceMove:danceMove,base:danceBase,DTWEAK:DTWEAK,maker:maker,drawChar:drawChar,wormPose:function(ph){return wPose(ph,0,0);},joints:joints,LIMB:LIMB,pixText:pixText,nameTag:nameTag,botIcon:botIcon,scene:scene,sceneP:sceneP,keyboard:function(g,x,y,p,l,c){return withAdj("prop:keyboard",g,function(){var r=PAINT.holes("keyboard",g,x,y,p,function(gg){return keyboard(PAINT.replaced("keyboard")?PAINT.dummy():gg,x,y,p,l,c);});PAINT.at(g,"keyboard",x,y,p);return r;});},micStand:function(g,x,y,p){return withAdj("prop:mic",g,function(){var r=PAINT.holes("mic",g,x,y,p,function(gg){return micStand(PAINT.replaced("mic")?PAINT.dummy():gg,x,y,p);});PAINT.at(g,"mic",x,y,p);return r;});},reloadAdj:adjLoad,paint:PAINT,isolate:function(p){ISO=p||null;},hideChars:function(b){HIDECHAR=!!b;},noAdj:function(b){NOADJ=!!b;},withAdj:withAdj,
+  return{KQ:KQ,neonKey:neonKey,NEON_KEYS:["#3DF2FF","#FF3DA8","#B6FF3D","#FFE83D","#B98CFF","#FF8A3D"],elbows:elbows,BALLSIM:BALLSIM,neonOf:function(L){return NEON?neonCol(L):null;},SWIM:SWIMX,BAND:BANDX,emoteIcon:emoteIcon,EMOTES:["hearts","bigheart","clap","exclaim","confused","happy","excited","wow","omg","surprised"],UI:UI,PX:PX,MOSH:MOSHX,FIG:FIG,CTF:CTF,PUSH:PUSH,face8:face8,get neon(){return !!NEON;},setForce:function(f){FORCE=f||null;},get forcing(){return !!FORCE;},SKI:SK,PIPE:PP,KEEPY:{TYPES:KTYPES,make:keepyMake,advance:keepyAdvance,hit:keepyHit,draw:function(g,objs,P,sc,now){objs.forEach(function(o){withAdj("prop:"+o.type,g,function(){keepyDraw(g,[o],P,sc,now);});});}},rink:function(g,G0,now,k,ice){return withAdj(ice?"prop:ice":"prop:rink",g,function(){return rink(g,G0,now,k,ice);});},rinkGeom:rinkGeom,walkStep:walkStep,walkPose:walkPose,footShadow:footShadow,keyPad:keyPad,keyPadSpot:keyPadSpot,VERSION:"1.82.368",REACTS:REACTS,REACT_MS:REACT_MS,reactPose:reactPose,reactFx:reactFx,envPose:envPose,envFx:envFx,waterY:waterY,crowdPose:crowdPose,follower:follower,primeFx:primeFx,jumboFrame:jumboFrame,crowdFx:crowdFx,crowdLift:crowdLift,CROWD_MS:CROWD_MS,CROWD_KINDS:CROWD_KINDS,fxBack:fxBack,fxFront:fxFront,FX_DEFAULT:FX_DEFAULT,DANCES:DANCES,dance:dance,danceMove:danceMove,base:danceBase,DTWEAK:DTWEAK,maker:maker,drawChar:drawChar,wormPose:function(ph){return wPose(ph,0,0);},joints:joints,LIMB:LIMB,pixText:pixText,nameTag:nameTag,botIcon:botIcon,scene:scene,sceneP:sceneP,keyboard:function(g,x,y,p,l,c){return withAdj("prop:keyboard",g,function(){var r=PAINT.holes("keyboard",g,x,y,p,function(gg){return keyboard(PAINT.replaced("keyboard")?PAINT.dummy():gg,x,y,p,l,c);});PAINT.at(g,"keyboard",x,y,p);return r;});},micStand:function(g,x,y,p){return withAdj("prop:mic",g,function(){var r=PAINT.holes("mic",g,x,y,p,function(gg){return micStand(PAINT.replaced("mic")?PAINT.dummy():gg,x,y,p);});PAINT.at(g,"mic",x,y,p);return r;});},reloadAdj:adjLoad,paint:PAINT,isolate:function(p){ISO=p||null;},hideChars:function(b){HIDECHAR=!!b;},noAdj:function(b){NOADJ=!!b;},withAdj:withAdj,
     looks:{OPTS:OPTS,KEYS:KEYS,count:count,pack:pack,unpack:unpack,random:random,fromColor:fromColor,topColor:topColor,colOf:colOf,SKIN:SKIN,HAIRCOL:HAIRCOL,CLOTH:CLOTH},shade:shade};
 })();
