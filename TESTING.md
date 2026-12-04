@@ -1688,6 +1688,15 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.364
+- Push balance pass (from 240 bot-vs-bot games per round of changes, random 5v5 comps, both maps):
+  - Bassist maul 40/40/75 → 29/29/56 · Pit boss amp pellets 13 → 9 (tanks were out-damaging the DPS)
+  - Shredder bolts 16 → 20 · Keytar 16–70 → 20–90 · Blade dancer HP 280 → 330 (died the most of anyone)
+  - Drum tech cymbal 34 → 40 · Roadie wrench 36 → 31
+  - Bard heal notes 20 → 26, healing chord 65 → 75 · Singer song heal 16 → 20
+  - Bots: Singer sings at hurt teammates and uses her full song range.
+- Fix: a bot path search could loop forever if a bot ended up off the map (server crash risk). Searches are now clamped to the map and capped. Someone caught on the orchestra ring as it goes up walks free without passing through real walls.
+
 ## v1.82.363
 - Push, Drum tech: the drum shield is an on/off switch. Tap DRUM (Q / right click / the button) to stand it up, tap again to put it down; it turns to wherever you aim while it's up.
 - The drum is drawn as a full-size bass drum: big front head with lugs and the team logo, the shell and spurs showing when side-on.
