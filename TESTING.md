@@ -1688,6 +1688,15 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.377
+- Kart soccer **TUNE** menu (button top left, in game): sliders for zoom, kart speed, boost power, jump height, air boost lift, kart gravity, ball gravity, ball bounce, wall bounce, ball rolling drag, hit pop and flip kick power, plus Reset all. Saved on this device. In practice everything applies; online the server runs the ball, so only your kart and the zoom change.
+- Kick-off: everyone is lined up on their kick-off spot (facing the other goal) until GO and again for each kick-off after a goal, and a big bouncing **YOU** arrow sits over your kart at the start and every kick-off.
+
+## v1.82.376
+- Kart soccer: a big yellow **ring on the floor under the ball** (grows the higher it goes, ticks spin round it) plus a dotted line up to the ball, so you can always tell where it'll land.
+- **The walls are proper boards** now: padded tops, a visible face, and a neon strip along every edge facing the pitch. The ball comes off them bouncier (like handball) and kicks up a little; a cyan flash where it banks.
+- The phone SLIDE button is a proper button (it was showing half-hidden).
+
 ## v1.82.375
 - Kart soccer front flip: no more paper squash. The kart is drawn from its 3D model tipped end over end: 12 roll frames for each of the 16 headings (nose dips, underside shows, back round), built when first needed. Leaning back on an air boost tips the nose up for real too.
 
