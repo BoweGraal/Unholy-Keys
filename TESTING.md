@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.375
+- Kart soccer front flip: no more paper squash. The kart is drawn from its 3D model tipped end over end: 12 roll frames for each of the 16 headings (nose dips, underside shows, back round), built when first needed. Leaning back on an air boost tips the nose up for real too.
+
 ## v1.82.374
 - Kart soccer: **the slide from Mars Rally / Kart flag**, exactly: hold SLIDE (L2/R2 on a controller, Shift or C, or the SLIDE button on a phone): a little hop, then you slide and slow while you aim with the stick and the charge builds (the aim arrow turns orange when full). **Let go: you hop up and launch off together**, higher and faster the longer you charged.
   - Controls now: Jump = X / Space / left click · Boost = Square or L1 / Q / right click · Slide = L2 or R2 / Shift / SLIDE button.

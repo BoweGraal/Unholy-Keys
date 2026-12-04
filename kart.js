@@ -151,6 +151,40 @@
     return (SHEETS[col] = frames);
   }
   function rot(p, c, s) { return [p[0] * c - p[1] * s, p[0] * s + p[1] * c, p[2]]; }
+  /* ---- the front flip (Kart soccer): the same little 3D boxes tipped end over end, nose down, underside up, back round.
+     ROLLN pitch steps for each of the 16 headings, built when first needed; each is one whole image (no driver, they're upside down) ---- */
+  var ROLLN = 12, ROLLS = {};
+  function rollFrame(th, ph, P) {
+    var c = Math.cos(th), s = Math.sin(th), cp = Math.cos(ph), sp = Math.sin(ph), ZC = 4, faces = [];
+    function pit(p) { var x = p[0], z = p[2] - ZC; return [x * cp + z * sp, p[1], ZC - x * sp + z * cp]; }   /* nose (+x) dips down as ph grows */
+    function pitN(n) { return [n[0] * cp + n[2] * sp, n[1], -n[0] * sp + n[2] * cp]; }
+    BOXES.forEach(function (bx) {
+      var x0 = bx[0], x1 = bx[1], y0 = bx[2], y1 = bx[3], z0 = bx[4], z1 = bx[5], col = P[bx[6]];
+      var F = [[[x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1], [1, 0, 0]], [[x0, y1, z0], [x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [-1, 0, 0]],
+               [[x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1], [0, 1, 0]], [[x1, y0, z0], [x0, y0, z0], [x0, y0, z1], [x1, y0, z1], [0, -1, 0]],
+               [[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1], [0, 0, 1]], [[x0, y1, z0], [x1, y1, z0], [x1, y0, z0], [x0, y0, z0], [0, 0, -1]]];   /* the underside too */
+      F.forEach(function (f) {
+        var n = rot(pitN(f[4]), c, s); if (n[1] * SZ + n[2] * CY <= 0.001) return;
+        var pts = f.slice(0, 4).map(function (p) { return rot(pit(p), c, s); }), cy = 0, cz = 0;
+        pts.forEach(function (p) { cy += p[1] / 4; cz += p[2] / 4; });
+        var lit = 0.62 + 0.5 * Math.max(0, n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2]), under = f[4][2] < 0;
+        faces.push({ pts: pts.map(proj), depth: cy * SZ + cz * CY, fill: mul(under ? P.dk.map(function (v) { return v * 0.7; }) : col, lit) });
+      });
+    });
+    faces.sort(function (a, b2) { return a.depth - b2.depth; });
+    var cv = document.createElement("canvas"); cv.width = FW; cv.height = FH; var g = cv.getContext("2d");
+    faces.forEach(function (f) { g.fillStyle = f.fill; g.beginPath(); f.pts.forEach(function (p, j) { if (j) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); }); g.closePath(); g.fill(); });
+    var im = g.getImageData(0, 0, FW, FH), d = im.data, o = new Uint8ClampedArray(d), x, y, k;
+    for (k = 3; k < d.length; k += 4) d[k] = d[k] >= 110 ? 255 : 0;
+    o.set(d);
+    for (y = 0; y < FH; y++) for (x = 0; x < FW; x++) { k = (y * FW + x) * 4; if (d[k + 3]) continue;
+      var nb = (x > 0 && d[k - 1]) || (x < FW - 1 && d[k + 7]) || (y > 0 && d[k - FW * 4 + 3]) || (y < FH - 1 && d[k + FW * 4 + 3]);
+      if (nb) { o[k] = 18; o[k + 1] = 12; o[k + 2] = 26; o[k + 3] = 255; } }
+    im.data.set(o); g.putImageData(im, 0, 0); return cv;
+  }
+  function rollImg(col, a, u) { var key = col, R = ROLLS[key] || (ROLLS[key] = {}), i = idx16(a), j = ((Math.round(u * ROLLN) % ROLLN) + ROLLN) % ROLLN, kk = i + "|" + j;
+    if (!R[kk]) { var b = hexRgb(col), P = { b: b, dk: b.map(function (v) { return v * 0.5; }), lt: b.map(function (v) { return Math.min(255, v * 1.25 + 30); }), tire: [28, 24, 34], seat: [42, 34, 56], metal: [184, 188, 203], lamp: [255, 242, 160], bump: [70, 64, 92] }; R[kk] = rollFrame(i * STEP16, j / ROLLN * TAU, P); }
+    return R[kk]; }
   function proj(p) { return [OX + p[0], OY + p[1] * CY - p[2] * SZ]; }
   function frame(th, P) {
     var c = Math.cos(th), s = Math.sin(th), faces = [];
@@ -680,6 +714,9 @@
   }
 
   /* draw one kart + driver at a screen spot, for checking every angle */
+  /* a kart mid front flip at screen x, y (u: 0..1 round the flip), the same size as K.preview draws it (no driver: they're upside down for most of it) */
+  K.roll = function (ctx, x, y, a, v, z, u, o) { o = o || {}; var s = z || 2, ks = s * 1.2, img = rollImg(v.color || "#e33", a, u), bx = x - OX * ks, by = y - OY * ks;
+    ctx.save(); ctx.imageSmoothingEnabled = false; ctx.drawImage(img, bx, by, FW * ks, FH * ks); ctx.restore(); };
   K.preview = function (ctx, x, y, a, v, z, turn, o) { o = o || {}; var c0 = { x: cam.x, y: cam.y, z: cam.z }, w0 = VW, h0 = VH, e0 = env; VW = 0; VH = 0; cam.z = z || 2; cam.x = -x / cam.z; cam.y = -y / cam.z;
     if (o.avatar || !env) env = { avatar: o.avatar || function () {}, beat: (env && env.beat) || function () { return (performance.now() % 500) / 500; } };   /* a page with no race running (the performer's map) passes its own driver painter */
     try { kart(ctx, { x: 0, y: 0, a: a, v: v, me: false, turn: turn || 0, boost: o.boost ? 1 : 0, air: !!o.air, drifting: !!o.drifting, lvl: o.lvl === undefined ? -1 : o.lvl }, performance.now());   /* o: air (the hop), drifting + lvl (sparks), boost - the same looks as Mars Rally */ } finally { cam.x = c0.x; cam.y = c0.y; cam.z = c0.z; VW = w0; VH = h0; env = e0; } };
