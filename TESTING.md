@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.388
+- Kart soccer on phones starts zoomed out to 80% (the TUNE zoom slider shows 80% too; your own saved zoom still wins).
+- BOOST button brightens with your boost: dim and greyed when empty, full colour as it fills (the fill rises with it), glowing when it's at 100%. It used to get stuck dark (a leftover "cooling down" look from kart racing).
+- SLIDE button shows its cooldown after a slide: dimmed, with the seconds left (e.g. 3.7s) and a fill that climbs back up; while you hold it, it shows the charge %.
+
 ## v1.82.387
 - Jam room HEROES button (in the button stack, next to Dance / Start game; hidden during games). It opens a screen with every hero, grouped Tanks / Support / Damage, each showing their level (LV n). Tap a hero to see their kit and full rewards track (XP bar, the 10 levels, what's unlocked) and choose their loadout: skin, weapon, skill 2, kit (variant) and trail. Locked options say "play this hero to unlock it". The hero you leave selected becomes your pick for the next Push it game, and each hero keeps its own loadout. Esc or DONE closes it.
 
