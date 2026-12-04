@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.350
+- Push, phone sideways: the controls are smaller and scale with the screen height. Sticks are 27% of the height (92–118 px), skill buttons about 12% (42–54 px), with tighter gaps. Spell 1 / Solo / Jump stack beside the fire stick and spell 2 sits above it.
+
 ## v1.82.349
 - Bard: the harp is held properly. One hand holds the harp's pillar (the harp sits in that hand) and the other hand is in the strings. When she plays (attacks or heals), the plucking hand flicks quickly across the strings; idle, it rests and sways a little. Facing left, everything mirrors. Facing away, the harp is in front of her, out of sight.
 - New drawing option for characters: put each hand at a point and the arm angle and length follow (works for avatars and heroes). Used for the harp now; it can be used for any two-handed prop later.
