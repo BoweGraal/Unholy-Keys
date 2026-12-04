@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.403 (server: needs the Render redeploy)
+- Host a room: new "Performer: ON / OFF" switch at the top (tap to flip; it's remembered).
+  - OFF: no performer at all. No DJ on the stage, no performer walking the floor or talking. You're just a player with your friends, and the music and games run by themselves. Works for Just phones, Phones + a TV, and From a computer (the room is made without a performer character).
+  - ON: as before, a performer (the DJ, or you live from a computer) is on the stage.
+
 ## v1.82.402
 - Pit boss Gong mallet reworked:
   - Aiming shows the gong on the floor in front of you and the ring it'll hit.
