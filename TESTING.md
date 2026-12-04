@@ -1688,6 +1688,18 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.375
+- Kart soccer front flip: no more paper squash. The kart is drawn from its 3D model tipped end over end: 12 roll frames for each of the 16 headings (nose dips, underside shows, back round), built when first needed. Leaning back on an air boost tips the nose up for real too.
+
+## v1.82.374
+- Kart soccer: **the slide from Mars Rally / Kart flag**, exactly: hold SLIDE (L2/R2 on a controller, Shift or C, or the SLIDE button on a phone): a little hop, then you slide and slow while you aim with the stick and the charge builds (the aim arrow turns orange when full). **Let go: you hop up and launch off together**, higher and faster the longer you charged.
+  - Controls now: Jump = X / Space / left click · Boost = Square or L1 / Q / right click · Slide = L2 or R2 / Shift / SLIDE button.
+
+## v1.82.373
+- Rewards tracks: titles are gone; every hero gets an **alternate skill** that replaces spell 2 (switch it in the picker, SKILL 2 row). New order: 1 Encore skin · 2 Signature trail · 3 Alt weapon · 4 Midnight skin · 5 Spell 1 upgrade · **6 Alt skill** · 7 Spell 2 upgrade · 8 Gold record skin · 9 Platinum skin (DJ: Support DJ) · 10 Super upgrade (DJ: + Platinum).
+  - Alt skills (all a tap, aimed where you point): Shredder Amp burst (knock-away blast) · Keytar Sustain pedal (90 self-shield) · Drummer Crash! (stun cone) · Bassist Low-end rumble (knock-away) · Pit boss Mosh charge (4-tile ram) · Blade dancer Shadow step (5-tile slicing step) · Bard Lullaby (sleep cone) · Conductor Crescendo (team heal 40) · DJ Scratch slide (dash) · Roadie Duct tape (heal nearby 35) · Drum tech Rimshot (knock-away) · Singer High note (stun cone).
+  - Spell 2's button relabels to the alt skill and the kit card in the picker shows it.
+
 ## v1.82.372
 - Kart soccer controls and feel:
   - **Jump and boost are separate.** Jump: X (Cross) on a controller, Space, left click, or the JUMP button. Boost: Square or L1 (also L2/R2), Shift or Q, right click, or the BOOST button (shows the meter).
