@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.362
+- Push, Singer is now a healer (Healers row, 340 HP).
+  - **Song** replaces Shout: she brings the mic up to her mouth in both hands and sings; a wave of music rolls out in a fan (3.6 tiles, about half a second to get there). It hurts each enemy it reaches (22) and heals each teammate it reaches (16), once each · on the beat = CRIT.
+  - **Hype**: the full 5-tile circle shows instantly on cast (filled, then fades), so you can see who got the damage cut.
+  - Bots playing Singer sing at hurt teammates to heal them.
+
 ## v1.82.361
 - Push, Conductor:
   - **Tuba player** replaces Tempo shift: tap, aim, let go. A tuba player pops up there for 5 s and alternates notes: red ones at the nearest enemy (16 each), green ones healing the most-hurt teammate (18 each), within 6 tiles. 110 HP: enemies can knock him out. Cooldown 10 s.
