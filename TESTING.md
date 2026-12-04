@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.389
+- Drummer's Drum roll is now queued like the other aimed spells: tap it (L2 / ○ / E), you see ROLL READY and a dotted cone showing exactly where it'll hit, then aim with the right stick (or the mouse) and let go / click to start it.
+- While it's rolling: the damage area is lit pink in front of the drummer, flashing white on every hit, with pips above for the hits left. It follows your aim, so you can sweep it round. It vanishes the moment it's over. Everyone sees other drummers' rolls too.
+- Now 8 hits of 10 over about 0.9 s (was 6 of 12 over 0.6 s); the last one still knocks back.
+
 ## v1.82.388
 - Kart soccer on phones starts zoomed out to 80% (the TUNE zoom slider shows 80% too; your own saved zoom still wins).
 - BOOST button brightens with your boost: dim and greyed when empty, full colour as it fills (the fill rises with it), glowing when it's at 100%. It used to get stuck dark (a leftover "cooling down" look from kart racing).
