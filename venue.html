@@ -39,20 +39,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.401"></script>
-<script src="tune.js?v=1.82.401"></script>
-<script src="gfx.js?v=1.82.401"></script>
-<script src="chip.js?v=1.82.401"></script>
-<script src="assets.js?v=1.82.401"></script>
-<script src="art.js?v=1.82.401"></script>
-<script src="hero.js?v=1.82.401"></script>
-<script src="slots-world.js?v=1.82.401"></script>
-<script src="chart2.js?v=1.82.401"></script>
-<script src="qr.js?v=1.82.401"></script>
-<script src="voice.js?v=1.82.401"></script>
-<script src="instruments.js?v=1.82.401"></script>
-<script src="kart.js?v=1.82.401"></script>
-<script src="explain.js?v=1.82.401"></script>
+<script src="px8.js?v=1.82.402"></script>
+<script src="tune.js?v=1.82.402"></script>
+<script src="gfx.js?v=1.82.402"></script>
+<script src="chip.js?v=1.82.402"></script>
+<script src="assets.js?v=1.82.402"></script>
+<script src="art.js?v=1.82.402"></script>
+<script src="hero.js?v=1.82.402"></script>
+<script src="slots-world.js?v=1.82.402"></script>
+<script src="chart2.js?v=1.82.402"></script>
+<script src="qr.js?v=1.82.402"></script>
+<script src="voice.js?v=1.82.402"></script>
+<script src="instruments.js?v=1.82.402"></script>
+<script src="kart.js?v=1.82.402"></script>
+<script src="explain.js?v=1.82.402"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8633,7 +8633,7 @@ var PUSHG=(function(){
   function PX_DISC(g,x,y,r){for(var yy=-r;yy<=r;yy++){var w=Math.floor(Math.sqrt(r*r-yy*yy));g.fillRect(Math.round(x-w),Math.round(y+yy),w*2+1,1);}}
   /* a drum roll in progress: its damage area lit up in front of the drummer (pink, pulsing with every hit), pips for the hits left,
      and it follows the aim while it lasts. Gone the moment it's over. Your own also steers: the stick / mouse sends the aim */
-  var rollZ={},lastRollAim=0;
+  var rollZ={},lastRollAim=0,gongs=[];
   function drawRolls(g,V,now){for(var rid in rollZ){var rz=rollZ[rid];if(now>rz.until){delete rollZ[rid];continue;}var sq=st.pos[rid],px=rid===myId?me.x:sq?sq[0]:rz.x,py=rid===myId?me.y:sq?sq[1]:rz.y;
       var a=rid===myId&&!dead?aimAng():rz.a,R=P.ROLL.r*V.s,arc=P.ROLL.arc,X=V.X(px),Y=V.Y(py)-V.s*0.4,hit=1-Math.min(1,(now-rz.t)/P.ROLL.every),z=Math.max(2,Math.round(V.s/10));
       if(rid===myId&&!dead&&now-lastRollAim>90){lastRollAim=now;rz.a=a;if(!local())wsSend({type:"push-act",a:"sha",o:{a:+a.toFixed(3)}});else{var sr=st.roll&&st.roll[myId];if(sr)sr.a=a;}}
@@ -8646,7 +8646,7 @@ var PUSHG=(function(){
       g.globalAlpha=pul+0.25;g.fillStyle="#fff";var ex=Math.round(hx+cc*d*V.s),ey=Math.round(hy+ss*d*V.s);g.fillRect(ex-w,ey-w,w*2,w*2);g.globalAlpha=1;return d;}
     function cone(rad,arc){var r=rad*V.s;g.globalAlpha=pul;g.fillStyle=ak.c;for(var rr=0.35;rr<=1.001;rr+=0.2){var m=Math.max(6,Math.round(r*rr*arc*2/(z*1.5)));for(var k=0;k<=m;k++){var aa=a-arc+2*arc*k/m;g.fillRect(Math.round(hx+Math.cos(aa)*r*rr)-z/2,Math.round(hy+Math.sin(aa)*r*rr)-z/2,z,z);}}g.globalAlpha=1;}
     var AS0=P.ALTS[c];if(armed==="xalt"&&AS0){if(AS0.kind==="dash")line(AS0.len,Math.max(z*2,Math.round(V.s/3)));else cone(AS0.r,AS0.arc);return;}
-    if(armed==="xsp2"&&c==="pit"){cone(P.GONG.r,P.GONG.arc);return;}
+    if(armed==="xsp2"&&c==="pit"){var gpx=V.X(me.x+cc*P.GONG.d),gpy=V.Y(me.y+ss*P.GONG.d);g.globalAlpha=pul+0.2;g.strokeStyle=ak.c;g.lineWidth=Math.max(2,z);g.beginPath();g.arc(gpx,gpy,P.GONG.r*V.s,0,Math.PI*2);g.stroke();g.globalAlpha=0.5;P.drawGong(g,gpx,gpy+V.s*0.3,V.s,-1,0.5);g.globalAlpha=1;return;}   /* where the gong goes, and the ring it'll hit */
     if(armed==="xsup"&&c!=="cond"){if(c==="road"){var dvd=dropDist(P.DIVE.far);line(dvd,z);g.globalAlpha=pul+0.2;g.strokeStyle=ak.c;g.lineWidth=Math.max(2,z);g.beginPath();g.arc(V.X(me.x+cc*dvd),V.Y(me.y+ss*dvd),P.DIVE.r*V.s,0,Math.PI*2);g.stroke();g.globalAlpha=1;}
       else if(c==="pit")line(P.WOD.len,Math.max(z*2,Math.round(P.WOD.r*V.s)));else if(c==="key")line(14,Math.max(z*2,Math.round(P.GLISS.w*V.s)));else if(c==="blade"){line(P.WALTZ.r,z);cone(P.WALTZ.r,P.WALTZ.arc);}return;}   /* the supers' shapes: the dive's landing ring, the stampede's lane, the glissando's beam, the waltz's reach */
     var kind=armed==="beam"?"beam":armed==="cab"||armed==="slide"?"dash":armed==="rock"?"line":c==="drum"?(armed==="xsp1"?"dash":"cone"):c==="blade"?"dash":c==="sing"?"line":c==="dj"?"zone":c==="cond"?(armed==="xsp1"?"tuba":armed==="xsup"?"orch":"line"):c==="road"?"trap":c==="key"?(armed==="xsp2"?"wall":"line"):c==="tech"?(armed==="xsp2"?"dash":"none"):"line";
@@ -8752,7 +8752,9 @@ var PUSHG=(function(){
     else if(e.k==="crash"){fx.push({k:"quake",x:e.x,y:e.y,r:e.r,t:now});fx.push({k:"clang",x:e.x,y:e.y+0.6,t:now});}
     else if(e.k==="zone"){fx.push({k:"ring",x:e.x,y:e.y,r:1.5,t:now,col:"#ff6fae"});}
     else if(e.k==="ampb"){var abq=st.pos[e.id];if(abq&&Math.hypot(abq[0]-me.x,abq[1]-me.y)<1.5&&e.id===myId)shakeAt=now;}
-    else if(e.k==="gong"){var gq=st.pos[e.id];(anim[e.id]=anim[e.id]||{}).gong=now;anim[e.id].ga=e.a;if(gq){fx.push({k:"cone",x:gq[0],y:gq[1],a:e.a,r:P.GONG.r,arc:P.GONG.arc,t:now,col:"#ff8a3a"});fx.push({k:"ring",x:gq[0]+Math.cos(e.a)*1.4,y:gq[1]+Math.sin(e.a)*1.4,r:1.6,t:now,col:"#F5C518"});fx.push({k:"num",x:gq[0]+Math.cos(e.a)*1.6,y:gq[1]+Math.sin(e.a)*1.6-0.8,txt:"BONNNG",col:"#F5C518",t:now,big:1});if(Math.hypot(gq[0]-me.x,gq[1]-me.y)<5)shakeAt=now;}}
+    else if(e.k==="gong"){var gq=st.pos[e.id];(anim[e.id]=anim[e.id]||{}).gong=now;anim[e.id].ga=e.a;var gx2=e.x!==undefined?e.x:gq&&gq[0]+Math.cos(e.a)*P.GONG.d,gy2=e.y!==undefined?e.y:gq&&gq[1]+Math.sin(e.a)*P.GONG.d;if(gq){gongs.push({x:gx2,y:gy2,t:now});
+        setTimeout(function(){fx.push({k:"ring",x:gx2,y:gy2,r:P.GONG.r,t:performance.now(),col:"#ff8a3a"});fx.push({k:"ring",x:gx2,y:gy2,r:P.GONG.r*0.6,t:performance.now(),col:"#F5C518"});fx.push({k:"num",x:gx2,y:gy2-1.3,txt:"BONNNG",col:"#F5C518",t:performance.now(),big:1});},320);   /* the wave goes out when the mallet lands */
+        if(e.id===myId&&e.sh)fx.push({k:"num",x:gq[0],y:gq[1]-1.6,txt:"+"+e.sh+" SHIELD",col:"#3DF2FF",t:now+300});if(Math.hypot(gq[0]-me.x,gq[1]-me.y)<5)shakeAt=now;}}
     else if(e.k==="wod"){if(e.id===myId)banner("WALL OF DEATH!","#ff8a3a");}
     else if(e.k==="dblock"){fx.push({k:"clang",x:e.x,y:e.y,t:now});}
     else if(e.k==="dbreak"){var dbq=st.pos[e.id];if(dbq)fx.push({k:"ring",x:dbq[0],y:dbq[1],r:1,t:now,col:"#ff6fae"});if(e.id===myId){banner("DRUM BROKE","#ff6fae");armed=null;relabel();}}
@@ -8939,14 +8941,14 @@ var PUSHG=(function(){
       AVDIR=f;AVSWORD=sw;AVSHIELD=bard||shr||xcl||cabBack?false:"up";if(chg){f=ART.face8(Math.cos(o.a||ang),Math.sin(o.a||ang),f);AVDIR=f;}AVCAB=!bard&&!shr&&!xcl;
       var sliding=shr&&(isMe?slideA:o.slide&&now-o.slide<220);if(hid)g.globalAlpha=0.35;
       var xgx=X+Math.cos(xa)*V.s*0.32+(mvo?(mvo.wx||0)*sc*(Math.cos(ang)<0?-1:1):0),xgy=Y-V.s*0.62+Math.sin(xa)*V.s*0.18+(mvo?(mvo.wy||0)*sc:0),xback=xcl&&Math.sin(xa)<-0.35;
-      var gsw=xcl==="pit"&&o.gong&&now-o.gong<420?(now-o.gong)/420:-1;if(xcl==="pit"&&gsw<0&&alive)P.drawMallet(g,X,Y,V.s,ang,-1,tc);   /* the gong mallet rides on her back */
+      var gsw=xcl==="pit"&&o.gong&&now-o.gong<560?(now-o.gong)/560:-1;if(xcl==="pit"&&gsw<0&&alive)P.drawMallet(g,X,Y,V.s,ang,-1,tc);   /* the gong mallet rides on her back */
 
       /* the move animation (Graphics lab › Game moves): offsets on top of the stance while a move plays */
       if(mvo){arms=(arms||[0.15,-0.15,0,0]).slice();arms[0]+=mvo.armL||0;arms[1]+=mvo.armR||0;arms[2]=(arms[2]||0)+(mvo.legL||0);arms[3]=(arms[3]||0)+(mvo.legR||0);}
       var slk=!bard&&!shr&&!xcl&&o.sw&&o.sw.n===3?(now-o.sw.at)/SWDUR[3]:-1,slamB=slk<0||slk>1.5?0:slk<0.6?-Math.sin(slk/0.6*Math.PI/2)*2.5*sc:slk<0.85?-2.5*sc*(1-(slk-0.6)/0.25):slk<1.5?Math.sin((slk-0.85)/0.65*Math.PI)*3*sc:0;   /* the slam: rise up with it, then drop into a crouch as it lands */
       var mvX=mvo?(mvo.dx||0)*sc*(Math.cos(ang)<0?-1:1):0,mvY=slamB+(mvo?(mvo.bob||0)*sc:0)+(!mv&&alive&&!dz&&!(o.mv&&now-o.mv.t0<(P.MOVE_DUR[o.mv.k]||400))?Math.round((Math.sin(now/430+(p.v.seed||0))*0.5+0.5)*1.2)*sc:0);   /* idle: a slight bob when standing still */
       AVHEAD=mvo&&mvo.head?mvo.head:0;var swk=o.sw?(now-o.sw.at)/(SWDUR[o.sw.n]||260):9,armW=swk<0.22?(o.sw&&o.sw.ch?1:swk/0.22):swk<1.15?1:swk<1.6?1-(swk-1.15)/0.45:0;AVARMS=!bard&&!shr&&!xcl&&!dz&&arms&&sw&&!sw.rest&&armW>0?arms.concat([armW]):null;
-      var gearHeld=xcl&&!dz&&!(xcl==="tech"&&st.dsh&&st.dsh[id]&&st.dsh[id].up)&&!(xcl==="pit"&&o.gong&&now-o.gong<420);if(gearHeld){AVARMS=arms.concat([1]);AVGEAR={cls:xcl,a:xa,col:tc,glow:xsw>=0};P.lastGear=null;}if(gearHeld&&xcl==="drum"){var dho=[1,1];st.rocks.forEach(function(rr){if(rr.k==="stick"&&rr.by===id&&rr.hand!==undefined)dho[rr.hand]=0;});AVGEAR.hold=dho;P.lastHands=null;}   /* the Drummer juggles: a hand with its stick in the air is empty */   /* the weapon in the hand: arms reach the way it's aimed, the weapon drawn at the hand */   /* eased in at the start of a swing and back out after */   /* the Bassist's hands follow the bass while he swings; at rest they hang and it trails behind */AVADD=mvo&&(mvo.armL||mvo.armR||mvo.legL||mvo.legR||mvo.rot)?{armL:mvo.armL||0,armR:mvo.armR||0,legL:mvo.legL||0,legR:mvo.legR||0,rot:mvo.rot||0}:null;
+      var gearHeld=xcl&&!dz&&!(xcl==="tech"&&st.dsh&&st.dsh[id]&&st.dsh[id].up)&&!(xcl==="pit"&&o.gong&&now-o.gong<560);if(gearHeld){AVARMS=arms.concat([1]);AVGEAR={cls:xcl,a:xa,col:tc,glow:xsw>=0};P.lastGear=null;}if(gearHeld&&xcl==="drum"){var dho=[1,1];st.rocks.forEach(function(rr){if(rr.k==="stick"&&rr.by===id&&rr.hand!==undefined)dho[rr.hand]=0;});AVGEAR.hold=dho;P.lastHands=null;}   /* the Drummer juggles: a hand with its stick in the air is empty */   /* the weapon in the hand: arms reach the way it's aimed, the weapon drawn at the hand */   /* eased in at the start of a swing and back out after */   /* the Bassist's hands follow the bass while he swings; at rest they hang and it trails behind */AVADD=mvo&&(mvo.armL||mvo.armR||mvo.legL||mvo.legR||mvo.rot)?{armL:mvo.armL||0,armR:mvo.armR||0,legL:mvo.legL||0,legR:mvo.legR||0,rot:mvo.rot||0}:null;
       if(LAB&&isMe)LAB.cur={hd:mvo&&mvo.head?mvo.head:0,rot:mvo&&mvo.rot?mvo.rot:0,wx:mvo?(mvo.wx||0):0,wy:mvo?(mvo.wy||0):0,X:X+mvX,Y:Y+mvY,sc:sc,s:V.s,arms:[0.15+(mvo&&mvo.armL||0),-0.15+(mvo&&mvo.armR||0),mvo&&mvo.legL||0,mvo&&mvo.legR||0],ga:xcl?xa:shr?nA:sw?sw.a:ang,flipX:Math.cos(ang)<0?-1:1,mir:[3,6,7].indexOf(f)>=0};   /* the Animation lab's pull boxes read where the body is */
       var hm=f===1||f===4?1:f===3||f===7?-1:(hmir?-1:1),hOn=bard&&!hback&&!dz;
       var sgOn=xcl==="sing"&&gearHeld&&AVGEAR&&o.sing&&now-o.sing<520&&[2,5,6].indexOf(f)<0;
@@ -9002,6 +9004,7 @@ var PUSHG=(function(){
       else if(r.k==="note"||r.k==="heal")P.drawNote(g,X,Y,V.s,r.k,now,r.crit);else if(r.k==="bolt")P.drawBolt(g,X,Y,V.s,r.vx,r.vy,r.crit,r.pierce,now);else P.drawRock(g,X,Y,V.s,(r.x+r.y)*2);
       if(!local()){var tq=r.tgt&&(r.tgt===myId?[me.x,me.y]:viewers[r.tgt]?[viewers[r.tgt].x*I.w,viewers[r.tgt].y*I.h]:null);if(tq&&r.k!=="rock"&&r.k!=="bolt"){var dx=tq[0]-r.x,dy=tq[1]-r.y,dd=Math.hypot(dx,dy)||1,vv=r.k==="heal"?P.HEAL.v:P.NOTE.v;if(dd>0.4){r.vx+=(dx/dd*vv-r.vx)*0.1;r.vy+=(dy/dd*vv-r.vy)*0.1;}}r.x+=r.vx/60;r.y+=r.vy/60;}});
     drawRolls(g,V,now);
+    gongs=gongs.filter(function(q){var el=now-q.t;if(el>1300)return false;P.drawGong(g,V.X(q.x),V.Y(q.y)+V.s*0.3,V.s,el-320,el>1000?1-(el-1000)/300:1);return true;});   /* the gongs on the floor: up when she swings, rung when the mallet lands */
     if(armed&&!dead&&!LAB&&!(armed==="beam"&&beamOn))drawArmPreview(g,V,now);   /* a see-through preview of where the queued skill will go */
     if(armed&&!dead&&stk.id===null){var ak=ARM[armed];g.strokeStyle=ak.c;g.globalAlpha=0.5+0.4*(Math.floor(now/250)%2);ART.PX.ringO(g,V.X(me.x),V.Y(me.y)+2,V.s*0.75,V.s*0.34,0,Math.max(2,Math.round(V.s/12)));g.globalAlpha=1;}   /* a skill is queued: a ring at your feet */
     var MR=!armed&&!dead&&MELEE[st.cls[myId]]&&MELEE[st.cls[myId]]();if(MR&&stk.id!==null&&stk.a!==null)drawReach(g,V,stk.a,MR);if(!armed&&st.cls[myId]==="cond"&&stk.id!==null&&stk.a!==null)batonMark(g,V,stk.a,null,now);   /* the Conductor: brackets on whoever the baton will hit */   /* phone: holding the attack stick shows your swing area, faintly */
@@ -11969,7 +11972,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.401",SERVER_VERSION="";
+var PAGE_VERSION="1.82.402",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13354,8 +13357,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.401"></script>
-<script src="keyquest.js?v=1.82.401"></script>
+<script src="lab.js?v=1.82.402"></script>
+<script src="keyquest.js?v=1.82.402"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>

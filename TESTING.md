@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.402
+- Pit boss Gong mallet reworked:
+  - Aiming shows the gong on the floor in front of you and the ring it'll hit.
+  - Maw winds the mallet up over her head, then slams it down onto a gong that stands on the floor (it lights up and shudders). The BONNNG ring goes out from the gong.
+  - Everyone inside the ring (1.9 tiles round the gong) takes 55, is knocked away from the gong, and gets FEEDBACK.
+  - Every enemy hit gives Maw 30 shield for 4 s (up to 120 for 4+), shown as "+60 SHIELD".
+
 ## v1.82.401
 - Fighter picker: bots no longer block heroes. A hero a bot teammate is playing shows a yellow "BOT NAME · SWAP" tag and can be picked. You swap: you get that hero and the bot takes the one you had ("SWAPPED: JUNO (BOT) TAKES DRUM TECH"). Being the only tank or healer still works, since the bot takes over your role. Heroes held by human teammates stay greyed out with their name.
 - The team tabs at the top mark bots with a BOT tag.
