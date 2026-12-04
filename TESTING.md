@@ -1688,6 +1688,26 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.421
+- Bass drummer: the carried drum is now one fixed three-quarter view of a marching bass drum (white head with a black hoop and claws, team-colour shell running back with tension rods and lugs, back hoop edge), flipped left/right with him. It no longer squashes or changes shape with direction. Cymbal sits on the shell; the mallet still crashes it.
+
+## v1.82.420
+- Bass drummer: the drum is carried horizontally, strapped across the front like a marching bass drum. Side-on you see the round head; from the front the long shell runs across his belly. The Drum shield still stands it up on its rim.
+
+## v1.82.419
+- Push: Drum tech is now the **Bass drummer** (tank). He always carries his bass drum at the waist (no cymbal in hand); the attack (Drum bash) thrusts the drum out the way he swings; Drum shield plants it as before.
+- A crash cymbal sits on top of the drum with a mallet in his hand. His utility **Cymbal crash** (was Rimshot, same AOE knockback) swings the mallet down on it: the cymbal wobbles and shimmers, gold ring.
+- Check: facing up, the drum goes behind him; facing down/sideways it's in front.
+
+## v1.82.418
+- Turned (three-quarter) views: the far arm no longer vanishes behind wide bodies (Maw, Ironside); facing away while the hand reaches down across the body, that arm now draws over the body.
+- Push: Wall of death charges 10 tiles (was 6); the aim line and trail match.
+
+## v1.82.417 (shared rules: needs the Render redeploy)
+- Kart soccer ball can't get stuck:
+  - If it hasn't really moved for 3 s while wedged against the boards, sitting up on something, or jammed between karts, it pops out toward the middle of the pitch.
+  - A ball on the hood of a slow or parked kart rolls off (the hood is curved), so a stopped bot can't hold it forever.
+
 ## v1.82.416
 - Kart soccer: hold R1 (or E / Ctrl on a keyboard) to ease off and turn sharper. Top speed drops to about 72% and turning is nearly twice as quick while you hold it. Good for lining up shots and getting round the ball.
 - Goal top brought forward halfway, so the lean-back depth is subtler.
