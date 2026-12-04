@@ -1688,6 +1688,14 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.366
+- Push team roles:
+  - Every team needs at least 1 tank and 1 healer (Bard, Conductor, Singer); bots fill them first. Tanks are capped at 1, or 2 on a team of 5+.
+  - Picking a tank when the cap's full: if a bot is one of the tanks, the bot switches to DPS and you get it; if they're all people, the tank cards show FULL.
+  - Leaving the only healer / tank spot: a DPS bot on your team takes it over and you switch straight away. No bot to take it: your swap is requested (banner + "SWAP REQUESTED" in the picker) and goes through automatically the moment a teammate picks that role.
+  - The picker shows your team's line-up: TANK x/max · HEALER n.
+  - New players start as Shredder (DPS) instead of Bassist, so nobody's a tank by accident.
+
 ## v1.82.365
 - Push, even bot games:
   - **Quarry Run was lopsided**: its track and rocks favoured BLUE (68% blue wins with identical teams). It's now point-symmetric (turned half round it's the same for both teams); the track's middle bend sits dead centre. Identical-team bot games now split 79–71.

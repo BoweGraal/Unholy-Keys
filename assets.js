@@ -10,7 +10,7 @@
    - Save it as Assets/slots/<id>.png and add the id to Assets/slots/manifest.json
      (or run: node tools/slots_manifest.js). */
 var UKA=(function(){
-  var V="1.82.365",BASE="Assets/slots/",S={},ORDER=[],IMG={},PREV={},CACHE={},LIST=[],subs=[];
+  var V="1.82.366",BASE="Assets/slots/",S={},ORDER=[],IMG={},PREV={},CACHE={},LIST=[],subs=[];
   var HAS_DOC=typeof document!=="undefined";
   function canv(w,h){var c=document.createElement("canvas");c.width=w;c.height=h;return c;}
   function changed(){CACHE={};subs.forEach(function(f){try{f();}catch(e){}});if(typeof window!=="undefined"&&window.dispatchEvent)try{window.dispatchEvent(new Event("uka-change"));}catch(e){}}
