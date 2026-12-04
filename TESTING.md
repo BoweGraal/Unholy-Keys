@@ -1688,6 +1688,25 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.416
+- Kart soccer: hold R1 (or E / Ctrl on a keyboard) to ease off and turn sharper. Top speed drops to about 72% and turning is nearly twice as quick while you hold it. Good for lining up shots and getting round the ball.
+- Goal top brought forward halfway, so the lean-back depth is subtler.
+
+## v1.82.415
+- Kart soccer goals: the top of the goal (roof and crossbar) is set back toward the wall, so the posts lean back and the side nets show as slanted panels. The goal reads as a 3D box with depth, not a flat rectangle.
+
+## v1.82.414 (shared rules: needs the Render redeploy)
+- Kart soccer bots rotate instead of ball-chasing. Each bot ranks its whole team (players too) the same way:
+  - the one best placed (closest to the spot behind the ball, on the right side of it) attacks;
+  - the next supports, hanging back toward their own goal and out wide for passes and rebounds;
+  - the rest keep goal, sitting on the line between the ball and their goal a few tiles out, and clearing it when it comes close.
+  Jobs swap as play moves. On a team of 2, the second plays keeper when the ball is in their half. In a 3 v 3 bot test, the average gap between teammates went from 8.8 to 13.9 tiles (no more bunching).
+
+## v1.82.413 (shared rules: needs the Render redeploy)
+- Kart soccer goals have depth and a crossbar. Each goal is drawn as a box: the floor net, a roof up at crossbar height, the side and back nets, and a team-coloured frame (two posts, the crossbar, and top bars running back). It's all see-through so you see the ball and karts inside.
+- A ball higher than the crossbar (2.2, about a held jump plus a bit) can't go in. It bounces off the top of the goal and back into play. A ball that gets inside can't fly up through the roof.
+- Tested: a high shot bounced back out, a low shot scored.
+
 ## v1.82.412 (shared rules: needs the Render redeploy)
 - Kart soccer: the sticky dribble is gone. A ball on top of your kart just sits on the hood with grip. Drive straight and it travels with you. Turn and the kart slides out from under it, so it rolls off the side (a gentle turn keeps it under a second, a sharp turn drops it in about a quarter second). Hop with it on the hood to pop it up. Enemies knock it off by hitting it like any ball.
 
