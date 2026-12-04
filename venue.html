@@ -39,20 +39,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.403"></script>
-<script src="tune.js?v=1.82.403"></script>
-<script src="gfx.js?v=1.82.403"></script>
-<script src="chip.js?v=1.82.403"></script>
-<script src="assets.js?v=1.82.403"></script>
-<script src="art.js?v=1.82.403"></script>
-<script src="hero.js?v=1.82.403"></script>
-<script src="slots-world.js?v=1.82.403"></script>
-<script src="chart2.js?v=1.82.403"></script>
-<script src="qr.js?v=1.82.403"></script>
-<script src="voice.js?v=1.82.403"></script>
-<script src="instruments.js?v=1.82.403"></script>
-<script src="kart.js?v=1.82.403"></script>
-<script src="explain.js?v=1.82.403"></script>
+<script src="px8.js?v=1.82.407"></script>
+<script src="tune.js?v=1.82.407"></script>
+<script src="gfx.js?v=1.82.407"></script>
+<script src="chip.js?v=1.82.407"></script>
+<script src="assets.js?v=1.82.407"></script>
+<script src="art.js?v=1.82.407"></script>
+<script src="hero.js?v=1.82.407"></script>
+<script src="slots-world.js?v=1.82.407"></script>
+<script src="chart2.js?v=1.82.407"></script>
+<script src="qr.js?v=1.82.407"></script>
+<script src="voice.js?v=1.82.407"></script>
+<script src="instruments.js?v=1.82.407"></script>
+<script src="kart.js?v=1.82.407"></script>
+<script src="explain.js?v=1.82.407"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -233,7 +233,7 @@ body.tvplay #prGames button.tv-no{opacity:.35;filter:grayscale(1)}body.tvplay #p
 /* jump on stage: your instrument fills the bottom half of the screen (a panel on a computer) */
 #stageBtn.on{background:#c8407e!important;border-color:#ff8ac8!important}#stageBtn:disabled{opacity:.45;cursor:default}
 body.practice #stageBtn,body.gaming #stageBtn{display:none!important}body.gaming #heroBtn,body[class*="gaming"] #heroBtn{display:none!important}
-#pushPick.jam{position:fixed;z-index:900}#pushPick .pk-c.taken{opacity:.4;filter:grayscale(.7);cursor:not-allowed}#pushPick .pk-c.taken u{color:#3DF2FF}#pushPick .pk-tab b.bt{background:#F5C518;color:#000;padding:0 3px;font-size:9px}#pushPick .pk-c u.bot{color:#000;background:#F5C518;padding:1px 4px;font-size:9px;text-decoration:none}#pushPick .pk-c sup{position:absolute;top:4px;right:6px;color:#F5C518;font-size:10px}#pushPick .pk-c{position:relative}
+#pushPick.jam{position:fixed;z-index:900}#pushPick .rw-back{background:#241c44;border:2px solid #5a4b98;color:#fff;font:700 12px 'Silkscreen',monospace;padding:8px 12px;cursor:pointer;min-height:40px}#pushPick .rw-hd{display:flex;gap:14px;align-items:center;margin:10px 0 6px}#pushPick .rw-hd canvas{width:96px;height:96px;image-rendering:pixelated;background:#1a1430;border:2px solid #3a2f63}#pushPick .pk-c.taken{opacity:.4;filter:grayscale(.7);cursor:not-allowed}#pushPick .pk-c.taken u{color:#3DF2FF}#pushPick .pk-tab b.bt{background:#F5C518;color:#000;padding:0 3px;font-size:9px}#pushPick .pk-c u.bot{color:#000;background:#F5C518;padding:1px 4px;font-size:9px;text-decoration:none}#pushPick .pk-c sup{position:absolute;top:4px;right:6px;color:#F5C518;font-size:10px}#pushPick .pk-c{position:relative}
 #gStage{display:none;position:fixed;left:0;right:0;bottom:0;height:52vh;z-index:60;background:#0b0818;border-top:3px solid #ff8ac8;box-shadow:0 -4px 0 #07040f;flex-direction:column}
 #gStage.on{display:flex}
 #gStage .gs-hd{display:flex;align-items:center;gap:10px;padding:5px 10px;background:#140f26;font:700 11px 'Silkscreen',ui-monospace,monospace;color:#fff}#gStage .gs-hd b{color:#F5C518}#gStage .gs-hd span{flex:1;color:#9a93d8;font-size:9px}
@@ -1280,7 +1280,7 @@ select option,select optgroup{background:#1a1530;color:#fff}select option:checke
       <select id="prSecs"><option value="18">18 s countdown</option><option value="25">25 s countdown</option><option value="30">30 s countdown</option></select>
       <select id="prLevel"><option value="0.8">Easy</option><option value="1" selected>Normal</option><option value="1.2">Hard</option><option value="1.5">Expert</option></select>
       <select id="prBots"><option value="0">No other dancers</option><option value="3" selected>3 practice dancers</option><option value="8">8 practice dancers</option></select>
-      <select id="prKind" title="A normal round, or a battle: 1 v 1s on the stage, knockout style"><option value="">Normal round</option><option value="battle">&#9876; Battle (1 v 1s)</option></select><select id="prPmap" style="display:none" title="Which Push the amp map"><option value="">Maps take turns</option><option value="quarry">Quarry Run</option><option value="shaft">Deep Shaft (mine)</option></select>
+      <select id="prKind" hidden style="display:none!important" aria-hidden="true"><option value="" selected>Normal round</option></select><select id="prPmap" style="display:none" title="Which Push the amp map"><option value="">Maps take turns</option><option value="quarry">Quarry Run</option><option value="shaft">Deep Shaft (mine)</option></select>
       <button id="prGo" disabled>Start round</button>
       <button id="prChart" title="See the chart this song gets at each level (DDR Groove Radar), and copy it as a StepMania .sm file">&#128203; Chart</button>
       <div class="song" id="prSong">Pick a song from the list, or one from your computer.</div>
@@ -8146,7 +8146,10 @@ var CTFG=(function(){
     h+='<div class="st-r"><button class="st-x">Reset all</button><button class="st-c">Close</button></div>';p2.innerHTML=h;
     Array.prototype.forEach.call(p2.querySelectorAll("input"),function(el){el.oninput=function(){var T2=tuneGet(),k=el.getAttribute("data-k"),q=TSL.filter(function(z){return z[0]===k;})[0];T2[k]=+el.value;if(Math.abs(T2[k]-q[5])<1e-6)delete T2[k];try{localStorage.setItem(TUNE_K,JSON.stringify(T2));}catch(e){}tuneApply();el.nextSibling.textContent=q[6]==="%"?Math.round(el.value*100)+"%":(Math.round(el.value*100)/100)+q[6];};});
     p2.querySelector(".st-x").onclick=function(){try{localStorage.removeItem(TUNE_K);}catch(e){}tuneApply();tuneUI();};p2.querySelector(".st-c").onclick=function(){b.classList.remove("open");tuneUI();};}
-  function socPress(d){if(!on||!soc||!st)return;var now=performance.now();if(!d){sHeld=false;return;}if(beat()<GO_BEAT||sHeld)return;sHeld=true;
+  /* the hop: a tap is a little hop; hold the button and you go the full height. Letting go while still rising off the ground
+     cuts the climb (like a platformer jump), so the height is how long you hold it */
+  var SHORT_HOP=0.45;
+  function socPress(d){if(!on||!soc||!st)return;var now=performance.now();if(!d){sHeld=false;if(!sFlipped&&sVz>C.SOC.KJUMP*SHORT_HOP&&now-sHop<450)sVz=C.SOC.KJUMP*SHORT_HOP;return;}if(beat()<GO_BEAT||sHeld)return;sHeld=true;
     if(sZ<=0.02){sZ=0.03;sVz=C.SOC.KJUMP;sFlipped=false;sHop=now;sendSoc("hop",0);}
     else if(!sFlipped){var inp=input(),mg=Math.hypot(inp.x,inp.y),fa=mg>0.3?Math.atan2(inp.y,inp.x):ka;sFlipped=true;sFlip=now;sFlipA=fa;sVz=Math.max(sVz,2.5);ka=ma=fa;kv=Math.max(kv,C.K_SPEED*1.25);sendSoc("flip",fa);}}
   function socBoost(d){if(!on||!soc)return;sBoostHeld=!!d;}
@@ -8348,9 +8351,9 @@ var CTFG=(function(){
         var tcol=C.TEAM[st.teams[p.id]!==undefined?st.teams[p.id]:0];   /* karts are painted in their team's colour */
         var hz=soc?socZ(p.id,now)*V.s*0.85:0,fsq=1;if(soc){var fl=p.id===myId?performance.now()-sFlip:(st.soc.flipR&&st.soc.flipR[p.id]?150:1e9);if(fl<C.SOC.FLIP_MS){hz+=Math.sin(fl/C.SOC.FLIP_MS*Math.PI)*V.s*0.35;}var lean=p.id===myId&&sBoosting&&sZ>0.05&&!sFlipped;
           if(hz>1){g.globalAlpha=0.35;g.fillStyle="#000";g.beginPath();g.ellipse(X,Y+2,V.s*0.5*Math.max(0.5,1-hz/V.s/4),V.s*0.2,0,0,Math.PI*2);g.fill();g.globalAlpha=1;}}   /* hop height (with a shadow on the floor); a front flip tips the kart end over end */
-        var flU=soc&&KART.roll?(fl<C.SOC.FLIP_MS?fl/C.SOC.FLIP_MS:lean?0.94:-1):-1,fflip=flU<0&&fsq<0.999;if(fflip){g.save();g.translate(X,Y-2*sc-hz);g.rotate(kh);g.scale(fsq,1);g.rotate(-kh);g.translate(-X,-(Y-2*sc-hz));}
+        var flU=soc&&KART.roll?(fl<C.SOC.FLIP_MS?fl/C.SOC.FLIP_MS:-1):-1,fflip=flU<0&&fsq<0.999;if(fflip){g.save();g.translate(X,Y-2*sc-hz);g.rotate(kh);g.scale(fsq,1);g.rotate(-kh);g.translate(-X,-(Y-2*sc-hz));}
         if(flU>=0)KART.roll(g,X,Y-2*sc-hz,kh,{color:tcol},C.K_Z*V.s/C.K_TILE,flU);else   /* the front flip: real roll frames, end over end */
-        KART.preview(g,X,Y-2*sc-hz,kh,p.id===myId?{color:tcol,look:p.v.look||lookOf(null,p.v.color,p.v.name),name:""}:{color:tcol,look:p.v.look||lookOf(null,p.v.color,p.v.name),name:p.v.name},C.K_Z*V.s/C.K_TILE,0,p.id===myId?{air:drift&&hopT>0,drifting:drift&&hopT<=0,lvl:dCharge*1000>=C.K_AIM_MS?1:dCharge>0.15?0:-1,boost:now<boostT}:{});
+        KART.preview(g,X,Y-2*sc-hz,kh,p.id===myId?{color:tcol,look:p.v.look||lookOf(null,p.v.color,p.v.name),name:""}:{color:tcol,look:p.v.look||lookOf(null,p.v.color,p.v.name),name:p.v.name},C.K_Z*V.s/C.K_TILE,0,p.id===myId?{air:drift&&hopT>0,drifting:drift&&hopT<=0,lvl:dCharge*1000>=C.K_AIM_MS?1:dCharge>0.15?0:-1,boost:now<boostT||lean}:{});
         if(fflip)g.restore();
         if((st.shield[p.id]||0)>Date.now()){g.strokeStyle="#3DF2FF";g.lineWidth=2;g.globalAlpha=0.5+0.3*Math.sin(now/90);ART.PX.ring(g,X,Y-6*sc,V.s*0.85);g.globalAlpha=1;}
         if(st.mega[p.id]){g.strokeStyle="#ff6fae";g.lineWidth=2;g.globalAlpha=0.4+0.3*Math.sin(now/70);ART.PX.ring(g,X,Y-6*sc,V.s*0.65);g.globalAlpha=1;}
@@ -8513,21 +8516,27 @@ var PUSHG=(function(){
   /* the jam room's HEROES screen: every hero's rewards track, and the loadout (skin, weapon, skill 2, kit, trail) each one takes into Push it.
      It's the same panel as the in-game picker, lifted out of the game so it works between rounds */
   var rwHero=null,rwHome=null;
-  function openRewards(c){var b=$("pushPick");if(!b)return;if(!rwHome){rwHome=b.parentNode;}if(b.parentNode!==document.body)document.body.appendChild(b);
+  var rwDetail=false;
+  function openRewards(c,detail){var b=$("pushPick");var wasDet=rwDetail;rwDetail=!!detail;if(!b)return;if(!rwHome){rwHome=b.parentNode;}if(b.parentNode!==document.body)document.body.appendChild(b);
     var ks=Object.keys(P.CLASSES);try{rwHero=c||rwHero||localStorage.getItem("uk_push_cls")||ks[0];}catch(e){rwHero=c||ks[0];}if(!P.CLASSES[rwHero])rwHero=ks[0];
-    var h='<button class="pk-go" style="float:right">\u2713 DONE</button><div class="pk-h">YOUR HEROES</div><div class="pk-t">Play a hero in Push it to level up their rewards track. Tap a hero to make them your pick for the next game, then choose what they use: that\'s what you take in.</div>';
+    var h;if(rwDetail){var cl0=P.CLASSES[rwHero];   /* one hero's page: kit, rewards track and loadout, with a way back to the list */
+      h='<button class="pk-go" style="float:right">\u2713 DONE</button><button class="rw-back">\u2190 ALL HEROES</button><div class="rw-hd"><canvas width="96" height="96"></canvas><div><div class="pk-h" style="text-align:left">'+cl0.name.toUpperCase()+'</div><div class="pk-t" style="text-align:left">'+(window.UKHERO&&UKHERO.CAST[rwHero]?UKHERO.CAST[rwHero].name+' · ':'')+cl0.role+' · '+cl0.hp+' HP · <b style="color:#F5C518">LV '+P.tierOf(xpOf(rwHero))+'</b><br><span style="color:#4CC38A">\u2714 Your pick for the next game</span></div></div></div>';}
+    else h='<button class="pk-go" style="float:right">\u2713 DONE</button><div class="pk-h">YOUR HEROES</div><div class="pk-t">Play a hero in Push it to level up their rewards track. Tap a hero to see their track and choose what they use (they become your pick for the next game).</div>';
+    if(!rwDetail){
     var RWROW={bard:"heal",cond:"heal",sing:"heal",dj:"util",road:"util"};   /* the same rows as the fighter picker */
     [["tank","TANK","#8a7dff"],["heal","HEALERS","#4CC38A"],["util","UTILITY","#3DB2FF"],["dps","DPS","#E8505B"]].forEach(function(gp){var row=ks.filter(function(k){var r=P.ROLE[k]||"dps";if(r==="heal")r=RWROW[k]||"util";return r===gp[0];});if(!row.length)return;h+='<div class="pk-g" style="color:'+gp[2]+'">'+gp[1]+'</div><div class="pk-row">';
       row.forEach(function(k){var cl=P.CLASSES[k],lv=P.tierOf(xpOf(k));h+='<button class="pk-c'+(k===rwHero?' on':'')+'" data-c="'+k+'"><sup>LV '+lv+'</sup><canvas width="64" height="64"></canvas><b>'+cl.name+'</b>'+(window.UKHERO&&UKHERO.CAST[k]?'<em>'+UKHERO.CAST[k].name+'</em>':'')+'<i>'+cl.role+' · '+cl.hp+' HP</i></button>';});h+='</div>';});
-    var ml=myLoad(rwHero),LB={atk:"WEAPON",sp1:"SPELL",sp2:"SPELL",sup:"SUPER",pas:"PASSIVE"};h+='<div class="pk-kit">';P.CLASSES[rwHero].kit.forEach(function(m){var A2=m.k==="atk"&&ml.w&&P.ALTW[rwHero]?P.ALTW[rwHero]:m.k==="sp2"&&ml.a&&P.ALTS[rwHero]?P.ALTS[rwHero]:null;h+='<div class="pk-m"><span>'+LB[m.k]+'</span><b>'+(A2?A2.n:m.n)+'</b><i>'+(A2?A2.d:m.d)+'</i></div>';});h+='</div>'+rewardsHtml(rwHero);
-    var keepY=b.classList.contains("jam")?b.scrollTop:0;b.innerHTML=h;b.classList.add("on","jam");b.scrollTop=keepY;   /* picking something doesn't jump you back to the top */
-    Array.prototype.forEach.call(b.querySelectorAll(".pk-c[data-c]"),function(el){var cc=el.querySelector("canvas"),k=el.getAttribute("data-c"),sk=myLoad(k).sk;if(cc)portrait(cc,k+(sk?"~"+sk:""));el.onclick=function(){try{localStorage.setItem("uk_push_cls",k);}catch(e){}openRewards(k);};});   /* the hero you leave picked here is the one you start your next game as */
-    Array.prototype.forEach.call(b.querySelectorAll(".rw-b"),function(el){el.onclick=function(){if(el.classList.contains("lock")){banner("PLAY THIS HERO TO UNLOCK IT","#c9c3e6");return;}var pt={};pt[el.getAttribute("data-rw")]=+el.getAttribute("data-v");setMyLoad(rwHero,pt);openRewards(rwHero);};});
+    }
+    if(rwDetail){var ml=myLoad(rwHero),LB={atk:"WEAPON",sp1:"SPELL",sp2:"SPELL",sup:"SUPER",pas:"PASSIVE"};h+='<div class="pk-kit">';P.CLASSES[rwHero].kit.forEach(function(m){var A2=m.k==="atk"&&ml.w&&P.ALTW[rwHero]?P.ALTW[rwHero]:m.k==="sp2"&&ml.a&&P.ALTS[rwHero]?P.ALTS[rwHero]:null;h+='<div class="pk-m"><span>'+LB[m.k]+'</span><b>'+(A2?A2.n:m.n)+'</b><i>'+(A2?A2.d:m.d)+'</i></div>';});h+='</div>'+rewardsHtml(rwHero);}
+    var keepY=b.classList.contains("jam")&&wasDet===rwDetail?b.scrollTop:0;b.innerHTML=h;b.classList.add("on","jam");b.scrollTop=keepY;   /* picking something doesn't jump you back to the top */
+    Array.prototype.forEach.call(b.querySelectorAll(".pk-c[data-c]"),function(el){var cc=el.querySelector("canvas"),k=el.getAttribute("data-c"),sk=myLoad(k).sk;if(cc)portrait(cc,k+(sk?"~"+sk:""));el.onclick=function(){try{localStorage.setItem("uk_push_cls",k);}catch(e){}openRewards(k,true);};});
+    if(rwDetail){var hc=b.querySelector(".rw-hd canvas");if(hc){var sk0=myLoad(rwHero).sk;portrait(hc,rwHero+(sk0?"~"+sk0:""));}b.querySelector(".rw-back").onclick=function(){openRewards(rwHero,false);};}   /* the hero you leave picked here is the one you start your next game as */
+    Array.prototype.forEach.call(b.querySelectorAll(".rw-b"),function(el){el.onclick=function(){if(el.classList.contains("lock")){banner("PLAY THIS HERO TO UNLOCK IT","#c9c3e6");return;}var pt={};pt[el.getAttribute("data-rw")]=+el.getAttribute("data-v");setMyLoad(rwHero,pt);openRewards(rwHero,true);};});
     b.querySelector(".pk-go").onclick=closeRewards;}
   function closeRewards(){var b=$("pushPick");if(!b)return;b.classList.remove("on","jam");b.innerHTML="";if(rwHome&&b.parentNode!==rwHome)rwHome.appendChild(b);}
   window.ukHeroes=openRewards;
   (function(){var hb=document.getElementById("heroBtn");if(hb)hb.onclick=function(e){e.preventDefault();hb.blur();openRewards();};})();
-  window.addEventListener("keydown",function(e){if(e.key==="Escape"){var b=$("pushPick");if(b&&b.classList.contains("jam"))closeRewards();}});
+  window.addEventListener("keydown",function(e){if(e.key==="Escape"){var b=$("pushPick");if(b&&b.classList.contains("jam")){if(rwDetail)openRewards(rwHero,false);else closeRewards();}}});
   function closePick(){pickOpen=false;pickFor=null;document.body.classList.remove("pu-picking");var b=$("pushPick");if(b)b.classList.remove("on");}
   /* the class card's picture: you, in your team colour, with the maul and the stone shield */
   function portrait(c,k){if(window.UKHERO&&UKHERO.CAST[String(k).split("~")[0]]){heroPortrait(c,k);return;}var gg=c.getContext("2d");gg.clearRect(0,0,64,64);gg.imageSmoothingEnabled=false;var v=viewers[myId]||{},lk=Object.assign({},v.look||lookOf(null,v.color,v.name),{topHex:P.TEAM[team]}),saved=ctx,sd=AVDIR,s1=AVSWORD,s2=AVSHIELD,s3=AVCAB,bard=k==="bard";
@@ -11979,7 +11988,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.403",SERVER_VERSION="";
+var PAGE_VERSION="1.82.407",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13364,8 +13373,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.403"></script>
-<script src="keyquest.js?v=1.82.403"></script>
+<script src="lab.js?v=1.82.407"></script>
+<script src="keyquest.js?v=1.82.407"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>

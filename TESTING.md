@@ -1688,6 +1688,18 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.407
+- Jam room Heroes screen: the list is now just the heroes. Tapping one opens that hero's own page: big portrait, name, role, HP, level, "Your pick for the next game", their kit, the rewards track and the loadout choices. "← ALL HEROES" (or Esc) goes back to the list, and DONE closes. No more scrolling past the whole list to reach the track.
+
+## v1.82.406
+- Practice menu: the "Normal round / Battle (1 v 1s)" picker is gone. Practice rounds are always normal rounds (saved settings that had Battle are ignored).
+
+## v1.82.405
+- Kart soccer air boost glitch fixed: boosting in the air drew a frame from the flip animation (no driver, and it jittered). Now it's your normal kart with you in it, plus the boost flame. The front flip still uses the flip frames.
+
+## v1.82.404
+- Kart soccer hop: a quick tap of jump (X / Space / left click / JUMP) is now a low hop. Hold it for the full height. Letting go while you're still rising cuts the climb, so how long you hold sets how high you go (a tap peaks about half as high as a held jump). The second press is still the front flip.
+
 ## v1.82.403 (server: needs the Render redeploy)
 - Host a room: new "Performer: ON / OFF" switch at the top (tap to flip; it's remembered).
   - OFF: no performer at all. No DJ on the stage, no performer walking the floor or talking. You're just a player with your friends, and the music and games run by themselves. Works for Just phones, Phones + a TV, and From a computer (the room is made without a performer character).
