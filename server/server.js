@@ -53,10 +53,26 @@ function health() {
   /* version and host: which server this is (the pages show "Render" or "self-hosted" from it) */
   return { ok: true, service: "unholy-keys-relay", version: VERSION, host: HOSTED, name: HOST_NAME, rooms: Object.keys(rooms).length, viewers: viewers,
     uptimeSeconds: Math.round((Date.now() - STARTED) / 1000), node: process.version,
-    streamMBSentSinceStart: Math.round(STREAM_BYTES / 1e5) / 10 };
+    streamMBSentSinceStart: Math.round(STREAM_BYTES / 1e5) / 10,
+    /* real-time health: game messages sent (before compression), snapshots skipped for backed-up connections,
+       and how late the server's timers run (p99 over the last minute; under ~20 ms is smooth, 50+ means it's overloaded) */
+    clientErrors: ERRS.n, recentErrors: ERRS.list.slice(-5).map(function(e) { return e.at.slice(5, 16) + " " + e.p + " " + e.s + ":" + e.l + " " + e.m; }), movesCapped: NET.capped || 0,
+    gameMsgs: NET.msgs, gameMBRaw: Math.round(NET.out / 1e5) / 10, snapshotsSkipped: NET.skipped, compression: "permessage-deflate",
+    loopLagMs: LAG ? { mean: Math.round(LAG.mean / 1e5) / 10, p99: Math.round(LAG.percentile(99) / 1e5) / 10, max: Math.round(LAG.max / 1e5) / 10 } : null };
 }
+var ERRS = { n: 0, list: [], ips: {} };
+var LAG = null; try { LAG = require("perf_hooks").monitorEventLoopDelay({ resolution: 2 }); LAG.enable(); setInterval(function() { LAG.reset(); }, 60000).unref(); } catch (e) {}
 var server = http.createServer(function(req, res) {
   var url = (req.url || "/").split("?")[0];
+  if (url === "/err" && req.method === "POST") {   /* a game page's error (window.onerror): kept in a short list for /health and the log */
+    var ip = String(req.headers["x-forwarded-for"] || req.socket.remoteAddress || "").split(",")[0], eb = "";
+    var lim = ERRS.ips[ip] || (ERRS.ips[ip] = { n: 0, t: Date.now() }); if (Date.now() - lim.t > 3600000) { lim.n = 0; lim.t = Date.now(); }
+    req.on("data", function(c) { if (eb.length < 4000) eb += c; });
+    req.on("end", function() { res.writeHead(204, { "Access-Control-Allow-Origin": "*" }); res.end(); if (++lim.n > 20) return;
+      try { var e = JSON.parse(eb); var rec = { at: new Date().toISOString(), m: str(e.m, 300), s: str(e.s, 80), l: e.l | 0, c: e.c | 0, p: str(e.p, 40), ua: str(e.ua, 120), st: str(e.st, 600) };
+        ERRS.list.push(rec); if (ERRS.list.length > 60) ERRS.list.shift(); ERRS.n++; console.log("[client error]", rec.p, rec.s + ":" + rec.l, rec.m); } catch (x) {} });
+    return;
+  }
   if (url === "/health") {
     res.writeHead(200, { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*", "Cache-Control": "no-store" });
     return res.end(JSON.stringify(health()));
@@ -81,7 +97,12 @@ var server = http.createServer(function(req, res) {
   });
 });
 /* Text messages stay capped at 16 KB (checked per message below); binary stream packets can be larger (video keyframes). */
-var wss = new WebSocket.Server({ server: server, maxPayload: 256 * 1024 });
+/* compression (permessage-deflate): every browser supports it. Game messages repeat almost the same text 10-20 times a
+   second, so keeping each connection's compression memory (context takeover) shrinks them about 5x (1.75x without).
+   Level 1 = fastest; a 8 KB window and memLevel 7 keep it to roughly 50 KB per connection. Small messages (positions)
+   still compress well with the shared memory, so the threshold is low. The live audio/visual stream is sent uncompressed. */
+var wss = new WebSocket.Server({ server: server, maxPayload: 256 * 1024,
+  perMessageDeflate: process.env.WS_DEFLATE === "0" ? false : { zlibDeflateOptions: { level: 1, memLevel: 7 }, zlibInflateOptions: { chunkSize: 16 * 1024 }, serverMaxWindowBits: 13, clientMaxWindowBits: 13, threshold: 48, concurrencyLimit: 16 } });
 
 var MAX_VIEWERS = 200;
 var KQ_MAX = 8;   /* Key Quest: players in a room (the host too; bots don't count) */
@@ -110,7 +131,7 @@ function relayStream(ws, data) {
   var limit = kind === 1 ? MAX_BUFFER_AUDIO : MAX_BUFFER_VISUAL;
   r.viewers.forEach(function(v) {
     if (v.ws.readyState !== 1 || v.ws.bufferedAmount > limit) return;
-    try { v.ws.send(data, { binary: true }); r.bytesOut = (r.bytesOut || 0) + data.length; STREAM_BYTES += data.length; } catch (e) {}
+    try { v.ws.send(data, { binary: true, compress: false }); r.bytesOut = (r.bytesOut || 0) + data.length; STREAM_BYTES += data.length; } catch (e) {}
   });
 }
 
@@ -130,13 +151,61 @@ function unit(v) { v = +v; return isFinite(v) ? Math.max(0, Math.min(1, +v.toFix
 
 function send(ws, msg) { try { ws.send(JSON.stringify(msg)); } catch (e) {} }
 
+/* real-time snapshots (positions, the Push state, the soccer ball) are replaced by the next one a moment later, so a
+   connection that's backed up (a phone on a bad signal) skips them instead of queueing seconds of stale ones: it catches
+   up to the present as soon as the line clears, and the server never piles up memory for it */
+var LOSSY_BUFFER = 96 * 1024, LOSSY = { pos: 1, push: 1, ctf: 1 };
+var NET = { out: 0, msgs: 0, skipped: 0 };
+function sendTo(ws, data, lossy) { if (!ws) return; if (ws.bot) { try { ws.send(data); } catch (e) {} return; } if (ws.readyState !== 1) return;
+  if (lossy && ws.bufferedAmount > LOSSY_BUFFER) { NET.skipped++; return; }
+  try { ws.send(data); NET.msgs++; NET.out += data.length; } catch (e) {} }
+/* ── Push it: fair, real-time hits ──
+   Speed check: each device reports its own position (that's what makes moving feel instant), so a modified game could
+   teleport. A move faster than the hero can go (with room for knockbacks, dashes and lag bursts) is cut short on the
+   server: hits, the amp and pick-ups use the capped spot. Dashes, charges and supers open a short window for big moves,
+   and so does coming back after being knocked out. */
+function pushGuard(ws, pc, x, y, now) { var st = pc.st, id = ws.viewerId, q = st.pos[id]; if (ws.bot || !q) return [x, y];
+  var dt = Math.min(1, Math.max(0.03, (now - q[2]) / 1000)); if (now - q[2] > 1500 || (ws.moveFree || 0) > now) return [x, y];   /* back after a gap, or just dashed */
+  var kb = st.kbq && st.kbq[id], kbOn = kb && now - kb[2] < 900, sp = Math.max(PUSH.speed(st, id, now) || 0, (PUSH.clsOf(st, id) || {}).speed || 4);
+  var max = (sp * 1.6 + (kbOn ? 8 : 0)) * dt + 0.6, dx = x - q[0], dy = y - q[1], d = Math.hypot(dx, dy);
+  if (d <= max) return [x, y];
+  ws.cheatN = (ws.cheatN || 0) + 1; NET.capped = (NET.capped || 0) + 1;
+  var cx = q[0] + dx / d * max, cy = q[1] + dy / d * max; return pc.I.solid(cx, cy) ? [q[0], q[1]] : [cx, cy]; }
+/* Lag compensation: the server remembers the last second of everyone's positions. An instant hit (a swing, a cone,
+   a beam, a stun) is checked against where the targets were on the attacker's screen, about half their ping plus the
+   game's smoothing ago (capped at 200 ms), so on a slow connection what you saw is what you hit. Projectiles fly on
+   the server and need no rewind. */
+var LAG_SMOOTH_MS = 60, LAG_MAX_MS = 200;
+function pushHist(pc, id, x, y, now) { var h = (pc.hist = pc.hist || {})[id] || (pc.hist[id] = []); h.push([now, x, y]); while (h.length > 2 && now - h[0][0] > 1200) h.shift(); }
+function pushAt(pc, id, t) { var h = pc.hist && pc.hist[id]; if (!h || !h.length) return null; if (t >= h[h.length - 1][0]) return null;
+  for (var i = h.length - 1; i > 0; i--) { if (h[i - 1][0] <= t) { var a = h[i - 1], b = h[i], u = (t - a[0]) / Math.max(1, b[0] - a[0]); return [a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u]; } } return [h[0][1], h[0][2]]; }
+function pushRewound(ws, pc, fn) { var rw = Math.min(LAG_MAX_MS, Math.round((ws.rtt || 0) / 2) + LAG_SMOOTH_MS), st = pc.st, now = Date.now(), saved = {}, back = {};
+  if (ws.bot || !ws.rtt) return fn();
+  for (var id in st.pos) { if (id === ws.viewerId) continue; var p = pushAt(pc, id, now - rw); if (p && !pc.I.solid(p[0], p[1])) { saved[id] = st.pos[id]; back[id] = p; st.pos[id] = [p[0], p[1], st.pos[id][2]]; } }
+  try { return fn(); } finally { for (var k in saved) { var cur = st.pos[k]; if (!cur) continue; st.pos[k] = [saved[k][0] + (cur[0] - back[k][0]), saved[k][1] + (cur[1] - back[k][1]), saved[k][2]]; } } }   /* put everyone back, keeping any push or pull the hit gave them */
+
+/* positions arrive from every player up to 20 times a second. Relaying each one to every other player one by one means
+   thousands of tiny messages a second (each compressed on its own), most of the server's work. Instead the latest
+   position of each player is gathered and sent to the room as one "batch" every 33 ms (30 a second, about 16 ms added
+   on average, smoothed away by the clients). The performer and TV screens still get each one straight away. */
+var POS_FLUSH_MS = 33, SOC_TICK_MS = 33;
+function queuePos(code, pm, from) { var r = rooms[code]; if (!r) return;
+  var data = JSON.stringify(pm);
+  if (r.performer && r.performer !== from) sendTo(r.performer, data, true);
+  if (r.screens) r.screens.forEach(function(sw) { if (sw !== from) sendTo(sw, data, true); });
+  (r.posQ = r.posQ || {})[pm.id] = pm;
+  if (!r.posT) r.posT = setTimeout(function() { flushPos(code); }, POS_FLUSH_MS); }
+function flushPos(code) { var r = rooms[code]; if (!r) return; r.posT = null; var q = r.posQ, list = []; r.posQ = {};
+  for (var k in q) list.push(q[k]); if (!list.length) return;
+  var data = JSON.stringify({ type: "batch", m: list });   /* each player skips their own entry */
+  r.viewers.forEach(function(v) { if (!v.ws) return; if (v.ws.bot) return;   /* the bots don't read other players' positions */ sendTo(v.ws, data, true); }); }
 function broadcast(room, msg, exclude) {
   var r = rooms[room]; if (!r) return;
-  var data = JSON.stringify(msg);
-  if (r.performer && r.performer !== exclude) try { r.performer.send(data); } catch(e) {}
-  if (r.screens) r.screens.forEach(function(sw) { if (sw !== exclude) try { sw.send(data); } catch(e) {} });   /* TV screens see everything */
+  var data = JSON.stringify(msg), lossy = !!LOSSY[msg.type] && !(msg.ev && msg.ev.length);   /* a snapshot carrying events (hits, KOs) always goes */
+  if (r.performer && r.performer !== exclude) sendTo(r.performer, data, lossy);
+  if (r.screens) r.screens.forEach(function(sw) { if (sw !== exclude) sendTo(sw, data, lossy); });   /* TV screens see everything */
   r.viewers.forEach(function(v) {
-    if (v.ws !== exclude) try { v.ws.send(data); } catch(e) {}
+    if (v.ws !== exclude) sendTo(v.ws, data, lossy);
   });
 }
 
@@ -422,7 +491,7 @@ function roundMessage(ws, msg) {
     if (mode === "ctf") { BOTS.ctfEven(code); var kf = !!msg.kflag, cm = CTF.clean(msg.ctf) || (kf ? CTF.kartDefault() : CTF.defaultMap()); if (kf) cm = CTF.kartMap(cm); var ks = !!msg.ksoc && !!CTF.socMap; if (ks) { kf = true; cm = CTF.socMap(); } var ci = CTF.info(cm); rd.ctf = { map: cm, I: ci, kart: kf, soc: ks, st: CTF.newState(ci, Array.from(r.viewers.keys()), kf) }; rd.isBattle = false;
       if (ks) { CTF.socInit(rd.ctf.st, ci, Date.now() + (rd.cdMs || 0)); var sc0 = rd.ctf; sc0.last = Date.now(); sc0.timer = setInterval(function() { var rr = rooms[code], rr2 = rr && rr.round; if (!rr2 || rr2.ctf !== sc0) { clearInterval(sc0.timer); return; } if (rr2.phase !== "play") { sc0.last = Date.now(); return; }
         var nw = Date.now(), ev = CTF.socTick(sc0.st, sc0.I, nw, (nw - sc0.last) / 1000); sc0.last = nw; for (var gsid in sc0.st.score) { var gsv = rr.viewers.get(gsid); if (gsv) { gsv.roundScore = sc0.st.score[gsid]; gsv.danced = true; } }
-        broadcast(code, { type: "ctf", soc: CTF.socPub(sc0.st, nw), caps: sc0.st.caps, ev: ev }); }, 50); }   /* Kart soccer: the referee runs the ball 20 times a second */ }
+        broadcast(code, { type: "ctf", soc: CTF.socPub(sc0.st, nw), caps: sc0.st.caps, ev: ev }); }, SOC_TICK_MS); }   /* Kart soccer: the referee runs the ball 30 times a second (crisper aerials and bounces) */ }
     broadcast(code, roundPublic(r));
     return;
   }
@@ -591,7 +660,7 @@ var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.397";
+var VERSION = "1.82.399";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);
@@ -649,6 +718,7 @@ function onMessage(ws, raw, isBinary) {
   try { msg = JSON.parse(raw); } catch(e) { return; }
   if (!msg || typeof msg !== "object" || typeof msg.type !== "string") return;
   /* clock sync (TV mode): everyone measures the gap between their clock and the server's, so phones and the TV agree on "now" */
+  if (msg.type === "ping") { if (!allow(ws, "ping", 4, 2)) return; var rt = +msg.rtt; if (isFinite(rt) && rt > 0) ws.rtt = Math.min(1000, Math.round(ws.rtt ? ws.rtt * 0.7 + rt * 0.3 : rt)); send(ws, { type: "pong", t: +msg.t || 0 }); return; }   /* the network readout, and each player's ping for fair hits */
   if (msg.type === "time") { if (!allow(ws, "time", 20, 6)) return; send(ws, { type: "time", c: +msg.c || 0, s: Date.now() }); return; }
 
   /* ── Performer creates room ── */
@@ -698,6 +768,8 @@ function onMessage(ws, raw, isBinary) {
   if (msg.type === "resume-room") {
     if (ws.role) return;
     var rc = str(msg.room, 12).toUpperCase(), rr = rooms[rc];
+    if (!rr && process.uptime() < 240 && /^[A-Z]{4}$/.test(rc) && str(msg.key, 40).length >= 12) {   /* the server just restarted (an update): the host's room comes back under the same code, so everyone's links still work */
+      rr = rooms[rc] = { key: str(msg.key, 40), performer: null, viewers: new Map(), state: {}, video: null, round: null, roundN: 0, totals: {}, performerName: "Performer", performerLook: null }; console.log("Room restored after restart:", rc); }
     if (!rr || !rr.key || str(msg.key, 40) !== rr.key) { send(ws, { type: "resume-failed" }); return; }
     if (rr.performer && rr.performer !== ws) { var old = rr.performer; old.role = null; old.room = null; try { old.terminate(); } catch (e) {} }   /* a stale socket that hadn't noticed it was dead */
     if (rr.goneT) { clearTimeout(rr.goneT); rr.goneT = null; }
@@ -1059,8 +1131,8 @@ function onMessage(ws, raw, isBinary) {
       var prd = rooms[ws.room].round; if (prd && prd.mode === "dragon" && prd.phase === "play") (prd.dIn = prd.dIn || {})[ws.viewerId] = 1;   /* riding in this dragon round */
       if (msg.z !== undefined) pm2.z = unit(msg.z) || 0;                       /* half pipe: how high in the air (0..1) */
       if (msg.r !== undefined) pm2.r = intIn(msg.r, -1440, 1440, 0);           /* and how far they've spun (degrees) */
-      broadcast(ws.room, pm2, ws);
-      var prd2 = rooms[ws.room].round; if (prd2 && prd2.push && prd2.phase === "play") { var pc2 = prd2.push; PUSH.step(pc2.st, pc2.I, ws.viewerId, x * pc2.I.w, y * pc2.I.h, Date.now()); }
+      queuePos(ws.room, pm2, ws);
+      var prd2 = rooms[ws.room].round; if (prd2 && prd2.push && prd2.phase === "play") { var pc2 = prd2.push, pnow = Date.now(), pxy = pushGuard(ws, pc2, x * pc2.I.w, y * pc2.I.h, pnow); PUSH.step(pc2.st, pc2.I, ws.viewerId, pxy[0], pxy[1], pnow); pushHist(pc2, ws.viewerId, pxy[0], pxy[1], pnow); }
       /* capture the flag: the referee checks pick-ups, captures and tags from where everyone is */
       var crd = rooms[ws.room].round;
       if (crd && crd.ctf && crd.phase === "play") {
@@ -1173,7 +1245,8 @@ function onMessage(ws, raw, isBinary) {
       if (prd3.phase !== "play") return; var po = msg.o && typeof msg.o === "object" ? msg.o : {}, pa = String(msg.a || "");
       if (["atk", "g1", "ga", "g0", "rock", "sup", "heal", "tempo", "slide", "cab", "sp1", "sp2", "sh1", "sha", "sh0", "jump", "b1", "ba", "b0", "alt"].indexOf(pa) < 0) return;   /* alt: the alternate skill (rewards tier 6) */
       var pq3 = pc3.st.pos[ws.viewerId], px3 = +po.x, py3 = +po.y; if (pq3 && isFinite(px3) && isFinite(py3) && Math.hypot(px3 - pq3[0], py3 - pq3[1]) < 1.5 && !pc3.I.solid(px3, py3)) pc3.st.pos[ws.viewerId] = [px3, py3, Date.now()];   /* shots leave from where you are on your screen, not where your last position update had you */
-      var pev = PUSH.act(pc3.st, pc3.I, ws.viewerId, pa, Date.now(), { a: +po.a || 0, n: intIn(po.n, 0, 400, 1), crit: !!po.crit, heal: !!po.heal });   /* n: combo hit, charge, or how far away (tenths of a tile) a zone lands */
+      if (["slide", "cab", "sup", "alt", "sp1", "sp2", "jump"].indexOf(pa) >= 0) ws.moveFree = Date.now() + 900;   /* dashes, charges, leaps: big moves allowed for a moment */
+      var pev = pushRewound(ws, pc3, function() { return PUSH.act(pc3.st, pc3.I, ws.viewerId, pa, Date.now(), { a: +po.a || 0, n: intIn(po.n, 0, 400, 1), crit: !!po.crit, heal: !!po.heal }); });   /* n: combo hit, charge, or how far away (tenths of a tile) a zone lands */
       if (pev.length) { pushSend(ws.room, pc3, pev); pushScores(ws.room, pc3); }
       return;
     }
@@ -1248,6 +1321,14 @@ var hb = setInterval(function() {
 }, 30000);
 
 wss.on("close", function() { clearInterval(hb); });
+
+/* an update (Render sends SIGTERM once the new server is up): tell every room first, so games show "server updating,
+   reconnecting" instead of just freezing; the host's room comes back under the same code and everyone rejoins it */
+var SHUTTING = false;
+function goingDown(sig) { if (SHUTTING) return; SHUTTING = true; console.log(sig + ": telling everyone, then closing");
+  for (var rc in rooms) broadcast(rc, { type: "server-restart" });
+  setTimeout(function() { wss.clients.forEach(function(w) { try { w.close(1012, "restart"); } catch (e) {} }); setTimeout(function() { process.exit(0); }, 500); }, 2500); }
+process.on("SIGTERM", function() { goingDown("SIGTERM"); });
 
 server.listen(PORT, function() {
   console.log("Unholy Keys relay server running on port " + PORT);
