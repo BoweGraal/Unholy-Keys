@@ -1,4 +1,4 @@
-/* The story opening (draft): the arcade, the trail, the storm last spring, the boat ride, arriving at the cabin.
+/* The story opening (draft): the arcade, the train, the storm last spring, the boat ride, arriving at the cabin.
    Plain data for the cutscene player (cutscene.js): edit the lines and positions freely. Dialogue is placeholder. */
 var UKSTORY=(function(){
   /* the trail out of the city: grass, a dirt path, trees along both sides (40 x 12 tiles) */
@@ -11,9 +11,10 @@ var UKSTORY=(function(){
   function opening(){return[
     /* ---- 1. the arcade ---- */
     {scene:"bg_arcade"},{fade:"out",ms:1},
+    {title:"Crescendo City",sub:"the arcade",ms:2000},
+    {title:"Tutorial goes here",sub:"the music show game teaches the controls",ms:2400},   /* the games first; the chat after */
     {actor:"you",look:"you",x:138,y:150,dir:2},{actor:"partner",look:"partner",x:182,y:150,dir:2},
     {bars:true},{fade:"in",ms:900},
-    {title:"Crescendo City",sub:"the arcade",ms:2000},
     {emote:"partner",icon:"excited",ms:1400},{wait:600},
     {face:"partner",dir:3},
     {say:"partner",text:"New high score. Again."},
@@ -23,22 +24,20 @@ var UKSTORY=(function(){
     {say:"you",text:"Grandpa's cabin got wrecked in the spring storm. She wants us out there all summer fixing it up."},
     {emote:"partner",icon:"wow",ms:1200},
     {say:"partner",text:"A whole summer at a lake? I'm in. When do we leave?"},
-    {say:"you",text:"Trail out of the city, first thing in the morning."},
+    {say:"you",text:"Train out of the city, first thing in the morning."},
     {all:[{walk:"you",to:[340,160],speed:42},{walk:"partner",to:[360,152],speed:42},{fade:"out",ms:1800}]},
-    {title:"Tutorial goes here",sub:"the music show game teaches the controls",ms:2400},
 
-    /* ---- 2. the trail ---- */
-    {scene:{rows:TRAIL,key:KEY,tile:16},cx:160,cy:96}].concat(
-      trees([[30,70],[70,60],[118,74],[190,58],[240,72],[300,62],[365,70],[420,60],[470,74],[540,64],[600,70],
-             [40,190],[100,182],[160,192],[230,186],[290,190],[350,182],[410,190],[480,186],[560,192],[620,184]]),
-      trees([[150,100,"prop_rock"],[330,168,"prop_rock"],[520,104,"prop_rock"]],"rock")).concat([
-    {actor:"you",look:"you",x:16,y:124,dir:1},{actor:"partner",look:"partner",x:0,y:136,dir:1},
-    {cam:[160,100]},{follow:"you"},{fade:"in",ms:700},
-    {title:"The trail",sub:"to Lakeside",ms:1800},
-    {all:[{walk:"you",to:[300,124]},{walk:"partner",to:[284,136]}]},
+    /* ---- 2. the train ---- */
+    {scene:"bg_countryside"},
+    {prop:"trainin",slot:"prop_train_in",x:-110,y:154},{prop:"train",slot:"prop_train",x:-110,y:154,z:30},
+    {actor:"you",look:"you",x:-116,y:132,dir:1,on:"train"},{actor:"partner",look:"partner",x:-136,y:132,dir:1,on:"train"},   /* each in a window */
+    {fade:"in",ms:800},
+    {title:"The train",sub:"to Lakeside",ms:1800},
+    {all:[{move:"train",to:[150,154],ms:4200,ease:"out"},{move:"trainin",to:[150,154],ms:4200,ease:"out"}]},
+    {all:[{shake:1400,amt:1},{wait:900}]},
     {say:"partner",text:"How far is this place?"},
     {say:"you",text:"Lakeside, then Grandpa's old boat across the lake. He used to say the cabin was the quietest place on earth."},
-    {all:[{walk:"you",to:[650,124]},{walk:"partner",to:[634,136]},{wait:2600}]},
+    {all:[{move:"train",to:[470,154],ms:4200,ease:"in"},{move:"trainin",to:[470,154],ms:4200,ease:"in"},{wait:3000}]},
     {fade:"out",ms:900},
 
     /* ---- 3. last spring: the storm ---- */
@@ -82,6 +81,6 @@ var UKSTORY=(function(){
     {title:"Day 1",sub:"the summer begins",ms:2400},
     {fade:"out",ms:1200},
     {title:"To be continued",sub:"story preview: placeholder art and dialogue",ms:2600}
-  ]);}
+  ];}
   return{opening:opening};
 })();

@@ -28,20 +28,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.395"></script>
-<script src="tune.js?v=1.82.395"></script>
-<script src="gfx.js?v=1.82.395"></script>
-<script src="chip.js?v=1.82.395"></script>
-<script src="assets.js?v=1.82.395"></script>
-<script src="art.js?v=1.82.395"></script>
-<script src="hero.js?v=1.82.395"></script>
-<script src="slots-world.js?v=1.82.395"></script>
-<script src="chart2.js?v=1.82.395"></script>
-<script src="qr.js?v=1.82.395"></script>
-<script src="voice.js?v=1.82.395"></script>
-<script src="instruments.js?v=1.82.395"></script>
-<script src="kart.js?v=1.82.395"></script>
-<script src="explain.js?v=1.82.395"></script>
+<script src="px8.js?v=1.82.397"></script>
+<script src="tune.js?v=1.82.397"></script>
+<script src="gfx.js?v=1.82.397"></script>
+<script src="chip.js?v=1.82.397"></script>
+<script src="assets.js?v=1.82.397"></script>
+<script src="art.js?v=1.82.397"></script>
+<script src="hero.js?v=1.82.397"></script>
+<script src="slots-world.js?v=1.82.397"></script>
+<script src="chart2.js?v=1.82.397"></script>
+<script src="qr.js?v=1.82.397"></script>
+<script src="voice.js?v=1.82.397"></script>
+<script src="instruments.js?v=1.82.397"></script>
+<script src="kart.js?v=1.82.397"></script>
+<script src="explain.js?v=1.82.397"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8230,7 +8230,7 @@ var CTFG=(function(){
     if(soc){Object.keys(viewers).forEach(function(id){if(id.indexOf("bot")!==0)return;var v=viewers[id],b=bots[id],nw=Date.now();C.teamOf(st,id);
         if(!b){var sp=C.spawnOf(I,st,id);b=bots[id]={x:sp[0],y:sp[1],ka:st.teams[id]?Math.PI:0,kv:0,hopAt:0,flipDue:0,flipA:0};}
         if(st.soc.ko>nw){var ks=C.spawnOf(I,st,id);b.x=ks[0];b.y=ks[1];b.ka=st.teams[id]?Math.PI:0;b.kv=0;b.flipDue=0;b.flipEnd=0;st.soc.vel[id]=[0,0];v.x=v.tx=b.x/I.w;v.y=v.ty=b.y/I.h;v.dance=4;C.step(st,I,id,b.x,b.y,nw);return;}   /* kick-off: parked on its spot */
-        var o=C.socBot(st,I,id,b,nw,0.8),md=Math.hypot(o.x,o.y);if(md>0.05){var ta=Math.atan2(o.y,o.x),da=Math.atan2(Math.sin(ta-b.ka),Math.cos(ta-b.ka));b.ka+=Math.max(-dt*6,Math.min(dt*6,da));}
+        var sLv=window.ukForceDiff===undefined||window.ukForceDiff===null?1:window.ukForceDiff,o=C.socBot(st,I,id,b,nw,[0.4,0.55,0.7,0.8][sLv]||0.55),md=Math.hypot(o.x,o.y);if(sLv<3){o.x*=[0.72,0.82,0.9][sLv];o.y*=[0.72,0.82,0.9][sLv];}   /* practice difficulty */if(md>0.05){var ta=Math.atan2(o.y,o.x),da=Math.atan2(Math.sin(ta-b.ka),Math.cos(ta-b.ka));b.ka+=Math.max(-dt*6,Math.min(dt*6,da));}
         var tv=C.K_SPEED*(o.sp||0)*(md>0.05?Math.max(0.3,Math.cos(Math.min(1.5,Math.abs(Math.atan2(Math.sin(Math.atan2(o.y,o.x)-b.ka),Math.cos(Math.atan2(o.y,o.x)-b.ka)))))):0);if(nw<b.flipEnd){b.ka=b.flipA;tv=C.K_SPEED*1.25;}b.kv+=(tv-b.kv)*Math.min(1,dt*2.5);
         var ox=b.x,oy=b.y;C.move(I,b,Math.cos(b.ka)*b.kv*dt,Math.sin(b.ka)*b.kv*dt);var gv=[(b.x-ox)/dt,(b.y-oy)/dt];st.soc.vel[id]=gv;
         v.x=v.tx=b.x/I.w;v.y=v.ty=b.y/I.h;v.dance=4;C.step(st,I,id,b.x,b.y,nw);
@@ -8358,6 +8358,7 @@ var PUSHG=(function(){
   function songPos(){var p=ROUND.pos();return p>-1e8?p:-1e9;}
   function beat(){var p=songPos();return p>-1e8?ART.PIPE.beatAt(ROUND.chart&&ROUND.chart(),p):-99;}
   function going(){return beat()>=GO_BEAT&&st&&st.win<0;}
+  function botLv(){var v=window.ukForceDiff;return v===undefined||v===null?1:v;}   /* the practice menu's difficulty: 0 Easy, 1 Normal, 2 Hard, 3 Expert */
   function gated(){return beat()<P.GATE_BEAT;}   /* the start rooms' gates are shut */
   /* the gates: a shimmering force field across each room's doorways in the team colour, with the seconds left above yours */
   function drawGates(g,V,now){if(!gated()||!I)return;var b=beat(),left=Math.max(0,Math.ceil((P.GATE_BEAT-b)/2)),s=V.s,z=Math.max(2,Math.round(s/10));[0,1].forEach(function(t){var gs=P.gates(I,t),col=P.TEAM[t],cx=0,cy=0;
@@ -8790,7 +8791,7 @@ var PUSHG=(function(){
   function botTick(dt,now){Object.keys(viewers).forEach(function(id){if(id.indexOf("bot")!==0)return;var v=viewers[id],b=bots[id];P.teamOf(st,id);if(P.fill&&now-(st._fillAt||0)>500){st._fillAt=now;P.fill(st,Date.now(),function(k){return k.indexOf("bot")===0;},I);}
     if(!b){var sp=P.spawnOf(I,st,id);b=bots[id]={x:sp[0],y:sp[1],face:0,kb:[0,0]};}
     if(!P.alive(st,id,now)){v.dance=4;return;}
-    var acts=[],mv=P.bot(st,I,id,b,now,acts,0.7),spd=P.speed(st,id,now),bgx=b.x,bgy=b.y;C.move(I,b,(mv[0]*spd*0.92+b.kb[0])*dt,(mv[1]*spd*0.92+b.kb[1])*dt);if(gated())P.keepHome(I,st,id,b,bgx,bgy);var dm=Math.pow(0.04,dt);b.kb=[b.kb[0]*dm,b.kb[1]*dm];
+    var acts=[],mv=P.botAt(st,I,id,b,now,acts,botLv()),spd=P.speed(st,id,now),bgx=b.x,bgy=b.y;C.move(I,b,(mv[0]*spd+b.kb[0])*dt,(mv[1]*spd+b.kb[1])*dt);if(gated())P.keepHome(I,st,id,b,bgx,bgy);var dm=Math.pow(0.04,dt);b.kb=[b.kb[0]*dm,b.kb[1]*dm];
     v.x=v.tx=b.x/I.w;v.y=v.ty=b.y/I.h;v.dance=4;P.step(st,I,id,b.x,b.y,now);acts.forEach(function(a){events(P.act(st,I,id,a[0],now,a[1]));});});}
   /* the HUD: the track as a bar (checkpoints, the cart), the clock, your team */
   function hud(){var h=$("pushHud");if(!h||!st)return;if(going()&&!dead)xpTrack(performance.now());else if(xpLog)xpLog.at=performance.now();var ck=clock(),pc=Math.round(st.cart.d/I.len*100),mm=window.MATCHUI&&MATCHUI.m,sig=pc+"|"+ck+"|"+team+"|"+st.cart.s+"|"+st.cart.cp+"|"+(mm?mm.g+"/"+mm.wins:"")+"|"+(st.kos[myId]||0)+"/"+((st.ast||{})[myId]||0)+"/"+((st.deaths||{})[myId]||0);if(sig===hudSig)return;hudSig=sig;
@@ -10831,6 +10832,7 @@ var PRACTICE=(function(){
     updViewerCount();
     try{var sv=JSON.parse(localStorage.getItem("uk_practice")||"{}");if(sv.kind)$("prKind").value=sv.kind;if(sv.mode)$("prMode").value=sv.mode;if(sv.secs)$("prSecs").value=String(sv.secs);if(sv.bots!==undefined)$("prBots").value=String(sv.bots);}catch(e){}
     ["prMode","prSecs","prLevel","prBots","prKind"].forEach(function(id){$(id).onchange=save;});
+    $("prLevel").addEventListener("change",function(){window.ukForceDiff=$("prLevel").selectedIndex;try{localStorage.setItem("uk_lv",String(window.ukForceDiff+1));}catch(e){}});   /* changing difficulty takes effect straight away, even mid-game */
     if(/[?&]embed\b/.test(location.search))document.body.classList.add("embed");
     if(/[?&]kflagTest\b/.test(location.search))setTimeout(function(){document.body.classList.remove("pr-open");window.ukKflagTest(5);},900);   /* test run from the designer: Kart flag */
     if(/[?&]ctfTest\b/.test(location.search))setTimeout(function(){document.body.classList.remove("pr-open");window.ukCtfTest(5);},900);   /* test run from the CTF designer */
@@ -11923,7 +11925,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.395",SERVER_VERSION="";
+var PAGE_VERSION="1.82.397",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13308,8 +13310,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.395"></script>
-<script src="keyquest.js?v=1.82.395"></script>
+<script src="lab.js?v=1.82.397"></script>
+<script src="keyquest.js?v=1.82.397"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>
