@@ -1688,6 +1688,15 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.390
+- Every aimed ability is now queued (tap, see a preview of exactly where it'll go, aim with the right stick / mouse, let go / click). Newly queued:
+  - Keytar Glissando (super): the beam's path and width.
+  - Pit boss Wall of death (super): the charge lane. Gong mallet (spell 2): the swing's cone.
+  - Roadie Stage dive (super): where you land and the landing ring.
+  - Blade dancer Last waltz (super): its reach and cone.
+  - Aimed alternate skills (dashes and stuns in front: Mosh charge, Shadow step, Scratch slide, Crash!, Lullaby, High note).
+- Still instant, because they don't aim (they happen round you): Vanish, Hype, the self-centred supers (Drop, Drum solo, Solo, Dance party, Thunder roll, Encore, the quake) and the alt skills that go off round you.
+
 ## v1.82.389
 - Drummer's Drum roll is now queued like the other aimed spells: tap it (L2 / ○ / E), you see ROLL READY and a dotted cone showing exactly where it'll hit, then aim with the right stick (or the mouse) and let go / click to start it.
 - While it's rolling: the damage area is lit pink in front of the drummer, flashing white on every hit, with pips above for the hits left. It follows your aim, so you can sweep it round. It vanishes the moment it's over. Everyone sees other drummers' rolls too.
