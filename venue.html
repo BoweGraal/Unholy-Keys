@@ -28,20 +28,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.381"></script>
-<script src="tune.js?v=1.82.381"></script>
-<script src="gfx.js?v=1.82.381"></script>
-<script src="chip.js?v=1.82.381"></script>
-<script src="assets.js?v=1.82.381"></script>
-<script src="art.js?v=1.82.381"></script>
-<script src="hero.js?v=1.82.381"></script>
-<script src="slots-world.js?v=1.82.381"></script>
-<script src="chart2.js?v=1.82.381"></script>
-<script src="qr.js?v=1.82.381"></script>
-<script src="voice.js?v=1.82.381"></script>
-<script src="instruments.js?v=1.82.381"></script>
-<script src="kart.js?v=1.82.381"></script>
-<script src="explain.js?v=1.82.381"></script>
+<script src="px8.js?v=1.82.382"></script>
+<script src="tune.js?v=1.82.382"></script>
+<script src="gfx.js?v=1.82.382"></script>
+<script src="chip.js?v=1.82.382"></script>
+<script src="assets.js?v=1.82.382"></script>
+<script src="art.js?v=1.82.382"></script>
+<script src="hero.js?v=1.82.382"></script>
+<script src="slots-world.js?v=1.82.382"></script>
+<script src="chart2.js?v=1.82.382"></script>
+<script src="qr.js?v=1.82.382"></script>
+<script src="voice.js?v=1.82.382"></script>
+<script src="instruments.js?v=1.82.382"></script>
+<script src="kart.js?v=1.82.382"></script>
+<script src="explain.js?v=1.82.382"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8160,14 +8160,15 @@ var CTFG=(function(){
   var lastV=null,mouse={on:false,x:0,y:0};
   function mouseTarget(e){var t=e.target;return !!t&&(t.tagName==="CANVAS"||t===document.body)&&!(t.closest&&t.closest("button,#chatInput,#hudTR,#hudBR,#ctfUI"));}
   /* on foot: point to run, hold the left button to sprint */
-  window.addEventListener("mousemove",function(e){if(!on)return;mouse.on=true;mouse.x=e.clientX;mouse.y=e.clientY;});
+  var padUsed=0;   /* a controller in use: a resting stick means stop, not "drive at the mouse" */
+  window.addEventListener("mousemove",function(e){if(!on)return;if(Math.abs(e.movementX||0)+Math.abs(e.movementY||0)<2)return;mouse.at=performance.now();mouse.on=true;mouse.x=e.clientX;mouse.y=e.clientY;});
   window.addEventListener("contextmenu",function(e){if(on&&kart&&mouseTarget(e))e.preventDefault();});
   window.addEventListener("mousedown",function(e){if(on&&soc&&e.button===2&&mouseTarget(e)){e.preventDefault();socBoost(true);return;}if(on&&kart&&e.button===2&&mouseTarget(e)){e.preventDefault();act("pulse");return;}   /* right click: IMPACT */
     if(!on||e.button!==0||!mouseTarget(e))return;mouse.on=true;mouse.x=e.clientX;mouse.y=e.clientY;e.preventDefault();if(soc)socPress(true);else if(kart)driftOn(true);else{sprWant=true;mouse.spr=true;}});
   window.addEventListener("mouseup",function(e){if(e.button===2&&soc)socBoost(false);if(e.button!==0||!on)return;if(kart){if(soc)socPress(false);else if(drift)driftOn(false);}else if(mouse.spr){sprWant=false;mouse.spr=false;}});
   function mouseStick(){if(!mouse.on||!lastV)return null;var dx=mouse.x-lastV.X(me.x),dy=mouse.y-lastV.Y(me.y),d=Math.hypot(dx,dy);if(d<18)return{x:0,y:0};var m=Math.min(1,(d-18)/150);return{x:dx/d*m,y:dy/d*m};}
-  function input(){var x=(held.right?1:0)-(held.left?1:0),y=(held.down?1:0)-(held.up?1:0);if(joy.id!==null&&Math.hypot(joy.x,joy.y)>0.15){x=joy.x;y=joy.y;}
-    else if(!x&&!y&&matchMedia("(pointer:fine)").matches){var ms=mouseStick();if(ms){x=ms.x;y=ms.y;}}var mm=Math.hypot(x,y);if(mm>1){x/=mm;y/=mm;}return{x:x,y:y};}
+  function input(){if(joy.id==="pad")padUsed=performance.now();var x=(held.right?1:0)-(held.left?1:0),y=(held.down?1:0)-(held.up?1:0);if(joy.id!==null&&Math.hypot(joy.x,joy.y)>0.15){x=joy.x;y=joy.y;}
+    else if(!x&&!y&&matchMedia("(pointer:fine)").matches&&!(window.UKPAD&&UKPAD.on&&(mouse.at||0)<padUsed)){var ms=mouseStick();if(ms){x=ms.x;y=ms.y;}}var mm=Math.hypot(x,y);if(mm>1){x/=mm;y/=mm;}return{x:x,y:y};}
   function tick(){
     if(!on)return;var now=performance.now(),dt=Math.min(0.05,(now-(lastT||now))/1000);lastT=now;
     var bnow=beat(),going=bnow>=GO_BEAT;
@@ -8304,6 +8305,7 @@ var CTFG=(function(){
       var cf=C.carrying(st,p.id);if(cf>=0)C.flag(g,X+4*sc,Y-27*sc,cf,V.s,now);g.globalAlpha=1;});}
     finally{ctx=saved;AVDIR=sDir;}
     if(sb&&sb.z>=0.6)C.drawDisco(g,V,sb.x,sb.y,sb.z,now,st.soc.drib===myId);
+    if(soc)C.drawSocNet(g,I,V);   /* the nets go over everything in the goal */
     if(soc&&(beat()<GO_BEAT+6||st.soc.ko>Date.now())){var ax=V.X(me.x),ay=V.Y(me.y)-V.s*1.25-sZ*V.s*0.85-Math.abs(Math.sin(now/180))*V.s*0.3,az=Math.max(3,Math.round(V.s/9));   /* a big bouncing arrow over your kart at the start and each kick-off */
       g.fillStyle="#000";g.beginPath();g.moveTo(ax-az*4-2,ay-az*4-2);g.lineTo(ax+az*4+2,ay-az*4-2);g.lineTo(ax,ay+3);g.closePath();g.fill();g.fillStyle="#F5C518";g.beginPath();g.moveTo(ax-az*4,ay-az*4);g.lineTo(ax+az*4,ay-az*4);g.lineTo(ax,ay);g.closePath();g.fill();
       ART.pixText(g,"YOU",ax,ay-az*4-Math.max(10,V.s*0.35),Math.max(2,Math.round(V.s/16)),"#F5C518","center","#000");}   /* in the air or on a hood: over the karts */
@@ -11856,7 +11858,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.381",SERVER_VERSION="";
+var PAGE_VERSION="1.82.382",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13241,8 +13243,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.381"></script>
-<script src="keyquest.js?v=1.82.381"></script>
+<script src="lab.js?v=1.82.382"></script>
+<script src="keyquest.js?v=1.82.382"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>

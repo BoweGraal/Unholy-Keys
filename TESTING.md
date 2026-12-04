@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.382
+- Kart soccer: the goal nets are drawn over karts and the ball, so anything in the goal pocket looks inside the net (seen through it) instead of sitting on top of it.
+- Controller fix (kart soccer and kart racing): with a controller, a resting left stick now means stop. Before, if the mouse had ever moved, the game fell back to "drive toward the mouse" whenever the stick was centred, so the kart kept going. Speed follows how far you push the stick, and small pushes still turn you left/right. The mouse only takes over again once you actually move it.
+
 ## v1.82.381
 - Kart soccer boost pick-ups: one in each corner of the pitch (a gold pad with a bobbing lightning bolt). Drive over a lit one (on the ground or a low hop) to fill your boost to 100% ("BOOST FULL!"). It goes dark and a gold ring fills back up round it; it's back 10 s later. The referee (server) decides who got it, so everyone sees the same pads.
 
