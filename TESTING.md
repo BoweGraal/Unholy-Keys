@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.380
+- Kart soccer LIFT + BOOST: jump, then hold Square / L1 / Q / right click. You climb at the same steady rate every time (it doesn't matter whether you were rising or falling when you pressed it) up to a ceiling a bit higher than before, hold there while the boost lasts, and speed up the way you point. Turning in the air is quicker, and while boosting you go straight where the nose points (no sliding sideways). Let go and you drop as normal. A front flip still cancels the lift.
+- TUNE menu: "Air boost lift" is now the climb speed, plus a new "Air turning" slider.
+
 ## v1.82.379
 - Kart soccer flip kick: a front flip that touches the ball now sends it straight the way you flipped (your kart's own speed barely bends it) and pops it up a little. A flipping kart reaches a bit further and all the way down to the floor, so flipping from a jump still catches a ball on the ground. Online, your screen shows the kick straight away instead of waiting for the server.
 
