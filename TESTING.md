@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.365
+- Push, even bot games:
+  - **Quarry Run was lopsided**: its track and rocks favoured BLUE (68% blue wins with identical teams). It's now point-symmetric (turned half round it's the same for both teams); the track's middle bend sits dead centre. Identical-team bot games now split 79–71.
+  - Ranged bots (Keytar, Shredder, DJ, Conductor) shoot from the back edge of the amp instead of hanging far behind it, and only back off when someone's right on top of them. They were spending 1–3% of the game on the amp and losing (30–33% win rate); now ~33% on the amp and 43–51%.
+- Random 5v5 bot games: blue wins 51%, every hero 43–58%.
+
 ## v1.82.364
 - Push balance pass (from 240 bot-vs-bot games per round of changes, random 5v5 comps, both maps):
   - Bassist maul 40/40/75 → 29/29/56 · Pit boss amp pellets 13 → 9 (tanks were out-damaging the DPS)
