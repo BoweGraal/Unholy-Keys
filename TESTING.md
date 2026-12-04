@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.354
+- New game screen: no 1 player / 2 players picker. You make both characters; a second player joins whenever they're there: press ✕ on a second controller, or tap "+ Player 2 join" on the partner's panel (keyboard player 2 then uses arrows + Enter). "Leave" hands the partner back to you.
+
 ## v1.82.353
 New game screen fixes.
 - Fixed: v1.82.352 broke the page (both panels empty) because of a quoting slip in the gender symbol's font. It loads again.

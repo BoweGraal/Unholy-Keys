@@ -38,14 +38,13 @@ header{text-align:center;padding:14px 12px 4px}h1{font:22px Silkscreen,monospace
 .team .st{display:flex;justify-content:space-between;font-size:12px;margin-top:3px}.team .st span:first-child{color:var(--dim)}
 #start{font:15px Silkscreen,monospace;background:#4a1240;color:#fff;border:2px solid var(--p1);border-radius:8px;padding:12px 14px;cursor:pointer;width:100%}#start:disabled{opacity:.45;cursor:default}
 .keys{font-size:12px;color:var(--dim);line-height:1.5}.keys b{color:var(--ink)}
-.join{position:absolute;inset:0;background:rgba(11,8,20,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-radius:8px;text-align:center;padding:16px}
+.jn{font:11px Silkscreen,monospace;background:#123a5a;color:#fff;border:1px solid #3DB2FF;border-radius:4px;padding:3px 8px;cursor:pointer}.join{position:absolute;inset:0;background:rgba(11,8,20,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-radius:8px;text-align:center;padding:16px}
 .join b{font:15px Silkscreen,monospace;color:var(--p2)}.join span{color:var(--dim);font-size:13px}
 a{color:var(--dim)}
 </style>
 </head>
 <body>
 <header><h1>NEW GAME</h1>
-  <div class="modes"><button data-m="1" class="on">1 player</button><button data-m="2">2 players</button></div>
   <p class="sub" id="modeNote"></p></header>
 <div class="stage">
   <div class="panel p1" id="pA"></div>
@@ -60,12 +59,12 @@ a{color:var(--dim)}
   </div>
   <div class="panel p2" id="pB"></div>
 </div>
-<script src="px8.js?v=1.82.353"></script>
-<script src="assets.js?v=1.82.353"></script>
-<script src="art.js?v=1.82.353"></script>
-<script src="slots-world.js?v=1.82.353"></script>
-<script src="cutscene.js?v=1.82.353"></script>
-<script src="story-opening.js?v=1.82.353"></script>
+<script src="px8.js?v=1.82.354"></script>
+<script src="assets.js?v=1.82.354"></script>
+<script src="art.js?v=1.82.354"></script>
+<script src="slots-world.js?v=1.82.354"></script>
+<script src="cutscene.js?v=1.82.354"></script>
+<script src="story-opening.js?v=1.82.354"></script>
 <script>
 (function(){
   var LK=ART.looks,O=LK.OPTS;
@@ -86,7 +85,7 @@ a{color:var(--dim)}
   var save=null;try{save=JSON.parse(ls("uk_story_new")||"null");}catch(e){}
   var you=null;try{you=LK.unpack(ls("uk_look"));}catch(e){}
   var C=save&&save.c?save.c:[fresh(11,ls("uk_name")||""),fresh(Math.floor(Math.random()*1e6),"Riley")];if(you&&!(save&&save.c))C[0].look=you;C.forEach(function(c){c.ready=false;c.look.held=0;if(c.gen===undefined)c.gen=c.pron===1?1:c.pron===0&&c.pron!==undefined?2:0;delete c.pron;});
-  var MODE=save&&save.mode===2?2:1;
+  var MODE=1;   /* one player makes both; a second player joins whenever they pick up a controller (or tap Join) */
   /* cursors: one per player. 1 player: one cursor that can hop between the two panels; 2 players: each has their own panel */
   var CUR=[{p:0,r:0},{p:1,r:0}],joined2=MODE===2;
   function stats(c){var b=OWN[C.indexOf(c)<0?0:C.indexOf(c)].s,o={};STATS.forEach(function(s){o[s[0]]=b[s[0]];});return o;}
@@ -115,16 +114,15 @@ a{color:var(--dim)}
     h+='<div class="view"><canvas width="40" height="40" id="cv'+pi+'"></canvas><div class="stats">';
     STATS.forEach(function(st){var base=kn.s[st[0]],b=false;h+='<div class="st"><span>'+st[1]+'</span><div class="pips">';for(var i=0;i<5;i++)h+='<i class="'+(i<base?"on":i<base+(b?1:0)?"bonus":"")+'"></i>';h+='</div></div>';});
     h+='<div class="knack">'+kn.n+': '+kn.d+'</div></div></div><div class="rows">';for(var r=0;r<ROWS.length;r++)h+=rowHTML(pi,r);h+='</div>';
-    if(pi===1&&MODE===2&&!joined2)h+='<div class="join"><b>PLAYER 2</b><span>Press ✕ on a second controller, or Enter on the keyboard, to join and make your character</span></div>';
     return h;}
-  function ctrlName(pi){if(MODE===1)return pi?"you make them too":"player 1";var pads=padList();return pi?(pads[1]?"🎮 controller 2":"⌨ arrows + Enter"):(pads[0]?"🎮 controller 1":"⌨ WASD + E");}
+  function ctrlName(pi){if(MODE===1)return pi?'<button class="jn" data-join="1">+ Player 2 join</button>':"player 1";if(pi===1&&!padList()[1])return '⌨ arrows + Enter <button class="jn" data-join="0">leave</button>';var pads=padList();return pi?(pads[1]?"🎮 controller 2":"⌨ arrows + Enter"):(pads[0]?"🎮 controller 1":"⌨ WASD + E");}
   function teamHTML(){var a=stats(C[0]),b=stats(C[1]),h='<b>TOGETHER</b>';STATS.forEach(function(s){var t=a[s[0]]+b[s[0]],pp='';for(var i=0;i<10;i++)pp+='<i style="width:6px;height:8px;display:inline-block;margin-left:1px;background:'+(i<a[s[0]]?'#FF3DA8':i<t?'#3DB2FF':'#2a2244')+'"></i>';h+='<div class="st"><span>'+s[1]+'</span><span>'+pp+'</span></div>';});return h+'<div style="font-size:11px;color:#8a84a8;margin-top:4px">pink: you · blue: your partner</div>';}
   function render(){var ae=document.activeElement,af=ae&&ae.tagName==="INPUT"?ae.getAttribute("data-p"):null,pos=af!==null?ae.selectionStart:0;
     document.getElementById("pA").innerHTML=panelHTML(0);document.getElementById("pB").innerHTML=panelHTML(1);
     document.getElementById("pA").classList.toggle("ready",C[0].ready);document.getElementById("pB").classList.toggle("ready",C[1].ready);
     document.getElementById("team").innerHTML=teamHTML();document.getElementById("start").disabled=!(C[0].ready&&C[1].ready);
     document.querySelectorAll(".modes button").forEach(function(b){b.classList.toggle("on",+b.dataset.m===MODE);});
-    document.getElementById("modeNote").textContent=MODE===1?"You make both characters. In the game you switch between them; the computer plays the other.":"Each player makes their own character on the same screen. Online co-op uses the same screen.";
+    document.getElementById("modeNote").textContent=MODE===1?"You make both characters. A second player can join any time: press ✕ on another controller, or tap Join.":"Player 2 is in: each of you makes your own character.";
     document.getElementById("keys").innerHTML=MODE===1?"<b>Move</b> ↑↓ or stick · <b>Change</b> ←→ · <b>Switch character</b> Tab / L1 R1 · <b>Ready</b> ✕ / Enter · <b>Random</b> △ / R":"<b>P1</b> WASD, E ready, Q random<br><b>P2</b> arrows, Enter ready, Shift random<br>Controllers: stick or d-pad, ✕ ready, △ random";
     wire();if(af!==null){var inp=document.querySelector('input[data-p="'+af+'"]');if(inp){inp.focus();try{inp.setSelectionRange(pos,pos);}catch(e){}}}}
   function wire(){document.querySelectorAll(".row").forEach(function(el){var pi=+el.dataset.p,r=+el.dataset.r;el.onclick=function(e){var who=MODE===2&&pi===1?1:0;CUR[who].p=pi;CUR[who].r=r;var d=e.target.dataset&&e.target.dataset.d;if(d)change(pi,ROWS[r],+d);else if(ROWS[r]==="ready")toggleReady(pi);else render();};});
@@ -133,7 +131,7 @@ a{color:var(--dim)}
   function toggleReady(pi){var c=C[pi];if(!c.name||!c.name.trim())c.name=pi?NAMES[Math.floor(Math.random()*NAMES.length)]:"You";c.ready=!c.ready;persist();render();if(C[0].ready&&C[1].ready&&MODE===2)setTimeout(start,500);}
   function randomize(pi){var c=C[pi];c.look=LK.random(Math.floor(Math.random()*1e6));c.look.held=0;c.ready=false;persist();render();}
   /* input: who moves which cursor */
-  function nav(who,act){var cu=CUR[who];if(MODE===2&&who===1&&!joined2){if(act==="ok"){joined2=true;render();}return;}
+  function nav(who,act){var cu=CUR[who];
     if(MODE===2)cu.p=who;
     if(act==="up")cu.r=(cu.r+ROWS.length-1)%ROWS.length;else if(act==="down")cu.r=(cu.r+1)%ROWS.length;
     else if(act==="left"||act==="right"){if(ROWS[cu.r]==="ready")return;change(cu.p,ROWS[cu.r],act==="left"?-1:1);return;}
@@ -160,7 +158,7 @@ a{color:var(--dim)}
     var h=document.getElementById("heart").getContext("2d"),HP=[".XX...XX..","XXXX.XXXX.","XXXXXXXXX.","XXXXXXXXX.",".XXXXXXX..","..XXXXX...","...XXX....","....X....."],beat=Math.floor(t/500)%2;h.clearRect(0,0,11,10);
     HP.forEach(function(r,y){for(var x=0;x<r.length;x++)if(r[x]==="X"){h.fillStyle=(x===1&&y===1)||(x===2&&y===1)?"#ffd0e0":beat?"#ff5d8f":"#e8406f";h.fillRect(x+(beat?0:0),y+1,1,1);}});
     requestAnimationFrame(frame);}
-  document.querySelectorAll(".modes button").forEach(function(b){b.onclick=function(){MODE=+b.dataset.m;joined2=MODE===2&&padList().length<2?joined2:MODE===2;CUR[0].p=0;persist();render();};});
+  document.addEventListener("click",function(e){var j=e.target.closest&&e.target.closest("[data-join]");if(!j)return;e.stopPropagation();MODE=j.getAttribute("data-join")==="1"?2:1;joined2=MODE===2;CUR[0].p=0;CUR[1].p=1;render();},true);   /* Join / leave for player 2 */
   function start(){var c0=C[0],c1=C[1];ls("uk_name",c0.name||"You");persist();
     UKCS.play(UKSTORY.opening(),{names:{you:c0.name||"You",partner:c1.name||"Riley"},looks:{you:c0.look,partner:c1.look,youHair:LK.colOf(c0.look,"hair"),partnerHair:LK.colOf(c1.look,"hair")},
       onDone:function(){C[0].ready=C[1].ready=false;render();}});}
