@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.407
+- Jam room Heroes screen: the list is now just the heroes. Tapping one opens that hero's own page: big portrait, name, role, HP, level, "Your pick for the next game", their kit, the rewards track and the loadout choices. "← ALL HEROES" (or Esc) goes back to the list, and DONE closes. No more scrolling past the whole list to reach the track.
+
 ## v1.82.406
 - Practice menu: the "Normal round / Battle (1 v 1s)" picker is gone. Practice rounds are always normal rounds (saved settings that had Battle are ignored).
 
