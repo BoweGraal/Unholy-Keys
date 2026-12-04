@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.351
+- Push: the fire stick's knob swells very slightly (up to 6%, about 2 px) on each beat. It's biggest inside the crit window and normal between beats, so you can time a crit. It still moves with your thumb as before.
+
 ## v1.82.350
 - Push, phone sideways: the controls are smaller and scale with the screen height. Sticks are 27% of the height (92–118 px), skill buttons about 12% (42–54 px), with tighter gaps. Spell 1 / Solo / Jump stack beside the fire stick and spell 2 sits above it.
 
