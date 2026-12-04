@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.406
+- Practice menu: the "Normal round / Battle (1 v 1s)" picker is gone. Practice rounds are always normal rounds (saved settings that had Battle are ignored).
+
 ## v1.82.405
 - Kart soccer air boost glitch fixed: boosting in the air drew a frame from the flip animation (no driver, and it jittered). Now it's your normal kart with you in it, plus the boost flame. The front flip still uses the flip frames.
 
