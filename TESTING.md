@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.397
+- Practice difficulty now works for Push it and kart soccer bots (Easy / Normal / Hard / Expert in the practice menu; it starts on Normal). Changing it takes effect straight away, even mid-game.
+  - Expert = the bots exactly as they are now.
+  - Hard, Normal and Easy step down: slower to attack, use spells less often (and sometimes skip one), aim with more wobble, and move slower (Easy about 75% speed). Kart soccer bots drive slower and play less sharply on the lower levels.
+  - In a 40-game test, a team of Easy bots, or of Normal bots, lost all 40 to Expert (Easy got under half the kills).
+- Online fill bots are unchanged.
+
 ## v1.82.396
 - Story opening (story.html):
   - The "Tutorial goes here" card now comes first, right after the Crescendo City title, before the two of you are standing at the arcade chatting.
