@@ -1688,6 +1688,32 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.349
+- Bard: the harp is held properly. One hand holds the harp's pillar (the harp sits in that hand) and the other hand is in the strings. When she plays (attacks or heals), the plucking hand flicks quickly across the strings; idle, it rests and sways a little. Facing left, everything mirrors. Facing away, the harp is in front of her, out of sight.
+- New drawing option for characters: put each hand at a point and the arm angle and length follow (works for avatars and heroes). Used for the harp now; it can be used for any two-handed prop later.
+
+## v1.82.348
+- DJ Bass drop: the pull now works reliably. Everyone caught (within 5 tiles) is stunned for 0.7 s so they can't walk against it, and is pulled to about a tile from the DJ wherever they started (before it was a small tug you could walk out of). Still 85 damage. Server rules changed: redeploy Render.
+
+## v1.82.347
+- DJ Sound shield: now blocks 100 damage (was 60), still for 4 seconds; same 11 s cooldown. Server rules changed: redeploy Render.
+
+## v1.82.346
+Push: aim-and-drop for almost every ability, and stick distance sets range. Server rules changed: redeploy Render.
+- Now tap, aim, let go: DJ Sound shield (dropped where you aim; radius 3), Roadie Speaker stack (placed where you aim, up to 5 tiles), Keytar Synth pad (the wall goes up where you aim, up to 5), Keytar Arpeggio, Conductor Cue, Shredder Power slide, Drummer Fill, Blade dancer Pirouette. Each shows a preview while queued: drop ring, dash line or the wall itself.
+- Still instant: Pit boss Gong mallet (melee), Blade Vanish, Bard Tempo and Heal mode, Singer Hype (buffs on you or your team around you). Drum tech's shield is still hold to use.
+- Distance: on a phone, how far you push the attack stick sets how far a drop lands (right out = full range, eased toward the middle = closer). The controller's right stick works the same. On PC it's still the cursor. Applies to every drop: Turntable, Sound shield, Tempo shift, Speaker, Cable trap, Synth pad.
+- Bots still cast these on themselves or straight ahead, as before.
+
+## v1.82.345
+- Main menu order: Join game, Character, Practice, then Push It, Key Quest, TV practice, New game, Host. On PC the grid has Join across the top, then Character and Practice side by side.
+
+## v1.82.344
+Free dance with a controller: L2 / R2 grab the hands.
+- Hold L2: the left stick moves just the left hand, the same as holding the little hand ring. R2 does the same for the right hand with the right stick. The ring lights up and its dot follows the stick.
+- While a trigger is held, that stick doesn't steer the dance or walk you. Let go and the hand goes back to the dance.
+- L2/R2 no longer send Shift in free dance.
+
 ## v1.82.343
 - Hair, three-quarter view turned LEFT: the tuft by the eye is gone there too (it was only fixed for turned right). The ear-side tuft now shows on the correct side. Short, Spiky, Long, Ponytail and the styles sharing that cap.
 - Check: the character maker preview turning round. Both three-quarter front views should match as mirror images (Short hair is now pixel-identical when mirrored).
