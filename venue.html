@@ -28,20 +28,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.357"></script>
-<script src="tune.js?v=1.82.357"></script>
-<script src="gfx.js?v=1.82.357"></script>
-<script src="chip.js?v=1.82.357"></script>
-<script src="assets.js?v=1.82.357"></script>
-<script src="art.js?v=1.82.357"></script>
-<script src="hero.js?v=1.82.357"></script>
-<script src="slots-world.js?v=1.82.357"></script>
-<script src="chart2.js?v=1.82.357"></script>
-<script src="qr.js?v=1.82.357"></script>
-<script src="voice.js?v=1.82.357"></script>
-<script src="instruments.js?v=1.82.357"></script>
-<script src="kart.js?v=1.82.357"></script>
-<script src="explain.js?v=1.82.357"></script>
+<script src="px8.js?v=1.82.358"></script>
+<script src="tune.js?v=1.82.358"></script>
+<script src="gfx.js?v=1.82.358"></script>
+<script src="chip.js?v=1.82.358"></script>
+<script src="assets.js?v=1.82.358"></script>
+<script src="art.js?v=1.82.358"></script>
+<script src="hero.js?v=1.82.358"></script>
+<script src="slots-world.js?v=1.82.358"></script>
+<script src="chart2.js?v=1.82.358"></script>
+<script src="qr.js?v=1.82.358"></script>
+<script src="voice.js?v=1.82.358"></script>
+<script src="instruments.js?v=1.82.358"></script>
+<script src="kart.js?v=1.82.358"></script>
+<script src="explain.js?v=1.82.358"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -1249,7 +1249,7 @@ select option,select optgroup{background:#1a1530;color:#fff}select option:checke
       <select id="prSecs"><option value="18">18 s countdown</option><option value="25">25 s countdown</option><option value="30">30 s countdown</option></select>
       <select id="prLevel"><option value="0.8">Easy</option><option value="1" selected>Normal</option><option value="1.2">Hard</option><option value="1.5">Expert</option></select>
       <select id="prBots"><option value="0">No other dancers</option><option value="3" selected>3 practice dancers</option><option value="8">8 practice dancers</option></select>
-      <select id="prKind" title="A normal round, or a battle: 1 v 1s on the stage, knockout style"><option value="">Normal round</option><option value="battle">&#9876; Battle (1 v 1s)</option></select>
+      <select id="prKind" title="A normal round, or a battle: 1 v 1s on the stage, knockout style"><option value="">Normal round</option><option value="battle">&#9876; Battle (1 v 1s)</option></select><select id="prPmap" style="display:none" title="Which Push the amp map"><option value="">Maps take turns</option><option value="quarry">Quarry Run</option><option value="shaft">Deep Shaft (mine)</option></select>
       <button id="prGo" disabled>Start round</button>
       <button id="prChart" title="See the chart this song gets at each level (DDR Groove Radar), and copy it as a StepMania .sm file">&#128203; Chart</button>
       <div class="song" id="prSong">Pick a song from the list, or one from your computer.</div>
@@ -8262,8 +8262,10 @@ var PUSHG=(function(){
   function clock(){var ch=ROUND.chart&&ROUND.chart(),end=ch?(ch.gameMs||ch.dur||0):0,p=songPos();if(!end||p<-1e8)return "";var s=Math.max(0,Math.ceil((end-p)/1000));return Math.floor(s/60)+":"+("0"+s%60).slice(-2);}
   function songOver(){var ch=ROUND.chart&&ROUND.chart(),end=ch?(ch.gameMs||ch.dur||0):0,p=songPos();return end>0&&p>end;}
   /* ---- start / stop ---- */
+  /* practice / offline: the map picked in the practice panel, or they take turns round by round */
+  function localMap(){var k="",n=0;try{k=(new URLSearchParams(location.search)).get("pmap")||localStorage.getItem("uk_pmap")||"";n=+localStorage.getItem("uk_pmapN")||0;if(!k)localStorage.setItem("uk_pmapN",String(n+1));}catch(e){}return P.mapFor?(k&&P.MAPKEYS.indexOf(k)>=0?P.mapFor(k):P.mapFor(n)):P.defaultMap();}
   function start(round){try{var pc0=localStorage.getItem("uk_push_cls");if(P.CLASSES[pc0])picked=pc0;}catch(e){}on=true;goCnt=-1;won=-1;var rp=round&&round.push;
-    map=rp&&rp.map&&rp.map.path?rp.map:P.defaultMap();I=P.info(map);
+    map=rp&&rp.map&&rp.map.path?rp.map:localMap();I=P.info(map);
     st=P.newState(I,Object.keys(viewers).filter(function(k){return viewers[k]!==PH;}));if(rp)P.mirror(st,rp,Date.now());
     team=P.teamOf(st,myId);P.pick(st,myId,picked);var sp=P.spawnOf(I,st,myId);me={x:sp[0],y:sp[1]};face=team?Math.PI:0;f8=ART.face8(Math.cos(face),Math.sin(face),0);kb=[0,0];armed=null;armA=null;bots={};anim={};fx=[];cmb=0;swEnd=0;wallOn=wantWall=false;dead=false;ptsSent=0;
     spect=!!TVSCREEN;   /* a TV just watches: no fighter, the camera follows the amp */
@@ -10830,7 +10832,7 @@ var PRACTICE=(function(){
   })();
   window.ukYT={now:function(){return vYT?vYT.now():null;},ids:function(t){return YTS.ids(t);},list:function(){return YTL.map(function(t){return t.yt+":"+t.name;});},sel:function(){return ytSel&&ytSel.yt;}};
   var prCat=null;
-  function showGame(){var qm=$("prMode").value==="quest";$("prGo").textContent=qm?"\uD83D\uDDDD Set up Key Quest":"Start round";if(qm)$("prGo").disabled=false;else $("prGo").disabled=!file&&!ytSel;var m=$("prMode").value,mb=document.querySelector('#prGames button[data-m="'+m+'"]');if(!prCat)prCat=mb?mb.getAttribute("data-c"):"rhythm";
+  function showGame(){var pmS=$("prPmap");if(pmS){pmS.style.display=$("prMode").value==="push"?"":"none";try{pmS.value=localStorage.getItem("uk_pmap")||"";}catch(e){}pmS.onchange=function(){try{localStorage.setItem("uk_pmap",pmS.value);}catch(e){}};}var qm=$("prMode").value==="quest";$("prGo").textContent=qm?"\uD83D\uDDDD Set up Key Quest":"Start round";if(qm)$("prGo").disabled=false;else $("prGo").disabled=!file&&!ytSel;var m=$("prMode").value,mb=document.querySelector('#prGames button[data-m="'+m+'"]');if(!prCat)prCat=mb?mb.getAttribute("data-c"):"rhythm";
     Array.prototype.forEach.call(document.querySelectorAll("#prGames button"),function(b){b.classList.toggle("on",b.getAttribute("data-m")===m);b.classList.toggle("hid",b.getAttribute("data-c")!==prCat);});
     Array.prototype.forEach.call(document.querySelectorAll("#prCats button"),function(b){b.classList.toggle("on",b.getAttribute("data-cat")===prCat);});}
   /* the performer page's Backing Tracks, sent over when practice opens */
@@ -11684,7 +11686,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.357",SERVER_VERSION="";
+var PAGE_VERSION="1.82.358",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13069,8 +13071,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.357"></script>
-<script src="keyquest.js?v=1.82.357"></script>
+<script src="lab.js?v=1.82.358"></script>
+<script src="keyquest.js?v=1.82.358"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>

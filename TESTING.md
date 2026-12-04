@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.358
+- Push: second map, **Deep Shaft** (mine). Tall and narrow (32 x 50): RED's lift room at the top, BLUE's at the bottom, the track switchbacks down the shaft. Dirt floors, rock walls with glinting ore, timber props, flickering lanterns. Same track length as Quarry Run and point-symmetric, so neither side has the easier push.
+- Maps take turns: online, game 1 of a match is Quarry Run, game 2 Deep Shaft, and so on. In practice, pick the map in the practice panel (shows when the game is Push), or leave it on "Maps take turns". `?pmap=shaft` forces it too.
+- Check: phone upright shows a lot more of the shaft; bots find their way round the switchbacks.
+
 ## v1.82.357
 - Push now tracks kills, assists and deaths for everyone (bots too).
   - Assist: you hurt the fallen enemy in the last 10 s, or you healed the killer in the last 10 s.
