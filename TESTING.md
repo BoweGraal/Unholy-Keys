@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.409
+- Rewards loadout (Heroes screen and the fighter picker): locked choices show a small gold pixel padlock before the name. The emoji lock didn't show in the pixel font on some devices.
+
 ## v1.82.408
 - Blade dancer Vanish: while cloaked there's no team-coloured circle under them and no signature trail, so nothing gives them away. Enemies still only see the faint shimmer up close. You see yourself faded as before.
 
