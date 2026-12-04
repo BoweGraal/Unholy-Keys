@@ -225,7 +225,7 @@ function pushScores(code, c) { var r = rooms[code]; if (!r) return; for (var id 
 function pushSend(code, c, ev) { c.sentAt = Date.now(); var m = pushPublic(c, false); m.type = "push"; m.ev = ev || []; broadcast(code, m); }
 /* the referee's clock: boulders, respawns, the cart; the song ending with the cart short of the end is a win for the defenders */
 function pushTick(code) { var r = rooms[code], rd = r && r.round, c = rd && rd.push; if (!c) return; var now = Date.now(), dt = Math.min(0.25, (now - (c.t || now)) / 1000); c.t = now;
-  if ((rd.phase === "countdown" || rd.phase === "play") && PUSH.fill && now - (c.fillAt || 0) > 500) { c.fillAt = now; var bset = {}; r.viewers.forEach(function(v) { if (v.ws && v.ws.bot) bset[v.ws.viewerId] = 1; }); PUSH.fill(c.st, now, function(id) { return !!bset[id]; }); }   /* bots take the classes the team is missing */
+  if ((rd.phase === "countdown" || rd.phase === "play") && PUSH.fill && now - (c.fillAt || 0) > 500) { c.fillAt = now; var bset = {}; r.viewers.forEach(function(v) { if (v.ws && v.ws.bot) bset[v.ws.viewerId] = 1; }); PUSH.fill(c.st, now, function(id) { return !!bset[id]; }, c.I); }   /* bots take the classes the team is missing */
   var ev = []; if (rd.phase === "play") ev = PUSH.tick(c.st, c.I, now, dt); else if (rd.phase === "tally" || rd.phase === "results") { ev = PUSH.timeUp(c.st); if (!ev.length) { clearInterval(c.timer); c.timer = null; return; } }
   else return;
   if (rd.phase === "play" && rd.match && (c.st.win >= 0 || now - rd.playAt >= rd.match.ms)) { ev = ev.concat(PUSH.timeUp(c.st)); pushSend(code, c, ev); pushScores(code, c); matchGameOver(code); return; }   /* a match game ends the moment the amp gets home (or time's up) */
@@ -252,7 +252,7 @@ function matchGame(code) { var r = rooms[code], m = r && r.match; if (!m || m.ov
   r.viewers.forEach(function(v) { v.roundScore = 0; v.roundBase = 0; v.danced = false; });
   var pmp = PUSH.mapFor ? PUSH.mapFor((m.g || 1) - 1) : PUSH.defaultMap(), pmi = PUSH.info(pmp), pids = []; r.viewers.forEach(function(v, id) { if (!(v.ws && v.ws.watch)) pids.push(id); });
   var st = PUSH.newState(pmi, []); pids.forEach(function(id) { if (m.teams[id] === undefined) m.teams[id] = PUSH.teamOf({ teams: m.teams }, id); st.teams[id] = m.teams[id]; });   /* the same teams every game */
-  rd.push = { map: pmp, I: pmi, st: st, humans: {} }; pids.forEach(function(id) { var v = r.viewers.get(id); if (!(v.ws && v.ws.bot)) rd.push.humans[id] = 1; PUSH.pick(st, id, (m.cls && m.cls[id]) || "bass"); });
+  rd.push = { map: pmp, I: pmi, st: st, humans: {} }; pids.forEach(function(id) { var v = r.viewers.get(id); if (!(v.ws && v.ws.bot)) rd.push.humans[id] = 1; PUSH.pick(st, id, (m.cls && m.cls[id]) || "shred"); });
   rd.push.timer = setInterval(function() { pushTick(code); }, 100);
   broadcast(code, { type: "push-match", m: matchPublic(m) }); broadcast(code, roundPublic(r));
   rd.timer = setTimeout(function() { if (r.round !== rd || rd.phase !== "countdown") return; rd.phase = "play"; rd.playAt = Date.now(); broadcast(code, roundPublic(r)); rd.tick = setInterval(function() { roundStandings(code); }, 3000); }, cd); }
@@ -320,7 +320,7 @@ function battleNow(rd) { var b = rd.battle; if (!b) return -1; var p = Date.now(
 
 function roundPublic(r) {
   var rd = r.round; if (!rd || rd.phase === "result" || rd.phase === "off") return null;
-  var o = { type: "round", phase: rd.phase, n: rd.n, mode: rd.mode, title: rd.title, chart: rd.chart, battle: !!rd.isBattle }; if (rd.ice) o.ice = 1; if (rd.link) o.link = rd.link; if (rd.track) o.track = rd.track; if (rd.ski) o.ski = rd.ski; if (rd.ctf) { o.ctf = ctfPublic(rd.ctf); if (rd.ctf.kart) o.kflag = 1; } if (rd.push) o.push = pushPublic(rd.push, true); if (rd.match) o.match = matchPublic(rd.match);
+  var o = { type: "round", phase: rd.phase, n: rd.n, mode: rd.mode, title: rd.title, chart: rd.chart, battle: !!rd.isBattle }; if (rd.ice) o.ice = 1; if (rd.link) o.link = rd.link; if (rd.track) o.track = rd.track; if (rd.ski) o.ski = rd.ski; if (rd.ctf) { o.ctf = ctfPublic(rd.ctf); if (rd.ctf.kart) o.kflag = 1; if (rd.ctf.soc) o.ksoc = 1; } if (rd.push) o.push = pushPublic(rd.push, true); if (rd.match) o.match = matchPublic(rd.match);
   if (rd.phase === "countdown") o.ms = Math.max(0, rd.startAt - Date.now());
   if (rd.phase === "play") { o.ts0 = rd.ts0; o.pos = rd.paused ? rd.pausePos : Date.now() - rd.playAt; if (rd.paused) o.paused = 1; if (rd.spot) { o.spot = rd.spot; o.ring = rd.ring; } if (rd.mode === "mosh") o.tug = rd.tug.s; if (rd.battle) o.b = battlePublic(rd); }
   if (rd.phase === "vote") { o.ms = Math.max(0, rd.voteEnd - Date.now()); o.dancers = rd.dancers; }
@@ -331,7 +331,7 @@ function totalsList(r) {
   out.sort(function(a, b) { return b.pts - a.pts || b.wins - a.wins; });
   return out.slice(0, 10);
 }
-function roundStop(r) { var rd = r.round; if (!rd) return; clearInterval(rd.tick); clearTimeout(rd.timer); clearTimeout(rd.spotTimer); clearTimeout(rd.tugTimer); clearTimeout(rd.tugSend); rd.tick = rd.timer = rd.spotTimer = null; (rd.battleTimers || []).forEach(clearTimeout); rd.battleTimers = []; if (rd.push && rd.push.timer) { clearInterval(rd.push.timer); rd.push.timer = null; } if (r.ctfBot) BOTS.ctfEnd(r.ctfBot.room); }   /* the bot that evened up a CTF game leaves with it */
+function roundStop(r) { var rd = r.round; if (!rd) return; clearInterval(rd.tick); clearTimeout(rd.timer); clearTimeout(rd.spotTimer); clearTimeout(rd.tugTimer); clearTimeout(rd.tugSend); rd.tick = rd.timer = rd.spotTimer = null; (rd.battleTimers || []).forEach(clearTimeout); rd.battleTimers = []; if (rd.push && rd.push.timer) { clearInterval(rd.push.timer); rd.push.timer = null; } if (rd.ctf && rd.ctf.timer) { clearInterval(rd.ctf.timer); rd.ctf.timer = null; } if (r.ctfBot) BOTS.ctfEnd(r.ctfBot.room); }   /* the bot that evened up a CTF game leaves with it */
 /* free dance: partway through the song, take who's dancing, shuffle them, and plan their spotlight turns */
 function spotLock(code) {
   var r = rooms[code], rd = r && r.round; if (!rd || rd.phase !== "play" || rd.spot) return;
@@ -418,8 +418,11 @@ function roundMessage(ws, msg) {
     r.viewers.forEach(function(v) { if (msg.keep) v.roundBase = v.roundScore || 0; else { v.roundScore = 0; v.roundBase = 0; v.danced = false; } });
     var LINKS = ["skate", "ice", "fish", "ski", "boats"]; if (msg.link && LINKS.indexOf(msg.link) >= 0) rd.link = msg.link;
     if (mode === "push") { r.pushMapN = (r.pushMapN || 0) + 1; var pmp = PUSH.mapFor ? PUSH.mapFor(msg.pmap && PUSH.MAPKEYS.indexOf(msg.pmap) >= 0 ? msg.pmap : r.pushMapN - 1) : PUSH.defaultMap(), pmi = PUSH.info(pmp), pids = []; r.viewers.forEach(function(v, id) { if (!(v.ws && v.ws.watch)) pids.push(id); });
-      rd.push = { map: pmp, I: pmi, st: PUSH.newState(pmi, pids) }; pids.forEach(function(id) { PUSH.pick(rd.push.st, id, "bass"); }); rd.isBattle = false; rd.push.timer = setInterval(function() { pushTick(code); }, 100); }
-    if (mode === "ctf") { BOTS.ctfEven(code); var kf = !!msg.kflag, cm = CTF.clean(msg.ctf) || (kf ? CTF.kartDefault() : CTF.defaultMap()); if (kf) cm = CTF.kartMap(cm); var ci = CTF.info(cm); rd.ctf = { map: cm, I: ci, kart: kf, st: CTF.newState(ci, Array.from(r.viewers.keys()), kf) }; rd.isBattle = false; }
+      rd.push = { map: pmp, I: pmi, st: PUSH.newState(pmi, pids) }; pids.forEach(function(id) { PUSH.pick(rd.push.st, id, "shred"); }); rd.isBattle = false; rd.push.timer = setInterval(function() { pushTick(code); }, 100); }
+    if (mode === "ctf") { BOTS.ctfEven(code); var kf = !!msg.kflag, cm = CTF.clean(msg.ctf) || (kf ? CTF.kartDefault() : CTF.defaultMap()); if (kf) cm = CTF.kartMap(cm); var ks = !!msg.ksoc && !!CTF.socMap; if (ks) { kf = true; cm = CTF.socMap(); } var ci = CTF.info(cm); rd.ctf = { map: cm, I: ci, kart: kf, soc: ks, st: CTF.newState(ci, Array.from(r.viewers.keys()), kf) }; rd.isBattle = false;
+      if (ks) { CTF.socInit(rd.ctf.st, ci, Date.now() + (rd.cdMs || 0)); var sc0 = rd.ctf; sc0.last = Date.now(); sc0.timer = setInterval(function() { var rr = rooms[code], rr2 = rr && rr.round; if (!rr2 || rr2.ctf !== sc0) { clearInterval(sc0.timer); return; } if (rr2.phase !== "play") { sc0.last = Date.now(); return; }
+        var nw = Date.now(), ev = CTF.socTick(sc0.st, sc0.I, nw, (nw - sc0.last) / 1000); sc0.last = nw; for (var gsid in sc0.st.score) { var gsv = rr.viewers.get(gsid); if (gsv) { gsv.roundScore = sc0.st.score[gsid]; gsv.danced = true; } }
+        broadcast(code, { type: "ctf", soc: CTF.socPub(sc0.st, nw), caps: sc0.st.caps, ev: ev }); }, 50); }   /* Kart soccer: the referee runs the ball 20 times a second */ }
     broadcast(code, roundPublic(r));
     return;
   }
@@ -482,7 +485,7 @@ function roundMessage(ws, msg) {
 /* ── The crowd picks the next game ──
    The performer opens a vote between a few games (gvote-open); everyone taps one (gvote-pick); when time is up the
    game with the most votes wins (ties drawn at random, nobody voting = a random pick). Bots vote too. */
-var GV_MODES = ["step", "aim", "keys", "keys4", "mosh", "skate", "ice", "keepy", "kart", "walk", "pipe", "ski", "ctf", "kflag", "fish", "pond", "dungeon", "sweep", "boats", "swim", "ball", "dragon", "push"];
+var GV_MODES = ["step", "aim", "keys", "keys4", "mosh", "skate", "ice", "keepy", "kart", "walk", "pipe", "ski", "ctf", "kflag", "ksoc", "fish", "pond", "dungeon", "sweep", "boats", "swim", "ball", "dragon", "push"];
 function gvotePublic(g) {
   var c = g.opts.map(function() { return 0; });
   g.picks.forEach(function(m) { var i = g.opts.indexOf(m); if (i >= 0) c[i]++; });
@@ -588,7 +591,7 @@ var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.364";
+var VERSION = "1.82.370";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);
@@ -1062,6 +1065,7 @@ function onMessage(ws, raw, isBinary) {
       var crd = rooms[ws.room].round;
       if (crd && crd.ctf && crd.phase === "play") {
         var cc = crd.ctf, ev = CTF.step(cc.st, cc.I, ws.viewerId, x * cc.I.w, y * cc.I.h, Date.now());
+        if (cc.soc && cc.st.soc) { var svx = +msg.vx, svy = +msg.vy; cc.st.soc.vel[ws.viewerId] = [isFinite(svx) ? Math.max(-30, Math.min(30, svx)) : 0, isFinite(svy) ? Math.max(-30, Math.min(30, svy)) : 0]; return; }   /* kart soccer: the ball tick sends the news */
         for (var sid in cc.st.score) { var sv2 = rooms[ws.room].viewers.get(sid); if (sv2) { sv2.roundScore = cc.st.score[sid]; sv2.danced = true; } }
         if (ev.length || cc.kart || cc.st.flags.some(function(f) { return f.at; })) {
           var now2 = Date.now();
@@ -1158,9 +1162,14 @@ function onMessage(ws, raw, isBinary) {
     if (msg.type === "vote") { castVote(ws, ws.viewerId, msg.id, 1); return; }
     if (msg.type === "gvote-pick") { if (allow(ws, "gv", 10, 2)) gvotePick(ws.room, ws.viewerId, msg.m); return; }
     if (msg.type === "svote-pick") { if (allow(ws, "sv", 10, 2)) svotePick(ws.room, ws.viewerId, msg.k); return; }
+    if (msg.type === "push-bot") {   /* Push the amp: pick the hero for a bot on your team */
+      var rdB = rooms[ws.room] && rooms[ws.room].round, pcB = rdB && rdB.push; if (!pcB || !PUSH.botPick || (rdB.phase !== "countdown" && rdB.phase !== "play")) return;
+      var bsB = {}; rooms[ws.room].viewers.forEach(function(v) { if (v.ws && v.ws.bot) bsB[v.ws.viewerId] = 1; });
+      pushSend(ws.room, pcB, PUSH.botPick(pcB.st, pcB.I, ws.viewerId, String(msg.id || ""), String(msg.c || ""), function(id) { return !!bsB[id]; }, Date.now(), rdB.phase === "countdown")); return; }
     if (msg.type === "push-act" || msg.type === "push-pick") {   /* Push the amp: a move (maul, wall, boulder, super), or picking your class */
       var prd3 = rooms[ws.room] && rooms[ws.room].round, pc3 = prd3 && prd3.push; if (!pc3 || !allow(ws, "pushact", 14, 8)) return;
-      if (msg.type === "push-pick") { if (prd3.phase === "countdown" || (prd3.phase === "play" && (!PUSH.canSwap || PUSH.canSwap(pc3.I, pc3.st, ws.viewerId, Date.now())))) { PUSH.pick(pc3.st, ws.viewerId, String(msg.c || "bass")); pushSend(ws.room, pc3, []); } return; }
+      if (msg.type === "push-pick") { if (prd3.phase === "countdown" || (prd3.phase === "play" && (!PUSH.canSwap || PUSH.canSwap(pc3.I, pc3.st, ws.viewerId, Date.now())))) { var r3 = rooms[ws.room], bset3 = {}; if (r3) r3.viewers.forEach(function(v) { if (v.ws && v.ws.bot) bset3[v.ws.viewerId] = 1; });
+          var pev = PUSH.tryPick ? PUSH.tryPick(pc3.st, ws.viewerId, String(msg.c || "shred"), function(id) { return !!bset3[id]; }, Date.now()) : (PUSH.pick(pc3.st, ws.viewerId, String(msg.c || "shred")), []); pushSend(ws.room, pc3, pev); } return; }   /* the team rules: tank cap, keep a tank and a healer */
       if (prd3.phase !== "play") return; var po = msg.o && typeof msg.o === "object" ? msg.o : {}, pa = String(msg.a || "");
       if (["atk", "g1", "ga", "g0", "rock", "sup", "heal", "tempo", "slide", "cab", "sp1", "sp2", "sh1", "sha", "sh0", "jump", "b1", "ba", "b0"].indexOf(pa) < 0) return;
       var pq3 = pc3.st.pos[ws.viewerId], px3 = +po.x, py3 = +po.y; if (pq3 && isFinite(px3) && isFinite(py3) && Math.hypot(px3 - pq3[0], py3 - pq3[1]) < 1.5 && !pc3.I.solid(px3, py3)) pc3.st.pos[ws.viewerId] = [px3, py3, Date.now()];   /* shots leave from where you are on your screen, not where your last position update had you */
@@ -1170,6 +1179,7 @@ function onMessage(ws, raw, isBinary) {
     }
     if (msg.type === "ctf-act") {   /* Kart Flag: the pulse, or using your item */
       var ard = rooms[ws.room] && rooms[ws.room].round, ac = ard && ard.ctf;
+      if (ac && ac.soc && ard.phase === "play") { if (!allow(ws, "socact", 8, 4)) return; var sev = CTF.socAct(ac.st, ws.viewerId, String(msg.a || ""), { a: +msg.ang || 0 }, Date.now()); if (sev.length) broadcast(ws.room, { type: "ctf", soc: CTF.socPub(ac.st, Date.now()), caps: ac.st.caps, ev: sev }); return; }   /* Kart soccer: hop / flip */
       if (!ac || !ac.kart || ard.phase !== "play" || !allow(ws, "ctfact", 4, 2)) return;
       var aev = msg.a === "pulse" ? CTF.pulse(ac.st, ac.I, ws.viewerId, Date.now()) : msg.a === "use" ? CTF.use(ac.st, ac.I, ws.viewerId, Date.now()) : [];
       if (aev.length) { for (var asid in ac.st.score) { var asv = rooms[ws.room].viewers.get(asid); if (asv) { asv.roundScore = ac.st.score[asid]; asv.danced = true; } } var am = ctfPublic(ac); delete am.map; am.type = "ctf"; am.ev = aev; broadcast(ws.room, am); }

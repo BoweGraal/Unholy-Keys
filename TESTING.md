@@ -1688,6 +1688,42 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.370
+- Push leaderboard: much bigger and easier to read (larger text, wider, columns line up across both teams), and each player's hero portrait sits next to their name with the hero and class under it.
+
+## v1.82.369
+- **New game: Kart soccer** (Team category, practice menu, performer game list and the crowd vote). The Kart flag karts on a big dance-floor pitch (panels light up in patterns on the beat), a goal at each end, and the ball is a disco ball. Red defends the left goal, blue the right; score shows at the top.
+  - **Hop**: Space / left click / the HOP button. Touch the ball while hopping and it pops up.
+  - **Flip kick**: press again while in the air: a dive the way you point; hitting the ball with it blasts it.
+  - **Boost**: hop, angle the kart, keep holding: boost (the HOP button's fill is your boost; it refills slowly and fully after a goal).
+  - **Dribble**: drive under a dropping ball and it sits on your hood; it rolls off if you go flat out or swerve hard, an enemy knocks it off, or you hop (pops it up) / flip (kicks it).
+  - After a goal everyone resets for a kick-off. Bots play it (get behind the ball, push it goalward, hop and flip when lined up; one in three hangs back on defence).
+  - Online: the server runs the ball 20 times a second; your own hits show instantly and get corrected by the server.
+
+## v1.82.368
+- Push: holding fire (R1 on a controller, or holding the attack stick on a phone) no longer pops up the weapon's help box. Holding a spell or super button still shows its help.
+- (Groundwork for Kart soccer in the shared rules; not playable yet.)
+
+## v1.82.367
+- Push: pick your bots' heroes. The fighter picker has tabs along the top (YOU, then each bot on your team); pick a tab, then a hero. Same team rules as people (tank cap, keep a tank and a healer: moving your only healer bot off healer hands the job to another bot, or is refused if there isn't one).
+  - Before the start it's instant. Mid-fight (on your swap pad) the bot switches the next time it's down or back in your room; its tab shows "Keytar → Drummer" until then.
+  - A bot you picked for keeps that hero (the auto-balancer leaves it alone).
+  - So a 1 v 1 with bots is a full team game: each player sets up their own team.
+
+## v1.82.366
+- Push team roles:
+  - Every team needs at least 1 tank and 1 healer (Bard, Conductor, Singer); bots fill them first. Tanks are capped at 1, or 2 on a team of 5+.
+  - Picking a tank when the cap's full: if a bot is one of the tanks, the bot switches to DPS and you get it; if they're all people, the tank cards show FULL.
+  - Leaving the only healer / tank spot: a DPS bot on your team takes it over and you switch straight away. No bot to take it: your swap is requested (banner + "SWAP REQUESTED" in the picker) and goes through automatically the moment a teammate picks that role.
+  - The picker shows your team's line-up: TANK x/max · HEALER n.
+  - New players start as Shredder (DPS) instead of Bassist, so nobody's a tank by accident.
+
+## v1.82.365
+- Push, even bot games:
+  - **Quarry Run was lopsided**: its track and rocks favoured BLUE (68% blue wins with identical teams). It's now point-symmetric (turned half round it's the same for both teams); the track's middle bend sits dead centre. Identical-team bot games now split 79–71.
+  - Ranged bots (Keytar, Shredder, DJ, Conductor) shoot from the back edge of the amp instead of hanging far behind it, and only back off when someone's right on top of them. They were spending 1–3% of the game on the amp and losing (30–33% win rate); now ~33% on the amp and 43–51%.
+- Random 5v5 bot games: blue wins 51%, every hero 43–58%.
+
 ## v1.82.364
 - Push balance pass (from 240 bot-vs-bot games per round of changes, random 5v5 comps, both maps):
   - Bassist maul 40/40/75 → 29/29/56 · Pit boss amp pellets 13 → 9 (tanks were out-damaging the DPS)
