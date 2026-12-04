@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.408
+- Blade dancer Vanish: while cloaked there's no team-coloured circle under them and no signature trail, so nothing gives them away. Enemies still only see the faint shimmer up close. You see yourself faded as before.
+
 ## v1.82.407
 - Jam room Heroes screen: the list is now just the heroes. Tapping one opens that hero's own page: big portrait, name, role, HP, level, "Your pick for the next game", their kit, the rewards track and the loadout choices. "← ALL HEROES" (or Esc) goes back to the list, and DONE closes. No more scrolling past the whole list to reach the track.
 

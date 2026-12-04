@@ -39,20 +39,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.407"></script>
-<script src="tune.js?v=1.82.407"></script>
-<script src="gfx.js?v=1.82.407"></script>
-<script src="chip.js?v=1.82.407"></script>
-<script src="assets.js?v=1.82.407"></script>
-<script src="art.js?v=1.82.407"></script>
-<script src="hero.js?v=1.82.407"></script>
-<script src="slots-world.js?v=1.82.407"></script>
-<script src="chart2.js?v=1.82.407"></script>
-<script src="qr.js?v=1.82.407"></script>
-<script src="voice.js?v=1.82.407"></script>
-<script src="instruments.js?v=1.82.407"></script>
-<script src="kart.js?v=1.82.407"></script>
-<script src="explain.js?v=1.82.407"></script>
+<script src="px8.js?v=1.82.408"></script>
+<script src="tune.js?v=1.82.408"></script>
+<script src="gfx.js?v=1.82.408"></script>
+<script src="chip.js?v=1.82.408"></script>
+<script src="assets.js?v=1.82.408"></script>
+<script src="art.js?v=1.82.408"></script>
+<script src="hero.js?v=1.82.408"></script>
+<script src="slots-world.js?v=1.82.408"></script>
+<script src="chart2.js?v=1.82.408"></script>
+<script src="qr.js?v=1.82.408"></script>
+<script src="voice.js?v=1.82.408"></script>
+<script src="instruments.js?v=1.82.408"></script>
+<script src="kart.js?v=1.82.408"></script>
+<script src="explain.js?v=1.82.408"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8922,11 +8922,12 @@ var PUSHG=(function(){
         if(perfHere()&&!window.__pushNoPerf){var psv=PERF_S;PERF_S=Math.max(1,Math.round(V.s/22));try{drawPerformer(V.X(cp[0])+V.s*0.15,V.Y(cp[1])-V.s*1.75);}finally{PERF_S=psv;}}return;}   /* the performer rides on top of the amp */
       var id=p.id,X=V.X(p.x),Y=V.Y(p.y),t=st.teams[id],tc=t===undefined?"#888":P.TEAM[t],isMe=id===myId,alive=P.alive(st,id,dn);
       if(!alive){g.globalAlpha=0.35;}
-      if(alive&&st.load&&st.load[id]&&st.load[id].tr){var tq=(anim[id]=anim[id]||{}),th=tq.trail||(tq.trail=[]),tl=th[th.length-1];if(!tl||Math.hypot(tl[0]-p.x,tl[1]-p.y)>0.18)th.push([p.x,p.y,now]);while(th.length&&now-th[0][2]>520)th.shift();   /* the signature trail (rewards tier 6): sparkles where you've just been */
+      var hid0=P.hidden&&P.hidden(st,id,dn);   /* vanished (Blade dancer): no team circle and no trail giving them away */
+      if(alive&&!hid0&&st.load&&st.load[id]&&st.load[id].tr){var tq=(anim[id]=anim[id]||{}),th=tq.trail||(tq.trail=[]),tl=th[th.length-1];if(!tl||Math.hypot(tl[0]-p.x,tl[1]-p.y)>0.18)th.push([p.x,p.y,now]);while(th.length&&now-th[0][2]>520)th.shift();   /* the signature trail (rewards tier 6): sparkles where you've just been */
         var TCOL={shred:"#ff6fae",drum:"#F5C518",blade:"#9B7FE0",key:"#3DF2FF",bass:"#8a7dff",pit:"#E8505B",tech:"#ff8a1f",road:"#4CC38A",sing:"#ff8ad8",bard:"#4CC38A",cond:"#fff6d0",dj:"#3DF2FF"}[st.cls[id]]||"#fff",tz=Math.max(2,Math.round(V.s/10));
         th.forEach(function(q,qi){var ag=(now-q[2])/520;g.globalAlpha=(1-ag)*0.8;g.fillStyle=qi%2?"#fff":TCOL;var jx=Math.sin(q[2]*0.05+qi)*V.s*0.12;g.fillRect(Math.round(V.X(q[0])+jx)-tz/2,Math.round(V.Y(q[1])-V.s*(0.1+ag*0.35))-tz/2,tz,tz);});g.globalAlpha=1;}
       var jo=anim[id],jt=jo&&jo.jump?(now-jo.jump)/P.JUMP.ms:2,hop=jt<1?Math.sin(jt*Math.PI)*V.s*0.55:0;
-      g.fillStyle=tc;g.globalAlpha*=0.7*(1-hop/V.s*0.6);ART.PX.oval(g,X,Y+2,V.s*0.55*(1-hop/V.s*0.4),V.s*0.24*(1-hop/V.s*0.4),0);g.globalAlpha=alive?1:0.35;g.strokeStyle=tc;ART.PX.ringO(g,X,Y+2,V.s*0.6,V.s*0.27,0,Math.max(2,Math.round(V.s/14)));
+      if(!hid0){g.fillStyle=tc;g.globalAlpha*=0.7*(1-hop/V.s*0.6);ART.PX.oval(g,X,Y+2,V.s*0.55*(1-hop/V.s*0.4),V.s*0.24*(1-hop/V.s*0.4),0);g.globalAlpha=alive?1:0.35;g.strokeStyle=tc;ART.PX.ringO(g,X,Y+2,V.s*0.6,V.s*0.27,0,Math.max(2,Math.round(V.s/14)));}
       Y-=Math.round(hop);   /* jumping: up off the floor, the shadow stays put */
       var o=anim[id]||{},ang=isMe?face:(o.sw&&now-o.sw.at<600?o.sw.a:st.guard[id]?st.guard[id].a:(o.mv!==undefined?o.mv:(t?Math.PI:0))),f=isMe?f8:(o.f8=ART.face8(Math.cos(ang),Math.sin(ang),o.f8||0));
       var moving=(o.wsp||0)>0.35,mv=moving?{k:1,ph:o.wph||0,dx:Math.cos(ang),dy:0,sp:0.35*Math.min(1,(o.wsp||0)/3)}:null;
@@ -11988,7 +11989,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.407",SERVER_VERSION="";
+var PAGE_VERSION="1.82.408",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13373,8 +13374,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.407"></script>
-<script src="keyquest.js?v=1.82.407"></script>
+<script src="lab.js?v=1.82.408"></script>
+<script src="keyquest.js?v=1.82.408"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>
