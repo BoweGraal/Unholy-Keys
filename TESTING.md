@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.414 (shared rules: needs the Render redeploy)
+- Kart soccer bots rotate instead of ball-chasing. Each bot ranks its whole team (players too) the same way:
+  - the one best placed (closest to the spot behind the ball, on the right side of it) attacks;
+  - the next supports, hanging back toward their own goal and out wide for passes and rebounds;
+  - the rest keep goal, sitting on the line between the ball and their goal a few tiles out, and clearing it when it comes close.
+  Jobs swap as play moves. On a team of 2, the second plays keeper when the ball is in their half. In a 3 v 3 bot test, the average gap between teammates went from 8.8 to 13.9 tiles (no more bunching).
+
 ## v1.82.413 (shared rules: needs the Render redeploy)
 - Kart soccer goals have depth and a crossbar. Each goal is drawn as a box: the floor net, a roof up at crossbar height, the side and back nets, and a team-coloured frame (two posts, the crossbar, and top bars running back). It's all see-through so you see the ball and karts inside.
 - A ball higher than the crossbar (2.2, about a held jump plus a bit) can't go in. It bounces off the top of the goal and back into play. A ball that gets inside can't fly up through the roof.
