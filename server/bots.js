@@ -448,7 +448,7 @@ module.exports = function(api) {
     var q = st.kbq && st.kbq[id]; if (q && q[2] > k.kbSeen) { k.kbSeen = q[2]; k.kb = [q[0] * 5, q[1] * 5]; }   /* knocked back */
     if (wkBeat(rd, now - rd.playAt) >= 8) {
       var acts = [], mv = P.bot(st, I, id, k, now, acts, 0.5 + 0.4 * b.skill), sp2 = P.speed(st, id, now) * 0.9;
-      C.move(I, k, (mv[0] * sp2 + k.kb[0]) * dt, (mv[1] * sp2 + k.kb[1]) * dt); var dm = Math.pow(0.04, dt); k.kb = [k.kb[0] * dm, k.kb[1] * dm];
+      var gx0 = k.x, gy0 = k.y; C.move(I, k, (mv[0] * sp2 + k.kb[0]) * dt, (mv[1] * sp2 + k.kb[1]) * dt); if (P.keepHome && wkBeat(rd, now - rd.playAt) < P.GATE_BEAT) P.keepHome(I, st, id, k, gx0, gy0); var dm = Math.pow(0.04, dt); k.kb = [k.kb[0] * dm, k.kb[1] * dm];
       if (now - k.posAt > 110) { k.posAt = now; b.x = +(k.x / I.w).toFixed(4); b.y = +(k.y / I.h).toFixed(4); b.act({ type: "pos", x: b.x, y: b.y }); }
       acts.forEach(function(a) { b.act({ type: "push-act", a: a[0], o: a[1] }); });
     }

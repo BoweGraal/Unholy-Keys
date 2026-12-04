@@ -28,20 +28,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.393"></script>
-<script src="tune.js?v=1.82.393"></script>
-<script src="gfx.js?v=1.82.393"></script>
-<script src="chip.js?v=1.82.393"></script>
-<script src="assets.js?v=1.82.393"></script>
-<script src="art.js?v=1.82.393"></script>
-<script src="hero.js?v=1.82.393"></script>
-<script src="slots-world.js?v=1.82.393"></script>
-<script src="chart2.js?v=1.82.393"></script>
-<script src="qr.js?v=1.82.393"></script>
-<script src="voice.js?v=1.82.393"></script>
-<script src="instruments.js?v=1.82.393"></script>
-<script src="kart.js?v=1.82.393"></script>
-<script src="explain.js?v=1.82.393"></script>
+<script src="px8.js?v=1.82.394"></script>
+<script src="tune.js?v=1.82.394"></script>
+<script src="gfx.js?v=1.82.394"></script>
+<script src="chip.js?v=1.82.394"></script>
+<script src="assets.js?v=1.82.394"></script>
+<script src="art.js?v=1.82.394"></script>
+<script src="hero.js?v=1.82.394"></script>
+<script src="slots-world.js?v=1.82.394"></script>
+<script src="chart2.js?v=1.82.394"></script>
+<script src="qr.js?v=1.82.394"></script>
+<script src="voice.js?v=1.82.394"></script>
+<script src="instruments.js?v=1.82.394"></script>
+<script src="kart.js?v=1.82.394"></script>
+<script src="explain.js?v=1.82.394"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8358,6 +8358,11 @@ var PUSHG=(function(){
   function songPos(){var p=ROUND.pos();return p>-1e8?p:-1e9;}
   function beat(){var p=songPos();return p>-1e8?ART.PIPE.beatAt(ROUND.chart&&ROUND.chart(),p):-99;}
   function going(){return beat()>=GO_BEAT&&st&&st.win<0;}
+  function gated(){return beat()<P.GATE_BEAT;}   /* the start rooms' gates are shut */
+  /* the gates: a shimmering force field across each room's doorways in the team colour, with the seconds left above yours */
+  function drawGates(g,V,now){if(!gated()||!I)return;var b=beat(),left=Math.max(0,Math.ceil((P.GATE_BEAT-b)/2)),s=V.s,z=Math.max(2,Math.round(s/10));[0,1].forEach(function(t){var gs=P.gates(I,t),col=P.TEAM[t],cx=0,cy=0;
+      gs.forEach(function(q,i){var X=V.X(q[0]),Y=V.Y(q[1]);g.globalAlpha=0.22+0.12*Math.sin(now/180+i);g.fillStyle=col;g.fillRect(Math.round(X),Math.round(Y),Math.ceil(s),Math.ceil(s));g.globalAlpha=0.85;for(var k=0;k<4;k++){var yy=Math.round(Y+((now/14+k*s/4+i*7)%s));g.fillRect(Math.round(X),yy,Math.ceil(s),z);}cx+=q[0];cy+=q[1];});g.globalAlpha=1;
+      if(gs.length&&t===team&&b>-1e8){cx=cx/gs.length+0.5;cy=cy/gs.length;g.font="bold "+Math.max(12,Math.round(s*0.45))+"px 'Press Start 2P',monospace";g.textAlign="center";var tx=V.X(cx),ty=V.Y(cy)-s*0.4,lab=b<0?"GATES OPEN 10 S AFTER THE START":"GATES OPEN IN "+left;g.fillStyle="#000";g.fillText(lab,tx+2,ty+2);g.fillStyle="#fff";g.fillText(lab,tx,ty);g.textAlign="left";}});}
   function local(){return PRACTICE.on||LBOTS();}
   function nameOf(id){return id===myId?"You":(viewers[id]&&viewers[id].name)||"Someone";}
   function banner(t,col){var b=$("pushBanner");if(!b)return;PXEMO.set(b,t);b.style.color=col||"#fff";b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");}
@@ -8464,7 +8469,8 @@ var PUSHG=(function(){
   function openRewards(c){var b=$("pushPick");if(!b)return;if(!rwHome){rwHome=b.parentNode;}if(b.parentNode!==document.body)document.body.appendChild(b);
     var ks=Object.keys(P.CLASSES);try{rwHero=c||rwHero||localStorage.getItem("uk_push_cls")||ks[0];}catch(e){rwHero=c||ks[0];}if(!P.CLASSES[rwHero])rwHero=ks[0];
     var h='<button class="pk-go" style="float:right">\u2713 DONE</button><div class="pk-h">YOUR HEROES</div><div class="pk-t">Play a hero in Push it to level up their rewards track. Tap a hero to make them your pick for the next game, then choose what they use: that\'s what you take in.</div>';
-    [["tank","TANKS","#3DF2FF"],["heal","SUPPORT","#4CC38A"],["dps","DAMAGE","#E8505B"]].forEach(function(gp){var row=ks.filter(function(k){return P.R2(k)===gp[0];});if(!row.length)return;h+='<div class="pk-g" style="color:'+gp[2]+'">'+gp[1]+'</div><div class="pk-row">';
+    var RWROW={bard:"heal",cond:"heal",sing:"heal",dj:"util",road:"util"};   /* the same rows as the fighter picker */
+    [["tank","TANK","#8a7dff"],["heal","HEALERS","#4CC38A"],["util","UTILITY","#3DB2FF"],["dps","DPS","#E8505B"]].forEach(function(gp){var row=ks.filter(function(k){var r=P.ROLE[k]||"dps";if(r==="heal")r=RWROW[k]||"util";return r===gp[0];});if(!row.length)return;h+='<div class="pk-g" style="color:'+gp[2]+'">'+gp[1]+'</div><div class="pk-row">';
       row.forEach(function(k){var cl=P.CLASSES[k],lv=P.tierOf(xpOf(k));h+='<button class="pk-c'+(k===rwHero?' on':'')+'" data-c="'+k+'"><sup>LV '+lv+'</sup><canvas width="64" height="64"></canvas><b>'+cl.name+'</b>'+(window.UKHERO&&UKHERO.CAST[k]?'<em>'+UKHERO.CAST[k].name+'</em>':'')+'<i>'+cl.role+' · '+cl.hp+' HP</i></button>';});h+='</div>';});
     var ml=myLoad(rwHero),LB={atk:"WEAPON",sp1:"SPELL",sp2:"SPELL",sup:"SUPER",pas:"PASSIVE"};h+='<div class="pk-kit">';P.CLASSES[rwHero].kit.forEach(function(m){var A2=m.k==="atk"&&ml.w&&P.ALTW[rwHero]?P.ALTW[rwHero]:m.k==="sp2"&&ml.a&&P.ALTS[rwHero]?P.ALTS[rwHero]:null;h+='<div class="pk-m"><span>'+LB[m.k]+'</span><b>'+(A2?A2.n:m.n)+'</b><i>'+(A2?A2.d:m.d)+'</i></div>';});h+='</div>'+rewardsHtml(rwHero);
     var keepY=b.classList.contains("jam")?b.scrollTop:0;b.innerHTML=h;b.classList.add("on","jam");b.scrollTop=keepY;   /* picking something doesn't jump you back to the top */
@@ -8542,7 +8548,7 @@ var PUSHG=(function(){
   function armUp(){var k=armed,a=armA!==null?armA:face;armed=null;armA=null;relabel();face=a;if(ARM[k]&&ARM[k].hold){act("sh0",{a:a});return;}
     if(k==="beam")beamUp();else if(k==="slide")slide(a);else if(k==="rock")act("rock",{a:a});else if(k==="cab")charge(a);else if(ARM[k]&&ARM[k].act){var df=dropFar(k);act(ARM[k].act,df?{a:a,n:Math.max(5,Math.round(dropDist(df)*10))}:{a:a});}armM=null;}
   /* the Bassist's CAB charge: run the dash here at once (the referee does the hits) */
-  function charge(a0){if(dead||!going()||P.cdLeft(st,myId,"sp1",Date.now())>0)return;var a=a0!==undefined?a0:aimAng(),q={x:me.x,y:me.y};C.move(I,q,Math.cos(a)*P.CHARGE.len,Math.sin(a)*P.CHARGE.len);face=a;slideA={x0:me.x,y0:me.y,x1:q.x,y1:q.y,t0:performance.now(),a:a,ms:260};(anim[myId]=anim[myId]||{}).chg=performance.now();act("cab",{a:a});}
+  function charge(a0){if(dead||!going()||P.cdLeft(st,myId,"sp1",Date.now())>0)return;var a=a0!==undefined?a0:aimAng(),q={x:me.x,y:me.y};C.move(I,q,Math.cos(a)*P.CHARGE.len,Math.sin(a)*P.CHARGE.len);if(gated())P.keepHome(I,st,myId,q,me.x,me.y);face=a;slideA={x0:me.x,y0:me.y,x1:q.x,y1:q.y,t0:performance.now(),a:a,ms:260};(anim[myId]=anim[myId]||{}).chg=performance.now();act("cab",{a:a});}
   var LABELS={bass:[["BASS","Bass hammer"],["CAB","Cab charge: tap, then aim with the right stick and let go. Slam someone into a wall to stun them"],["SUB","Sub drop: tap, then aim with the right stick and let go"],["DROP","The Drop"]],bard:[["HARP","Harp strum"],["HEAL","Heal mode"],["TEMPO","Tempo: speed up your team"],["DANCE","Dance party"]],shred:[["BOLT","Note bolts: tap or hold"],["SLIDE","Power slide: the way you aim"],["BEAM","Feedback: tap, then hold the right stick to beam and aim"],["SOLO","Guitar solo"]],
     drum:[["STICKS","Drumsticks: thrown like boomerangs"],["FILL","Fill: roll and crash"],["ROLL","Drum roll: tap, then aim with the right stick and let go. Eight quick hits that way; keep aiming to sweep it"],["SOLO","Drum solo"]],
     blade:[["BLADES","Twin blades"],["SPIN","Pirouette: spin the way you aim"],["VANISH","Vanish"],["WALTZ","Last waltz: tap, aim at an enemy, let go"]],
@@ -8565,7 +8571,7 @@ var PUSHG=(function(){
   function altFire(){var c=st.cls[myId];if(c==="bard")pluck(true);else if(c==="cond"){var now=performance.now();if(now<swEnd)return;swEnd=now+XC.cond.cd;var a=aimAng();face=a;(anim[myId]=anim[myId]||{}).pl=now;act("atk",{a:a,heal:1,n:FINEP&&mouse.on&&lastV?Math.min(400,10+Math.round(Math.hypot(mouse.x-lastV.X(me.x),mouse.y-(lastV.Y(me.y)-lastV.s*0.5))/lastV.s*10)):undefined,crit:onBeat()});}}
   function altUp(){if(mouse.altB){mouse.altB=false;beamUp();}if(mouse.altSh){mouse.altSh=false;act("sh0",{});}mouse.alt=false;}
   function shoot(){if(dead)return;var now=performance.now();if(now<swEnd)return;var cr=onBeat(),so=st.solo&&(st.solo[myId]||0)>Date.now();var BW=P.W(st,myId,"BOLT");swEnd=now+(so?BW.solo:cr?BW.beat:BW.cd);var a=aimAng();face=a;(anim[myId]=anim[myId]||{}).pl=now;act("atk",{a:a,crit:cr});}
-  function slide(a0){if(dead||!going()||P.cdLeft(st,myId,"sp1",Date.now())>0)return;var a=a0!==undefined?a0:aimAng(),q={x:me.x,y:me.y};C.move(I,q,Math.cos(a)*P.SLIDE.len,Math.sin(a)*P.SLIDE.len);slideA={x0:me.x,y0:me.y,x1:q.x,y1:q.y,t0:performance.now(),a:a};act("slide",{a:a});}
+  function slide(a0){if(dead||!going()||P.cdLeft(st,myId,"sp1",Date.now())>0)return;var a=a0!==undefined?a0:aimAng(),q={x:me.x,y:me.y};C.move(I,q,Math.cos(a)*P.SLIDE.len,Math.sin(a)*P.SLIDE.len);if(gated())P.keepHome(I,st,myId,q,me.x,me.y);slideA={x0:me.x,y0:me.y,x1:q.x,y1:q.y,t0:performance.now(),a:a};act("slide",{a:a});}
   function beamDown(){if(dead||!going()||P.cdLeft(st,myId,"sp2",Date.now())>0||beamOn)return;beamOn=true;act("b1",{a:beamAng()});}
   function beamUp(){if(!beamOn)return;beamOn=false;act("b0",{a:aimAng()});}
   function swing(){if(xcls())return xAtk();if(isBard())return pluck();if(isShred()){atkHeld=true;return shoot();}if(dead||st.guard[myId])return;var now=performance.now();if(now<swEnd-40)return;cmb=now-swEnd<COMBO&&cmb<3?cmb+1:1;var a=aimAng();face=a;swEnd=now+SWDUR[cmb]*(altOn("bass")?0.7:1);act("atk",{a:a,n:cmb,crit:onBeat()});}
@@ -8769,7 +8775,7 @@ var PUSHG=(function(){
     if(beamOn&&now-lastTick>120){lastTick=now;var bA=beamAng();if(local()){if(st.beam&&st.beam[myId])st.beam[myId].a=bA;else beamOn=false;}else wsSend({type:"push-act",a:"ba",o:{a:+bA.toFixed(3)}});}
     dead=!P.alive(st,myId,dn);
     if(go&&!spect&&!LAB){var onp=!dead&&P.onPad(I,st,myId,me.x,me.y);if(onp&&!wasPad){openPick();}else if(!onp&&wasPad&&pickOpen)closePick();wasPad=onp;}   /* the swap pad */
-    if(go&&!dead&&!slideA){var inp=input(),sp=P.speed(st,myId,dn);C.move(I,me,(inp.x*sp+kb[0])*dt,(inp.y*sp+kb[1])*dt);var dm=Math.pow(0.04,dt);kb=[kb[0]*dm,kb[1]*dm];
+    if(go&&!dead&&!slideA){var inp=input(),sp=P.speed(st,myId,dn),gx0=me.x,gy0=me.y;C.move(I,me,(inp.x*sp+kb[0])*dt,(inp.y*sp+kb[1])*dt);if(gated())P.keepHome(I,st,myId,me,gx0,gy0);var dm=Math.pow(0.04,dt);kb=[kb[0]*dm,kb[1]*dm];
       var padAim=window.UKPAD&&window.UKPAD.on&&(aimAng(),padA!==null&&performance.now()-padAt<1500);if(padAim)face=padA;
       else if(Math.hypot(inp.x,inp.y)>0.2&&!(mouse.on&&matchMedia("(pointer:fine)").matches)&&!(stk.id!==null&&stk.a!==null))face=Math.atan2(inp.y,inp.x);
       if(mouse.on&&matchMedia("(pointer:fine)").matches)face=aimAng();
@@ -8784,7 +8790,7 @@ var PUSHG=(function(){
   function botTick(dt,now){Object.keys(viewers).forEach(function(id){if(id.indexOf("bot")!==0)return;var v=viewers[id],b=bots[id];P.teamOf(st,id);if(P.fill&&now-(st._fillAt||0)>500){st._fillAt=now;P.fill(st,Date.now(),function(k){return k.indexOf("bot")===0;},I);}
     if(!b){var sp=P.spawnOf(I,st,id);b=bots[id]={x:sp[0],y:sp[1],face:0,kb:[0,0]};}
     if(!P.alive(st,id,now)){v.dance=4;return;}
-    var acts=[],mv=P.bot(st,I,id,b,now,acts,0.7),spd=P.speed(st,id,now);C.move(I,b,(mv[0]*spd*0.92+b.kb[0])*dt,(mv[1]*spd*0.92+b.kb[1])*dt);var dm=Math.pow(0.04,dt);b.kb=[b.kb[0]*dm,b.kb[1]*dm];
+    var acts=[],mv=P.bot(st,I,id,b,now,acts,0.7),spd=P.speed(st,id,now),bgx=b.x,bgy=b.y;C.move(I,b,(mv[0]*spd*0.92+b.kb[0])*dt,(mv[1]*spd*0.92+b.kb[1])*dt);if(gated())P.keepHome(I,st,id,b,bgx,bgy);var dm=Math.pow(0.04,dt);b.kb=[b.kb[0]*dm,b.kb[1]*dm];
     v.x=v.tx=b.x/I.w;v.y=v.ty=b.y/I.h;v.dance=4;P.step(st,I,id,b.x,b.y,now);acts.forEach(function(a){events(P.act(st,I,id,a[0],now,a[1]));});});}
   /* the HUD: the track as a bar (checkpoints, the cart), the clock, your team */
   function hud(){var h=$("pushHud");if(!h||!st)return;if(going()&&!dead)xpTrack(performance.now());else if(xpLog)xpLog.at=performance.now();var ck=clock(),pc=Math.round(st.cart.d/I.len*100),mm=window.MATCHUI&&MATCHUI.m,sig=pc+"|"+ck+"|"+team+"|"+st.cart.s+"|"+st.cart.cp+"|"+(mm?mm.g+"/"+mm.wins:"")+"|"+(st.kos[myId]||0)+"/"+((st.ast||{})[myId]||0)+"/"+((st.deaths||{})[myId]||0);if(sig===hudSig)return;hudSig=sig;
@@ -8841,6 +8847,7 @@ var PUSHG=(function(){
     for(var dmk in st.dome||{}){var dmv=st.dome[dmk];if(dmv[2]>dn)P.drawDome(g,V.X(dmv[0]),V.Y(dmv[1]),P.DOME.r*V.s,P.TEAM[dmv[3]],now,dmv[2]-dn);}
     (st.zones||[]).forEach(function(z){if(z.until>dn)P.drawZone(g,{k:z.k,r:z.r,until:z.until-dn+now},V.X(z.x),V.Y(z.y),V.s,now,P.TEAM[z.team]);});
     I.rings=st.orch||null;(st.orch||[]).forEach(function(o3){if(o3.until>dn)P.drawOrch(g,{x:o3.x,y:o3.y,r:o3.r,until:o3.until-dn+now},V,V.s,now,P.TEAM[o3.team]);});   /* the Conductor's orchestra ring: a wall while it lasts */
+    drawGates(g,V,now);
     (st.props||[]).forEach(function(q){if(q.until<=dn||((q.k==="trap"&&!q.live||q.k==="cab0")&&q.team!==team&&!spect))return;P.drawProp(g,{k:q.k,x:q.x,y:q.y,x2:q.x2,y2:q.y2,bar:q.bar,until:q.until-dn+now,hp:q.hp,live:q.live},V,V.s,now,P.TEAM[q.team],q.team===team);});
     var b=beat(),bk=b>0?Math.max(0,1-(b-Math.floor(b))*3):0,cp=P.at(I,st.cart.d);
     /* everyone and the cart, back to front */
@@ -11137,7 +11144,7 @@ var PRACTICE=(function(){
     initAudio();save();
     try{Tone.start();Tone.getContext().rawContext.resume();}catch(e){}
     (function(){var sel=$("prLevel"),i=sel.selectedIndex;if(i<0){var q=+sel.value||1;i=q<0.9?0:q<1.1?1:q<1.35?2:3;sel.selectedIndex=i;}window.ukForceDiff=i;try{localStorage.setItem("uk_lv",String(i+1));}catch(e){}if(window.ukLvRefresh)window.ukLvRefresh();})();   /* the menu picks the real difficulty: Easy, Normal, Hard, Expert */
-    mode=$("prMode").value;var ice=mode==="ice";if(ice)mode="skate";var ksoc=mode==="ksoc",kflag=mode==="kflag"||ksoc;if(kflag)mode="ctf";battle=$("prKind").value==="battle"&&mode!=="mosh"&&mode!=="skate"&&mode!=="keepy"&&mode!=="kart"&&mode!=="walk"&&mode!=="pipe"&&mode!=="ski"&&mode!=="ctf"&&mode!=="fish"&&mode!=="pond"&&mode!=="dungeon"&&mode!=="sweep"&&mode!=="boats"&&mode!=="swim"&&mode!=="push";plan=null;var secs=KQP?8:Math.max(18,+$("prSecs").value||18),level=+$("prLevel").value;
+    mode=$("prMode").value;var ice=mode==="ice";if(ice)mode="skate";var ksoc=mode==="ksoc",kflag=mode==="kflag"||ksoc;if(kflag)mode="ctf";battle=$("prKind").value==="battle"&&mode!=="mosh"&&mode!=="skate"&&mode!=="keepy"&&mode!=="kart"&&mode!=="walk"&&mode!=="pipe"&&mode!=="ski"&&mode!=="ctf"&&mode!=="fish"&&mode!=="pond"&&mode!=="dungeon"&&mode!=="sweep"&&mode!=="boats"&&mode!=="swim"&&mode!=="push";plan=null;var secs=KQP?8:$("prMode").value==="push"?20:Math.max(18,+$("prSecs").value||18),level=+$("prLevel").value;
     var nbt=+$("prBots").value||0;if((mode==="ctf"||mode==="push")&&(nbt+1)%2)nbt++;   /* capture the flag needs even teams: one more practice dancer if you'd be odd */
     stopSong();makeBots(nbt);try{MENUMUSIC.kill();}catch(e){}
     document.body.classList.add("pr-busy");
@@ -11916,7 +11923,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.393",SERVER_VERSION="";
+var PAGE_VERSION="1.82.394",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13301,8 +13308,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.393"></script>
-<script src="keyquest.js?v=1.82.393"></script>
+<script src="lab.js?v=1.82.394"></script>
+<script src="keyquest.js?v=1.82.394"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>

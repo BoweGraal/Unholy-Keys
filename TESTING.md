@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.394
+- Push it start: character select is 20 s every game (was 12 s for the first game, 8 s after; practice too). Then everyone, players and bots, stays inside their own start room until 10 s into the game, 30 s from when picking opens in all. The doorways show a shimmering force field in the team colour, with "GATES OPEN IN n" over yours. You can move around inside the room, and dashes and charges stop at the gate too.
+- Jam room Heroes screen: back to the same rows as the fighter picker: Tank, Healers, Utility (DJ, Roadie), DPS. The DJ and Roadie had dropped into Damage.
+
 ## v1.82.393
 - Rewards loadout (picker and jam room Heroes screen): the line under WEAPON / SKILL 2 / KIT now describes whichever option is selected, with its name in front. With Standard picked you see the normal weapon (e.g. "Charged shot: hold the stick to charge…"); with the alternative picked you see that one ("Arpeggiator: no charging…"). Before, it always showed the alternative's text, even on Standard.
 
