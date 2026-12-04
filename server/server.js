@@ -53,8 +53,13 @@ function health() {
   /* version and host: which server this is (the pages show "Render" or "self-hosted" from it) */
   return { ok: true, service: "unholy-keys-relay", version: VERSION, host: HOSTED, name: HOST_NAME, rooms: Object.keys(rooms).length, viewers: viewers,
     uptimeSeconds: Math.round((Date.now() - STARTED) / 1000), node: process.version,
-    streamMBSentSinceStart: Math.round(STREAM_BYTES / 1e5) / 10 };
+    streamMBSentSinceStart: Math.round(STREAM_BYTES / 1e5) / 10,
+    /* real-time health: game messages sent (before compression), snapshots skipped for backed-up connections,
+       and how late the server's timers run (p99 over the last minute; under ~20 ms is smooth, 50+ means it's overloaded) */
+    gameMsgs: NET.msgs, gameMBRaw: Math.round(NET.out / 1e5) / 10, snapshotsSkipped: NET.skipped, compression: "permessage-deflate",
+    loopLagMs: LAG ? { mean: Math.round(LAG.mean / 1e5) / 10, p99: Math.round(LAG.percentile(99) / 1e5) / 10, max: Math.round(LAG.max / 1e5) / 10 } : null };
 }
+var LAG = null; try { LAG = require("perf_hooks").monitorEventLoopDelay({ resolution: 2 }); LAG.enable(); setInterval(function() { LAG.reset(); }, 60000).unref(); } catch (e) {}
 var server = http.createServer(function(req, res) {
   var url = (req.url || "/").split("?")[0];
   if (url === "/health") {
@@ -81,7 +86,12 @@ var server = http.createServer(function(req, res) {
   });
 });
 /* Text messages stay capped at 16 KB (checked per message below); binary stream packets can be larger (video keyframes). */
-var wss = new WebSocket.Server({ server: server, maxPayload: 256 * 1024 });
+/* compression (permessage-deflate): every browser supports it. Game messages repeat almost the same text 10-20 times a
+   second, so keeping each connection's compression memory (context takeover) shrinks them about 5x (1.75x without).
+   Level 1 = fastest; a 8 KB window and memLevel 7 keep it to roughly 50 KB per connection. Small messages (positions)
+   still compress well with the shared memory, so the threshold is low. The live audio/visual stream is sent uncompressed. */
+var wss = new WebSocket.Server({ server: server, maxPayload: 256 * 1024,
+  perMessageDeflate: process.env.WS_DEFLATE === "0" ? false : { zlibDeflateOptions: { level: 1, memLevel: 7 }, zlibInflateOptions: { chunkSize: 16 * 1024 }, serverMaxWindowBits: 13, clientMaxWindowBits: 13, threshold: 48, concurrencyLimit: 16 } });
 
 var MAX_VIEWERS = 200;
 var KQ_MAX = 8;   /* Key Quest: players in a room (the host too; bots don't count) */
@@ -110,7 +120,7 @@ function relayStream(ws, data) {
   var limit = kind === 1 ? MAX_BUFFER_AUDIO : MAX_BUFFER_VISUAL;
   r.viewers.forEach(function(v) {
     if (v.ws.readyState !== 1 || v.ws.bufferedAmount > limit) return;
-    try { v.ws.send(data, { binary: true }); r.bytesOut = (r.bytesOut || 0) + data.length; STREAM_BYTES += data.length; } catch (e) {}
+    try { v.ws.send(data, { binary: true, compress: false }); r.bytesOut = (r.bytesOut || 0) + data.length; STREAM_BYTES += data.length; } catch (e) {}
   });
 }
 
@@ -130,13 +140,36 @@ function unit(v) { v = +v; return isFinite(v) ? Math.max(0, Math.min(1, +v.toFix
 
 function send(ws, msg) { try { ws.send(JSON.stringify(msg)); } catch (e) {} }
 
+/* real-time snapshots (positions, the Push state, the soccer ball) are replaced by the next one a moment later, so a
+   connection that's backed up (a phone on a bad signal) skips them instead of queueing seconds of stale ones: it catches
+   up to the present as soon as the line clears, and the server never piles up memory for it */
+var LOSSY_BUFFER = 96 * 1024, LOSSY = { pos: 1, push: 1, ctf: 1 };
+var NET = { out: 0, msgs: 0, skipped: 0 };
+function sendTo(ws, data, lossy) { if (!ws) return; if (ws.bot) { try { ws.send(data); } catch (e) {} return; } if (ws.readyState !== 1) return;
+  if (lossy && ws.bufferedAmount > LOSSY_BUFFER) { NET.skipped++; return; }
+  try { ws.send(data); NET.msgs++; NET.out += data.length; } catch (e) {} }
+/* positions arrive from every player up to 20 times a second. Relaying each one to every other player one by one means
+   thousands of tiny messages a second (each compressed on its own), most of the server's work. Instead the latest
+   position of each player is gathered and sent to the room as one "batch" every 33 ms (30 a second, about 16 ms added
+   on average, smoothed away by the clients). The performer and TV screens still get each one straight away. */
+var POS_FLUSH_MS = 33;
+function queuePos(code, pm, from) { var r = rooms[code]; if (!r) return;
+  var data = JSON.stringify(pm);
+  if (r.performer && r.performer !== from) sendTo(r.performer, data, true);
+  if (r.screens) r.screens.forEach(function(sw) { if (sw !== from) sendTo(sw, data, true); });
+  (r.posQ = r.posQ || {})[pm.id] = pm;
+  if (!r.posT) r.posT = setTimeout(function() { flushPos(code); }, POS_FLUSH_MS); }
+function flushPos(code) { var r = rooms[code]; if (!r) return; r.posT = null; var q = r.posQ, list = []; r.posQ = {};
+  for (var k in q) list.push(q[k]); if (!list.length) return;
+  var data = JSON.stringify({ type: "batch", m: list });   /* each player skips their own entry */
+  r.viewers.forEach(function(v) { if (!v.ws) return; if (v.ws.bot) return;   /* the bots don't read other players' positions */ sendTo(v.ws, data, true); }); }
 function broadcast(room, msg, exclude) {
   var r = rooms[room]; if (!r) return;
-  var data = JSON.stringify(msg);
-  if (r.performer && r.performer !== exclude) try { r.performer.send(data); } catch(e) {}
-  if (r.screens) r.screens.forEach(function(sw) { if (sw !== exclude) try { sw.send(data); } catch(e) {} });   /* TV screens see everything */
+  var data = JSON.stringify(msg), lossy = !!LOSSY[msg.type] && !(msg.ev && msg.ev.length);   /* a snapshot carrying events (hits, KOs) always goes */
+  if (r.performer && r.performer !== exclude) sendTo(r.performer, data, lossy);
+  if (r.screens) r.screens.forEach(function(sw) { if (sw !== exclude) sendTo(sw, data, lossy); });   /* TV screens see everything */
   r.viewers.forEach(function(v) {
-    if (v.ws !== exclude) try { v.ws.send(data); } catch(e) {}
+    if (v.ws !== exclude) sendTo(v.ws, data, lossy);
   });
 }
 
@@ -591,7 +624,7 @@ var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.397";
+var VERSION = "1.82.398";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);
@@ -1059,7 +1092,7 @@ function onMessage(ws, raw, isBinary) {
       var prd = rooms[ws.room].round; if (prd && prd.mode === "dragon" && prd.phase === "play") (prd.dIn = prd.dIn || {})[ws.viewerId] = 1;   /* riding in this dragon round */
       if (msg.z !== undefined) pm2.z = unit(msg.z) || 0;                       /* half pipe: how high in the air (0..1) */
       if (msg.r !== undefined) pm2.r = intIn(msg.r, -1440, 1440, 0);           /* and how far they've spun (degrees) */
-      broadcast(ws.room, pm2, ws);
+      queuePos(ws.room, pm2, ws);
       var prd2 = rooms[ws.room].round; if (prd2 && prd2.push && prd2.phase === "play") { var pc2 = prd2.push; PUSH.step(pc2.st, pc2.I, ws.viewerId, x * pc2.I.w, y * pc2.I.h, Date.now()); }
       /* capture the flag: the referee checks pick-ups, captures and tags from where everyone is */
       var crd = rooms[ws.room].round;
