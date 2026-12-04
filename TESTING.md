@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.411
+- Real 8-way facing everywhere:
+  - The Push it heroes only had front, side and back pictures, so the diagonals showed the straight front or back (it looked like 4 directions). They now have proper three-quarter turns. Front-diagonal: the body turned with the far side narrowed and in shadow, the head in profile looking the way they're facing, the far arm tucked behind. Back-diagonal: the body turned away with the far side shaded and a sliver of cheek/ear. The left diagonals are mirrored.
+  - The player characters (everyone's own avatar) had three-quarter turns that were too subtle to read. They're stronger now: the face turns 2 px, the far side of the body is in shadow, and the far arm and far leg tuck behind. From behind, more of the cheek shows.
+
 ## v1.82.410 (shared rules: needs the Render redeploy)
 - Bassist The Drop is dramatic now. Ironside leaps high into the air, hangs, then slams down hard (0.65 s). A red ring on the floor shows exactly where it'll hit and fills in as he comes down (cyan for an on-beat BIG DROP). Damage and stun land on the slam, round where he comes down.
 - 3-hit combos (Bassist, Blade dancer): holding attack now takes a short breather (0.38 s) after the 3rd hit before the combo starts again.
