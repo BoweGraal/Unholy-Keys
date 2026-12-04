@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.367
+- Push: pick your bots' heroes. The fighter picker has tabs along the top (YOU, then each bot on your team); pick a tab, then a hero. Same team rules as people (tank cap, keep a tank and a healer: moving your only healer bot off healer hands the job to another bot, or is refused if there isn't one).
+  - Before the start it's instant. Mid-fight (on your swap pad) the bot switches the next time it's down or back in your room; its tab shows "Keytar → Drummer" until then.
+  - A bot you picked for keeps that hero (the auto-balancer leaves it alone).
+  - So a 1 v 1 with bots is a full team game: each player sets up their own team.
+
 ## v1.82.366
 - Push team roles:
   - Every team needs at least 1 tank and 1 healer (Bard, Conductor, Singer); bots fill them first. Tanks are capped at 1, or 2 on a team of 5+.
