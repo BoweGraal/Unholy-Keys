@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.395
+- The Drummer (Rimshot) now looks like Brian's own character: spiky teal hair, pink headband, lilac skull band tee with short sleeves, brown jeans, boots, light skin. Skins recolour from that look.
+- Characters standing side-on: the shoe sits one pixel lower, on the floor, so the toe isn't sticking out above it. The far foot stands right behind the near one, so you see one shoe instead of a heel poking out. Walking side-on still shows both legs. The height is the same as before.
+
 ## v1.82.394
 - Push it start: character select is 20 s every game (was 12 s for the first game, 8 s after; practice too). Then everyone, players and bots, stays inside their own start room until 10 s into the game, 30 s from when picking opens in all. The doorways show a shimmering force field in the team colour, with "GATES OPEN IN n" over yours. You can move around inside the room, and dashes and charges stop at the gate too.
 - Jam room Heroes screen: back to the same rows as the fighter picker: Tank, Healers, Utility (DJ, Roadie), DPS. The DJ and Roadie had dropped into Damage.

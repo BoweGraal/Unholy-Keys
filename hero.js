@@ -121,7 +121,7 @@ var UKHERO=(function(){
     bass: D("Ironside","broad","bald",null,["beard","shades"],["pads","spikes","belt","sash"],{skin:S3,hair:"#3a2a1e",top:"#26222F",bot:"#4a4458",shoe:"#1a1a24",gear:"#3a3448"},{sleeve:"none",boots:"big"}),
     bard: D("Willow","slim","long","tiara",[],["sash"],{skin:S1,hair:"#E0B850",top:"#2F8F6A",bot:"#2F8F6A",shoe:"#5A3A22",acc:"#F5C518"},{bot:"robe",sleeve:"long"},["cape"]),
     shred:D("Static","small","wild","phones",["glasses"],["stripe"],{skin:S2,hair:"#5A3A22",top:"#4a4458",bot:"#2D4E9B",shoe:"#EDEDF5",gear:"#26222F"},{sleeve:"long"}),
-    drum: D("Rimshot","std","spikes","bandana",[],["stripe"],{skin:S3,hair:"#1E1A24",top:"#EDEDF5",bot:"#5A5670",shoe:"#1a1a24",gear:"#E8505B"},{sleeve:"none",bot:"shorts",boots:"big"}),
+    drum: D("Rimshot","std","spikes","bandana",[],["skull"],{skin:S1,hair:"#5FC2B2",top:"#A98BF2",bot:"#7A4E24",shoe:"#4A2E18",gear:"#C8508E"},{sleeve:"short",boots:"big"}),   /* Brian's own character: spiky teal hair, pink headband, lilac skull tee, brown jeans, boots */
     blade:D("Kage","slim","ponytail",null,["mask"],["sash"],{skin:S2,hair:"#1E1A24",top:"#26222F",bot:"#26222F",shoe:"#1a1a24",gear:"#26222F",glove:"#EDEDF5"},{sleeve:"none"}),
     dj:   D("Neon","slim","pigtails","visor",[],["glow"],{skin:S1,hair:"#3FC8B8",top:"#D354A0",bot:"#9B7FE0",shoe:"#EDEDF5",gear:"#26222F",acc:"#3DF2FF"},{sleeve:"none",boots:"big"}),
     key:  D("Moog","heavy","long",null,["beard","glasses"],["sash"],{skin:S2,hair:"#9A6034",top:"#2a2a5a",bot:"#2a2a5a",shoe:"#26222F"},{bot:"robe",sleeve:"long"}),
