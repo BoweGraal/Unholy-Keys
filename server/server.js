@@ -591,7 +591,7 @@ var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.370";
+var VERSION = "1.82.371";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);
@@ -1169,7 +1169,7 @@ function onMessage(ws, raw, isBinary) {
     if (msg.type === "push-act" || msg.type === "push-pick") {   /* Push the amp: a move (maul, wall, boulder, super), or picking your class */
       var prd3 = rooms[ws.room] && rooms[ws.room].round, pc3 = prd3 && prd3.push; if (!pc3 || !allow(ws, "pushact", 14, 8)) return;
       if (msg.type === "push-pick") { if (prd3.phase === "countdown" || (prd3.phase === "play" && (!PUSH.canSwap || PUSH.canSwap(pc3.I, pc3.st, ws.viewerId, Date.now())))) { var r3 = rooms[ws.room], bset3 = {}; if (r3) r3.viewers.forEach(function(v) { if (v.ws && v.ws.bot) bset3[v.ws.viewerId] = 1; });
-          var pev = PUSH.tryPick ? PUSH.tryPick(pc3.st, ws.viewerId, String(msg.c || "shred"), function(id) { return !!bset3[id]; }, Date.now()) : (PUSH.pick(pc3.st, ws.viewerId, String(msg.c || "shred")), []); pushSend(ws.room, pc3, pev); } return; }   /* the team rules: tank cap, keep a tank and a healer */
+          var pev = PUSH.tryPick ? PUSH.tryPick(pc3.st, ws.viewerId, String(msg.c || "shred"), function(id) { return !!bset3[id]; }, Date.now()) : (PUSH.pick(pc3.st, ws.viewerId, String(msg.c || "shred")), []); if (PUSH.setLoad && msg.load && typeof msg.load === "object" && pc3.st.cls[ws.viewerId] === String(msg.c)) PUSH.setLoad(pc3.st, ws.viewerId, msg.load); pushSend(ws.room, pc3, pev); } return; }   /* the hero's rewards loadout (skin, alt weapon, ...) comes with the pick */   /* the team rules: tank cap, keep a tank and a healer */
       if (prd3.phase !== "play") return; var po = msg.o && typeof msg.o === "object" ? msg.o : {}, pa = String(msg.a || "");
       if (["atk", "g1", "ga", "g0", "rock", "sup", "heal", "tempo", "slide", "cab", "sp1", "sp2", "sh1", "sha", "sh0", "jump", "b1", "ba", "b0"].indexOf(pa) < 0) return;
       var pq3 = pc3.st.pos[ws.viewerId], px3 = +po.x, py3 = +po.y; if (pq3 && isFinite(px3) && isFinite(py3) && Math.hypot(px3 - pq3[0], py3 - pq3[1]) < 1.5 && !pc3.I.solid(px3, py3)) pc3.st.pos[ws.viewerId] = [px3, py3, Date.now()];   /* shots leave from where you are on your screen, not where your last position update had you */

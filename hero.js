@@ -131,6 +131,15 @@ var UKHERO=(function(){
     tech: D("Grease","heavy","bald","beanie",["beard"],["apron"],{skin:S2,hair:"#b83a3a",top:"#5A5670",bot:"#2F5A8F",shoe:"#5A3A22",gear:"#7a4e2a"},{sleeve:"short",boots:"big"}),
     cond: D("Maestro","slim","long",null,["stache"],["tie","tails"],{skin:S1,hair:"#D8D8E0",top:"#1e1a2a",bot:"#1e1a2a",shoe:"#0e0a14"},{sleeve:"long"})};
 
+  /* ---------- skins (unlocked on each hero's rewards track): "shred~2" is Static in Midnight. Recolours of the clothes, never the body ---------- */
+  var SKINS=["Original","Encore","Midnight","Gold record","Platinum"],ENC={bass:"#7a2a8a",bard:"#8a2f4a",shred:"#2F8F6A",drum:"#E8505B",blade:"#4a2a6a",dj:"#3DB2FF",key:"#6a2a2a",sing:"#3FC8B8",road:"#2f6a3a",pit:"#2a3a6a",tech:"#8a6a2a",cond:"#5a1a2a"},SKC={};
+  function skinned(key){if(CAST[key])return CAST[key];if(SKC[key])return SKC[key];var q=String(key).split("~"),b=CAST[q[0]],n=q[1]|0;if(!b)return null;if(!n)return b;
+    var c={};for(var k in b.c)c[k]=b.c[k];
+    if(n===1){c.top=ENC[q[0]]||c.top;if(c.coat)c.coat=c.top;c.acc="#F5C518";}
+    else if(n===2){c.top="#14122a";c.bot="#1e1a3a";if(c.coat)c.coat="#14122a";c.acc="#3DF2FF";c.gear="#3DF2FF";c.shoe="#0e0a14";}
+    else if(n===3){c.top="#E8B83A";c.bot="#8a6418";if(c.coat)c.coat="#E8B83A";c.acc="#fff6d0";c.gear="#F5D36A";c.shoe="#5a3a10";}
+    else{c.top="#dfe6f5";c.bot="#9aa3c0";if(c.coat)c.coat="#dfe6f5";c.acc="#b8f0ff";c.gear="#dfe6f5";c.hair="#f0f0ff";c.shoe="#9aa3c0";}
+    var d={};for(var j in b)d[j]=b[j];d.c=c;SKC[key]=d;return d;}
   /* ---------- in-game views: the body without arms (the game draws the arms so they aim) ---------- */
   var OY=36,VC={},FRONTONLY={skull:1,tie:1,chain:1,glow:1,apron:1,scarf:1};
   function colsOf(d,team){var c={};for(var k in d.c)c[k]=d.c[k];c.team=team||"#E8505B";if(!c.acc)c.acc=c.team;if(!c.gear)c.gear="#3a3458";return c;}
@@ -169,7 +178,7 @@ var UKHERO=(function(){
       else if(f==="shades"){R(ex-1,G.eyeY,3,2,OUT);R(hx0,G.eyeY,hs-3,1,OUT);}else if(f==="glasses"){R(ex-1,G.eyeY-1,3,3,OUT);R(ex,G.eyeY,1,1,"#bfe8ff");R(hx0,G.eyeY,ex-hx0-1,1,OUT);}else if(f==="stache")R(hx0+hs-3,G.eyeY+3,3,1,c.hair);else if(f==="lips")R(hx0+hs-2,G.eyeY+3,2,1,"#c0306a");});
     if(d.head&&HEAD[d.head])HEAD[d.head](R,G2,c);if(d.head==="phones")R(cx-1,G.headTop+3,3,4,c.gear);}
   /* dir: 0 front, 1 facing right, 2 back. legL/legR swing the legs. Returns the canvas and where its arms join (relative to the body centre the game uses) */
-  function view(cls,dir,legL,legR,team,lenL,lenR){var d=CAST[cls];if(!d)return null;var qa=function(v){return Math.round((v||0)*12)/12;},lL=Math.round(Math.max(0,7-(lenL===undefined?7:lenL))),lR=Math.round(Math.max(0,7-(lenR===undefined?7:lenR))),key=cls+"|"+dir+"|"+qa(legL)+"|"+qa(legR)+"|"+lL+"|"+lR+"|"+team;if(VC[key])return VC[key];
+  function view(cls,dir,legL,legR,team,lenL,lenR){var d=skinned(cls);if(!d)return null;var qa=function(v){return Math.round((v||0)*12)/12;},lL=Math.round(Math.max(0,7-(lenL===undefined?7:lenL))),lR=Math.round(Math.max(0,7-(lenR===undefined?7:lenR))),key=cls+"|"+dir+"|"+qa(legL)+"|"+qa(legR)+"|"+lL+"|"+lR+"|"+team;if(VC[key])return VC[key];
     var cv=document.createElement("canvas");cv.width=44;cv.height=52;var g=cv.getContext("2d"),G=geo(d.body),c=colsOf(d,team),o={};for(var k in d.o)o[k]=d.o[k];o.noArms=1;o.legL=qa(legL);o.legR=qa(legR);o.liftL=lL;o.liftR=lR;
     /* secondary motion from the walk cycle: sway = which foot is up, bounce = mid-stride (the body's up, so loose hair lags down), trail = moving side-on at a stride */
     G.sway=lL>lR?-1:lR>lL?1:0;G.bnc=Math.max(lL,lR)>=2?1:0;G.trail=dir===1?(Math.abs(qa(legL)-qa(legR))>0.25||Math.max(lL,lR)>=2?1:0):0;
@@ -181,6 +190,6 @@ var UKHERO=(function(){
   /* the top of a hero (hair and hats included), relative to the body centre, for health bars and names */
   var TOPS={};function top(cls){if(TOPS[cls]!==undefined)return TOPS[cls];var v=view(cls,0,0,0,"#E8505B");if(!v)return -20;var d=v.c.getContext("2d").getImageData(0,0,44,52).data;
     for(var y=0;y<52;y++)for(var x=0;x<44;x++)if(d[(y*44+x)*4+3]>40)return TOPS[cls]=y-OY;return TOPS[cls]=-20;}
-  return{BODY:BODY,sprite:sprite,CAST:CAST,view:view,top:top,
+  return{BODY:BODY,sprite:sprite,CAST:CAST,view:view,top:top,SKINS:SKINS,skinned:skinned,
 parts:{HAIR:HAIR,HEAD:HEAD,FACE:FACE,EXTRA:EXTRA}};
 })();

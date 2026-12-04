@@ -1688,6 +1688,14 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.371
+- **Hero rewards tracks** (Push): every hero has a 10-level track. Playing a hero earns it XP (time played + your points + a win bonus, saved on this device; practice counts). It's in the fighter picker under the hero's kit: XP bar, the 10 rewards (got / next / locked) and your loadout switches.
+  1. Encore skin · 2. Title "Opening act" · 3. **Alternate weapon** · 4. Midnight skin · 5. Spell 1 upgrade (-15% cooldown) · 6. Signature trail (DJ: **Support DJ**) · 7. Spell 2 upgrade · 8. Gold record skin · 9. Title "Headliner" · 10. Super upgrade (charges 20% faster) + Platinum skin.
+  - Alt weapons: Shredder Power chord (3-bolt fan) · Keytar Arpeggiator (no charge, rapid zaps) · Drummer Mallets (slow, heavy) · Bassist Slap bass (faster, lighter combo) · Pit boss Feedback slug (one long heavy shot) · Blade dancer Ribbon whip (long reach) · Bard Lute volley (3 notes) · Conductor Snap baton (quick, small) · DJ Scratch (small fast records) · Roadie Sledgehammer · Drum tech China cymbal (very wide) · Singer Belt it out (long narrow wave).
+  - Support DJ: records heal teammates they fly through (18), 60% damage, and count as your team's healer.
+  - Skins show to everyone in game and on the leaderboard; titles show on the leaderboard. End of game shows your XP, level-ups and unlocks.
+  - XP needed: 500 for level 1 up to 14,000 for level 10 (roughly 12-15 games).
+
 ## v1.82.370
 - Push leaderboard: much bigger and easier to read (larger text, wider, columns line up across both teams), and each player's hero portrait sits next to their name with the hero and class under it.
 
