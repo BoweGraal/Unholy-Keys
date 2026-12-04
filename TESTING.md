@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.401
+- Fighter picker: bots no longer block heroes. A hero a bot teammate is playing shows a yellow "BOT NAME · SWAP" tag and can be picked. You swap: you get that hero and the bot takes the one you had ("SWAPPED: JUNO (BOT) TAKES DRUM TECH"). Being the only tank or healer still works, since the bot takes over your role. Heroes held by human teammates stay greyed out with their name.
+- The team tabs at the top mark bots with a BOT tag.
+- The referee does the same swap (if a pick is refused, e.g. tanks full, the bot keeps its hero).
+
 ## v1.82.400
 - Drum roll: after tapping ROLL, the roll starts the moment you push the right stick (touch stick or controller), in that direction. You no longer wait to let go. Keep holding the stick to sweep it round. Mouse/keyboard still aims and clicks as before.
 
