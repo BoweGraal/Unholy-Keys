@@ -1688,6 +1688,21 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.402
+- Pit boss Gong mallet reworked:
+  - Aiming shows the gong on the floor in front of you and the ring it'll hit.
+  - Maw winds the mallet up over her head, then slams it down onto a gong that stands on the floor (it lights up and shudders). The BONNNG ring goes out from the gong.
+  - Everyone inside the ring (1.9 tiles round the gong) takes 55, is knocked away from the gong, and gets FEEDBACK.
+  - Every enemy hit gives Maw 30 shield for 4 s (up to 120 for 4+), shown as "+60 SHIELD".
+
+## v1.82.401
+- Fighter picker: bots no longer block heroes. A hero a bot teammate is playing shows a yellow "BOT NAME · SWAP" tag and can be picked. You swap: you get that hero and the bot takes the one you had ("SWAPPED: JUNO (BOT) TAKES DRUM TECH"). Being the only tank or healer still works, since the bot takes over your role. Heroes held by human teammates stay greyed out with their name.
+- The team tabs at the top mark bots with a BOT tag.
+- The referee does the same swap (if a pick is refused, e.g. tanks full, the bot keeps its hero).
+
+## v1.82.400
+- Drum roll: after tapping ROLL, the roll starts the moment you push the right stick (touch stick or controller), in that direction. You no longer wait to let go. Keep holding the stick to sweep it round. Mouse/keyboard still aims and clicks as before.
+
 ## v1.82.399 (server: needs the Render redeploy)
 - Server updates no longer strand people. When Render swaps in a new server it now tells every room first ("Server updating: reconnecting you in a moment…"). The host's room comes back under the same code, and players rejoin it automatically ("Back in!"). The game in progress restarts, but nobody has to find the room again.
 - Network readout: F3 or ` on a keyboard, three fingers on a phone screen, or ?net in the address. It shows ping, how often game updates arrive (and the worst gap), fps, compression, and low detail. Tap it to turn low detail on/off.
