@@ -1688,6 +1688,15 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.369
+- **New game: Kart soccer** (Team category, practice menu, performer game list and the crowd vote). The Kart flag karts on a big dance-floor pitch (panels light up in patterns on the beat), a goal at each end, and the ball is a disco ball. Red defends the left goal, blue the right; score shows at the top.
+  - **Hop**: Space / left click / the HOP button. Touch the ball while hopping and it pops up.
+  - **Flip kick**: press again while in the air: a dive the way you point; hitting the ball with it blasts it.
+  - **Boost**: hop, angle the kart, keep holding: boost (the HOP button's fill is your boost; it refills slowly and fully after a goal).
+  - **Dribble**: drive under a dropping ball and it sits on your hood; it rolls off if you go flat out or swerve hard, an enemy knocks it off, or you hop (pops it up) / flip (kicks it).
+  - After a goal everyone resets for a kick-off. Bots play it (get behind the ball, push it goalward, hop and flip when lined up; one in three hangs back on defence).
+  - Online: the server runs the ball 20 times a second; your own hits show instantly and get corrected by the server.
+
 ## v1.82.368
 - Push: holding fire (R1 on a controller, or holding the attack stick on a phone) no longer pops up the weapon's help box. Holding a spell or super button still shows its help.
 - (Groundwork for Kart soccer in the shared rules; not playable yet.)
