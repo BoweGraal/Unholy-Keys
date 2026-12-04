@@ -39,20 +39,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.409"></script>
-<script src="tune.js?v=1.82.409"></script>
-<script src="gfx.js?v=1.82.409"></script>
-<script src="chip.js?v=1.82.409"></script>
-<script src="assets.js?v=1.82.409"></script>
-<script src="art.js?v=1.82.409"></script>
-<script src="hero.js?v=1.82.409"></script>
-<script src="slots-world.js?v=1.82.409"></script>
-<script src="chart2.js?v=1.82.409"></script>
-<script src="qr.js?v=1.82.409"></script>
-<script src="voice.js?v=1.82.409"></script>
-<script src="instruments.js?v=1.82.409"></script>
-<script src="kart.js?v=1.82.409"></script>
-<script src="explain.js?v=1.82.409"></script>
+<script src="px8.js?v=1.82.410"></script>
+<script src="tune.js?v=1.82.410"></script>
+<script src="gfx.js?v=1.82.410"></script>
+<script src="chip.js?v=1.82.410"></script>
+<script src="assets.js?v=1.82.410"></script>
+<script src="art.js?v=1.82.410"></script>
+<script src="hero.js?v=1.82.410"></script>
+<script src="slots-world.js?v=1.82.410"></script>
+<script src="chart2.js?v=1.82.410"></script>
+<script src="qr.js?v=1.82.410"></script>
+<script src="voice.js?v=1.82.410"></script>
+<script src="instruments.js?v=1.82.410"></script>
+<script src="kart.js?v=1.82.410"></script>
+<script src="explain.js?v=1.82.410"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8598,7 +8598,7 @@ var PUSHG=(function(){
   function altOn(c){var L=st&&st.load&&st.load[myId];return !!(L&&L.w&&st.cls[myId]===c&&P.ALTW[c]);}
   function xAtk(){var c=xcls(),X=XC[c];if(dead||!going())return;var now=performance.now(),arp=c==="key"&&altOn("key");if(X.atk==="charge"&&!arp){if(!keyCh)keyCh=now;return;}if(now<swEnd)return;
     var xcd=altOn(c)&&P.ALTW[c].m&&P.ALTW[c].m.cd?P.ALTW[c].m.cd:X.cd;if(arp){swEnd=now+xcd;atkHeld=true;var aA=aimAng();face=aA;(anim[myId]=anim[myId]||{}).pl=now;act("atk",{a:aA,n:1,crit:onBeat()});return;}   /* the Arpeggiator: no charge, it just zaps */
-    if(X.atk==="combo"){cmb=now-swEnd<COMBO&&cmb<3?cmb+1:1;swEnd=now+(cmb===3?xcd*1.6:xcd);}else swEnd=now+xcd;atkHeld=true;var a=aimAng();face=a;(anim[myId]=anim[myId]||{}).pl=now;act("atk",{a:a,n:c==="cond"&&FINEP&&mouse.on&&lastV?Math.min(400,10+Math.round(Math.hypot(mouse.x-lastV.X(me.x),mouse.y-(lastV.Y(me.y)-lastV.s*0.5))/lastV.s*10)):cmb,crit:onBeat()});}   /* the Conductor aims at a point: n = 10 + tenths of a tile to the cursor */
+    if(X.atk==="combo"){cmb=now-swEnd<COMBO&&cmb<3?cmb+1:1;swEnd=now+(cmb===3?xcd*1.6+COMBO_REST:xcd);}else swEnd=now+xcd;atkHeld=true;var a=aimAng();face=a;(anim[myId]=anim[myId]||{}).pl=now;act("atk",{a:a,n:c==="cond"&&FINEP&&mouse.on&&lastV?Math.min(400,10+Math.round(Math.hypot(mouse.x-lastV.X(me.x),mouse.y-(lastV.Y(me.y)-lastV.s*0.5))/lastV.s*10)):cmb,crit:onBeat()});}   /* the Conductor aims at a point: n = 10 + tenths of a tile to the cursor */
   function keyFire(){if(!keyCh)return;var now=performance.now(),ch=Math.min(100,Math.round((now-keyCh)/12));keyCh=0;if(dead||!going())return;var a=aimAng();face=a;(anim[myId]=anim[myId]||{}).pl=now;act("atk",{a:a,n:ch,crit:onBeat()});}
   function xSpell(k){var c=xcls(),X=XC[c],q=X[k==="sp1"?"s1":"s2"];if(q==="hold"){drumToggle();return;}   /* a held skill (the drum shield): queues, then holding the stick holds it up */if(q==="q"){var info=X[k==="sp1"?"q1":"q2"];ARM["x"+k]={n:info[0],h:"aim · let go",c:info[2],len:info[1],cd:k,act:k};arm("x"+k);return;}if(dead)return;act(k,{a:aimAng()});}
   function arm(k){if(dead||!going())return;if(armed===k){armed=null;relabel();return;}if(!ARM[k].hold&&P.cdLeft(st,myId,ARM[k].cd,Date.now())>0)return;armed=k;relabel();}
@@ -8632,7 +8632,7 @@ var PUSHG=(function(){
   function slide(a0){if(dead||!going()||P.cdLeft(st,myId,"sp1",Date.now())>0)return;var a=a0!==undefined?a0:aimAng(),q={x:me.x,y:me.y};C.move(I,q,Math.cos(a)*P.SLIDE.len,Math.sin(a)*P.SLIDE.len);if(gated())P.keepHome(I,st,myId,q,me.x,me.y);slideA={x0:me.x,y0:me.y,x1:q.x,y1:q.y,t0:performance.now(),a:a};act("slide",{a:a});}
   function beamDown(){if(dead||!going()||P.cdLeft(st,myId,"sp2",Date.now())>0||beamOn)return;beamOn=true;act("b1",{a:beamAng()});}
   function beamUp(){if(!beamOn)return;beamOn=false;act("b0",{a:aimAng()});}
-  function swing(){if(xcls())return xAtk();if(isBard())return pluck();if(isShred()){atkHeld=true;return shoot();}if(dead||st.guard[myId])return;var now=performance.now();if(now<swEnd-40)return;cmb=now-swEnd<COMBO&&cmb<3?cmb+1:1;var a=aimAng();face=a;swEnd=now+SWDUR[cmb]*(altOn("bass")?0.7:1);act("atk",{a:a,n:cmb,crit:onBeat()});}
+  function swing(){if(xcls())return xAtk();if(isBard())return pluck();if(isShred()){atkHeld=true;return shoot();}if(dead||st.guard[myId])return;var now=performance.now();if(now<swEnd-40)return;cmb=now-swEnd<COMBO&&cmb<3?cmb+1:1;var a=aimAng();face=a;swEnd=now+SWDUR[cmb]*(altOn("bass")?0.7:1)+(cmb===3?COMBO_REST:0);act("atk",{a:a,n:cmb,crit:onBeat()});}   /* after the 3rd hit, a short breather before the combo starts again (holding the button) */
   function wallDown(){if(xcls())return xSpell("sp1");if(isBard()){healMode=!healMode;banner(healMode?"HEAL MODE":"ATTACK MODE",healMode?"#4CC38A":"#E8505B");relabel();return;}if(isShred())return arm("slide");if(!isBard())return charge();wantWall=true;if(dead||!going())return;if(P.cdLeft(st,myId,"sp1",Date.now())>0)return;act("g1",{a:aimAng()});wallOn=true;}
   function wallUp(){wantWall=false;if(!wallOn)return;wallOn=false;act("g0",{a:aimAng()});}
   function boulder(){if(altSk())return altGo();if(xcls())return xSpell("sp2");if(isShred())return beamDown();if(dead)return;act(isBard()?"tempo":"rock",{a:aimAng()});}
@@ -8807,6 +8807,7 @@ var PUSHG=(function(){
     else if(e.k==="kb"){if(e.id===myId)kb=[e.x*5,e.y*5];else if(bots[e.id])bots[e.id].kb=[e.x*5,e.y*5];}
     else if(e.k==="block"){var bq=st.pos[e.id];if(bq)fx.push({k:"clang",x:bq[0],y:bq[1],t:now});}
     else if(e.k==="slam"){var ao=anim[e.id]=anim[e.id]||{};ao.slam=now;ao.a=e.a;fx.push({k:"ring",x:e.x+Math.cos(e.a)*1.2,y:e.y+Math.sin(e.a)*1.2,r:P.SLAM.r*0.8,t:now,col:"#8a7dff"});if(e.id===myId){var L=1.4;C.move(I,me,Math.cos(e.a)*L,Math.sin(e.a)*L);}}
+    else if(e.k==="bleap"){var bo2=anim[e.id]=anim[e.id]||{};bo2.bleap=now;bo2.blms=e.ms;bo2.blr=e.r;bo2.blbig=e.big;if(e.id===myId)banner("THE DROP\u2026","#F5C518");}
     else if(e.k==="quake"){fx.push({k:"quake",x:e.x,y:e.y,r:e.r,t:now});fx.push({k:"quake",x:e.x,y:e.y,r:e.r*0.6,t:now+90});var mq=Math.hypot(e.x-me.x,e.y-me.y);if(mq<e.r*2.5)shakeAt=now;if(e.id===myId)banner(e.big?"BIG DROP!":"THE DROP!",e.big?"#3DF2FF":"#F5C518");}
     else if(e.k==="stun"&&e.id===myId)banner("STUNNED","#8a7dff");
     else if(e.k==="crumble")fx.push({k:"dust",x:e.x,y:e.y,t:now});
@@ -8927,7 +8928,10 @@ var PUSHG=(function(){
         var TCOL={shred:"#ff6fae",drum:"#F5C518",blade:"#9B7FE0",key:"#3DF2FF",bass:"#8a7dff",pit:"#E8505B",tech:"#ff8a1f",road:"#4CC38A",sing:"#ff8ad8",bard:"#4CC38A",cond:"#fff6d0",dj:"#3DF2FF"}[st.cls[id]]||"#fff",tz=Math.max(2,Math.round(V.s/10));
         th.forEach(function(q,qi){var ag=(now-q[2])/520;g.globalAlpha=(1-ag)*0.8;g.fillStyle=qi%2?"#fff":TCOL;var jx=Math.sin(q[2]*0.05+qi)*V.s*0.12;g.fillRect(Math.round(V.X(q[0])+jx)-tz/2,Math.round(V.Y(q[1])-V.s*(0.1+ag*0.35))-tz/2,tz,tz);});g.globalAlpha=1;}
       var jo=anim[id],jt=jo&&jo.jump?(now-jo.jump)/P.JUMP.ms:2,hop=jt<1?Math.sin(jt*Math.PI)*V.s*0.55:0;
-      if(!hid0){g.fillStyle=tc;g.globalAlpha*=0.7*(1-hop/V.s*0.6);ART.PX.oval(g,X,Y+2,V.s*0.55*(1-hop/V.s*0.4),V.s*0.24*(1-hop/V.s*0.4),0);g.globalAlpha=alive?1:0.35;g.strokeStyle=tc;ART.PX.ringO(g,X,Y+2,V.s*0.6,V.s*0.27,0,Math.max(2,Math.round(V.s/14)));}
+      if(jo&&jo.bleap&&now-jo.bleap<jo.blms){var bu=(now-jo.bleap)/jo.blms,bh=bu<0.7?Math.sin(bu/0.7*Math.PI/2):1-Math.pow((bu-0.7)/0.3,2);hop=Math.max(hop,bh*V.s*2.2);   /* The Drop: up high, a hang, then a hard slam */
+        var rr=jo.blr*V.s,pu=0.5+0.5*Math.sin(now/60);g.save();g.globalAlpha=0.16+0.22*bu;g.fillStyle=jo.blbig?"#3DF2FF":"#E8505B";g.beginPath();g.ellipse(X,Y+2,rr*bu,rr*bu*0.7,0,0,Math.PI*2);g.fill();   /* the hit area fills in as they come down */
+        g.globalAlpha=0.6+0.4*pu;g.strokeStyle=jo.blbig?"#3DF2FF":"#E8505B";g.lineWidth=Math.max(2,Math.round(V.s/10));g.beginPath();g.ellipse(X,Y+2,rr,rr*0.7,0,0,Math.PI*2);g.stroke();g.restore();}
+      var hpS=Math.min(hop,V.s*1.2);if(!hid0){g.fillStyle=tc;g.globalAlpha*=0.7*(1-hpS/V.s*0.6);ART.PX.oval(g,X,Y+2,V.s*0.55*(1-hpS/V.s*0.4),V.s*0.24*(1-hpS/V.s*0.4),0);g.globalAlpha=alive?1:0.35;g.strokeStyle=tc;ART.PX.ringO(g,X,Y+2,V.s*0.6,V.s*0.27,0,Math.max(2,Math.round(V.s/14)));}
       Y-=Math.round(hop);   /* jumping: up off the floor, the shadow stays put */
       var o=anim[id]||{},ang=isMe?face:(o.sw&&now-o.sw.at<600?o.sw.a:st.guard[id]?st.guard[id].a:(o.mv!==undefined?o.mv:(t?Math.PI:0))),f=isMe?f8:(o.f8=ART.face8(Math.cos(ang),Math.sin(ang),o.f8||0));
       var moving=(o.wsp||0)>0.35,mv=moving?{k:1,ph:o.wph||0,dx:Math.cos(ang),dy:0,sp:0.35*Math.min(1,(o.wsp||0)/3)}:null;
@@ -11989,7 +11993,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.409",SERVER_VERSION="";
+var PAGE_VERSION="1.82.410",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13374,8 +13378,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.409"></script>
-<script src="keyquest.js?v=1.82.409"></script>
+<script src="lab.js?v=1.82.410"></script>
+<script src="keyquest.js?v=1.82.410"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>

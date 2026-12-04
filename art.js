@@ -1188,26 +1188,26 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
      four moves: a weapon, two spells and a super. The server runs the real game; practice runs these same rules on the phone. */
   var PUSH={TEAM:["#E8505B","#3B7BE8"],TNAME:["RED","BLUE"],CART_R:2.1,CART_V:1.05,CART_BACK:0.4,BACK_MS:5000,RESPAWN_MS:4000,FRESH_MS:1500,
     CLASSES:{bass:{name:"Bassist",role:"Tank",hp:500,speed:4.4,
-      kit:[{k:"atk",n:"Bass hammer",d:"Swing the giant bass: 3-hit combo, the 3rd is an overhead smash that knocks back · on the beat = CRIT"},
-           {k:"sp1",n:"Cab charge",d:"Barrel forward behind your cab and shove anyone in the way · slam them into a wall to stun them"},
-           {k:"sp2",n:"Sub drop",d:"Send a low wave rolling along the floor: it knocks over the first enemy it meets"},
-           {k:"sup",n:"The Drop",d:"The bass drops: everyone close is hurt and stunned · fire it on the downbeat for a bigger blast"}]},
+      kit:[{k:"atk",n:"Bass hammer",d:"3-hit combo · last hit knocks back · beat = CRIT"},
+           {k:"sp1",n:"Cab charge",d:"Charge forward · shove enemies · wall slam = STUN"},
+           {k:"sp2",n:"Sub drop",d:"Floor wave · knocks down the first enemy"},
+           {k:"sup",n:"The Drop",d:"Leap up, slam down · AOE damage + STUN"}]},
       bard:{name:"Bard",role:"Support",hp:320,speed:5.0,
-      kit:[{k:"atk",n:"Harp strum",d:"Aim with the right stick: red notes float to the enemy you aim at · on the beat = CRIT"},
-           {k:"sp1",n:"Heal mode",d:"Switch the harp to healing: the stick sends green notes to the teammate you aim at · press again to attack"},
-           {k:"sp2",n:"Tempo",d:"Speed up: you and your teammates nearby move much faster for a few seconds"},
-           {k:"sup",n:"Dance party",d:"Every enemy near you can't help but dance for 2.5 seconds: they can't move or fight"}]},
+      kit:[{k:"atk",n:"Harp strum",d:"Homing notes at the enemy you aim at · beat = CRIT"},
+           {k:"sp1",n:"Heal mode",d:"Toggle: notes heal the teammate you aim at"},
+           {k:"sp2",n:"Tempo",d:"AOE speed boost for your team"},
+           {k:"sup",n:"Dance party",d:"AOE: enemies forced to dance 2.5 s"}]},
       shred:{name:"Shredder",role:"Damage",hp:280,speed:4.8,
-      kit:[{k:"atk",n:"Note bolts",d:"Aim with the right stick: bolts of sound fly until they hit a wall · on the beat they fire twice as fast and CRIT"},
-           {k:"sp1",n:"Power slide",d:"Slide on your knees the way you aim: a quick dash that clips anyone in the way"},
-           {k:"sp2",n:"Feedback",d:"Tap BEAM, then hold the right stick: a beam you aim, hurting more the longer you hold (you slow down)"},
-           {k:"sup",n:"Guitar solo",d:"For 5 seconds every bolt flies faster and goes straight through enemies"}]}},
+      kit:[{k:"atk",n:"Note bolts",d:"Rapid bolts · beat = double speed + CRIT"},
+           {k:"sp1",n:"Power slide",d:"Dash · hits anyone in the way"},
+           {k:"sp2",n:"Feedback",d:"Hold: aimed beam, ramps up · you slow down"},
+           {k:"sup",n:"Guitar solo",d:"5 s: bolts faster + pierce"}]}},
     SOON:[{name:"Blade dancer",role:"Damage"},{name:"Drummer",role:"Damage"}],
     BOLT:{dmg:20,v:13,range:200,r:0.45,cd:300,beat:150,solo:170},SLIDE:{len:4,dmg:20,r:0.8,cd:5000},BEAM:{range:7,w:0.55,d0:30,d1:130,ramp:2000,max:3000,cd:6000,slow:0.5,tickMs:250},SOLO:{ms:5000},
     MAUL:[{dmg:29,r:1.8,arc:1.2},{dmg:29,r:1.8,arc:1.2},{dmg:56,r:2.1,arc:1.4,kb:1.9}],ATK_MS:260,CRIT:1.5,
     SLAM:{dmg:45,r:2.3,arc:1.1,kb:2.2,cd:5000,min:450,max:2000},CHARGE:{len:5,r:0.9,dmg:30,wall:40,stun:1600,kb:2.8,probe:1.8,cd:6000},WALL:{cut:0.25,arc:1.15,slow:0.45},
     ROCK:{dmg:70,v:9,range:11,r:0.65,kb:1.8,cd:7000},
-    SUP:{dmg:90,r:3.4,stun:1300,per:1300,passive:0.006},
+    SUP:{dmg:90,r:3.4,stun:1300,per:1300,passive:0.006,leap:650},
     NOTE:{dmg:24,v:7.5,range:8,arc:0.9,life:2400,cd:340},HEAL:{amt:75,self:25,r:8,n:3,cd:6000,v:6.5,note:26},TEMPO:{r:5,ms:4000,mul:1.4,cd:10000},PARTY:{r:6.5,ms:2500}};
   /* the built-in map: Quarry Run (58 x 24). The track winds from the attackers' room on the left round two big blocks to the
      defenders' door on the right; cover along the way. Made here so the track always has a clear lane */
@@ -1272,34 +1272,34 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
   PUSH.XPT=[0,600,1800,3600,6000,9000,12600,17400,23400,30600,40200];
   PUSH.XPAT=function(n){return PUSH.XPT[Math.max(0,Math.min(10,n|0))];};
   PUSH.tierOf=function(xp){var n=0;while(n<10&&xp>=PUSH.XPAT(n+1))n++;return n;};
-  PUSH.ALTW={shred:{key:"BOLT",n:"Power chord",d:"Three bolts in a fan, a bit slower",m:{n:3,spread:0.13,dmg:9,cd:430,beat:260}},
-    key:{key:"KEYS",n:"Arpeggiator",d:"No charging: quick light zaps as fast as you can tap",m:{d0:14,d1:14,full:1,cd:280}},
-    drum:{key:"STICK",n:"Mallets",d:"Big padded mallets: slower throws that hit much harder and are easier to land",m:{dmg:27,cd:780,v:9,r:0.75}},
-    bass:{key:"MAUL",n:"Slap bass",d:"A faster, lighter combo with a little more reach",arr:{mul:0.72,cdm:0.7,rAdd:0.3}},
-    pit:{key:"AMP",n:"Feedback slug",d:"One heavy shot that flies twice as far instead of a spray",m:{n:1,spread:0,dmg:36,v:24,range:8,cd:880,r:0.42}},
-    blade:{key:"BLADE",n:"Ribbon whip",d:"Much longer reach, a little less damage",arr:{mul:0.8,rAdd:0.9}},
-    bard:{key:"NOTE",n:"Lute volley",d:"Three homing notes at once, each one lighter",m:{n:3,spread:0.28,dmg:11,cd:520}},
-    cond:{key:"BATON",n:"Snap baton",d:"Quicker flicks: smaller hits and heals, twice as often",m:{cd:190,dmg:9,heal:13}},
-    dj:{key:"DISC",n:"Scratch",d:"Smaller, faster records that come out quicker",m:{dmg:14,cd:250,v:12.5,bounce:1}},
-    road:{key:"WRENCH",n:"Sledgehammer",d:"A slow, huge swing that sends them flying",m:{dmg:50,cd:820,kb:2.4,r:2.6}},
-    tech:{key:"CYM",n:"China cymbal",d:"A much wider swing, a little less damage",m:{arc:2.3,dmg:30,r:1.75}},
-    sing:{key:"SONG",n:"Belt it out",d:"A narrow wave that reaches much further",m:{r:5.2,arc:0.32,dmg:27,heal:13,v:11}}};
-  PUSH.VARIANT={dj:{n:"Support DJ",d:"Records heal teammates they fly through (18) and do less damage (60%). Counts as your team's healer"}};
+  PUSH.ALTW={shred:{key:"BOLT",n:"Power chord",d:"3-bolt fan · slower",m:{n:3,spread:0.13,dmg:9,cd:430,beat:260}},
+    key:{key:"KEYS",n:"Arpeggiator",d:"No charge · rapid light zaps",m:{d0:14,d1:14,full:1,cd:280}},
+    drum:{key:"STICK",n:"Mallets",d:"Slower, harder sticks · easier to land",m:{dmg:27,cd:780,v:9,r:0.75}},
+    bass:{key:"MAUL",n:"Slap bass",d:"Faster, lighter combo · more reach",arr:{mul:0.72,cdm:0.7,rAdd:0.3}},
+    pit:{key:"AMP",n:"Feedback slug",d:"Single heavy long shot",m:{n:1,spread:0,dmg:36,v:24,range:8,cd:880,r:0.42}},
+    blade:{key:"BLADE",n:"Ribbon whip",d:"Long reach · less damage",arr:{mul:0.8,rAdd:0.9}},
+    bard:{key:"NOTE",n:"Lute volley",d:"3 homing notes · lighter",m:{n:3,spread:0.28,dmg:11,cd:520}},
+    cond:{key:"BATON",n:"Snap baton",d:"Twice as fast · smaller hits and heals",m:{cd:190,dmg:9,heal:13}},
+    dj:{key:"DISC",n:"Scratch",d:"Smaller, faster records",m:{dmg:14,cd:250,v:12.5,bounce:1}},
+    road:{key:"WRENCH",n:"Sledgehammer",d:"Slow huge swing · big knockback",m:{dmg:50,cd:820,kb:2.4,r:2.6}},
+    tech:{key:"CYM",n:"China cymbal",d:"Wider swing · less damage",m:{arc:2.3,dmg:30,r:1.75}},
+    sing:{key:"SONG",n:"Belt it out",d:"Narrow wave · much longer reach",m:{r:5.2,arc:0.32,dmg:27,heal:13,v:11}}};
+  PUSH.VARIANT={dj:{n:"Support DJ",d:"Records heal teammates (18) · 60% damage · counts as healer"}};
   /* alternate skills (tier 6): replace spell 2 with something that plays differently. Kinds: pulse (knock everyone near you
      away), stun (a short cone that stuns), dash (a quick dash that clips anyone in the way), shield (a shield on yourself),
      heal (a burst that heals your team round you). All are a tap, aimed where you're pointing */
-  PUSH.ALTS={shred:{n:"Amp burst",d:"Tap: a blast of feedback round you knocks everyone close away (25)",kind:"pulse",r:2.3,dmg:25,kb:2.4,cd:8000},
-    key:{n:"Sustain pedal",d:"Tap: a shield on yourself that soaks 90 damage for 3 seconds",kind:"shield",hp:90,ms:3000,cd:10000},
-    drum:{n:"Crash!",d:"Tap: a cymbal crash in front of you stuns anyone there for 1 second (15)",kind:"stun",r:2.3,arc:0.8,dmg:15,stun:1000,cd:8000},
-    bass:{n:"Low-end rumble",d:"Tap: a shockwave round you knocks everyone close away (30)",kind:"pulse",r:2.6,dmg:30,kb:2.6,cd:9000},
-    pit:{n:"Mosh charge",d:"Tap: barrel forward 4 tiles, flattening anyone in the way (30)",kind:"dash",len:4,dmg:30,kb:1.6,cd:8000},
-    blade:{n:"Shadow step",d:"Tap: a long, quick step the way you aim, slicing through (20)",kind:"dash",len:5,dmg:20,kb:0,cd:6000},
-    bard:{n:"Lullaby",d:"Tap: a soft note in front of you puts them to sleep for 1.2 seconds",kind:"stun",r:3,arc:0.6,dmg:0,stun:1200,cd:10000},
-    cond:{n:"Crescendo",d:"Tap: a swell of music heals your whole team round you (40)",kind:"heal",r:3.8,amt:40,cd:11000},
-    dj:{n:"Scratch slide",d:"Tap: slide 4 tiles the way you aim",kind:"dash",len:4,dmg:0,kb:0,cd:6000},
-    road:{n:"Duct tape",d:"Tap: patch up yourself and teammates close by (35)",kind:"heal",r:2.4,amt:35,cd:10000},
-    tech:{n:"Rimshot",d:"Tap: a crack of the drum round you knocks everyone close away (28)",kind:"pulse",r:2.4,dmg:28,kb:2.8,cd:8000},
-    sing:{n:"High note",d:"Tap: a piercing note in front of you stuns them for 0.9 seconds (18)",kind:"stun",r:3.2,arc:0.45,dmg:18,stun:900,cd:9000}};
+  PUSH.ALTS={shred:{n:"Amp burst",d:"AOE knockback (25)",kind:"pulse",r:2.3,dmg:25,kb:2.4,cd:8000},
+    key:{n:"Sustain pedal",d:"Self shield (90) 3 s",kind:"shield",hp:90,ms:3000,cd:10000},
+    drum:{n:"Crash!",d:"Cone STUN 1 s (15)",kind:"stun",r:2.3,arc:0.8,dmg:15,stun:1000,cd:8000},
+    bass:{n:"Low-end rumble",d:"AOE knockback (30)",kind:"pulse",r:2.6,dmg:30,kb:2.6,cd:9000},
+    pit:{n:"Mosh charge",d:"Charge 4 tiles (30)",kind:"dash",len:4,dmg:30,kb:1.6,cd:8000},
+    blade:{n:"Shadow step",d:"Long dash · slices through (20)",kind:"dash",len:5,dmg:20,kb:0,cd:6000},
+    bard:{n:"Lullaby",d:"Cone sleep 1.2 s",kind:"stun",r:3,arc:0.6,dmg:0,stun:1200,cd:10000},
+    cond:{n:"Crescendo",d:"AOE team heal (40)",kind:"heal",r:3.8,amt:40,cd:11000},
+    dj:{n:"Scratch slide",d:"Dash 4 tiles",kind:"dash",len:4,dmg:0,kb:0,cd:6000},
+    road:{n:"Duct tape",d:"AOE heal, you + team (35)",kind:"heal",r:2.4,amt:35,cd:10000},
+    tech:{n:"Rimshot",d:"AOE knockback (28)",kind:"pulse",r:2.4,dmg:28,kb:2.8,cd:8000},
+    sing:{n:"High note",d:"Cone STUN 0.9 s (18)",kind:"stun",r:3.2,arc:0.45,dmg:18,stun:900,cd:9000}};
   PUSH.UPS={sp1:0.85,sp2:0.85,sup:1.2};   /* spell upgrades: 15% shorter cooldowns; super upgrade: charges 20% faster */
   PUSH.track=function(cls){var dj=!!PUSH.VARIANT[cls],T=[{t:1,k:"skin",v:1,n:"Encore skin"},{t:2,k:"trail",n:"Signature trail"},{t:3,k:"weapon",n:(PUSH.ALTW[cls]||{}).n||"Alt weapon"},{t:4,k:"skin",v:2,n:"Midnight skin"},
       {t:5,k:"up",v:"sp1",n:"Spell 1 upgrade: -15% cooldown"},{t:6,k:"skill",n:"Alt skill: "+((PUSH.ALTS[cls]||{}).n||"")},{t:7,k:"up",v:"sp2",n:"Spell 2 upgrade: -15% cooldown"},{t:8,k:"skin",v:3,n:"Gold record skin"},
@@ -1540,8 +1540,8 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
       enemies(st,id,now,function(e,q){if(inArc(p,q,ang,S.r,S.arc))hurt(st,I,id,e,S.dmg,now,ev,S.kb,false);});turretsArc(st,id,p,ang,S.r,S.arc,S.dmg,now,ev);}
     else if(a==="rock"){if(PUSH.cdLeft(st,id,"sp2",now)>0)return ev;pcd(st,id,"sp2",now+PUSH.ROCK.cd);var R=PUSH.ROCK,c=Math.cos(ang),s=Math.sin(ang);
       var rk={i:++st.rid,x:p[0]+c*0.7,y:p[1]+s*0.7,vx:c*R.v,vy:s*R.v,by:id,team:st.teams[id],go:0};st.rocks.push(rk);ev.push({k:"rock",id:id,i:rk.i,x:+rk.x.toFixed(2),y:+rk.y.toFixed(2),a:+ang.toFixed(2)});}
-    else if(a==="sup"){if((st.sup[id]||0)<1)return ev;st.sup[id]=0;var U=PUSH.SUP,UR=U.r*(o.crit?1.4:1);ev.push({k:"quake",id:id,x:+p[0].toFixed(2),y:+p[1].toFixed(2),r:UR,big:o.crit?1:0});
-      enemies(st,id,now,function(e,q){if(Math.hypot(q[0]-p[0],q[1]-p[1])<=UR){hurt(st,I,id,e,U.dmg,now,ev,1.2,false);if(PUSH.alive(st,e,now)){st.stun[e]=now+U.stun;ev.push({k:"stun",id:e,ms:U.stun});}}});}
+    else if(a==="sup"){if((st.sup[id]||0)<1)return ev;st.sup[id]=0;var U=PUSH.SUP,UR=U.r*(o.crit?1.4:1);   /* The Drop: leap high, then slam down where you land (the ring on the floor shows where it'll hit) */
+      (st.bdrop=st.bdrop||{})[id]={at:now+U.leap,r:UR,big:o.crit?1:0};(st.air=st.air||{})[id]=now+U.leap;ev.push({k:"bleap",id:id,ms:U.leap,r:+UR.toFixed(2),big:o.crit?1:0});}
     return ev;};
   /* ---------------- the new seven: Drummer, Blade dancer, DJ, Keytar, Singer, Roadie, Conductor ----------------
      Their numbers, their moves (xAct), what the clock does for them (PUSH.xtick) and their bots (xBot). Shared bits:
@@ -1550,51 +1550,51 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
      and some timed maps: hide (vanished), hype (takes less damage), cue (deals double), slow (in a slow zone), dsolo (drum solo), drop (bass drop building) */
   var NEWC={
     drum:{name:"Drummer",role:"Damage",hp:300,speed:4.8,kit:[
-      {k:"atk",n:"Drumsticks",d:"Juggle them: right hand, left hand, right… each stick flies out like a boomerang and comes back to the hand that threw it, hitting both ways. Keep firing and both stay in the air · on the beat = CRIT"},
-      {k:"sp1",n:"Fill",d:"Roll forward the way you aim and land on a cymbal crash that stuns anyone close"},
-      {k:"sp2",n:"Drum roll",d:"Tap, aim, let go: a lightning-fast roll in front of you that way, eight quick hits, the last one knocks them back. Keep aiming to sweep it round"},
-      {k:"sup",n:"Drum solo",d:"For 4 seconds sticks fly out all round you on every beat"}]},
+      {k:"atk",n:"Drumsticks",d:"Boomerang sticks, hit going and coming back · beat = CRIT"},
+      {k:"sp1",n:"Fill",d:"Roll forward · land = AOE STUN"},
+      {k:"sp2",n:"Drum roll",d:"8 fast hits in a cone · last knocks back · aim to sweep"},
+      {k:"sup",n:"Drum solo",d:"4 s: sticks fly all round you on every beat"}]},
     blade:{name:"Blade dancer",role:"Damage",hp:330,speed:5.6,kit:[
-      {k:"atk",n:"Twin blades",d:"Fast dagger slashes: 3-hit combo · on the beat = CRIT"},
-      {k:"sp1",n:"Pirouette",d:"Spin across the floor the way you aim, cutting anyone you pass"},
-      {k:"sp2",n:"Vanish",d:"Disappear for 3 seconds: enemies can't see you, and your next hit does double"},
-      {k:"sup",n:"Last waltz",d:"Dash through the enemy you aim at three times for a huge hit"}]},
+      {k:"atk",n:"Twin blades",d:"Fast 3-hit combo · beat = CRIT"},
+      {k:"sp1",n:"Pirouette",d:"Spin-dash · cuts anyone you pass"},
+      {k:"sp2",n:"Vanish",d:"Invisible 3 s · next hit does double"},
+      {k:"sup",n:"Last waltz",d:"Dash through a target 3 times · huge damage"}]},
     dj:{name:"DJ",role:"Control",hp:300,speed:4.6,kit:[
-      {k:"atk",n:"Records",d:"Throw records like frisbees: they bounce off walls twice · on the beat = CRIT"},
-      {k:"sp1",n:"Turntable",d:"Tap, aim, let go: drop a deck that slows and hurts enemies standing near it"},
-      {k:"sp2",n:"Sound shield",d:"Tap, aim, let go: drop it where you aim (stick distance or the cursor sets how far). Everyone on your team in the circle (you too) gets a small shield that soaks 100 damage for 4 seconds"},
-      {k:"sup",n:"Bass drop",d:"Everyone near you is pulled right in and held while the bass builds... then the drop: a huge pulse that hurts and stuns them"}]},
+      {k:"atk",n:"Records",d:"Bouncing records (2 bounces) · beat = CRIT"},
+      {k:"sp1",n:"Turntable",d:"Placed deck · AOE slow + damage"},
+      {k:"sp2",n:"Sound shield",d:"AOE shield (100) for your team"},
+      {k:"sup",n:"Bass drop",d:"AOE pull in · then pulse damage + STUN"}]},
     key:{name:"Keytar",role:"Sniper",hp:240,speed:4.6,kit:[
-      {k:"atk",n:"Charged shot",d:"Hold the stick to charge, let go to fire a long shot · fully charged on the beat = CRIT"},
-      {k:"sp1",n:"Arpeggio",d:"Three quick shots the way you aim"},
-      {k:"sp2",n:"Synth pad",d:"Put up a wall of sound in front of you: enemy shots stop at it"},
-      {k:"sup",n:"Glissando",d:"One beam across the whole map, through walls: hits every enemy in the line"}]},
+      {k:"atk",n:"Charged shot",d:"Hold to charge · long shot · full charge on beat = CRIT"},
+      {k:"sp1",n:"Arpeggio",d:"3 quick shots"},
+      {k:"sp2",n:"Synth pad",d:"Wall that blocks enemy shots"},
+      {k:"sup",n:"Glissando",d:"Map-wide beam through walls"}]},
     sing:{name:"Singer",role:"Support",hp:340,speed:4.6,kit:[
-      {k:"atk",n:"Song",d:"Sing into the mic: a wave of music rolls out in front of you. It hurts enemies and heals your team in the same wave · on the beat = CRIT"},
-      {k:"sp1",n:"Mic swing",d:"Tap, aim, let go: swing the mic on its cable and pull the first enemy it hits to you"},
-      {k:"sp2",n:"Hype",d:"Tap: everyone on your team inside the circle round you (5 tiles) takes a third less damage for 4 seconds"},
-      {k:"sup",n:"Encore",d:"Everyone on your team who's knocked out comes back at once, right next to you"}]},
+      {k:"atk",n:"Song",d:"Cone wave · damages enemies, heals team · beat = CRIT"},
+      {k:"sp1",n:"Mic swing",d:"Hook the first enemy · pull to you"},
+      {k:"sp2",n:"Hype",d:"AOE: team takes 33% less damage, 4 s"},
+      {k:"sup",n:"Encore",d:"Revive all knocked-out teammates beside you"}]},
     road:{name:"Roadie",role:"Builder",hp:360,speed:4.4,kit:[
-      {k:"atk",n:"Wrench",d:"Swing a heavy wrench · on the beat = CRIT · smack your own speaker to make it fire twice as fast for 4 s"},
-      {k:"sp1",n:"Speaker stack",d:"Set up a speaker that fires at enemies for 12 seconds. Up to 2 charges (one refills every 12 s), 2 speakers out at once"},
-      {k:"sp2",n:"Cable trap",d:"Two drops: the first plants one end of an audio cable, the second runs it to the other end (up to 5 tiles). The first enemy to walk across trips and is stunned. Then the cable goes live until it runs out: enemies on it are slowed, your team on it speeds up. Jumping clears it"},
-      {k:"sup",n:"Stage dive",d:"Leap where you aim, slam down and build a barricade"}]},
+      {k:"atk",n:"Wrench",d:"Heavy swing · hit your speaker = double fire rate · beat = CRIT"},
+      {k:"sp1",n:"Speaker stack",d:"Turret, 12 s · 2 charges"},
+      {k:"sp2",n:"Cable trap",d:"2 taps: lay a cable · trips (STUN), then slows enemies, speeds team"},
+      {k:"sup",n:"Stage dive",d:"Leap + slam · builds a barricade"}]},
     pit:{name:"Pit boss",role:"Tank",hp:480,speed:4.5,kit:[
-      {k:"atk",n:"Amp blast",d:"A spread of 6 sound waves from a stomp-box amp: brutal up close, weak far away · on the beat = CRIT"},
-      {k:"sp1",n:"Get the hook",d:"Tap, aim, let go: throw the old stage hook. Whoever it catches gets dragged right up to you"},
-      {k:"sp2",n:"Gong mallet",d:"Tap, aim, let go: a gong drops in front of you and you bring the mallet down on it. Everyone round the gong is hit and knocked away, with FEEDBACK. Every enemy hit gives you 30 shield (up to 120)"},
-      {k:"sup",n:"Wall of death",d:"Charge through the crowd: everyone you hit gets FEEDBACK and takes half healing for 4 seconds. You leave a burning trail that keeps hurting enemies who stand in it, and you and every teammate you charge past get a 90 shield"},
-      {k:"pas",n:"Crowd energy",d:"Your FEEDBACK damage heals you"}]},
+      {k:"atk",n:"Amp blast",d:"6-wave spread · strong up close · beat = CRIT"},
+      {k:"sp1",n:"Get the hook",d:"Hook the first enemy · drag to you"},
+      {k:"sp2",n:"Gong mallet",d:"Gong AOE: damage, knockback, FEEDBACK · +30 shield per hit"},
+      {k:"sup",n:"Wall of death",d:"Charge · FEEDBACK + half healing · fire trail · shields team"},
+      {k:"pas",n:"Crowd energy",d:"Your FEEDBACK heals you"}]},
     tech:{name:"Drum tech",role:"Tank",hp:520,speed:4.3,kit:[
-      {k:"atk",n:"Cymbal",d:"Swing a crash cymbal like a big disc: short reach, wide hit · on the beat = CRIT"},
-      {k:"sp1",n:"Drum shield",d:"Tap to stand a giant bass drum up in front of you, tap again to put it down. It turns the way you aim and blocks enemy shots from the front for you and everyone behind you, and soaks hits. You move slower while it's up. 600 health, refills when it's down"},
-      {k:"sp2",n:"Drum charge",d:"Tap, aim, let go: charge forward behind the drum, shoving everyone in the way; slam them into a wall and they're stunned"},
-      {k:"sup",n:"Thunder roll",d:"The drum becomes a dome round you: teammates inside take no damage for 3 seconds"}]},
+      {k:"atk",n:"Cymbal",d:"Wide short swing · beat = CRIT"},
+      {k:"sp1",n:"Drum shield",d:"Toggle: drum blocks shots from the front (600 HP) · slower"},
+      {k:"sp2",n:"Drum charge",d:"Charge behind the drum · wall slam = STUN"},
+      {k:"sup",n:"Thunder roll",d:"Dome: team inside is invulnerable 3 s"}]},
     cond:{name:"Conductor",role:"Support",hp:300,speed:4.8,kit:[
-      {k:"atk",n:"Baton",d:"Point at a teammate to heal them, or at an enemy to zap them"},
-      {k:"sp1",n:"Tuba player",d:"Tap, aim, let go: a tuba player pops up there for 5 seconds and blasts notes: red ones at enemies, green ones that heal your team. Enemies can knock him out"},
-      {k:"sp2",n:"Cue",d:"Cue the teammate you point at (or the nearest): their hits do double for 4 seconds"},
-      {k:"sup",n:"Orchestra",d:"Tap, aim, let go: an orchestra sits down in a ring where you aim. For 3.5 seconds nobody gets in or out, and no shots get through"}]}};
+      {k:"atk",n:"Baton",d:"Heal a teammate or zap an enemy (aim)"},
+      {k:"sp1",n:"Tuba player",d:"Turret 5 s · damages enemies, heals team"},
+      {k:"sp2",n:"Cue",d:"Target teammate does double damage 4 s"},
+      {k:"sup",n:"Orchestra",d:"Ring wall 3.5 s · nobody in or out, blocks shots"}]}};
   for(var nk in NEWC)PUSH.CLASSES[nk]=NEWC[nk];PUSH.SOON=[];
   PUSH.ROLE={pit:"tank",tech:"tank",bass:"tank",road:"heal",bard:"heal",cond:"heal",sing:"heal",dj:"heal",shred:"dps",drum:"dps",blade:"dps",key:"dps"};
   Object.assign(PUSH,{
@@ -1862,7 +1862,11 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
     if(!b.wp||now>(b.wpAt||0)){b.wp=CTF.path(I,b.x,b.y,goal[0],goal[1],false);b.wpAt=now+300;}
     var dx=b.wp[0]-b.x,dy=b.wp[1]-b.y,dd=Math.hypot(dx,dy)||1;if(!(best&&bd<X.range+6))b.face=Math.atan2(dy,dx);return[dx/dd,dy/dd];}
   /* the clock: boulders roll, a wall held too long slams by itself, the knocked out come back, the cart moves */
+  /* the Bassist landing from The Drop: everyone in the ring round where they come down is hurt and stunned */
+  function bassLand(st,I,id,D,now,ev){var U=PUSH.SUP,p=st.pos[id];if(!p||!PUSH.alive(st,id,now))return;ev.push({k:"quake",id:id,x:+p[0].toFixed(2),y:+p[1].toFixed(2),r:D.r,big:D.big});
+    enemies(st,id,now,function(e,q){if(Math.hypot(q[0]-p[0],q[1]-p[1])<=D.r){hurt(st,I,id,e,U.dmg,now,ev,1.2,false);if(PUSH.alive(st,e,now)){st.stun[e]=now+U.stun;ev.push({k:"stun",id:e,ms:U.stun});}}});}
   PUSH.tick=function(st,I,now,dt){var ev=[];if(st.win>=0)return ev;
+    for(var bdi in st.bdrop||{}){var BD=st.bdrop[bdi];if(now>=BD.at){delete st.bdrop[bdi];bassLand(st,I,bdi,BD,now,ev);}}
     for(var gid in st.guard)if(now-st.guard[gid].at>=PUSH.SLAM.max)ev=ev.concat(PUSH.act(st,I,gid,"g0",now,{a:st.guard[gid].a}));
     for(var bi=st.rocks.length-1;bi>=0;bi--){var bo=st.rocks[bi];if(bo.k!=="bolt")continue;var bx=bo.vx*dt,by=bo.vy*dt,bgone=false;
       for(var bs=0;bs<3&&!bgone;bs++){bo.x+=bx/3;bo.y+=by/3;bo.go+=Math.hypot(bx,by)/3;
@@ -4387,6 +4391,6 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
 
   return{slice:kqSlice,windows:function(c,dur,per,lens){return kqWindows(c,dur,per,lens);}};
   })();
-  return{KQ:KQ,neonKey:neonKey,NEON_KEYS:["#3DF2FF","#FF3DA8","#B6FF3D","#FFE83D","#B98CFF","#FF8A3D"],elbows:elbows,BALLSIM:BALLSIM,neonOf:function(L){return NEON?neonCol(L):null;},SWIM:SWIMX,BAND:BANDX,emoteIcon:emoteIcon,EMOTES:["hearts","bigheart","clap","exclaim","confused","happy","excited","wow","omg","surprised"],UI:UI,PX:PX,MOSH:MOSHX,FIG:FIG,CTF:CTF,PUSH:PUSH,face8:face8,get neon(){return !!NEON;},setForce:function(f){FORCE=f||null;},get forcing(){return !!FORCE;},SKI:SK,PIPE:PP,KEEPY:{TYPES:KTYPES,make:keepyMake,advance:keepyAdvance,hit:keepyHit,draw:function(g,objs,P,sc,now){objs.forEach(function(o){withAdj("prop:"+o.type,g,function(){keepyDraw(g,[o],P,sc,now);});});}},rink:function(g,G0,now,k,ice){return withAdj(ice?"prop:ice":"prop:rink",g,function(){return rink(g,G0,now,k,ice);});},rinkGeom:rinkGeom,walkStep:walkStep,walkPose:walkPose,footShadow:footShadow,keyPad:keyPad,keyPadSpot:keyPadSpot,VERSION:"1.82.409",REACTS:REACTS,REACT_MS:REACT_MS,reactPose:reactPose,reactFx:reactFx,envPose:envPose,envFx:envFx,waterY:waterY,crowdPose:crowdPose,follower:follower,primeFx:primeFx,jumboFrame:jumboFrame,crowdFx:crowdFx,crowdLift:crowdLift,CROWD_MS:CROWD_MS,CROWD_KINDS:CROWD_KINDS,fxBack:fxBack,fxFront:fxFront,FX_DEFAULT:FX_DEFAULT,DANCES:DANCES,dance:dance,danceMove:danceMove,base:danceBase,DTWEAK:DTWEAK,maker:maker,drawChar:drawChar,wormPose:function(ph){return wPose(ph,0,0);},joints:joints,LIMB:LIMB,pixText:pixText,nameTag:nameTag,botIcon:botIcon,scene:scene,sceneP:sceneP,keyboard:function(g,x,y,p,l,c){return withAdj("prop:keyboard",g,function(){var r=PAINT.holes("keyboard",g,x,y,p,function(gg){return keyboard(PAINT.replaced("keyboard")?PAINT.dummy():gg,x,y,p,l,c);});PAINT.at(g,"keyboard",x,y,p);return r;});},micStand:function(g,x,y,p){return withAdj("prop:mic",g,function(){var r=PAINT.holes("mic",g,x,y,p,function(gg){return micStand(PAINT.replaced("mic")?PAINT.dummy():gg,x,y,p);});PAINT.at(g,"mic",x,y,p);return r;});},reloadAdj:adjLoad,paint:PAINT,isolate:function(p){ISO=p||null;},hideChars:function(b){HIDECHAR=!!b;},noAdj:function(b){NOADJ=!!b;},withAdj:withAdj,
+  return{KQ:KQ,neonKey:neonKey,NEON_KEYS:["#3DF2FF","#FF3DA8","#B6FF3D","#FFE83D","#B98CFF","#FF8A3D"],elbows:elbows,BALLSIM:BALLSIM,neonOf:function(L){return NEON?neonCol(L):null;},SWIM:SWIMX,BAND:BANDX,emoteIcon:emoteIcon,EMOTES:["hearts","bigheart","clap","exclaim","confused","happy","excited","wow","omg","surprised"],UI:UI,PX:PX,MOSH:MOSHX,FIG:FIG,CTF:CTF,PUSH:PUSH,face8:face8,get neon(){return !!NEON;},setForce:function(f){FORCE=f||null;},get forcing(){return !!FORCE;},SKI:SK,PIPE:PP,KEEPY:{TYPES:KTYPES,make:keepyMake,advance:keepyAdvance,hit:keepyHit,draw:function(g,objs,P,sc,now){objs.forEach(function(o){withAdj("prop:"+o.type,g,function(){keepyDraw(g,[o],P,sc,now);});});}},rink:function(g,G0,now,k,ice){return withAdj(ice?"prop:ice":"prop:rink",g,function(){return rink(g,G0,now,k,ice);});},rinkGeom:rinkGeom,walkStep:walkStep,walkPose:walkPose,footShadow:footShadow,keyPad:keyPad,keyPadSpot:keyPadSpot,VERSION:"1.82.410",REACTS:REACTS,REACT_MS:REACT_MS,reactPose:reactPose,reactFx:reactFx,envPose:envPose,envFx:envFx,waterY:waterY,crowdPose:crowdPose,follower:follower,primeFx:primeFx,jumboFrame:jumboFrame,crowdFx:crowdFx,crowdLift:crowdLift,CROWD_MS:CROWD_MS,CROWD_KINDS:CROWD_KINDS,fxBack:fxBack,fxFront:fxFront,FX_DEFAULT:FX_DEFAULT,DANCES:DANCES,dance:dance,danceMove:danceMove,base:danceBase,DTWEAK:DTWEAK,maker:maker,drawChar:drawChar,wormPose:function(ph){return wPose(ph,0,0);},joints:joints,LIMB:LIMB,pixText:pixText,nameTag:nameTag,botIcon:botIcon,scene:scene,sceneP:sceneP,keyboard:function(g,x,y,p,l,c){return withAdj("prop:keyboard",g,function(){var r=PAINT.holes("keyboard",g,x,y,p,function(gg){return keyboard(PAINT.replaced("keyboard")?PAINT.dummy():gg,x,y,p,l,c);});PAINT.at(g,"keyboard",x,y,p);return r;});},micStand:function(g,x,y,p){return withAdj("prop:mic",g,function(){var r=PAINT.holes("mic",g,x,y,p,function(gg){return micStand(PAINT.replaced("mic")?PAINT.dummy():gg,x,y,p);});PAINT.at(g,"mic",x,y,p);return r;});},reloadAdj:adjLoad,paint:PAINT,isolate:function(p){ISO=p||null;},hideChars:function(b){HIDECHAR=!!b;},noAdj:function(b){NOADJ=!!b;},withAdj:withAdj,
     looks:{OPTS:OPTS,KEYS:KEYS,count:count,pack:pack,unpack:unpack,random:random,fromColor:fromColor,topColor:topColor,colOf:colOf,SKIN:SKIN,HAIRCOL:HAIRCOL,CLOTH:CLOTH},shade:shade};
 })();

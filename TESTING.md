@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.410 (shared rules: needs the Render redeploy)
+- Bassist The Drop is dramatic now. Ironside leaps high into the air, hangs, then slams down hard (0.65 s). A red ring on the floor shows exactly where it'll hit and fills in as he comes down (cyan for an on-beat BIG DROP). Damage and stun land on the slam, round where he comes down.
+- 3-hit combos (Bassist, Blade dancer): holding attack now takes a short breather (0.38 s) after the 3rd hit before the combo starts again.
+- Every hero's move descriptions rewritten short and to the point (kit cards, alt weapons, alt skills, Support DJ). Examples: "3-hit combo · last hit knocks back · beat = CRIT", "AOE shield (100) for your team", "Leap up, slam down · AOE damage + STUN".
+
 ## v1.82.409
 - Rewards loadout (Heroes screen and the fighter picker): locked choices show a small gold pixel padlock before the name. The emoji lock didn't show in the pixel font on some devices.
 
