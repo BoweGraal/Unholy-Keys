@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.423
+- Push: Blade dancer walk speed 5.2 (was 5.6). Chase sims: at 35% HP with a 3-tile start he now gets away ~60% of the time (was ~65%); long-range heroes still catch him.
+
 ## v1.82.422
 - Bass drummer: the drum is held out in front at chest height on a harness (J-hook over the shoulder, bar out to the rim, lower brace), head facing away from him like a marching bass drum. Front view keeps it across his belly; facing away it's behind.
 - Fix: ending up inside a wall (after a warp, shove, charge or lag) pops you out to the nearest open spot instead of leaving you stuck. Applies to players and bots in every mode.
