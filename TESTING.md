@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.420
+- Bass drummer: the drum is carried horizontally, strapped across the front like a marching bass drum. Side-on you see the round head; from the front the long shell runs across his belly. The Drum shield still stands it up on its rim.
+
 ## v1.82.419
 - Push: Drum tech is now the **Bass drummer** (tank). He always carries his bass drum at the waist (no cymbal in hand); the attack (Drum bash) thrusts the drum out the way he swings; Drum shield plants it as before.
 - A crash cymbal sits on top of the drum with a mallet in his hand. His utility **Cymbal crash** (was Rimshot, same AOE knockback) swings the mallet down on it: the cymbal wobbles and shimmers, gold ring.

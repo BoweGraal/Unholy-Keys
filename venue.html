@@ -39,20 +39,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.419"></script>
-<script src="tune.js?v=1.82.419"></script>
-<script src="gfx.js?v=1.82.419"></script>
-<script src="chip.js?v=1.82.419"></script>
-<script src="assets.js?v=1.82.419"></script>
-<script src="art.js?v=1.82.419"></script>
-<script src="hero.js?v=1.82.419"></script>
-<script src="slots-world.js?v=1.82.419"></script>
-<script src="chart2.js?v=1.82.419"></script>
-<script src="qr.js?v=1.82.419"></script>
-<script src="voice.js?v=1.82.419"></script>
-<script src="instruments.js?v=1.82.419"></script>
-<script src="kart.js?v=1.82.419"></script>
-<script src="explain.js?v=1.82.419"></script>
+<script src="px8.js?v=1.82.420"></script>
+<script src="tune.js?v=1.82.420"></script>
+<script src="gfx.js?v=1.82.420"></script>
+<script src="chip.js?v=1.82.420"></script>
+<script src="assets.js?v=1.82.420"></script>
+<script src="art.js?v=1.82.420"></script>
+<script src="hero.js?v=1.82.420"></script>
+<script src="slots-world.js?v=1.82.420"></script>
+<script src="chart2.js?v=1.82.420"></script>
+<script src="qr.js?v=1.82.420"></script>
+<script src="voice.js?v=1.82.420"></script>
+<script src="instruments.js?v=1.82.420"></script>
+<script src="kart.js?v=1.82.420"></script>
+<script src="explain.js?v=1.82.420"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8970,7 +8970,7 @@ var PUSHG=(function(){
       var mvX=mvo?(mvo.dx||0)*sc*(Math.cos(ang)<0?-1:1):0,mvY=slamB+(mvo?(mvo.bob||0)*sc:0)+(!mv&&alive&&!dz&&!(o.mv&&now-o.mv.t0<(P.MOVE_DUR[o.mv.k]||400))?Math.round((Math.sin(now/430+(p.v.seed||0))*0.5+0.5)*1.2)*sc:0);   /* idle: a slight bob when standing still */
       AVHEAD=mvo&&mvo.head?mvo.head:0;var swk=o.sw?(now-o.sw.at)/(SWDUR[o.sw.n]||260):9,armW=swk<0.22?(o.sw&&o.sw.ch?1:swk/0.22):swk<1.15?1:swk<1.6?1-(swk-1.15)/0.45:0;AVARMS=!bard&&!shr&&!xcl&&!dz&&arms&&sw&&!sw.rest&&armW>0?arms.concat([armW]):null;
       var techUp=xcl==="tech"&&st.dsh&&st.dsh[id]&&st.dsh[id].up,techCarry=xcl==="tech"&&!dz&&!techUp&&alive,techBack=techCarry&&Math.sin(ang)<-0.35,techK=techCarry&&o.sw?(now-o.sw.at)/300:9,techA=techK<1&&o.sw.a!==undefined?o.sw.a:ang;   /* the Bass drummer always has his bass drum: carried in front at the waist, swung out when he bashes, planted when he shields */
-      if(techBack)P.drawDrumShield(g,X+Math.cos(techA)*V.s*(techK<1?Math.sin(techK*Math.PI)*0.5:0),Y+V.s*0.05+Math.sin(techA)*V.s*(techK<1?Math.sin(techK*Math.PI)*0.3:0),V.s*0.9,techA,tc,1,now,null,V,o.crash||0);
+      if(techBack)P.drawDrumShield(g,X+Math.cos(techA)*V.s*(techK<1?Math.sin(techK*Math.PI)*0.5:0),Y+V.s*0.05+Math.sin(techA)*V.s*(techK<1?Math.sin(techK*Math.PI)*0.3:0),V.s*0.9,techA,tc,1,now,null,V,o.crash||0,1);
       var gearHeld=xcl&&xcl!=="tech"&&!dz&&!(xcl==="pit"&&o.gong&&now-o.gong<560);if(techCarry){AVARMS=(arms||[0.15,-0.15,0,0]).slice(0,4).concat([1]);AVARMS[0]=-0.9;AVARMS[1]=f===1||f===3?-0.9:0.9;}   /* both hands forward on the drum's rims */
       if(gearHeld){AVARMS=arms.concat([1]);AVGEAR={cls:xcl,a:xa,col:tc,glow:xsw>=0};P.lastGear=null;}if(gearHeld&&xcl==="drum"){var dho=[1,1];st.rocks.forEach(function(rr){if(rr.k==="stick"&&rr.by===id&&rr.hand!==undefined)dho[rr.hand]=0;});AVGEAR.hold=dho;P.lastHands=null;}   /* the Drummer juggles: a hand with its stick in the air is empty */   /* the weapon in the hand: arms reach the way it's aimed, the weapon drawn at the hand */   /* eased in at the start of a swing and back out after */   /* the Bassist's hands follow the bass while he swings; at rest they hang and it trails behind */AVADD=mvo&&(mvo.armL||mvo.armR||mvo.legL||mvo.legR||mvo.rot)?{armL:mvo.armL||0,armR:mvo.armR||0,legL:mvo.legL||0,legR:mvo.legR||0,rot:mvo.rot||0}:null;
       if(LAB&&isMe)LAB.cur={hd:mvo&&mvo.head?mvo.head:0,rot:mvo&&mvo.rot?mvo.rot:0,wx:mvo?(mvo.wx||0):0,wy:mvo?(mvo.wy||0):0,X:X+mvX,Y:Y+mvY,sc:sc,s:V.s,arms:[0.15+(mvo&&mvo.armL||0),-0.15+(mvo&&mvo.armR||0),mvo&&mvo.legL||0,mvo&&mvo.legR||0],ga:xcl?xa:shr?nA:sw?sw.a:ang,flipX:Math.cos(ang)<0?-1:1,mir:[3,6,7].indexOf(f)>=0};   /* the Animation lab's pull boxes read where the body is */
@@ -8998,7 +8998,7 @@ var PUSHG=(function(){
 
       if(gsw>=0)P.drawMallet(g,X,Y,V.s,o.ga!==undefined?o.ga:ang,gsw,tc);
       if(st.fb&&st.fb[id]&&st.fb[id].until>dn&&alive){g.fillStyle="#ff8a3a";for(var fbk=0;fbk<3;fbk++){var fbt=(now/500+fbk/3)%1;g.globalAlpha=1-fbt;g.fillRect(Math.round(X+Math.sin(fbk*2.1+now/300)*V.s*0.3)-2,Math.round(Y-V.s*(0.9+fbt*0.6)),4,4);}g.globalAlpha=1;}   /* FEEDBACK crackling off them */
-      if(techCarry&&!techBack){var tko=techK<1?Math.sin(techK*Math.PI):0;P.drawDrumShield(g,X+Math.cos(techA)*V.s*tko*0.5,Y+V.s*0.05+Math.sin(techA)*V.s*tko*0.3,V.s*0.9,techA,tc,1,now,null,V,o.crash||0);}   /* carried, or thrust out on a bash */
+      if(techCarry&&!techBack){var tko=techK<1?Math.sin(techK*Math.PI):0;P.drawDrumShield(g,X+Math.cos(techA)*V.s*tko*0.5,Y+V.s*0.05+Math.sin(techA)*V.s*tko*0.3,V.s*0.9,techA,tc,1,now,null,V,o.crash||0,1);}   /* carried, or thrust out on a bash */
       if(xcl==="tech"&&st.dsh&&st.dsh[id]&&st.dsh[id].up&&alive){var dsv=st.dsh[id];P.drawDrumShield(g,X,Y,V.s,dsv.a,tc,dsv.hp/P.DSH.hp,now,P.drumSeg(st,id),V,o.crash||0);}   /* the drum held up */
       if(xcl==="key"&&isMe&&keyCh){var kc=Math.min(1,(now-keyCh)/1200);g.strokeStyle=kc>=1?(Math.floor(now/90)%2?"#ffffff":"#3DF2FF"):"#3DF2FF";ART.PX.ringO(g,X,Y-V.s*0.6,V.s*(0.9-0.4*kc),V.s*(0.9-0.4*kc),0,Math.max(2,sc*(1+kc*2)));}   /* charging the keytar */
       if(st.shield&&st.shield[id]&&st.shield[id][1]>dn){var shl=st.shield[id][1]-dn;g.globalAlpha=shl<700&&Math.floor(now/100)%2?0.25:0.6;g.strokeStyle=["#ff6fae","#3DF2FF","#F5C518","#B98CFF"][Math.floor(now/160)%4];ART.PX.ringO(g,X,Y-V.s*0.75,V.s*0.62,V.s*0.95,0,Math.max(2,sc));g.globalAlpha=0.12;g.fillStyle="#3DF2FF";ART.PX.oval(g,X,Y-V.s*0.75,V.s*0.6,V.s*0.92,0,sc);g.globalAlpha=alive?1:0.35;}   /* sound shield bubble */
@@ -11999,7 +11999,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.419",SERVER_VERSION="";
+var PAGE_VERSION="1.82.420",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13384,8 +13384,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.419"></script>
-<script src="keyquest.js?v=1.82.419"></script>
+<script src="lab.js?v=1.82.420"></script>
+<script src="keyquest.js?v=1.82.420"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>
