@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.421
+- Bass drummer: the carried drum is now one fixed three-quarter view of a marching bass drum (white head with a black hoop and claws, team-colour shell running back with tension rods and lugs, back hoop edge), flipped left/right with him. It no longer squashes or changes shape with direction. Cymbal sits on the shell; the mallet still crashes it.
+
 ## v1.82.420
 - Bass drummer: the drum is carried horizontally, strapped across the front like a marching bass drum. Side-on you see the round head; from the front the long shell runs across his belly. The Drum shield still stands it up on its rim.
 
