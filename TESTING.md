@@ -1688,6 +1688,32 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.392
+- One of each hero per team. In the fighter picker, heroes your teammates are playing are greyed out with that teammate's name on them and can't be picked (tapping says who's playing it). Picking for one of your bots works the same way (your own hero counts as taken). The picker redraws if a teammate changes hero while it's open.
+- The rule is enforced by the referee too: picking a hero a teammate already has is refused. If a bot on your team has it, the bot moves to another hero of the same role that nobody has, and you get it.
+
+## v1.82.391
+- Phone sideways (Push it): the fire stick and its button cluster sit about 70 px further right, out into the corner (they no longer leave the notch-side safe margin empty). Never closer than 6 px to the edge.
+
+## v1.82.390
+- Every aimed ability is now queued (tap, see a preview of exactly where it'll go, aim with the right stick / mouse, let go / click). Newly queued:
+  - Keytar Glissando (super): the beam's path and width.
+  - Pit boss Wall of death (super): the charge lane. Gong mallet (spell 2): the swing's cone.
+  - Roadie Stage dive (super): where you land and the landing ring.
+  - Blade dancer Last waltz (super): its reach and cone.
+  - Aimed alternate skills (dashes and stuns in front: Mosh charge, Shadow step, Scratch slide, Crash!, Lullaby, High note).
+- Still instant, because they don't aim (they happen round you): Vanish, Hype, the self-centred supers (Drop, Drum solo, Solo, Dance party, Thunder roll, Encore, the quake) and the alt skills that go off round you.
+
+## v1.82.389
+- Drummer's Drum roll is now queued like the other aimed spells: tap it (L2 / ○ / E), you see ROLL READY and a dotted cone showing exactly where it'll hit, then aim with the right stick (or the mouse) and let go / click to start it.
+- While it's rolling: the damage area is lit pink in front of the drummer, flashing white on every hit, with pips above for the hits left. It follows your aim, so you can sweep it round. It vanishes the moment it's over. Everyone sees other drummers' rolls too.
+- Now 8 hits of 10 over about 0.9 s (was 6 of 12 over 0.6 s); the last one still knocks back.
+
+## v1.82.388
+- Kart soccer on phones starts zoomed out to 80% (the TUNE zoom slider shows 80% too; your own saved zoom still wins).
+- BOOST button brightens with your boost: dim and greyed when empty, full colour as it fills (the fill rises with it), glowing when it's at 100%. It used to get stuck dark (a leftover "cooling down" look from kart racing).
+- SLIDE button shows its cooldown after a slide: dimmed, with the seconds left (e.g. 3.7s) and a fill that climbs back up; while you hold it, it shows the charge %.
+
 ## v1.82.387
 - Jam room HEROES button (in the button stack, next to Dance / Start game; hidden during games). It opens a screen with every hero, grouped Tanks / Support / Damage, each showing their level (LV n). Tap a hero to see their kit and full rewards track (XP bar, the 10 levels, what's unlocked) and choose their loadout: skin, weapon, skill 2, kit (variant) and trail. Locked options say "play this hero to unlock it". The hero you leave selected becomes your pick for the next Push it game, and each hero keeps its own loadout. Esc or DONE closes it.
 
