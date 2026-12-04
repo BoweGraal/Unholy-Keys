@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.405
+- Kart soccer air boost glitch fixed: boosting in the air drew a frame from the flip animation (no driver, and it jittered). Now it's your normal kart with you in it, plus the boost flame. The front flip still uses the flip frames.
+
 ## v1.82.404
 - Kart soccer hop: a quick tap of jump (X / Space / left click / JUMP) is now a low hop. Hold it for the full height. Letting go while you're still rising cuts the climb, so how long you hold sets how high you go (a tap peaks about half as high as a held jump). The second press is still the front flip.
 
