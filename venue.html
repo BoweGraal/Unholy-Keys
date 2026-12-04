@@ -39,20 +39,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.402"></script>
-<script src="tune.js?v=1.82.402"></script>
-<script src="gfx.js?v=1.82.402"></script>
-<script src="chip.js?v=1.82.402"></script>
-<script src="assets.js?v=1.82.402"></script>
-<script src="art.js?v=1.82.402"></script>
-<script src="hero.js?v=1.82.402"></script>
-<script src="slots-world.js?v=1.82.402"></script>
-<script src="chart2.js?v=1.82.402"></script>
-<script src="qr.js?v=1.82.402"></script>
-<script src="voice.js?v=1.82.402"></script>
-<script src="instruments.js?v=1.82.402"></script>
-<script src="kart.js?v=1.82.402"></script>
-<script src="explain.js?v=1.82.402"></script>
+<script src="px8.js?v=1.82.403"></script>
+<script src="tune.js?v=1.82.403"></script>
+<script src="gfx.js?v=1.82.403"></script>
+<script src="chip.js?v=1.82.403"></script>
+<script src="assets.js?v=1.82.403"></script>
+<script src="art.js?v=1.82.403"></script>
+<script src="hero.js?v=1.82.403"></script>
+<script src="slots-world.js?v=1.82.403"></script>
+<script src="chart2.js?v=1.82.403"></script>
+<script src="qr.js?v=1.82.403"></script>
+<script src="voice.js?v=1.82.403"></script>
+<script src="instruments.js?v=1.82.403"></script>
+<script src="kart.js?v=1.82.403"></script>
+<script src="explain.js?v=1.82.403"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -136,7 +136,7 @@ body.party-tvmode #partyBtn{top:calc(env(safe-area-inset-top) + 6px);right:6px;p
 #hostPick .hp-box>b{font:700 17px 'Silkscreen',ui-monospace,monospace;color:#F5C518}#hostPick .hp-box>small{font:12px/1.4 ui-monospace,monospace;color:#a99fd8;margin-bottom:4px}
 #hostPick button{text-align:left;background:#241c44;border:2px solid #5a4b98;color:#fff;padding:11px 12px;font:700 15px 'Silkscreen',ui-monospace,monospace;cursor:pointer}
 #hostPick button span{display:block;font:11px/1.4 ui-monospace,monospace;color:#c9c0ef;margin-top:4px;text-transform:none}
-#hostPick button:active{transform:translateY(1px)}#hostPick .hp-x{text-align:center;background:none;border-color:#3a2f62;color:#a99fd8;font-size:13px}
+#hostPick button:active{transform:translateY(1px)}#hostPick .hp-perf{background:#1a1430;border-style:dashed}#hostPick .hp-perf i{font-style:normal;color:#E8505B;display:inline!important;margin-left:4px}#hostPick .hp-perf.on i{color:#4CC38A}#hostPick .hp-x{text-align:center;background:none;border-color:#3a2f62;color:#a99fd8;font-size:13px}
 #partyPanel{display:none;position:fixed;right:8px;top:calc(env(safe-area-inset-top) + 60px);z-index:230;width:min(380px,94vw);max-height:80vh;overflow-y:auto;background:#16112a;border:3px solid #b8407a;color:#eee;font:13px system-ui;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.6)}#partyPanel.on{display:block}
 #partyPanel button{font:700 12px system-ui;padding:6px 9px;background:#2a2148;color:#fff;border:1px solid #6a5cc0;cursor:pointer}#partyPanel button[disabled]{opacity:.4}
 .pp-h{display:flex;align-items:center;gap:8px}.pp-h b{font:700 14px 'Silkscreen',ui-monospace,monospace;flex:1}.pp-code{font:900 20px 'Silkscreen',ui-monospace,monospace;color:#F5C518;letter-spacing:3px}
@@ -2213,13 +2213,18 @@ var MENU=(function(){
   /* Host: one button, then how. Phones (with or without a TV) drop you into the room as the host, playing too; a computer runs the full show page */
   document.getElementById("mmHostAny").onclick=function(){saveName();var nm=document.getElementById("inName").value.trim();if(!nm){var nI=document.getElementById("inName");nI.placeholder="Type your name first";try{nI.focus();}catch(e){}return;}
     var d=document.createElement("div");d.id="hostPick";
+    var perfOn=false;try{perfOn=localStorage.getItem("uk_host_perf")==="1";}catch(e){}
+    var perfLbl=function(){return '&#127908; Performer: <i>'+(perfOn?'ON':'OFF')+'</i><span>'+(perfOn?'a performer is on the stage running the show (the DJ, or you live from a computer)':'no performer: you\'re just a player with your friends, the music plays by itself')+'</span>';};
     d.innerHTML='<div class="hp-box"><b>&#127908; Host a room</b><small>Everyone joins with the room code on their phone. You play too.</small>'+
+      '<button data-h="perf" class="hp-perf'+(perfOn?' on':'')+'">'+perfLbl()+'</button>'+
       '<button data-h="phones">&#128241; Just phones<span>no TV · your phone plays the music (use a speaker) · videos show on everyone\'s phone</span></button>'+
       '<button data-h="tv">&#128250; Phones + a TV<span>the dance floor, playlist and videos on the TV · cast or mirror from your phone</span></button>'+
       '<button data-h="pc">&#128187; From a computer<span>run the full show from a laptop: perform live, playlists, the TV</span></button>'+
       '<button data-h="x" class="hp-x">Cancel</button></div>';
-    document.body.appendChild(d);d.addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b&&ev.target!==d)return;var h=b?b.getAttribute("data-h"):"x";d.remove();
-      if(h==="phones")PARTYHOST.start({tv:false});else if(h==="tv")PARTYHOST.start({tv:true});else if(h==="pc")location.href="index.html?host";});};
+    document.body.appendChild(d);d.addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b&&ev.target!==d)return;var h=b?b.getAttribute("data-h"):"x";
+      if(h==="perf"){perfOn=!perfOn;try{localStorage.setItem("uk_host_perf",perfOn?"1":"0");}catch(e){}b.innerHTML=perfLbl();b.classList.toggle("on",perfOn);return;}   /* the switch stays open: pick it, then how */
+      d.remove();
+      if(h==="phones")PARTYHOST.start({tv:false,perf:perfOn});else if(h==="tv")PARTYHOST.start({tv:true,perf:perfOn});else if(h==="pc")location.href="index.html?host"+(perfOn?"":"&noperf=1");});};
   cv.onclick=function(){view("char");};
   document.getElementById("mmPrac").onclick=function(){saveName();PRACTICE.enter();};
   /* Key Quest: the party board game, the other main game beside the music show */
@@ -2712,7 +2717,7 @@ function handleMsg(msg){
     return;
   }
   if(t==="room-state"){if(msg.av!==undefined)TVSYNC.av(msg.av);if(msg.tvp)TVSYNC.set(msg.tvp);if(msg.band)ART.BAND.set(msg.band.m,msg.band.p);if(msg.stage)setTimeout(function(){STAGEUP.onList(msg.stage);},0);SRV.reported(msg.host,msg.hostName);if(msg.round&&msg.round.tug)setTimeout(function(){MOSH.onTug({s:msg.round.tug});},0);if(msg.version){SERVER_VERSION=String(msg.version).slice(0,20);showVersion();}
-    myId=msg.yourId||msg.myId;if(RESTARTING){RESTARTING=0;netToast("Back in! (the server updated)","#4CC38A");}
+    myId=msg.yourId||msg.myId;NOPERF=!!msg.noPerf;if(RESTARTING){RESTARTING=0;netToast("Back in! (the server updated)","#4CC38A");}
     viewers={}; /* fresh list: after a reconnect the old one still held everyone, including a stale copy of you */
     if(Array.isArray(msg.viewers)){
       msg.viewers.forEach(function(v){
@@ -11847,7 +11852,9 @@ window.ukStage=function(){return{me:STAGEUP.me,list:STAGEUP.list,frame:(document
 var PERF={kind:"synth",id:null,off:0,n:0};
 function perfKind(){if(PERF.id!==activeInst){var ins=findInst(activeInst);PERF.id=activeInst;PERF.kind=ART.INST.kindOf(activeInst,ins&&ins.l);PERF.band=ART.INST.section(activeInst,ins&&ins.l);}return PERF.kind;}
 var PERF_S=3;
+var NOPERF=false;   /* the host turned the performer off: no one on the stage, no performer walking the floor */
 function drawPerformer(x,y){
+  if(NOPERF)return;
   if(typeof DRAGON!=="undefined"&&DRAGON.on){DRAGON.perfPos(x,y);if(DRAGON.hidePerf())return;}   /* dragon riders: gone demonic, down in the organ */
   var s=PERF_S,now=Date.now();
   if(isPerformerPlaying){var pulse=0.35+0.25*Math.sin(now*0.008);ctx.save();ctx.globalAlpha=pulse;var gl=ART.PX.rg(ctx,x,y-6*s,2,x,y-6*s,22*s);gl.addColorStop(0,hexA(performer.color,0.9));gl.addColorStop(1,hexA(performer.color,0));ctx.fillStyle=gl;ART.PX.disc(ctx,x,y-6*s,22*s);ctx.restore();}
@@ -11972,7 +11979,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.402",SERVER_VERSION="";
+var PAGE_VERSION="1.82.403",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -12057,7 +12064,7 @@ var PARTYHOST=(function(){
   function start(opt){pushMode=!!(opt&&opt.push);withTv=!(opt&&opt.tv===false);kqMode=!!(opt&&opt.kq);kqPub=!!(opt&&opt.pub);if(kqMode)withTv=false;var nm=$("inName").value.trim();if(!nm){MENU.view("menu");var nI=$("inName");nI.placeholder="Type your name first";try{nI.focus();}catch(e){}return;}
     if(on)return;on=true;
     var q=location.search.match(/[?&]ws=([^&]+)/);fr=document.createElement("iframe");fr.id="partyEngine";fr.setAttribute("allow","autoplay; fullscreen");fr.setAttribute("aria-hidden","true");
-    fr.src="index.html?host&party=1&pn="+encodeURIComponent(nm.slice(0,16))+(withTv?"":"&tv=0")+(kqMode?"&kq=1"+(kqPub?"&pub=1":""):"")+(q?"&ws="+q[1]:"");document.body.appendChild(fr);
+    fr.src="index.html?host&party=1&pn="+encodeURIComponent(nm.slice(0,16))+(withTv?"":"&tv=0")+(opt&&opt.perf===false?"&noperf=1":"")+(kqMode?"&kq=1"+(kqPub?"&pub=1":""):"")+(q?"&ws="+q[1]:"");document.body.appendChild(fr);
     wait=document.createElement("div");wait.id="partyWait";wait.innerHTML="<b>&#127881; Setting up your party…</b><small>Making your room</small>";document.body.appendChild(wait);
     var t0=Date.now(),iv=setInterval(function(){var e=eng(),c=e&&e.code&&e.code();
       if(c){clearInterval(iv);join(c);}
@@ -13201,7 +13208,7 @@ function renderLoop(){
   ids.sort(function(a,b){return yOf(a)-yOf(b);});                                 /* back to front, so nearer people overlap farther ones */
   if(myId&&viewers[myId]){ids=ids.filter(function(k){return k!==myId;});ids.push(myId);}     /* you're drawn last, on top */
   /* the performer hanging out on the floor, in among everyone (by depth) */
-  if(PH.on&&!(typeof PRACTICE!=="undefined"&&PRACTICE.on)){
+  if(PH.on&&!NOPERF&&!(typeof PRACTICE!=="undefined"&&PRACTICE.on)){
     PH.name=performer.name?"\u2605 "+performer.name:"";PH.look=performer.look||lookOf(null,PH.color,performer.name);
     var pk=0;while(pk<ids.length&&ids[pk]!==myId&&viewers[ids[pk]].y<=PH.y)pk++;ids.splice(pk,0,"__perf");
   }
@@ -13357,8 +13364,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.402"></script>
-<script src="keyquest.js?v=1.82.402"></script>
+<script src="lab.js?v=1.82.403"></script>
+<script src="keyquest.js?v=1.82.403"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>

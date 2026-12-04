@@ -660,7 +660,7 @@ var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.402";
+var VERSION = "1.82.403";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);
@@ -726,7 +726,8 @@ function onMessage(ws, raw, isBinary) {
     if (ws.role) return;                       // one role per connection
     var code = genCode();                      // never a client-chosen code: that let anyone take over a live room
     rooms[code] = { key: genId() + genId(), performer: ws, viewers: new Map(), state: {}, video: null, round: null, roundN: 0, totals: {}, performerName: str(msg.name, 24) || "Performer", performerLook: look(msg.look) };
-    if (msg.kq) rooms[code].kq = { pub: !!msg.pub, open: true };   /* a Key Quest room: 8 players at most; public ones show in "Find a game" */
+    if (msg.kq) rooms[code].kq = { pub: !!msg.pub, open: true };
+    if (msg.noPerf) rooms[code].noPerf = true;   /* "Performer off": the host just plays; no performer character on the stage or the floor */   /* a Key Quest room: 8 players at most; public ones show in "Find a game" */
     ws.room = code;
     ws.role = "performer";
     send(ws, { type: "room-created", room: code, key: rooms[code].key, version: VERSION, host: HOSTED, hostName: HOST_NAME });
@@ -790,7 +791,7 @@ function onMessage(ws, raw, isBinary) {
     /* a TV screen: sees the whole show, isn't a player (no character, not counted, sends nothing) */
     if (msg.screen) {
       ws.room = roomCode; ws.role = "screen"; ws.watch = !!msg.watch; (r.screens || (r.screens = new Set())).add(ws);   /* watch: the performer's own game view, not a TV */
-      send(ws, { type: "room-state", version: VERSION, host: HOSTED, hostName: HOST_NAME, yourId: "tv", screen: 1, viewers: viewerList(roomCode), performerState: r.state, video: liveVideo(r), stream: r.stream || null,
+      send(ws, { type: "room-state", version: VERSION, host: HOSTED, hostName: HOST_NAME, noPerf: r.noPerf ? 1 : 0, yourId: "tv", screen: 1, viewers: viewerList(roomCode), performerState: r.state, video: liveVideo(r), stream: r.stream || null,
         performer: { name: r.performerName || "Performer", look: r.performerLook || "" }, round: roundPublic(r), totals: totalsList(r), fx: r.fx || null, perfPos: r.perfPos || null,
         stage: { list: stageList(r), song: r.songOn ? 1 : 0 }, band: r.band && r.band.m && r.band.m.length ? r.band : null, av: r.av || 0 });
       if (r.performer) send(r.performer, { type: "tv-count", count: tvCount(r) });
@@ -823,7 +824,7 @@ function onMessage(ws, raw, isBinary) {
 
     // Send room state to new viewer
     send(ws, {
-      type: "room-state", version: VERSION, host: HOSTED, hostName: HOST_NAME,
+      type: "room-state", version: VERSION, host: HOSTED, hostName: HOST_NAME, noPerf: r.noPerf ? 1 : 0,
       yourId: id,
       viewers: viewerList(roomCode),
       performerState: r.state,
