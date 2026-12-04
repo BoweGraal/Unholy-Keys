@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.418
+- Turned (three-quarter) views: the far arm no longer vanishes behind wide bodies (Maw, Ironside); facing away while the hand reaches down across the body, that arm now draws over the body.
+- Push: Wall of death charges 10 tiles (was 6); the aim line and trail match.
+
 ## v1.82.417 (shared rules: needs the Render redeploy)
 - Kart soccer ball can't get stuck:
   - If it hasn't really moved for 3 s while wedged against the boards, sitting up on something, or jammed between karts, it pops out toward the middle of the pitch.
