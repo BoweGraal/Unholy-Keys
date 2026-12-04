@@ -39,20 +39,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.403"></script>
-<script src="tune.js?v=1.82.403"></script>
-<script src="gfx.js?v=1.82.403"></script>
-<script src="chip.js?v=1.82.403"></script>
-<script src="assets.js?v=1.82.403"></script>
-<script src="art.js?v=1.82.403"></script>
-<script src="hero.js?v=1.82.403"></script>
-<script src="slots-world.js?v=1.82.403"></script>
-<script src="chart2.js?v=1.82.403"></script>
-<script src="qr.js?v=1.82.403"></script>
-<script src="voice.js?v=1.82.403"></script>
-<script src="instruments.js?v=1.82.403"></script>
-<script src="kart.js?v=1.82.403"></script>
-<script src="explain.js?v=1.82.403"></script>
+<script src="px8.js?v=1.82.404"></script>
+<script src="tune.js?v=1.82.404"></script>
+<script src="gfx.js?v=1.82.404"></script>
+<script src="chip.js?v=1.82.404"></script>
+<script src="assets.js?v=1.82.404"></script>
+<script src="art.js?v=1.82.404"></script>
+<script src="hero.js?v=1.82.404"></script>
+<script src="slots-world.js?v=1.82.404"></script>
+<script src="chart2.js?v=1.82.404"></script>
+<script src="qr.js?v=1.82.404"></script>
+<script src="voice.js?v=1.82.404"></script>
+<script src="instruments.js?v=1.82.404"></script>
+<script src="kart.js?v=1.82.404"></script>
+<script src="explain.js?v=1.82.404"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8146,7 +8146,10 @@ var CTFG=(function(){
     h+='<div class="st-r"><button class="st-x">Reset all</button><button class="st-c">Close</button></div>';p2.innerHTML=h;
     Array.prototype.forEach.call(p2.querySelectorAll("input"),function(el){el.oninput=function(){var T2=tuneGet(),k=el.getAttribute("data-k"),q=TSL.filter(function(z){return z[0]===k;})[0];T2[k]=+el.value;if(Math.abs(T2[k]-q[5])<1e-6)delete T2[k];try{localStorage.setItem(TUNE_K,JSON.stringify(T2));}catch(e){}tuneApply();el.nextSibling.textContent=q[6]==="%"?Math.round(el.value*100)+"%":(Math.round(el.value*100)/100)+q[6];};});
     p2.querySelector(".st-x").onclick=function(){try{localStorage.removeItem(TUNE_K);}catch(e){}tuneApply();tuneUI();};p2.querySelector(".st-c").onclick=function(){b.classList.remove("open");tuneUI();};}
-  function socPress(d){if(!on||!soc||!st)return;var now=performance.now();if(!d){sHeld=false;return;}if(beat()<GO_BEAT||sHeld)return;sHeld=true;
+  /* the hop: a tap is a little hop; hold the button and you go the full height. Letting go while still rising off the ground
+     cuts the climb (like a platformer jump), so the height is how long you hold it */
+  var SHORT_HOP=0.45;
+  function socPress(d){if(!on||!soc||!st)return;var now=performance.now();if(!d){sHeld=false;if(!sFlipped&&sVz>C.SOC.KJUMP*SHORT_HOP&&now-sHop<450)sVz=C.SOC.KJUMP*SHORT_HOP;return;}if(beat()<GO_BEAT||sHeld)return;sHeld=true;
     if(sZ<=0.02){sZ=0.03;sVz=C.SOC.KJUMP;sFlipped=false;sHop=now;sendSoc("hop",0);}
     else if(!sFlipped){var inp=input(),mg=Math.hypot(inp.x,inp.y),fa=mg>0.3?Math.atan2(inp.y,inp.x):ka;sFlipped=true;sFlip=now;sFlipA=fa;sVz=Math.max(sVz,2.5);ka=ma=fa;kv=Math.max(kv,C.K_SPEED*1.25);sendSoc("flip",fa);}}
   function socBoost(d){if(!on||!soc)return;sBoostHeld=!!d;}
@@ -11979,7 +11982,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.403",SERVER_VERSION="";
+var PAGE_VERSION="1.82.404",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13364,8 +13367,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.403"></script>
-<script src="keyquest.js?v=1.82.403"></script>
+<script src="lab.js?v=1.82.404"></script>
+<script src="keyquest.js?v=1.82.404"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>
