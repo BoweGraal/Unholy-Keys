@@ -28,20 +28,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.349"></script>
-<script src="tune.js?v=1.82.349"></script>
-<script src="gfx.js?v=1.82.349"></script>
-<script src="chip.js?v=1.82.349"></script>
-<script src="assets.js?v=1.82.349"></script>
-<script src="art.js?v=1.82.349"></script>
-<script src="hero.js?v=1.82.349"></script>
-<script src="slots-world.js?v=1.82.349"></script>
-<script src="chart2.js?v=1.82.349"></script>
-<script src="qr.js?v=1.82.349"></script>
-<script src="voice.js?v=1.82.349"></script>
-<script src="instruments.js?v=1.82.349"></script>
-<script src="kart.js?v=1.82.349"></script>
-<script src="explain.js?v=1.82.349"></script>
+<script src="px8.js?v=1.82.350"></script>
+<script src="tune.js?v=1.82.350"></script>
+<script src="gfx.js?v=1.82.350"></script>
+<script src="chip.js?v=1.82.350"></script>
+<script src="assets.js?v=1.82.350"></script>
+<script src="art.js?v=1.82.350"></script>
+<script src="hero.js?v=1.82.350"></script>
+<script src="slots-world.js?v=1.82.350"></script>
+<script src="chart2.js?v=1.82.350"></script>
+<script src="qr.js?v=1.82.350"></script>
+<script src="voice.js?v=1.82.350"></script>
+<script src="instruments.js?v=1.82.350"></script>
+<script src="kart.js?v=1.82.350"></script>
+<script src="explain.js?v=1.82.350"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -321,11 +321,16 @@ body.gaming-push #moveCtl{display:flex;bottom:calc(var(--chatH) + 14px)}
 #puJump{right:36px;bottom:234px;width:64px;height:58px;opacity:.85!important}#puJump b{font-size:11px!important}#puJump.dn{background:#4a3d86!important}
 #puS1{right:126px!important}#puS1.hm{background:#7a1f2a!important}#puAtk.hm b{color:#4CC38A}#puAtk.hm em{filter:hue-rotate(-170deg)}#puS2{bottom:126px!important}#puSup{right:126px!important;bottom:84px!important}
 /* phone sideways: both sticks the same size, tucked into the bottom corners, the buttons in a tidy cluster round the fire stick */
-@media (pointer:coarse) and (orientation:landscape){body.gaming-push #pushBtns{transform:none!important}body.gaming-push #moveCtl{left:calc(30px + env(safe-area-inset-left,0px))!important;right:auto!important;bottom:calc(18px + env(safe-area-inset-bottom,0px))!important}body.gaming-push #actBtns{display:none!important}
-  body.gaming-push #moveCtl.dim{opacity:1!important}body.gaming-push #dpad{width:150px!important;height:150px!important}body.gaming-push #dpad .joy-knob{width:62px!important;height:62px!important;margin:-31px 0 0 -31px!important}
-  body.gaming-push #pushBtns{right:calc(30px + env(safe-area-inset-right,0px))!important;bottom:calc(18px + env(safe-area-inset-bottom,0px))!important;width:260px;height:250px}#pushBtns #puAtk{width:150px;height:150px}#puAtk em{width:60px;height:60px;margin:-30px 0 0 -30px}
-  #pushBtns #puS1{right:160px!important;bottom:0;width:68px;height:68px}#pushBtns #puS2{right:41px;bottom:160px!important;width:68px;height:68px}#pushBtns #puSup{right:160px!important;bottom:76px!important;width:68px;height:56px}
-  #pushBtns #puJump{right:160px;bottom:140px;width:68px;height:46px}#pushBtns.stk2 #puS2{width:86px!important;height:86px!important;right:32px}#pushHp{width:min(26vw,200px)!important}}
+@media (pointer:coarse) and (orientation:landscape){body.gaming-push{--stk:clamp(92px,27vh,118px);--sb:clamp(42px,12.5vh,54px);--gp:8px}
+  body.gaming-push #pushBtns{transform:none!important}body.gaming-push #moveCtl{left:calc(22px + env(safe-area-inset-left,0px))!important;right:auto!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important}body.gaming-push #actBtns{display:none!important}
+  body.gaming-push #moveCtl.dim{opacity:1!important}body.gaming-push #dpad{width:var(--stk)!important;height:var(--stk)!important}body.gaming-push #dpad .joy-knob{width:calc(var(--stk)*0.4)!important;height:calc(var(--stk)*0.4)!important;margin:calc(var(--stk)*-0.2) 0 0 calc(var(--stk)*-0.2)!important}
+  body.gaming-push #pushBtns{right:calc(22px + env(safe-area-inset-right,0px))!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;width:calc(var(--stk) + var(--sb) + var(--gp)*2);height:calc(var(--stk) + var(--sb)*1.6 + var(--gp)*2)}
+  #pushBtns #puAtk{width:var(--stk);height:var(--stk)}#puAtk em{width:calc(var(--stk)*0.4);height:calc(var(--stk)*0.4);margin:calc(var(--stk)*-0.2) 0 0 calc(var(--stk)*-0.2)}
+  #pushBtns #puS1{right:calc(var(--stk) + var(--gp))!important;bottom:0;width:var(--sb);height:var(--sb)}
+  #pushBtns #puSup{right:calc(var(--stk) + var(--gp))!important;bottom:calc(var(--sb) + var(--gp))!important;width:var(--sb);height:calc(var(--sb)*0.82)}
+  #pushBtns #puJump{right:calc(var(--stk) + var(--gp));bottom:calc(var(--sb)*1.82 + var(--gp)*2);width:var(--sb);height:calc(var(--sb)*0.7)}
+  #pushBtns #puS2{right:calc((var(--stk) - var(--sb))/2);bottom:calc(var(--stk) + var(--gp))!important;width:var(--sb);height:var(--sb)}#pushBtns.stk2 #puS2{width:calc(var(--sb)*1.2)!important;height:calc(var(--sb)*1.2)!important;right:calc((var(--stk) - var(--sb)*1.2)/2)}
+  #pushBtns button b{font-size:9px}#pushBtns button span{font-size:7px}#pushHp{width:min(26vw,200px)!important}}
 body.practice #pushHud{left:calc(50% + 46px);width:min(56vw,420px)}
 @media (orientation:portrait){#pushHp{top:62px!important;bottom:auto!important;left:auto!important;right:10px;transform:none!important;width:42vw!important}#pushHint{top:168px!important;font-size:10px!important}#pushBanner{top:205px!important}}
 #puS1{right:112px;bottom:0;width:76px;height:76px}#puS2{right:22px;bottom:112px;width:76px;height:76px}#puSup{right:112px;bottom:84px;width:76px;height:76px;background:#3a2a10!important}#puSup.ready{background:#F5C518!important;color:#2a1a00}#puSup.ready b{text-shadow:none}
@@ -11656,7 +11661,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.349",SERVER_VERSION="";
+var PAGE_VERSION="1.82.350",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13041,8 +13046,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.349"></script>
-<script src="keyquest.js?v=1.82.349"></script>
+<script src="lab.js?v=1.82.350"></script>
+<script src="keyquest.js?v=1.82.350"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>
