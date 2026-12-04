@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.370
+- Push leaderboard: much bigger and easier to read (larger text, wider, columns line up across both teams), and each player's hero portrait sits next to their name with the hero and class under it.
+
 ## v1.82.369
 - **New game: Kart soccer** (Team category, practice menu, performer game list and the crowd vote). The Kart flag karts on a big dance-floor pitch (panels light up in patterns on the beat), a goal at each end, and the ball is a disco ball. Red defends the left goal, blue the right; score shows at the top.
   - **Hop**: Space / left click / the HOP button. Touch the ball while hopping and it pops up.
