@@ -1688,6 +1688,37 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.387
+- Jam room HEROES button (in the button stack, next to Dance / Start game; hidden during games). It opens a screen with every hero, grouped Tanks / Support / Damage, each showing their level (LV n). Tap a hero to see their kit and full rewards track (XP bar, the 10 levels, what's unlocked) and choose their loadout: skin, weapon, skill 2, kit (variant) and trail. Locked options say "play this hero to unlock it". The hero you leave selected becomes your pick for the next Push it game, and each hero keeps its own loadout. Esc or DONE closes it.
+
+## v1.82.386
+- Pit boss Wall of death: the charge now leaves a burning trail on the ground along the whole path (glowing orange band, scorch marks, embers) for 3.5 s. Enemies standing in it take 11 every half second (jumping over it dodges). Maw and every teammate she charges past get a 90-point shield for 3.5 s ("SHIELDED"). The hit, FEEDBACK and half-healing on whoever she rams are unchanged.
+
+## v1.82.385
+- End-of-game XP tracker: under the "+XP · hero · Level" line there's now a bar for your current level. It fills from where you were to where you are (the part you already had is darker, this game's XP slides in bright green; after a level up it fills from empty). Above it: LEVEL n · XP into this level / XP the level needs · LEVEL n+1. Below it: how much XP is left, what the next level unlocks, and about how many more games like this one that is. At level 10 it shows TRACK COMPLETE.
+
+## v1.82.384
+- Conductor heal (and every held attack) dropping out: your game and the server both used the exact same cooldown, so whenever a press reached the server even a few ms early (normal network jitter) it was thrown away silently. In a test with ordinary jitter, 1 in 3 of the Conductor's heals went missing, and a lag spike could drop several in a row. Now an attack up to 70 ms early still counts: 200 of 200 heals land in the same test.
+- Holding R2 / right click (heal) during the countdown or while knocked out now starts healing the moment you can, instead of doing nothing (or switching to the normal baton) until you let go and press again.
+- Alternate skills (rewards tier 6) did nothing online: the server didn't accept that move at all. Fixed (worked in practice only before).
+
+## v1.82.383
+- Kart soccer: after a goal the whole field resets for the kick-off. The ball goes back to the middle, every kart (players and bots) snaps to its kick-off spot facing the other goal and waits there for the countdown, all four boost pick-ups come back, and your boost refills. Jumps, flips and slides in progress are cancelled. Bots used to drive slowly back to their spots instead.
+
+## v1.82.382
+- Kart soccer: the goal nets are drawn over karts and the ball, so anything in the goal pocket looks inside the net (seen through it) instead of sitting on top of it.
+- Controller fix (kart soccer and kart racing): with a controller, a resting left stick now means stop. Before, if the mouse had ever moved, the game fell back to "drive toward the mouse" whenever the stick was centred, so the kart kept going. Speed follows how far you push the stick, and small pushes still turn you left/right. The mouse only takes over again once you actually move it.
+
+## v1.82.381
+- Kart soccer boost pick-ups: one in each corner of the pitch (a gold pad with a bobbing lightning bolt). Drive over a lit one (on the ground or a low hop) to fill your boost to 100% ("BOOST FULL!"). It goes dark and a gold ring fills back up round it; it's back 10 s later. The referee (server) decides who got it, so everyone sees the same pads.
+
+## v1.82.380
+- Kart soccer LIFT + BOOST: jump, then hold Square / L1 / Q / right click. You climb at the same steady rate every time (it doesn't matter whether you were rising or falling when you pressed it) up to a ceiling a bit higher than before, hold there while the boost lasts, and speed up the way you point. Turning in the air is quicker, and while boosting you go straight where the nose points (no sliding sideways). Let go and you drop as normal. A front flip still cancels the lift.
+- TUNE menu: "Air boost lift" is now the climb speed, plus a new "Air turning" slider.
+
+## v1.82.379
+- Kart soccer flip kick: a front flip that touches the ball now sends it straight the way you flipped (your kart's own speed barely bends it) and pops it up a little. A flipping kart reaches a bit further and all the way down to the floor, so flipping from a jump still catches a ball on the ground. Online, your screen shows the kick straight away instead of waiting for the server.
+
 ## v1.82.378
 - Rewards tracks are a slower grind: about 33 games (5 min each) to finish one hero. Each tier costs roughly 0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 6 and 8 games. Total XP for tiers 1-10: 600 · 1,800 · 3,600 · 6,000 · 9,000 · 12,600 · 17,400 · 23,400 · 30,600 · 40,200. XP already earned is kept (so levels may drop to match the new costs).
 
