@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.357
+- Push now tracks kills, assists and deaths for everyone (bots too).
+  - Assist: you hurt the fallen enemy in the last 10 s, or you healed the killer in the last 10 s.
+  - Your K / A / D sits under the tug bar.
+  - PC: hold Tab for the live scoreboard.
+  - End of game: leaderboard pops up ~2 s after the win (winning team first, MVP = most points), stays up until DONE, even after the round closes.
+
 ## v1.82.356
 - Push fighter picker: the confirm button (READY / BACK TO THE FIGHT) is now top right, green, and stays pinned there while you scroll the list.
 
