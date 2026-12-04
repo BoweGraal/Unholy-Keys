@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.396
+- Story opening (story.html):
+  - The "Tutorial goes here" card now comes first, right after the Crescendo City title, before the two of you are standing at the arcade chatting.
+  - "Train out of the city, first thing in the morning." (was "Trail").
+  - The walk along the trail is replaced by a train ride: a morning countryside with the city skyline falling behind, telegraph poles and the railway. A blue passenger car pulled by a red steam engine (turning wheels, puffing smoke) rolls in with the two of you sitting inside, one in each window. It slows for the "How far is this place?" chat with a gentle rumble, then pulls off to the right. Then the storm flashback and the boat ride as before.
+  - New art slots for the art lab: bg_countryside, prop_train, prop_train_in.
+
 ## v1.82.395
 - The Drummer (Rimshot) now looks like Brian's own character: spiky teal hair, pink headband, lilac skull band tee with short sleeves, brown jeans, boots, light skin. Skins recolour from that look.
 - Characters standing side-on: the shoe sits one pixel lower, on the floor, so the toe isn't sticking out above it. The far foot stands right behind the near one, so you see one shoe instead of a heel poking out. Walking side-on still shows both legs. The height is the same as before.

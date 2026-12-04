@@ -30,6 +30,27 @@
     for(var y2=8;y2<20;y2++){var w2=Math.round((y2-8)*0.45);R(16-w2,3+y2,w2*2+1,1,"#2a1a12");}R(15,1,2,3,"#6a4628");R(2,23,28,1,"rgba(0,0,0,.3)");}});
   slot("prop_campfire",{w:16,h:16,frames:3,fps:8,group:N,note:"3 frames, loops",draw:function(g,f){var R=P(g);R(2,12,12,2,"#5a3a1e");R(3,11,10,1,"#7a4e2a");R(4,13,8,2,"#3a2412");[[3,14],[11,14],[7,15]].forEach(function(p){R(p[0],p[1],2,1,"#8a8698");});
     var fl=[[6,2,4],[5,4,6],[4,6,8],[4,8,8],[5,10,6]],sh=[0,1,-1][f];fl.forEach(function(r,i){R(r[0]+(i<2?sh:0),r[1]+1,r[2],2,i<2?"#ffd86a":"#ff8a3a");});R(6+sh,4,4,5,"#fff3b0");R(7,8,2,3,"#ffd86a");}});
+  /* the train out of the city: drawn in two layers so the two of you sit INSIDE it, heads in the windows.
+     prop_train_in goes behind the riders (the dark carriage inside), prop_train in front of them (the body with see-through windows).
+     Locomotive on the right, moving right. 200 x 48, wheels on the bottom row; 2 frames for the wheels and the smoke */
+  function trainShape(R,f,front){var bodyC="#2D4E9B",bodyD="#1f3a78",bodyL="#5a7ad8",trim="#F5C518";
+    if(!front){R(6,10,118,14,"#1a1424");for(var sx=10;sx<120;sx+=14){R(sx,17,10,7,"#5a2a3a");R(sx,16,10,1,"#7a3a4a");}return;}   /* inside: dark carriage, seat backs */
+    /* passenger car x 2..126: roof, body, window holes left empty */
+    R(4,4,120,4,"#3a3458");R(2,7,124,2,"#26222F");
+    for(var y=9;y<40;y++){if(y>=11&&y<23){R(2,y,4,1,bodyC);for(var wx=6;wx<124;wx+=20){R(wx+16,y,4,1,bodyC);}R(122,y,4,1,bodyC);}else R(2,y,124,1,y<24?bodyC:y<26?trim:y<38?bodyD:"#14102a");}
+    for(var w2=6;w2<124;w2+=20){R(w2,10,16,1,bodyL);R(w2-1,11,1,12,"#14102a");R(w2+16,11,1,12,"#14102a");R(w2,23,16,1,"#14102a");}   /* window frames */
+    R(2,9,1,30,OUT);R(125,9,1,30,OUT);
+    /* coupling */R(126,32,8,2,"#3a3458");
+    /* locomotive x 134..198: cab, long boiler, chimney, cowcatcher */
+    R(134,8,26,32,"#7a1f2a");R(134,8,26,2,"#a83a4a");R(138,12,14,10,"#1a1424");R(139,13,12,8,"rgba(255,226,140,.35)");R(132,6,30,3,"#26222F");
+    R(160,18,32,22,"#26222F");R(160,18,32,2,"#4a4458");for(var b=164;b<192;b+=7)R(b,18,2,22,"#3a3458");R(186,10,6,8,"#26222F");R(185,9,8,2,"#4a4458");R(178,14,5,4,trim);
+    R(192,26,4,4,"#ffe28a");R(196,27,2,2,"#fff6c8");for(var c=0;c<6;c++)R(192+c,36+Math.floor(c/2),2,4-Math.floor(c/2),"#8a8698");
+    R(134,24,58,2,trim);R(134,38,64,2,"#14102a");
+    /* smoke from the chimney */var sm=f?[[188,4,4],[194,1,5],[201,0,4]]:[[187,5,4],[192,2,5],[198,0,5]];sm.forEach(function(q){R(q[0],q[1],q[2],3,"rgba(220,220,235,.75)");});
+    /* wheels, turning */[14,34,94,114,142,158,174,190].forEach(function(x){R(x-4,39,9,8,"#14102a");R(x-3,40,7,6,"#4a4458");R(x-1,42,3,2,"#c9ced8");R(x+(f?2:-3),42,2,2,"#8a8698");});
+    R(146,43,44,2,"#8a8698");}
+  slot("prop_train_in",{w:200,h:48,group:N,note:"The train, inside layer: the dark carriage behind the riders' heads (pairs with prop_train)",draw:function(g){trainShape(P(g),0,false);}});
+  slot("prop_train",{w:200,h:48,frames:2,fps:6,group:N,note:"The train out of the city, side view, engine on the right; the windows are see-through so the riders show inside. 2 frames: wheels and smoke",draw:function(g,f){trainShape(P(g),f||0,true);}});
   slot("prop_boat",{w:40,h:20,group:N,note:"Grandpa's boat, side view, bow to the right",draw:function(g){var R=P(g);for(var x=2;x<38;x++){var d=x<32?0:Math.round((x-32)*0.9);R(x,9+d,1,7-d,"#a8784a");R(x,9+d,1,1,"#e8d2a0");R(x,15,1,1,"#5a3a1e");}
     R(2,9,1,7,OUT);R(4,11,30,1,"#7a4e2a");R(14,4,2,6,"#5a3a1e");R(16,5,6,1,"#8a8698");R(30,7,4,2,"#2a2440");R(31,6,2,1,"#c9ced8");R(0,16,40,2,"rgba(42,106,154,.55)");}});
 
@@ -72,6 +93,14 @@
     for(var i=0;i<6;i++)R(0,i*8,160,8,sky[i]);R(110,30,18,18,"#ffd86a");R(112,28,14,22,"#ffd86a");R(108,32,22,14,"#ffd86a");
     for(var x=0;x<160;x++){var h=Math.round(18+Math.sin(x*0.06)*7+Math.sin(x*0.17)*3);R(x,52-h,1,h,"#3a2a5a");var h2=Math.round(9+Math.sin(x*0.09+2)*4);R(x,52-h2,1,h2,"#2a1e40");}
     R(0,52,160,38,"#2a3a6a");for(var y=52;y<90;y+=3)for(var k=0;k<6;k++){var xx=Math.floor(hash(k,y,9)*150);R(xx,y,6+k,1,y<70?"#e8785a":"#4a5a8a");}R(112,54,14,1,"#ffd86a");R(114,58,10,1,"#ffd86a");R(116,62,6,1,"#ffd86a");}});
+  slot("bg_countryside",{w:160,h:90,group:C,note:"Opening train ride: morning, the city skyline falling behind on the left, fields and hills, the railway along the bottom",draw:function(g){var R=P(g),sky=["#3a5a9a","#5a7ab8","#7a9ac8","#a8b8d8","#d8c8c8","#f0d0a8"];
+    for(var i=0;i<6;i++)R(0,i*7,160,i===5?17:7,sky[i]);R(130,22,10,10,"#fff0b8");R(129,23,12,8,"#fff0b8");
+    for(var b=0;b<9;b++){var bx=2+b*7,bh=10+Math.floor(hash(b,1,3)*16);R(bx,46-bh,6,bh,"#5a5a7a");for(var wy=46-bh+2;wy<44;wy+=3)if(hash(b,wy,5)>0.4)R(bx+1+Math.floor(hash(wy,b,2)*3),wy,1,1,"#c8c8e0");}   /* the city behind */
+    for(var x=0;x<160;x++){var h=Math.round(10+Math.sin(x*0.05+1)*5+Math.sin(x*0.13)*2);R(x,52-h,1,h,x<64?"#5a7a6a":"#4a7a5a");}
+    R(0,50,160,22,"#5a9a4a");for(var f=0;f<40;f++){var fx=Math.floor(hash(f,2,7)*156),fy=52+Math.floor(hash(f,3,7)*18);R(fx,fy,3,1,"#6aaa5a");}
+    for(var t=0;t<8;t++){var tx=70+t*12+Math.floor(hash(t,4,1)*6);R(tx+2,44,2,6,"#5a3a1e");R(tx,38,6,7,"#2f6a3a");R(tx+1,37,4,1,"#3f7a4a");}
+    for(var p=4;p<160;p+=22){R(p,52,1,14,"#5a3a1e");R(p-2,53,5,1,"#5a3a1e");}R(0,54,160,1,"rgba(40,30,20,.5)");   /* telegraph poles and wire */
+    R(0,72,160,18,"#6a5a48");for(var s2=0;s2<160;s2+=5)R(s2,76,3,3,"#4a3a2a");R(0,75,160,1,"#c9ced8");R(0,79,160,1,"#c9ced8");R(0,82,160,8,"#5a4a38");}});
   slot("bg_arcade",{w:160,h:90,group:C,note:"Opening scene: the arcade/event center, the music show cabinet",draw:function(g){var R=P(g);R(0,0,160,90,"#120e1e");R(0,62,160,28,"#1e1830");for(var x=0;x<160;x+=10)for(var y=64;y<90;y+=10)R(x+((y/10)%2)*5,y,5,5,"#2a2244");
     var cols=["#3DF2FF","#FF3DA8","#B6FF3D","#FFE83D"];for(var i=0;i<4;i++){var x0=12+i*38;R(x0,22,26,42,"#2a2440");R(x0+3,26,20,14,cols[i]);R(x0+4,27,18,12,"#0b0814");for(var k=0;k<5;k++)R(x0+5+k*3,34-((k*3+i)%5),2,4,cols[i]);R(x0,20,26,3,cols[i]);R(x0+5,46,16,3,"#3a3458");R(x0+7,45,3,2,"#E8505B");R(x0+15,45,3,2,"#4CC38A");}
     R(40,4,80,10,"#2a2440");R(42,6,76,6,"#FF3DA8");R(44,7,72,4,"#ff8ad0");}});
