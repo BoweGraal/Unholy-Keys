@@ -1688,6 +1688,16 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.450
+- Visual sweep fixes:
+  - Fairy: the harp is held lower and out to her side, off her face.
+  - Bard (Lyric): the lute shows from behind (on top, over his shoulder) instead of vanishing under the cape; the hat has a band and a plume swept back (it read as a horn).
+  - Keytar: played across the body; it tilts with the aim but never points straight up or down (shots still go where you aim).
+  - Bassist: from behind, the bass rests up over his shoulder instead of pointing at his feet.
+  - Bass drummer: from behind, the drum's two ends and mallets show either side of him.
+  - Pyro tech: the chest flames no longer show on the back of his coat.
+  - Bouncer: bare fists (the brass-knuckle sprite read as a ring on his chest).
+
 ## v1.82.449
 - Ultimate button: when it's ready it's bright yellow with black text again (the new gold box colour was covering it). While charging, the fill is a soft gold.
 

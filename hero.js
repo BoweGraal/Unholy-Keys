@@ -71,7 +71,7 @@ var UKHERO=(function(){
     horns:function(R,G,c){R(G.hx0-2,G.headTop-1,2,2,c.gear);R(G.hx0-3,G.headTop-3,2,2,c.gear);R(G.hx1,G.headTop-1,2,2,c.gear);R(G.hx1+1,G.headTop-3,2,2,c.gear);},
     bandana:function(R,G,c){R(G.hx0,G.headTop+1,G.B.hw,2,c.gear);R(G.hx1,G.headTop+2,2,1,c.gear);R(G.hx1+1,G.headTop+3,1,2,c.gear);},
     goggles:function(R,G,c){R(G.hx0,G.headTop+1,G.B.hw,1,OUT);R(G.cx-4,G.headTop,3,3,c.gear);R(G.cx+1,G.headTop,3,3,c.gear);R(G.cx-3,G.headTop+1,1,1,"#ffffff");R(G.cx+2,G.headTop+1,1,1,"#ffffff");},
-    feather:function(R,G,c){R(G.hx0-1,G.headTop-2,G.B.hw+3,3,c.gear);R(G.hx1,G.headTop-6,2,5,c.acc);R(G.hx1+1,G.headTop-7,1,2,c.acc);},
+    feather:function(R,G,c){R(G.hx0-1,G.headTop-2,G.B.hw+3,3,c.gear);R(G.hx0-1,G.headTop-1,G.B.hw+3,1,sh(c.gear,1.4));var F=c.acc;R(G.hx1-1,G.headTop-3,2,1,F);R(G.hx1,G.headTop-4,2,1,F);R(G.hx1+1,G.headTop-5,2,1,F);R(G.hx1+2,G.headTop-6,2,1,F);R(G.hx1+3,G.headTop-7,1,1,F);R(G.hx1+1,G.headTop-4,1,1,sh(F,0.75));R(G.hx1+2,G.headTop-5,1,1,sh(F,0.75));},   /* a hat band and a plume swept back and out (it read as a horn sticking straight up) */
     beret:function(R,G,c){R(G.hx0-1,G.headTop-2,G.B.hw+3,3,c.gear);R(G.hx0+G.B.hw-1,G.headTop-3,2,1,c.gear);},
     tiara:function(R,G,c){R(G.hx0+1,G.headTop,G.B.hw-2,1,"#C9CED8");R(G.cx-1,G.headTop-2,2,2,c.acc);},
     headlamp:function(R,G,c){R(G.hx0-1,G.headTop+1,G.B.hw+2,1,c.gear||"#26222F");R(G.cx-1,G.headTop-1,3,2,"#C9CED8");R(G.cx,G.headTop-1,1,1,"#FFF6B0");},   /* a band with a lamp */
@@ -159,7 +159,7 @@ var UKHERO=(function(){
     else{c.top="#dfe6f5";c.bot="#9aa3c0";if(c.coat)c.coat="#dfe6f5";c.acc="#b8f0ff";c.gear="#dfe6f5";c.hair="#f0f0ff";c.shoe="#9aa3c0";}
     var d={};for(var j in b)d[j]=b[j];d.c=c;SKC[key]=d;return d;}
   /* ---------- in-game views: the body without arms (the game draws the arms so they aim) ---------- */
-  var OY=36,VC={},FRONTONLY={skull:1,tie:1,chain:1,glow:1,apron:1,scarf:1};
+  var OY=36,VC={},FRONTONLY={skull:1,tie:1,chain:1,glow:1,apron:1,scarf:1,flames:1};   /* flames: the Pyro tech's are on his chest only */
   function colsOf(d,team){var c={};for(var k in d.c)c[k]=d.c[k];c.team=team||"#E8505B";if(!c.acc)c.acc=c.team;if(!c.gear)c.gear="#3a3458";return c;}
   function backView(g,G,d,c,o){var R=P(g);base(g,G,c,o);
     (d.extra||[]).forEach(function(k){if(!FRONTONLY[k]&&EXTRA[k])EXTRA[k](R,G,c);});
