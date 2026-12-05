@@ -74,6 +74,11 @@ var UKHERO=(function(){
     feather:function(R,G,c){R(G.hx0-1,G.headTop-2,G.B.hw+3,3,c.gear);R(G.hx1,G.headTop-6,2,5,c.acc);R(G.hx1+1,G.headTop-7,1,2,c.acc);},
     beret:function(R,G,c){R(G.hx0-1,G.headTop-2,G.B.hw+3,3,c.gear);R(G.hx0+G.B.hw-1,G.headTop-3,2,1,c.gear);},
     tiara:function(R,G,c){R(G.hx0+1,G.headTop,G.B.hw-2,1,"#C9CED8");R(G.cx-1,G.headTop-2,2,2,c.acc);},
+    headlamp:function(R,G,c){R(G.hx0-1,G.headTop+1,G.B.hw+2,1,c.gear||"#26222F");R(G.cx-1,G.headTop-1,3,2,"#C9CED8");R(G.cx,G.headTop-1,1,1,"#FFF6B0");},   /* a band with a lamp */
+    earpiece:function(R,G,c){R(G.hx1,G.eyeY,1,2,"#26222F");R(G.hx1+1,G.eyeY+2,1,3,"#26222F");},
+    floppy:function(R,G,c){R(G.hx0-3,G.headTop,G.B.hw+6,1,c.gear);R(G.hx0,G.headTop-3,G.B.hw,3,c.gear);R(G.hx0+1,G.headTop-4,G.B.hw-3,1,c.gear);R(G.hx1+1,G.headTop-6,1,5,c.acc);R(G.hx1+2,G.headTop-7,1,3,c.acc);},   /* a floppy bard's hat with a feather */
+    welding:function(R,G,c){R(G.hx0-1,G.headTop-2,G.B.hw+2,3,c.gear);R(G.hx0,G.eyeY-1,G.B.hw,3,"#2a2a34");R(G.hx0+1,G.eyeY,G.B.hw-2,1,"#FF8A1F");},
+    flower:function(R,G,c){R(G.hx0-1,G.headTop-1,2,2,"#F28AC0");R(G.hx0,G.headTop-2,1,1,"#F5D03C");R(G.hx1-1,G.headTop-1,2,2,"#9BE15D");},
     visor:function(R,G,c){R(G.hx0-1,G.eyeY-1,G.B.hw+2,3,c.gear);R(G.hx0,G.eyeY,G.B.hw,1,c.acc);}};
   var FACE={
     beard:function(R,G,c){R(G.hx0,G.eyeY+3,G.B.hw,G.headBot-G.eyeY-1,c.hair);R(G.hx0+1,G.headBot,G.B.hw-2,2,c.hair);R(G.cx-1,G.eyeY+3,2,1,sh(c.skin,0.6));},
@@ -102,6 +107,14 @@ var UKHERO=(function(){
     overalls:function(R,G,c){var y0=G.torsoTop+4;for(var y=y0;y<G.legTop;y++){var w=rowW(G,y)-2;R(G.cx-Math.floor(w/2),y,w,1,c.bot);}R(G.cx-Math.floor(rowW(G,G.torsoTop)/2)+2,G.torsoTop,2,4,c.bot);R(G.cx+Math.floor(rowW(G,G.torsoTop)/2)-3,G.torsoTop,2,4,c.bot);},
     collar:function(R,G,c){R(G.cx-4,G.torsoTop-1,3,3,c.gear);R(G.cx+2,G.torsoTop-1,3,3,c.gear);},
     tails:function(R,G,c){var n=Math.round(G.B.ll*0.6),sw=G.sway||0;[G.cx-4,G.cx+2].forEach(function(x){R(x,G.legTop,3,n-2,c.top);R(x+sw,G.legTop+n-2,3,2,c.top);});},
+    wings:function(R,G,c){var t=G.torsoTop,w=rowW(G,t),x0=G.cx-Math.floor(w/2),x1=x0+w,f=G.flap||0,W1=c.wing||"#bff4ff",W2=sh(c.wing||"#bff4ff",0.8);   /* fairy wings behind her: two pairs, the top pair bigger */
+      for(var i=0;i<8;i++){var r=7-Math.abs(i-3);R(x0-2-r+f,t-6+i,r,1,W1);R(x1+2+f*-1,t-6+i,r,1,W1);}for(var j=0;j<6;j++){var r2=4-Math.abs(j-2);R(x0-1-r2,t+3+j,r2,1,W2);R(x1+1,t+3+j,r2,1,W2);}
+      R(x0-6+f,t-3,2,1,"#ffffff");R(x1+5-f,t-3,2,1,"#ffffff");},
+    flames:function(R,G,c){var y0=G.legTop-5;for(var x=-6;x<7;x++){var w=rowW(G,y0+4),h=2+((x*7+20)%4);if(Math.abs(x)>w/2-1)continue;R(G.cx+x,G.legTop-h,1,h,(x+20)%3?"#FF8A1F":"#F5D03C");}},   /* flames up from the hem */
+    lanyard:function(R,G,c){R(G.cx-3,G.torsoTop,1,4,c.acc);R(G.cx+3,G.torsoTop,1,4,c.acc);R(G.cx-2,G.torsoTop+4,5,1,c.acc);R(G.cx-1,G.torsoTop+5,3,3,"#EDEDF5");R(G.cx,G.torsoTop+6,1,1,OUT);},   /* a pass on a lanyard */
+    pouch:function(R,G,c){var w=rowW(G,G.legTop-2);R(G.cx-Math.floor(w/2),G.legTop-2,w,2,"#5A3A22");R(G.cx+2,G.legTop-1,3,3,"#7a4e2a");R(G.cx-1,G.legTop-2,2,2,"#C9A040");},   /* a leather belt with a pouch */
+    cable:function(R,G,c){var w=rowW(G,G.torsoTop),x0=G.cx-Math.floor(w/2);for(var i=0;i<w+2;i++){var y=G.torsoTop+Math.round(i*(G.legTop-G.torsoTop-2)/(w+2));R(x0-1+i,y,1,1,"#26222F");}R(x0+w-2,G.legTop-3,3,3,"#26222F");R(x0+w-1,G.legTop-2,1,1,"#F5C518");},   /* a coil of cable slung across him */
+    star:function(R,G,c){var y=G.torsoTop+3;R(G.cx-1,y,2,4,"#F5D03C");R(G.cx-2,y+1,4,2,"#F5D03C");},
     glow:function(R,G,c){R(G.cx-1,G.torsoTop+4,2,2,c.team);R(G.cx-2,G.torsoTop+5,4,1,c.team);}};
   /* outline every shape */
   function outline(cv){var g=cv.getContext("2d"),W=cv.width,H=cv.height,d=g.getImageData(0,0,W,H),s=d.data,o=g.createImageData(W,H),q=o.data,O=hex(OUT);
@@ -119,7 +132,7 @@ var UKHERO=(function(){
   function D(name,body,hair,head,face,extra,c,o,under){return{name:name,body:body,hair:hair,head:head,face:face||[],extra:extra||[],c:c,o:o||{},under:under||[]};}
   var CAST={
     bass: D("Ironside","broad","bald",null,["beard","shades"],["pads","spikes","belt","sash"],{skin:S3,hair:"#3a2a1e",top:"#26222F",bot:"#4a4458",shoe:"#1a1a24",gear:"#3a3448"},{sleeve:"none",boots:"big"}),
-    bard: D("Willow","slim","long","tiara",[],["sash"],{skin:S1,hair:"#E0B850",top:"#2F8F6A",bot:"#2F8F6A",shoe:"#5A3A22",acc:"#F5C518"},{bot:"robe",sleeve:"long"},["cape"]),
+    bard: D("Willow","small","long","tiara",[],["sash"],{skin:S1,hair:"#E0B850",top:"#2F8F6A",bot:"#2F8F6A",shoe:"#5A3A22",acc:"#F5C518",wing:"#cff6ff"},{bot:"robe",sleeve:"long"},["wings","cape"]),   /* the Fairy (Brian's pick: Willow classic with clear wings) */
     shred:D("Static","small","wild","phones",["glasses"],["stripe"],{skin:S2,hair:"#5A3A22",top:"#4a4458",bot:"#2D4E9B",shoe:"#EDEDF5",gear:"#26222F"},{sleeve:"long"}),
     drum: D("Rimshot","std","spikes","bandana",[],["skull"],{skin:S1,hair:"#5FC2B2",top:"#A98BF2",bot:"#7A4E24",shoe:"#4A2E18",gear:"#C8508E"},{sleeve:"short",boots:"big"}),   /* Brian's own character: spiky teal hair, pink headband, lilac skull tee, brown jeans, boots */
     blade:D("Kage","slim","ponytail",null,["mask"],["sash"],{skin:S2,hair:"#1E1A24",top:"#26222F",bot:"#26222F",shoe:"#1a1a24",gear:"#26222F",glove:"#EDEDF5"},{sleeve:"none"}),
@@ -184,7 +197,9 @@ var UKHERO=(function(){
     G.sway=lL>lR?-1:lR>lL?1:0;G.bnc=Math.max(lL,lR)>=2?1:0;G.trail=dir===1?(Math.abs(qa(legL)-qa(legR))>0.25||Math.max(lL,lR)>=2?1:0):0;
     if(dir===2)G.sway=-G.sway;
     function frontV(gg,GG){var R=P(gg);(d.under||[]).forEach(function(k){EXTRA[k]&&EXTRA[k](R,GG,c);});base(gg,GG,c,o);d.extra.forEach(function(k){EXTRA[k]&&EXTRA[k](R,GG,c);});(HAIR[d.hair]||HAIR.bald)(R,GG,c);d.face.forEach(function(k){FACE[k]&&FACE[k](R,GG,c);});if(d.head&&HEAD[d.head])HEAD[d.head](R,GG,c);}
-    if(dir===1)sideView(g,G,d,c,o);else if(dir===2)backView(g,G,d,c,o);
+    var wing=(d.under||[]).concat(d.extra||[]).indexOf("wings")>=0,Rw=P(g);   /* fairy wings: behind her side on, over her back from behind */
+    if(dir===1){if(wing){var tw0=G.torsoTop,W1=c.wing||"#bff4ff",W2=sh(c.wing||"#bff4ff",0.8);for(var wi=0;wi<8;wi++){var wr=7-Math.abs(wi-3);Rw(G.cx-3-wr,tw0-6+wi,wr+2,1,W1);}for(var wj=0;wj<6;wj++){var wr2=4-Math.abs(wj-2);Rw(G.cx-2-wr2,tw0+3+wj,wr2+1,1,W2);}Rw(G.cx-8,tw0-3,2,1,"#ffffff");}sideView(g,G,d,c,o);}
+    else if(dir===2){backView(g,G,d,c,o);if(wing)EXTRA.wings(Rw,G,c);}
     else if(dir===3||dir===4){   /* three-quarter views (turned to the right; the left ones are mirrored): the body from the front (or back), turned:
          the far side narrows a pixel and falls into shadow; the head from the side view (the face and nose looking the way they turn), or from behind shifted round */
       var mk=function(){var x=document.createElement("canvas");x.width=44;x.height=52;return x;},cA=mk(),cB=mk(),GA=geo(d.body),GB=geo(d.body);GA.sway=GB.sway=G.sway;GA.bnc=GB.bnc=G.bnc;GA.trail=GB.trail=0;
@@ -192,7 +207,7 @@ var UKHERO=(function(){
       var a=cA.getContext("2d").getImageData(0,0,44,52),b=cB.getContext("2d").getImageData(0,0,44,52),out=g.createImageData(44,52),neck=G.headBot+1,cx=G.cx,tw=rowW(G,G.torsoTop),dk=cx+Math.floor(tw/2)-2;
       for(var y=0;y<52;y++)for(var x=0;x<44;x++){var si,src;if(y<neck){src=b;var sx=x-(dir===3?1:1);if(sx<0)continue;si=(y*44+sx)*4;}else{src=a;var sx2=x>cx+1?x+1:x;if(sx2>43)continue;si=(y*44+sx2)*4;}
         var di=(y*44+x)*4,al=src.data[si+3];if(!al)continue;var f=(y>=neck&&x>=dk)||(dir===4&&y<neck&&x>=cx+2)?0.78:1;out.data[di]=src.data[si]*f;out.data[di+1]=src.data[si+1]*f;out.data[di+2]=src.data[si+2]*f;out.data[di+3]=al;}
-      g.putImageData(out,0,0);
+      g.putImageData(out,0,0);if(dir===4&&wing)EXTRA.wings(Rw,G,c);
       if(dir===4){var R4=P(g),hs4=G.B.hw;R4(cx+Math.floor(hs4/2),G.headTop+Math.round(G.B.hh*0.45),1,Math.max(2,Math.round(G.B.hh*0.35)),c.skin);}}   /* turned away: a sliver of cheek and ear shows */
     else frontV(g,G);
     outline(cv);var B=G.B,swd=rowW(G,G.torsoTop);
