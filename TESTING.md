@@ -1688,6 +1688,16 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.430
+- Button hints follow the device you're using right now: keyboard/mouse, touch, or a controller (Xbox, PlayStation or Switch names, detected from the pad). Pick up a controller and on-screen hints rewrite as you watch ("Space" -> A / ✕, "(Esc)" -> B, Shift -> LT, WASD/arrows -> left stick, "Q spin" -> X, PlayStation names -> your pad's); touch the keyboard and they switch back. Push hints and tips follow too.
+- Controller strip at the bottom: in menus "A Select · B Back · Menu Skip/start"; on the dance floor "L Walk · A Dance · X B Y Moves · D-pad Buttons"; in a game, a legend of that game's buttons (every game, in your pad's names).
+- Controller support everywhere in the game (not the PC studio page):
+  - Dance floor / jam room: left stick walks (it used to move a menu highlight), A dances, X/B/Y moves, D-pad picks an on-screen button and A presses it.
+  - Target dance: any face button hits the next target; hold to ride a swoop. Note highway (7 keys): LT LB D-pad left, D-pad down/A, X/D-pad right, RB/Y, RT/B, key caps show the buttons. 4 keys: D-pad or X A Y B.
+  - Walk race: the left stick is your cursor, trace each dance with it.
+  - Push hero picker, Sweep word quiz, scoreboard and Play of the game work like menus (D-pad + A); B never quits a game from them; B skips Play of the game.
+- Tested every practice game with a simulated controller (stick, A/B/X/Y, triggers): no errors.
+
 ## v1.82.429
 - Drummer: now a mid-range melee hero. Mallets swing (2.6 tiles, wide arc, hands take turns, 25 dmg / 0.4 s; Big mallets variant 34 dmg / 0.58 s, 3.0 reach) instead of thrown boomerang sticks. Drum solo still throws sticks. Bots fight close. The sticks are drawn as real bass mallets (light wooden handle, big round felt head).
 - End screen: VICTORY / DEFEAT strip with every player posed (winners cheering and bouncing with arms up, losers slumped and dimmed with a sweat drop), a gold star over the MVP. Awards row: Most damage, Most healing, Most KOs, On the amp, Most assists (new per-player stats tracked by the rules).
