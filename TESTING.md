@@ -1688,6 +1688,25 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.458
+Tap the attack stick to swing where you face
+- A tap anywhere in the inner part of the attack stick (up to 70% of its radius, no drag) swings the way you're facing. Before, a slightly off-centre tap aimed in that random direction.
+- Dragging more than 12 px, or pressing out at the edge, aims as before. The same applies to queued skills on release and to the Bard's twin sticks.
+- Checked on a phone (landscape): centre, 8 px off and half-radius taps all swung the way the player faced; an edge tap aimed.
+- Page-only change.
+
+## v1.82.457
+Bard combo fix, no attack aim cone
+- Bard green swing always heals: the nearest teammate in a wider cone (3.0 tiles, was 2.2 with a narrow arc). With nobody there, it heals the Bard at full strength (it used to heal only 35% for himself, which looked like a miss).
+- Three reds is now SHRED, an AOE damage song: 32 to every enemy within 3.2 tiles (the same ring as Chord). It replaces the one-arc Cleave.
+- Three greens = Chord (AOE heal) and a mix = Power chord (half damage, half heal) are unchanged.
+- Each swing's colour is stored by its combo position, so a dropped swing can't shift the finisher. A missing swing counts as the finisher's colour.
+- The swing cooldown on the server has 25% slack, so swings that arrive bunched over the network aren't dropped (the client swings every 320 ms; the server limit was 300 ms).
+- Removed the faint swing-area cone shown while aiming a plain attack (mouse and attack stick). Skill previews still show. Flag: SHOW_REACH in venue.html.
+- Headless check: RRR = SHRED hits enemies on both sides; GGG = Chord; RGR = Power; RRR at 100 ms and 200 ms gaps is still SHRED. A green swing alone heals the Bard 22; with a teammate in the cone, the teammate gets 22. Balance (120 random Hard games): Bard 50%.
+- Test: Push the beat as the Bard. Swing red x3 into a group, green x3 near teammates, green with nobody near (you heal). Aim attacks: no cone.
+- Shared art.js changed: Render redeploy.
+
 ## v1.82.456
 Worm facing, unused controls hidden
 - Worm: the forward surge now goes the way the worm faces (it used to surge right even when facing left, so it looked like it was going backwards). It also keeps facing the side you last wriggled to when you let go.
