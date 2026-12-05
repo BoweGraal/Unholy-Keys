@@ -57,20 +57,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.443"></script>
-<script src="tune.js?v=1.82.443"></script>
-<script src="gfx.js?v=1.82.443"></script>
-<script src="chip.js?v=1.82.443"></script>
-<script src="assets.js?v=1.82.443"></script>
-<script src="art.js?v=1.82.443"></script>
-<script src="hero.js?v=1.82.443"></script>
-<script src="slots-world.js?v=1.82.443"></script>
-<script src="chart2.js?v=1.82.443"></script>
-<script src="qr.js?v=1.82.443"></script>
-<script src="voice.js?v=1.82.443"></script>
-<script src="instruments.js?v=1.82.443"></script>
-<script src="kart.js?v=1.82.443"></script>
-<script src="explain.js?v=1.82.443"></script>
+<script src="px8.js?v=1.82.444"></script>
+<script src="tune.js?v=1.82.444"></script>
+<script src="gfx.js?v=1.82.444"></script>
+<script src="chip.js?v=1.82.444"></script>
+<script src="assets.js?v=1.82.444"></script>
+<script src="art.js?v=1.82.444"></script>
+<script src="hero.js?v=1.82.444"></script>
+<script src="slots-world.js?v=1.82.444"></script>
+<script src="chart2.js?v=1.82.444"></script>
+<script src="qr.js?v=1.82.444"></script>
+<script src="voice.js?v=1.82.444"></script>
+<script src="instruments.js?v=1.82.444"></script>
+<script src="kart.js?v=1.82.444"></script>
+<script src="explain.js?v=1.82.444"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -364,6 +364,8 @@ body.gaming-push #moveCtl{display:flex;bottom:calc(var(--chatH) + 14px)}
 #pushBtns #puSup{box-shadow:inset 0 0 0 3px #000,inset -4px -4px 0 #4a3608,inset 4px 4px 0 #F5C518!important;background:#4a3a12!important}
 /* the Bard on a touch screen: two smaller sticks side by side, AXE (red) and LUTE (green); a queued skill swaps back to the one big stick in that skill's colour */
 #puLute{display:none}
+/* a skill queued: only the stick and that skill's own button stay (tap it again to cancel); the rest hide until it's fired */
+body.puarm #pushBtns button:not(#puAtk):not(.armed),body.puarm #puJump{visibility:hidden!important;pointer-events:none!important}
 body.lutebtn:not(.lutearm) #pushBtns #puLute,body.lutebtn:not(.lutearm) #pushBtns #puAtk{display:block;width:86px!important;height:86px!important;bottom:0!important;opacity:1!important;background:var(--uiStick,#5a3a22) center/100% 100% no-repeat!important;image-rendering:pixelated;box-shadow:none!important;overflow:visible}
 body.lutebtn:not(.lutearm) #pushBtns #puLute{position:absolute;right:0}body.lutebtn:not(.lutearm) #pushBtns #puAtk{right:92px!important}
 #puLute em{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;background:var(--uiKnob,#e85aa8) center/100% 100% no-repeat;image-rendering:pixelated;pointer-events:none;transition:transform .1s ease-out}body.lutebtn:not(.lutearm) #puAtk em{width:34px;height:34px;margin:-17px 0 0 -17px}
@@ -8697,7 +8699,7 @@ var PUSHG=(function(){
   function relabel(){var pb=$("pushBtns");if(pb)pb.classList.remove("stk2");var L=LABELS[st&&LABELS[st.cls[myId]]?st.cls[myId]:"bass"];if(altSk()){var AS0=P.ALTS[st.cls[myId]];L=[L[0],L[1],[AS0.n.split(" ")[0].replace(/!$/,"").toUpperCase().slice(0,7),AS0.n+": "+AS0.d],L[3]];}   /* the alternate skill takes spell 2's button */
     var pdOn=padShown();if(FINEP||pdOn){var mh=document.getElementById("moveHint"),alt0={tech:"raise the DRUM",bard:"HEAL notes",cond:"HEAL beam",shred:"the BEAM",lute:"LUTE swing (heals)"}[st&&st.cls[myId]],mt=pdOn?"\uD83C\uDFAE R stick: aim · R1: "+L[0][0]+(alt0?" · R2: "+alt0:"")+" · L1 / \u25A1: "+L[1][0]+" · L2 / \u25CB: "+L[2][0]+" · \u25B3: "+L[3][0]+" (ultimate) · \u2715: jump":"Move: WASD · aim with the mouse · hold left click: "+L[0][0]+" · Q: "+L[1][0]+" · E: "+L[2][0]+" · R: "+L[3][0]+" (ultimate)"+(alt0?" · right click: "+alt0:"")+" · Space: jump · aimed spells: press the key, then click (hold for the beam)";if(mh&&GAME.mode==="push"&&mh.textContent!==mt)mh.textContent=mt;}if(isBard()&&healMode)L=[["HEAL","Healing notes: push the stick toward a teammate"],["ATTACK","Back to attacking"],L[2],L[3]];["puAtk","puS1","puS2","puSup"].forEach(function(id,i){var b=$(id);if(!b||(i===0&&armed))return;var bb=b.querySelector("b");if(bb&&bb.textContent!==L[i][0])bb.textContent=L[i][0];b.setAttribute("aria-label",L[i][1]);});
     var ab=$("puAtk"),k=armed&&ARM[armed];if(ab){ab.classList.toggle("armed",!!k);var abb=ab.querySelector("b"),abs=ab.querySelector("span");if(k&&abb)abb.textContent=k.n+" READY";if(abs){var st3=k?k.h:"aim";if(abs.textContent!==st3)abs.textContent=st3;}ab.style.setProperty("--armc",k?k.c:"transparent");}
-    ["puS1","puS2"].forEach(function(id){var b=$(id);if(b)b.classList.toggle("armed",!!k&&((id==="puS1")===(armed==="cab"||armed==="xsp1")));});}
+    ["puS1","puS2"].forEach(function(id){var b=$(id);if(b)b.classList.toggle("armed",!!k&&k.cd!=="sup"&&((id==="puS1")===(k.cd==="sp1")));});var sb0=$("puSup");if(sb0)sb0.classList.toggle("armed",!!k&&k.cd==="sup");document.body.classList.toggle("puarm",!!k);}   /* a skill queued on the stick: everything else steps aside */
   function pluck(alt){if(dead)return;var now=performance.now();if(now<swEnd)return;swEnd=now+P.W(st,myId,"NOTE").cd;var a=aimAng();face=a;(anim[myId]=anim[myId]||{}).pl=now;act("atk",{a:a,crit:onBeat(),heal:(alt!==undefined?alt:healMode)?1:0});}
   /* PC alt fire on the right mouse button, where a class has a natural one: Bard heal notes, Conductor heal beam, Shredder feedback beam.
      Left click is then the plain attack (Bard red notes, Conductor zap). Everyone else: right click does nothing (R is the ultimate). */
@@ -12169,7 +12171,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.443",SERVER_VERSION="";
+var PAGE_VERSION="1.82.444",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13634,8 +13636,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.443"></script>
-<script src="keyquest.js?v=1.82.443"></script>
+<script src="lab.js?v=1.82.444"></script>
+<script src="keyquest.js?v=1.82.444"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and

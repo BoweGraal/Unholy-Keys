@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.444
+- Phones, every hero: while a skill is queued on the stick, the other buttons hide (other skills, ultimate, jump, the Bard's second stick). Only the stick (in the skill's colour) and that skill's own button stay; tap the button again to cancel. They come back once it's fired.
+
 ## v1.82.443
 - Move & resize buttons: sideways and upright layouts are now saved separately for every game (moving a button sideways no longer moves it upright). Your current layouts were set up sideways, so they're kept as your sideways layouts; upright starts from the defaults. The editor says which one you're editing.
 - Push hint "Push the amp into Blue's end · undefined" fixed: the new heroes have their tips (Bouncer, Bard, Pyro tech, Lighting tech).
