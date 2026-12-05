@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.439
+- Bard's axe-lute redrawn from Brian's reference: bent-back pegbox with brass pegs, long fretted neck (team-coloured grip wrap), pear-shaped lute bowl with a rosette hole, and a crescent axe blade hugging the lower edge of the bowl.
+
 ## v1.82.438
 - Pyro tech: the attack is a Roman candle now: fireworks balls (12 each, range 7.5, colours take turns), hold to keep firing. The Sparkler moved to the alt weapon. Sims on Hard bots: Pyro wins 58% (watch it); HP 320 to 300. Lighting tech bolt 24 to 26.
 - Stick colours, every hero (phones): the stick knob is red for attack, green for heal mode. Each skill box has its own hue: spell 1 blue, spell 2 purple, ultimate gold. Queue a skill and the knob turns that skill's colour (the aim preview too). Cooldown shading on the boxes is dark now so the hue shows.
