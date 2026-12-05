@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.446
+- Practice, game after game: when a round finishes, the next game song is lined up automatically (a different one each time). Only when you're on the game's own songs: your own file, Backing Track or a YouTube pick stays put. You can still pick a different song before starting.
+- Music quieter in sound-effect games: Push the beat and kart soccer play the song at about half volume (practice and live shows), ready for the new SFX. Every other game is unchanged. (YouTube songs aren't turned down yet.)
+
 ## v1.82.445
 - Conductor baton: healing comes first. A hurt teammate where you aim always gets the heal, even with an enemy right there; a teammate at full health doesn't count, so the baton zaps the enemy instead. If nobody's hurt along your aim and there's no enemy there either, it heals any hurt teammate in reach within a wide cone. The target marker shows the same pick.
 

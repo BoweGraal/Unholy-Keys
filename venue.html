@@ -57,20 +57,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.445"></script>
-<script src="tune.js?v=1.82.445"></script>
-<script src="gfx.js?v=1.82.445"></script>
-<script src="chip.js?v=1.82.445"></script>
-<script src="assets.js?v=1.82.445"></script>
-<script src="art.js?v=1.82.445"></script>
-<script src="hero.js?v=1.82.445"></script>
-<script src="slots-world.js?v=1.82.445"></script>
-<script src="chart2.js?v=1.82.445"></script>
-<script src="qr.js?v=1.82.445"></script>
-<script src="voice.js?v=1.82.445"></script>
-<script src="instruments.js?v=1.82.445"></script>
-<script src="kart.js?v=1.82.445"></script>
-<script src="explain.js?v=1.82.445"></script>
+<script src="px8.js?v=1.82.446"></script>
+<script src="tune.js?v=1.82.446"></script>
+<script src="gfx.js?v=1.82.446"></script>
+<script src="chip.js?v=1.82.446"></script>
+<script src="assets.js?v=1.82.446"></script>
+<script src="art.js?v=1.82.446"></script>
+<script src="hero.js?v=1.82.446"></script>
+<script src="slots-world.js?v=1.82.446"></script>
+<script src="chart2.js?v=1.82.446"></script>
+<script src="qr.js?v=1.82.446"></script>
+<script src="voice.js?v=1.82.446"></script>
+<script src="instruments.js?v=1.82.446"></script>
+<script src="kart.js?v=1.82.446"></script>
+<script src="explain.js?v=1.82.446"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -11149,6 +11149,8 @@ var PRACTICE=(function(){
     else if(!autoDip&&!file&&!ytSel&&REPO.length){var di=Math.floor(Math.random()*REPO.length);autoDip=true;sel.value=String(di);pick=di;pickTrack(REPO[di]);}
     return pick;
   }
+  /* playing game after game: the next one gets a different game song (only when the current one is one of the game's own songs, not your own file or a YouTube pick) */
+  function rotateSong(){if(KQP||REPO.length<2)return;var sel=$("prList"),cur=sel.value===""?-1:+sel.value;if(file&&cur<0)return;if(cur>=REPO.length||ytSel)return;var ni=cur;while(ni===cur)ni=Math.floor(Math.random()*REPO.length);sel.value=String(ni);pickTrack(REPO[ni]);}
   /* a song from the list: a Backing Track is already a file; a site song is downloaded when picked */
   var pickSeq=0,songUrl=null;
   function pickTrack(t){
@@ -11392,7 +11394,7 @@ var PRACTICE=(function(){
     (function(){var sel=$("prLevel"),i=sel.selectedIndex;if(i<0){var q=+sel.value||1;i=q<0.9?0:q<1.1?1:q<1.35?2:3;sel.selectedIndex=i;}window.ukForceDiff=i;try{localStorage.setItem("uk_lv",String(i+1));}catch(e){}if(window.ukLvRefresh)window.ukLvRefresh();})();   /* the menu picks the real difficulty: Easy, Normal, Hard, Expert */
     mode=$("prMode").value;var ice=mode==="ice";if(ice)mode="skate";var ksoc=mode==="ksoc",kflag=mode==="kflag"||ksoc;if(kflag)mode="ctf";battle=$("prKind").value==="battle"&&mode!=="mosh"&&mode!=="skate"&&mode!=="keepy"&&mode!=="kart"&&mode!=="walk"&&mode!=="pipe"&&mode!=="ski"&&mode!=="ctf"&&mode!=="fish"&&mode!=="pond"&&mode!=="dungeon"&&mode!=="sweep"&&mode!=="boats"&&mode!=="swim"&&mode!=="push";plan=null;var secs=KQP?8:$("prMode").value==="push"?20:Math.max(18,+$("prSecs").value||18),level=+$("prLevel").value;
     var nbt=+$("prBots").value||0;if((mode==="ctf"||mode==="push")&&(nbt+1)%2)nbt++;   /* capture the flag needs even teams: one more practice dancer if you'd be odd */
-    stopSong();makeBots(nbt);try{MENUMUSIC.kill();}catch(e){}
+    stopSong();makeBots(nbt);try{MENUMUSIC.kill();}catch(e){}duck=mode==="push"||ksoc;   /* games where the sound effects matter (Push the beat, kart soccer): the song plays quieter */
     document.body.classList.add("pr-busy");
     n++;
     var go=function(c){
@@ -11419,11 +11421,12 @@ var PRACTICE=(function(){
       note("Couldn’t open that file ("+(e&&e.message||"unknown format")+"). Try an MP3 or WAV.");
     });
   }
+  var duck=false,DUCK=0.45;   /* the song's level in sound-effect games (0.9 elsewhere) */
   function playSong(my){
     try{MENUMUSIC.kill();}catch(e){}
     if(ytSel){YTS.play(my,function(lagMs){afterStart(my,lagMs);});return;}
     var c=Tone.getContext().rawContext;
-    if(!gain){gain=c.createGain();gain.gain.value=0.9;gain.connect(c.destination);BEAT.tap(gain);}
+    if(!gain){gain=c.createGain();gain.connect(c.destination);BEAT.tap(gain);}gain.gain.value=duck?DUCK:0.9;
     src=c.createBufferSource();src.buffer=buf;
     var at=c.currentTime+0.1;
     if(KQP&&KQP.b){   /* Key Quest: just this game's part of the song, eased in if it starts mid-song, faded over the last two beats if it stops early */
@@ -11523,8 +11526,8 @@ var PRACTICE=(function(){
     ranking.forEach(function(r){if(r.place===1)r.pts+=FIRST_BONUS;var t=totals[r.name]||(totals[r.name]={name:r.name,pts:0,wins:0});t.pts+=r.pts;if(r.place===1)t.wins++;});
     var tl=Object.keys(totals).map(function(k){return totals[k];}).sort(function(a,b){return b.pts-a.pts||b.wins-a.wins;});
     ROUND.onMsg({type:"round",phase:"result",n:n,battle:true,ranking:ranking.slice(0,10),totals:tl.slice(0,10)});kqBack(ranking);
-    document.body.classList.remove("pr-busy");
-    note("Round "+n+" done. Change anything and start another, or pick a new song. Points keep adding up until you close this page.");
+    document.body.classList.remove("pr-busy");rotateSong();
+    note("Round "+n+" done. The next song is lined up (pick another if you like). Points keep adding up until you close this page.");
   }
   function stopSong(){document.body.classList.remove("pr-count");if(src){try{src.onended=null;src.stop();}catch(e){}src=null;}YTS.stop();clearInterval(scoreT);clearTimeout(startT);clearTimeout(voteT);clearTimeout(spotT);bTimers.forEach(clearTimeout);bTimers=[];}
   /* ---------- Key Quest (keyquest.js) runs its minigames through practice: a game, a song, maybe half of it ---------- */
@@ -11600,8 +11603,8 @@ var PRACTICE=(function(){
     });
     var tl=Object.keys(totals).map(function(k){return totals[k];}).sort(function(a,b){return b.pts-a.pts||b.wins-a.wins;});
     ROUND.onMsg({type:"round",phase:"result",n:n,ranking:ranking.slice(0,10),totals:tl.slice(0,10)});kqBack(ranking);
-    document.body.classList.remove("pr-busy");
-    note("Round "+n+" done. Change anything and start another, or pick a new song. Points keep adding up until you close this page.");
+    document.body.classList.remove("pr-busy");rotateSong();
+    note("Round "+n+" done. The next song is lined up (pick another if you like). Points keep adding up until you close this page.");
   }
   /* closing the practice screen: stop the song and any round */
   function stopAll(){KQP=null;job++;stopSong();if(GAME.mode)GAME.stop();ROUND.reset();document.body.classList.remove("pr-busy");bots.forEach(function(b){if(viewers[b.id])viewers[b.id].dance=0;});}
@@ -11775,7 +11778,7 @@ var SP=(function(){
       st.audioDecoded++;
       var c=ctx();if(c.state!=="running"){st.lastError="audio is not unlocked ("+c.state+")";try{c.resume();}catch(x){}ad.close();return;}
       if(!gain){gain=c.createGain();gain.connect(c.destination);BEAT.tap(gain);}
-      var hush=!!HOSTPLAY;try{hush=hush||Tone.getDestination().mute;}catch(e){}gain.gain.value=hush?0:1;   /* this goes straight to the speakers, round Tone's mute: the performer playing the game on their own page already hears the music, so it'd play twice */   /* tempo detector listens to the live sound */
+      var hush=!!HOSTPLAY;try{hush=hush||Tone.getDestination().mute;}catch(e){}var dk=typeof GAME!=="undefined"&&(GAME.mode==="push"||(GAME.mode==="ctf"&&document.body.classList.contains("ctf-soc")));gain.gain.value=hush?0:dk?0.5:1;   /* Push the beat and kart soccer: the song quieter so the sound effects come through */   /* this goes straight to the speakers, round Tone's mute: the performer playing the game on their own page already hears the music, so it'd play twice */   /* tempo detector listens to the live sound */
       var ch=ad.numberOfChannels,buf=c.createBuffer(ch,ad.numberOfFrames,ad.sampleRate);
       for(var i=0;i<ch;i++)ad.copyTo(buf.getChannelData(i),{planeIndex:i,format:"f32-planar"});
       var now=c.currentTime;
@@ -12171,7 +12174,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.445",SERVER_VERSION="";
+var PAGE_VERSION="1.82.446",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13636,8 +13639,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.445"></script>
-<script src="keyquest.js?v=1.82.445"></script>
+<script src="lab.js?v=1.82.446"></script>
+<script src="keyquest.js?v=1.82.446"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and
