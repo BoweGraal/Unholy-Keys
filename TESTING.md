@@ -1688,6 +1688,19 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.465
+Main menu: one Jam session button, START GAME in the room
+- Main menu: Join game, Host and Push It are now one button, "Jam session". It opens a box with a room-code field (Join) and the ways to start a room (Just phones / Phones + a TV / From a computer, plus the Performer switch). Practice stays offline.
+- In a room you host, the corner button is START GAME. It asks what to play:
+  - Minigame Music Show: the playlist show, with crowd-voted minigames.
+  - Push the Beat: the best-of-3 match panel.
+  - Soccer Kart: one kart soccer match per song. Pick 1/3/5 songs and bots. Uses the new ukParty.play(mode,n) in index.html: a show with no game vote, the same game on every song.
+  - Key Quest: it runs in its own room, so after a confirm it closes this one and starts a Key Quest room (friends rejoin with the new code).
+- "← Games" goes back to the picker (not while a game is running).
+- Tested against a local server on an iPhone viewport: menu, Jam session box, start a phones room, START GAME picker, Soccer Kart panel, back, Push the Beat panel.
+- Test: main menu > Jam session > Just phones. START GAME > each option. A friend joins with the code from Jam session.
+- index.html (party engine) changed; the server is unchanged.
+
 ## v1.82.464
 Bass drummer carry, results screen fit
 - Bass drummer: one carry in all 8 directions. A round drum (head to the camera) slung at waist height beside him, about the size of the reference screenshot: radius 0.6 tile, 1.15 tiles out to the side, a sling from the shoulder. It sits in front on side views, at his right hip from the front and back (drawn under him from behind). With the shield up, the shield drum shows as before.
