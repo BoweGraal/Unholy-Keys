@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.429
+- Drummer: now a mid-range melee hero. Mallets swing (2.6 tiles, wide arc, hands take turns, 25 dmg / 0.4 s; Big mallets variant 34 dmg / 0.58 s, 3.0 reach) instead of thrown boomerang sticks. Drum solo still throws sticks. Bots fight close. The sticks are drawn as real bass mallets (light wooden handle, big round felt head).
+- End screen: VICTORY / DEFEAT strip with every player posed (winners cheering and bouncing with arms up, losers slumped and dimmed with a sweat drop), a gold star over the MVP. Awards row: Most damage, Most healing, Most KOs, On the amp, Most assists (new per-player stats tracked by the rules).
+- TUNE button sits below the mini leaderboard instead of on top of it.
+
 ## v1.82.428
 - Push: Play of the game. The client keeps a rolling 12 s replay buffer (20 snapshots/s) and each player's best stretch (KOs, especially multi-KOs; saves, pulls, heals, blocks and hits count a little). At the end, the MVP's clip plays full screen through the normal renderer with the camera on them ("PLAY OF THE GAME", name + hero, SKIP), then the scoreboard.
 - Scoreboard: a MATCH MVP card with their hero, KOs, assists and points, and a PLAY OF THE GAME button to watch it again.
