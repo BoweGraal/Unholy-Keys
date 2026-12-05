@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.436
+- Phones: the network readout (ping / updates / fps / low detail, bottom left) no longer gets stuck on. A quick three-finger touch used to switch it on and it stayed on for good across visits. Now it takes holding three fingers for 1.5 s, only lasts for that visit, and phones that had it stuck on are cleared on load. PC: F3 or ` still toggles it and remembers.
+
 ## v1.82.435
 - The game is now called Push the beat (menus, picker, practice, titles). In-game hints that say "push the amp into the other end" still say amp, because the cart is an amp.
 - Bug fix: the 3rd hit of the Bassist and Blade dancer combos (and the new Bouncer and Bard) threw an error and never went out (missing combo breather since v1.82.410). Check the 3rd swing lands.

@@ -57,20 +57,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.435"></script>
-<script src="tune.js?v=1.82.435"></script>
-<script src="gfx.js?v=1.82.435"></script>
-<script src="chip.js?v=1.82.435"></script>
-<script src="assets.js?v=1.82.435"></script>
-<script src="art.js?v=1.82.435"></script>
-<script src="hero.js?v=1.82.435"></script>
-<script src="slots-world.js?v=1.82.435"></script>
-<script src="chart2.js?v=1.82.435"></script>
-<script src="qr.js?v=1.82.435"></script>
-<script src="voice.js?v=1.82.435"></script>
-<script src="instruments.js?v=1.82.435"></script>
-<script src="kart.js?v=1.82.435"></script>
-<script src="explain.js?v=1.82.435"></script>
+<script src="px8.js?v=1.82.436"></script>
+<script src="tune.js?v=1.82.436"></script>
+<script src="gfx.js?v=1.82.436"></script>
+<script src="chip.js?v=1.82.436"></script>
+<script src="assets.js?v=1.82.436"></script>
+<script src="art.js?v=1.82.436"></script>
+<script src="hero.js?v=1.82.436"></script>
+<script src="slots-world.js?v=1.82.436"></script>
+<script src="chart2.js?v=1.82.436"></script>
+<script src="qr.js?v=1.82.436"></script>
+<script src="voice.js?v=1.82.436"></script>
+<script src="instruments.js?v=1.82.436"></script>
+<script src="kart.js?v=1.82.436"></script>
+<script src="explain.js?v=1.82.436"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -2693,7 +2693,7 @@ var RESTARTING=0;   /* the server told us it's updating: rejoin quietly until th
    Ping (round trip to the server), how old the latest game update is, frames a second, compression, low detail.
    Open it with F3 or ` on a keyboard, three fingers on the screen, or ?net in the address. It also measures your ping
    for the server's fair-hit check, so pings go out whether or not it's showing (one tiny message every 2 s). */
-var NETM=(function(){var rtt=0,lastGame=0,age=[],fr=0,fps=60,lowT=0,on=false,el=null,autoLow=false,userSet=false;try{userSet=localStorage.getItem("uk_low")!==null;on=/[?&]net\b/.test(location.search)||localStorage.getItem("uk_net")==="1";}catch(e){}
+var NETM=(function(){var rtt=0,lastGame=0,age=[],fr=0,fps=60,lowT=0,on=false,el=null,autoLow=false,userSet=false;try{userSet=localStorage.getItem("uk_low")!==null;on=/[?&]net\b/.test(location.search)||(localStorage.getItem("uk_net")==="1"&&!("ontouchstart" in window&&!/[?&]net\b/.test(location.search)&&navigator.maxTouchPoints>0&&!matchMedia("(pointer:fine)").matches));if(on===false&&localStorage.getItem("uk_net")==="1"&&navigator.maxTouchPoints>0&&!matchMedia("(pointer:fine)").matches)localStorage.removeItem("uk_net");   /* phones that got it stuck on: cleared */}catch(e){}
   function ping(){try{if(typeof ws!=="undefined"&&ws&&ws.readyState===1)ws.send(JSON.stringify({type:"ping",t:Math.round(performance.now()),rtt:rtt||undefined}));}catch(e){}}
   setInterval(ping,2000);
   function pong(m){var r=performance.now()-(+m.t||0);if(r>=0&&r<5000)rtt=rtt?Math.round(rtt*0.6+r*0.4):Math.round(r);}
@@ -2707,9 +2707,11 @@ var NETM=(function(){var rtt=0,lastGame=0,age=[],fr=0,fps=60,lowT=0,on=false,el=
     var gap=age.length?Math.round(age.reduce(function(a,b){return a+b;},0)/age.length):0,mx=age.length?Math.round(Math.max.apply(null,age)):0,since=lastGame?Math.round(performance.now()-lastGame):0,cmp=typeof ws!=="undefined"&&ws&&/deflate/.test(ws.extensions||"");
     var col=function(v,a,b){return v<=a?"#4CC38A":v<=b?"#F5C518":"#E8505B";};
     el.innerHTML='<span style="color:'+col(rtt,80,160)+'">ping '+(rtt||"–")+' ms</span>\n<span style="color:'+col(mx,120,300)+'">updates every '+gap+' ms (worst '+mx+')</span>'+(inGame()&&since>800?' <span style="color:#E8505B">late '+since+' ms</span>':'')+'\n<span style="color:'+col(60-fps,10,25)+'">'+fps+' fps</span>  '+(cmp?'compressed':'uncompressed')+'\n<u style="cursor:pointer">low detail: '+(UKLOW?(autoLow?"on (auto)":"on"):"off")+'</u>';}
-  function toggle(){on=!on;try{localStorage.setItem("uk_net",on?"1":"0");}catch(e){}if(!on&&el){el.remove();el=null;}else tick();}
-  window.addEventListener("keydown",function(e){if(e.key==="F3"||e.key==="`"){e.preventDefault();toggle();}});
-  window.addEventListener("touchstart",function(e){if(e.touches&&e.touches.length===3)toggle();},{passive:true});
+  function toggle(keep){on=!on;try{if(keep)localStorage.setItem("uk_net",on?"1":"0");else localStorage.removeItem("uk_net");}catch(e){}if(!on&&el){el.remove();el=null;}else tick();}
+  window.addEventListener("keydown",function(e){if(e.key==="F3"||e.key==="`"){e.preventDefault();toggle(true);}});
+  /* phones: hold three fingers on the screen for 1.5 s (a quick three-finger touch in a game or an iOS gesture kept switching it on, and it stayed on for good). Opened this way it's only for this visit */
+  var t3=null;window.addEventListener("touchstart",function(e){if(e.touches&&e.touches.length===3){clearTimeout(t3);t3=setTimeout(function(){t3=null;toggle(false);},1500);}else if(t3&&e.touches.length>3){clearTimeout(t3);t3=null;}},{passive:true});
+  ["touchend","touchcancel"].forEach(function(k){window.addEventListener(k,function(e){if(t3&&(!e.touches||e.touches.length<3)){clearTimeout(t3);t3=null;}},{passive:true});});
   return{pong:pong,seen:seen,rtt:function(){return rtt;},toggle:toggle};})();
 function netToast(t,c){var d=document.getElementById("netToast");if(!d){d=document.createElement("div");d.id="netToast";d.style.cssText="position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99999;padding:8px 14px;background:#120d1e;border:2px solid #F5C518;color:#fff;font:12px 'Press Start 2P',monospace;pointer-events:none;transition:opacity .4s";document.body.appendChild(d);}d.textContent=t;d.style.borderColor=c||"#F5C518";d.style.opacity="1";clearTimeout(d._t);d._t=setTimeout(function(){d.style.opacity="0";},5000);}
 function handleMsg(msg){
@@ -12125,7 +12127,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.435",SERVER_VERSION="";
+var PAGE_VERSION="1.82.436",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13590,8 +13592,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.435"></script>
-<script src="keyquest.js?v=1.82.435"></script>
+<script src="lab.js?v=1.82.436"></script>
+<script src="keyquest.js?v=1.82.436"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and
