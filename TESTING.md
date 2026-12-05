@@ -1688,6 +1688,14 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.442
+- Bass drummer's drum redone like a marching bass drum (Brian's ref), heads facing out to his left and right:
+  - Side on: the drum sits in front of his chest and you see the round drum head straight on (team-colour hoop, claws, band mark), on a carrier hook over his shoulder; his near hand works a mallet on the head.
+  - Facing you: the drum runs across his belly (shell side on, a head edge-on at each end), straps over both shoulders, a mallet held up by each head. Arms hang down by the ends (no more crossed arms).
+  - Facing away: the drum's on his far side, only its ends and the mallet heads show past him.
+  - He always holds both mallets. The attack is a mallet strike on the drum head (pull back, snap in, sound rings), not the drum thrust.
+- Button labels: "tap" now only on buttons that go off at once; skills that queue onto the stick say "aim" (e.g. Lullaby: aim, Taunt: tap). The attack stick says "aim".
+
 ## v1.82.441
 - Bouncer: Pick up and throw. Tap the skill: a blue ring shows he's ready (3 s). Walk into an enemy and he picks them up over his head (they're stunned and go where he goes; he walks a bit slower). The throw is then queued on the stick: aim and let go (PC: aim with the mouse and click, or press Q again). Into a wall = stun; into another enemy = both hurt. Held 2.5 s without throwing = thrown the way he's aiming. Bots do it too (they throw you at the nearest wall).
 - Bard bots heal properly: they now heal a hurt teammate next to them even when no enemy is near (they only swung when an enemy was close), and walk over to the most hurt teammate within 9 tiles.
