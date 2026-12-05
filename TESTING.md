@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.424
+- Kart soccer aerials: a touch in the air sends the ball where you hit it on a flat line (low catch = up a little, top of the ball = down) instead of straight up; an aerial flip drives it flatter. Goal is taller (2.6, was 2.2) but you can still chip over. Sims: aerial-touch goals 0% -> ~20%, aerial-flip goals 18% -> ~50%, balls over the bar cut by ~2/3.
+- Kart soccer boards: bounce 0.7 (was 0.88), so fewer random board goals (~20% fewer in sims). Tune panel default updated.
+- Push role lock: 1 tank, 2 healers on teams of 4+, the rest DPS (5v5 = 1-2-2, 4v4 = 1-1-2). Full roles show FULL in the picker ("HEALERS FULL" / "DPS FULL" banners); a bot in a full role moves to the role with the most room so you can still take it. Bots fill to the lock.
+
 ## v1.82.423
 - Push: Blade dancer walk speed 5.2 (was 5.6). Chase sims: at 35% HP with a 3-tile start he now gets away ~60% of the time (was ~65%); long-range heroes still catch him.
 
