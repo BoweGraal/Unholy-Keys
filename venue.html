@@ -57,20 +57,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.467"></script>
-<script src="tune.js?v=1.82.467"></script>
-<script src="gfx.js?v=1.82.467"></script>
-<script src="chip.js?v=1.82.467"></script>
-<script src="assets.js?v=1.82.467"></script>
-<script src="art.js?v=1.82.467"></script>
-<script src="hero.js?v=1.82.467"></script>
-<script src="slots-world.js?v=1.82.467"></script>
-<script src="chart2.js?v=1.82.467"></script>
-<script src="qr.js?v=1.82.467"></script>
-<script src="voice.js?v=1.82.467"></script>
-<script src="instruments.js?v=1.82.467"></script>
-<script src="kart.js?v=1.82.467"></script>
-<script src="explain.js?v=1.82.467"></script>
+<script src="px8.js?v=1.82.469"></script>
+<script src="tune.js?v=1.82.469"></script>
+<script src="gfx.js?v=1.82.469"></script>
+<script src="chip.js?v=1.82.469"></script>
+<script src="assets.js?v=1.82.469"></script>
+<script src="art.js?v=1.82.469"></script>
+<script src="hero.js?v=1.82.469"></script>
+<script src="slots-world.js?v=1.82.469"></script>
+<script src="chart2.js?v=1.82.469"></script>
+<script src="qr.js?v=1.82.469"></script>
+<script src="voice.js?v=1.82.469"></script>
+<script src="instruments.js?v=1.82.469"></script>
+<script src="kart.js?v=1.82.469"></script>
+<script src="explain.js?v=1.82.469"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8202,6 +8202,21 @@ var SKI=(function(){
    sent back to their spawn (dropping your flag if they had it). Boost pads shove you along. The server referees (the
    rules are in art.js, ART.CTF); in practice they run here, with the practice dancers as bots.
    ============================================================ */
+/* the song's light show over a team game's map (Push the beat, Soccer Kart): a floor pulse on the beat (stronger in the
+   chorus and finale), sweeping beams in the chorus, darkness in the breakdown, a white flash on the drop, finale confetti.
+   k: the part playing ("" when none); fx, fy: where the camera's focus is on screen (for the breakdown's dark ring) */
+var VIBEGFX=(function(){var S={k:"",drop:0,conf:[]};
+  function partNow(){if(window.__vibeForce!=null)return window.__vibeForce;if(typeof PRACTICE!=="undefined"&&PRACTICE.on){var c=typeof ROUND!=="undefined"&&ROUND.chart&&ROUND.chart(),p=typeof ROUND!=="undefined"&&ROUND.pos?ROUND.pos():-1e9;if(!c||!(p>-1e8))return "";var sx=c.sections||[],k="";for(var i=0;i<sx.length&&sx[i][0]<=p;i++)k=sx[i][1];return k;}return typeof PART!=="undefined"?PART:"";}
+  function draw(g,now,k,fx,fy,s){var W=g.canvas.width,H=g.canvas.height;if(k!==S.k){if(k==="finale"||(k==="chorus"&&S.k==="breakdown"))S.drop=now;S.k=k;}
+    var ph=0;try{ph=BEAT.phase(now);}catch(e){}if(!isFinite(ph)||ph<0)ph=0;var pl=Math.pow(1-ph,3),bt=0;try{bt=Math.floor(GAME.beatPos());}catch(e){}
+    var amt={chorus:0.13,finale:0.16,solo:0.07,verse:0.04,bridge:0.04,intro:0.03,outro:0.02}[k]||0,col=k==="finale"?"#F5C518":k==="chorus"?(bt%2?"#3DF2FF":"#FF3DA8"):k==="solo"?"#3DF2FF":"#7f77dd";
+    if(amt>0&&pl>0.02){g.globalAlpha=amt*pl;g.fillStyle=col;g.fillRect(0,0,W,H);g.globalAlpha=1;}
+    if(k==="chorus"||k==="finale"){g.save();g.globalCompositeOperation="lighter";for(var b=0;b<3;b++){var a0=Math.sin(now/1400+b*2.1)*0.7,bx=W*(0.2+0.3*b);g.globalAlpha=0.07+0.05*pl;g.fillStyle=b%2?"#3DF2FF":"#FF3DA8";g.beginPath();g.moveTo(bx,-10);g.lineTo(bx+Math.tan(a0-0.12)*H,H);g.lineTo(bx+Math.tan(a0+0.12)*H,H);g.closePath();g.fill();}g.restore();g.globalAlpha=1;}
+    if(k==="breakdown"){var gr=g.createRadialGradient(fx,fy,(s||40)*2,fx,fy,Math.max(W,H)*0.7);gr.addColorStop(0,"rgba(5,3,12,0)");gr.addColorStop(1,"rgba(5,3,12,"+(0.72-0.12*pl)+")");g.fillStyle=gr;g.fillRect(0,0,W,H);}
+    var da=(now-S.drop)/450;if(da>=0&&da<1){g.globalAlpha=0.55*(1-da);g.fillStyle="#ffffff";g.fillRect(0,0,W,H);g.globalAlpha=1;}
+    if(k==="finale"&&S.conf.length<70&&Math.random()<0.6)S.conf.push({x:Math.random()*W,y:-8,vy:1.5+Math.random()*2.5,vx:(Math.random()-0.5)*1.2,c:["#F5C518","#FF3DA8","#3DF2FF","#4CC38A"][Math.floor(Math.random()*4)]});
+    S.conf=S.conf.filter(function(c){c.x+=c.vx;c.y+=c.vy;g.fillStyle=c.c;g.fillRect(Math.round(c.x),Math.round(c.y),4,6);return c.y<H+10;});}
+  return{draw:draw,partNow:partNow,flash:function(now){S.drop=now;}};})();
 var CTFG=(function(){
   /* the tuning lab's numbers for capture the flag and kart flag (practice runs the rules here, so they apply straight away) */
   function ctfTune(){var T=TUNE.v,C2=ART.CTF;if(!PRACTICE.on)return;C2.SPEED=T("ctf.speed");C2.SPRINT=T("ctf.sprint");C2.STAM=T("ctf.stam");C2.CHARGE=C2.STAM*3.75;C2.CARRY=T("ctf.carry");C2.PAD=T("ctf.pad");C2.TAG_R=T("ctf.tagR");
@@ -8482,6 +8497,7 @@ var CTFG=(function(){
     sparks=sparks.filter(function(sp){var a=(now-sp.t)/320;if(a>1)return false;g.fillStyle=sp.c;g.globalAlpha=1-a;var z=Math.max(2,Math.round(V.s/10));g.fillRect(Math.round(V.X(sp.x))-z/2,Math.round(V.Y(sp.y)-a*V.s*0.4)-z/2,z,z);g.globalAlpha=1;return true;});
     if(kart&&now<boostT){g.fillStyle="#FF9A2E";for(var fq=0;fq<3;fq++){var fz=Math.max(2,Math.round(V.s/8)),bk=0.5+fq*0.25+Math.random()*0.1;g.globalAlpha=0.8-fq*0.2;g.fillRect(Math.round(V.X(me.x-Math.cos(ka)*bk))-fz/2,Math.round(V.Y(me.y-Math.sin(ka)*bk))-fz/2,fz,fz);}g.globalAlpha=1;}   /* boost flame */
     kfx=kfx.filter(function(f){var a=(now-f.t)/450;if(a>1)return false;g.strokeStyle=f.col;g.lineWidth=Math.max(2,V.s/8);g.globalAlpha=1-a;ART.PX.ring(g,V.X(f.x),V.Y(f.y),f.r*V.s*(0.3+0.7*a));g.globalAlpha=0.18*(1-a);g.fillStyle=f.col;ART.PX.disc(g,V.X(f.x),V.Y(f.y),f.r*V.s*(0.3+0.7*a));g.globalAlpha=1;return true;});   /* pulses */
+    if(soc){try{VIBEGFX.draw(g,now,VIBEGFX.partNow(),V.X(me.x),V.Y(me.y),V.s);}catch(e){}}   /* Soccer Kart: the song's light show over the pitch */
     g.restore();
     if(perfHere()){var spx=V.X(CS.px),spy=V.Y(CS.py);if(soc||spx<-20||spx>Wc+20||spy<TOP-20||spy>Hc-BOT+40)perfInset(g,Wc-(Wc<641?44:60),Wc<641?44:50);}   /* the centre stage is off screen: the performer, small, top right */
     hud();
@@ -8910,8 +8926,22 @@ var PUSHG=(function(){
     window.addEventListener("blur",function(){altUp();mouse.held=false;kbHeld=false;if(mouse.arm){mouse.arm=false;if(armed)armUp();}});
     window.addEventListener("contextmenu",function(e){if(on&&onArena(e))e.preventDefault();});}
   /* ---- what happened (from the server, or the rules run here) ---- */
+  /* the song drives the map: which part is playing (practice reads the song's chart; online the room's music tells the server) */
+  var VIBE_FORCE=null;window.ukVibeTest=function(k){VIBE_FORCE=k;};   /* tests: pretend the song is at this part */
+  function songPartNow(){if(VIBE_FORCE!==null)return VIBE_FORCE;var c=typeof ROUND!=="undefined"&&ROUND.chart&&ROUND.chart(),p=typeof ROUND!=="undefined"&&ROUND.pos?ROUND.pos():-1e9;if(!c||!(p>-1e8))return "";var sx=c.sections||[],k="";for(var i=0;i<sx.length&&sx[i][0]<=p;i++)k=sx[i][1];return k;}
+  var VIBEFX={at:0,drop:0,seenDrop:0,bangs:[]};
+  /* the map's light show: a floor pulse on the beat (stronger in the chorus and finale), sweeping beams in the chorus,
+     darkness in the breakdown, a white flash on the drop, warning rings where the finale's fireworks will land, confetti */
+  function drawVibe(g,V,now){var vb=st&&st.vibe,k=vb?vb.k:"",H=g.canvas.height;if(VIBEFX.drop>VIBEFX.seenDrop){VIBEFX.seenDrop=VIBEFX.drop;VIBEGFX.flash(now);}VIBEGFX.draw(g,now,k,V.X(me.x),V.Y(me.y),V.s);
+    (st&&st.shells||[]).forEach(function(sh){var left=Math.max(0,sh.at-Date.now()),f=1-Math.min(1,left/P.VIBE.shell.warn),X=V.X(sh.x),Y=V.Y(sh.y),R=P.VIBE.shell.r*V.s;g.globalAlpha=0.18+0.25*f;g.fillStyle="#E8505B";g.beginPath();g.ellipse(X,Y,R*f,R*f*0.62,0,0,Math.PI*2);g.fill();g.globalAlpha=0.6+0.4*Math.sin(now/70);g.strokeStyle="#F5C518";g.lineWidth=Math.max(2,V.s/12);g.beginPath();g.ellipse(X,Y,R,R*0.62,0,0,Math.PI*2);g.stroke();g.globalAlpha=1;
+      var sy=Y-(1-f)*H*0.8;g.fillStyle="#fff6c0";g.fillRect(Math.round(X)-2,Math.round(sy)-6,4,10);});   /* the shell coming down onto its ring */
+    VIBEFX.bangs=VIBEFX.bangs.filter(function(bq){var ba=(now-bq.t)/600;if(ba>1)return false;var X=V.X(bq.x),Y=V.Y(bq.y)-V.s*0.4;for(var n=0;n<14;n++){var an=n/14*Math.PI*2,rr=V.s*(0.3+ba*1.6);g.globalAlpha=1-ba;g.fillStyle=n%3?"#F5C518":n%2?"#FF3DA8":"#3DF2FF";g.fillRect(Math.round(X+Math.cos(an)*rr)-2,Math.round(Y+Math.sin(an)*rr*0.8+ba*ba*V.s)-2,4,4);}g.globalAlpha=1;return true;});
+  }
   function events(ev){var now=performance.now();(ev||[]).forEach(function(e){if(!RPL)rbEvent(e);
     if(e.k==="swing"){if(e.id!==myId||local()){var ae=anim[e.id]=anim[e.id]||{},pw=ae.sw;ae.sw={n:e.n,at:now,a:e.a,crit:e.crit,ch:!!(pw&&e.n>1&&now-pw.at<1200)};}if(e.n===3&&st.cls[e.id]==="bass"&&(e.id!==myId||local()))slamFx(e.id,e.a);var swM=st.cls[e.id]==="bnc"?P.SHOVE[Math.max(0,Math.min(2,(e.n||1)-1))]:st.cls[e.id]==="drum"?P.MALLET:st.cls[e.id]==="road"?P.WRENCH:st.cls[e.id]==="tech"?P.CYM:st.cls[e.id]==="bass"?P.MAUL[Math.max(0,Math.min(2,(e.n||1)-1))]:null,rq=st.pos[e.id];if(swM&&rq)fx.push({k:"cone",x:rq[0],y:rq[1],a:e.a,r:swM.r,arc:swM.arc,t:now,col:e.crit?"#F5C518":st.cls[e.id]==="tech"?"#fff3b0":"#ffffff",thin:0});}   /* the wrench's reach */
+    else if(e.k==="vibe"){var VB={chorus:["&#128293; CHORUS · THE AMP ROLLS FASTER","#FF3DA8"],breakdown:["&#127761; BREAKDOWN · THE DROP IS COMING","#7f77dd"],finale:["&#127878; FINALE · FIREWORKS!","#F5C518"],solo:["&#127928; SOLO","#3DF2FF"]}[e.p];if(VB)banner(VB[0].replace(/&#\d+;\s*/,""),VB[1]);VIBEFX.at=now;}
+    else if(e.k==="drop"){fx.push({k:"ring",x:e.x,y:e.y,r:e.r,t:now,col:"#ffffff"});fx.push({k:"ring",x:e.x,y:e.y,r:e.r*0.6,t:now+90,col:"#FF3DA8"});fx.push({k:"quake",x:e.x,y:e.y,r:e.r,t:now});shakeAt=now;VIBEFX.drop=now;banner("THE DROP!","#ffffff");}
+    else if(e.k==="bang"){fx.push({k:"ring",x:e.x,y:e.y,r:e.r,t:now,col:"#F5C518"});fx.push({k:"dust",x:e.x,y:e.y,t:now});VIBEFX.bangs.push({x:e.x,y:e.y,t:now});if(Math.hypot(e.x-me.x,e.y-me.y)<4)shakeAt=now;}
     else if(e.k==="hit"){fx.push({k:"num",x:e.x+(Math.random()-0.5)*0.8,y:e.y,t:now,txt:String(e.d),col:e.crit?"#F5C518":st.teams[e.id]===team?"#ff6b6b":"#ffffff",big:e.crit});if(e.id===myId)fx.push({k:"flash",t:now});}
     else if(e.k==="pluck"){if(e.id!==myId||local())(anim[e.id]=anim[e.id]||{}).pl=now;var pq=st.pos[e.id];if(pq)fx.push({k:"spark",x:pq[0],y:pq[1]-0.9,t:now,col:e.h?"#4CC38A":"#E8505B"});}
     else if(e.k==="heal"){fx.push({k:"num",x:e.x,y:e.y,t:now,txt:"+"+e.d,col:"#4CC38A"});fx.push({k:"spark",x:e.x,y:e.y-0.6,t:now,col:"#4CC38A"});}
@@ -8986,9 +9016,9 @@ var PUSHG=(function(){
         var lsg=Math.cos(e.a)<0?-1:1,lcol=e.h?"#4CC38A":e.crit?"#F5C518":"#E8505B";   /* the swing trail follows the weapon: hit 1 one way, hit 2 back, hit 3 all the way round */
         if(!fin){var lm=e.h?LU.lute:LU.axe,ld=e.n===2?-1:1;fx.push({k:"arcT",x:lq[0],y:lq[1],a0:e.a-lsg*ld*1.5,a1:e.a+lsg*ld*1.5,r:lm.r,t:now+50,ms:300,col:lcol});}
         if(fin)fx.push({k:"arcT",x:lq[0],y:lq[1],a0:e.a-lsg*2.3,a1:e.a+lsg*4.0,r:fin==="chord"?LU.chord.r*0.8:LU.cleave.r*0.8,t:now+140,ms:520,col:fin==="chord"?"#4CC38A":fin==="power"?"#F5C518":"#E8505B",big:1});
-        if(!fin){}else if(fin==="cleave"){fx.push({k:"nring",x:e.x!==undefined?e.x:lq[0],y:e.y!==undefined?e.y:lq[1],r:LU.cleave.r,t:now,mix:0});fx.push({k:"num",x:lq[0],y:lq[1]-1.4,txt:"SHRED",col:"#E8505B",t:now,big:1});}
-        else if(fin==="chord"){fx.push({k:"nring",x:e.x!==undefined?e.x:lq[0],y:e.y!==undefined?e.y:lq[1],r:LU.chord.r,t:now,mix:1});fx.push({k:"num",x:lq[0],y:lq[1]-1.4,txt:"CHORD",col:"#4CC38A",t:now,big:1});}
-        else{fx.push({k:"nring",x:e.x!==undefined?e.x:lq[0],y:e.y!==undefined?e.y:lq[1],r:LU.power.r,t:now,mix:2});fx.push({k:"num",x:lq[0],y:lq[1]-1.4,txt:"POWER CHORD",col:"#F5C518",t:now,big:1});}}}
+        if(!fin){}else if(fin==="cleave"){fx.push({k:"nring",x:e.x!==undefined?e.x:lq[0],y:e.y!==undefined?e.y:lq[1],r:LU.cleave.r,t:now,mix:0});}
+        else if(fin==="chord"){fx.push({k:"nring",x:e.x!==undefined?e.x:lq[0],y:e.y!==undefined?e.y:lq[1],r:LU.chord.r,t:now,mix:1});}
+        else{fx.push({k:"nring",x:e.x!==undefined?e.x:lq[0],y:e.y!==undefined?e.y:lq[1],r:LU.power.r,t:now,mix:2});}}}
     else if(e.k==="grab"){var gq3=st.pos[e.id];(anim[e.id]=anim[e.id]||{}).pl=now;if(e.miss){if(e.id===myId)banner("NOBODY TO GRAB","#888");}else{for(var gu=0;gu<=1;gu+=0.2)fx.push({k:"dust",x:e.x0+(e.x-e.x0)*gu,y:e.y0+(e.y-e.y0)*gu,t:now+gu*180});if(e.wall)fx.push({k:"clang",x:e.x,y:e.y,t:now+180});if(e.to===myId)banner(e.wall?"THROWN INTO THE WALL!":"THROWN!","#F5C518");else if(e.id===myId)banner(e.wall?"WALL SLAM!":e.n?"BOWLED THEM OVER!":"THROWN!","#F5C518");if(Math.hypot(e.x-me.x,e.y-me.y)<4)shakeAt=now;}}
     else if(e.k==="grabw"){if(e.id===myId)banner("WALK INTO SOMEONE TO PICK THEM UP","#3D8BFF");}
     else if(e.k==="pickup"){(anim[e.id]=anim[e.id]||{}).mv={k:"sup",t0:now};if(e.to===myId)banner("PICKED UP!","#E8505B");else if(e.id===myId)banner("GOT ONE! AIM AND LET GO TO THROW","#3D8BFF");var pq=st.pos[e.id];if(pq)fx.push({k:"dust",x:pq[0],y:pq[1],t:now});}
@@ -9060,7 +9090,7 @@ var PUSHG=(function(){
     f8=ART.face8(Math.cos(face),Math.sin(face),f8);
     if(wallOn&&!st.guard[myId]&&local())wallOn=false;   /* it slammed by itself (held too long) */
     sendPos(me.x/I.w,me.y/I.h);var mm=viewers[myId];if(mm){mm.tx=mm.x=me.x/I.w;mm.ty=mm.y=me.y/I.h;}
-    if(local()){P.step(st,I,myId,me.x,me.y,dn);if(go){botTick(dt,dn);events(P.tick(st,I,dn,dt));}if(songOver())events(P.timeUp(st));
+    if(local()){P.step(st,I,myId,me.x,me.y,dn);if(go){botTick(dt,dn);if(P.setPart)events(P.setPart(st,I,songPartNow(),dn));events(P.tick(st,I,dn,dt));}if(songOver())events(P.timeUp(st));
       var myS=Math.floor(st.score[myId]||0);if(myS>ptsSent){GAME.moshPts(myS-ptsSent);ptsSent=myS;}}   /* your damage, KOs and pushing time are your round score */
     try{btnHud(dn);}catch(e){}}
   /* practice: the practice dancers fight with the bots' brains */
@@ -9282,6 +9312,7 @@ var PUSHG=(function(){
     for(var bmid in st.beam||{}){var bm=st.beam[bmid],bv=bmid===myId?me:viewers[bmid]?{x:viewers[bmid].x*I.w,y:viewers[bmid].y*I.h}:null;if(!bv)continue;var ba=bmid===myId?beamAng():bm.a,bl=bm.len||P.BEAM.range;
       if(local()||bmid===myId){bl=P.BEAM.range;for(var bu=0.5;bu<P.BEAM.range;bu+=0.5)if(I.solid(bv.x+Math.cos(ba)*bu,bv.y+Math.sin(ba)*bu)){bl=bu;break;}}
       P.drawBeam(g,V.X(bv.x+Math.cos(ba)*0.5),V.Y(bv.y+Math.sin(ba)*0.5)-V.s*0.5,V.s,ba,bl-0.5,Math.min(1,(dn-bm.at)/P.BEAM.ramp),now);}
+    try{drawVibe(g,V,now);}catch(e){}
     fx=fx.filter(function(e){var a=(now-e.t)/(e.k==="num"?800:e.k==="quake"?700:e.k==="party"?1400:e.k==="gliss"?700:e.k==="lights"?1000:e.k==="disco"?e.ms:e.k==="arcT"?e.ms:e.k==="cone"?340:e.k==="hring"?600:e.k==="nring"?950:e.k==="song"?P.SONG.r/P.SONG.v*1000+160:e.k==="band"?380:e.k==="zapl"?260:450);if(a>1)return false;
       if(e.k==="nring"){var nx=V.X(e.x),ny=V.Y(e.y)-V.s*0.3,nr=e.r*V.s*(0.35+0.65*(1-Math.pow(1-a,3))),N=14;g.globalAlpha=a<0.7?1:(1-a)/0.3;   /* the Bard's finisher: a ring of music notes bursting out to the edge of the song (red Shred, green Chord, both for Power) */
         for(var ni=0;ni<N;ni++){var na=ni/N*Math.PI*2+a*0.8+(ni%2?0.1:0);P.drawNote(g,nx+Math.cos(na)*nr,ny+Math.sin(na)*nr*0.85,V.s*0.9,e.mix===1||(e.mix===2&&ni%2)?"heal":"dmg",now+ni*90,false);}g.globalAlpha=1;return true;}
@@ -12253,7 +12284,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.467",SERVER_VERSION="";
+var PAGE_VERSION="1.82.469",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13741,8 +13772,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.467"></script>
-<script src="keyquest.js?v=1.82.467"></script>
+<script src="lab.js?v=1.82.469"></script>
+<script src="keyquest.js?v=1.82.469"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and
