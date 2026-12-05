@@ -660,7 +660,7 @@ var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.436";
+var VERSION = "1.82.437";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);
@@ -1247,7 +1247,7 @@ function onMessage(ws, raw, isBinary) {
       if (["atk", "g1", "ga", "g0", "rock", "sup", "heal", "tempo", "slide", "cab", "sp1", "sp2", "sh1", "sha", "sh0", "jump", "b1", "ba", "b0", "alt"].indexOf(pa) < 0) return;   /* alt: the alternate skill (rewards tier 6) */
       var pq3 = pc3.st.pos[ws.viewerId], px3 = +po.x, py3 = +po.y; if (pq3 && isFinite(px3) && isFinite(py3) && Math.hypot(px3 - pq3[0], py3 - pq3[1]) < 1.5 && !pc3.I.solid(px3, py3)) pc3.st.pos[ws.viewerId] = [px3, py3, Date.now()];   /* shots leave from where you are on your screen, not where your last position update had you */
       if (["slide", "cab", "sup", "alt", "sp1", "sp2", "jump"].indexOf(pa) >= 0) ws.moveFree = Date.now() + 900;   /* dashes, charges, leaps: big moves allowed for a moment */
-      var pev = pushRewound(ws, pc3, function() { return PUSH.act(pc3.st, pc3.I, ws.viewerId, pa, Date.now(), { a: +po.a || 0, n: intIn(po.n, 0, 400, 1), crit: !!po.crit, heal: !!po.heal }); });   /* n: combo hit, charge, or how far away (tenths of a tile) a zone lands */
+      var pev = pushRewound(ws, pc3, function() { return PUSH.act(pc3.st, pc3.I, ws.viewerId, pa, Date.now(), { a: +po.a || 0, n: intIn(po.n, 0, 400, 1), crit: !!po.crit, heal: !!po.heal, to: typeof po.to === "string" ? po.to.slice(0, 40) : undefined }); });   /* n: combo hit, charge, or how far away (tenths of a tile) a zone lands */
       if (pev.length) { pushSend(ws.room, pc3, pev); pushScores(ws.room, pc3); }
       return;
     }

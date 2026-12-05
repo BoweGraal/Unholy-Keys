@@ -1433,7 +1433,7 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
      played on top of the normal stance when the move is used. Base keyframes live here; edits from the Graphics lab (Game moves)
      are added on top, kept on this device, and shared like dance tweaks (MOVES-JSON). t runs 0..1 over the move's length. ---- */
   var MV_F=["armL","armR","legL","legR","bob","dx","rot","head","ga","wx","wy"];   /* wx / wy: move the weapon itself, apart from the hands */
-  PUSH.MOVE_FIELDS=MV_F;PUSH.MOVE_DUR={atk:260,sp1:420,sp2:420,sup:800};
+  PUSH.MOVE_FIELDS=MV_F;PUSH.MOVE_DUR={atk:260,sp1:420,sp2:420,sup:800,punch:400};
   var MVT={   /* templates: [t, {offsets}] */
     swing:[[0,{armR:-1.6,armL:-0.4,ga:-1.1,bob:1}],[0.45,{armR:1.2,armL:0.3,ga:1.1,bob:-1}],[1,{}]],
     throw:[[0,{}],[0.3,{armR:-2.4,ga:-1.2,dx:-1}],[0.55,{armR:1.4,ga:0.6,dx:2,bob:-1}],[1,{}]],
@@ -1445,6 +1445,8 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
     point:[[0,{}],[0.3,{armR:1.5,ga:0.4}],[0.75,{armR:1.4}],[1,{}]],
     big:[[0,{}],[0.25,{bob:4,armL:-0.5,armR:0.5,legL:-0.4,legR:0.4}],[0.5,{bob:-9,armL:2.9,armR:-2.9,legL:-0.3,legR:0.3}],[0.8,{bob:2,armL:1.2,armR:-1.2}],[1,{}]]};
   MVT.hit=[[0,{}],[0.4,{bob:1,dx:1}],[1,{}]];
+  MVT.jab=[[0,{}],[0.15,{armR:0.9,armL:-0.3,dx:-1}],[0.4,{armR:-0.05,armL:0.7,dx:2}],[0.65,{armR:0,armL:0.5,dx:1}],[1,{}]];   /* the Bouncer's punch: pull in, snap out (arms aimed = fist out) */
+  MVT.haymaker=[[0,{}],[0.3,{armR:-1.3,armL:0.6,dx:-2,bob:1,legL:0.35,legR:-0.35}],[0.48,{armR:0,armL:0.9,dx:4,bob:-1,legL:-0.7,legR:0.7}],[0.66,{armR:0,armL:0.8,dx:4,legL:-0.6,legR:0.6}],[0.85,{armR:0.7,dx:1}],[1,{}]];   /* wind up (lean back, fist cocked high), lunge in with the arm all the way out, pull back */
   var MVMAP={pit:{atk:"point",sp1:"point",sp2:"big",sup:"dash"},tech:{atk:"swing",sp1:"point",sp2:"dash",sup:"big"},bass:{atk:"hit",sp1:"dash",sp2:"throw",sup:"slam"},bard:{atk:"strum",sp1:"cast",sp2:"cast",sup:"big"},shred:{atk:"strum",sp1:"dash",sp2:"strum",sup:"big"},
     drum:{atk:"swing",sp1:"dash",sp2:"swing",sup:"big"},blade:{atk:"swing",sp1:"dash",sp2:"cast",sup:"dash"},dj:{atk:"throw",sp1:"throw",sp2:"cast",sup:"big"},
     key:{atk:"strum",sp1:"strum",sp2:"cast",sup:"big"},sing:{atk:"cast",sp1:"throw",sp2:"cast",sup:"big"},road:{atk:"swing",sp1:"point",sp2:"throw",sup:"slam"},cond:{atk:"point",sp1:"cast",sp2:"point",sup:"big"}};
@@ -1499,7 +1501,7 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
     else if(A.kind==="shield"){(st.shield=st.shield||{})[id]=[A.hp,now+A.ms];ev.push({k:"shield",id:id,ids:[id],x:+p[0].toFixed(2),y:+p[1].toFixed(2),r:0.8});}
     else if(A.kind==="rope"){var RO=PUSH.ROPE,rc=Math.cos(ang),rs=Math.sin(ang),rq=xspot(I,p,ang,RO.far),RL=RO.len/2;(st.props=st.props||[]).push({i:++st.rid,k:"rope",x:rq[0]-rs*RL,y:rq[1]+rc*RL,x2:rq[0]+rs*RL,y2:rq[1]-rc*RL,team:t,by:id,until:now+RO.ms});ev.push({k:"rope",id:id});}   /* the Velvet rope: across your aim, a couple of tiles out */
     else if(A.kind==="smoke"){var SM=PUSH.SMOKE;(st.zones=st.zones||[]).push({i:++st.rid,k:"smoke",x:p[0],y:p[1],r:SM.r,team:t,by:id,until:now+SM.ms,slow:1,dps:0,last:now});ev.push({k:"zone",id:id,x:+p[0].toFixed(2),y:+p[1].toFixed(2),z:"smoke"});}
-    else if(A.kind==="mark"){var mt=null,mb=1e9;enemies(st,id,now,function(e,q){if(!inArc(p,q,ang,A.r,A.arc+0.15))return;var d=Math.hypot(q[0]-p[0],q[1]-p[1]);if(d<mb){mb=d;mt=e;}});if(mt)yTimed(st,"mark",mt,now+PUSH.MARK.ms);ev.push({k:"mark",id:id,to:mt,a:+ang.toFixed(2),x:+p[0].toFixed(2),y:+p[1].toFixed(2),r:A.r,arc:A.arc});}
+    else if(A.kind==="mark"){var mt=PUSH.aimTarget(st,id,p,ang,"light.alt",now,o.to);if(mt)yTimed(st,"mark",mt,now+PUSH.MARK.ms);ev.push({k:"mark",id:id,to:mt,a:+ang.toFixed(2),x:+p[0].toFixed(2),y:+p[1].toFixed(2),r:A.r,arc:A.arc});}
     else if(A.kind==="heal"){ev.push({k:"aheal",id:id,x:+p[0].toFixed(2),y:+p[1].toFixed(2),r:A.r});for(var m in st.pos){if(st.teams[m]!==t||!PUSH.alive(st,m,now))continue;var mq=st.pos[m];if(now-mq[2]>PUSH.FRESH_MS||Math.hypot(mq[0]-p[0],mq[1]-p[1])>A.r)continue;heal(st,id,m,A.amt,now,ev);}}
     return ev;}
   function supMul(st,id){var L=st.load&&st.load[id];return L&&L.up&&L.up.sup?PUSH.UPS.sup:1;}
@@ -1672,10 +1674,10 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
   var XK=["rock","note","heal","bolt","stick","disc","mic","kbolt","amp","hook","lbolt"];   /* projectile kinds as numbers on the wire */
   var YC={
     bnc:{name:"Bouncer",role:"Tank",hp:560,speed:4.5,kit:[
-      {k:"atk",n:"Shove",d:"Two-handed push · every 3rd one shoves further · beat = CRIT"},
+      {k:"atk",n:"Punch",d:"Jab, jab, then a wind-up haymaker that knocks them back · beat = CRIT"},
       {k:"sp1",n:"Grab and throw",d:"Grab the closest enemy in front, throw them where you aim · wall = STUN · into an enemy = both hurt"},
       {k:"sp2",n:"Bodyguard",d:"Link to a teammate 4 s: half their damage comes to you · dash to them"},
-      {k:"sup",n:"Brawl",d:"2.5 s of heavy punches · the first STUNS · steer while you punch"}]},
+      {k:"sup",n:"Brawl",d:"2.5 s of wind-up haymakers, lunging in each time · the first STUNS · steer while you punch"}]},
     lute:{name:"Bard",role:"Support",hp:360,speed:4.6,kit:[
       {k:"atk",n:"Axe-lute",d:"3-hit combo · fire = axe (damage), alt fire = lute (heal) · the 3rd hit depends on the first two"},
       {k:"sp1",n:"Tavern brawl",d:"Taunt: enemies near you must come at you 2 s · you take less damage"},
@@ -1697,7 +1699,7 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
     SHOVE:[{dmg:30,r:1.8,arc:1.0,kb:0.7},{dmg:30,r:1.8,arc:1.0,kb:0.7},{dmg:38,r:1.9,arc:1.1,kb:2.2}],SHOVE_MS:260,
     GRAB:{reach:2.1,arc:1.0,len:4,dmg:44,wall:20,stun:1100,splash:0.95,sdmg:25,cd:7000,miss:1500},
     GUARD:{r:7,ms:4000,share:0.5,dash:3,brk:9,cd:10000},
-    BRAWL:{ms:2500,every:310,r:1.9,arc:0.95,dmg:28,kb:0.35,stun:800,slow:0.55},
+    BRAWL:{ms:2500,every:420,lunge:0.35,r:1.9,arc:0.95,dmg:37,kb:0.35,stun:800,slow:0.55},
     ROPE:{len:4,ms:4000,far:2.5},
     LUTE:{axe:{dmg:25,r:2.0,arc:1.1,kb:0.4},lute:{heal:22,r:2.2,arc:1.2,kb:0.6},cleave:{dmg:40,r:2.3,arc:1.5,kb:2.0},chord:{heal:38,r:3.2,self:20},power:{dmg:24,heal:24,r:2.6},ms:300},
     TAVERN:{r:3.5,ms:2000,cut:0.7,cd:9000},LULL:{r:3.5,arc:0.6,ms:2000,cd:11000},VERSE:{r:8,ms:4000,heal:120},
@@ -1713,7 +1715,7 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
     lute:{n:"Charge in",d:"Dash 4 tiles · axe hit (20)",kind:"dash",len:4,dmg:20,kb:0.8,cd:7000},
     pyro:{n:"Smoke machine",d:"Smoke 6 s: your team inside is hidden",kind:"smoke",cd:12000},
     light:{n:"Follow spot",d:"Mark an enemy 4 s: they take 25% more damage",kind:"mark",r:7,arc:0.3,cd:9000}});
-  Object.assign(MVMAP,{bnc:{atk:"hit",sp1:"throw",sp2:"dash",sup:"swing"},lute:{atk:"swing",sp1:"big",sp2:"cast",sup:"big"},pyro:{atk:"point",sp1:"point",sp2:"throw",sup:"big"},light:{atk:"point",sp1:"point",sp2:"throw",sup:"big"}});
+  Object.assign(MVMAP,{bnc:{atk:"jab",sp1:"throw",sp2:"dash",sup:"haymaker",punch:"haymaker"},lute:{atk:"swing",sp1:"big",sp2:"cast",sup:"big"},pyro:{atk:"point",sp1:"point",sp2:"throw",sup:"big"},light:{atk:"point",sp1:"point",sp2:"throw",sup:"big"}});
   var _ySpd=PUSH.speed;PUSH.speed=function(st,id,now){var v=_ySpd(st,id,now);if(v&&yOn(st,"brawl",id,now))v*=PUSH.BRAWL.slow;return v;};   /* punching: slow */
   /* ---------------- the launch four (Dec 2026): Bouncer, Bard (axe-lute), Pyro tech, Lighting tech ----------------
      New timed maps: sleep (asleep: stunned until hit), blind (can barely see), lastv (Last verse: can't drop below 1),
@@ -1734,13 +1736,23 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
   function yseg(px,py,x0,y0,x1,y1){var sx=x1-x0,sy=y1-y0,sl=sx*sx+sy*sy,u=sl?Math.max(0,Math.min(1,((px-x0)*sx+(py-y0)*sy)/sl)):0;return Math.hypot(px-(x0+sx*u),py-(y0+sy*u));}
   PUSH.yseg=yseg;
   function yAs(st,id,x,y,now,fn){var kp=st.pos[id];st.pos[id]=[x,y,now];try{fn();}finally{if(kp)st.pos[id]=kp;else delete st.pos[id];}}   /* hurt someone "from" a spot (knockback away from it) */
+  /* lock-on skills: while you aim, the teammate (green) or enemy (red) it will land on is highlighted, the aim picks between them,
+     and letting go sends who (o.to). The referee uses that pick if it's still fair (right team, alive, in reach), else picks the same way itself */
+  PUSH.TGT={"bnc.sp1":{enemy:1,grab:1,r:function(){return PUSH.GRAB.reach;}},"bnc.sp2":{ally:1,r:function(){return PUSH.GUARD.r;}},
+    "cond.sp2":{ally:1,self:1,r:function(){return PUSH.CUE.r;}},"light.alt":{enemy:1,r:function(){return PUSH.ALTS.light.r;},arc:function(){return PUSH.ALTS.light.arc+0.15;}}};
+  PUSH.aimTarget=function(st,id,p,ang,key,now,to){var T=PUSH.TGT[key];if(!T||!p)return null;var r=T.r(),G=PUSH.GRAB;
+    function sc(q,slack){var dx=q[0]-p[0],dy=q[1]-p[1],d=Math.hypot(dx,dy);if(d>r+slack)return null;var da=Math.atan2(dy,dx)-ang;da=Math.abs(Math.atan2(Math.sin(da),Math.cos(da)));
+      if(T.grab){if(d>0.6&&da>G.arc+0.9+slack)return null;return d+(d>0.6&&da>G.arc?1.2:0);}if(T.arc){if(da>T.arc()+slack)return null;return d;}return da*2+d*0.2;}
+    var each=T.ally?xmates:enemies,best=null,bs=1e9;
+    if(to!=null&&to!==""&&to!==id&&st.teams[to]!==undefined&&(st.teams[to]===st.teams[id])===!!T.ally&&PUSH.alive(st,to,now)&&st.pos[to]&&(!T.enemy||!PUSH.hidden(st,to,now))&&sc(st.pos[to],T.grab?0.4:0.8)!==null)return to;
+    each(st,id,now,function(m,q){if(m===id)return;var v=sc(q,0);if(v!==null&&v<bs){bs=v;best=m;}});if(!best&&T.self)best=id;return best;};
   function yAct(st,I,id,a,now,o,p,ang,ev){var cls=st.cls[id],t=st.teams[id],cr=!!o.crit,P_=PUSH;
     if(cls==="bnc"){
       if(a==="atk"){if(P_.cdLeft(st,id,"atk",now)>0)return ev;pcd(st,id,"atk",now+P_.SHOVE_MS);var n=Math.max(1,Math.min(3,o.n|0||1)),M=P_.W(st,id,"SHOVE")[n-1];
-        ev.push({k:"swing",id:id,n:n,a:+ang.toFixed(2),crit:cr?1:0});xmelee(st,I,id,p,ang,M,M.dmg*(cr?P_.CRIT:1),now,ev,cr);}
+        ev.push({k:"swing",id:id,n:n,a:+ang.toFixed(2),crit:cr?1:0});if(n===3)ev.push({k:"mv",id:id,s:"punch"});xmelee(st,I,id,p,ang,M,M.dmg*(cr?P_.CRIT:1),now,ev,cr);}
       else if(a==="sp1"){var G=P_.GRAB;if(P_.cdLeft(st,id,"sp1",now)>0)return ev;
         /* grab the closest enemy in front (in reach), then throw them the way you aim */
-        var tg=null,bd=1e9;enemies(st,id,now,function(e,q){var d=Math.hypot(q[0]-p[0],q[1]-p[1]);if(d>G.reach)return;var dd=d;if(d>0.6&&!inArc(p,q,ang,G.reach,G.arc))dd+=1.2;if(d>0.6&&!inArc(p,q,ang,G.reach,G.arc+0.9))return;if(dd<bd){bd=dd;tg=e;}});
+        var tg=PUSH.aimTarget(st,id,p,ang,"bnc.sp1",now,o.to);
         if(!tg){pcd(st,id,"sp1",now+G.miss);ev.push({k:"grab",id:id,a:+ang.toFixed(2),miss:1});return ev;}
         pcd(st,id,"sp1",now+G.cd);var c=Math.cos(ang),s=Math.sin(ang),q0={x:p[0]+c*0.7,y:p[1]+s*0.7};if(I.solid(q0.x,q0.y))q0={x:p[0],y:p[1]};var q1={x:q0.x,y:q0.y};CTF.move(I,q1,c*G.len,s*G.len);
         var went=Math.hypot(q1.x-q0.x,q1.y-q0.y),wall=went<G.len-0.35,also=[];
@@ -1750,8 +1762,7 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
         yAs(st,id,q1.x-c,q1.y-s,now,function(){hurt(st,I,id,tg,G.dmg+(wall?G.wall:0)+(also.length?G.sdmg:0),now,ev,wall?0:0.6,wall);});
         if(wall&&P_.alive(st,tg,now)){st.stun[tg]=Math.max(st.stun[tg]||0,now+G.stun);ev.push({k:"stun",id:tg,ms:G.stun});ev.push({k:"pin",id:tg,x:+q1.x.toFixed(2),y:+q1.y.toFixed(2)});}
         also.forEach(function(e){var eq=st.pos[e];yAs(st,id,eq[0]-c,eq[1]-s,now,function(){hurt(st,I,id,e,G.sdmg,now,ev,1.2,false);});});}   /* thrown into someone: they both go down hard */
-      else if(a==="sp2"){var GU=P_.GUARD;if(P_.cdLeft(st,id,"sp2",now)>0)return ev;var cm=null,cs=1e9;
-        xmates(st,id,now,function(m,q){var dx=q[0]-p[0],dy=q[1]-p[1],d=Math.hypot(dx,dy);if(d>GU.r)return;var da=Math.atan2(dy,dx)-ang;da=Math.abs(Math.atan2(Math.sin(da),Math.cos(da)));var sc=da*2+d*0.15;if(sc<cs){cs=sc;cm=m;}});
+      else if(a==="sp2"){var GU=P_.GUARD;if(P_.cdLeft(st,id,"sp2",now)>0)return ev;var cm=PUSH.aimTarget(st,id,p,ang,"bnc.sp2",now,o.to);
         if(!cm){pcd(st,id,"sp2",now+800);ev.push({k:"guard",id:id,miss:1});return ev;}
         pcd(st,id,"sp2",now+GU.cd);(st.link=st.link||{})[cm]=[id,now+GU.ms];var mq=st.pos[cm],ld=Math.hypot(mq[0]-p[0],mq[1]-p[1]);
         if(ld>1.3)xdash(st,I,id,p,Math.atan2(mq[1]-p[1],mq[0]-p[0]),Math.min(GU.dash,ld-1.1),0,0,now,ev);ev.push({k:"guard",id:id,to:cm,ms:GU.ms});}
@@ -1804,7 +1815,7 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
   /* the clock for the launch four */
   function ytick(st,I,now,dt,ev){var P_=PUSH;
     for(var bi in st.brawlA||{}){var bw=st.brawlA[bi];if(!yOn(st,"brawl",bi,now)||!P_.alive(st,bi,now)||st.cls[bi]!=="bnc"){delete st.brawlA[bi];continue;}
-      var B=P_.BRAWL;while(bw.next<=now){bw.next+=B.every;var bp=st.pos[bi];if(!bp)continue;var first=bw.n===0;bw.n++;var hit=[];enemies(st,bi,now,function(e,q){if(inArc(bp,q,bw.a,B.r,B.arc))hit.push(e);});
+      var B=P_.BRAWL;while(bw.next<=now){bw.next+=B.every;var bp=st.pos[bi];if(!bp)continue;if(bw.n>0&&B.lunge){var lg={x:bp[0],y:bp[1]};CTF.move(I,lg,Math.cos(bw.a)*B.lunge,Math.sin(bw.a)*B.lunge);bp=st.pos[bi]=[lg.x,lg.y,now];ev.push({k:"shove",id:bi,x:+lg.x.toFixed(2),y:+lg.y.toFixed(2),self:1});}   /* every haymaker lunges in a step */var first=bw.n===0;bw.n++;var hit=[];enemies(st,bi,now,function(e,q){if(inArc(bp,q,bw.a,B.r,B.arc))hit.push(e);});
         ev.push({k:"punch",id:bi,a:+bw.a.toFixed(2),n:bw.n,x:+bp[0].toFixed(2),y:+bp[1].toFixed(2)});turretsArc(st,bi,bp,bw.a,B.r,B.arc,B.dmg,now,ev);
         hit.forEach(function(e){var stn=!(st.brawlHit&&st.brawlHit[bi+"|"+e]);hurt(st,I,bi,e,B.dmg,now,ev,B.kb,first);if(stn&&P_.alive(st,e,now)){(st.brawlHit=st.brawlHit||{})[bi+"|"+e]=now+B.ms;st.stun[e]=Math.max(st.stun[e]||0,now+B.stun);ev.push({k:"stun",id:e,ms:B.stun});}});}}   /* the first punch to land on each enemy stuns them */
     if(st.brawlHit)for(var bh in st.brawlHit)if(st.brawlHit[bh]<=now)delete st.brawlHit[bh];
@@ -1964,8 +1975,7 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
         else ev.push({k:"baton",id:id,a:+ang.toFixed(2),h:o.heal?1:0});}
       else if(a==="sp1"){if(P_.cdLeft(st,id,"sp1",now)>0)return ev;pcd(st,id,"sp1",now+P_.TUBA.cd);var zs=xspot(I,p,ang,o.n>0?Math.min(P_.TUBA.far,o.n/10):2);   /* the tuba player: a little turret that pops up where you aim */
         st.props=st.props||[];st.props=st.props.filter(function(q){return !(q.k==="tuba"&&q.by===id);});st.props.push({i:++st.rid,k:"tuba",x:zs[0],y:zs[1],team:t,by:id,until:now+P_.TUBA.ms,last:now,hp:P_.TUBA.hp,n:0});ev.push({k:"tuba",id:id,x:+zs[0].toFixed(2),y:+zs[1].toFixed(2)});}
-      else if(a==="sp2"){if(P_.cdLeft(st,id,"sp2",now)>0)return ev;var cm=null,cs=1e9;xmates(st,id,now,function(m,q){var dx=q[0]-p[0],dy=q[1]-p[1],d=Math.hypot(dx,dy);if(d>P_.CUE.r)return;var da=Math.atan2(dy,dx)-ang;da=Math.abs(Math.atan2(Math.sin(da),Math.cos(da)));var sc=da*2+d*0.2;if(sc<cs){cs=sc;cm=m;}});
-        if(!cm)cm=id;pcd(st,id,"sp2",now+P_.CUE.cd);xbuff(st,"cue",cm,now+P_.CUE.ms);ev.push({k:"cue",id:id,to:cm,ms:P_.CUE.ms});}
+      else if(a==="sp2"){if(P_.cdLeft(st,id,"sp2",now)>0)return ev;var cm=PUSH.aimTarget(st,id,p,ang,"cond.sp2",now,o.to)||id;pcd(st,id,"sp2",now+P_.CUE.cd);xbuff(st,"cue",cm,now+P_.CUE.ms);ev.push({k:"cue",id:id,to:cm,ms:P_.CUE.ms});}
       else if(a==="sup"){if(!xsup(st,id))return ev;var oc=o.n>0?xspot(I,p,ang,Math.min(P_.ORCH.far,o.n/10)):xspot(I,p,ang,2.5);   /* the orchestra: a ring wall of musicians where you aim */
         (st.orch=st.orch||[]).push({i:++st.rid,x:oc[0],y:oc[1],r:P_.ORCH.r,until:now+P_.ORCH.ms,team:t,by:id});I.rings=st.orch;ev.push({k:"orch",id:id,x:+oc[0].toFixed(2),y:+oc[1].toFixed(2),r:P_.ORCH.r,ms:P_.ORCH.ms});}}
     return ev;}
@@ -4694,6 +4704,6 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
 
   return{slice:kqSlice,windows:function(c,dur,per,lens){return kqWindows(c,dur,per,lens);}};
   })();
-  return{KQ:KQ,neonKey:neonKey,NEON_KEYS:["#3DF2FF","#FF3DA8","#B6FF3D","#FFE83D","#B98CFF","#FF8A3D"],elbows:elbows,BALLSIM:BALLSIM,neonOf:function(L){return NEON?neonCol(L):null;},SWIM:SWIMX,BAND:BANDX,emoteIcon:emoteIcon,EMOTES:["hearts","bigheart","clap","exclaim","confused","happy","excited","wow","omg","surprised"],UI:UI,PX:PX,MOSH:MOSHX,FIG:FIG,CTF:CTF,PUSH:PUSH,face8:face8,get neon(){return !!NEON;},setForce:function(f){FORCE=f||null;},get forcing(){return !!FORCE;},SKI:SK,PIPE:PP,KEEPY:{TYPES:KTYPES,make:keepyMake,advance:keepyAdvance,hit:keepyHit,draw:function(g,objs,P,sc,now){objs.forEach(function(o){withAdj("prop:"+o.type,g,function(){keepyDraw(g,[o],P,sc,now);});});}},rink:function(g,G0,now,k,ice){return withAdj(ice?"prop:ice":"prop:rink",g,function(){return rink(g,G0,now,k,ice);});},rinkGeom:rinkGeom,walkStep:walkStep,walkPose:walkPose,footShadow:footShadow,keyPad:keyPad,keyPadSpot:keyPadSpot,VERSION:"1.82.436",REACTS:REACTS,REACT_MS:REACT_MS,reactPose:reactPose,reactFx:reactFx,envPose:envPose,envFx:envFx,waterY:waterY,crowdPose:crowdPose,follower:follower,primeFx:primeFx,jumboFrame:jumboFrame,crowdFx:crowdFx,crowdLift:crowdLift,CROWD_MS:CROWD_MS,CROWD_KINDS:CROWD_KINDS,fxBack:fxBack,fxFront:fxFront,FX_DEFAULT:FX_DEFAULT,DANCES:DANCES,dance:dance,danceMove:danceMove,base:danceBase,DTWEAK:DTWEAK,maker:maker,drawChar:drawChar,wormPose:function(ph){return wPose(ph,0,0);},joints:joints,LIMB:LIMB,pixText:pixText,nameTag:nameTag,botIcon:botIcon,scene:scene,sceneP:sceneP,keyboard:function(g,x,y,p,l,c){return withAdj("prop:keyboard",g,function(){var r=PAINT.holes("keyboard",g,x,y,p,function(gg){return keyboard(PAINT.replaced("keyboard")?PAINT.dummy():gg,x,y,p,l,c);});PAINT.at(g,"keyboard",x,y,p);return r;});},micStand:function(g,x,y,p){return withAdj("prop:mic",g,function(){var r=PAINT.holes("mic",g,x,y,p,function(gg){return micStand(PAINT.replaced("mic")?PAINT.dummy():gg,x,y,p);});PAINT.at(g,"mic",x,y,p);return r;});},reloadAdj:adjLoad,paint:PAINT,isolate:function(p){ISO=p||null;},hideChars:function(b){HIDECHAR=!!b;},noAdj:function(b){NOADJ=!!b;},withAdj:withAdj,
+  return{KQ:KQ,neonKey:neonKey,NEON_KEYS:["#3DF2FF","#FF3DA8","#B6FF3D","#FFE83D","#B98CFF","#FF8A3D"],elbows:elbows,BALLSIM:BALLSIM,neonOf:function(L){return NEON?neonCol(L):null;},SWIM:SWIMX,BAND:BANDX,emoteIcon:emoteIcon,EMOTES:["hearts","bigheart","clap","exclaim","confused","happy","excited","wow","omg","surprised"],UI:UI,PX:PX,MOSH:MOSHX,FIG:FIG,CTF:CTF,PUSH:PUSH,face8:face8,get neon(){return !!NEON;},setForce:function(f){FORCE=f||null;},get forcing(){return !!FORCE;},SKI:SK,PIPE:PP,KEEPY:{TYPES:KTYPES,make:keepyMake,advance:keepyAdvance,hit:keepyHit,draw:function(g,objs,P,sc,now){objs.forEach(function(o){withAdj("prop:"+o.type,g,function(){keepyDraw(g,[o],P,sc,now);});});}},rink:function(g,G0,now,k,ice){return withAdj(ice?"prop:ice":"prop:rink",g,function(){return rink(g,G0,now,k,ice);});},rinkGeom:rinkGeom,walkStep:walkStep,walkPose:walkPose,footShadow:footShadow,keyPad:keyPad,keyPadSpot:keyPadSpot,VERSION:"1.82.437",REACTS:REACTS,REACT_MS:REACT_MS,reactPose:reactPose,reactFx:reactFx,envPose:envPose,envFx:envFx,waterY:waterY,crowdPose:crowdPose,follower:follower,primeFx:primeFx,jumboFrame:jumboFrame,crowdFx:crowdFx,crowdLift:crowdLift,CROWD_MS:CROWD_MS,CROWD_KINDS:CROWD_KINDS,fxBack:fxBack,fxFront:fxFront,FX_DEFAULT:FX_DEFAULT,DANCES:DANCES,dance:dance,danceMove:danceMove,base:danceBase,DTWEAK:DTWEAK,maker:maker,drawChar:drawChar,wormPose:function(ph){return wPose(ph,0,0);},joints:joints,LIMB:LIMB,pixText:pixText,nameTag:nameTag,botIcon:botIcon,scene:scene,sceneP:sceneP,keyboard:function(g,x,y,p,l,c){return withAdj("prop:keyboard",g,function(){var r=PAINT.holes("keyboard",g,x,y,p,function(gg){return keyboard(PAINT.replaced("keyboard")?PAINT.dummy():gg,x,y,p,l,c);});PAINT.at(g,"keyboard",x,y,p);return r;});},micStand:function(g,x,y,p){return withAdj("prop:mic",g,function(){var r=PAINT.holes("mic",g,x,y,p,function(gg){return micStand(PAINT.replaced("mic")?PAINT.dummy():gg,x,y,p);});PAINT.at(g,"mic",x,y,p);return r;});},reloadAdj:adjLoad,paint:PAINT,isolate:function(p){ISO=p||null;},hideChars:function(b){HIDECHAR=!!b;},noAdj:function(b){NOADJ=!!b;},withAdj:withAdj,
     looks:{OPTS:OPTS,KEYS:KEYS,count:count,pack:pack,unpack:unpack,random:random,fromColor:fromColor,topColor:topColor,colOf:colOf,SKIN:SKIN,HAIRCOL:HAIRCOL,CLOTH:CLOTH},shade:shade};
 })();

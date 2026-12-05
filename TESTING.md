@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.437
+- Bouncer: the attack is a real punch now: jab, jab, then a wind-up haymaker (knockback). Brawl is a run of big haymakers: wind up, lunge forward a step with the arm all the way out, pull back; 6 punches over 2.5 s (37 each, first stuns), steer with your aim.
+- Lock-on targeting (new, shared): skills that land on one person now show who while you aim: a dashed line and a ring + arrow on them, green for a teammate, red for an enemy. Moving the aim (stick, mouse or joystick drag) picks between targets, and letting go fires on exactly that person. Used by: Bouncer Bodyguard (now aimed, was instant), Bouncer Grab and throw, Conductor Cue, Lighting tech Follow spot (alt skill). Hooks (Pit boss, Singer) stay skill shots.
+- Bard on a phone: no right aim stick. AXE (red) and LUTE (green, heal) buttons swing the way you're facing; hold to keep swinging. Lullaby fires the way you face too. PC and controller unchanged (fire / alt fire).
+
 ## v1.82.436
 - Phones: the network readout (ping / updates / fps / low detail, bottom left) no longer gets stuck on. A quick three-finger touch used to switch it on and it stayed on for good across visits. Now it takes holding three fingers for 1.5 s, only lasts for that visit, and phones that had it stuck on are cleared on load. PC: F3 or ` still toggles it and remembers.
 
