@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.428
+- Push: Play of the game. The client keeps a rolling 12 s replay buffer (20 snapshots/s) and each player's best stretch (KOs, especially multi-KOs; saves, pulls, heals, blocks and hits count a little). At the end, the MVP's clip plays full screen through the normal renderer with the camera on them ("PLAY OF THE GAME", name + hero, SKIP), then the scoreboard.
+- Scoreboard: a MATCH MVP card with their hero, KOs, assists and points, and a PLAY OF THE GAME button to watch it again.
+- Songs: the starting song is now random from the game's songs (was always Dip).
+
 ## v1.82.427
 - Push hero picker (phone): the TUNE button no longer shows over the picker or scoreboards (only while playing); the title sits below the EXIT button; long names (Conductor) fit their cards; the team line shows the role lock (TANK x/1 · HEALER x/2 · DPS x/2); the Bass drummer's card shows him with his drum on the harness instead of the old cymbal.
 
