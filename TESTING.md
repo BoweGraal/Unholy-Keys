@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.441
+- Bouncer: Pick up and throw. Tap the skill: a blue ring shows he's ready (3 s). Walk into an enemy and he picks them up over his head (they're stunned and go where he goes; he walks a bit slower). The throw is then queued on the stick: aim and let go (PC: aim with the mouse and click, or press Q again). Into a wall = stun; into another enemy = both hurt. Held 2.5 s without throwing = thrown the way he's aiming. Bots do it too (they throw you at the nearest wall).
+- Bard bots heal properly: they now heal a hurt teammate next to them even when no enemy is near (they only swung when an enemy was close), and walk over to the most hurt teammate within 9 tiles.
+
 ## v1.82.440
 - Bard swings (Brian's reference: big sweeping swings): hit 1 sweeps across one way, hit 2 sweeps back, hit 3 crouches, spins the axe-lute all the way round and settles it on the shoulder. Each swing leaves a fiery crescent trail that follows the weapon (red axe, green lute, gold power chord).
 - Bard has a deep crimson cape (streams back when running).
