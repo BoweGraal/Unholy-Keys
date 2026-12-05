@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.464
+Bass drummer carry, results screen fit
+- Bass drummer: one carry in all 8 directions. A round drum (head to the camera) slung at waist height beside him, about the size of the reference screenshot: radius 0.6 tile, 1.15 tiles out to the side, a sling from the shoulder. It sits in front on side views, at his right hip from the front and back (drawn under him from behind). With the shield up, the shield drum shows as before.
+- End-of-match results: the panel now fits the visible screen on phones, kept clear of the notch and the home bar (safe-area insets, 100dvh), so the title and DONE button aren't hidden under the status bar.
+- Test: Push the beat as the Bass drummer, walk all 8 ways. Finish a match on a phone and check RED/BLUE WINS and DONE are fully visible.
+- art.js drawing changed only (no rule change).
+
 ## v1.82.463
 Bard Tavern brawl: taunt + whirlwind
 - Tavern brawl keeps its 2 s taunt and damage cut, and the Bard now also spins a whirlwind for 3 s. Every 0.3 s it hits every enemy within 2.2 tiles for 11 (about 110 if they stay in it). Taunted enemies walk straight into it.
