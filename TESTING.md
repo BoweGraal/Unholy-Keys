@@ -1688,6 +1688,39 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.451
+- Free dance: dances no longer reset or skip. The tempo detector re-anchors its beat grid every half second, which sent the dance's beat count back to 0 (or ahead) each time, so moves built on bars and phrases kept restarting. The count now runs on continuously, following the beat's phase without jumping whole beats, so every dance plays its full loop.
+
+## v1.82.450
+- Visual sweep fixes:
+  - Fairy: the harp is held lower and out to her side, off her face.
+  - Bard (Lyric): the lute shows from behind (on top, over his shoulder) instead of vanishing under the cape; the hat has a band and a plume swept back (it read as a horn).
+  - Keytar: played across the body; it tilts with the aim but never points straight up or down (shots still go where you aim).
+  - Bassist: from behind, the bass rests up over his shoulder instead of pointing at his feet.
+  - Bass drummer: from behind, the drum's two ends and mallets show either side of him.
+  - Pyro tech: the chest flames no longer show on the back of his coat.
+  - Bouncer: bare fists (the brass-knuckle sprite read as a ring on his chest).
+
+## v1.82.449
+- Ultimate button: when it's ready it's bright yellow with black text again (the new gold box colour was covering it). While charging, the fill is a soft gold.
+
+## v1.82.448
+- Pyro tech Roman candle: lobbed in an arc to where you aim (PC: cursor distance; phone/controller: how far you push the stick; a tap lobs ~5 tiles), lands (10), bounces once, then burns on the ground for 3 s (10/s to enemies in it) and fizzles out. Fires every 0.7 s. Sims: Pyro 58%.
+- Back-diagonal views (every hero): the head no longer splits into a light and dark half; it reads as the head turned, with the cheek and ear showing at the near edge.
+- Bouncer bots no longer freeze while carrying someone (their nearest enemy was the person over their head, so they stood still).
+
+## v1.82.447
+- Push picker on small teams: on a team of 2 or 3 you can now switch to any role (the keep-a-tank-and-healer rule only applies to teams of 4+). Before, a 2-player team (you + a bot) left the Utility and DPS cards doing nothing ("swap requested").
+- Pyro tech's face side on: the headphone cup sat over his eye; now the band goes over the top and the cup sits over the ear (also fixes the Shredder's side view).
+- Fairy: the gold cape is gone (it covered her whole back like a yellow box); wings only.
+
+## v1.82.446
+- Practice, game after game: when a round finishes, the next game song is lined up automatically (a different one each time). Only when you're on the game's own songs: your own file, Backing Track or a YouTube pick stays put. You can still pick a different song before starting.
+- Music quieter in sound-effect games: Push the beat and kart soccer play the song at about half volume (practice and live shows), ready for the new SFX. Every other game is unchanged. (YouTube songs aren't turned down yet.)
+
+## v1.82.445
+- Conductor baton: healing comes first. A hurt teammate where you aim always gets the heal, even with an enemy right there; a teammate at full health doesn't count, so the baton zaps the enemy instead. If nobody's hurt along your aim and there's no enemy there either, it heals any hurt teammate in reach within a wide cone. The target marker shows the same pick.
+
 ## v1.82.444
 - Phones, every hero: while a skill is queued on the stick, the other buttons hide (other skills, ultimate, jump, the Bard's second stick). Only the stick (in the skill's colour) and that skill's own button stay; tap the button again to cancel. They come back once it's fired.
 

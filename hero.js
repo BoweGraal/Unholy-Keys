@@ -71,7 +71,7 @@ var UKHERO=(function(){
     horns:function(R,G,c){R(G.hx0-2,G.headTop-1,2,2,c.gear);R(G.hx0-3,G.headTop-3,2,2,c.gear);R(G.hx1,G.headTop-1,2,2,c.gear);R(G.hx1+1,G.headTop-3,2,2,c.gear);},
     bandana:function(R,G,c){R(G.hx0,G.headTop+1,G.B.hw,2,c.gear);R(G.hx1,G.headTop+2,2,1,c.gear);R(G.hx1+1,G.headTop+3,1,2,c.gear);},
     goggles:function(R,G,c){R(G.hx0,G.headTop+1,G.B.hw,1,OUT);R(G.cx-4,G.headTop,3,3,c.gear);R(G.cx+1,G.headTop,3,3,c.gear);R(G.cx-3,G.headTop+1,1,1,"#ffffff");R(G.cx+2,G.headTop+1,1,1,"#ffffff");},
-    feather:function(R,G,c){R(G.hx0-1,G.headTop-2,G.B.hw+3,3,c.gear);R(G.hx1,G.headTop-6,2,5,c.acc);R(G.hx1+1,G.headTop-7,1,2,c.acc);},
+    feather:function(R,G,c){R(G.hx0-1,G.headTop-2,G.B.hw+3,3,c.gear);R(G.hx0-1,G.headTop-1,G.B.hw+3,1,sh(c.gear,1.4));var F=c.acc;R(G.hx1-1,G.headTop-3,2,1,F);R(G.hx1,G.headTop-4,2,1,F);R(G.hx1+1,G.headTop-5,2,1,F);R(G.hx1+2,G.headTop-6,2,1,F);R(G.hx1+3,G.headTop-7,1,1,F);R(G.hx1+1,G.headTop-4,1,1,sh(F,0.75));R(G.hx1+2,G.headTop-5,1,1,sh(F,0.75));},   /* a hat band and a plume swept back and out (it read as a horn sticking straight up) */
     beret:function(R,G,c){R(G.hx0-1,G.headTop-2,G.B.hw+3,3,c.gear);R(G.hx0+G.B.hw-1,G.headTop-3,2,1,c.gear);},
     tiara:function(R,G,c){R(G.hx0+1,G.headTop,G.B.hw-2,1,"#C9CED8");R(G.cx-1,G.headTop-2,2,2,c.acc);},
     headlamp:function(R,G,c){R(G.hx0-1,G.headTop+1,G.B.hw+2,1,c.gear||"#26222F");R(G.cx-1,G.headTop-1,3,2,"#C9CED8");R(G.cx,G.headTop-1,1,1,"#FFF6B0");},   /* a band with a lamp */
@@ -132,7 +132,7 @@ var UKHERO=(function(){
   function D(name,body,hair,head,face,extra,c,o,under){return{name:name,body:body,hair:hair,head:head,face:face||[],extra:extra||[],c:c,o:o||{},under:under||[]};}
   var CAST={
     bass: D("Ironside","broad","bald",null,["beard","shades"],["pads","spikes","belt","sash"],{skin:S3,hair:"#3a2a1e",top:"#26222F",bot:"#4a4458",shoe:"#1a1a24",gear:"#3a3448"},{sleeve:"none",boots:"big"}),
-    bard: D("Willow","small","long","tiara",[],["sash"],{skin:S1,hair:"#E0B850",top:"#2F8F6A",bot:"#2F8F6A",shoe:"#5A3A22",acc:"#F5C518",wing:"#cff6ff"},{bot:"robe",sleeve:"long"},["wings","cape"]),   /* the Fairy (Brian's pick: Willow classic with clear wings) */
+    bard: D("Willow","small","long","tiara",[],["sash"],{skin:S1,hair:"#E0B850",top:"#2F8F6A",bot:"#2F8F6A",shoe:"#5A3A22",acc:"#F5C518",wing:"#cff6ff"},{bot:"robe",sleeve:"long"},["wings"]),   /* the Fairy (wings only: the gold cape filled her whole back like a yellow box) (Brian's pick: Willow classic with clear wings) */
     shred:D("Static","small","wild","phones",["glasses"],["stripe"],{skin:S2,hair:"#5A3A22",top:"#4a4458",bot:"#2D4E9B",shoe:"#EDEDF5",gear:"#26222F"},{sleeve:"long"}),
     drum: D("Rimshot","std","spikes","bandana",[],["skull"],{skin:S1,hair:"#5FC2B2",top:"#A98BF2",bot:"#7A4E24",shoe:"#4A2E18",gear:"#C8508E"},{sleeve:"short",boots:"big"}),   /* Brian's own character: spiky teal hair, pink headband, lilac skull tee, brown jeans, boots */
     blade:D("Kage","slim","ponytail",null,["mask"],["sash"],{skin:S2,hair:"#1E1A24",top:"#26222F",bot:"#26222F",shoe:"#1a1a24",gear:"#26222F",glove:"#EDEDF5"},{sleeve:"none"}),
@@ -159,7 +159,7 @@ var UKHERO=(function(){
     else{c.top="#dfe6f5";c.bot="#9aa3c0";if(c.coat)c.coat="#dfe6f5";c.acc="#b8f0ff";c.gear="#dfe6f5";c.hair="#f0f0ff";c.shoe="#9aa3c0";}
     var d={};for(var j in b)d[j]=b[j];d.c=c;SKC[key]=d;return d;}
   /* ---------- in-game views: the body without arms (the game draws the arms so they aim) ---------- */
-  var OY=36,VC={},FRONTONLY={skull:1,tie:1,chain:1,glow:1,apron:1,scarf:1};
+  var OY=36,VC={},FRONTONLY={skull:1,tie:1,chain:1,glow:1,apron:1,scarf:1,flames:1};   /* flames: the Pyro tech's are on his chest only */
   function colsOf(d,team){var c={};for(var k in d.c)c[k]=d.c[k];c.team=team||"#E8505B";if(!c.acc)c.acc=c.team;if(!c.gear)c.gear="#3a3458";return c;}
   function backView(g,G,d,c,o){var R=P(g);base(g,G,c,o);
     (d.extra||[]).forEach(function(k){if(!FRONTONLY[k]&&EXTRA[k])EXTRA[k](R,G,c);});
@@ -194,7 +194,8 @@ var UKHERO=(function(){
     var ex=hx0+hs-3;R(ex,G.eyeY,1,2,OUT);R(hx0+hs-2,G.eyeY+3,2,1,sh(c.skin,0.7));
     (d.face||[]).forEach(function(f){if(f==="beard"){R(fx-1,G.eyeY+3,hx0+hs-fx+1,G.headBot-G.eyeY-1,c.hair);R(fx,G.headBot,hx0+hs-fx,2,c.hair);}else if(f==="mask")R(fx-1,G.eyeY+2,hx0+hs-fx+2,G.headBot-G.eyeY-2,c.gear);
       else if(f==="shades"){R(ex-1,G.eyeY,3,2,OUT);R(hx0,G.eyeY,hs-3,1,OUT);}else if(f==="glasses"){R(ex-1,G.eyeY-1,3,3,OUT);R(ex,G.eyeY,1,1,"#bfe8ff");R(hx0,G.eyeY,ex-hx0-1,1,OUT);}else if(f==="stache")R(hx0+hs-3,G.eyeY+3,3,1,c.hair);else if(f==="lips")R(hx0+hs-2,G.eyeY+3,2,1,"#c0306a");});
-    if(d.head&&HEAD[d.head])HEAD[d.head](R,G2,c);if(d.head==="phones")R(cx-1,G.headTop+3,3,4,c.gear);}
+    if(d.head==="phones"){R(hx0,G.headTop-2,hs-1,1,c.gear);R(hx0+1,G.headTop-1,1,4,c.gear);R(hx0,G.headTop+3,3,4,c.gear);R(hx0+1,G.headTop+4,1,2,c.acc||sh(c.gear,1.6));}   /* side on: the band over the top, one cup over the ear (back half of the head), not over the eye */
+    else if(d.head&&HEAD[d.head])HEAD[d.head](R,G2,c);}
   /* dir: 0 front, 1 facing right, 2 back. legL/legR swing the legs. Returns the canvas and where its arms join (relative to the body centre the game uses) */
   function view(cls,dir,legL,legR,team,lenL,lenR){var d=skinned(cls);if(!d)return null;var qa=function(v){return Math.round((v||0)*12)/12;},lL=Math.round(Math.max(0,7-(lenL===undefined?7:lenL))),lR=Math.round(Math.max(0,7-(lenR===undefined?7:lenR))),key=cls+"|"+dir+"|"+qa(legL)+"|"+qa(legR)+"|"+lL+"|"+lR+"|"+team;if(VC[key])return VC[key];
     var cv=document.createElement("canvas");cv.width=44;cv.height=52;var g=cv.getContext("2d"),G=geo(d.body),c=colsOf(d,team),o={};for(var k in d.o)o[k]=d.o[k];o.noArms=1;o.legL=qa(legL);o.legR=qa(legR);o.liftL=lL;o.liftR=lR;
@@ -211,9 +212,9 @@ var UKHERO=(function(){
       if(dir===3){frontV(cA.getContext("2d"),GA);sideView(cB.getContext("2d"),GB,d,c,o);}else{backView(cA.getContext("2d"),GA,d,c,o);backView(cB.getContext("2d"),GB,d,c,o);}
       var a=cA.getContext("2d").getImageData(0,0,44,52),b=cB.getContext("2d").getImageData(0,0,44,52),out=g.createImageData(44,52),neck=G.headBot+1,cx=G.cx,tw=rowW(G,G.torsoTop),dk=cx+Math.floor(tw/2)-2;
       for(var y=0;y<52;y++)for(var x=0;x<44;x++){var si,src;if(y<neck){src=b;var sx=x-(dir===3?1:1);if(sx<0)continue;si=(y*44+sx)*4;}else{src=a;var sx2=x>cx+1?x+1:x;if(sx2>43)continue;si=(y*44+sx2)*4;}
-        var di=(y*44+x)*4,al=src.data[si+3];if(!al)continue;var f=(y>=neck&&x>=dk)||(dir===4&&y<neck&&x>=cx+2)?0.78:1;out.data[di]=src.data[si]*f;out.data[di+1]=src.data[si+1]*f;out.data[di+2]=src.data[si+2]*f;out.data[di+3]=al;}
+        var di=(y*44+x)*4,al=src.data[si+3];if(!al)continue;var f=(y>=neck&&x>=dk)?0.78:1;out.data[di]=src.data[si]*f;out.data[di+1]=src.data[si+1]*f;out.data[di+2]=src.data[si+2]*f;out.data[di+3]=al;}
       g.putImageData(out,0,0);if(dir===4&&wing)EXTRA.wings(Rw,G,c);
-      if(dir===4){var R4=P(g),hs4=G.B.hw;R4(cx+Math.floor(hs4/2),G.headTop+Math.round(G.B.hh*0.45),1,Math.max(2,Math.round(G.B.hh*0.35)),c.skin);}}   /* turned away: a sliver of cheek and ear shows */
+      if(dir===4){var R4=P(g),eT=G.headTop+Math.round(G.B.hh*0.4),eB=G.headTop+Math.round(G.B.hh*0.85);for(var ey=eT;ey<eB;ey++){var ex=-1;for(var xx=43;xx>=0;xx--)if(out.data[(ey*44+xx)*4+3]){ex=xx;break;}if(ex>2)R4(ex-1,ey,1,1,ey<eT+2?sh(c.skin,0.85):c.skin);}}}   /* turned away (head turning, not a split face): the back of the head shifted a pixel the way they look, and the cheek and ear just inside its near edge */
     else frontV(g,G);
     outline(cv);var B=G.B,swd=rowW(G,G.torsoTop);
     var v={c:cv,ox:G.cx,oy:OY,hsh:Math.floor(swd/2)+B.aw/2,hsy:G.torsoTop+1-OY,hal:Math.min(11,B.al-1),aw:B.aw,sleeve:o.sleeve==="none"?0:o.sleeve==="short"?0.4:0.85,top:c.top,skin:c.skin,glove:c.glove||c.skin};
