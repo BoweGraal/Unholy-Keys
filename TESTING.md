@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.435
+- The game is now called Push the beat (menus, picker, practice, titles). In-game hints that say "push the amp into the other end" still say amp, because the cart is an amp.
+- Bug fix: the 3rd hit of the Bassist and Blade dancer combos (and the new Bouncer and Bard) threw an error and never went out (missing combo breather since v1.82.410). Check the 3rd swing lands.
+- Balance pass (1,800 simulated 5v5 games on Hard bots, random legal comps). Every hero's win rate went from 35-69% to 43-56%:
+  - Nerfs: Pyro tech (Sparkler 9 to 7 damage, reach 2.5 to 2.2; cannon 30 to 24 damage, fires every 1.8 s instead of 1.5 s; flame jet 45 to 36), Pit boss (HP 480 to 450, Amp blast pellets 9 to 7, Gong shield 30 to 22 per hit), Drummer (mallets 25 to 23), Bard (axe 28 to 25, lute heal 24 to 22, Cleave 46 to 40, Chord 46 to 38, Power chord 28 to 24, Tavern brawl takes 70% damage instead of 60%), Roadie (speaker turret 12 to 10).
+  - Buffs: Bouncer (HP 500 to 560, shoves 26/26/32 to 30/30/38, Brawl punches 24 to 28, grab reach 1.9 to 2.1, grab damage 40 to 44, grab cooldown 8 s to 7 s), Lighting tech (HP 300 to 320, bolt 18 to 24, Spotlight cooldown 9 s to 8 s, Strobe slows 45% instead of 40%), Blade dancer (HP 330 to 350), Keytar (HP 240 to 260, shot 20-90 to 24-100), Bass drummer (HP 520 to 600, bash 40 to 50, charge 30 to 36), Fairy (HP 320 to 340, heal notes 26 to 30), Conductor (baton heal 20 to 24).
+
 ## v1.82.434
 - Push: four new heroes, all playable with bots.
   - Bouncer (tank, Big Lou): Shove 3-hit combo (3rd pushes further); Grab and throw (Q, aim: wall = stun, into an enemy = both hurt); Bodyguard (E, aim at a teammate: half their damage comes to you, dash to them); Brawl ultimate (punches, first one stuns, keep aiming to steer, slow while punching). Alt skill: Velvet rope (enemies can't cross, your team can).
