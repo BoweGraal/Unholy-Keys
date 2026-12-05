@@ -57,20 +57,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.454"></script>
-<script src="tune.js?v=1.82.454"></script>
-<script src="gfx.js?v=1.82.454"></script>
-<script src="chip.js?v=1.82.454"></script>
-<script src="assets.js?v=1.82.454"></script>
-<script src="art.js?v=1.82.454"></script>
-<script src="hero.js?v=1.82.454"></script>
-<script src="slots-world.js?v=1.82.454"></script>
-<script src="chart2.js?v=1.82.454"></script>
-<script src="qr.js?v=1.82.454"></script>
-<script src="voice.js?v=1.82.454"></script>
-<script src="instruments.js?v=1.82.454"></script>
-<script src="kart.js?v=1.82.454"></script>
-<script src="explain.js?v=1.82.454"></script>
+<script src="px8.js?v=1.82.456"></script>
+<script src="tune.js?v=1.82.456"></script>
+<script src="gfx.js?v=1.82.456"></script>
+<script src="chip.js?v=1.82.456"></script>
+<script src="assets.js?v=1.82.456"></script>
+<script src="art.js?v=1.82.456"></script>
+<script src="hero.js?v=1.82.456"></script>
+<script src="slots-world.js?v=1.82.456"></script>
+<script src="chart2.js?v=1.82.456"></script>
+<script src="qr.js?v=1.82.456"></script>
+<script src="voice.js?v=1.82.456"></script>
+<script src="instruments.js?v=1.82.456"></script>
+<script src="kart.js?v=1.82.456"></script>
+<script src="explain.js?v=1.82.456"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -769,6 +769,7 @@ body.gaming-free #moveHint{display:none}
 #fdUI .fd-hand i{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#F5C518 70%);box-shadow:0 0 8px rgba(245,197,24,.7);pointer-events:none;opacity:.7}
 #fdUI .fd-hand.on{border-style:solid;border-color:#F5C518;box-shadow:0 0 14px rgba(245,197,24,.7)}#fdUI .fd-hand.sync i{opacity:.7}#fdUI .fd-hand.on i{opacity:1}
 #fdUI.free .fd-hand{display:none}
+#fdUI.nors .fd-ring[data-i="1"],#fdUI.nohands .fd-hand{visibility:hidden!important;pointer-events:none!important}
 #fdPlan{display:none;position:fixed;left:0;right:0;bottom:0;height:50vh;height:50dvh;z-index:23;box-sizing:border-box;padding:8px 10px;background:linear-gradient(rgba(14,10,28,.93),rgba(10,8,22,.98));border-top:2px solid #F5C518;flex-direction:column;gap:6px;overflow-y:auto;color:#fff;font:600 12px 'Silkscreen',ui-monospace,monospace;user-select:none;-webkit-user-select:none}
 body.fd-plan #fdPlan{display:flex}
 @media (pointer:fine){#fdPlan{height:auto;max-height:50vh;max-height:50dvh}}   /* a computer: only as tall as it needs, so you can see the dancing above it */
@@ -4198,7 +4199,10 @@ var GAME=(function(){
      A dance button picks the dance; its own move buttons add variety; the two dots steer it (each -1..1).
      Freestyle (0) is the grab-your-limbs dance below. */
   var fStyle=0,fSub=0,fCtl=[0,0,0,0],fHeld=[null,null],fdBuilt=false,fHand=[null,null],fHandP=[null,null],fBack=0,fFace=0;   /* fFace: the way the left stick last pointed (0-7), you keep facing it after you let go */
-  function stickFace(){if(fStyle>0&&fStyle!==7&&fStyle!==9&&Math.hypot(fCtl[0],fCtl[1])>0.3)fFace=ART.face8(fCtl[0],fCtl[1],fFace);return fFace;}
+  var RSU={};function rsUsed(st,sb){var k=st+"."+sb;if(RSU[k]!==undefined)return RSU[k];var u=false;   /* does the right stick change this dance at all? (tried both ways at a spread of beats) */
+    try{for(var bp=0;bp<8&&!u;bp+=0.37){var o0=JSON.stringify(ART.dance(st,sb,[0,0,0,0],bp));[[0,-1],[0,1],[1,0],[-1,0],[0,-0.4],[0.4,0]].forEach(function(v){if(!u&&JSON.stringify(ART.dance(st,sb,[0,0,v[0],v[1]],bp))!==o0)u=true;});}}catch(e){u=true;}
+    return RSU[k]=u;}
+  function stickFace(){if(fStyle===7){if(Math.abs(fCtl[0])>0.3)fFace=fCtl[0]>0?1:3;}else if(fStyle>0&&fStyle!==3&&fStyle!==9&&Math.hypot(fCtl[0],fCtl[1])>0.3)fFace=ART.face8(fCtl[0],fCtl[1],fFace);return fFace;}   /* the worm: the side you last wriggled to */
      /* fBack: quarter turns from facing front (0 front, 1 right, 2 away, 3 left): 90 and 180 turn you and you stay that way. Sent as fd.b: 1 = away, 2 = right, 3 = left (1 matches the old turned-round flag) */
   var shufT=0,shufArm=true,shufSpin=false;
   window.ukFdStick=function(x,y){window.__fdStick=x===null?null:[x,y];};window.ukShuf=function(){return{spin:mySpin.on,shufSpin:shufSpin,vel:+mySpin.vel.toFixed(2),arm:shufArm,t:shufT,fd:fdState(),xy:me()?[+me().tx.toFixed(3),+me().ty.toFixed(3)]:null};};   /* tests */   /* Shuffle: stick out sideways = the T-step that way (facing front); stick to the top edge = a turnaround spin, once per push */
@@ -4431,6 +4435,7 @@ var GAME=(function(){
     fdBuild();
     var ui=document.getElementById("fdUI"),d=ART.DANCES[fStyle];
     ui.classList.toggle("free",fStyle===0);
+    ui.classList.toggle("nors",fStyle>0&&!rsUsed(fStyle,fSub));ui.classList.toggle("nohands",fStyle===7);   /* a stick or hand control that does nothing in this dance isn't shown */
     Array.prototype.forEach.call(ui.querySelectorAll(".fd-col button[data-s]"),function(b){b.classList.toggle("on",+b.getAttribute("data-s")===fStyle);});
     var sb=ui.querySelector(".fd-subs");sb.textContent="";
     d.subs.forEach(function(nm,k){var b=document.createElement("button");if(fStyle===3&&k===1&&fSub===1)nm="Pop it";b.textContent=nm;b.setAttribute("data-sub",k);b.className=k===fSub?"on":"";b.title=nm+"  ("+"ZXCVB".charAt(k)+")";b.onclick=function(e){e.stopPropagation();b.blur();fdSub(k);};sb.appendChild(b);});
@@ -12198,7 +12203,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.454",SERVER_VERSION="";
+var PAGE_VERSION="1.82.456",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13594,8 +13599,9 @@ function renderLoop(){
       /* ...and the turn arrows turn you from there, on top: holding the stick (angled, or walking) and tapping a turn arrow still turns you */
       if(cdn===4&&cfd&&GAME.mode==="free"&&!(rpo&&rpo.dir!==undefined)&&!(ids[i]===myId&&GAME.spinDir>=0)&&!(ids[i]!==myId&&fdSpinDir(cfd)>=0)){
         var me9=ids[i]===myId,base9=0;
-        if(cfd.s===7&&cfd.c&&Math.abs((cfd.cs||cfd.c)[0])>30)base9=(cfd.cs||cfd.c)[0]>0?1:3;   /* the worm faces the way you're wriggling it */
+        if(cfd.s===7){var wf9=me9?GAME.fdFace:(cfd.f|0);base9=cfd.c&&Math.abs((cfd.cs||cfd.c)[0])>30?((cfd.cs||cfd.c)[0]>0?1:3):(wf9===3?3:1);}   /* the worm faces the way you're wriggling it, and stays that way when you stop */
         else if(cfd.s===9&&fdTurn(wk,me9,vx,vy,pnow))base9=wk.face|0;   /* the Shuffle still faces the way it travels */
+        else if(cfd.s===3){if(fdTurn(wk,me9,vx,vy,pnow))base9=wk.face|0;else if(cfd.c){var ax9=(cfd.cs||cfd.c)[0]/100,ay9=(cfd.cs||cfd.c)[1]/100;if(Math.hypot(ax9,ay9)<0.92&&Math.abs(ax9)>0.3)base9=ax9>0?4:7;}}   /* Shake it keeps its own facing (away from the crowd), as it was before the sticky facing */
         else base9=me9?GAME.fdFace:(cfd.f|0);   /* everyone else: the way your left stick last pointed, and you stay facing it */
         var ti9=me9?GAME.turnI:(cfd.ti!==undefined?cfd.ti:-999),add9=ti9!==-999?ti9:(cfd.b?2*[0,2,1,3][cfd.b]:0),S8F=[0,4,1,5,2,6,3,7];   /* mid-turn: how far round the sweep is; otherwise where the arrows left you */
         AVDIR=S8F[(((S8F.indexOf(base9)+add9)%8)+8)%8];}
@@ -13663,8 +13669,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.454"></script>
-<script src="keyquest.js?v=1.82.454"></script>
+<script src="lab.js?v=1.82.456"></script>
+<script src="keyquest.js?v=1.82.456"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and

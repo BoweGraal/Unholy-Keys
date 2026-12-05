@@ -1688,6 +1688,20 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.456
+Worm facing, unused controls hidden
+- Worm: the forward surge now goes the way the worm faces (it used to surge right even when facing left, so it looked like it was going backwards). It also keeps facing the side you last wriggled to when you let go.
+- Free dance hides controls that do nothing in the current dance:
+  - The right stick is hidden for Robot Wave/Pop, all of MJ, Carlton Variation/Jump on it. This is worked out automatically by checking whether the stick changes the dance at all.
+  - The hand controls are hidden for the Worm.
+- Test: free dance > The worm, wriggle left then let go (stays facing left, head leads). Pick MJ: no right stick. Pick Headbang: both sticks and hands.
+- Shared art.js changed (worm surge): Render redeploy.
+
+## v1.82.455
+Shake it facing restored
+- Shake it ignores the sticky left-stick facing again. It stays facing away, as it did before v454 (walking at the stick's edge and the angled lean still work like before).
+- Test: free dance > Shake it, push the left stick every way and let go. The dancer stays facing away.
+
 ## v1.82.454
 Free dance: left stick sets your facing
 - The turn arrow buttons are gone.
