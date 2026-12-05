@@ -437,7 +437,7 @@ module.exports = function(api) {
     }
     if (now - k.posAt > 110) { k.posAt = now; b.x = +(k.x / I.w).toFixed(4); b.y = +(k.y / I.h).toFixed(4); b.act({ type: "pos", x: b.x, y: b.y }); }
   }
-  /* Push the amp: the referee's state (rooms[...].round.push) tells the bot everything; ART.PUSH.bot decides where to go and what to swing */
+  /* Push the beat: the referee's state (rooms[...].round.push) tells the bot everything; ART.PUSH.bot decides where to go and what to swing */
   function push(b, now, rd) {
     var r = rooms[b.room], srd = r && r.round, P = ARTX && ARTX.PUSH, C = ARTX && ARTX.CTF; if (!srd || !srd.push || !P) return;
     var c = srd.push, I = c.I, st = c.st, id = b.viewerId; P.teamOf(st, id);

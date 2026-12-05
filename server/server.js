@@ -288,7 +288,7 @@ try {
   vmx.createContext(actx); vmx.runInContext(fs.readFileSync(path.join(__dirname, "..", "art.js"), "utf8"), actx);
   CTF = (actx.window.ART || actx.ART).CTF; PUSH = (actx.window.ART || actx.ART).PUSH || null;
 } catch (e) { console.log("capture the flag rules not loaded:", e.message); }
-/* Push the amp: the referee's state for everyone (the map goes in the round message only) */
+/* Push the beat: the referee's state for everyone (the map goes in the round message only) */
 function pushPublic(c, withMap) { var o = PUSH.pub(c.st, Date.now()); if (withMap) o.map = c.map; return o; }
 function pushScores(code, c) { var r = rooms[code]; if (!r) return; for (var id in c.st.score) { var v = r.viewers.get(id); if (v) { v.roundScore = Math.round(c.st.score[id]); v.danced = true; } } }
 function pushSend(code, c, ev) { c.sentAt = Date.now(); var m = pushPublic(c, false); m.type = "push"; m.ev = ev || []; broadcast(code, m); }
@@ -660,7 +660,7 @@ var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.434";
+var VERSION = "1.82.435";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);
@@ -1235,11 +1235,11 @@ function onMessage(ws, raw, isBinary) {
     if (msg.type === "vote") { castVote(ws, ws.viewerId, msg.id, 1); return; }
     if (msg.type === "gvote-pick") { if (allow(ws, "gv", 10, 2)) gvotePick(ws.room, ws.viewerId, msg.m); return; }
     if (msg.type === "svote-pick") { if (allow(ws, "sv", 10, 2)) svotePick(ws.room, ws.viewerId, msg.k); return; }
-    if (msg.type === "push-bot") {   /* Push the amp: pick the hero for a bot on your team */
+    if (msg.type === "push-bot") {   /* Push the beat: pick the hero for a bot on your team */
       var rdB = rooms[ws.room] && rooms[ws.room].round, pcB = rdB && rdB.push; if (!pcB || !PUSH.botPick || (rdB.phase !== "countdown" && rdB.phase !== "play")) return;
       var bsB = {}; rooms[ws.room].viewers.forEach(function(v) { if (v.ws && v.ws.bot) bsB[v.ws.viewerId] = 1; });
       pushSend(ws.room, pcB, PUSH.botPick(pcB.st, pcB.I, ws.viewerId, String(msg.id || ""), String(msg.c || ""), function(id) { return !!bsB[id]; }, Date.now(), rdB.phase === "countdown")); return; }
-    if (msg.type === "push-act" || msg.type === "push-pick") {   /* Push the amp: a move (maul, wall, boulder, super), or picking your class */
+    if (msg.type === "push-act" || msg.type === "push-pick") {   /* Push the beat: a move (maul, wall, boulder, super), or picking your class */
       var prd3 = rooms[ws.room] && rooms[ws.room].round, pc3 = prd3 && prd3.push; if (!pc3 || !allow(ws, "pushact", 14, 8)) return;
       if (msg.type === "push-pick") { if (prd3.phase === "countdown" || (prd3.phase === "play" && (!PUSH.canSwap || PUSH.canSwap(pc3.I, pc3.st, ws.viewerId, Date.now())))) { var r3 = rooms[ws.room], bset3 = {}; if (r3) r3.viewers.forEach(function(v) { if (v.ws && v.ws.bot) bset3[v.ws.viewerId] = 1; });
           var pev = PUSH.tryPick ? PUSH.tryPick(pc3.st, ws.viewerId, String(msg.c || "shred"), function(id) { return !!bset3[id]; }, Date.now()) : (PUSH.pick(pc3.st, ws.viewerId, String(msg.c || "shred")), []); if (PUSH.setLoad && msg.load && typeof msg.load === "object" && pc3.st.cls[ws.viewerId] === String(msg.c)) PUSH.setLoad(pc3.st, ws.viewerId, msg.load); pushSend(ws.room, pc3, pev); } return; }   /* the hero's rewards loadout (skin, alt weapon, ...) comes with the pick */   /* the team rules: tank cap, keep a tank and a healer */
