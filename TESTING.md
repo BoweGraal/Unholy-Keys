@@ -1688,6 +1688,15 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.463
+Bard Tavern brawl: taunt + whirlwind
+- Tavern brawl keeps its 2 s taunt and damage cut, and the Bard now also spins a whirlwind for 3 s. Every 0.3 s it hits every enemy within 2.2 tiles for 11 (about 110 if they stay in it). Taunted enemies walk straight into it.
+- While spinning, the Bard moves at 85% speed and can't use normal swings. The body spins round, with a red/green trail.
+- Cooldown is 16 s (was 9 s).
+- Headless: 10 whirl hits, 110 to an enemy next to him, 0 to one 4 tiles away. Balance (120 random Hard games): Bard 52%.
+- Shared art.js changed (new "whirl" state): Render redeploy.
+- Test: Push the beat as the Bard, press TAUNT near enemies. They come at you, you spin and hit them for 3 s, and TAUNT then waits 16 s.
+
 ## v1.82.462
 Bard self heal only on the third hit
 - Green hits 1 and 2 heal only the nearest teammate in the cone. With nobody there, they heal no one, so the Bard no longer heals himself.
