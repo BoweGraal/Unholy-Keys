@@ -1688,6 +1688,34 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.431
+- Controller typing: pressing A on a text box (your name, room code, chat) opens an on-screen keyboard: D-pad + A to type, X deletes, Y space, Start/DONE finishes, B cancels.
+- Menus with a controller: the first press lands on the big button nearest the middle (not the fullscreen icon in the corner); B presses the screen's own Back / Close button when it has one (so the character creator asks to save), else Esc.
+- Checked with a simulated controller: main menu, character creator, Key Quest setup + a minigame, join, every practice game.
+
+## v1.82.430
+- Button hints follow the device you're using right now: keyboard/mouse, touch, or a controller (Xbox, PlayStation or Switch names, detected from the pad). Pick up a controller and on-screen hints rewrite as you watch ("Space" -> A / ✕, "(Esc)" -> B, Shift -> LT, WASD/arrows -> left stick, "Q spin" -> X, PlayStation names -> your pad's); touch the keyboard and they switch back. Push hints and tips follow too.
+- Controller strip at the bottom: in menus "A Select · B Back · Menu Skip/start"; on the dance floor "L Walk · A Dance · X B Y Moves · D-pad Buttons"; in a game, a legend of that game's buttons (every game, in your pad's names).
+- Controller support everywhere in the game (not the PC studio page):
+  - Dance floor / jam room: left stick walks (it used to move a menu highlight), A dances, X/B/Y moves, D-pad picks an on-screen button and A presses it.
+  - Target dance: any face button hits the next target; hold to ride a swoop. Note highway (7 keys): LT LB D-pad left, D-pad down/A, X/D-pad right, RB/Y, RT/B, key caps show the buttons. 4 keys: D-pad or X A Y B.
+  - Walk race: the left stick is your cursor, trace each dance with it.
+  - Push hero picker, Sweep word quiz, scoreboard and Play of the game work like menus (D-pad + A); B never quits a game from them; B skips Play of the game.
+- Tested every practice game with a simulated controller (stick, A/B/X/Y, triggers): no errors.
+
+## v1.82.429
+- Drummer: now a mid-range melee hero. Mallets swing (2.6 tiles, wide arc, hands take turns, 25 dmg / 0.4 s; Big mallets variant 34 dmg / 0.58 s, 3.0 reach) instead of thrown boomerang sticks. Drum solo still throws sticks. Bots fight close. The sticks are drawn as real bass mallets (light wooden handle, big round felt head).
+- End screen: VICTORY / DEFEAT strip with every player posed (winners cheering and bouncing with arms up, losers slumped and dimmed with a sweat drop), a gold star over the MVP. Awards row: Most damage, Most healing, Most KOs, On the amp, Most assists (new per-player stats tracked by the rules).
+- TUNE button sits below the mini leaderboard instead of on top of it.
+
+## v1.82.428
+- Push: Play of the game. The client keeps a rolling 12 s replay buffer (20 snapshots/s) and each player's best stretch (KOs, especially multi-KOs; saves, pulls, heals, blocks and hits count a little). At the end, the MVP's clip plays full screen through the normal renderer with the camera on them ("PLAY OF THE GAME", name + hero, SKIP), then the scoreboard.
+- Scoreboard: a MATCH MVP card with their hero, KOs, assists and points, and a PLAY OF THE GAME button to watch it again.
+- Songs: the starting song is now random from the game's songs (was always Dip).
+
+## v1.82.427
+- Push hero picker (phone): the TUNE button no longer shows over the picker or scoreboards (only while playing); the title sits below the EXIT button; long names (Conductor) fit their cards; the team line shows the role lock (TANK x/1 · HEALER x/2 · DPS x/2); the Bass drummer's card shows him with his drum on the harness instead of the old cymbal.
+
 ## v1.82.426
 - Phone instrument, upright: the pitch bar now stands up the left side (ROOT at the bottom, highest at the top) for the left thumb; the stage sits top right and the arrow keys sit low on the right for the right thumb. Slide or tap up/down the bar to change pitch. Sideways layout unchanged.
 
