@@ -96,7 +96,7 @@ var UKHERO=(function(){
     belt:function(R,G,c){var w=rowW(G,G.legTop-2);R(G.cx-Math.floor(w/2),G.legTop-2,w,2,c.gear);R(G.cx-1,G.legTop-2,3,2,"#F5C518");},
     chain:function(R,G,c){for(var i=0;i<6;i++)R(G.cx-3+i,G.torsoTop+2+Math.abs(i-2.5)|0,1,1,"#C9CED8");},
     scarf:function(R,G,c){R(G.cx-4,G.torsoTop-1,9,2,c.acc);R(G.cx+2,G.torsoTop+1,2,5,c.acc);},
-    cape:function(R,G,c){var w=rowW(G,G.torsoTop)+4,sw=G.sway||0,H=G.foot-G.torsoTop-3;[[G.cx-Math.floor(w/2),c.acc],[G.cx+Math.ceil(w/2)-1,sh(c.acc,0.7)]].forEach(function(e){R(e[0],G.torsoTop,1,H-4,e[1]);R(e[0]+sw,G.torsoTop+H-4,1,4,e[1]);});},
+    cape:function(R,G,c){var w=rowW(G,G.torsoTop)+4,sw=G.sway||0,H=G.foot-G.torsoTop-3;[[G.cx-Math.floor(w/2),(c.cape||c.acc)],[G.cx+Math.ceil(w/2)-1,sh((c.cape||c.acc),0.7)]].forEach(function(e){R(e[0],G.torsoTop,1,H-4,e[1]);R(e[0]+sw,G.torsoTop+H-4,1,4,e[1]);});},
     sash:function(R,G,c){for(var y=G.torsoTop;y<G.legTop;y++){var u=(y-G.torsoTop)/(G.legTop-G.torsoTop),w=rowW(G,y);R(Math.round(G.cx-w/2+u*(w-3)),y,3,1,c.team);}},
     stripe:function(R,G,c){R(G.cx-1,G.torsoTop,3,G.legTop-G.torsoTop,c.team);},
     vest:function(R,G,c){for(var y=G.torsoTop;y<G.legTop;y++){var w=rowW(G,y),x0=G.cx-Math.floor(w/2);R(x0,y,3,1,c.gear);R(x0+w-3,y,3,1,c.gear);}},
@@ -145,7 +145,7 @@ var UKHERO=(function(){
     cond: D("Maestro","slim","long",null,["stache"],["tie","tails"],{skin:S1,hair:"#D8D8E0",top:"#1e1a2a",bot:"#1e1a2a",shoe:"#0e0a14"},{sleeve:"long"}),
     /* the launch four (Brian's picks, Dec 5 2026) */
     bnc:  D("Big Lou","heavy","buzz","cap",["beard"],["hivis"],{skin:S2,hair:"#3a2a1e",top:"#26222F",bot:"#2a2a34",shoe:"#1a1a24",gear:"#1a1a24"},{sleeve:"short",boots:"big"}),
-    lute: D("Lyric","slim","ponytail","feather",["stache"],["sash","pouch"],{skin:S2,hair:"#3a2a1e",top:"#9B2A3A",bot:"#26222F",shoe:"#4A2E18",gear:"#26222F",acc:"#F5C518"},{sleeve:"long",boots:"big"}),
+    lute: D("Lyric","slim","ponytail","feather",["stache"],["sash","pouch"],{skin:S2,hair:"#3a2a1e",top:"#9B2A3A",bot:"#26222F",shoe:"#4A2E18",gear:"#26222F",acc:"#F5C518",cape:"#5e1020"},{sleeve:"long",boots:"big"},["cape"]),   /* a deep crimson cape (Brian, Dec 5) */
     pyro: D("Blaze","slim","ponytail","phones",[],["flames"],{skin:S1,hair:"#FF8A1F",top:"#1a1a24",bot:"#1a1a24",shoe:"#26222F",gear:"#26222F",acc:"#F5D03C"},{sleeve:"long",boots:"big",coat:1}),
     light:D("Strobe","small","wild","goggles",[],["hivis"],{skin:S3,hair:"#9B7FE0",top:"#26222F",bot:"#2a2a34",shoe:"#EDEDF5",gear:"#3DF2FF",glove:"#26222F"},{sleeve:"long",boots:"big"})};
 
@@ -165,9 +165,9 @@ var UKHERO=(function(){
     (d.extra||[]).forEach(function(k){if(!FRONTONLY[k]&&EXTRA[k])EXTRA[k](R,G,c);});
     var skinBack=d.hair==="bald"||d.hair==="mohawk";R(G.hx0,G.headTop,G.B.hw,G.B.hh,skinBack?c.skin:c.hair);if(skinBack)R(G.hx0,G.eyeY,G.B.hw,3,c.skin);
     (HAIR[d.hair]||HAIR.bald)(R,G,c);if(d.head&&HEAD[d.head]&&d.head!=="visor"&&d.head!=="goggles")HEAD[d.head](R,G,c);
-    if((d.under||[]).indexOf("cape")>=0){var w=rowW(G,G.torsoTop)+2;for(var y=G.torsoTop;y<G.foot-3;y++){var ww=w+Math.round((y-G.torsoTop)*0.25),so=Math.round((G.sway||0)*Math.max(0,(y-G.torsoTop)/(G.foot-3-G.torsoTop)-0.5)*3);R(G.cx-Math.floor(ww/2)+so,y,ww,1,y%4?c.acc:sh(c.acc,0.85));}}}
+    if((d.under||[]).indexOf("cape")>=0){var w=rowW(G,G.torsoTop)+2;for(var y=G.torsoTop;y<G.foot-3;y++){var ww=w+Math.round((y-G.torsoTop)*0.25),so=Math.round((G.sway||0)*Math.max(0,(y-G.torsoTop)/(G.foot-3-G.torsoTop)-0.5)*3);R(G.cx-Math.floor(ww/2)+so,y,ww,1,y%4?(c.cape||c.acc):sh((c.cape||c.acc),0.85));}}}
   function sideView(g,G,d,c,o){var R=P(g),B=G.B,cx=G.cx,tw=Math.max(5,Math.round(B.sw*0.5)),robe=o.bot==="robe";
-    if((d.under||[]).indexOf("cape")>=0){var ch=G.foot-3-G.torsoTop,tr=G.trail||0;for(var cy=0;cy<ch;cy++){var u=cy/ch,ox=Math.round(u*u*(1+tr*2)+(G.bnc&&u>0.6?1:0));R(cx-Math.floor(tw/2)-2-ox,G.torsoTop+cy,3,1,cy%4?c.acc:sh(c.acc,0.85));}}   /* the cape streams back, more when running */
+    if((d.under||[]).indexOf("cape")>=0){var ch=G.foot-3-G.torsoTop,tr=G.trail||0;for(var cy=0;cy<ch;cy++){var u=cy/ch,ox=Math.round(u*u*(1+tr*2)+(G.bnc&&u>0.6?1:0));R(cx-Math.floor(tw/2)-2-ox,G.torsoTop+cy,3,1,cy%4?(c.cape||c.acc):sh((c.cape||c.acc),0.85));}}   /* the cape streams back, more when running */
     if(d.extra.indexOf("tails")>=0){var tn=Math.round(B.ll*0.6),tt=G.trail||0;R(cx-Math.floor(tw/2)-1,G.legTop,2,tn-2,c.top);R(cx-Math.floor(tw/2)-1-tt,G.legTop+tn-2,2,2,c.top);}
     /* legs: the far one darker; walking swings them */
     /* legs: hip, knee, foot. The game's walk cycle gives each leg a swing angle and how high its foot lifts; a lifting foot
