@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.433
+- Push: Willow is now the Fairy (the class was Bard; a new lute Bard is coming). Short like Static, clear fairy wings (behind her side on, on her back from behind), and she floats a little off the floor with a gentle bob. Floating: floor traps (cable trap), slow zones and the Wall of death fire trail miss her, same as a jump.
+
 ## v1.82.432
 - Hero rig: new parts for the upcoming heroes (fairy wings, flames hem, lanyard pass, belt pouch, cable coil, star, head lamp, earpiece, floppy feathered hat, welding mask, flower crown). Nothing in the game uses them yet; they're on the hero look picker page.
 

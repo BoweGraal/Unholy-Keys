@@ -132,7 +132,7 @@ var UKHERO=(function(){
   function D(name,body,hair,head,face,extra,c,o,under){return{name:name,body:body,hair:hair,head:head,face:face||[],extra:extra||[],c:c,o:o||{},under:under||[]};}
   var CAST={
     bass: D("Ironside","broad","bald",null,["beard","shades"],["pads","spikes","belt","sash"],{skin:S3,hair:"#3a2a1e",top:"#26222F",bot:"#4a4458",shoe:"#1a1a24",gear:"#3a3448"},{sleeve:"none",boots:"big"}),
-    bard: D("Willow","slim","long","tiara",[],["sash"],{skin:S1,hair:"#E0B850",top:"#2F8F6A",bot:"#2F8F6A",shoe:"#5A3A22",acc:"#F5C518"},{bot:"robe",sleeve:"long"},["cape"]),
+    bard: D("Willow","small","long","tiara",[],["sash"],{skin:S1,hair:"#E0B850",top:"#2F8F6A",bot:"#2F8F6A",shoe:"#5A3A22",acc:"#F5C518",wing:"#cff6ff"},{bot:"robe",sleeve:"long"},["wings","cape"]),   /* the Fairy (Brian's pick: Willow classic with clear wings) */
     shred:D("Static","small","wild","phones",["glasses"],["stripe"],{skin:S2,hair:"#5A3A22",top:"#4a4458",bot:"#2D4E9B",shoe:"#EDEDF5",gear:"#26222F"},{sleeve:"long"}),
     drum: D("Rimshot","std","spikes","bandana",[],["skull"],{skin:S1,hair:"#5FC2B2",top:"#A98BF2",bot:"#7A4E24",shoe:"#4A2E18",gear:"#C8508E"},{sleeve:"short",boots:"big"}),   /* Brian's own character: spiky teal hair, pink headband, lilac skull tee, brown jeans, boots */
     blade:D("Kage","slim","ponytail",null,["mask"],["sash"],{skin:S2,hair:"#1E1A24",top:"#26222F",bot:"#26222F",shoe:"#1a1a24",gear:"#26222F",glove:"#EDEDF5"},{sleeve:"none"}),
@@ -197,7 +197,9 @@ var UKHERO=(function(){
     G.sway=lL>lR?-1:lR>lL?1:0;G.bnc=Math.max(lL,lR)>=2?1:0;G.trail=dir===1?(Math.abs(qa(legL)-qa(legR))>0.25||Math.max(lL,lR)>=2?1:0):0;
     if(dir===2)G.sway=-G.sway;
     function frontV(gg,GG){var R=P(gg);(d.under||[]).forEach(function(k){EXTRA[k]&&EXTRA[k](R,GG,c);});base(gg,GG,c,o);d.extra.forEach(function(k){EXTRA[k]&&EXTRA[k](R,GG,c);});(HAIR[d.hair]||HAIR.bald)(R,GG,c);d.face.forEach(function(k){FACE[k]&&FACE[k](R,GG,c);});if(d.head&&HEAD[d.head])HEAD[d.head](R,GG,c);}
-    if(dir===1)sideView(g,G,d,c,o);else if(dir===2)backView(g,G,d,c,o);
+    var wing=(d.under||[]).concat(d.extra||[]).indexOf("wings")>=0,Rw=P(g);   /* fairy wings: behind her side on, over her back from behind */
+    if(dir===1){if(wing){var tw0=G.torsoTop,W1=c.wing||"#bff4ff",W2=sh(c.wing||"#bff4ff",0.8);for(var wi=0;wi<8;wi++){var wr=7-Math.abs(wi-3);Rw(G.cx-3-wr,tw0-6+wi,wr+2,1,W1);}for(var wj=0;wj<6;wj++){var wr2=4-Math.abs(wj-2);Rw(G.cx-2-wr2,tw0+3+wj,wr2+1,1,W2);}Rw(G.cx-8,tw0-3,2,1,"#ffffff");}sideView(g,G,d,c,o);}
+    else if(dir===2){backView(g,G,d,c,o);if(wing)EXTRA.wings(Rw,G,c);}
     else if(dir===3||dir===4){   /* three-quarter views (turned to the right; the left ones are mirrored): the body from the front (or back), turned:
          the far side narrows a pixel and falls into shadow; the head from the side view (the face and nose looking the way they turn), or from behind shifted round */
       var mk=function(){var x=document.createElement("canvas");x.width=44;x.height=52;return x;},cA=mk(),cB=mk(),GA=geo(d.body),GB=geo(d.body);GA.sway=GB.sway=G.sway;GA.bnc=GB.bnc=G.bnc;GA.trail=GB.trail=0;
@@ -205,7 +207,7 @@ var UKHERO=(function(){
       var a=cA.getContext("2d").getImageData(0,0,44,52),b=cB.getContext("2d").getImageData(0,0,44,52),out=g.createImageData(44,52),neck=G.headBot+1,cx=G.cx,tw=rowW(G,G.torsoTop),dk=cx+Math.floor(tw/2)-2;
       for(var y=0;y<52;y++)for(var x=0;x<44;x++){var si,src;if(y<neck){src=b;var sx=x-(dir===3?1:1);if(sx<0)continue;si=(y*44+sx)*4;}else{src=a;var sx2=x>cx+1?x+1:x;if(sx2>43)continue;si=(y*44+sx2)*4;}
         var di=(y*44+x)*4,al=src.data[si+3];if(!al)continue;var f=(y>=neck&&x>=dk)||(dir===4&&y<neck&&x>=cx+2)?0.78:1;out.data[di]=src.data[si]*f;out.data[di+1]=src.data[si+1]*f;out.data[di+2]=src.data[si+2]*f;out.data[di+3]=al;}
-      g.putImageData(out,0,0);
+      g.putImageData(out,0,0);if(dir===4&&wing)EXTRA.wings(Rw,G,c);
       if(dir===4){var R4=P(g),hs4=G.B.hw;R4(cx+Math.floor(hs4/2),G.headTop+Math.round(G.B.hh*0.45),1,Math.max(2,Math.round(G.B.hh*0.35)),c.skin);}}   /* turned away: a sliver of cheek and ear shows */
     else frontV(g,G);
     outline(cv);var B=G.B,swd=rowW(G,G.torsoTop);
