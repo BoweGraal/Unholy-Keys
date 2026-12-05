@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.452
+Free dance view toggle
+- The WIDE/NEAR button is now a two-part switch: the lit half is the view you are in (it used to show the view you would switch to, so it read backwards).
+- WIDE never zooms past normal and NEAR is always in close, even on tall phones.
+- Moved to the top-left corner (portrait) or just right of the dance list (landscape), clear of the style tabs and lists.
+- Test: free dance on a phone, tap the switch both ways in portrait and landscape. WIDE shows the whole room.
+
 ## v1.82.451
 - Free dance: dances no longer reset or skip. The tempo detector re-anchors its beat grid every half second, which sent the dance's beat count back to 0 (or ahead) each time, so moves built on bars and phrases kept restarting. The count now runs on continuously, following the beat's phase without jumping whole beats, so every dance plays its full loop.
 

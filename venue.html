@@ -57,20 +57,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.451"></script>
-<script src="tune.js?v=1.82.451"></script>
-<script src="gfx.js?v=1.82.451"></script>
-<script src="chip.js?v=1.82.451"></script>
-<script src="assets.js?v=1.82.451"></script>
-<script src="art.js?v=1.82.451"></script>
-<script src="hero.js?v=1.82.451"></script>
-<script src="slots-world.js?v=1.82.451"></script>
-<script src="chart2.js?v=1.82.451"></script>
-<script src="qr.js?v=1.82.451"></script>
-<script src="voice.js?v=1.82.451"></script>
-<script src="instruments.js?v=1.82.451"></script>
-<script src="kart.js?v=1.82.451"></script>
-<script src="explain.js?v=1.82.451"></script>
+<script src="px8.js?v=1.82.452"></script>
+<script src="tune.js?v=1.82.452"></script>
+<script src="gfx.js?v=1.82.452"></script>
+<script src="chip.js?v=1.82.452"></script>
+<script src="assets.js?v=1.82.452"></script>
+<script src="art.js?v=1.82.452"></script>
+<script src="hero.js?v=1.82.452"></script>
+<script src="slots-world.js?v=1.82.452"></script>
+<script src="chart2.js?v=1.82.452"></script>
+<script src="qr.js?v=1.82.452"></script>
+<script src="voice.js?v=1.82.452"></script>
+<script src="instruments.js?v=1.82.452"></script>
+<script src="kart.js?v=1.82.452"></script>
+<script src="explain.js?v=1.82.452"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -852,9 +852,12 @@ body.fd-plan #fdUI .fd-pads,body.fd-plan #fdUI .fd-col,body.fd-plan #fdUI .fd-su
 #fdPlan .pl-subs button{border-color:#3DF2FF;color:#3DF2FF;background:rgba(8,26,36,.9)}#fdPlan .pl-subs button.on{background:#3DF2FF;color:#0a1020;border-color:#fff}
 #fdPlan .pl-add{align-self:stretch;border:2px solid #3DF2FF;background:rgba(61,242,255,.12);color:#3DF2FF;font-size:14px;padding:14px;text-align:center}   /* sits where the sub-style box used to be */#fdPlan .pl-add:disabled{opacity:.4}
 #fdUI .fd-moveName{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:42px;font:800 13px 'Silkscreen',ui-monospace,monospace;color:#fff;text-shadow:0 0 8px #D354A0,0 2px 0 #000;white-space:nowrap;pointer-events:none;letter-spacing:.5px}
-#fdUI .fd-mini{position:absolute;left:max(8px,env(safe-area-inset-left));bottom:14px;transform:none;margin:0;z-index:30;display:grid;grid-template-columns:1fr;width:min(64px,20vw);gap:0;pointer-events:none;background:rgba(20,18,32,.88);border:1px solid rgba(245,208,60,.6)}
+#fdUI .fd-mini{position:absolute;left:max(8px,env(safe-area-inset-left));top:max(10px,env(safe-area-inset-top));bottom:auto;transform:none;margin:0;z-index:30;display:grid;grid-template-columns:1fr;width:auto;gap:0;pointer-events:none;background:rgba(20,18,32,.88);border:1px solid rgba(245,208,60,.6)}
 #fdUI .fd-mini button{pointer-events:auto;padding:9px 0;border-radius:0;clip-path:none!important;border:0;border-left:1px solid rgba(245,208,60,.45);background:transparent;text-align:center;color:#F5D03C;font:800 11px 'Silkscreen',ui-monospace,monospace;white-space:nowrap;cursor:pointer}
 #fdUI .fd-mini button:first-child{border-left:0}
+#fdUI .fd-mini [data-wide]{display:flex;gap:0;padding:0}
+#fdUI .fd-mini [data-wide] span{padding:8px 9px;color:rgba(245,208,60,.55)}
+#fdUI .fd-mini [data-wide] span.on{background:#F5D03C;color:#111}
 #fdUI .fd-mini button:active{transform:scale(1.1);background:rgba(245,208,60,.35)}
 #fdUI .fd-jump small{font:700 9px 'Silkscreen',ui-monospace,monospace;color:#fff;letter-spacing:.5px}
 #fdUI .fd-jump:active,#fdUI .fd-jump.pop{transform:scale(1.12);background:rgba(245,208,60,.35)}
@@ -2504,7 +2507,7 @@ window.ukGzSet=function(k,z){if(z===1)delete GZS[k];else GZS[k]=z;try{localStora
 var VZ=1,VZ_AY=0.62,FD_WIDE=!!(window.matchMedia&&matchMedia("(pointer:coarse)").matches);try{var fdw=localStorage.getItem("uk_fdwide");if(fdw!==null)FD_WIDE=fdw==="1";}catch(e){}   /* free dance: the WIDE button shows the whole room at normal zoom */
 try{var vzs=localStorage.getItem("uk_vz");VZ=Math.max(1,Math.min(2.6,vzs?+vzs||1:(window.matchMedia&&matchMedia("(pointer:fine)").matches?1.5:1)));}catch(e){}   /* a computer starts a little zoomed in (150%) on the dance floor */
 window.ukWide=function(){return{wide:FD_WIDE,Z:+(VZS.on?VZS.Z:1).toFixed(2)};};
-function vzEff(){return GAME.mode==="free"&&!FD_WIDE&&VZ<=1.001?1.7:VZ;}   /* NEAR on a phone: in close on you */
+function vzEff(){if(GAME.mode!=="free")return VZ;return FD_WIDE?Math.min(VZ,1):Math.max(1.7,VZ);}   /* free dance: WIDE never zooms past normal, NEAR is always in close on you */
 function vzActive(){return !TVSCREEN&&vzEff()>1.001&&(!GAME.mode||GAME.mode==="free")&&!(typeof PIPE!=="undefined"&&PIPE.on);}
 /* the camera: the wheel zoom, plus an automatic push in on you while it's your turn in the spotlight, so you can see (and steer) the whole body */
 /* your spotlight turn: where you've moved to inside the circle with the left stick (-1..1 of the circle; local to your screen) */
@@ -4370,8 +4373,10 @@ var GAME=(function(){
     var placeTurns=function(){var pads=ui.querySelector(".fd-pads");if(!pads)return;var r=pads.getBoundingClientRect();if(!r.width)return;
       var L=ui.querySelector('.fd-turn[data-turn="1"]'),R=ui.querySelector('.fd-turn[data-turn="-1"]');   /* turn right sits on the left edge, turn left on the right */if(L){L.style.left=(6-r.left)+"px";L.style.right="auto";}if(R){R.style.right=(6-(window.innerWidth-r.right))+"px";R.style.left="auto";}};   /* the turn arrows sit out at the screen edges, beside the hand controls */
     window.addEventListener("resize",placeTurns);setInterval(placeTurns,1000);setTimeout(placeTurns,50);
-    var wb=ui.querySelector(".fd-mini [data-wide]");if(wb&&wb.parentNode.parentNode!==ui)ui.appendChild(wb.parentNode);   /* bottom left corner, beside the style tabs */
-    if(wb){var wl=function(){wb.textContent=FD_WIDE?"NEAR":"WIDE";};wl();wb.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();wb.blur();FD_WIDE=!FD_WIDE;try{localStorage.setItem("uk_fdwide",FD_WIDE?"1":"0");}catch(x){}wl();});}
+    var wb=ui.querySelector(".fd-mini [data-wide]");if(wb&&wb.parentNode.parentNode!==ui)ui.appendChild(wb.parentNode);   /* top left corner, clear of the dance lists and style tabs */
+    if(wb){var placeWide=function(){var m=wb.parentNode,c=ui.querySelector(".fd-l");m.style.left="";if(!c)return;var q=c.getBoundingClientRect(),r=m.getBoundingClientRect();if(q.width&&q.top<r.bottom&&q.bottom>r.top&&q.left<r.right)m.style.left=Math.round(q.right+8)+"px";};   /* landscape: the dance list runs to the top, so sit just right of it */
+      window.addEventListener("resize",placeWide);setInterval(placeWide,1000);setTimeout(placeWide,60);
+      var wl=function(){wb.innerHTML='<span class="'+(FD_WIDE?"on":"")+'">WIDE</span><span class="'+(FD_WIDE?"":"on")+'">NEAR</span>';wb.title=FD_WIDE?"Showing the whole room (tap to zoom in on you)":"Zoomed in on you (tap to see the whole room)";};wl();wb.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();wb.blur();FD_WIDE=!FD_WIDE;try{localStorage.setItem("uk_fdwide",FD_WIDE?"1":"0");}catch(x){}wl();});}
     var jb=ui.querySelector(".fd-jump");if(jb)jb.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();jb.blur();react("jump");jb.classList.add("pop");setTimeout(function(){jb.classList.remove("pop");},150);});
     if(!document.body.classList.contains("practice"))R.appendChild(act(pxi("talk",2)+"Talk",function(){var t=document.getElementById("talkBtn");if(t)t.click();},"Say something (Enter)"));   /* practice has no chat (only bots), so no Talk */
     ART.DANCES.forEach(function(d,i){
@@ -12190,7 +12195,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.451",SERVER_VERSION="";
+var PAGE_VERSION="1.82.452",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13655,8 +13660,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.451"></script>
-<script src="keyquest.js?v=1.82.451"></script>
+<script src="lab.js?v=1.82.452"></script>
+<script src="keyquest.js?v=1.82.452"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and
