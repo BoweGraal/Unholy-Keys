@@ -1688,6 +1688,15 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.453
+Headbang: right stick takes over
+- Hair windmill: push the right stick out and the hair points where the stick points. Circle the stick to windmill. Let go and the beat loop comes back.
+- Headbang: push the right stick up or down and your head follows it (up = flung back, down = hair over the face). Flick it to bang. Sideways still does Bang right / Bang left.
+- The move name reads "Windmill!" / "Bang!" while you're in control. The help line explains it for those two styles.
+- The WIDE/NEAR switch also moves clear of the fullscreen button (desktop/Android).
+- Test: free dance > Headbang > Hair windmill, circle the right stick (arrow keys on PC). Then Headbang, flick up and down.
+- Shared art.js changed: Render redeploy so other players see your windmill.
+
 ## v1.82.452
 Free dance view toggle
 - The WIDE/NEAR button is now a two-part switch: the lit half is the view you are in (it used to show the view you would switch to, so it read backwards).

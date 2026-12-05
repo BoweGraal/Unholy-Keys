@@ -3769,9 +3769,12 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
       if(sub===4)m4=Math.floor(bp/4)%4;
       var hp4=((bp*f4)%1+1)%1,down=hp4<0.35?Math.sin(hp4/0.35*Math.PI/2):Math.cos((hp4-0.35)/0.65*Math.PI/2);   /* fast whip down, slower lift */
       o.legL=wd4;o.legR=-wd4;o.lgL=o.lgR=7-lo4*0.3;o.bob=lo4+down*3*hard;
-      o.armL=0.25+down*0.5;o.armR=-0.25-down*0.5;o.mouth=down>0.7;o.head=hp4>0.55&&hp4<0.8?-0.6:down;   /* head whips down, the hair flies on the way back */
+      var hbOwn=sub===0&&Math.abs(by)>0.08&&Math.abs(by)>=Math.abs(bx);   /* your own headbang: the right stick up and down is your head, flick it to bang */
+      if(hbOwn){down=clamp((by+1)/2,0,1);hard=1.2;o.bob=lo4+down*3*hard;}
+      o.armL=0.25+down*0.5;o.armR=-0.25-down*0.5;o.mouth=down>0.7;o.head=hbOwn?(by<-0.6?-0.6:down):hp4>0.55&&hp4<0.8?-0.6:down;   /* head whips down, the hair flies on the way back */
       if(m4===1){   /* hair windmill: the head circling round, the body swinging with it */
-        var ca=bp*Math.PI*f4;o.dx=Math.cos(ca)*3*hard;o.rot=Math.cos(ca)*0.14*hard;o.bob=lo4+(Math.sin(ca)*0.5+0.5)*3*hard;o.head=Math.max(0,Math.sin(ca))*0.5;o.armL=0.3+Math.max(0,Math.sin(ca))*0.4;o.armR=-0.3-Math.max(0,-Math.sin(ca))*0.4;
+        var wmg=Math.hypot(bx,by),own=sub===1&&wmg>0.35,ca=own?Math.atan2(by,bx):bp*Math.PI*f4;if(own)hard=0.7+Math.min(1,wmg)*0.6;   /* your own windmill: the right stick is where the hair is, go round and round with it */
+        o.dx=Math.cos(ca)*3*hard;o.rot=Math.cos(ca)*0.14*hard;o.bob=lo4+(Math.sin(ca)*0.5+0.5)*3*hard;o.head=Math.max(0,Math.sin(ca))*0.5;o.armL=0.3+Math.max(0,Math.sin(ca))*0.4;o.armR=-0.3-Math.max(0,-Math.sin(ca))*0.4;
         o.swing=ca;   /* the hair whips right round in a circle, one turn every 2 beats */
       }else if(m4===2){   /* air guitar: left hand out on the neck, the right hand strumming hard on the eighths, still banging */
         o.armL=1.15;o.alL=8;o.armR=-0.55+Math.sin(bp*Math.PI*4)*0.35;o.alR=5;o.rot=-0.05;
@@ -4059,7 +4062,7 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
     if(!c)return null;var bx=c[2]||0,by=c[3]||0,mg=Math.hypot(bx,by);if(mg<0.55)return null;
     var a=Math.atan2(bx,-by),i=((Math.round(a/(Math.PI/4))%8)+8)%8;return{i:i,m:clamp((mg-0.45)/0.4,0,1)};
   }
-  function danceMove(style,c){var oc=DIRNAMES[style]?octant(c):null;return oc?DIRNAMES[style][oc.i]:"";}
+  function danceMove(style,c,sub){if(wmOwn(style,sub,c))return (sub|0)===1?"Windmill!":"Bang!";var oc=DIRNAMES[style]?octant(c):null;return oc?DIRNAMES[style][oc.i]:"";}
   /* the shape of each of the eight, from the dancer's point of view on screen (right = the screen's right) */
   function dirApply(o,style,oc,bp){
     var i=oc.i,m=oc.m,mir=i>4?-1:1,k=i>4?8-i:i,ph=((bp%1)+1)%1,pulse=Math.pow(1-ph,2),sw=Math.sin(bp*Math.PI),
@@ -4078,8 +4081,9 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
     }else["armL","armR","legL","legR"].forEach(function(f){o[f]+=(tgt[f]-o[f])*m;});
     o.bob+=bob*m;o.dx+=dx*mir*m;o.rot+=rot*mir*m;
   }
+  function wmOwn(style,sub,c){if(style!==13||!c)return false;var x=c[2]||0,y=c[3]||0;return (sub|0)===1?Math.hypot(x,y)>0.35:(sub|0)===0&&Math.abs(y)>0.08&&Math.abs(y)>=Math.abs(x);}   /* Headbang / Hair windmill: the right stick takes over the whole move */
   function dance(style,sub,c,bp){
-    var oc=DIRNAMES[style]&&!(style===3&&(sub|0)!==2)?octant(c):null,   /* Shake it's Wiggle / Drop it / Fast: the right stick is the butt level, not the named moves */o=danceBase(style,sub,oc?[c[0],c[1],0,0]:c,bp),kf=DT[style+"."+(sub|0)];
+    var own=wmOwn(style,sub,c),oc=own?null:DIRNAMES[style]&&!(style===3&&(sub|0)!==2)?octant(c):null,   /* Shake it's Wiggle / Drop it / Fast: the right stick is the butt level, not the named moves */o=danceBase(style,sub,oc?[c[0],c[1],0,0]:c,bp),kf=own?null:DT[style+"."+(sub|0)];
     if(oc)dirApply(o,style,oc,bp);
     if(kf&&kf.length){
       var q=((bp%4)+4)%4,k,f,d,w,wt;
@@ -4768,6 +4772,6 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
 
   return{slice:kqSlice,windows:function(c,dur,per,lens){return kqWindows(c,dur,per,lens);}};
   })();
-  return{KQ:KQ,neonKey:neonKey,NEON_KEYS:["#3DF2FF","#FF3DA8","#B6FF3D","#FFE83D","#B98CFF","#FF8A3D"],elbows:elbows,BALLSIM:BALLSIM,neonOf:function(L){return NEON?neonCol(L):null;},SWIM:SWIMX,BAND:BANDX,emoteIcon:emoteIcon,EMOTES:["hearts","bigheart","clap","exclaim","confused","happy","excited","wow","omg","surprised"],UI:UI,PX:PX,MOSH:MOSHX,FIG:FIG,CTF:CTF,PUSH:PUSH,face8:face8,get neon(){return !!NEON;},setForce:function(f){FORCE=f||null;},get forcing(){return !!FORCE;},SKI:SK,PIPE:PP,KEEPY:{TYPES:KTYPES,make:keepyMake,advance:keepyAdvance,hit:keepyHit,draw:function(g,objs,P,sc,now){objs.forEach(function(o){withAdj("prop:"+o.type,g,function(){keepyDraw(g,[o],P,sc,now);});});}},rink:function(g,G0,now,k,ice){return withAdj(ice?"prop:ice":"prop:rink",g,function(){return rink(g,G0,now,k,ice);});},rinkGeom:rinkGeom,walkStep:walkStep,walkPose:walkPose,footShadow:footShadow,keyPad:keyPad,keyPadSpot:keyPadSpot,VERSION:"1.82.452",REACTS:REACTS,REACT_MS:REACT_MS,reactPose:reactPose,reactFx:reactFx,envPose:envPose,envFx:envFx,waterY:waterY,crowdPose:crowdPose,follower:follower,primeFx:primeFx,jumboFrame:jumboFrame,crowdFx:crowdFx,crowdLift:crowdLift,CROWD_MS:CROWD_MS,CROWD_KINDS:CROWD_KINDS,fxBack:fxBack,fxFront:fxFront,FX_DEFAULT:FX_DEFAULT,DANCES:DANCES,dance:dance,danceMove:danceMove,base:danceBase,DTWEAK:DTWEAK,maker:maker,drawChar:drawChar,wormPose:function(ph){return wPose(ph,0,0);},joints:joints,LIMB:LIMB,pixText:pixText,nameTag:nameTag,botIcon:botIcon,scene:scene,sceneP:sceneP,keyboard:function(g,x,y,p,l,c){return withAdj("prop:keyboard",g,function(){var r=PAINT.holes("keyboard",g,x,y,p,function(gg){return keyboard(PAINT.replaced("keyboard")?PAINT.dummy():gg,x,y,p,l,c);});PAINT.at(g,"keyboard",x,y,p);return r;});},micStand:function(g,x,y,p){return withAdj("prop:mic",g,function(){var r=PAINT.holes("mic",g,x,y,p,function(gg){return micStand(PAINT.replaced("mic")?PAINT.dummy():gg,x,y,p);});PAINT.at(g,"mic",x,y,p);return r;});},reloadAdj:adjLoad,paint:PAINT,isolate:function(p){ISO=p||null;},hideChars:function(b){HIDECHAR=!!b;},noAdj:function(b){NOADJ=!!b;},withAdj:withAdj,
+  return{KQ:KQ,neonKey:neonKey,NEON_KEYS:["#3DF2FF","#FF3DA8","#B6FF3D","#FFE83D","#B98CFF","#FF8A3D"],elbows:elbows,BALLSIM:BALLSIM,neonOf:function(L){return NEON?neonCol(L):null;},SWIM:SWIMX,BAND:BANDX,emoteIcon:emoteIcon,EMOTES:["hearts","bigheart","clap","exclaim","confused","happy","excited","wow","omg","surprised"],UI:UI,PX:PX,MOSH:MOSHX,FIG:FIG,CTF:CTF,PUSH:PUSH,face8:face8,get neon(){return !!NEON;},setForce:function(f){FORCE=f||null;},get forcing(){return !!FORCE;},SKI:SK,PIPE:PP,KEEPY:{TYPES:KTYPES,make:keepyMake,advance:keepyAdvance,hit:keepyHit,draw:function(g,objs,P,sc,now){objs.forEach(function(o){withAdj("prop:"+o.type,g,function(){keepyDraw(g,[o],P,sc,now);});});}},rink:function(g,G0,now,k,ice){return withAdj(ice?"prop:ice":"prop:rink",g,function(){return rink(g,G0,now,k,ice);});},rinkGeom:rinkGeom,walkStep:walkStep,walkPose:walkPose,footShadow:footShadow,keyPad:keyPad,keyPadSpot:keyPadSpot,VERSION:"1.82.453",REACTS:REACTS,REACT_MS:REACT_MS,reactPose:reactPose,reactFx:reactFx,envPose:envPose,envFx:envFx,waterY:waterY,crowdPose:crowdPose,follower:follower,primeFx:primeFx,jumboFrame:jumboFrame,crowdFx:crowdFx,crowdLift:crowdLift,CROWD_MS:CROWD_MS,CROWD_KINDS:CROWD_KINDS,fxBack:fxBack,fxFront:fxFront,FX_DEFAULT:FX_DEFAULT,DANCES:DANCES,dance:dance,danceMove:danceMove,base:danceBase,DTWEAK:DTWEAK,maker:maker,drawChar:drawChar,wormPose:function(ph){return wPose(ph,0,0);},joints:joints,LIMB:LIMB,pixText:pixText,nameTag:nameTag,botIcon:botIcon,scene:scene,sceneP:sceneP,keyboard:function(g,x,y,p,l,c){return withAdj("prop:keyboard",g,function(){var r=PAINT.holes("keyboard",g,x,y,p,function(gg){return keyboard(PAINT.replaced("keyboard")?PAINT.dummy():gg,x,y,p,l,c);});PAINT.at(g,"keyboard",x,y,p);return r;});},micStand:function(g,x,y,p){return withAdj("prop:mic",g,function(){var r=PAINT.holes("mic",g,x,y,p,function(gg){return micStand(PAINT.replaced("mic")?PAINT.dummy():gg,x,y,p);});PAINT.at(g,"mic",x,y,p);return r;});},reloadAdj:adjLoad,paint:PAINT,isolate:function(p){ISO=p||null;},hideChars:function(b){HIDECHAR=!!b;},noAdj:function(b){NOADJ=!!b;},withAdj:withAdj,
     looks:{OPTS:OPTS,KEYS:KEYS,count:count,pack:pack,unpack:unpack,random:random,fromColor:fromColor,topColor:topColor,colOf:colOf,SKIN:SKIN,HAIRCOL:HAIRCOL,CLOTH:CLOTH},shade:shade};
 })();

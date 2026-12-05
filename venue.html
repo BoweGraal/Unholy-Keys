@@ -57,20 +57,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.452"></script>
-<script src="tune.js?v=1.82.452"></script>
-<script src="gfx.js?v=1.82.452"></script>
-<script src="chip.js?v=1.82.452"></script>
-<script src="assets.js?v=1.82.452"></script>
-<script src="art.js?v=1.82.452"></script>
-<script src="hero.js?v=1.82.452"></script>
-<script src="slots-world.js?v=1.82.452"></script>
-<script src="chart2.js?v=1.82.452"></script>
-<script src="qr.js?v=1.82.452"></script>
-<script src="voice.js?v=1.82.452"></script>
-<script src="instruments.js?v=1.82.452"></script>
-<script src="kart.js?v=1.82.452"></script>
-<script src="explain.js?v=1.82.452"></script>
+<script src="px8.js?v=1.82.453"></script>
+<script src="tune.js?v=1.82.453"></script>
+<script src="gfx.js?v=1.82.453"></script>
+<script src="chip.js?v=1.82.453"></script>
+<script src="assets.js?v=1.82.453"></script>
+<script src="art.js?v=1.82.453"></script>
+<script src="hero.js?v=1.82.453"></script>
+<script src="slots-world.js?v=1.82.453"></script>
+<script src="chart2.js?v=1.82.453"></script>
+<script src="qr.js?v=1.82.453"></script>
+<script src="voice.js?v=1.82.453"></script>
+<script src="instruments.js?v=1.82.453"></script>
+<script src="kart.js?v=1.82.453"></script>
+<script src="explain.js?v=1.82.453"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -4374,7 +4374,7 @@ var GAME=(function(){
       var L=ui.querySelector('.fd-turn[data-turn="1"]'),R=ui.querySelector('.fd-turn[data-turn="-1"]');   /* turn right sits on the left edge, turn left on the right */if(L){L.style.left=(6-r.left)+"px";L.style.right="auto";}if(R){R.style.right=(6-(window.innerWidth-r.right))+"px";R.style.left="auto";}};   /* the turn arrows sit out at the screen edges, beside the hand controls */
     window.addEventListener("resize",placeTurns);setInterval(placeTurns,1000);setTimeout(placeTurns,50);
     var wb=ui.querySelector(".fd-mini [data-wide]");if(wb&&wb.parentNode.parentNode!==ui)ui.appendChild(wb.parentNode);   /* top left corner, clear of the dance lists and style tabs */
-    if(wb){var placeWide=function(){var m=wb.parentNode,c=ui.querySelector(".fd-l");m.style.left="";if(!c)return;var q=c.getBoundingClientRect(),r=m.getBoundingClientRect();if(q.width&&q.top<r.bottom&&q.bottom>r.top&&q.left<r.right)m.style.left=Math.round(q.right+8)+"px";};   /* landscape: the dance list runs to the top, so sit just right of it */
+    if(wb){var placeWide=function(){var m=wb.parentNode;m.style.left="";[ui.querySelector(".fd-l"),document.getElementById("vFsBtn")].forEach(function(c){if(!c)return;var q=c.getBoundingClientRect(),r=m.getBoundingClientRect();if(q.width&&q.top<r.bottom&&q.bottom>r.top&&q.left<r.right&&q.right>r.left)m.style.left=Math.round(q.right+8)+"px";});};   /* clear of the fullscreen button too */   /* landscape: the dance list runs to the top, so sit just right of it */
       window.addEventListener("resize",placeWide);setInterval(placeWide,1000);setTimeout(placeWide,60);
       var wl=function(){wb.innerHTML='<span class="'+(FD_WIDE?"on":"")+'">WIDE</span><span class="'+(FD_WIDE?"":"on")+'">NEAR</span>';wb.title=FD_WIDE?"Showing the whole room (tap to zoom in on you)":"Zoomed in on you (tap to see the whole room)";};wl();wb.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();wb.blur();FD_WIDE=!FD_WIDE;try{localStorage.setItem("uk_fdwide",FD_WIDE?"1":"0");}catch(x){}wl();});}
     var jb=ui.querySelector(".fd-jump");if(jb)jb.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();jb.blur();react("jump");jb.classList.add("pop");setTimeout(function(){jb.classList.remove("pop");},150);});
@@ -4433,11 +4433,11 @@ var GAME=(function(){
     var sb=ui.querySelector(".fd-subs");sb.textContent="";
     d.subs.forEach(function(nm,k){var b=document.createElement("button");if(fStyle===3&&k===1&&fSub===1)nm="Pop it";b.textContent=nm;b.setAttribute("data-sub",k);b.className=k===fSub?"on":"";b.title=nm+"  ("+"ZXCVB".charAt(k)+")";b.onclick=function(e){e.stopPropagation();b.blur();fdSub(k);};sb.appendChild(b);});
     fdqRender();
-    ui.querySelector(".fd-help").textContent=fStyle?d.help+(ART.danceMove(fStyle,[0,0,0,-1])&&!(fStyle===3&&(fSub|0)!==2)?" Push the right stick out in any of 8 directions for a named move.":"")+(DEVICE.kind==="pc"?"  WASD is the left stick (walk), the arrow keys the right stick.":""):"Freestyle: drag your hands and feet, or tap the floor to walk. Pick a dance on the sides for more.";
+    ui.querySelector(".fd-help").textContent=fStyle===13&&(fSub|0)===0?"Left stick: move around. Right stick: push up or down and your head follows it, flick it to bang. Sideways: bang to the side.":fStyle===13&&(fSub|0)===1?"Left stick: move around. Right stick: circle it round to whip your hair in a windmill, it goes wherever you point.":fStyle?d.help+(ART.danceMove(fStyle,[0,0,0,-1])&&!(fStyle===3&&(fSub|0)!==2)?" Push the right stick out in any of 8 directions for a named move.":"")+(DEVICE.kind==="pc"?"  WASD is the left stick (walk), the arrow keys the right stick.":""):"Freestyle: drag your hands and feet, or tap the floor to walk. Pick a dance on the sides for more.";
     fdShow();
   }
   function fdShow(){
-    var mn=document.querySelector("#fdUI .fd-moveName");if(mn)mn.textContent=fStyle>0?ART.danceMove(fStyle,fCtl):"";
+    var mn=document.querySelector("#fdUI .fd-moveName");if(mn)mn.textContent=fStyle>0?ART.danceMove(fStyle,fCtl,fSub):"";
     var rings=document.querySelectorAll("#fdUI .fd-ring");
     for(var i=0;i<rings.length;i++){var r=rings[i],rad=r.offsetWidth/2,k=r.firstChild;
       if(fdPull.on&&fdPull.i===i){k.style.transform="translate("+fdPull.dx+"px,"+fdPull.dy+"px) scale(1.15)";continue;}
@@ -12195,7 +12195,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.452",SERVER_VERSION="";
+var PAGE_VERSION="1.82.453",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13660,8 +13660,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.452"></script>
-<script src="keyquest.js?v=1.82.452"></script>
+<script src="lab.js?v=1.82.453"></script>
+<script src="keyquest.js?v=1.82.453"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and
