@@ -57,20 +57,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.458"></script>
-<script src="tune.js?v=1.82.458"></script>
-<script src="gfx.js?v=1.82.458"></script>
-<script src="chip.js?v=1.82.458"></script>
-<script src="assets.js?v=1.82.458"></script>
-<script src="art.js?v=1.82.458"></script>
-<script src="hero.js?v=1.82.458"></script>
-<script src="slots-world.js?v=1.82.458"></script>
-<script src="chart2.js?v=1.82.458"></script>
-<script src="qr.js?v=1.82.458"></script>
-<script src="voice.js?v=1.82.458"></script>
-<script src="instruments.js?v=1.82.458"></script>
-<script src="kart.js?v=1.82.458"></script>
-<script src="explain.js?v=1.82.458"></script>
+<script src="px8.js?v=1.82.459"></script>
+<script src="tune.js?v=1.82.459"></script>
+<script src="gfx.js?v=1.82.459"></script>
+<script src="chip.js?v=1.82.459"></script>
+<script src="assets.js?v=1.82.459"></script>
+<script src="art.js?v=1.82.459"></script>
+<script src="hero.js?v=1.82.459"></script>
+<script src="slots-world.js?v=1.82.459"></script>
+<script src="chart2.js?v=1.82.459"></script>
+<script src="qr.js?v=1.82.459"></script>
+<script src="voice.js?v=1.82.459"></script>
+<script src="instruments.js?v=1.82.459"></script>
+<script src="kart.js?v=1.82.459"></script>
+<script src="explain.js?v=1.82.459"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8993,7 +8993,8 @@ var PUSHG=(function(){
     var cnt=bnow>=GO_BEAT?0:bnow>=GO_BEAT-4?Math.ceil(GO_BEAT-bnow):bnow>-50?9:-1;if(cnt!==goCnt){if(cnt===0&&goCnt>0){banner("GO!","#4CC38A");closePick();}else if(cnt>0&&cnt<=4)banner(String(cnt),"#F5C518");goCnt=cnt;}
     if(spect){var sc0=P.at(I,st.cart.d);me.x=sc0[0];me.y=sc0[1];return;}
     if(slideA){var sk=(now-slideA.t0)/(slideA.ms||200);if(sk>=1){me.x=slideA.x1;me.y=slideA.y1;slideA=null;}else{me.x=slideA.x0+(slideA.x1-slideA.x0)*sk;me.y=slideA.y0+(slideA.y1-slideA.y0)*sk;}}
-    if(stk.id!==null&&stk.a!==null&&going()&&!dead){face=stk.a;if(isShred())shoot();else if(isBard())pluck();else if(xcls()&&XC[xcls()].atk==="charge"&&!altOn("key")){if(!keyCh)keyCh=now;}else swing();}   /* the right stick pushed over: aim and keep attacking */
+    if(stk.id!==null&&stk.a!==null&&going()&&!dead){face=stk.a;if(stk.alt)altFire();   /* the Bard's green LUTE stick held over: keep healing (it used to fall through to the red axe swing) */
+      else if(isShred())shoot();else if(isBard())pluck();else if(xcls()&&XC[xcls()].atk==="charge"&&!altOn("key")){if(!keyCh)keyCh=now;}else swing();}   /* the right stick pushed over: aim and keep attacking */
     else if(mouse.alt&&!dead&&going()){face=aimAng();altFire();}
     var myCarry=null;if(st&&st.carry)for(var cv0 in st.carry){if(st.carry[cv0][0]===myId&&st.carry[cv0][1]>Date.now())myCarry=cv0;}
     if(myCarry&&!armed&&!dead){ARM.xsp1={n:"THROW",h:"aim · let go",c:"#3D8BFF",len:P.GRAB.len,cd:"sp1",act:"sp1"};armed="xsp1";relabel();}else if(!myCarry&&armed==="xsp1"&&st.cls[myId]==="bnc"){armed=null;relabel();}   /* holding someone: the throw is queued on the stick */
@@ -12204,7 +12205,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.458",SERVER_VERSION="";
+var PAGE_VERSION="1.82.459",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13670,8 +13671,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.458"></script>
-<script src="keyquest.js?v=1.82.458"></script>
+<script src="lab.js?v=1.82.459"></script>
+<script src="keyquest.js?v=1.82.459"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and
