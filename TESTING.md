@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.460
+Bard finisher: ring of music notes
+- The Chord / Shred / Power chord finishers now burst a ring of 14 music notes out to the edge of the song's reach instead of a filled circle. Green notes for Chord, red for Shred, alternating red and green for Power chord. About 1 s, fading at the end.
+- drawNote (art.js) now keeps any fade the caller set. Drawing only, no rule change.
+- Test: Push the beat as the Bard, finish green x3, red x3 and a mix.
+
 ## v1.82.459
 Bard green stick fix
 - Holding the green LUTE stick pushed over kept swinging the red axe: the held-stick repeat ignored which stick it was, so green-green-green came out as SHRED. It now repeats heal swings.
