@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.467
+Jam session box in the Key Quest style
+- The Jam session box (and the host picker) use the Key Quest menu look: neon grid backdrop, glowing cyan title, pink-to-purple gradient buttons for starting a room, and dark buttons for Join, Performer and Cancel. Text is centred.
+- Shorter button descriptions so the whole box fits on a phone.
+
 ## v1.82.466
 Character favourites
 - The character maker has a FAVOURITES box above Save changes. "+ Save this look" stores the current look (up to 12, newest first, no duplicates). Tap a thumbnail to switch to it (gold outline = the look on screen), then Save changes to wear it. The x forgets one.
