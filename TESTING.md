@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.449
+- Ultimate button: when it's ready it's bright yellow with black text again (the new gold box colour was covering it). While charging, the fill is a soft gold.
+
 ## v1.82.448
 - Pyro tech Roman candle: lobbed in an arc to where you aim (PC: cursor distance; phone/controller: how far you push the stick; a tap lobs ~5 tiles), lands (10), bounces once, then burns on the ground for 3 s (10/s to enemies in it) and fizzles out. Fires every 0.7 s. Sims: Pyro 58%.
 - Back-diagonal views (every hero): the head no longer splits into a light and dark half; it reads as the head turned, with the cheek and ear showing at the near edge.
