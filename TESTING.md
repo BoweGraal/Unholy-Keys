@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.455
+Shake it facing restored
+- Shake it ignores the sticky left-stick facing again. It stays facing away, as it did before v454 (walking at the stick's edge and the angled lean still work like before).
+- Test: free dance > Shake it, push the left stick every way and let go. The dancer stays facing away.
+
 ## v1.82.454
 Free dance: left stick sets your facing
 - The turn arrow buttons are gone.
