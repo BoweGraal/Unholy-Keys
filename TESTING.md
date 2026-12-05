@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.459
+Bard green stick fix
+- Holding the green LUTE stick pushed over kept swinging the red axe: the held-stick repeat ignored which stick it was, so green-green-green came out as SHRED. It now repeats heal swings.
+- Checked on a phone: held green stick sent 8 swings, all heal (n 1-2-3 looping), so the finisher is Chord.
+- Page-only change.
+
 ## v1.82.458
 Tap the attack stick to swing where you face
 - A tap anywhere in the inner part of the attack stick (up to 70% of its radius, no drag) swings the way you're facing. Before, a slightly off-centre tap aimed in that random direction.
