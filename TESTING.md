@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.468
+- Bard finishers: the SHRED / CHORD / POWER CHORD text is gone. The ring of red / green notes shows which one it was.
+
 ## v1.82.467
 Jam session box in the Key Quest style
 - The Jam session box (and the host picker) use the Key Quest menu look: neon grid backdrop, glowing cyan title, pink-to-purple gradient buttons for starting a room, and dark buttons for Join, Performer and Cancel. Text is centred.
