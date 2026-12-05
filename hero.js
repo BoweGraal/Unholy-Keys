@@ -74,6 +74,11 @@ var UKHERO=(function(){
     feather:function(R,G,c){R(G.hx0-1,G.headTop-2,G.B.hw+3,3,c.gear);R(G.hx1,G.headTop-6,2,5,c.acc);R(G.hx1+1,G.headTop-7,1,2,c.acc);},
     beret:function(R,G,c){R(G.hx0-1,G.headTop-2,G.B.hw+3,3,c.gear);R(G.hx0+G.B.hw-1,G.headTop-3,2,1,c.gear);},
     tiara:function(R,G,c){R(G.hx0+1,G.headTop,G.B.hw-2,1,"#C9CED8");R(G.cx-1,G.headTop-2,2,2,c.acc);},
+    headlamp:function(R,G,c){R(G.hx0-1,G.headTop+1,G.B.hw+2,1,c.gear||"#26222F");R(G.cx-1,G.headTop-1,3,2,"#C9CED8");R(G.cx,G.headTop-1,1,1,"#FFF6B0");},   /* a band with a lamp */
+    earpiece:function(R,G,c){R(G.hx1,G.eyeY,1,2,"#26222F");R(G.hx1+1,G.eyeY+2,1,3,"#26222F");},
+    floppy:function(R,G,c){R(G.hx0-3,G.headTop,G.B.hw+6,1,c.gear);R(G.hx0,G.headTop-3,G.B.hw,3,c.gear);R(G.hx0+1,G.headTop-4,G.B.hw-3,1,c.gear);R(G.hx1+1,G.headTop-6,1,5,c.acc);R(G.hx1+2,G.headTop-7,1,3,c.acc);},   /* a floppy bard's hat with a feather */
+    welding:function(R,G,c){R(G.hx0-1,G.headTop-2,G.B.hw+2,3,c.gear);R(G.hx0,G.eyeY-1,G.B.hw,3,"#2a2a34");R(G.hx0+1,G.eyeY,G.B.hw-2,1,"#FF8A1F");},
+    flower:function(R,G,c){R(G.hx0-1,G.headTop-1,2,2,"#F28AC0");R(G.hx0,G.headTop-2,1,1,"#F5D03C");R(G.hx1-1,G.headTop-1,2,2,"#9BE15D");},
     visor:function(R,G,c){R(G.hx0-1,G.eyeY-1,G.B.hw+2,3,c.gear);R(G.hx0,G.eyeY,G.B.hw,1,c.acc);}};
   var FACE={
     beard:function(R,G,c){R(G.hx0,G.eyeY+3,G.B.hw,G.headBot-G.eyeY-1,c.hair);R(G.hx0+1,G.headBot,G.B.hw-2,2,c.hair);R(G.cx-1,G.eyeY+3,2,1,sh(c.skin,0.6));},
@@ -102,6 +107,14 @@ var UKHERO=(function(){
     overalls:function(R,G,c){var y0=G.torsoTop+4;for(var y=y0;y<G.legTop;y++){var w=rowW(G,y)-2;R(G.cx-Math.floor(w/2),y,w,1,c.bot);}R(G.cx-Math.floor(rowW(G,G.torsoTop)/2)+2,G.torsoTop,2,4,c.bot);R(G.cx+Math.floor(rowW(G,G.torsoTop)/2)-3,G.torsoTop,2,4,c.bot);},
     collar:function(R,G,c){R(G.cx-4,G.torsoTop-1,3,3,c.gear);R(G.cx+2,G.torsoTop-1,3,3,c.gear);},
     tails:function(R,G,c){var n=Math.round(G.B.ll*0.6),sw=G.sway||0;[G.cx-4,G.cx+2].forEach(function(x){R(x,G.legTop,3,n-2,c.top);R(x+sw,G.legTop+n-2,3,2,c.top);});},
+    wings:function(R,G,c){var t=G.torsoTop,w=rowW(G,t),x0=G.cx-Math.floor(w/2),x1=x0+w,f=G.flap||0,W1=c.wing||"#bff4ff",W2=sh(c.wing||"#bff4ff",0.8);   /* fairy wings behind her: two pairs, the top pair bigger */
+      for(var i=0;i<8;i++){var r=7-Math.abs(i-3);R(x0-2-r+f,t-6+i,r,1,W1);R(x1+2+f*-1,t-6+i,r,1,W1);}for(var j=0;j<6;j++){var r2=4-Math.abs(j-2);R(x0-1-r2,t+3+j,r2,1,W2);R(x1+1,t+3+j,r2,1,W2);}
+      R(x0-6+f,t-3,2,1,"#ffffff");R(x1+5-f,t-3,2,1,"#ffffff");},
+    flames:function(R,G,c){var y0=G.legTop-5;for(var x=-6;x<7;x++){var w=rowW(G,y0+4),h=2+((x*7+20)%4);if(Math.abs(x)>w/2-1)continue;R(G.cx+x,G.legTop-h,1,h,(x+20)%3?"#FF8A1F":"#F5D03C");}},   /* flames up from the hem */
+    lanyard:function(R,G,c){R(G.cx-3,G.torsoTop,1,4,c.acc);R(G.cx+3,G.torsoTop,1,4,c.acc);R(G.cx-2,G.torsoTop+4,5,1,c.acc);R(G.cx-1,G.torsoTop+5,3,3,"#EDEDF5");R(G.cx,G.torsoTop+6,1,1,OUT);},   /* a pass on a lanyard */
+    pouch:function(R,G,c){var w=rowW(G,G.legTop-2);R(G.cx-Math.floor(w/2),G.legTop-2,w,2,"#5A3A22");R(G.cx+2,G.legTop-1,3,3,"#7a4e2a");R(G.cx-1,G.legTop-2,2,2,"#C9A040");},   /* a leather belt with a pouch */
+    cable:function(R,G,c){var w=rowW(G,G.torsoTop),x0=G.cx-Math.floor(w/2);for(var i=0;i<w+2;i++){var y=G.torsoTop+Math.round(i*(G.legTop-G.torsoTop-2)/(w+2));R(x0-1+i,y,1,1,"#26222F");}R(x0+w-2,G.legTop-3,3,3,"#26222F");R(x0+w-1,G.legTop-2,1,1,"#F5C518");},   /* a coil of cable slung across him */
+    star:function(R,G,c){var y=G.torsoTop+3;R(G.cx-1,y,2,4,"#F5D03C");R(G.cx-2,y+1,4,2,"#F5D03C");},
     glow:function(R,G,c){R(G.cx-1,G.torsoTop+4,2,2,c.team);R(G.cx-2,G.torsoTop+5,4,1,c.team);}};
   /* outline every shape */
   function outline(cv){var g=cv.getContext("2d"),W=cv.width,H=cv.height,d=g.getImageData(0,0,W,H),s=d.data,o=g.createImageData(W,H),q=o.data,O=hex(OUT);

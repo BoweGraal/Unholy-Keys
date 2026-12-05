@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.432
+- Hero rig: new parts for the upcoming heroes (fairy wings, flames hem, lanyard pass, belt pouch, cable coil, star, head lamp, earpiece, floppy feathered hat, welding mask, flower crown). Nothing in the game uses them yet; they're on the hero look picker page.
+
 ## v1.82.431
 - Controller typing: pressing A on a text box (your name, room code, chat) opens an on-screen keyboard: D-pad + A to type, X deletes, Y space, Start/DONE finishes, B cancels.
 - Menus with a controller: the first press lands on the big button nearest the middle (not the fullscreen icon in the corner); B presses the screen's own Back / Close button when it has one (so the character creator asks to save), else Esc.
