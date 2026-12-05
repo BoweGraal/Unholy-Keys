@@ -39,20 +39,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.423"></script>
-<script src="tune.js?v=1.82.423"></script>
-<script src="gfx.js?v=1.82.423"></script>
-<script src="chip.js?v=1.82.423"></script>
-<script src="assets.js?v=1.82.423"></script>
-<script src="art.js?v=1.82.423"></script>
-<script src="hero.js?v=1.82.423"></script>
-<script src="slots-world.js?v=1.82.423"></script>
-<script src="chart2.js?v=1.82.423"></script>
-<script src="qr.js?v=1.82.423"></script>
-<script src="voice.js?v=1.82.423"></script>
-<script src="instruments.js?v=1.82.423"></script>
-<script src="kart.js?v=1.82.423"></script>
-<script src="explain.js?v=1.82.423"></script>
+<script src="px8.js?v=1.82.424"></script>
+<script src="tune.js?v=1.82.424"></script>
+<script src="gfx.js?v=1.82.424"></script>
+<script src="chip.js?v=1.82.424"></script>
+<script src="assets.js?v=1.82.424"></script>
+<script src="art.js?v=1.82.424"></script>
+<script src="hero.js?v=1.82.424"></script>
+<script src="slots-world.js?v=1.82.424"></script>
+<script src="chart2.js?v=1.82.424"></script>
+<script src="qr.js?v=1.82.424"></script>
+<script src="voice.js?v=1.82.424"></script>
+<script src="instruments.js?v=1.82.424"></script>
+<script src="kart.js?v=1.82.424"></script>
+<script src="explain.js?v=1.82.424"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8138,7 +8138,7 @@ var CTFG=(function(){
   /* the Kart soccer tuning menu (the gear, top left): zoom and the feel of the karts and the ball, saved on this device.
      Practice runs everything here, so it all applies; online the server runs the ball, so only your kart and zoom change */
   var TUNE_K="uk_ksoc_tune",TDEF=null,TSL=[["zoom","Zoom",0.5,2.5,0.05,1,"%"],["K_SPEED","Kart speed",5,16,0.5,9.5,""],["BOOSTX","Boost power",1.2,2.6,0.05,1.75,"x"],["KJUMP","Jump height",3,12,0.25,6.5,""],["LIFT_V","Air boost lift",1,7,0.1,3.4,""],["AIR_TURN","Air turning",4,20,0.5,11,""],["KG","Kart gravity",8,28,0.5,16,""],
-    ["G","Ball gravity",5,30,0.5,15,""],["FLOORB","Ball bounce",0.2,0.95,0.01,0.66,""],["WALL","Wall bounce",0.3,1,0.01,0.88,""],["FRIC","Ball rolling drag",0.05,1.5,0.05,0.5,""],["POP","Hit pop",0.3,2.2,0.05,1,"x"],["FLIP_V","Flip kick power",8,30,0.5,18,""]];
+    ["G","Ball gravity",5,30,0.5,15,""],["FLOORB","Ball bounce",0.2,0.95,0.01,0.66,""],["WALL","Wall bounce",0.3,1,0.01,0.7,""],["FRIC","Ball rolling drag",0.05,1.5,0.05,0.5,""],["POP","Hit pop",0.3,2.2,0.05,1,"x"],["FLIP_V","Flip kick power",8,30,0.5,18,""]];
   function tuneGet(){try{return JSON.parse(localStorage.getItem(TUNE_K)||"{}")||{};}catch(e){return {};}}
   function tuneApply(){if(!TDEF){TDEF={K_SPEED:C.K_SPEED};}var T=tuneGet();TSL.forEach(function(q){if(q[0]==="zoom"){if(T.zoom)GZS.ksoc=T.zoom;else if(matchMedia("(pointer:coarse)").matches)GZS.ksoc=0.8;else delete GZS.ksoc;return;}   /* phones start zoomed out to 80% so you can see more of the pitch */var v=T[q[0]]!==undefined?+T[q[0]]:q[5];if(q[0]==="K_SPEED")C.K_SPEED=soc?v:TDEF.K_SPEED;else C.SOC[q[0]]=v;});}
   function tuneUI(){var b=$("socTune");if(!b){b=document.createElement("div");b.id="socTune";b.innerHTML='<button class="st-g" aria-label="Tuning">TUNE</button><div class="st-p"></div>';document.body.appendChild(b);b.querySelector(".st-g").onclick=function(){b.classList.toggle("open");tuneUI();};}
@@ -8445,7 +8445,7 @@ var PUSHG=(function(){
     var myBots=Object.keys(st.teams).filter(function(k){return k!==myId&&st.teams[k]===team&&isBotId(k);}).sort();if(pickFor&&myBots.indexOf(pickFor)<0)pickFor=null;var pf=pickFor||myId,pfc=pickFor?((st.botWant&&st.botWant[pickFor]&&st.botWant[pickFor].c)||st.cls[pickFor]):picked;
     if(myBots.length){h+='<div class="pk-tabs"><button class="pk-tab'+(pickFor?'':' on')+'" data-for="">YOU<i>'+(P.CLASSES[picked]||{}).name+'</i></button>';myBots.forEach(function(k){var wq=st.botWant&&st.botWant[k];h+='<button class="pk-tab'+(pickFor===k?' on':'')+'" data-for="'+k+'"><b class="bt">BOT</b> '+String(nameOf(k)).replace(/^\u{1F916}\s*/u,'')+'<i>'+((P.CLASSES[st.cls[k]]||{}).name||'auto')+(wq?' \u2192 '+P.CLASSES[wq.c].name:'')+'</i></button>';});h+='</div>'+(pickFor?'<div class="pk-rules">Picking for your bot'+(going()?': it switches next time it\'s down or back in your room':'')+'</div>':'');}
     [["tank","TANK","#8a7dff"],["heal","HEALERS","#4CC38A"],["util","UTILITY","#3DB2FF"],["dps","DPS","#E8505B"]].forEach(function(gp){var ks=Object.keys(P.CLASSES).filter(function(k){var r=P.ROLE[k]||"dps";if(r==="heal")r=PKROW[k]||"util";return r===gp[0];});if(!ks.length)return;
-      h+='<div class="pk-g" style="color:'+gp[2]+'">'+gp[1]+'</div><div class="pk-row">';ks.forEach(function(k){var c=P.CLASSES[k],tkb=takenBy(k,pf),bsw=botTaker(tkb)&&pf===myId,tkn=bsw?null:tkb,full=!tkn&&gp[0]==="tank"&&rs.tankFull&&P.R2(st.cls[pf]||"shred")!=="tank";h+='<button class="pk-c'+(pfc===k?' on':'')+(full||tkn?' full':'')+(tkn?' taken':'')+'" data-c="'+k+'"'+(tkn?' data-tk="'+String(nameOf(tkn)).replace(/"/g,"")+'"':'')+'>'+(tkn?'<u>'+String(nameOf(tkn)).replace(/^\u{1F916}\s*/u,'').toUpperCase().slice(0,10)+'</u>':bsw?'<u class="bot">\u{1F916} '+String(nameOf(tkb)).replace(/^\u{1F916}\s*/u,'').toUpperCase().slice(0,8)+' \u00B7 SWAP</u>':full?'<u>FULL</u>':'')+'<canvas width="64" height="64"></canvas><b>'+c.name+'</b>'+(window.UKHERO&&UKHERO.CAST[k]?'<em>'+UKHERO.CAST[k].name+'</em>':'')+'<i>'+c.role+' · '+c.hp+' HP</i></button>';});h+='</div>';});
+      h+='<div class="pk-g" style="color:'+gp[2]+'">'+gp[1]+'</div><div class="pk-row">';ks.forEach(function(k){var c=P.CLASSES[k],tkb=takenBy(k,pf),bsw=botTaker(tkb)&&pf===myId,tkn=bsw?null:tkb,full=!tkn&&rs.full&&rs.full[P.R2(k)]&&P.R2(st.cls[pf]||"shred")!==P.R2(k);h+='<button class="pk-c'+(pfc===k?' on':'')+(full||tkn?' full':'')+(tkn?' taken':'')+'" data-c="'+k+'"'+(tkn?' data-tk="'+String(nameOf(tkn)).replace(/"/g,"")+'"':'')+'>'+(tkn?'<u>'+String(nameOf(tkn)).replace(/^\u{1F916}\s*/u,'').toUpperCase().slice(0,10)+'</u>':bsw?'<u class="bot">\u{1F916} '+String(nameOf(tkb)).replace(/^\u{1F916}\s*/u,'').toUpperCase().slice(0,8)+' \u00B7 SWAP</u>':full?'<u>FULL</u>':'')+'<canvas width="64" height="64"></canvas><b>'+c.name+'</b>'+(window.UKHERO&&UKHERO.CAST[k]?'<em>'+UKHERO.CAST[k].name+'</em>':'')+'<i>'+c.role+' · '+c.hp+' HP</i></button>';});h+='</div>';});
     h+='<div class="pk-kit">';var K=P.CLASSES[pfc||picked].kit,LB={atk:"WEAPON",sp1:"SPELL",sp2:"SPELL",sup:"SUPER",pas:"PASSIVE"};
     K.forEach(function(m){var ml=!pickFor?myLoad(pfc||picked):null,A2=m.k==="atk"&&ml&&ml.w&&P.ALTW[pfc||picked]?P.ALTW[pfc||picked]:m.k==="sp2"&&ml&&ml.a&&P.ALTS[pfc||picked]?P.ALTS[pfc||picked]:null;h+='<div class="pk-m"><span>'+LB[m.k]+'</span><b>'+(A2?A2.n:m.n)+'</b><i>'+(A2?A2.d:m.d)+'</i></div>';});
     h+='</div>';if(!pickFor)h+=rewardsHtml(pfc||picked);b.innerHTML=h;
@@ -8507,11 +8507,11 @@ var PUSHG=(function(){
   var pickFor=null;   /* who the picker is choosing for: me, or one of my team's bots */
   function roleState(){var o={tank:0,heal:0,n:0,tmax:1,tankFull:false,only:"",botFree:false};if(!st||!P.R2)return o;var t=st.teams[myId],tb=0,botDps=0;
     for(var k in st.teams){if(st.teams[k]!==t)continue;o.n++;var r=st.cls[k]?P.R2(st.cls[k]):"dps";if(r==="tank"&&isBotId(k))tb++;if(r==="tank")o.tank++;if(r==="heal")o.heal++;if(k!==myId&&isBotId(k)&&r==="dps")botDps++;}
-    o.tmax=P.tankMax(o.n);o.tankFull=o.n>=2&&o.tank>=o.tmax&&tb===0;var mr=st.cls[myId]?P.R2(st.cls[myId]):"dps";if(o.n>=2&&(mr==="heal"&&o.heal===1||mr==="tank"&&o.tank===1)){o.only=mr==="heal"?"healer":"tank";o.botFree=botDps>0;}return o;}
+    o.tmax=P.tankMax(o.n);o.tankFull=o.n>=2&&o.tank>=o.tmax&&tb===0;var cap=P.roleCap(o.n),rc={tank:0,heal:0,dps:0},rb={tank:0,heal:0,dps:0};for(var k2 in st.teams){if(st.teams[k2]!==t||k2===myId)continue;var r3=st.cls[k2]?P.R2(st.cls[k2]):"dps";rc[r3]++;if(isBotId(k2))rb[r3]++;}o.cap=cap;o.full={};["tank","heal","dps"].forEach(function(r){o.full[r]=o.n>=2&&rc[r]>=cap[r]&&rb[r]===0;});   /* the role lock: a role is full when teammates fill its slots and none of them is a bot you could swap with */var mr=st.cls[myId]?P.R2(st.cls[myId]):"dps";if(o.n>=2&&(mr==="heal"&&o.heal===1||mr==="tank"&&o.tank===1)){o.only=mr==="heal"?"healer":"tank";o.botFree=botDps>0;}return o;}
   function botPickUI(bid,nc){if(local()){var pev=P.botPick(st,I,myId,bid,nc,isBotId,Date.now(),!going());pev.forEach(pickEv);}else wsSend({type:"push-bot",id:bid,c:nc});openPick();}
-  function pickEv(e){if(e.k==="pickno"&&e.id===myId){picked=st.cls[myId]||picked;if(e.why==="tankfull")banner("TANKS FULL ("+e.max+" MAX)","#E8505B");else if(e.why==="taken")banner(nameOf(e.by2).toUpperCase()+" IS ALREADY "+P.CLASSES[e.c].name.toUpperCase(),"#E8505B");else banner("SWAP REQUESTED: WAITING FOR A NEW "+(e.why==="lastheal"?"HEALER":"TANK"),"#F5C518");if(pickOpen)openPick();}
+  function pickEv(e){if(e.k==="pickno"&&e.id===myId){picked=st.cls[myId]||picked;if(/full$/.test(e.why))banner((e.why==="tankfull"?"TANKS FULL ("+e.max+" MAX)":e.why==="healfull"?"HEALERS FULL ("+e.max+" MAX)":"DPS FULL ("+e.max+" MAX)"),"#E8505B");else if(e.why==="taken")banner(nameOf(e.by2).toUpperCase()+" IS ALREADY "+P.CLASSES[e.c].name.toUpperCase(),"#E8505B");else banner("SWAP REQUESTED: WAITING FOR A NEW "+(e.why==="lastheal"?"HEALER":"TANK"),"#F5C518");if(pickOpen)openPick();}
     else if(e.k==="pickok"&&e.id===myId){picked=e.c;if(local())P.setLoad(st,myId,myLoad(e.c));try{localStorage.setItem("uk_push_cls",e.c);}catch(x){}if(e.auto){banner("SWAPPED: NOW "+P.CLASSES[e.c].name.toUpperCase(),"#4CC38A");armed=null;}relabel();if(pickOpen)openPick();}
-    else if((e.k==="pickno")&&e.by===myId&&e.id!==myId){banner(e.why==="tankfull"?"TANKS FULL ("+e.max+" MAX)":e.why==="taken"?nameOf(e.by2).toUpperCase()+" IS ALREADY "+P.CLASSES[e.c].name.toUpperCase():"THEY'RE YOUR ONLY "+(e.why==="lastheal"?"HEALER":"TANK"),"#E8505B");if(pickOpen)openPick();}
+    else if((e.k==="pickno")&&e.by===myId&&e.id!==myId){banner(/full$/.test(e.why)?(e.why==="tankfull"?"TANKS FULL ("+e.max+" MAX)":e.why==="healfull"?"HEALERS FULL ("+e.max+" MAX)":"DPS FULL ("+e.max+" MAX)"):e.why==="taken"?nameOf(e.by2).toUpperCase()+" IS ALREADY "+P.CLASSES[e.c].name.toUpperCase():"THEY'RE YOUR ONLY "+(e.why==="lastheal"?"HEALER":"TANK"),"#E8505B");if(pickOpen)openPick();}
     else if(e.k==="botq"&&e.by===myId){banner(String(nameOf(e.id)).toUpperCase()+": "+P.CLASSES[e.c].name.toUpperCase()+" NEXT LIFE","#4CC38A");if(pickOpen)openPick();}
     else if(e.k==="pickok"&&e.by===myId){if(pickOpen)openPick();}
     else if(e.k==="botswap"&&e.for===myId){banner((e.swap?"SWAPPED: ":"")+String(nameOf(e.id)).replace(/^\u{1F916}\s*/u,"").toUpperCase()+(e.swap?" (BOT) TAKES ":" TAKES ")+P.CLASSES[e.c].name.toUpperCase(),"#4CC38A");if(pickOpen)openPick();}}
@@ -11999,7 +11999,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.423",SERVER_VERSION="";
+var PAGE_VERSION="1.82.424",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13384,8 +13384,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.423"></script>
-<script src="keyquest.js?v=1.82.423"></script>
+<script src="lab.js?v=1.82.424"></script>
+<script src="keyquest.js?v=1.82.424"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();</script>
 </body>
 </html>
