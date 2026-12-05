@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.443
+- Move & resize buttons: sideways and upright layouts are now saved separately for every game (moving a button sideways no longer moves it upright). Your current layouts were set up sideways, so they're kept as your sideways layouts; upright starts from the defaults. The editor says which one you're editing.
+- Push hint "Push the amp into Blue's end · undefined" fixed: the new heroes have their tips (Bouncer, Bard, Pyro tech, Lighting tech).
+
 ## v1.82.442
 - Bass drummer's drum redone like a marching bass drum (Brian's ref), heads facing out to his left and right:
   - Side on: the drum sits in front of his chest and you see the round drum head straight on (team-colour hoop, claws, band mark), on a carrier hook over his shoulder; his near hand works a mallet on the head.
