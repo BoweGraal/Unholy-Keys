@@ -1688,6 +1688,14 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.454
+Free dance: left stick sets your facing
+- The turn arrow buttons are gone.
+- Push the left stick any of 8 ways and you turn to face that way. You keep facing it after you let go.
+- The Worm and the Shuffle still face the way they travel.
+- Other players see your facing (sent as fd.f).
+- Test: free dance, push the left stick right, up, left, diagonals, then let go each time. Check the dancer stays facing that way.
+
 ## v1.82.453
 Headbang: right stick takes over
 - Hair windmill: push the right stick out and the hair points where the stick points. Circle the stick to windmill. Let go and the beat loop comes back.

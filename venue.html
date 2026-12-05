@@ -57,20 +57,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.453"></script>
-<script src="tune.js?v=1.82.453"></script>
-<script src="gfx.js?v=1.82.453"></script>
-<script src="chip.js?v=1.82.453"></script>
-<script src="assets.js?v=1.82.453"></script>
-<script src="art.js?v=1.82.453"></script>
-<script src="hero.js?v=1.82.453"></script>
-<script src="slots-world.js?v=1.82.453"></script>
-<script src="chart2.js?v=1.82.453"></script>
-<script src="qr.js?v=1.82.453"></script>
-<script src="voice.js?v=1.82.453"></script>
-<script src="instruments.js?v=1.82.453"></script>
-<script src="kart.js?v=1.82.453"></script>
-<script src="explain.js?v=1.82.453"></script>
+<script src="px8.js?v=1.82.454"></script>
+<script src="tune.js?v=1.82.454"></script>
+<script src="gfx.js?v=1.82.454"></script>
+<script src="chip.js?v=1.82.454"></script>
+<script src="assets.js?v=1.82.454"></script>
+<script src="art.js?v=1.82.454"></script>
+<script src="hero.js?v=1.82.454"></script>
+<script src="slots-world.js?v=1.82.454"></script>
+<script src="chart2.js?v=1.82.454"></script>
+<script src="qr.js?v=1.82.454"></script>
+<script src="voice.js?v=1.82.454"></script>
+<script src="instruments.js?v=1.82.454"></script>
+<script src="kart.js?v=1.82.454"></script>
+<script src="explain.js?v=1.82.454"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -1208,7 +1208,7 @@ select option,select optgroup{background:#1a1530;color:#fff}select option:checke
   <!-- free dance: dance buttons down both edges, the dance's own moves along the bottom, two control dots in the middle -->
   <div id="fdUI" aria-label="Free dance controls">
     <div class="fd-col fd-l"></div><div class="fd-col fd-r"></div>
-    <div class="fd-pads"><div class="fd-ring" data-i="0"><div class="fd-knob"></div></div><div class="fd-ring" data-i="1"><div class="fd-knob"></div></div><div class="fd-hand" data-h="0" title="Left hand (hold to control it)"><i></i></div><div class="fd-hand" data-h="1" title="Right hand (hold to control it)"><i></i></div><div class="fd-moveName"></div><div class="fd-mini"><button data-wide="1" title="Zoom out to see the whole room / back in close">WIDE</button></div><button class="fd-turn" data-turn="-1" title="Turn left (tap twice for 180, three times for 270)">&#8634;</button><button class="fd-turn" data-turn="1" title="Turn right (tap twice for 180, three times for 270)">&#8635;</button></div>
+    <div class="fd-pads"><div class="fd-ring" data-i="0"><div class="fd-knob"></div></div><div class="fd-ring" data-i="1"><div class="fd-knob"></div></div><div class="fd-hand" data-h="0" title="Left hand (hold to control it)"><i></i></div><div class="fd-hand" data-h="1" title="Right hand (hold to control it)"><i></i></div><div class="fd-moveName"></div><div class="fd-mini"><button data-wide="1" title="Zoom out to see the whole room / back in close">WIDE</button></div></div>
     <div class="fd-help"></div>
     <div class="fd-subs"></div>
     <div class="fd-queue" id="fdQueue"></div>
@@ -4197,10 +4197,12 @@ var GAME=(function(){
   /* ---------- free dance styles (see ART.dance) ----------
      A dance button picks the dance; its own move buttons add variety; the two dots steer it (each -1..1).
      Freestyle (0) is the grab-your-limbs dance below. */
-  var fStyle=0,fSub=0,fCtl=[0,0,0,0],fHeld=[null,null],fdBuilt=false,fHand=[null,null],fHandP=[null,null],fBack=0;   /* fBack: quarter turns from facing front (0 front, 1 right, 2 away, 3 left): 90 and 180 turn you and you stay that way. Sent as fd.b: 1 = away, 2 = right, 3 = left (1 matches the old turned-round flag) */
+  var fStyle=0,fSub=0,fCtl=[0,0,0,0],fHeld=[null,null],fdBuilt=false,fHand=[null,null],fHandP=[null,null],fBack=0,fFace=0;   /* fFace: the way the left stick last pointed (0-7), you keep facing it after you let go */
+  function stickFace(){if(fStyle>0&&fStyle!==7&&fStyle!==9&&Math.hypot(fCtl[0],fCtl[1])>0.3)fFace=ART.face8(fCtl[0],fCtl[1],fFace);return fFace;}
+     /* fBack: quarter turns from facing front (0 front, 1 right, 2 away, 3 left): 90 and 180 turn you and you stay that way. Sent as fd.b: 1 = away, 2 = right, 3 = left (1 matches the old turned-round flag) */
   var shufT=0,shufArm=true,shufSpin=false;
   window.ukFdStick=function(x,y){window.__fdStick=x===null?null:[x,y];};window.ukShuf=function(){return{spin:mySpin.on,shufSpin:shufSpin,vel:+mySpin.vel.toFixed(2),arm:shufArm,t:shufT,fd:fdState(),xy:me()?[+me().tx.toFixed(3),+me().ty.toFixed(3)]:null};};   /* tests */   /* Shuffle: stick out sideways = the T-step that way (facing front); stick to the top edge = a turnaround spin, once per push */
-  function fdState(){if(fStyle<=0)return null;var o={s:fStyle,m:fStyle===9&&(shufT||shufSpin)?1:fSub,c:fCtl.map(function(v,i){if(fStyle===9&&i===0&&!shufT)v*=0.6;if(mySpin.on&&mySpin.hold&&(mySpin.left||shufSpin?i<2:i>=2))v=mySpin.hold[i];return Math.round(v*100);})};   /* while you spin, the stick steering it holds the dance where it was (no jump into or out of the spin) */   /* the Shuffle reads the left stick like the games do (x0.6 unless T-stepping) */   /* while you spin, the right stick only keeps the spin going: no moves, no bounce */if(fHand[0]!==null||fHand[1]!==null)o.h=[fHand[0],fHand[1]];if(fBack)o.b=[0,2,1,3][fBack];if(fTurn)o.ti=Math.round(turnIdx(performance.now()));if(mySpin.on)o.sp=[Math.round((mySpin.ang%(2*Math.PI))*100),Math.round(mySpin.vel*10)];return o;}   /* h: a hand you are holding, as an angle x100 (0 = hanging down, 157 = out to the side, 314 = straight up) */
+  function fdState(){if(fStyle<=0)return null;var o={s:fStyle,m:fStyle===9&&(shufT||shufSpin)?1:fSub,c:fCtl.map(function(v,i){if(fStyle===9&&i===0&&!shufT)v*=0.6;if(mySpin.on&&mySpin.hold&&(mySpin.left||shufSpin?i<2:i>=2))v=mySpin.hold[i];return Math.round(v*100);})};   /* while you spin, the stick steering it holds the dance where it was (no jump into or out of the spin) */   /* the Shuffle reads the left stick like the games do (x0.6 unless T-stepping) */   /* while you spin, the right stick only keeps the spin going: no moves, no bounce */if(fHand[0]!==null||fHand[1]!==null)o.h=[fHand[0],fHand[1]];if(fBack)o.b=[0,2,1,3][fBack];if(stickFace())o.f=fFace;if(fTurn)o.ti=Math.round(turnIdx(performance.now()));if(mySpin.on)o.sp=[Math.round((mySpin.ang%(2*Math.PI))*100),Math.round(mySpin.vel*10)];return o;}   /* h: a hand you are holding, as an angle x100 (0 = hanging down, 157 = out to the side, 314 = straight up) */
   /* the beat count the dances run on. The tempo detector re-anchors its grid every half second (to a recent beat), so (now - t0) / period
      kept jumping back to 0 or skipping ahead: dances built on bars and phrases reset or skipped. This keeps the count running on
      continuously: it follows the detector's phase (where in the beat we are) but never jumps by whole beats */
@@ -5261,7 +5263,7 @@ var GAME=(function(){
       following:notes.filter(function(n){return n.sliding;}).map(function(n){var b=swAt(n,swU(n,now));return{leftMs:Math.round(n.t+n.hold-now),ball:[Math.round(b[0]),Math.round(b[1])]};}),clockJumps:clkJumps,
       spin:mySpin.on?+mySpin.vel.toFixed(1):0,handles:mode==="free"?floorHandles():null,fd:mode==="free"?fdState():null,hype:Math.round(hype*100)/100,at:me()?{x:me().x,y:me().y,walking:!!me().walk}:null};
   };
-  return{spinStart:spinStart,turnBy:turnBy,turnTap:turnTap,get back(){return fBack;},get spinDir(){return mySpin.on&&mode==="free"?ART.face8(Math.sin(mySpin.ang+fBack*Math.PI/2),Math.cos(mySpin.ang+fBack*Math.PI/2),-1):-1;},get turnDir(){return mode==="free"?turnDir():-1;},get turnI(){return mode==="free"&&fTurn?Math.round(turnIdx(performance.now())):-999;},get fdEdge(){return mode==="free"&&fStyle>0&&Math.hypot(fCtl[0],fCtl[1])>=0.92;},get fd(){return mode==="free"?fdState():null;},fdPick:fdPick,fdSub:fdSub,get fStyle(){return fStyle;},beatPos:beatPos,get roundM(){return rnd&&rnd.m!==undefined?rnd.m:-1;},boardSteps:boardSteps,KCOL:KCOL,LCOL:LCOL,diffOf:diffOf,DIFFS:["Easy","Normal","Hard","Expert"],start:start,stop:stop,toggle:toggle,press:press,release:release,pressKey:pressKey,padAim:padAim,releaseKey:releaseKey,limbKey:limbKey,floorGrab:floorGrab,floorDrag:floorDrag,floorRelease:floorRelease,drawHandles:drawHandles,freeS:freeS,get pose(){return pose;},menuOpen:menuOpen,closeMenu:closeMenu,get mode(){return mode;},get four(){return four;},fdKey:fdKey,KCOL4:KCOL4,get score(){return score;},moshPts:function(n){score+=n;if(score>best)best=score;report();},moshPose:function(p){pose=p;applyToMe();sendPose();},poseNow:function(){applyToMe();sendPose();},REST:REST};
+  return{spinStart:spinStart,turnBy:turnBy,turnTap:turnTap,get back(){return fBack;},get spinDir(){return mySpin.on&&mode==="free"?ART.face8(Math.sin(mySpin.ang+fBack*Math.PI/2),Math.cos(mySpin.ang+fBack*Math.PI/2),-1):-1;},get turnDir(){return mode==="free"?turnDir():-1;},get turnI(){return mode==="free"&&fTurn?Math.round(turnIdx(performance.now())):-999;},get fdFace(){return stickFace();},get fdEdge(){return mode==="free"&&fStyle>0&&Math.hypot(fCtl[0],fCtl[1])>=0.92;},get fd(){return mode==="free"?fdState():null;},fdPick:fdPick,fdSub:fdSub,get fStyle(){return fStyle;},beatPos:beatPos,get roundM(){return rnd&&rnd.m!==undefined?rnd.m:-1;},boardSteps:boardSteps,KCOL:KCOL,LCOL:LCOL,diffOf:diffOf,DIFFS:["Easy","Normal","Hard","Expert"],start:start,stop:stop,toggle:toggle,press:press,release:release,pressKey:pressKey,padAim:padAim,releaseKey:releaseKey,limbKey:limbKey,floorGrab:floorGrab,floorDrag:floorDrag,floorRelease:floorRelease,drawHandles:drawHandles,freeS:freeS,get pose(){return pose;},menuOpen:menuOpen,closeMenu:closeMenu,get mode(){return mode;},get four(){return four;},fdKey:fdKey,KCOL4:KCOL4,get score(){return score;},moshPts:function(n){score+=n;if(score>best)best=score;report();},moshPose:function(p){pose=p;applyToMe();sendPose();},poseNow:function(){applyToMe();sendPose();},REST:REST};
 })();
 /* ============================================================
    MOSH PIT ROUND
@@ -11640,6 +11642,7 @@ var PRACTICE=(function(){
   });
   /* tests: a dance walk race in practice with a steady 120 BPM beat and no song */
   window.ukSkiTest=function(nb){window.__testMode="ski";window.ukWalkTest(nb);};
+  window.ukFace=function(){return GAME.fdFace;};
   window.ukFree=function(i){if(GAME.mode!=="free")GAME.start("free");GAME.fdPick(i);};   /* tests: free dance with dance number i */
   window.ukPipeTest=function(nb){window.__testMode="pipe";window.ukWalkTest(nb);};
   window.ukWalkTest=function(nb){var my=++job;makeBots(nb===undefined?3:nb);mode=window.__testMode||"walk";window.__testMode=null;battle=false;n++;var beats=[];for(var i=0;i<600;i++)beats.push(i*500);
@@ -12195,7 +12198,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.453",SERVER_VERSION="";
+var PAGE_VERSION="1.82.454",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13592,8 +13595,8 @@ function renderLoop(){
       if(cdn===4&&cfd&&GAME.mode==="free"&&!(rpo&&rpo.dir!==undefined)&&!(ids[i]===myId&&GAME.spinDir>=0)&&!(ids[i]!==myId&&fdSpinDir(cfd)>=0)){
         var me9=ids[i]===myId,base9=0;
         if(cfd.s===7&&cfd.c&&Math.abs((cfd.cs||cfd.c)[0])>30)base9=(cfd.cs||cfd.c)[0]>0?1:3;   /* the worm faces the way you're wriggling it */
-        else if(fdTurn(wk,me9,vx,vy,pnow))base9=wk.face|0;
-        else if(cfd.c&&cfd.s!==9&&cfd.s!==7){var ax9=(cfd.cs||cfd.c)[0]/100,ay9=(cfd.cs||cfd.c)[1]/100;if(Math.hypot(ax9,ay9)<0.92&&Math.abs(ax9)>0.3)base9=ax9>0?4:7;}
+        else if(cfd.s===9&&fdTurn(wk,me9,vx,vy,pnow))base9=wk.face|0;   /* the Shuffle still faces the way it travels */
+        else base9=me9?GAME.fdFace:(cfd.f|0);   /* everyone else: the way your left stick last pointed, and you stay facing it */
         var ti9=me9?GAME.turnI:(cfd.ti!==undefined?cfd.ti:-999),add9=ti9!==-999?ti9:(cfd.b?2*[0,2,1,3][cfd.b]:0),S8F=[0,4,1,5,2,6,3,7];   /* mid-turn: how far round the sweep is; otherwise where the arrows left you */
         AVDIR=S8F[(((S8F.indexOf(base9)+add9)%8)+8)%8];}
       if(cdn===4&&cfd&&cfd.s===9&&cfd.m===1&&!cfd.b&&!(rpo&&rpo.dir!==undefined)&&!(ids[i]===myId&&GAME.spinDir>=0)&&!fdSpinDirOn(cfd,ids[i]===myId))AVDIR=0;   /* the T-step faces the crowd while it travels sideways (it never turns to walk) */
@@ -13660,8 +13663,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.453"></script>
-<script src="keyquest.js?v=1.82.453"></script>
+<script src="lab.js?v=1.82.454"></script>
+<script src="keyquest.js?v=1.82.454"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and
