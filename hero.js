@@ -142,10 +142,15 @@ var UKHERO=(function(){
     road: D("Moose","heavy","long","beanie",["beard"],["skull"],{skin:S2,hair:"#6a4428",top:"#26222F",bot:"#2D4E9B",shoe:"#5A3A22",gear:"#b83a3a"},{sleeve:"short",boots:"big"}),
     pit:  D("Maw","heavy","mohawk",null,["mask"],["pads","spikes","belt"],{skin:S2,hair:"#E8505B",top:"#3a2a1a",bot:"#5A3A22",shoe:"#1a1a24",gear:"#26222F"},{sleeve:"none",boots:"big"}),
     tech: D("Grease","heavy","bald","beanie",["beard"],["apron"],{skin:S2,hair:"#b83a3a",top:"#5A5670",bot:"#2F5A8F",shoe:"#5A3A22",gear:"#7a4e2a"},{sleeve:"short",boots:"big"}),
-    cond: D("Maestro","slim","long",null,["stache"],["tie","tails"],{skin:S1,hair:"#D8D8E0",top:"#1e1a2a",bot:"#1e1a2a",shoe:"#0e0a14"},{sleeve:"long"})};
+    cond: D("Maestro","slim","long",null,["stache"],["tie","tails"],{skin:S1,hair:"#D8D8E0",top:"#1e1a2a",bot:"#1e1a2a",shoe:"#0e0a14"},{sleeve:"long"}),
+    /* the launch four (Brian's picks, Dec 5 2026) */
+    bnc:  D("Big Lou","heavy","buzz","cap",["beard"],["hivis"],{skin:S2,hair:"#3a2a1e",top:"#26222F",bot:"#2a2a34",shoe:"#1a1a24",gear:"#1a1a24"},{sleeve:"short",boots:"big"}),
+    lute: D("Lyric","slim","ponytail","feather",["stache"],["sash","pouch"],{skin:S2,hair:"#3a2a1e",top:"#9B2A3A",bot:"#26222F",shoe:"#4A2E18",gear:"#26222F",acc:"#F5C518"},{sleeve:"long",boots:"big"}),
+    pyro: D("Blaze","slim","ponytail","phones",[],["flames"],{skin:S1,hair:"#FF8A1F",top:"#1a1a24",bot:"#1a1a24",shoe:"#26222F",gear:"#26222F",acc:"#F5D03C"},{sleeve:"long",boots:"big",coat:1}),
+    light:D("Strobe","small","wild","goggles",[],["hivis"],{skin:S3,hair:"#9B7FE0",top:"#26222F",bot:"#2a2a34",shoe:"#EDEDF5",gear:"#3DF2FF",glove:"#26222F"},{sleeve:"long",boots:"big"})};
 
   /* ---------- skins (unlocked on each hero's rewards track): "shred~2" is Static in Midnight. Recolours of the clothes, never the body ---------- */
-  var SKINS=["Original","Encore","Midnight","Gold record","Platinum"],ENC={bass:"#7a2a8a",bard:"#8a2f4a",shred:"#2F8F6A",drum:"#E8505B",blade:"#4a2a6a",dj:"#3DB2FF",key:"#6a2a2a",sing:"#3FC8B8",road:"#2f6a3a",pit:"#2a3a6a",tech:"#8a6a2a",cond:"#5a1a2a"},SKC={};
+  var SKINS=["Original","Encore","Midnight","Gold record","Platinum"],ENC={bass:"#7a2a8a",bard:"#8a2f4a",shred:"#2F8F6A",drum:"#E8505B",blade:"#4a2a6a",dj:"#3DB2FF",key:"#6a2a2a",sing:"#3FC8B8",road:"#2f6a3a",pit:"#2a3a6a",tech:"#8a6a2a",cond:"#5a1a2a",bnc:"#6a1a1a",lute:"#2a4a8a",pyro:"#6a2a8a",light:"#2a6a5a"},SKC={};
   function skinned(key){if(CAST[key])return CAST[key];if(SKC[key])return SKC[key];var q=String(key).split("~"),b=CAST[q[0]],n=q[1]|0;if(!b)return null;if(!n)return b;
     var c={};for(var k in b.c)c[k]=b.c[k];
     if(n===1){c.top=ENC[q[0]]||c.top;if(c.coat)c.coat=c.top;c.acc="#F5C518";}

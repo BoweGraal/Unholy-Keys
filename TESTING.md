@@ -1688,6 +1688,14 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.434
+- Push: four new heroes, all playable with bots.
+  - Bouncer (tank, Big Lou): Shove 3-hit combo (3rd pushes further); Grab and throw (Q, aim: wall = stun, into an enemy = both hurt); Bodyguard (E, aim at a teammate: half their damage comes to you, dash to them); Brawl ultimate (punches, first one stuns, keep aiming to steer, slow while punching). Alt skill: Velvet rope (enemies can't cross, your team can).
+  - Bard (healer, Lyric, axe-lute): fire = axe swing, alt fire (right click / R2) = lute swing that heals; 3rd hit: all axe = Cleave, all lute = Chord (big heal ring), mixed = Power chord (heals + hurts). On a phone the lute side is picked for you when a hurt teammate is in the swing. Q Tavern brawl (taunt: enemies forced toward you 2 s, you take less), E Lullaby (cone sleep 2 s, a hit wakes), ultimate Last verse (team can't drop below 1 for 4 s, then a big heal). Alt skill: Charge in.
+  - Pyro tech (utility, Blaze): Sparkler cone (hold), Q Pyro cannon turrets (up to 2, 10 s), E Flame jet (aim at a wall: fires across the lane when an enemy passes), ultimate Finale (aimed fireworks area, last shell stuns). Alt skill: Smoke machine (team inside hidden).
+  - Lighting tech (utility, Strobe): Light bolt, Q Spotlight (cone blind 2.5 s: your screen goes dark except close round you), E Strobe zone (slow), ultimate Blackout (every enemy blind 5 s). Alt skill: Follow spot (marked enemy takes +25%).
+- Check: picker rows (Bard under healers, Pyro/Lighting under utility), each move's visuals, taunt forcing your walk, sleep Zz and waking on a hit, blind dark screen, rope blocking only the enemy team. Numbers aren't tuned yet: balance pass next.
+
 ## v1.82.433
 - Push: Willow is now the Fairy (the class was Bard; a new lute Bard is coming). Short like Static, clear fairy wings (behind her side on, on her back from behind), and she floats a little off the floor with a gentle bob. Floating: floor traps (cable trap), slow zones and the Wall of death fire trail miss her, same as a jump.
 
