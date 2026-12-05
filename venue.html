@@ -57,20 +57,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.439"></script>
-<script src="tune.js?v=1.82.439"></script>
-<script src="gfx.js?v=1.82.439"></script>
-<script src="chip.js?v=1.82.439"></script>
-<script src="assets.js?v=1.82.439"></script>
-<script src="art.js?v=1.82.439"></script>
-<script src="hero.js?v=1.82.439"></script>
-<script src="slots-world.js?v=1.82.439"></script>
-<script src="chart2.js?v=1.82.439"></script>
-<script src="qr.js?v=1.82.439"></script>
-<script src="voice.js?v=1.82.439"></script>
-<script src="instruments.js?v=1.82.439"></script>
-<script src="kart.js?v=1.82.439"></script>
-<script src="explain.js?v=1.82.439"></script>
+<script src="px8.js?v=1.82.440"></script>
+<script src="tune.js?v=1.82.440"></script>
+<script src="gfx.js?v=1.82.440"></script>
+<script src="chip.js?v=1.82.440"></script>
+<script src="assets.js?v=1.82.440"></script>
+<script src="art.js?v=1.82.440"></script>
+<script src="hero.js?v=1.82.440"></script>
+<script src="slots-world.js?v=1.82.440"></script>
+<script src="chart2.js?v=1.82.440"></script>
+<script src="qr.js?v=1.82.440"></script>
+<script src="voice.js?v=1.82.440"></script>
+<script src="instruments.js?v=1.82.440"></script>
+<script src="kart.js?v=1.82.440"></script>
+<script src="explain.js?v=1.82.440"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8911,8 +8911,10 @@ var PUSHG=(function(){
     else if(e.k==="bleap"){var bo2=anim[e.id]=anim[e.id]||{};bo2.bleap=now;bo2.blms=e.ms;bo2.blr=e.r;bo2.blbig=e.big;if(e.id===myId)banner("THE DROP\u2026","#F5C518");}
     else if(e.k==="quake"){fx.push({k:"quake",x:e.x,y:e.y,r:e.r,t:now});fx.push({k:"quake",x:e.x,y:e.y,r:e.r*0.6,t:now+90});var mq=Math.hypot(e.x-me.x,e.y-me.y);if(mq<e.r*2.5)shakeAt=now;if(e.id===myId)banner(e.big?"BIG DROP!":"THE DROP!",e.big?"#3DF2FF":"#F5C518");}
     else if(e.k==="lute"){if(e.id!==myId||local())(anim[e.id]=anim[e.id]||{}).pl=now;var lq=st.pos[e.id];if(lq){var LU=P.LUTE,fin=e.fin;
-        if(!fin){var lm=e.h?LU.lute:LU.axe;fx.push({k:"cone",x:lq[0],y:lq[1],a:e.a,r:lm.r,arc:lm.arc,t:now,col:e.h?"#4CC38A":e.crit?"#F5C518":"#E8505B"});}
-        else if(fin==="cleave"){fx.push({k:"cone",x:lq[0],y:lq[1],a:e.a,r:LU.cleave.r,arc:LU.cleave.arc,t:now,col:"#E8505B"});fx.push({k:"num",x:lq[0],y:lq[1]-1.4,txt:"CLEAVE",col:"#E8505B",t:now,big:1});}
+        var lsg=Math.cos(e.a)<0?-1:1,lcol=e.h?"#4CC38A":e.crit?"#F5C518":"#E8505B";   /* the swing trail follows the weapon: hit 1 one way, hit 2 back, hit 3 all the way round */
+        if(!fin){var lm=e.h?LU.lute:LU.axe,ld=e.n===2?-1:1;fx.push({k:"arcT",x:lq[0],y:lq[1],a0:e.a-lsg*ld*1.5,a1:e.a+lsg*ld*1.5,r:lm.r,t:now+50,ms:300,col:lcol});}
+        if(fin)fx.push({k:"arcT",x:lq[0],y:lq[1],a0:e.a-lsg*2.3,a1:e.a+lsg*4.0,r:fin==="chord"?LU.chord.r*0.8:LU.cleave.r,t:now+140,ms:520,col:fin==="chord"?"#4CC38A":fin==="power"?"#F5C518":"#E8505B",big:1});
+        if(!fin){}else if(fin==="cleave"){fx.push({k:"cone",x:lq[0],y:lq[1],a:e.a,r:LU.cleave.r,arc:LU.cleave.arc,t:now,col:"#E8505B"});fx.push({k:"num",x:lq[0],y:lq[1]-1.4,txt:"CLEAVE",col:"#E8505B",t:now,big:1});}
         else if(fin==="chord"){fx.push({k:"hring",x:lq[0],y:lq[1],r:LU.chord.r,t:now,col:"#4CC38A"});fx.push({k:"num",x:lq[0],y:lq[1]-1.4,txt:"CHORD",col:"#4CC38A",t:now,big:1});}
         else{fx.push({k:"hring",x:lq[0],y:lq[1],r:LU.power.r,t:now,col:"#F5C518"});fx.push({k:"ring",x:lq[0],y:lq[1],r:LU.power.r*0.7,t:now+80,col:"#4CC38A"});fx.push({k:"num",x:lq[0],y:lq[1]-1.4,txt:"POWER CHORD",col:"#F5C518",t:now,big:1});}}}
     else if(e.k==="grab"){var gq3=st.pos[e.id];(anim[e.id]=anim[e.id]||{}).pl=now;if(e.miss){if(e.id===myId)banner("NOBODY TO GRAB","#888");}else{for(var gu=0;gu<=1;gu+=0.2)fx.push({k:"dust",x:e.x0+(e.x-e.x0)*gu,y:e.y0+(e.y-e.y0)*gu,t:now+gu*180});if(e.wall)fx.push({k:"clang",x:e.x,y:e.y,t:now+180});if(e.to===myId)banner(e.wall?"THROWN INTO THE WALL!":"THROWN!","#F5C518");else if(e.id===myId)banner(e.wall?"WALL SLAM!":e.n?"BOWLED THEM OVER!":"THROWN!","#F5C518");if(Math.hypot(e.x-me.x,e.y-me.y)<4)shakeAt=now;}}
@@ -9194,7 +9196,7 @@ var PUSHG=(function(){
     for(var bmid in st.beam||{}){var bm=st.beam[bmid],bv=bmid===myId?me:viewers[bmid]?{x:viewers[bmid].x*I.w,y:viewers[bmid].y*I.h}:null;if(!bv)continue;var ba=bmid===myId?beamAng():bm.a,bl=bm.len||P.BEAM.range;
       if(local()||bmid===myId){bl=P.BEAM.range;for(var bu=0.5;bu<P.BEAM.range;bu+=0.5)if(I.solid(bv.x+Math.cos(ba)*bu,bv.y+Math.sin(ba)*bu)){bl=bu;break;}}
       P.drawBeam(g,V.X(bv.x+Math.cos(ba)*0.5),V.Y(bv.y+Math.sin(ba)*0.5)-V.s*0.5,V.s,ba,bl-0.5,Math.min(1,(dn-bm.at)/P.BEAM.ramp),now);}
-    fx=fx.filter(function(e){var a=(now-e.t)/(e.k==="num"?800:e.k==="quake"?700:e.k==="party"?1400:e.k==="gliss"?700:e.k==="lights"?1000:e.k==="disco"?e.ms:e.k==="cone"?340:e.k==="hring"?600:e.k==="song"?P.SONG.r/P.SONG.v*1000+160:e.k==="band"?380:e.k==="zapl"?260:450);if(a>1)return false;
+    fx=fx.filter(function(e){var a=(now-e.t)/(e.k==="num"?800:e.k==="quake"?700:e.k==="party"?1400:e.k==="gliss"?700:e.k==="lights"?1000:e.k==="disco"?e.ms:e.k==="arcT"?e.ms:e.k==="cone"?340:e.k==="hring"?600:e.k==="song"?P.SONG.r/P.SONG.v*1000+160:e.k==="band"?380:e.k==="zapl"?260:450);if(a>1)return false;
       if(e.k==="hring"){var hx3=V.X(e.x),hy3=V.Y(e.y),hr3=e.r*V.s;g.globalAlpha=(1-a)*0.22;g.fillStyle=e.col;g.beginPath();g.arc(hx3,hy3,hr3,0,Math.PI*2);g.fill();g.globalAlpha=1-a*a;g.strokeStyle=e.col;g.lineWidth=Math.max(3,V.s/6);g.beginPath();g.arc(hx3,hy3,hr3,0,Math.PI*2);g.stroke();g.globalAlpha=1;return true;}   /* Hype: the whole circle at once, full size, then fades */
       if(e.k==="song"){var sR=P.SONG.r,sArc=P.SONG.arc,sz=Math.max(2,Math.round(V.s/9)),sx0=V.X(e.x),sy0=V.Y(e.y)-V.s*0.55;   /* the song: rings of sound rolling out in a fan, notes riding them */
         for(var sw2=0;sw2<3;sw2++){var su=a*1.15-sw2*0.13;if(su<=0||su>1)continue;var srr=su*sR*V.s,sn=Math.max(5,Math.round(srr*sArc*2/(sz*1.6)));g.globalAlpha=(1-su)*0.9;g.fillStyle=e.crit?"#F5C518":sw2===1?"#ff8ad8":"#ffd0f0";
@@ -9223,6 +9225,8 @@ var PUSHG=(function(){
       else if(e.k==="band"){var bdx=e.x1-e.x0,bdy=e.y1-e.y0,bl=Math.hypot(bdx,bdy)||1,bnx=-bdy/bl,bny=bdx/bl,bz=Math.max(2,Math.round(V.s/10));g.fillStyle=e.col;
         for(var bs=-1;bs<=1;bs+=2){g.globalAlpha=(1-a)*0.85;for(var bu=0;bu<=1;bu+=bz/(bl*V.s)*1.6){g.fillRect(Math.round(V.X(e.x0+bdx*bu+bnx*e.r*bs))-bz/2,Math.round(V.Y(e.y0+bdy*bu+bny*e.r*bs)-V.s*0.5)-bz/2,bz,bz);}}   /* both edges of the charge */
         g.globalAlpha=(1-a)*0.15;for(var bu2=0;bu2<=1;bu2+=bz/(bl*V.s)*2)for(var bw=-e.r;bw<=e.r;bw+=bz/V.s*2)g.fillRect(Math.round(V.X(e.x0+bdx*bu2+bnx*bw))-bz/2,Math.round(V.Y(e.y0+bdy*bu2+bny*bw)-V.s*0.5)-bz/2,bz,bz);g.globalAlpha=1;}
+      else if(e.k==="arcT"){if(a<0)return true;var cz2=Math.max(2,Math.round(V.s/12)),ax0=V.X(e.x),ay0=V.Y(e.y)-V.s*0.5,R1=e.r*V.s,span=e.a1-e.a0,hd=Math.min(1,a*1.7),tl=Math.max(0,a*1.7-0.55);   /* a swing trail: a fiery crescent whose head follows the weapon and whose tail burns off behind it */
+        var stp=Math.max(0.035,cz2*0.9/R1)/Math.abs(span)||0.05;for(var u2=tl;u2<=hd;u2+=stp){var an=e.a0+span*u2,fade=(u2-tl)/Math.max(0.001,hd-tl),thick=(e.big?0.7:0.5)*fade;for(var rb=0;rb<5;rb++){var rr3=R1*(1-thick*rb/4.2);g.globalAlpha=Math.min(1,fade*(1.2-a))*[1,0.9,0.75,0.55,0.35][rb];g.fillStyle=rb===0?(fade>0.75?"#fff6d0":e.col):rb<3?e.col:"#ff8a1f";g.fillRect(Math.round(ax0+Math.cos(an)*rr3)-cz2/2,Math.round(ay0+Math.sin(an)*rr3)-cz2/2,cz2,cz2);}}g.globalAlpha=1;}
       else if(e.k==="cone"){var arc2=e.arc||0.66,cz=Math.max(2,Math.round(V.s/12)),cx0=V.X(e.x)+(e.ox||0)*V.s,cy0=V.Y(e.y)-V.s*0.5+(e.oy||0)*V.s,R0=e.r*V.s;g.fillStyle=e.col;
         if(e.wave){for(var wv=0;wv<3;wv++){var wq=a*1.4-wv*0.18;if(wq<=0||wq>1)continue;var wr=R0*(0.35+0.65*wq);g.globalAlpha=(1-wq)*0.85;for(var wa=-arc2;wa<=arc2+1e-6;wa+=Math.max(0.07,cz*1.3/wr))g.fillRect(Math.round(cx0+Math.cos(e.a+wa)*wr)-cz/2,Math.round(cy0+Math.sin(e.a+wa)*wr)-cz/2,cz,cz);}g.globalAlpha=1;}   /* a shout: sound waves out to its reach */
         else{var sw0=Math.min(1,a*2.6),tail=Math.max(0,a*2.6-1)*1.2;for(var ta=Math.min(sw0,1)*2*arc2,tb=tail*2*arc2,ti=0;ti<2;ti++){var rr2=R0-ti*cz*1.2;g.globalAlpha=(1-a)*(ti?0.45:0.9);for(var tt=tb;tt<=ta;tt+=Math.max(0.06,cz*1.1/rr2)){var tan=e.a-arc2+tt;g.fillRect(Math.round(cx0+Math.cos(tan)*rr2)-cz/2,Math.round(cy0+Math.sin(tan)*rr2)-cz/2,cz,cz);}}   /* a swing: its tip sweeps the edge of the reach, end to end across the arc */
@@ -12157,7 +12161,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.439",SERVER_VERSION="";
+var PAGE_VERSION="1.82.440",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13622,8 +13626,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.439"></script>
-<script src="keyquest.js?v=1.82.439"></script>
+<script src="lab.js?v=1.82.440"></script>
+<script src="keyquest.js?v=1.82.440"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and
