@@ -57,20 +57,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.465"></script>
-<script src="tune.js?v=1.82.465"></script>
-<script src="gfx.js?v=1.82.465"></script>
-<script src="chip.js?v=1.82.465"></script>
-<script src="assets.js?v=1.82.465"></script>
-<script src="art.js?v=1.82.465"></script>
-<script src="hero.js?v=1.82.465"></script>
-<script src="slots-world.js?v=1.82.465"></script>
-<script src="chart2.js?v=1.82.465"></script>
-<script src="qr.js?v=1.82.465"></script>
-<script src="voice.js?v=1.82.465"></script>
-<script src="instruments.js?v=1.82.465"></script>
-<script src="kart.js?v=1.82.465"></script>
-<script src="explain.js?v=1.82.465"></script>
+<script src="px8.js?v=1.82.466"></script>
+<script src="tune.js?v=1.82.466"></script>
+<script src="gfx.js?v=1.82.466"></script>
+<script src="chip.js?v=1.82.466"></script>
+<script src="assets.js?v=1.82.466"></script>
+<script src="art.js?v=1.82.466"></script>
+<script src="hero.js?v=1.82.466"></script>
+<script src="slots-world.js?v=1.82.466"></script>
+<script src="chart2.js?v=1.82.466"></script>
+<script src="qr.js?v=1.82.466"></script>
+<script src="voice.js?v=1.82.466"></script>
+<script src="instruments.js?v=1.82.466"></script>
+<script src="kart.js?v=1.82.466"></script>
+<script src="explain.js?v=1.82.466"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -149,6 +149,7 @@ body.party-tvmode #partyBtn{top:calc(env(safe-area-inset-top) + 6px);right:6px;p
 #partyTip{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:240;width:min(440px,92vw);background:#16112a;border:3px solid #7fb4ff;box-shadow:6px 6px 0 #000;padding:16px;color:#e9e4ff;font:13px/1.45 ui-monospace,monospace}
 #partyTip>b{display:block;font:700 15px 'Silkscreen',ui-monospace,monospace;color:#7fb4ff;margin-bottom:8px}#partyTip p{margin:0 0 8px}#partyTip code{display:block;word-break:break-all;color:#F5C518;margin-top:4px}#partyTip .pp-row{display:flex;gap:8px;margin-bottom:8px}#partyTip .pp-row button{flex:1}#partyTip ol{margin:0 0 8px 18px;padding:0}#partyTip li{margin:4px 0}#partyTip small{display:block;color:#a99fd8;margin-bottom:10px}
 #partyTip button{width:100%;padding:10px;background:#2a5fa8;border:2px solid #7fb4ff;color:#fff;font:700 14px 'Silkscreen',ui-monospace,monospace}
+#mkFavs{margin:10px 0 4px;background:#16112a;border:2px solid #3a2f62;padding:8px}#mkFavs .mf-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}#mkFavs .mf-h b{font:700 12px 'Silkscreen',ui-monospace,monospace;color:#F5C518}#mkFavs .mf-h button{font:700 11px 'Silkscreen',ui-monospace,monospace;background:#241c44;border:2px solid #5a4b98;color:#fff;padding:5px 8px;cursor:pointer}#mkFavs .mf-row{display:flex;flex-wrap:wrap;gap:6px}#mkFavs .mf-it{position:relative;background:#0f0b1f;border:2px solid #3a2f62;cursor:pointer;line-height:0}#mkFavs .mf-it.on{border-color:#F5C518}#mkFavs .mf-it canvas{width:48px;height:58px;image-rendering:pixelated}#mkFavs .mf-x{position:absolute;top:-7px;right:-7px;width:18px;height:18px;padding:0;border:2px solid #000;background:#b8407a;color:#fff;font:700 10px/1 ui-monospace,monospace;cursor:pointer}#mkFavs .mf-empty{font:11px/1.4 ui-monospace,monospace;color:#8f86c2}
 #hostPick{position:fixed;inset:0;z-index:300;background:rgba(8,6,16,.78);display:flex;align-items:center;justify-content:center;padding:16px}
 #hostPick .hp-box{width:min(440px,94vw);background:#16112a;border:3px solid #D354A0;box-shadow:6px 6px 0 #000;padding:16px;display:flex;flex-direction:column;gap:9px}
 #hostPick .hp-box>b{font:700 17px 'Silkscreen',ui-monospace,monospace;color:#F5C518}#hostPick .hp-box>small{font:12px/1.4 ui-monospace,monospace;color:#a99fd8;margin-bottom:4px}
@@ -1186,6 +1187,7 @@ select option,select optgroup{background:#1a1530;color:#fff}select option:checke
   <div class="jv jv-char join-box">
     <div id="maker"></div>
     <div id="mkWarn" style="display:none"><b>You have unsaved changes</b><div><button id="mkWSave" class="mm-btn">Save</button><button id="mkWDrop" class="mm-btn">Discard</button><button id="mkWStay" class="mm-btn">Keep editing</button></div></div>
+    <div id="mkFavs"><div class="mf-h"><b>&#9733; FAVOURITES</b><button type="button" id="mkFavAdd">+ Save this look</button></div><div class="mf-row"></div></div>
     <button class="mm-btn mm-join" id="mkSave"><i class="pxi" data-pxi="check"></i> Save changes</button>
     <button class="mm-back" id="mkBack"><i class="pxi" data-pxi="back" data-k="2"></i> Back</button>
   </div>
@@ -2216,10 +2218,24 @@ if(!myLook)myLook=ART.looks.random();
 myColor=ART.looks.topColor(myLook);
 /* the character maker edits a draft: Save changes keeps it, leaving with unsaved changes asks first, Undo steps back */
 var savedLook=JSON.parse(JSON.stringify(myLook)),mkDirty=false;
-function mkSync(L){mkDirty=ART.looks.pack(L)!==ART.looks.pack(savedLook);var b=document.getElementById("mkSave");if(b)b.classList.toggle("dirty",mkDirty);}
+function mkSync(L){mkDirty=ART.looks.pack(L)!==ART.looks.pack(savedLook);var b=document.getElementById("mkSave");if(b)b.classList.toggle("dirty",mkDirty);try{if(typeof MKFAV!=="undefined"&&MKFAV)MKFAV.render();}catch(e){}}
 var MAKER=ART.maker(document.getElementById("maker"),myLook,function(L){mkSync(L);});
 function mkCommit(){var L=MAKER.get();savedLook=JSON.parse(JSON.stringify(L));myLook=L;myColor=ART.looks.topColor(L);try{setFist();}catch(e){}
   try{localStorage.setItem("uk_look",ART.looks.pack(L));}catch(e){}MAKER.reset(L);mkSync(L);}
+/* favourite looks: up to 12 saved in this browser. Tap one to switch to it (then Save changes to wear it), x to forget it */
+var MKFAV=(function(){var K="uk_favs",box=document.getElementById("mkFavs");if(!box)return null;var row=box.querySelector(".mf-row");
+  function get(){try{var a=JSON.parse(localStorage.getItem(K)||"[]");return Array.isArray(a)?a.filter(function(x){return typeof x==="string";}):[];}catch(e){return [];}}
+  function put(a){try{localStorage.setItem(K,JSON.stringify(a.slice(0,12)));}catch(e){}}
+  function render(){var a=get(),cur=ART.looks.pack(MAKER.get());row.textContent="";
+    if(!a.length){var em=document.createElement("div");em.className="mf-empty";em.textContent="No favourites yet. Make a look you like and tap + Save this look.";row.appendChild(em);}
+    a.forEach(function(pk,i){var d=document.createElement("div");d.className="mf-it"+(pk===cur?" on":"");var c=document.createElement("canvas");c.width=40;c.height=48;var g=c.getContext("2d");g.imageSmoothingEnabled=false;
+      try{ART.drawChar(g,20,38,1.5,ART.looks.unpack(pk),{dir:0,armL:0.2,armR:-0.2});}catch(e){}
+      var x=document.createElement("button");x.type="button";x.className="mf-x";x.innerHTML="&#10005;";x.title="Forget this favourite";
+      x.onclick=function(ev){ev.stopPropagation();var b=get();b.splice(i,1);put(b);render();};
+      d.onclick=function(){var L=ART.looks.unpack(pk);MAKER.reset(L);mkSync(L);render();};
+      d.appendChild(c);d.appendChild(x);row.appendChild(d);});}
+  document.getElementById("mkFavAdd").onclick=function(){var pk=ART.looks.pack(MAKER.get()),a=get();if(a.indexOf(pk)>=0){render();return;}if(a.length>=12){this.textContent="Full (12): forget one first";var t=this;setTimeout(function(){t.textContent="+ Save this look";},1800);return;}a.unshift(pk);put(a);render();};
+  render();return{render:render};})();
 /* the main menu: switch views, remember your name, and your character dancing on a little stage */
 var MENU=(function(){
   var js=document.getElementById("joinScreen"),cv=document.getElementById("menuChar"),g=cv.getContext("2d"),raf=0;
@@ -12227,7 +12243,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.465",SERVER_VERSION="";
+var PAGE_VERSION="1.82.466",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13715,8 +13731,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.465"></script>
-<script src="keyquest.js?v=1.82.465"></script>
+<script src="lab.js?v=1.82.466"></script>
+<script src="keyquest.js?v=1.82.466"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and

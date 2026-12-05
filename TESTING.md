@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.466
+Character favourites
+- The character maker has a FAVOURITES box above Save changes. "+ Save this look" stores the current look (up to 12, newest first, no duplicates). Tap a thumbnail to switch to it (gold outline = the look on screen), then Save changes to wear it. The x forgets one.
+- Stored in this browser (localStorage uk_favs), not on the server.
+- Tested on an iPhone viewport: saved 3, switched to one, removed one.
+
 ## v1.82.465
 Main menu: one Jam session button, START GAME in the room
 - Main menu: Join game, Host and Push It are now one button, "Jam session". It opens a box with a room-code field (Join) and the ways to start a room (Just phones / Phones + a TV / From a computer, plus the Performer switch). Practice stays offline.
