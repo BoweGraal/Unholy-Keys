@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.431
+- Controller typing: pressing A on a text box (your name, room code, chat) opens an on-screen keyboard: D-pad + A to type, X deletes, Y space, Start/DONE finishes, B cancels.
+- Menus with a controller: the first press lands on the big button nearest the middle (not the fullscreen icon in the corner); B presses the screen's own Back / Close button when it has one (so the character creator asks to save), else Esc.
+- Checked with a simulated controller: main menu, character creator, Key Quest setup + a minigame, join, every practice game.
+
 ## v1.82.430
 - Button hints follow the device you're using right now: keyboard/mouse, touch, or a controller (Xbox, PlayStation or Switch names, detected from the pad). Pick up a controller and on-screen hints rewrite as you watch ("Space" -> A / ✕, "(Esc)" -> B, Shift -> LT, WASD/arrows -> left stick, "Q spin" -> X, PlayStation names -> your pad's); touch the keyboard and they switch back. Push hints and tips follow too.
 - Controller strip at the bottom: in menus "A Select · B Back · Menu Skip/start"; on the dance floor "L Walk · A Dance · X B Y Moves · D-pad Buttons"; in a game, a legend of that game's buttons (every game, in your pad's names).

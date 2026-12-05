@@ -53,23 +53,24 @@ body.chat-typing #chatLogBtn{display:none}
 #pushBoard .lb-pose{display:block;width:100%;max-width:640px;margin:4px auto 2px;image-rendering:pixelated;aspect-ratio:400/150}
 #pushBoard .lb-aws{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px 0 8px}#pushBoard .lb-aw{background:#1d1740;box-shadow:inset 0 0 0 2px #4a3d86;padding:5px 9px;text-align:center;min-width:92px}#pushBoard .lb-aw i{display:block;font-style:normal;font-size:9px;color:#F5C518;letter-spacing:1px}#pushBoard .lb-aw b{display:block;font-size:12px;color:#fff}#pushBoard .lb-aw em{display:block;font-style:normal;font-size:10px;color:#c9c3e6}
 #padFoot{display:none;position:fixed;left:50%;bottom:max(8px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9990;gap:14px;padding:6px 12px;background:rgba(18,14,34,.92);box-shadow:0 0 0 2px #000,inset 0 0 0 2px #4a3d86;font:700 11px 'Silkscreen',ui-monospace,monospace;color:#fff;pointer-events:none;white-space:nowrap}#padFoot.on{display:flex}#padFoot b{display:inline-block;min-width:18px;text-align:center;padding:1px 4px;margin-right:4px;background:#F5C518;color:#120e22;box-shadow:inset 0 0 0 1px #000}
+#padOsk{position:fixed;left:50%;bottom:max(46px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9995;background:#120e22;box-shadow:0 0 0 3px #000,inset 0 0 0 3px #4a3d86;padding:10px;display:grid;gap:5px;font:700 13px 'Silkscreen',ui-monospace,monospace}#padOsk .ok-in{background:#000;color:#F5C518;padding:7px 9px;min-height:16px;letter-spacing:1px;box-shadow:inset 0 0 0 2px #4a3d86}#padOsk .ok-r{display:flex;gap:4px;justify-content:center}#padOsk button{min-width:34px;height:34px;font:inherit;color:#fff;background:#1d1740;border:0;box-shadow:inset 0 0 0 2px #000,inset 2px 2px 0 #4a3d86;cursor:pointer}#padOsk button.w{min-width:150px}#padOsk button.go{background:#F5C518;color:#120e22}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.430"></script>
-<script src="tune.js?v=1.82.430"></script>
-<script src="gfx.js?v=1.82.430"></script>
-<script src="chip.js?v=1.82.430"></script>
-<script src="assets.js?v=1.82.430"></script>
-<script src="art.js?v=1.82.430"></script>
-<script src="hero.js?v=1.82.430"></script>
-<script src="slots-world.js?v=1.82.430"></script>
-<script src="chart2.js?v=1.82.430"></script>
-<script src="qr.js?v=1.82.430"></script>
-<script src="voice.js?v=1.82.430"></script>
-<script src="instruments.js?v=1.82.430"></script>
-<script src="kart.js?v=1.82.430"></script>
-<script src="explain.js?v=1.82.430"></script>
+<script src="px8.js?v=1.82.431"></script>
+<script src="tune.js?v=1.82.431"></script>
+<script src="gfx.js?v=1.82.431"></script>
+<script src="chip.js?v=1.82.431"></script>
+<script src="assets.js?v=1.82.431"></script>
+<script src="art.js?v=1.82.431"></script>
+<script src="hero.js?v=1.82.431"></script>
+<script src="slots-world.js?v=1.82.431"></script>
+<script src="chart2.js?v=1.82.431"></script>
+<script src="qr.js?v=1.82.431"></script>
+<script src="voice.js?v=1.82.431"></script>
+<script src="instruments.js?v=1.82.431"></script>
+<script src="kart.js?v=1.82.431"></script>
+<script src="explain.js?v=1.82.431"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -12071,7 +12072,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.430",SERVER_VERSION="";
+var PAGE_VERSION="1.82.431",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -12292,12 +12293,27 @@ var PAD=(function(){
   function targets(){return Array.prototype.filter.call(document.querySelectorAll("button,a[href],select,input:not([type=hidden]),[data-tap]"),vis);}
   var cur=null;
   function focusEl(el){if(cur)cur.classList.remove("padfocus");cur=el;if(el){el.classList.add("padfocus");try{el.focus({preventScroll:false});}catch(e){}if(el.scrollIntoView)try{el.scrollIntoView({block:"nearest",inline:"nearest"});}catch(e){}}}
-  function nav(dir){var ts=targets();if(!ts.length)return;if(!cur||ts.indexOf(cur)<0){focusEl(ts[0]);return;}
+  function nav(dir){var ts=targets();if(!ts.length)return;if(!cur||ts.indexOf(cur)<0){var cx=innerWidth/2,cy=innerHeight/2,bst=null,bd2=1e12;ts.forEach(function(el){var r=el.getBoundingClientRect();if(r.width*r.height<600)return;var d=Math.hypot(r.left+r.width/2-cx,r.top+r.height/2-cy)-Math.sqrt(r.width*r.height)*0.5;if(d<bd2){bd2=d;bst=el;}});focusEl(bst||ts[0]);return;}   /* the first press lands on the big button nearest the middle, not a corner icon */
     var a=cur.getBoundingClientRect(),ax=a.left+a.width/2,ay=a.top+a.height/2,best=null,bs=1e9;
     ts.forEach(function(el){if(el===cur)return;var r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,dx=x-ax,dy=y-ay,pr=dir==="l"?-dx:dir==="r"?dx:dir==="u"?-dy:dy,or=dir==="l"||dir==="r"?Math.abs(dy):Math.abs(dx);
       if(pr<=4)return;var s=pr+or*2.2;if(s<bs){bs=s;best=el;}});
     if(best)focusEl(best);else if(cur.tagName==="SELECT"&&(dir==="l"||dir==="r")){var sel=cur;sel.selectedIndex=Math.max(0,Math.min(sel.options.length-1,sel.selectedIndex+(dir==="r"?1:-1)));sel.dispatchEvent(new Event("change",{bubbles:true}));}}
-  function press(){if(!cur||!vis(cur)){nav("d");return;}if(cur.tagName==="SELECT"){var s=cur;s.selectedIndex=(s.selectedIndex+1)%s.options.length;s.dispatchEvent(new Event("change",{bubbles:true}));return;}if(cur.tagName==="INPUT"){try{cur.focus();}catch(e){}return;}cur.click();}
+  function press(){if(!cur||!vis(cur)){nav("d");return;}if(cur.tagName==="SELECT"){var s=cur;s.selectedIndex=(s.selectedIndex+1)%s.options.length;s.dispatchEvent(new Event("change",{bubbles:true}));return;}if(cur.tagName==="INPUT"&&/^(text|search|number|tel|email|password|)$/.test(cur.type||"")||cur.tagName==="TEXTAREA"){osk(cur);return;}if(cur.tagName==="INPUT"){try{cur.focus();}catch(e){}cur.click();return;}cur.click();}
+  /* B: the screen's own back / close / done button if it has one (the one nearest what's in front), else Esc */
+  function backBtn(){var mid=document.elementFromPoint(innerWidth/2,innerHeight/2),RX=/^\s*(\u2715|\u00D7|x|\u2716|\u2190)?\s*(back|close|done|cancel|exit)\b|^\s*[\u2715\u00D7xX\u2716]\s*$/i,best=null,bs=-1;
+    Array.prototype.filter.call(document.querySelectorAll("button,[data-tap]"),function(el){if(el.disabled||el.offsetParent===null)return false;var cs=getComputedStyle(el);return cs.visibility!=="hidden"&&+cs.opacity>0.1;}).forEach(function(el){var t=(el.textContent||"").trim(),lab=t+" "+(el.getAttribute("aria-label")||"")+" "+(el.title||"");if(!(RX.test(t)||/\b(close|back)\b/i.test(el.getAttribute("aria-label")||"")||/^(close|back)/i.test(el.title||"")))return;if(/main menu|leave|log ?out/i.test(lab))return;
+      var d=0,a=mid;while(a&&!a.contains(el)){a=a.parentElement;}for(var q=a;q;q=q.parentElement)d++;if(d>bs){bs=d;best=el;}});return best;}
+  /* typing with a controller: a keyboard on screen (names, room codes, chat) */
+  function osk(inp){var old=document.getElementById("padOsk");if(old)old.remove();var o=document.createElement("div");o.id="padOsk";o.className="noin";var up=true;
+    function rows(){return ["1234567890",up?"QWERTYUIOP":"qwertyuiop",up?"ASDFGHJKL-":"asdfghjkl-",up?"ZXCVBNM.'!":"zxcvbnm.'!"];}
+    function draw(){o.innerHTML='<div class="ok-in"></div>'+rows().map(function(r){return '<div class="ok-r">'+r.split("").map(function(c){return '<button data-ch="'+c.replace(/"/g,"&quot;")+'">'+c+'</button>';}).join("")+'</div>';}).join("")+'<div class="ok-r"><button data-a="case">'+(up?"abc":"ABC")+'</button><button data-a="sp" class="w">SPACE</button><button data-a="bs">\u232B</button><button data-a="ok" class="go">DONE</button></div>';show();
+      Array.prototype.forEach.call(o.querySelectorAll("button"),function(b){b.onclick=function(){var ch=b.getAttribute("data-ch"),a=b.getAttribute("data-a");if(ch)type(ch);else if(a==="sp")type(" ");else if(a==="bs"){inp.value=inp.value.slice(0,-1);fire();}else if(a==="case"){up=!up;var k=Array.prototype.indexOf.call(o.querySelectorAll("button"),b);draw();focusEl(o.querySelectorAll("button")[k]);}else if(a==="ok")close(true);};});}
+    function show(){var el=o.querySelector(".ok-in");if(el)el.textContent=(inp.value||"")+"_";}
+    function fire(){try{inp.dispatchEvent(new Event("input",{bubbles:true}));}catch(e){}show();}
+    function type(ch){var mx=+inp.getAttribute("maxlength")||0;if(mx&&inp.value.length>=mx)return;inp.value+=ch;fire();}
+    function close(ok){o.remove();document.removeEventListener("keydown",esc,true);try{inp.dispatchEvent(new Event("change",{bubbles:true}));}catch(e){}if(ok){try{inp.focus();inp.dispatchEvent(new KeyboardEvent("keydown",{key:"Enter",code:"Enter",bubbles:true}));}catch(e){}try{inp.blur();}catch(e){}}focusEl(null);}
+    function esc(e){if(e.key==="Escape"){e.preventDefault();e.stopPropagation();close(false);}else if(e.key==="Enter"&&!e.isTrusted){e.preventDefault();e.stopPropagation();close(true);}}
+    document.addEventListener("keydown",esc,true);document.body.appendChild(o);draw();focusEl(o.querySelector("button"));}
   /* free dance: Y = the next dance, B = its next move (the same buttons a phone taps) */
   function cycle(sel){var bs=Array.prototype.filter.call(document.querySelectorAll(sel),function(b){return b.offsetParent!==null;});if(!bs.length)return;var i=bs.findIndex(function(b){return b.classList.contains("on");});bs[(i+1)%bs.length].click();}
   /* what each button is in this game */
@@ -12313,7 +12329,7 @@ var PAD=(function(){
     lastSeen=now;var ax=g.axes||[],L=dz(ax[0]||0,ax[1]||0),R=dz(ax[2]||0,ax[3]||0);state.lx=L[0];state.ly=L[1];state.rx=R[0];state.ry=R[1];
     var B=(g.buttons||[]).map(function(b){return typeof b==="object"?(b.pressed||b.value>0.5):b>0.5;});state.l2=!!B[6];state.r2=!!B[7];   /* the triggers, for free dance's hand grab */
     if(g.mapping!=="standard"){for(var q=B.length;q<16;q++)B[q]=false;if(ax.length>=6){B[14]=ax[ax.length-2]<-0.5;B[15]=ax[ax.length-2]>0.5;B[12]=ax[ax.length-1]<-0.5;B[13]=ax[ax.length-1]>0.5;}}   /* a d-pad reported as a hat on the last two axes */
-    var menu=!playing(),fl=menu&&onFloor();
+    var oskOn=!!document.getElementById("padOsk"),menu=oskOn||!playing(),fl=menu&&!oskOn&&onFloor();
     /* the sticks */
     var fd=typeof GAME!=="undefined"&&GAME.mode==="free"&&GAME.fStyle>0;
     if((!menu||fl)&&!fd&&(L[0]||L[1])){joy.id="pad";joy.x=L[0];joy.y=L[1];joyMine=true;}
@@ -12322,13 +12338,14 @@ var PAD=(function(){
     /* the buttons */
     var map=btnMap();
     for(var b=0;b<B.length;b++){var was=!!prev[b],is=!!B[b];if(was===is)continue;prev[b]=is;
+      if(oskOn&&is&&(b===2||b===3||b===9)){var ob=document.querySelector(b===2?'#padOsk [data-a="bs"]':b===3?'#padOsk [data-a="sp"]':'#padOsk [data-a="ok"]');if(ob)ob.click();continue;}   /* the on-screen keyboard: X deletes, Y space, Start done */
       if(b===9&&is){if(document.body.classList.contains("pr-count")||(typeof ROUND!=="undefined"&&ROUND.counting)){if(window.ukPrSkip)window.ukPrSkip();}else key("Enter",true),key("Enter",false);continue;}   /* Start: skip the timer */
       if(b===8){if(is){key("Escape",true);key("Escape",false);}continue;}   /* Back */
       if(fl){var hl=cur&&now-floorNav<6000;   /* on the dance floor: the stick walks, A dances; the D-pad picks one of the buttons on screen, then A presses it and B lets go */
         if(b>=12&&b<=15){if(is){nav({12:"u",13:"d",14:"l",15:"r"}[b]);floorNav=now;}continue;}
         if(hl&&(b===0||b===1)){if(is){if(b===0){press();floorNav=now;}else{cur.classList.remove("padfocus");cur=null;}}continue;}
         if(cur&&!hl){cur.classList.remove("padfocus");cur=null;}var fc=map[b];if(fc){pressed[b]=fc;key(fc,is);}continue;}
-      if(menu){if(!is)continue;if(b===0)press();else if(b===1){var pgx=document.querySelector("#potg .pg-x");if(pgx)pgx.click();else if(!mode()){key("Escape",true);key("Escape",false);}}   /* B backs out of menus; over a game (a picker, the scoreboard) it never quits the game */else if(b===12)nav("u");else if(b===13)nav("d");else if(b===14)nav("l");else if(b===15)nav("r");continue;}
+      if(menu){if(!is)continue;if(b===0)press();else if(b===1){var pgx=document.querySelector("#potg .pg-x");if(pgx)pgx.click();else if(oskOn){key("Escape",true);key("Escape",false);}else if(!mode()){var bk=backBtn();if(bk)bk.click();else{key("Escape",true);key("Escape",false);}}}   /* B backs out of menus; over a game (a picker, the scoreboard) it never quits the game */else if(b===12)nav("u");else if(b===13)nav("d");else if(b===14)nav("l");else if(b===15)nav("r");continue;}
       if(mode()==="free"&&is&&(b===3||b===1)){cycle(b===3?"#fdUI [data-s]":"#fdUI [data-sub]");continue;}
       if(mode()==="aim"&&b<4){if(GAME.padAim)GAME.padAim(is);continue;}   /* Target dance: any face button hits the next target */
       if(mode()==="keys"&&GAME.four){var l4={2:0,14:0,0:1,13:1,3:2,12:2,1:3,15:3}[b];if(l4!==undefined){if(is)GAME.pressKey(l4);else GAME.releaseKey(l4);continue;}}
@@ -12349,7 +12366,7 @@ var PAD=(function(){
   /* games that need a phone or a mouse (pointing, tapping things on screen, drawing a swoop) */
   var NEEDS_TOUCH={};   /* every game plays on a controller now (Target dance and the note highway got their own button layouts) */
   window.ukPad=function(){return{on:state.on,id:state.id,lx:+state.lx.toFixed(2),ly:+state.ly.toFixed(2),rx:+state.rx.toFixed(2),ry:+state.ry.toFixed(2),joy:[joy.id,+joy.x.toFixed(2),+joy.y.toFixed(2)],focus:cur?(cur.id||cur.textContent.trim().slice(0,30)):null,menu:!playing()};};
-  return{get on(){return state.on;},get state(){return state;},NEEDS_TOUCH:NEEDS_TOUCH,btnMap:btnMap,mode:mode,playing:playing,onFloor:onFloor};
+  return{get on(){return state.on;},get state(){return state;},NEEDS_TOUCH:NEEDS_TOUCH,btnMap:btnMap,mode:mode,playing:playing,onFloor:onFloor,osk:function(el){osk(el);}};
 })();
 
 
@@ -13520,8 +13537,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.430"></script>
-<script src="keyquest.js?v=1.82.430"></script>
+<script src="lab.js?v=1.82.431"></script>
+<script src="keyquest.js?v=1.82.431"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and
