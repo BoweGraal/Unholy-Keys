@@ -1688,6 +1688,26 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.469
+The song drives the map (Push the beat + Soccer Kart)
+- The part of the song that's playing (intro, verse, chorus, solo, bridge, breakdown, finale, outro) now changes the game.
+  - Online, the room's music already sends song-part; the server passes it to the Push rules (PUSH.setPart).
+  - In practice, it's read from the song's chart.
+- Push the beat gameplay (art.js, PUSH.VIBE):
+  - Chorus: the amp rolls 30% faster.
+  - The drop (a breakdown going into a chorus, or the finale starting): a shockwave from the amp knocks back everyone within 3.6 tiles, does 12 damage and a short stun.
+  - Finale: fireworks rain round the amp every 1.3 s. A warning ring shows for 1.1 s, then a bang does 24 to anyone in it, either team.
+  - The stage never KOs anyone (it leaves you at 1 HP at worst).
+- Visuals on both maps (VIBEGFX):
+  - A floor pulse on the beat, stronger in the chorus and finale (pink/cyan in the chorus, gold in the finale).
+  - Sweeping light beams in the chorus and finale, confetti in the finale.
+  - The screen darkens round you in the breakdown.
+  - A white flash on the drop.
+  - Push also shows banners (CHORUS · THE AMP ROLLS FASTER, BREAKDOWN · THE DROP IS COMING, FINALE · FIREWORKS!, THE DROP!), a screen shake, the falling shells and their bursts.
+- Headless check: in the chorus the amp went 2.73 tiles in 2 s (1.37/s). The drop hit both players and knocked them back. 6 s of finale gave 4 bangs.
+- Test hooks: ukVibeTest("chorus") in a Push practice, window.__vibeForce="finale" for Soccer Kart.
+- Shared art.js and server/server.js changed: Render redeploy.
+
 ## v1.82.468
 - Bard finishers: the SHRED / CHORD / POWER CHORD text is gone. The ring of red / green notes shows which one it was.
 
