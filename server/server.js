@@ -660,7 +660,7 @@ var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.469";
+var VERSION = "1.82.470";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);
@@ -840,6 +840,7 @@ function onMessage(ws, raw, isBinary) {
       totals: totalsList(r),
       fx: r.fx || null,
       perfPos: r.perfPos || null,
+      vibe: r.vibe ? 1 : 0,
       stage: { list: stageList(r), song: r.songOn ? 1 : 0 },
       band: r.band && r.band.m && r.band.m.length ? r.band : null,
       av: r.av || 0,
@@ -924,6 +925,8 @@ function onMessage(ws, raw, isBinary) {
     if (msg.type === "round-start" || msg.type === "round-play" || msg.type === "round-end" || msg.type === "round-vote" || msg.type === "round-bvote") { roundMessage(ws, msg); return; }
     /* fill the room with bots up to this many people (0 = no bots) */
     if (msg.type === "bots") { BOTS.setFill(ws.room, msg.fill); return; }
+    /* song effects on the map (Push the beat, Soccer Kart): off unless the host turns them on when starting the game */
+    if (msg.type === "vibe") { rooms[ws.room].vibe = msg.on ? 1 : 0; broadcast(ws.room, { type: "vibe", on: rooms[ws.room].vibe }); var vrd = rooms[ws.room].round; if (!rooms[ws.room].vibe && vrd && vrd.push && PUSH && PUSH.setPart) PUSH.setPart(vrd.push.st, vrd.push.I, "", Date.now()); return; }
     if (msg.type === "push-match") { if (msg.op === "start") matchStart(ws.room, msg); else if (msg.op === "stop") matchStop(ws.room); return; }   /* PUSH IT: best of 3 */
     if (msg.type === "kq-open") { var kr = rooms[ws.room]; if (kr.kq) kr.kq.open = !!msg.open; return; }   /* Key Quest: the game started (closed to new players) or back to the lobby */
     if (msg.type === "pbot") { var pr = rooms[ws.room]; if (pr) { pr.pbotOn = !!msg.on; BOTS.perfBot(ws.room, pr.pbotOn && !pr.pPlayer); } return; }
@@ -999,7 +1002,7 @@ function onMessage(ws, raw, isBinary) {
       if (part === null || !allow(ws, "part", 4, 1)) return;
       rooms[ws.room].part = part;
       broadcast(ws.room, { type: "song-part", k: part }, ws);
-      var prd = rooms[ws.room].round; if (prd && prd.push && prd.phase === "play" && PUSH && PUSH.setPart) { var pev = PUSH.setPart(prd.push.st, prd.push.I, SECTION_NAMES.indexOf(part) >= 0 ? part : "", Date.now()); if (pev.length) pushSend(ws.room, prd.push, pev); }   /* Push the beat: the song's part drives the map (chorus, the drop, finale fireworks) */
+      var prd = rooms[ws.room].round; if (prd && prd.push && prd.phase === "play" && rooms[ws.room].vibe && PUSH && PUSH.setPart) { var pev = PUSH.setPart(prd.push.st, prd.push.I, SECTION_NAMES.indexOf(part) >= 0 ? part : "", Date.now()); if (pev.length) pushSend(ws.room, prd.push, pev); }   /* Push the beat: the song's part drives the map (chorus, the drop, finale fireworks) */
       return;
     }
     if (msg.type === "perf-chat") {
