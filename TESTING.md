@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.448
+- Pyro tech Roman candle: lobbed in an arc to where you aim (PC: cursor distance; phone/controller: how far you push the stick; a tap lobs ~5 tiles), lands (10), bounces once, then burns on the ground for 3 s (10/s to enemies in it) and fizzles out. Fires every 0.7 s. Sims: Pyro 58%.
+- Back-diagonal views (every hero): the head no longer splits into a light and dark half; it reads as the head turned, with the cheek and ear showing at the near edge.
+- Bouncer bots no longer freeze while carrying someone (their nearest enemy was the person over their head, so they stood still).
+
 ## v1.82.447
 - Push picker on small teams: on a team of 2 or 3 you can now switch to any role (the keep-a-tank-and-healer rule only applies to teams of 4+). Before, a 2-player team (you + a bot) left the Utility and DPS cards doing nothing ("swap requested").
 - Pyro tech's face side on: the headphone cup sat over his eye; now the band goes over the top and the cup sits over the ear (also fixes the Shredder's side view).
