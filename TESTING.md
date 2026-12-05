@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.427
+- Push hero picker (phone): the TUNE button no longer shows over the picker or scoreboards (only while playing); the title sits below the EXIT button; long names (Conductor) fit their cards; the team line shows the role lock (TANK x/1 · HEALER x/2 · DPS x/2); the Bass drummer's card shows him with his drum on the harness instead of the old cymbal.
+
 ## v1.82.426
 - Phone instrument, upright: the pitch bar now stands up the left side (ROOT at the bottom, highest at the top) for the left thumb; the stage sits top right and the arrow keys sit low on the right for the right thumb. Slide or tap up/down the bar to change pitch. Sideways layout unchanged.
 
