@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.426
+- Phone instrument, upright: the pitch bar now stands up the left side (ROOT at the bottom, highest at the top) for the left thumb; the stage sits top right and the arrow keys sit low on the right for the right thumb. Slide or tap up/down the bar to change pitch. Sideways layout unchanged.
+
 ## v1.82.425
 - Kart soccer fix: the ball could get pinned inside the boards (a kart pushing it into a corner wall, usually behind the goal line) and stay there forever; the unstick couldn't move it out. Now a ball inside a wall is put back on the nearest open spot, moving away from the wall. Sims (6 bots, 20-min games): before, 5 of 7 games ended with the ball jammed in a wall; after, 0 of 7.
 - Button layout editor: TUNE > MOVE & RESIZE BUTTONS. Drag any on-screen button (and the stick) to move it; tap one and use SIZE (50-200%). Reset button / Reset all / Done. Saved per game on this device. Kart soccer has it in its TUNE panel; every other game with on-screen buttons gets a small TUNE button (top left).
