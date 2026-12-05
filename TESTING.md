@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.425
+- Kart soccer fix: the ball could get pinned inside the boards (a kart pushing it into a corner wall, usually behind the goal line) and stay there forever; the unstick couldn't move it out. Now a ball inside a wall is put back on the nearest open spot, moving away from the wall. Sims (6 bots, 20-min games): before, 5 of 7 games ended with the ball jammed in a wall; after, 0 of 7.
+- Button layout editor: TUNE > MOVE & RESIZE BUTTONS. Drag any on-screen button (and the stick) to move it; tap one and use SIZE (50-200%). Reset button / Reset all / Done. Saved per game on this device. Kart soccer has it in its TUNE panel; every other game with on-screen buttons gets a small TUNE button (top left).
+
 ## v1.82.424
 - Kart soccer aerials: a touch in the air sends the ball where you hit it on a flat line (low catch = up a little, top of the ball = down) instead of straight up; an aerial flip drives it flatter. Goal is taller (2.6, was 2.2) but you can still chip over. Sims: aerial-touch goals 0% -> ~20%, aerial-flip goals 18% -> ~50%, balls over the bar cut by ~2/3.
 - Kart soccer boards: bounce 0.7 (was 0.88), so fewer random board goals (~20% fewer in sims). Tune panel default updated.
