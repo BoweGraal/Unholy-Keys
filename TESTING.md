@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.438
+- Pyro tech: the attack is a Roman candle now: fireworks balls (12 each, range 7.5, colours take turns), hold to keep firing. The Sparkler moved to the alt weapon. Sims on Hard bots: Pyro wins 58% (watch it); HP 320 to 300. Lighting tech bolt 24 to 26.
+- Stick colours, every hero (phones): the stick knob is red for attack, green for heal mode. Each skill box has its own hue: spell 1 blue, spell 2 purple, ultimate gold. Queue a skill and the knob turns that skill's colour (the aim preview too). Cooldown shading on the boxes is dark now so the hue shows.
+- Bard on a phone: two smaller sticks side by side, AXE (red) and LUTE (green), both aim. Queue a skill (e.g. Lullaby) and they swap to the one big stick in that skill's colour until you fire it.
+- Play of the game: the ground no longer flashes around. The replay camera now follows the player smoothly and holds its spot when a snapshot misses them (it was jumping to your own live position for those frames); live screen shake no longer leaks in.
+- Pyro flame jet now shows when it's re-arming (the dim nozzle), and the Sparkler's sparks show for other players (wrong event name before).
+
 ## v1.82.437
 - Bouncer: the attack is a real punch now: jab, jab, then a wind-up haymaker (knockback). Brawl is a run of big haymakers: wind up, lunge forward a step with the arm all the way out, pull back; 6 punches over 2.5 s (37 each, first stuns), steer with your aim.
 - Lock-on targeting (new, shared): skills that land on one person now show who while you aim: a dashed line and a ring + arrow on them, green for a teammate, red for an enemy. Moving the aim (stick, mouse or joystick drag) picks between targets, and letting go fires on exactly that person. Used by: Bouncer Bodyguard (now aimed, was instant), Bouncer Grab and throw, Conductor Cue, Lighting tech Follow spot (alt skill). Hooks (Pit boss, Singer) stay skill shots.
