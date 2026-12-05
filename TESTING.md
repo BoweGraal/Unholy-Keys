@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.447
+- Push picker on small teams: on a team of 2 or 3 you can now switch to any role (the keep-a-tank-and-healer rule only applies to teams of 4+). Before, a 2-player team (you + a bot) left the Utility and DPS cards doing nothing ("swap requested").
+- Pyro tech's face side on: the headphone cup sat over his eye; now the band goes over the top and the cup sits over the ear (also fixes the Shredder's side view).
+- Fairy: the gold cape is gone (it covered her whole back like a yellow box); wings only.
+
 ## v1.82.446
 - Practice, game after game: when a round finishes, the next game song is lined up automatically (a different one each time). Only when you're on the game's own songs: your own file, Backing Track or a YouTube pick stays put. You can still pick a different song before starting.
 - Music quieter in sound-effect games: Push the beat and kart soccer play the song at about half volume (practice and live shows), ready for the new SFX. Every other game is unchanged. (YouTube songs aren't turned down yet.)

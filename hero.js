@@ -132,7 +132,7 @@ var UKHERO=(function(){
   function D(name,body,hair,head,face,extra,c,o,under){return{name:name,body:body,hair:hair,head:head,face:face||[],extra:extra||[],c:c,o:o||{},under:under||[]};}
   var CAST={
     bass: D("Ironside","broad","bald",null,["beard","shades"],["pads","spikes","belt","sash"],{skin:S3,hair:"#3a2a1e",top:"#26222F",bot:"#4a4458",shoe:"#1a1a24",gear:"#3a3448"},{sleeve:"none",boots:"big"}),
-    bard: D("Willow","small","long","tiara",[],["sash"],{skin:S1,hair:"#E0B850",top:"#2F8F6A",bot:"#2F8F6A",shoe:"#5A3A22",acc:"#F5C518",wing:"#cff6ff"},{bot:"robe",sleeve:"long"},["wings","cape"]),   /* the Fairy (Brian's pick: Willow classic with clear wings) */
+    bard: D("Willow","small","long","tiara",[],["sash"],{skin:S1,hair:"#E0B850",top:"#2F8F6A",bot:"#2F8F6A",shoe:"#5A3A22",acc:"#F5C518",wing:"#cff6ff"},{bot:"robe",sleeve:"long"},["wings"]),   /* the Fairy (wings only: the gold cape filled her whole back like a yellow box) (Brian's pick: Willow classic with clear wings) */
     shred:D("Static","small","wild","phones",["glasses"],["stripe"],{skin:S2,hair:"#5A3A22",top:"#4a4458",bot:"#2D4E9B",shoe:"#EDEDF5",gear:"#26222F"},{sleeve:"long"}),
     drum: D("Rimshot","std","spikes","bandana",[],["skull"],{skin:S1,hair:"#5FC2B2",top:"#A98BF2",bot:"#7A4E24",shoe:"#4A2E18",gear:"#C8508E"},{sleeve:"short",boots:"big"}),   /* Brian's own character: spiky teal hair, pink headband, lilac skull tee, brown jeans, boots */
     blade:D("Kage","slim","ponytail",null,["mask"],["sash"],{skin:S2,hair:"#1E1A24",top:"#26222F",bot:"#26222F",shoe:"#1a1a24",gear:"#26222F",glove:"#EDEDF5"},{sleeve:"none"}),
@@ -194,7 +194,8 @@ var UKHERO=(function(){
     var ex=hx0+hs-3;R(ex,G.eyeY,1,2,OUT);R(hx0+hs-2,G.eyeY+3,2,1,sh(c.skin,0.7));
     (d.face||[]).forEach(function(f){if(f==="beard"){R(fx-1,G.eyeY+3,hx0+hs-fx+1,G.headBot-G.eyeY-1,c.hair);R(fx,G.headBot,hx0+hs-fx,2,c.hair);}else if(f==="mask")R(fx-1,G.eyeY+2,hx0+hs-fx+2,G.headBot-G.eyeY-2,c.gear);
       else if(f==="shades"){R(ex-1,G.eyeY,3,2,OUT);R(hx0,G.eyeY,hs-3,1,OUT);}else if(f==="glasses"){R(ex-1,G.eyeY-1,3,3,OUT);R(ex,G.eyeY,1,1,"#bfe8ff");R(hx0,G.eyeY,ex-hx0-1,1,OUT);}else if(f==="stache")R(hx0+hs-3,G.eyeY+3,3,1,c.hair);else if(f==="lips")R(hx0+hs-2,G.eyeY+3,2,1,"#c0306a");});
-    if(d.head&&HEAD[d.head])HEAD[d.head](R,G2,c);if(d.head==="phones")R(cx-1,G.headTop+3,3,4,c.gear);}
+    if(d.head==="phones"){R(hx0,G.headTop-2,hs-1,1,c.gear);R(hx0+1,G.headTop-1,1,4,c.gear);R(hx0,G.headTop+3,3,4,c.gear);R(hx0+1,G.headTop+4,1,2,c.acc||sh(c.gear,1.6));}   /* side on: the band over the top, one cup over the ear (back half of the head), not over the eye */
+    else if(d.head&&HEAD[d.head])HEAD[d.head](R,G2,c);}
   /* dir: 0 front, 1 facing right, 2 back. legL/legR swing the legs. Returns the canvas and where its arms join (relative to the body centre the game uses) */
   function view(cls,dir,legL,legR,team,lenL,lenR){var d=skinned(cls);if(!d)return null;var qa=function(v){return Math.round((v||0)*12)/12;},lL=Math.round(Math.max(0,7-(lenL===undefined?7:lenL))),lR=Math.round(Math.max(0,7-(lenR===undefined?7:lenR))),key=cls+"|"+dir+"|"+qa(legL)+"|"+qa(legR)+"|"+lL+"|"+lR+"|"+team;if(VC[key])return VC[key];
     var cv=document.createElement("canvas");cv.width=44;cv.height=52;var g=cv.getContext("2d"),G=geo(d.body),c=colsOf(d,team),o={};for(var k in d.o)o[k]=d.o[k];o.noArms=1;o.legL=qa(legL);o.legR=qa(legR);o.liftL=lL;o.liftR=lR;
