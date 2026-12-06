@@ -1688,6 +1688,14 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.493
+- Close-up 8-facing check of all 15 heroes. Fixed:
+  - Big Lou (Bouncer) and Strobe (Lighting tech): the hi-vis vest vanished side on; it now wraps round.
+  - Blaze (Pyro): the hem flames show side on; Lyric (Bard): belt and pouch show side on.
+  - Fairy: facing down-left / down-right the harp sat over her face; it's now out to the side and lower.
+  - Bass drummer: the harness strap ran across his face side on; it now comes off his shoulders (front view too).
+- Check: those heroes walking left/right and on the front diagonals.
+
 ## v1.82.492
 - Bass drummer drum, fixing v1.82.491: side on, the drum was too big (covered him to the knees, cymbal over his face) and on the back diagonals it was drawn over his body even though he faces away. Now: a smaller drum (chin to belt) in front of his belly; it narrows to an oval on the three-quarter views; facing away on a diagonal it sits behind him and peeks out past his front; the cymbal sits on the front of the top rim at shoulder height.
 - Check: Bass drummer walking all 8 ways, especially up-left / up-right and left / right.

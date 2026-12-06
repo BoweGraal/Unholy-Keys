@@ -57,20 +57,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.492"></script>
-<script src="tune.js?v=1.82.492"></script>
-<script src="gfx.js?v=1.82.492"></script>
-<script src="chip.js?v=1.82.492"></script>
-<script src="assets.js?v=1.82.492"></script>
-<script src="art.js?v=1.82.492"></script>
-<script src="hero.js?v=1.82.492"></script>
-<script src="slots-world.js?v=1.82.492"></script>
-<script src="chart2.js?v=1.82.492"></script>
-<script src="qr.js?v=1.82.492"></script>
-<script src="voice.js?v=1.82.492"></script>
-<script src="instruments.js?v=1.82.492"></script>
-<script src="kart.js?v=1.82.492"></script>
-<script src="explain.js?v=1.82.492"></script>
+<script src="px8.js?v=1.82.493"></script>
+<script src="tune.js?v=1.82.493"></script>
+<script src="gfx.js?v=1.82.493"></script>
+<script src="chip.js?v=1.82.493"></script>
+<script src="assets.js?v=1.82.493"></script>
+<script src="art.js?v=1.82.493"></script>
+<script src="hero.js?v=1.82.493"></script>
+<script src="slots-world.js?v=1.82.493"></script>
+<script src="chart2.js?v=1.82.493"></script>
+<script src="qr.js?v=1.82.493"></script>
+<script src="voice.js?v=1.82.493"></script>
+<script src="instruments.js?v=1.82.493"></script>
+<script src="kart.js?v=1.82.493"></script>
+<script src="explain.js?v=1.82.493"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -9352,7 +9352,7 @@ var PUSHG=(function(){
       if(xcl==="key"){var kcs=Math.cos(xa)>=0?1:-1,ksn=Math.max(-0.5,Math.min(0.5,Math.sin(xa)));xa=Math.atan2(ksn,kcs*Math.sqrt(1-ksn*ksn));}   /* the keytar is played across the body: it tilts with the aim but never points straight up or down (shots still go where you aim) */
       var sw=bard||shr||xcl?null:maulOf(id,f,angD,now,tc);if(sw&&mvo&&(mvo.ga||mvo.wx||mvo.wy))sw=Object.assign({},sw,{a:sw.a+(mvo.ga||0)*(Math.cos(ang)<0?-1:1),ox:(mvo.wx||0)*(Math.cos(ang)<0?-1:1),oy:mvo.wy||0});var arms=dz?[1.6*Math.sin(now/110),-1.6*Math.cos(now/110),0.35*Math.sin(now/110),-0.35*Math.sin(now/110)]:xcl?DUNGEON.armsAim(f,xa-0.15,xa+0.15):bard?[0.9,-0.6,0,0]:shr?null:st.guard[id]?DUNGEON.guardFor(f):DUNGEON.twoHand(f,sw.a);
       if(fast){g.fillStyle="#3DF2FF";for(var fl2=0;fl2<3;fl2++){var fo=((now/90+fl2*0.33)%1);g.globalAlpha=(1-fo)*0.8;g.fillRect(Math.round(X-Math.cos(ang)*V.s*(0.4+fo*0.6))-sc,Math.round(Y-V.s*(0.25+fl2*0.3)),Math.max(2,sc*3),Math.max(1,sc));}g.globalAlpha=alive?1:0.35;}   /* tempo: speed streaks */
-      var hback=bard&&[2,5,6].indexOf(f)>=0,hmir=Math.cos(ang)<-0.2,hx0=X+(f===1?V.s*0.24:f===3?-V.s*0.24:hmir?-V.s*0.3:V.s*0.3),hy0=Y-V.s*0.68,hglow=o.pl&&now-o.pl<180;
+      var hback=bard&&[2,5,6].indexOf(f)>=0,hmir=Math.cos(ang)<-0.2,hx0=X+(f===1?V.s*0.24:f===3?-V.s*0.24:f===7?-V.s*0.4:f===4?V.s*0.4:hmir?-V.s*0.3:V.s*0.3),hy0=Y-V.s*(f===7||f===4?0.56:0.68),hglow=o.pl&&now-o.pl<180;
       if(hback&&!dz)P.drawHarp(g,hx0,hy0,V.s,hmir,hglow);
       var gsolo=shr&&st.solo&&(st.solo[id]||0)>dn,gleft=[3,6,7,2,5].indexOf(f)>=0,gtilt=gsolo?-0.8:0.28,nA=(gleft?Math.PI-gtilt:gtilt)+(mvo&&shr?(mvo.ga||0)*(gleft?-1:1):0),
         gAim=shr&&!dz?(isMe?(aimLive()?aimAng():null):(st.beam&&st.beam[id]?st.beam[id].a:null)):null;
@@ -12432,7 +12432,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.492",SERVER_VERSION="";
+var PAGE_VERSION="1.82.493",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13928,8 +13928,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.492"></script>
-<script src="keyquest.js?v=1.82.492"></script>
+<script src="lab.js?v=1.82.493"></script>
+<script src="keyquest.js?v=1.82.493"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and

@@ -185,7 +185,10 @@ var UKHERO=(function(){
     if(robe||o.coat){var top=G.legTop-1,bot=robe?G.foot-2:G.legTop+Math.round(B.ll*0.75),col=robe?c.top:c.coat||c.top;for(var y2=top;y2<bot;y2++){var ww=tw+1+Math.round((y2-top)*0.3),sx=Math.round(hemX*0.5*(y2-top)/Math.max(1,bot-top));R(cx-Math.floor(tw/2)-1+sx,y2,ww,1,col);R(cx-Math.floor(tw/2)-1+sx,y2,1,1,sh(col,0.7));}}
     var X0=cx-Math.floor(tw/2);
     d.extra.forEach(function(k){if(k==="stripe"||k==="sash")R(X0+tw-3,G.torsoTop,2,B.th,c.team);else if(k==="belt")R(X0,G.legTop-2,tw+(B.belly?2:0),2,c.gear);else if(k==="pads"){R(cx-3,G.torsoTop-1,6,4,c.gear);R(cx-3,G.torsoTop-1,6,1,sh(c.gear,1.35));}
-      else if(k==="spikes"){R(cx-1,G.torsoTop-4,1,3,"#C9CED8");R(cx+1,G.torsoTop-3,1,2,"#C9CED8");}else if(k==="apron")R(X0+tw-2+(B.belly?3:0),G.torsoTop+3,2,B.th+3,c.gear);else if(k==="tie")R(X0+tw-1,G.torsoTop,1,5,c.team);else if(k==="glow")R(X0+tw-1,G.torsoTop+4,1,2,c.team);else if(k==="skull")R(X0+tw-1+(B.belly?3:0),G.torsoTop+3,1,3,"#EDEDF5");});
+      else if(k==="spikes"){R(cx-1,G.torsoTop-4,1,3,"#C9CED8");R(cx+1,G.torsoTop-3,1,2,"#C9CED8");}else if(k==="apron")R(X0+tw-2+(B.belly?3:0),G.torsoTop+3,2,B.th+3,c.gear);else if(k==="tie")R(X0+tw-1,G.torsoTop,1,5,c.team);else if(k==="glow")R(X0+tw-1,G.torsoTop+4,1,2,c.team);else if(k==="skull")R(X0+tw-1+(B.belly?3:0),G.torsoTop+3,1,3,"#EDEDF5");
+      else if(k==="hivis"){for(var hy=G.torsoTop;hy<G.legTop;hy++){var hu=(hy-G.torsoTop)/Math.max(1,B.th-1),hb=B.belly&&hu>0.3&&hu<0.95?3:0;R(X0+1,hy,tw-1+hb,1,"#F5D03C");}R(X0+1,G.torsoTop+6,tw-1+(B.belly?3:0),1,"#C9CED8");}   /* side on: the hi-vis vest wraps round */
+      else if(k==="flames"){for(var fx2=0;fx2<tw;fx2++){var fh=2+((fx2*7+20)%4);if(fx2<tw-5)continue;R(X0+fx2+(B.belly?3:0)*(fx2>tw-3?1:0),G.legTop-fh,1,fh,(fx2+20)%3?"#FF8A1F":"#F5D03C");}}   /* the flames up the front of the hem */
+      else if(k==="pouch"){R(X0,G.legTop-2,tw+(B.belly?2:0),2,"#5A3A22");R(X0+tw-3,G.legTop-1,3,3,"#7a4e2a");}});
     /* head: narrower, facing right, with a nose */
     R(cx-1,G.headBot,3,2,sh(c.skin,0.85));var hs=B.hw-1,hx0=cx-Math.floor(hs/2),G2={};for(var k in G)G2[k]=G[k];G2.hx0=hx0;G2.hx1=hx0+hs;G2.B={};for(var k2 in B)G2.B[k2]=B[k2];G2.B.hw=hs;
     R(hx0,G.headTop,hs,B.hh,c.skin);g.clearRect(hx0,G.headTop,1,1);g.clearRect(hx0+hs-1,G.headTop,1,1);g.clearRect(hx0,G.headBot-1,1,1);R(hx0+hs,G.eyeY+1,1,2,c.skin);
