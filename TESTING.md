@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.484
+- Kart soccer zoom starts at 130% on PC (phones stay 80%). A zoom you've set yourself still wins.
+- Floatier ball for more aerials: ball gravity 15 → 10 (the slider default too), driving hits lift it (about 2 tiles at normal speed, 5 boosted, was 1 / 3.5), a ground flip kick pops it about 1.8 tiles (was 0.7). Aerial touches still drive it on a flat line.
+- Note from v1.82.483: NEAR in free dance lasts until the page reloads (not until you re-enter free dance).
+- Check: practice kart soccer — drive into the ball and it should arc up; a boosted hit should go well up for aerial follow-ups. Needs the Render redeploy online (the server runs the ball).
+
 ## v1.82.483
 - Free dance always starts in WIDE (whole room). Tapping NEAR still zooms in on you, but the next free dance opens WIDE again.
 - Check: switch to NEAR, leave and re-enter free dance (or reload) — it should open WIDE.

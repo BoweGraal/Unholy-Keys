@@ -57,20 +57,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.483"></script>
-<script src="tune.js?v=1.82.483"></script>
-<script src="gfx.js?v=1.82.483"></script>
-<script src="chip.js?v=1.82.483"></script>
-<script src="assets.js?v=1.82.483"></script>
-<script src="art.js?v=1.82.483"></script>
-<script src="hero.js?v=1.82.483"></script>
-<script src="slots-world.js?v=1.82.483"></script>
-<script src="chart2.js?v=1.82.483"></script>
-<script src="qr.js?v=1.82.483"></script>
-<script src="voice.js?v=1.82.483"></script>
-<script src="instruments.js?v=1.82.483"></script>
-<script src="kart.js?v=1.82.483"></script>
-<script src="explain.js?v=1.82.483"></script>
+<script src="px8.js?v=1.82.484"></script>
+<script src="tune.js?v=1.82.484"></script>
+<script src="gfx.js?v=1.82.484"></script>
+<script src="chip.js?v=1.82.484"></script>
+<script src="assets.js?v=1.82.484"></script>
+<script src="art.js?v=1.82.484"></script>
+<script src="hero.js?v=1.82.484"></script>
+<script src="slots-world.js?v=1.82.484"></script>
+<script src="chart2.js?v=1.82.484"></script>
+<script src="qr.js?v=1.82.484"></script>
+<script src="voice.js?v=1.82.484"></script>
+<script src="instruments.js?v=1.82.484"></script>
+<script src="kart.js?v=1.82.484"></script>
+<script src="explain.js?v=1.82.484"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8369,10 +8369,10 @@ var CTFG=(function(){
      back and fly on it while the meter lasts */
   /* the Kart soccer tuning menu (the gear, top left): zoom and the feel of the karts and the ball, saved on this device.
      Practice runs everything here, so it all applies; online the server runs the ball, so only your kart and zoom change */
-  var TUNE_K="uk_ksoc_tune",TDEF=null,TSL=[["zoom","Zoom",0.5,2.5,0.05,1,"%"],["K_SPEED","Kart speed",5,16,0.5,9.5,""],["BOOSTX","Boost power",1.2,2.6,0.05,1.75,"x"],["KJUMP","Jump height",3,12,0.25,6.5,""],["LIFT_V","Air boost lift",1,7,0.1,3.4,""],["AIR_TURN","Air turning",4,20,0.5,11,""],["KG","Kart gravity",8,28,0.5,16,""],
-    ["G","Ball gravity",5,30,0.5,15,""],["FLOORB","Ball bounce",0.2,0.95,0.01,0.66,""],["WALL","Wall bounce",0.3,1,0.01,0.7,""],["FRIC","Ball rolling drag",0.05,1.5,0.05,0.5,""],["POP","Hit pop",0.3,2.2,0.05,1,"x"],["FLIP_V","Flip kick power",8,30,0.5,18,""]];
+  var TUNE_K="uk_ksoc_tune",TDEF=null,TSL=[["zoom","Zoom",0.5,2.5,0.05,1.3,"%"],["K_SPEED","Kart speed",5,16,0.5,9.5,""],["BOOSTX","Boost power",1.2,2.6,0.05,1.75,"x"],["KJUMP","Jump height",3,12,0.25,6.5,""],["LIFT_V","Air boost lift",1,7,0.1,3.4,""],["AIR_TURN","Air turning",4,20,0.5,11,""],["KG","Kart gravity",8,28,0.5,16,""],
+    ["G","Ball gravity",5,30,0.5,10,""],["FLOORB","Ball bounce",0.2,0.95,0.01,0.66,""],["WALL","Wall bounce",0.3,1,0.01,0.7,""],["FRIC","Ball rolling drag",0.05,1.5,0.05,0.5,""],["POP","Hit pop",0.3,2.2,0.05,1,"x"],["FLIP_V","Flip kick power",8,30,0.5,18,""]];
   function tuneGet(){try{return JSON.parse(localStorage.getItem(TUNE_K)||"{}")||{};}catch(e){return {};}}
-  function tuneApply(){if(!TDEF){TDEF={K_SPEED:C.K_SPEED};}var T=tuneGet();TSL.forEach(function(q){if(q[0]==="zoom"){if(T.zoom)GZS.ksoc=T.zoom;else if(matchMedia("(pointer:coarse)").matches)GZS.ksoc=0.8;else delete GZS.ksoc;return;}   /* phones start zoomed out to 80% so you can see more of the pitch */var v=T[q[0]]!==undefined?+T[q[0]]:q[5];if(q[0]==="K_SPEED")C.K_SPEED=soc?v:TDEF.K_SPEED;else C.SOC[q[0]]=v;});}
+  function tuneApply(){if(!TDEF){TDEF={K_SPEED:C.K_SPEED};}var T=tuneGet();TSL.forEach(function(q){if(q[0]==="zoom"){if(T.zoom)GZS.ksoc=T.zoom;else GZS.ksoc=matchMedia("(pointer:coarse)").matches?0.8:1.3;return;}   /* phones start zoomed out to 80% so you can see more of the pitch */var v=T[q[0]]!==undefined?+T[q[0]]:q[5];if(q[0]==="K_SPEED")C.K_SPEED=soc?v:TDEF.K_SPEED;else C.SOC[q[0]]=v;});}
   function tuneUI(){var b=$("socTune");if(!b){b=document.createElement("div");b.id="socTune";b.innerHTML='<button class="st-g" aria-label="Tuning">TUNE</button><div class="st-p"></div>';document.body.appendChild(b);b.querySelector(".st-g").onclick=function(){b.classList.toggle("open");tuneUI();};}
     var p2=b.querySelector(".st-p");if(!b.classList.contains("open")){p2.innerHTML="";return;}var T=tuneGet(),h='<div class="st-h">TUNING <span>'+(PRACTICE.on||LBOTS()?"practice: everything applies":"online: your kart + zoom only")+'</span></div>';
     TSL.forEach(function(q){var v=T[q[0]]!==undefined?+T[q[0]]:q[0]==="zoom"&&matchMedia("(pointer:coarse)").matches?0.8:q[5];h+='<label><span>'+q[1]+'</span><input type="range" min="'+q[2]+'" max="'+q[3]+'" step="'+q[4]+'" value="'+v+'" data-k="'+q[0]+'"><b>'+(q[6]==="%"?Math.round(v*100)+"%":(Math.round(v*100)/100)+q[6])+'</b></label>';});
@@ -12421,7 +12421,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.483",SERVER_VERSION="";
+var PAGE_VERSION="1.82.484",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13917,8 +13917,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.483"></script>
-<script src="keyquest.js?v=1.82.483"></script>
+<script src="lab.js?v=1.82.484"></script>
+<script src="keyquest.js?v=1.82.484"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and
