@@ -1688,6 +1688,30 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.484
+- Kart soccer zoom starts at 130% on PC (phones stay 80%). A zoom you've set yourself still wins.
+- Floatier ball for more aerials: ball gravity 15 → 10 (the slider default too), driving hits lift it (about 2 tiles at normal speed, 5 boosted, was 1 / 3.5), a ground flip kick pops it about 1.8 tiles (was 0.7). Aerial touches still drive it on a flat line.
+- Note from v1.82.483: NEAR in free dance lasts until the page reloads (not until you re-enter free dance).
+- Check: practice kart soccer — drive into the ball and it should arc up; a boosted hit should go well up for aerial follow-ups. Needs the Render redeploy online (the server runs the ball).
+
+## v1.82.483
+- Free dance always starts in WIDE (whole room). Tapping NEAR still zooms in on you, but the next free dance opens WIDE again.
+- Check: switch to NEAR, leave and re-enter free dance (or reload) — it should open WIDE.
+
+## v1.82.482
+- Shredder guitar at the upper angles: facing up-right now holds the guitar like the back view (neck to his left, screen-left), so right → up-right → up → up-left turns smoothly instead of flipping the neck at the back. Back-diagonals keep the guitar out where you can see it (only straight-on from behind tucks it in front of him).
+- Check: as Shredder, walk a full circle with the left stick and watch the guitar neck through the top half.
+
+## v1.82.481
+- Push the beat scoreboard: DMG (red) and HEAL (green) columns per player, from the same totals as the end-screen awards. Over 10,000 shows as 12.3k.
+
+## v1.82.480
+Controller menu navigation fixes
+- Left/right on the controller no longer changes a dropdown when there's nothing further that way. It used to flip the practice settings (Maps take turns, bots…) instead of moving, so you seemed stuck. A still cycles a dropdown.
+- Greyed-out buttons can be landed on (Start round while the song is still loading). They just do nothing when pressed, so the cursor isn't stranded.
+- Left/right stays on the same row when there's anything on it, and up/down stays in the same column, before jumping elsewhere.
+- Checked in the practice panel at a small window size: 18 s → Normal → Song effects → bots along one row; Maps take turns → Start round → Chart along the next.
+
 ## v1.82.479
 - Music run moved to the Ride & race category, in practice and in the host's game picker (was Party).
 
