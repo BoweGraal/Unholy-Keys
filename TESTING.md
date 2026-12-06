@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.480
+Controller menu navigation fixes
+- Left/right on the controller no longer changes a dropdown when there's nothing further that way. It used to flip the practice settings (Maps take turns, bots…) instead of moving, so you seemed stuck. A still cycles a dropdown.
+- Greyed-out buttons can be landed on (Start round while the song is still loading). They just do nothing when pressed, so the cursor isn't stranded.
+- Left/right stays on the same row when there's anything on it, and up/down stays in the same column, before jumping elsewhere.
+- Checked in the practice panel at a small window size: 18 s → Normal → Song effects → bots along one row; Maps take turns → Start round → Chart along the next.
+
 ## v1.82.479
 - Music run moved to the Ride & race category, in practice and in the host's game picker (was Party).
 
