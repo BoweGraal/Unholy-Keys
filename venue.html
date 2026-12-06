@@ -57,20 +57,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.484"></script>
-<script src="tune.js?v=1.82.484"></script>
-<script src="gfx.js?v=1.82.484"></script>
-<script src="chip.js?v=1.82.484"></script>
-<script src="assets.js?v=1.82.484"></script>
-<script src="art.js?v=1.82.484"></script>
-<script src="hero.js?v=1.82.484"></script>
-<script src="slots-world.js?v=1.82.484"></script>
-<script src="chart2.js?v=1.82.484"></script>
-<script src="qr.js?v=1.82.484"></script>
-<script src="voice.js?v=1.82.484"></script>
-<script src="instruments.js?v=1.82.484"></script>
-<script src="kart.js?v=1.82.484"></script>
-<script src="explain.js?v=1.82.484"></script>
+<script src="px8.js?v=1.82.485"></script>
+<script src="tune.js?v=1.82.485"></script>
+<script src="gfx.js?v=1.82.485"></script>
+<script src="chip.js?v=1.82.485"></script>
+<script src="assets.js?v=1.82.485"></script>
+<script src="art.js?v=1.82.485"></script>
+<script src="hero.js?v=1.82.485"></script>
+<script src="slots-world.js?v=1.82.485"></script>
+<script src="chart2.js?v=1.82.485"></script>
+<script src="qr.js?v=1.82.485"></script>
+<script src="voice.js?v=1.82.485"></script>
+<script src="instruments.js?v=1.82.485"></script>
+<script src="kart.js?v=1.82.485"></script>
+<script src="explain.js?v=1.82.485"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8836,7 +8836,8 @@ var PUSHG=(function(){
   function jump(){if(dead||!going()||!st||P.cdLeft(st,myId,"jump",Date.now())>0||(st.stun[myId]||0)>Date.now())return;(anim[myId]=anim[myId]||{}).jump=performance.now();act("jump",{});}
   /* the drum roll goes off the moment you push the stick (no waiting for the release); keep holding it to sweep the roll round */
   function goNow(){return armed==="xsp2"&&st&&st.cls[myId]==="drum";}
-  function aimAng(){if(stk.id!==null&&stk.a!==null)return stk.a;var UP=window.UKPAD;if(UP&&UP.on){var pn=performance.now();if(Math.hypot(UP.rx,UP.ry)>0.3){padA=Math.atan2(UP.ry,UP.rx);padAt=pn;}if(padA!==null&&pn-padAt<1500)return padA;}   /* a controller: the right stick aims (and holds its aim a moment after you let go) */
+  function aimAng(){if(window.__aimT!=null)return window.__aimT;   /* tests: hold an aim */
+    if(stk.id!==null&&stk.a!==null)return stk.a;var UP=window.UKPAD;if(UP&&UP.on){var pn=performance.now();if(Math.hypot(UP.rx,UP.ry)>0.3){padA=Math.atan2(UP.ry,UP.rx);padAt=pn;}if(padA!==null&&pn-padAt<1500)return padA;}   /* a controller: the right stick aims (and holds its aim a moment after you let go) */
     if(mouse.on&&FINEP&&lastV){var dx=mouse.x-lastV.X(me.x),dy=mouse.y-(lastV.Y(me.y)-lastV.s*0.5);if(Math.hypot(dx,dy)>8)return Math.atan2(dy,dx);}return face;}
   function input(){var x=(held.right?1:0)-(held.left?1:0),y=(held.down?1:0)-(held.up?1:0);if(joy.id!==null&&Math.hypot(joy.x,joy.y)>0.15){x=joy.x;y=joy.y;}var m=Math.hypot(x,y);if(m>1){x/=m;y/=m;}return{x:x,y:y};}
   function act(a,o){if(!on||!going()||pickOpen&&a!=="g0")return;var now=Date.now();o=o||{};if(o.a===undefined)o.a=aimAng();
@@ -9349,10 +9350,16 @@ var PUSHG=(function(){
       if(fast){g.fillStyle="#3DF2FF";for(var fl2=0;fl2<3;fl2++){var fo=((now/90+fl2*0.33)%1);g.globalAlpha=(1-fo)*0.8;g.fillRect(Math.round(X-Math.cos(ang)*V.s*(0.4+fo*0.6))-sc,Math.round(Y-V.s*(0.25+fl2*0.3)),Math.max(2,sc*3),Math.max(1,sc));}g.globalAlpha=alive?1:0.35;}   /* tempo: speed streaks */
       var hback=bard&&[2,5,6].indexOf(f)>=0,hmir=Math.cos(ang)<-0.2,hx0=X+(f===1?V.s*0.24:f===3?-V.s*0.24:hmir?-V.s*0.3:V.s*0.3),hy0=Y-V.s*0.68,hglow=o.pl&&now-o.pl<180;
       if(hback&&!dz)P.drawHarp(g,hx0,hy0,V.s,hmir,hglow);
-      var gsolo=shr&&st.solo&&(st.solo[id]||0)>dn,gleft=[3,6,7,2,5].indexOf(f)>=0,gtilt=gsolo?-0.8:0.28,nA=(gleft?Math.PI-gtilt:gtilt)+(mvo&&shr?(mvo.ga||0)*(gleft?-1:1):0),   /* slung low with the neck angled down; in the solo the neck goes up high */strum=o.pl&&now-o.pl<120?Math.sin((now-o.pl)/120*Math.PI)*0.5:0;   /* the guitar across the body: neck up toward the fretting hand, held like a shredder */
+      var gsolo=shr&&st.solo&&(st.solo[id]||0)>dn,gleft=[3,6,7,2,5].indexOf(f)>=0,gtilt=gsolo?-0.8:0.28,nA=(gleft?Math.PI-gtilt:gtilt)+(mvo&&shr?(mvo.ga||0)*(gleft?-1:1):0),
+        gAim=shr&&!dz?(isMe?(aimAng()!==face?aimAng():null):(st.beam&&st.beam[id]?st.beam[id].a:null)):null;
+      if(shr&&!dz){   /* the right stick swings the guitar: the neck follows your aim round, never jabbing down into the floor, and it eases after the stick so circling it swings like the real thing */
+        var gT=nA;if(gAim!==null){var gc=Math.cos(gAim),gsn=Math.sin(gAim),gD=0.75;if(gsn>Math.sin(gD)){gsn=Math.sin(gD);gc=(gc<0?-1:1)*Math.cos(gD);}else if(gsn<-Math.sin(1.15)){gsn=-Math.sin(1.15);gc=(gc<0?-1:1)*Math.cos(1.15);}gT=Math.atan2(gsn,gc);}
+        if(o.gA===undefined)o.gA=gT;var gdt=Math.min(0.1,Math.max(0,(now-(o.gAt||now))/1000));o.gAt=now;var gdd=Math.atan2(Math.sin(gT-o.gA),Math.cos(gT-o.gA));o.gA+=gdd*(1-Math.exp(-gdt*(gAim!==null?13:8)));
+        nA=o.gA;gleft=Math.cos(nA)<0;}
+      var    /* slung low with the neck angled down; in the solo the neck goes up high */strum=o.pl&&now-o.pl<120?Math.sin((now-o.pl)/120*Math.PI)*0.5:0;   /* the guitar across the body: neck up toward the fretting hand, held like a shredder */
       if(shr&&!dz)arms=DUNGEON.armsAim(f,nA+(gleft?-0.25:0.25),nA+Math.PI+(gleft?0.5:-0.5)+strum);
       var bnc=shr&&moving?Math.abs(Math.sin(Math.max(0,beat())*Math.PI))*sc*2.5:0;   /* a little bounce to the beat as they walk */
-      var gback=shr&&f===2,gx0=X+Math.cos(nA)*V.s*0.04-(gleft?-1:1)*V.s*0.06,gy0=Y-V.s*(gsolo?0.74:0.7)-bnc,solo=st.solo&&(st.solo[id]||0)>dn;
+      var gback=shr&&f===2,gx0=X+Math.cos(nA)*V.s*0.04-(gleft?-1:1)*V.s*0.06+(shr&&!gsolo?(gleft?-1:1)*Math.max(0,-Math.sin(nA))*V.s*0.3:0),gy0=Y-V.s*(gsolo?0.74:0.7)-bnc+(shr?Math.max(0,Math.sin(nA))*V.s*0.24:0),solo=st.solo&&(st.solo[id]||0)>dn;
       if(solo){g.strokeStyle=Math.floor(now/90)%2?"#3DF2FF":"#ff6fae";g.globalAlpha=0.7;ART.PX.ringO(g,X,Y-V.s*0.6,V.s*0.62,V.s*0.85,0,Math.max(2,sc));g.globalAlpha=alive?1:0.35;}   /* soloing: a flickering aura */
       if(gback&&!dz)P.drawGuitar(g,gx0,gy0,V.s,nA,tc,o.pl&&now-o.pl<90);
       var lk0=p.v.look||lookOf(null,p.v.color,p.v.name),lk=t===undefined?lk0:Object.assign({},lk0,{topHex:tc});
@@ -12421,7 +12428,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.484",SERVER_VERSION="";
+var PAGE_VERSION="1.82.485",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13917,8 +13924,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.484"></script>
-<script src="keyquest.js?v=1.82.484"></script>
+<script src="lab.js?v=1.82.485"></script>
+<script src="keyquest.js?v=1.82.485"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and

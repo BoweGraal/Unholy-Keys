@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.485
+- Shredder: the right stick swings the guitar. The neck follows your aim all the way round and eases after the stick, so circling it swings the guitar with you (the beam comes off the neck the way you aim, including down-left). It never jabs straight down into the floor or straight up over his face: aimed low it drops to the hips, aimed high it slides out to that side. Let go and it settles back to the normal hold for your facing. Other players see it follow their beam.
+- Check: as Shredder, circle the right stick slowly and fast, with and without the beam; aim down-left (the reported case).
+
 ## v1.82.484
 - Kart soccer zoom starts at 130% on PC (phones stay 80%). A zoom you've set yourself still wins.
 - Floatier ball for more aerials: ball gravity 15 → 10 (the slider default too), driving hits lift it (about 2 tiles at normal speed, 5 boosted, was 1 / 3.5), a ground flip kick pops it about 1.8 tiles (was 0.7). Aerial touches still drive it on a flat line.
