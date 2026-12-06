@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.473
+Invite friends button
+- The host's START GAME picker and the Push the beat / Soccer Kart setup panels have an "Invite friends · text them the link" button.
+- On a phone it opens the share sheet (Messages etc.) with "Come play Unholy Keys with me! Room CODE" and the link venue.html?room=CODE. Where there's no share sheet it copies the message and link instead.
+- The link opens the join screen with the code filled in.
+- Tested against a local server: the copied text had the room code and link.
+
 ## v1.82.472
 Host jumping on stage gets the instrument
 - When the host of a phone room jumped on stage, the bottom half showed the full host page (LIVE, SETUP...) instead of the instrument pad. The stage instrument (index.html?guest) found the host's saved room in this browser and "resumed hosting" it, which could also fight the real host engine for the room.
