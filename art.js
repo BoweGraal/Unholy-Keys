@@ -1248,12 +1248,12 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
       kit:[{k:"atk",n:"Harp strum",d:"Homing notes at the enemy you aim at · beat = CRIT"},
            {k:"sp1",n:"Heal mode",d:"Toggle: notes heal the teammate you aim at"},
            {k:"sp2",n:"Tempo",d:"AOE speed boost for your team"},
-           {k:"sup",n:"Dance party",d:"AOE: enemies forced to dance 2.5 s"}]},
+           {k:"sup",n:"Dance party",d:"AOE: enemies forced to dance 3 s"}]},
       shred:{name:"Shredder",role:"Damage",hp:280,speed:4.8,
       kit:[{k:"atk",n:"Note bolts",d:"Rapid bolts · beat = double speed + CRIT"},
            {k:"sp1",n:"Power slide",d:"Dash · hits anyone in the way"},
            {k:"sp2",n:"Feedback",d:"Hold: aimed beam, ramps up · you slow down"},
-           {k:"sup",n:"Guitar solo",d:"5 s: bolts faster + pierce"}]}},
+           {k:"sup",n:"Guitar solo",d:"6 s: bolts faster + pierce"}]}},
     SOON:[{name:"Blade dancer",role:"Damage"},{name:"Drummer",role:"Damage"}],
     BOLT:{dmg:20,v:13,range:200,r:0.45,cd:300,beat:150,solo:170},SLIDE:{len:4,dmg:20,r:0.8,cd:5000},BEAM:{range:7,w:0.55,d0:30,d1:130,ramp:2000,max:3000,cd:6000,slow:0.5,tickMs:250},SOLO:{ms:5000},
     MAUL:[{dmg:29,r:1.8,arc:1.2},{dmg:29,r:1.8,arc:1.2},{dmg:56,r:2.1,arc:1.4,kb:1.9}],ATK_MS:260,CRIT:1.5,
@@ -1622,7 +1622,7 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
       {k:"atk",n:"Mallets",d:"Mid-range swings, hands take turns · beat = CRIT"},
       {k:"sp1",n:"Fill",d:"Roll forward · land = AOE STUN"},
       {k:"sp2",n:"Drum roll",d:"8 fast hits in a cone · last knocks back · aim to sweep"},
-      {k:"sup",n:"Drum solo",d:"4 s: sticks fly all round you on every beat"}]},
+      {k:"sup",n:"Drum solo",d:"5 s: sticks fly all round you on every beat"}]},
     blade:{name:"Blade dancer",role:"Damage",hp:350,speed:5.2,kit:[
       {k:"atk",n:"Twin blades",d:"Fast 3-hit combo · beat = CRIT"},
       {k:"sp1",n:"Pirouette",d:"Spin-dash · cuts anyone you pass"},
@@ -1658,12 +1658,12 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
       {k:"atk",n:"Drum bash",d:"Swing the bass drum · wide, short · beat = CRIT"},
       {k:"sp1",n:"Drum shield",d:"Toggle: plant the drum, blocks shots from the front · slower"},
       {k:"sp2",n:"Drum charge",d:"Charge behind the drum · wall slam = STUN"},
-      {k:"sup",n:"Thunder roll",d:"Dome: team inside is invulnerable 3 s"}]},
+      {k:"sup",n:"Thunder roll",d:"Dome: team inside is invulnerable 3.75 s"}]},
     cond:{name:"Conductor",role:"Support",hp:300,speed:4.8,kit:[
       {k:"atk",n:"Baton",d:"Heal a teammate or zap an enemy (aim)"},
       {k:"sp1",n:"Tuba player",d:"Turret 5 s · damages enemies, heals team"},
       {k:"sp2",n:"Cue",d:"Target teammate does double damage 4 s"},
-      {k:"sup",n:"Orchestra",d:"Ring wall 3.5 s · nobody in or out, blocks shots"}]}};
+      {k:"sup",n:"Orchestra",d:"Ring wall 4.4 s · nobody in or out, blocks shots"}]}};
   for(var nk in NEWC)PUSH.CLASSES[nk]=NEWC[nk];PUSH.SOON=[];
   PUSH.ROLE={pit:"tank",tech:"tank",bass:"tank",road:"heal",bard:"heal",cond:"heal",sing:"heal",dj:"heal",shred:"dps",drum:"dps",blade:"dps",key:"dps"};
   Object.assign(PUSH,{
@@ -1682,27 +1682,27 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
       {k:"atk",n:"Punch",d:"Jab, jab, then a wind-up haymaker that knocks them back · beat = CRIT"},
       {k:"sp1",n:"Pick up and throw",d:"Tap, then walk into an enemy to pick them up · aim and let go to throw · wall = STUN · into an enemy = both hurt"},
       {k:"sp2",n:"Bodyguard",d:"Link to a teammate 4 s: half their damage comes to you · dash to them"},
-      {k:"sup",n:"Brawl",d:"2.5 s of wind-up haymakers, lunging in each time · the first STUNS · steer while you punch"}]},
+      {k:"sup",n:"Brawl",d:"3 s of wind-up haymakers, lunging in each time · the first STUNS · steer while you punch"}]},
     lute:{name:"Bard",role:"Support",hp:360,speed:4.6,kit:[
       {k:"atk",n:"Axe-lute",d:"3-hit combo · fire = axe (damage), alt fire = lute (heal) · the 3rd hit depends on the first two"},
       {k:"sp1",n:"Tavern brawl",d:"Taunt: enemies near you must come at you 2 s, and you spin a whirlwind for 3 s that hits everyone round you · you take less damage"},
       {k:"sp2",n:"Lullaby",d:"Cone: enemies fall asleep 2 s · damage wakes them"},
-      {k:"sup",n:"Last verse",d:"4 s: your team can't drop below 1 HP · then a big heal"}]},
+      {k:"sup",n:"Last verse",d:"5 s: your team can't drop below 1 HP · then a big heal"}]},
     pyro:{name:"Pyro tech",role:"Utility",hp:300,speed:4.7,kit:[
       {k:"atk",n:"Roman candle",d:"Lobs fireworks balls: they bounce, then burn on the ground 3 s · beat = CRIT"},
       {k:"sp1",n:"Pyro cannon",d:"Turret, 10 s · a flame burst every 1.5 s · up to 2"},
       {k:"sp2",n:"Flame jet",d:"Mount a jet on a wall · fires across the lane when an enemy passes (36, knockback) · up to 2"},
-      {k:"sup",n:"Finale",d:"Fireworks rain on an area for 3 s · the last shell STUNS"}]},
+      {k:"sup",n:"Finale",d:"Fireworks rain on an area for 3.75 s · the last shell STUNS"}]},
     light:{name:"Lighting tech",role:"Utility",hp:320,speed:4.7,kit:[
       {k:"atk",n:"Light bolt",d:"A fast bolt of light · beat = CRIT"},
       {k:"sp1",n:"Spotlight",d:"Cone: BLINDS enemies 2.5 s (they can barely see) + damage"},
       {k:"sp2",n:"Strobe",d:"Zone, 5 s: enemies inside are slowed 40%"},
-      {k:"sup",n:"Blackout",d:"5 s: every enemy is BLIND · only your team can see"}]}};
+      {k:"sup",n:"Blackout",d:"6 s: every enemy is BLIND · only your team can see"}]}};
   for(var yk in YC){PUSH.CLASSES[yk]=YC[yk];NEWC[yk]=YC[yk];}
   PUSH.ROLE.bnc="tank";PUSH.ROLE.lute="heal";PUSH.ROLE.pyro="heal";PUSH.ROLE.light="heal";   /* utility counts as "heal" in ROLE but not in HEALERS, like the DJ and Roadie */
   Object.assign(PUSH,{
     SHOVE:[{dmg:30,r:1.8,arc:1.0,kb:0.7},{dmg:30,r:1.8,arc:1.0,kb:0.7},{dmg:38,r:1.9,arc:1.1,kb:2.2}],SHOVE_MS:260,
-    GRAB:{reach:1.0,len:4,dmg:44,wall:20,stun:1100,splash:0.95,sdmg:25,cd:7000,miss:1500,wait:3000,hold:2500,slow:0.8},
+    GRAB:{reach:1.0,len:4,dmg:44,wall:20,stun:1100,splash:0.95,sdmg:25,cd:7000,miss:1500,wait:3000,hold:2500,slow:0},
     GUARD:{r:7,ms:4000,share:0.5,dash:3,brk:9,cd:10000},
     BRAWL:{ms:2500,every:420,lunge:0.35,r:1.9,arc:0.95,dmg:37,kb:0.35,stun:800,slow:0.55},
     ROPE:{len:4,ms:4000,far:2.5},
@@ -2224,6 +2224,9 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
     for(var g in st.guard)o.guard[g]=+st.guard[g].a.toFixed(2);for(var sc in st.score)o.score[sc]=Math.round(st.score[sc]);
     for(var c in st.cd){var cc=st.cd[c],oc={};for(var ck in cc)if(cc[ck]>now)oc[ck]=cc[ck]-now;o.cd[c]=oc;}return PUSH.xpub(st,now,o);};
   /* ...and a phone copies it in */
+  /* Ultimates (Brian, Dec 6): every ult is stronger and lasts longer (x1.25 damage / healing / duration), and takes 50% longer to charge */
+  (function(){var U=1.25;["SUP","PARTY","SOLO","DSOLO","WALTZ","DROP","GLISS","DIVE","WOD","DOME","ORCH","BRAWL","VERSE","FIN","BLACK"].forEach(function(k){var o=PUSH[k];if(!o)return;["dmg","heal","tdmg","big","dps"].forEach(function(f){if(typeof o[f]==="number")o[f]=Math.round(o[f]*U);});if(typeof o.ms==="number")o.ms=Math.round(o.ms*U);if(k==="BRAWL"&&typeof o.stun==="number")o.stun=Math.round(o.stun*1.15);});
+    PUSH.SUP.per=Math.round(PUSH.SUP.per*1.5);PUSH.SUP.passive=PUSH.SUP.passive/1.5;})();
   PUSH.mirror=function(st,m,now){if(m.teams)st.teams=m.teams;if(m.stat)st.stat=m.stat;if(m.cls)st.cls=m.cls;if(m.hp)st.hp=m.hp;if(m.sup)st.sup=m.sup;if(m.load)st.load=m.load;if(m.swapReq)st.swapReq=m.swapReq;if(m.botWant)st.botWant=m.botWant;if(m.orch)st.orch=m.orch.length?m.orch.map(function(o2){return{i:o2[0],x:o2[1],y:o2[2],r:o2[3],until:now+o2[4],team:o2[5]};}):undefined;if(m.kos)st.kos=m.kos;if(m.dth)st.deaths=m.dth;if(m.ast)st.ast=m.ast;if(m.score)st.score=m.score;if(m.win!==undefined)st.win=m.win;
     if(m.dead){st.dead={};for(var d in m.dead)st.dead[d]=now+m.dead[d];}if(m.stun){st.stun={};for(var s in m.stun)st.stun[s]=now+m.stun[s];}
     if(m.guard){st.guard={};for(var g in m.guard)st.guard[g]={a:m.guard[g],at:now};}
@@ -4837,6 +4840,6 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
 
   return{slice:kqSlice,windows:function(c,dur,per,lens){return kqWindows(c,dur,per,lens);}};
   })();
-  return{KQ:KQ,neonKey:neonKey,NEON_KEYS:["#3DF2FF","#FF3DA8","#B6FF3D","#FFE83D","#B98CFF","#FF8A3D"],elbows:elbows,BALLSIM:BALLSIM,neonOf:function(L){return NEON?neonCol(L):null;},SWIM:SWIMX,RUN:RUNX,BAND:BANDX,emoteIcon:emoteIcon,EMOTES:["hearts","bigheart","clap","exclaim","confused","happy","excited","wow","omg","surprised"],UI:UI,PX:PX,MOSH:MOSHX,FIG:FIG,CTF:CTF,PUSH:PUSH,face8:face8,get neon(){return !!NEON;},setForce:function(f){FORCE=f||null;},get forcing(){return !!FORCE;},SKI:SK,PIPE:PP,KEEPY:{TYPES:KTYPES,make:keepyMake,advance:keepyAdvance,hit:keepyHit,draw:function(g,objs,P,sc,now){objs.forEach(function(o){withAdj("prop:"+o.type,g,function(){keepyDraw(g,[o],P,sc,now);});});}},rink:function(g,G0,now,k,ice){return withAdj(ice?"prop:ice":"prop:rink",g,function(){return rink(g,G0,now,k,ice);});},rinkGeom:rinkGeom,walkStep:walkStep,walkPose:walkPose,footShadow:footShadow,keyPad:keyPad,keyPadSpot:keyPadSpot,VERSION:"1.82.505",REACTS:REACTS,REACT_MS:REACT_MS,reactPose:reactPose,reactFx:reactFx,envPose:envPose,envFx:envFx,waterY:waterY,crowdPose:crowdPose,follower:follower,primeFx:primeFx,jumboFrame:jumboFrame,crowdFx:crowdFx,crowdLift:crowdLift,CROWD_MS:CROWD_MS,CROWD_KINDS:CROWD_KINDS,fxBack:fxBack,fxFront:fxFront,FX_DEFAULT:FX_DEFAULT,DANCES:DANCES,dance:dance,danceMove:danceMove,base:danceBase,DTWEAK:DTWEAK,maker:maker,drawChar:drawChar,wormPose:function(ph){return wPose(ph,0,0);},joints:joints,LIMB:LIMB,pixText:pixText,nameTag:nameTag,botIcon:botIcon,scene:scene,sceneP:sceneP,keyboard:function(g,x,y,p,l,c){return withAdj("prop:keyboard",g,function(){var r=PAINT.holes("keyboard",g,x,y,p,function(gg){return keyboard(PAINT.replaced("keyboard")?PAINT.dummy():gg,x,y,p,l,c);});PAINT.at(g,"keyboard",x,y,p);return r;});},micStand:function(g,x,y,p){return withAdj("prop:mic",g,function(){var r=PAINT.holes("mic",g,x,y,p,function(gg){return micStand(PAINT.replaced("mic")?PAINT.dummy():gg,x,y,p);});PAINT.at(g,"mic",x,y,p);return r;});},reloadAdj:adjLoad,paint:PAINT,isolate:function(p){ISO=p||null;},hideChars:function(b){HIDECHAR=!!b;},noAdj:function(b){NOADJ=!!b;},withAdj:withAdj,
+  return{KQ:KQ,neonKey:neonKey,NEON_KEYS:["#3DF2FF","#FF3DA8","#B6FF3D","#FFE83D","#B98CFF","#FF8A3D"],elbows:elbows,BALLSIM:BALLSIM,neonOf:function(L){return NEON?neonCol(L):null;},SWIM:SWIMX,RUN:RUNX,BAND:BANDX,emoteIcon:emoteIcon,EMOTES:["hearts","bigheart","clap","exclaim","confused","happy","excited","wow","omg","surprised"],UI:UI,PX:PX,MOSH:MOSHX,FIG:FIG,CTF:CTF,PUSH:PUSH,face8:face8,get neon(){return !!NEON;},setForce:function(f){FORCE=f||null;},get forcing(){return !!FORCE;},SKI:SK,PIPE:PP,KEEPY:{TYPES:KTYPES,make:keepyMake,advance:keepyAdvance,hit:keepyHit,draw:function(g,objs,P,sc,now){objs.forEach(function(o){withAdj("prop:"+o.type,g,function(){keepyDraw(g,[o],P,sc,now);});});}},rink:function(g,G0,now,k,ice){return withAdj(ice?"prop:ice":"prop:rink",g,function(){return rink(g,G0,now,k,ice);});},rinkGeom:rinkGeom,walkStep:walkStep,walkPose:walkPose,footShadow:footShadow,keyPad:keyPad,keyPadSpot:keyPadSpot,VERSION:"1.82.506",REACTS:REACTS,REACT_MS:REACT_MS,reactPose:reactPose,reactFx:reactFx,envPose:envPose,envFx:envFx,waterY:waterY,crowdPose:crowdPose,follower:follower,primeFx:primeFx,jumboFrame:jumboFrame,crowdFx:crowdFx,crowdLift:crowdLift,CROWD_MS:CROWD_MS,CROWD_KINDS:CROWD_KINDS,fxBack:fxBack,fxFront:fxFront,FX_DEFAULT:FX_DEFAULT,DANCES:DANCES,dance:dance,danceMove:danceMove,base:danceBase,DTWEAK:DTWEAK,maker:maker,drawChar:drawChar,wormPose:function(ph){return wPose(ph,0,0);},joints:joints,LIMB:LIMB,pixText:pixText,nameTag:nameTag,botIcon:botIcon,scene:scene,sceneP:sceneP,keyboard:function(g,x,y,p,l,c){return withAdj("prop:keyboard",g,function(){var r=PAINT.holes("keyboard",g,x,y,p,function(gg){return keyboard(PAINT.replaced("keyboard")?PAINT.dummy():gg,x,y,p,l,c);});PAINT.at(g,"keyboard",x,y,p);return r;});},micStand:function(g,x,y,p){return withAdj("prop:mic",g,function(){var r=PAINT.holes("mic",g,x,y,p,function(gg){return micStand(PAINT.replaced("mic")?PAINT.dummy():gg,x,y,p);});PAINT.at(g,"mic",x,y,p);return r;});},reloadAdj:adjLoad,paint:PAINT,isolate:function(p){ISO=p||null;},hideChars:function(b){HIDECHAR=!!b;},noAdj:function(b){NOADJ=!!b;},withAdj:withAdj,
     looks:{OPTS:OPTS,KEYS:KEYS,count:count,pack:pack,unpack:unpack,random:random,fromColor:fromColor,topColor:topColor,colOf:colOf,SKIN:SKIN,HAIRCOL:HAIRCOL,CLOTH:CLOTH},shade:shade};
 })();
