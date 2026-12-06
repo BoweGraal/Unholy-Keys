@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.491
+- Bass drummer carries the drum like a real marching bass drum (Brian's photo ref): on a harness in front of his chest, chin to belt, heads facing out to his left and right. Facing us: the shell stands on his torso with a head edge-on each side and a mallet in each hand. Side on: the round head faces us in front of his chest. From behind: just the drum's ends either side of him. Same size as v1.82.464, no longer out at the hip.
+- The crash cymbal sits off the side / top rim (no longer over his face) and its extra mallet only appears during a crash.
+- Check: Bass drummer walking in all 8 directions; Cymbal crash.
+
 ## v1.82.490
 - Pyro Roman candle damage for players: on touch / controller the lob distance came from how far you pushed the stick (a centre tap always threw ~5 tiles), so candles sailed over close fights and did almost nothing. Now if an enemy is roughly where you aim (within ~23°), the candle drops on them. No enemy in line: stick push still sets the distance. Mouse unchanged.
 - Candle rules: minimum lob 2 → 0.8 tiles (close fights), splash 0.9 → 1.1 tiles. Bots already aimed perfectly; balance sim with bots: Pyro 59–60% (was 57–58%), top damage.
