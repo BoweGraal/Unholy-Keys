@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.482
+- Shredder guitar at the upper angles: facing up-right now holds the guitar like the back view (neck to his left, screen-left), so right → up-right → up → up-left turns smoothly instead of flipping the neck at the back. Back-diagonals keep the guitar out where you can see it (only straight-on from behind tucks it in front of him).
+- Check: as Shredder, walk a full circle with the left stick and watch the guitar neck through the top half.
+
 ## v1.82.481
 - Push the beat scoreboard: DMG (red) and HEAL (green) columns per player, from the same totals as the end-screen awards. Over 10,000 shows as 12.3k.
 
