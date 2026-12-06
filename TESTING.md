@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.479
+- Music run moved to the Ride & race category, in practice and in the host's game picker (was Party).
+
 ## v1.82.478
 New minigame: Music run
 - An auto-runner race on a course built from the song (ART.RUN.build in art.js, the same on every screen from the chart and the round).
