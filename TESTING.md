@@ -1688,6 +1688,30 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.473
+Invite friends button
+- The host's START GAME picker and the Push the beat / Soccer Kart setup panels have an "Invite friends · text them the link" button.
+- On a phone it opens the share sheet (Messages etc.) with "Come play Unholy Keys with me! Room CODE" and the link venue.html?room=CODE. Where there's no share sheet it copies the message and link instead.
+- The link opens the join screen with the code filled in.
+- Tested against a local server: the copied text had the room code and link.
+
+## v1.82.472
+Host jumping on stage gets the instrument
+- When the host of a phone room jumped on stage, the bottom half showed the full host page (LIVE, SETUP...) instead of the instrument pad. The stage instrument (index.html?guest) found the host's saved room in this browser and "resumed hosting" it, which could also fight the real host engine for the room.
+- index.html: guest mode never resumes or saves hosting.
+- Test: host a phone room, jump on stage. The bottom half shows "Tap to start playing", then the instrument. The room keeps running.
+
+## v1.82.471
+Bard balance, finisher centre, character menu, bot counts
+- Bard balance (2 x 220 random Hard 5v5 games): it was at 56% in both runs. Whirlwind hit 11 → 9, Shred 32 → 28. Re-run: 53% and 50%. (The Fairy is 43–50%, within noise of before.)
+- Bard finisher centre moved out to 2.6 tiles in front (was 1.5), at the end of the swing where the reference shows it. The Bard's own heal from Chord and Power chord now always reaches him, even when he's outside the ring. Against a wall, the centre steps back toward him until it's clear.
+- Character maker: Back and Save changes are now also at the top of the menu (they act the same as the bottom pair and both light up when there are changes).
+- Bots:
+  - Practice offers any number of practice dancers, 0–9.
+  - Team games (Capture the flag, Kart flag, Kart soccer, Push the beat) list only even-team counts: Just me, 1 v 1, 2 v 2, 3 v 3, 4 v 4, 5 v 5.
+  - Room hosts can fill to 1 v 1 … 5 v 5 (server MAX_FILL 8 → 10).
+- Shared art.js and server/bots.js changed: Render redeploy.
+
 ## v1.82.470
 Song effects are optional (off by default)
 - The Push the beat and Soccer Kart setup panels (START GAME) have a SONG EFFECTS Off / On switch. It starts Off every time you pick a game.
