@@ -57,20 +57,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.500"></script>
-<script src="tune.js?v=1.82.500"></script>
-<script src="gfx.js?v=1.82.500"></script>
-<script src="chip.js?v=1.82.500"></script>
-<script src="assets.js?v=1.82.500"></script>
-<script src="art.js?v=1.82.500"></script>
-<script src="hero.js?v=1.82.500"></script>
-<script src="slots-world.js?v=1.82.500"></script>
-<script src="chart2.js?v=1.82.500"></script>
-<script src="qr.js?v=1.82.500"></script>
-<script src="voice.js?v=1.82.500"></script>
-<script src="instruments.js?v=1.82.500"></script>
-<script src="kart.js?v=1.82.500"></script>
-<script src="explain.js?v=1.82.500"></script>
+<script src="px8.js?v=1.82.501"></script>
+<script src="tune.js?v=1.82.501"></script>
+<script src="gfx.js?v=1.82.501"></script>
+<script src="chip.js?v=1.82.501"></script>
+<script src="assets.js?v=1.82.501"></script>
+<script src="art.js?v=1.82.501"></script>
+<script src="hero.js?v=1.82.501"></script>
+<script src="slots-world.js?v=1.82.501"></script>
+<script src="chart2.js?v=1.82.501"></script>
+<script src="qr.js?v=1.82.501"></script>
+<script src="voice.js?v=1.82.501"></script>
+<script src="instruments.js?v=1.82.501"></script>
+<script src="kart.js?v=1.82.501"></script>
+<script src="explain.js?v=1.82.501"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -2793,7 +2793,7 @@ var LAN=(function(){
   function pos(pm){if(!ok)return;var now=Date.now();if(now-lastP<30){pendP=pm;if(!pT)pT=setTimeout(function(){pT=null;if(pendP){var q=pendP;pendP=null;pos(q);}},32-(now-lastP));return;}lastP=now;pendP=null;var m={};for(var k in pm)m[k]=pm[k];out(m);}   /* up to ~30 a second straight to the others */
   function isFresh(type,id){return Date.now()-(fresh[type+"|"+id]||0)<400;}   /* a direct copy came in lately: the server's (older) one is skipped */
   function count(){var n=0;for(var id in peers)if(peers[id].open)n++;return n;}
-  var FAST={pos:1,pose:1};
+  var FAST={pos:1,pose:1,pa:1};
   return{onMsg:onMsg,hi:hi,pos:pos,send:function(m){if(ok){var c={};for(var k in m)c[k]=m[k];out(c);}},fresh:isFresh,count:count,get rx(){return rx;},get peers(){return peers;}};
 })();
 window.ukLan=function(){var tx={};try{for(var k in viewers)if(viewers[k]&&viewers[k].tx!==undefined)tx[k]=+(+viewers[k].tx).toFixed(3);}catch(e){}return {on:LAN.count(),peers:Object.keys(LAN.peers),rx:LAN.rx,me:typeof myId!=="undefined"?myId:null,tx:tx};};
@@ -2842,6 +2842,7 @@ function handleMsg(msg){
   NETM.seen(msg.type);if(msg.type==="pong"){NETM.pong(msg);return;}
   if(msg.type==="batch"){(msg.m||[]).forEach(function(x){if(x&&x.type==="pos"&&x.id===myId)return;handleMsg(x);});return;}   /* the server's gathered positions: everyone else's latest */
   if(msg.type==="p2p-peers"||msg.type==="p2p-sig"){LAN.onMsg(msg);return;}
+  if(msg.type==="pa"){if(msg._p2p&&window.ukPushPeer)window.ukPushPeer(msg);return;}
   if((msg.type==="pos"||msg.type==="pose")&&!msg._p2p&&msg.id!==undefined&&LAN.fresh(msg.type,msg.id))return;   /* that player is linked to us directly and its copy is newer */
   if(msg.type==="song-req-res"){SONGREQ.result(msg);return;}
   if(msg.type==="ball"){BALL.msg(msg);return;}
@@ -8884,7 +8885,7 @@ var PUSHG=(function(){
   function act(a,o){if(!on||!going()||pickOpen&&a!=="g0")return;var now=Date.now();o=o||{};if(o.a===undefined)o.a=aimAng();
     var cl0=st&&st.cls[myId];if(FINEP&&mouse.on&&lastV&&o.n===undefined&&((a==="sp1"&&(cl0==="dj"||cl0==="cond"))||(a==="sup"&&cl0==="road")||(a==="sp2"&&cl0==="road")))o.n=Math.max(5,Math.round(Math.hypot(mouse.x-lastV.X(me.x),mouse.y-(lastV.Y(me.y)-lastV.s*0.5))/lastV.s*10));   /* PC: zones and the stage dive land under the cursor */
     if(local()){st.pos[myId]=[me.x,me.y,now];events(P.act(st,I,myId,a,now,o));}
-    else{wsSend({type:"push-act",a:a,o:{a:+o.a.toFixed(3),n:o.n|0,crit:o.crit?1:0,heal:o.heal?1:0,x:+me.x.toFixed(2),y:+me.y.toFixed(2)}});
+    else{wsSend({type:"push-act",a:a,o:{a:+o.a.toFixed(3),n:o.n|0,crit:o.crit?1:0,heal:o.heal?1:0,x:+me.x.toFixed(2),y:+me.y.toFixed(2)}});if(a==="atk")LAN.send({type:"pa",a:+o.a.toFixed(3),n:o.n|0,crit:o.crit?1:0});   /* players on the same WiFi see the swing at once */
       if(a==="atk"){var am=anim[myId]=anim[myId]||{},pw2=am.sw,tn=performance.now();am.sw={n:o.n,at:tn,a:o.a,crit:o.crit,ch:!!(pw2&&o.n>1&&tn-pw2.at<1200)};if(o.n===3&&isBass()&&!local())slamFx(myId,o.a);}   /* show your own swing at once */
       if(a==="g1"){(st.guard[myId]={a:o.a,at:now});}if(a==="g0"){delete st.guard[myId];}}}
   function onBeat(){var b=beat();if(b<0)return false;var f=b-Math.floor(b);return f<0.18||f>0.88;}
@@ -9109,7 +9110,7 @@ var PUSHG=(function(){
     VIBEFX.bangs=VIBEFX.bangs.filter(function(bq){var ba=(now-bq.t)/600;if(ba>1)return false;var X=V.X(bq.x),Y=V.Y(bq.y)-V.s*0.4;for(var n=0;n<14;n++){var an=n/14*Math.PI*2,rr=V.s*(0.3+ba*1.6);g.globalAlpha=1-ba;g.fillStyle=n%3?"#F5C518":n%2?"#FF3DA8":"#3DF2FF";g.fillRect(Math.round(X+Math.cos(an)*rr)-2,Math.round(Y+Math.sin(an)*rr*0.8+ba*ba*V.s)-2,4,4);}g.globalAlpha=1;return true;});
   }
   function events(ev){var now=performance.now();(ev||[]).forEach(function(e){if(!RPL)rbEvent(e);
-    if(e.k==="swing"){if(e.id!==myId||local()){var ae=anim[e.id]=anim[e.id]||{},pw=ae.sw;ae.sw={n:e.n,at:now,a:e.a,crit:e.crit,ch:!!(pw&&e.n>1&&now-pw.at<1200)};}if(e.n===3&&st.cls[e.id]==="bass"&&(e.id!==myId||local()))slamFx(e.id,e.a);var swM=st.cls[e.id]==="bnc"?P.SHOVE[Math.max(0,Math.min(2,(e.n||1)-1))]:st.cls[e.id]==="drum"?P.MALLET:st.cls[e.id]==="road"?P.WRENCH:st.cls[e.id]==="tech"?P.CYM:st.cls[e.id]==="bass"?P.MAUL[Math.max(0,Math.min(2,(e.n||1)-1))]:st.cls[e.id]==="blade"&&P.BLADE?P.BLADE[Math.max(0,Math.min(P.BLADE.length-1,(e.n||1)-1))]:null,rq=st.pos[e.id];if(swM&&rq){var sdir=(e.n||1)%2?1:-1,sarc=Math.min(Math.PI*0.95,(swM.arc||0.8)*1.15);fx.push({k:"arcT",x:rq[0],y:rq[1],a0:e.a-sdir*sarc,a1:e.a+sdir*sarc,r:swM.r,t:now,ms:280,col:e.crit?"#F5C518":st.cls[e.id]==="tech"?"#fff3b0":"#ffffff"});}}   /* the swing trail, like the Bard's: it sweeps exactly the area the hit covers (no cone) */   /* the wrench's reach */
+    if(e.k==="swing"){if((e.id!==myId||local())&&!(anim[e.id]&&now-(anim[e.id].p2p||0)<500)){var ae=anim[e.id]=anim[e.id]||{},pw=ae.sw;ae.sw={n:e.n,at:now,a:e.a,crit:e.crit,ch:!!(pw&&e.n>1&&now-pw.at<1200)};}if(e.n===3&&st.cls[e.id]==="bass"&&(e.id!==myId||local())&&!(anim[e.id]&&now-(anim[e.id].p2p||0)<500))slamFx(e.id,e.a);var swM=st.cls[e.id]==="bnc"?P.SHOVE[Math.max(0,Math.min(2,(e.n||1)-1))]:st.cls[e.id]==="drum"?P.MALLET:st.cls[e.id]==="road"?P.WRENCH:st.cls[e.id]==="tech"?P.CYM:st.cls[e.id]==="bass"?P.MAUL[Math.max(0,Math.min(2,(e.n||1)-1))]:st.cls[e.id]==="blade"&&P.BLADE?P.BLADE[Math.max(0,Math.min(P.BLADE.length-1,(e.n||1)-1))]:null,rq=st.pos[e.id];if(swM&&rq){var sdir=(e.n||1)%2?1:-1,sarc=Math.min(Math.PI*0.95,(swM.arc||0.8)*1.15);fx.push({k:"arcT",x:rq[0],y:rq[1],a0:e.a-sdir*sarc,a1:e.a+sdir*sarc,r:swM.r,t:now,ms:280,col:e.crit?"#F5C518":st.cls[e.id]==="tech"?"#fff3b0":"#ffffff"});}}   /* the swing trail, like the Bard's: it sweeps exactly the area the hit covers (no cone) */   /* the wrench's reach */
     else if(e.k==="vibe"){var VB={chorus:["&#128293; CHORUS · THE AMP ROLLS FASTER","#FF3DA8"],breakdown:["&#127761; BREAKDOWN · THE DROP IS COMING","#7f77dd"],finale:["&#127878; FINALE · FIREWORKS!","#F5C518"],solo:["&#127928; SOLO","#3DF2FF"]}[e.p];if(VB)banner(VB[0].replace(/&#\d+;\s*/,""),VB[1]);VIBEFX.at=now;}
     else if(e.k==="drop"){fx.push({k:"ring",x:e.x,y:e.y,r:e.r,t:now,col:"#ffffff"});fx.push({k:"ring",x:e.x,y:e.y,r:e.r*0.6,t:now+90,col:"#FF3DA8"});fx.push({k:"quake",x:e.x,y:e.y,r:e.r,t:now});shakeAt=now;VIBEFX.drop=now;banner("THE DROP!","#ffffff");}
     else if(e.k==="bang"){fx.push({k:"ring",x:e.x,y:e.y,r:e.r,t:now,col:"#F5C518"});fx.push({k:"dust",x:e.x,y:e.y,t:now});VIBEFX.bangs.push({x:e.x,y:e.y,t:now});if(Math.hypot(e.x-me.x,e.y-me.y)<4)shakeAt=now;}
@@ -9130,7 +9131,7 @@ var PUSHG=(function(){
     else if(e.k==="pickno"||e.k==="pickok"||e.k==="botswap"||e.k==="botq"){pickEv(e);}
     else if(e.k==="takeover"){if(e.id===myId){team=e.t;closePick();banner("YOU TOOK OVER "+String(e.name||"A BOT").replace(/^\uD83E\uDD16\s*/,"").toUpperCase(),P.TEAM[e.t]);relabel();}}
     else if(e.k==="warp"){fx.push({k:"ring",x:e.x,y:e.y,r:0.9,t:now,col:"#d8d0ff"});if(e.id===myId){slideA=null;me.x=e.x;me.y=e.y;kb=[0,0];}if(bots[e.id]){bots[e.id].x=e.x;bots[e.id].y=e.y;}}
-    else if(e.k==="throw"||e.k==="zap"||e.k==="arp"||e.k==="shout"||e.k==="slash"||e.k==="kick"||e.k==="roll"||e.k==="song"){if(e.id!==myId||local())(anim[e.id]=anim[e.id]||{}).pl=now;var tq0=st.pos[e.id];
+    else if(e.k==="throw"||e.k==="zap"||e.k==="arp"||e.k==="shout"||e.k==="slash"||e.k==="kick"||e.k==="roll"||e.k==="song"){if((e.id!==myId||local())&&!(anim[e.id]&&now-(anim[e.id].p2p||0)<500))(anim[e.id]=anim[e.id]||{}).pl=now;var tq0=st.pos[e.id];
       if(e.k==="shout"&&tq0)fx.push({k:"cone",wave:1,x:tq0[0],y:tq0[1],a:e.a,r:P.SHOUT.r,arc:P.SHOUT.arc,t:now,col:e.crit?"#F5C518":"#ffffff"});
       if(e.k==="song"){fx.push({k:"song",x:e.x,y:e.y,a:e.a,t:now,crit:e.crit});(anim[e.id]=anim[e.id]||{}).sing=now;}
       if(e.k==="roll"){rollZ[e.id]={a:e.a,x:e.x,y:e.y,i:e.i,t:now,until:now+P.ROLL.every*(P.ROLL.n-e.i)+60};if(e.i===P.ROLL.n-1)fx.push({k:"cone",x:e.x,y:e.y,a:e.a,r:P.ROLL.r*1.15,arc:P.ROLL.arc,t:now,col:"#ff6fae"});
@@ -9560,6 +9561,8 @@ var PUSHG=(function(){
     if(won>=0&&!LAB){var wz=Math.max(2,Math.round(Math.min(V.s/6,Wc/180)));ART.pixText(g,won===2?"DEAD EVEN!":st.cart.d<=0.05||st.cart.d>=I.len-0.05?"PUSHED ALL THE WAY!":"TIME!",Wc/2,Hc*0.36,wz,"#fff","center","#000");ART.pixText(g,won===2?"IT'S A DRAW":P.TNAME[won]+" WINS"+(won===team?" - YOU WIN!":""),Wc/2,Hc*0.36+wz*9,wz,won===2?"#F5C518":P.TEAM[won],"center","#000");}}
   window.ukPush=function(){return{on:on,scr:lastV?[Math.round(lastV.X(me.x)),Math.round(lastV.Y(me.y))]:null,me:{x:+me.x.toFixed(2),y:+me.y.toFixed(2)},team:team,cls:st&&st.cls[myId],hp:st&&st.hp,cart:st&&st.cart,score:st&&st.score,kos:st&&st.kos,teams:st&&st.teams,win:st?st.win:-1,dead:dead,sup:st&&st.sup[myId],pick:pickOpen,beat:+beat().toFixed(2),bots:Object.keys(bots).length};};
   window.ukPushTp=function(x,y){me.x=x;me.y=y;};   /* test hook */
+  window.ukPushPeer=function(m){if(!on||!st||!m||m.id===myId||!st.cls[m.id]||local())return;var now=performance.now(),c=st.cls[m.id],ae=anim[m.id]=anim[m.id]||{},a=+m.a||0,n=Math.max(0,Math.min(9,m.n|0));ae.p2p=now;   /* a LAN player's attack, straight from them: the swing / shot animation now, the server's hit result follows */
+    if({bass:1,bnc:1,drum:1,road:1,tech:1}[c]){if(c!=="bass"&&c!=="bnc")n=1;var pw=ae.sw;ae.sw={n:n,at:now,a:a,crit:!!m.crit,ch:!!(pw&&n>1&&now-pw.at<1200)};if(n===3&&c==="bass")slamFx(m.id,a);}if(XC[c]||c==="shred"||c==="lute"||c==="bard")ae.pl=now;};
   window.ukPushAct=function(a,o){if(a==="b0")sp2Up();else if(a==="atkup")atkUp();else if(a==="atk")swing();else if(a==="g1")wallDown();else if(a==="g0")wallUp();else if(a==="rock")boulder();else if(a==="sup")superMove();};
   window.ukPushSet=function(f){if(st)f(st,P,I);};   /* test hook: poke the state */
   /* ---------- the Animation lab (venue.html?practice&animlab, or anim.html): one fighter, drawn by the real game renderer, doing one
@@ -12482,7 +12485,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.500",SERVER_VERSION="";
+var PAGE_VERSION="1.82.501",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13978,8 +13981,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.500"></script>
-<script src="keyquest.js?v=1.82.500"></script>
+<script src="lab.js?v=1.82.501"></script>
+<script src="keyquest.js?v=1.82.501"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and

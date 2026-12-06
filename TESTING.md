@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.501
+- LAN links, Push: a linked player's attack (swing / shot animation) also goes straight to the others, so you see their swing the moment they make it; the server's copy of the same swing is skipped (no double swing), and hits / damage still come from the server.
+- Tested: 3 local players in a real Push match through the local server — links up, direct messages flowing during the match, no errors.
+
 ## v1.82.500
 - LAN links: a player who reloads and links again is read from the start (their message count restarts); ukLan() also shows where everyone is (dev check). Verified: with 3 local players, one walking, the others see the exact same position as the walker's own.
 
