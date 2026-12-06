@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.515
+- Bassist facing away: the bass on his back now steps round evenly through left → up-left → up → up-right → right (up-left and up used to look the same).
+- Bass drummer: with DRUM UP and the drum held away from us (aiming up-ish), it's drawn behind his body.
+- DJ Deck (turntable zone): 14 → 30 damage a second (about 150 to anyone who stays in it the full 5 s, was ~70).
+- Training: no clock and it never ends — when a song finishes another game song (random, not the same one) starts straight away.
+- Check: Bassist turn a circle facing up; Bass drummer DRUM UP aiming up; DJ DECK on a dummy; leave training running past a song.
+
 ## v1.82.514
 - End screen: MATCH MVP (big gold star, the MVP card, the Play of the Game) is now the top scorer on the WINNING team only (a draw: top overall). The losing team's top scorer gets a smaller blue star (team MVP) over their pose, and a blue name. Scoreboard rows show a gold / small blue star beside those two names.
 - Drummer: base attack is drumsticks again — boomerang throws, hit going and coming back, the hand is empty while its stick is out. The swinging mallets are only the level 7 Big mallets weapon (when switched on). Bots throw from range again. Button reads STICKS.

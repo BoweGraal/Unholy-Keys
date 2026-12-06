@@ -57,20 +57,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.514"></script>
-<script src="tune.js?v=1.82.514"></script>
-<script src="gfx.js?v=1.82.514"></script>
-<script src="chip.js?v=1.82.514"></script>
-<script src="assets.js?v=1.82.514"></script>
-<script src="art.js?v=1.82.514"></script>
-<script src="hero.js?v=1.82.514"></script>
-<script src="slots-world.js?v=1.82.514"></script>
-<script src="chart2.js?v=1.82.514"></script>
-<script src="qr.js?v=1.82.514"></script>
-<script src="voice.js?v=1.82.514"></script>
-<script src="instruments.js?v=1.82.514"></script>
-<script src="kart.js?v=1.82.514"></script>
-<script src="explain.js?v=1.82.514"></script>
+<script src="px8.js?v=1.82.515"></script>
+<script src="tune.js?v=1.82.515"></script>
+<script src="gfx.js?v=1.82.515"></script>
+<script src="chip.js?v=1.82.515"></script>
+<script src="assets.js?v=1.82.515"></script>
+<script src="art.js?v=1.82.515"></script>
+<script src="hero.js?v=1.82.515"></script>
+<script src="slots-world.js?v=1.82.515"></script>
+<script src="chart2.js?v=1.82.515"></script>
+<script src="qr.js?v=1.82.515"></script>
+<script src="voice.js?v=1.82.515"></script>
+<script src="instruments.js?v=1.82.515"></script>
+<script src="kart.js?v=1.82.515"></script>
+<script src="explain.js?v=1.82.515"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8695,7 +8695,7 @@ var PUSHG=(function(){
   function local(){return PRACTICE.on||LBOTS();}
   function nameOf(id){return id===myId?"You":(viewers[id]&&viewers[id].name)||"Someone";}
   function banner(t,col){var b=$("pushBanner");if(!b)return;PXEMO.set(b,t);b.style.color=col||"#fff";b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");}
-  function clock(){var ch=ROUND.chart&&ROUND.chart(),end=ch?(ch.gameMs||ch.dur||0):0,p=songPos();if(!end||p<-1e8)return "";var s=Math.max(0,Math.ceil((end-p)/1000));return Math.floor(s/60)+":"+("0"+s%60).slice(-2);}
+  function clock(){if(TRAIN)return "";var ch=ROUND.chart&&ROUND.chart(),end=ch?(ch.gameMs||ch.dur||0):0,p=songPos();if(!end||p<-1e8)return "";var s=Math.max(0,Math.ceil((end-p)/1000));return Math.floor(s/60)+":"+("0"+s%60).slice(-2);}
   function songOver(){var ch=ROUND.chart&&ROUND.chart(),end=ch?(ch.gameMs||ch.dur||0):0,p=songPos();return end>0&&p>end;}
   /* ---- start / stop ---- */
   /* practice / offline: the map picked in the practice panel, or they take turns round by round */
@@ -9311,7 +9311,7 @@ var PUSHG=(function(){
   function slamFx(id,a){if(LAB)return;var D=SWDUR[3];setTimeout(function(){if(!on||!st)return;var q=id===myId?[me.x,me.y]:st.pos[id];if(!q)return;var t=performance.now(),x=q[0]+Math.cos(a)*1.45,y=q[1]+Math.sin(a)*0.9+0.1;   /* where the bass head lands, just in front of them */
       fx.push({k:"quake",x:x,y:y,r:1.5,t:t});fx.push({k:"dust",x:x,y:y,t:t});fx.push({k:"dust",x:x+0.4,y:y+0.2,t:t+40});fx.push({k:"ring",x:x,y:y,r:1.1,t:t,col:"#F5C518"});if(Math.hypot(x-me.x,y-me.y)<5)shakeAt=t;},D*0.88);}
   var F8A=[Math.PI/2,0,-Math.PI/2,Math.PI,Math.PI/4,-Math.PI/4,-3*Math.PI/4,3*Math.PI/4];   /* the screen angle of each of the 8 facings */
-  function bassRest(f){var MV={3:1};if(MV[f]!==undefined)return Math.PI-bassRest(MV[f]);var fa=F8A[f]||0,fx=Math.cos(fa),fy=Math.sin(fa),rx=-fy,ry=fx,dx=0.7*rx-0.65*fx,dy=0.7*ry-0.65*fy;return Math.atan2(dy*0.5-0.9,dx);}   /* left-facing views are the right-facing sprites flipped, so the hold flips with them */   /* the Bassist's resting hold, locked to his 8 facings: the bass in his right hand, its head up and back over his right side, the same hold on his body seen from each of the 8 ways round (so a turn walks it naturally round him) */
+  function bassRest(f){var MV={3:1};if(MV[f]!==undefined)return Math.PI-bassRest(MV[f]);var BK={6:-58,2:-75,5:-100};if(BK[f]!==undefined)return BK[f]*Math.PI/180;   /* the back views, spread so turning left → up-left → up → up-right → right steps the neck round evenly (up-left and up were nearly the same) */var fa=F8A[f]||0,fx=Math.cos(fa),fy=Math.sin(fa),rx=-fy,ry=fx,dx=0.7*rx-0.65*fx,dy=0.7*ry-0.65*fy;return Math.atan2(dy*0.5-0.9,dx);}   /* left-facing views are the right-facing sprites flipped, so the hold flips with them */   /* the Bassist's resting hold, locked to his 8 facings: the bass in his right hand, its head up and back over his right side, the same hold on his body seen from each of the 8 ways round (so a turn walks it naturally round him) */
   function maulOf(id,f,ang,now,col){var a=anim[id],sw=a&&a.sw,sg=Math.cos(ang)>=0.05?1:Math.cos(ang)<=-0.05?-1:(f===2?-1:1),sh=false,rest=bassRest(f),back=-sg;   /* facing away: carried low by the neck in his hand, the heavy end out by his leg (it used to point up over his shoulder from a hand down at his hip, so it floated by his head) */   /* facing away: resting up over his shoulder, not pointing at his feet */
     if(sw){var D=SWDUR[sw.n]||260,k=(now-sw.at)/D,A=sw.a,s2=Math.cos(A)>=0.05?1:Math.cos(A)<=-0.05?-1:sg;
       var a1=sw.n===2?A+0.6*s2:sw.n===3?A-Math.PI/2*s2:A+Math.PI-0.1*s2,sp=sw.n===2?-(Math.PI/2+0.6)*s2:sw.n===3?(Math.PI/2+0.15)*s2:(Math.PI+0.7)*s2;
@@ -9445,6 +9445,7 @@ var PUSHG=(function(){
       var mvX=mvo?(mvo.dx||0)*sc*(Math.cos(ang)<0?-1:1):0,mvY=slamB+(mvo?(mvo.bob||0)*sc:0)+(!mv&&alive&&!dz&&!(o.mv&&now-o.mv.t0<(P.MOVE_DUR[o.mv.k]||400))?Math.round((Math.sin(now/430+(p.v.seed||0))*0.5+0.5)*1.2)*sc:0);   /* idle: a slight bob when standing still */
       AVHEAD=mvo&&mvo.head?mvo.head:0;var swk=o.sw?(now-o.sw.at)/(SWDUR[o.sw.n]||260):9,armW=swk<0.22?(o.sw&&o.sw.ch?1:swk/0.22):swk<1.15?1:swk<1.6?1-(swk-1.15)/0.45:0;AVARMS=!bard&&!shr&&!xcl&&!dz&&arms&&sw&&!sw.rest&&armW>0?arms.concat([armW]):null;if(cabHeld&&!dz)AVARMS=DUNGEON.armsAim(f,ang-0.25,ang+0.25).concat([1]);   /* both arms out holding the cab */
       var techUp=xcl==="tech"&&st.dsh&&st.dsh[id]&&st.dsh[id].up,techCarry=xcl==="tech"&&!dz&&!techUp&&alive,techBack=techCarry&&Math.sin(F8A[f]!==undefined?F8A[f]:ang)<-0.35,techK=techCarry&&o.sw?(now-o.sw.at)/300:9,techA=techK<1&&o.sw.a!==undefined?o.sw.a:ang;   /* the Bass drummer always has his bass drum: carried in front at the waist, swung out when he bashes, planted when he shields */
+      var dshB=techUp&&alive&&Math.sin(st.dsh[id].a)<-0.35;if(dshB){var dsb=st.dsh[id];P.drawDrumShield(g,X,Y,V.s,dsb.a,tc,dsb.hp/P.DSH.hp,now,P.drumSeg(st,id),V,o.crash||0);}   /* drum up and held away from us: it's on his far side, drawn under him */
       if(techBack)P.drawDrumShield(g,X,Y,V.s,F8A[f]!==undefined?F8A[f]:ang,tc,1,now,null,V,o.crash||0,1,techK);   /* from behind: the drum is on his far side, drawn under him */
       var gearHeld=xcl&&xcl!=="tech"&&!dz&&!(xcl==="pit"&&o.gong&&now-o.gong<560);if(techCarry){AVARMS=(arms||[0.15,-0.15,0,0]).slice(0,4).concat([1]);var tsd=[1,4].indexOf(f)>=0?1:[3,7].indexOf(f)>=0?-1:0;if(f===5||f===6){AVARMS[0]=0;AVARMS[1]=0;}else if(tsd>0){AVARMS[0]=0.3;AVARMS[1]=-0.9;}else if(tsd<0){AVARMS[0]=0.9;AVARMS[1]=-0.3;}else{AVARMS[0]=0.35;AVARMS[1]=-0.35;}}   /* side on: the near arm reaches to the drum; facing us or away: both hands down by the drum's ends (no crossed arms) */
       if(gearHeld){AVARMS=arms.concat([1]);AVGEAR={cls:xcl,a:xa,col:tc,glow:xsw>=0,alt:!!(st.load&&st.load[id]&&st.load[id].w&&P.ALTW[xcl])};P.lastGear=null;}if(gearHeld&&xcl==="drum"){var dho=[1,1];st.rocks.forEach(function(rr){if(rr.k==="stick"&&rr.by===id&&rr.hand!==undefined)dho[rr.hand]=0;});AVGEAR.hold=dho;P.lastHands=null;}   /* the Drummer juggles: a hand with its stick in the air is empty */   /* the weapon in the hand: arms reach the way it's aimed, the weapon drawn at the hand */   /* eased in at the start of a swing and back out after */   /* the Bassist's hands follow the bass while he swings; at rest they hang and it trails behind */AVADD=mvo&&(mvo.armL||mvo.armR||mvo.legL||mvo.legR||mvo.rot)?{armL:mvo.armL||0,armR:mvo.armR||0,legL:mvo.legL||0,legR:mvo.legR||0,rot:mvo.rot||0}:null;
@@ -9475,7 +9476,7 @@ var PUSHG=(function(){
       if(st.fb&&st.fb[id]&&st.fb[id].until>dn&&alive){g.fillStyle="#ff8a3a";for(var fbk=0;fbk<3;fbk++){var fbt=(now/500+fbk/3)%1;g.globalAlpha=1-fbt;g.fillRect(Math.round(X+Math.sin(fbk*2.1+now/300)*V.s*0.3)-2,Math.round(Y-V.s*(0.9+fbt*0.6)),4,4);}g.globalAlpha=1;}   /* FEEDBACK crackling off them */
       if(techCarry&&!techBack)P.drawDrumShield(g,X,Y,V.s,F8A[f]!==undefined?F8A[f]:ang,tc,1,now,null,V,o.crash||0,1,techK);
       if(techBack)P.drawDrumShield(g,X,Y,V.s,F8A[f]!==undefined?F8A[f]:ang,tc,1,now,null,V,o.crash||0,1,techK,1);   /* carried in front; the attack is a mallet strike on the head */
-      if(xcl==="tech"&&st.dsh&&st.dsh[id]&&st.dsh[id].up&&alive){var dsv=st.dsh[id];P.drawDrumShield(g,X,Y,V.s,dsv.a,tc,dsv.hp/P.DSH.hp,now,P.drumSeg(st,id),V,o.crash||0);}   /* the drum held up */
+      if(xcl==="tech"&&st.dsh&&st.dsh[id]&&st.dsh[id].up&&alive&&!dshB){var dsv=st.dsh[id];P.drawDrumShield(g,X,Y,V.s,dsv.a,tc,dsv.hp/P.DSH.hp,now,P.drumSeg(st,id),V,o.crash||0);}   /* the drum held up */
       if(xcl==="key"&&isMe&&keyCh){var kc=Math.min(1,(now-keyCh)/1200);g.strokeStyle=kc>=1?(Math.floor(now/90)%2?"#ffffff":"#3DF2FF"):"#3DF2FF";ART.PX.ringO(g,X,Y-V.s*0.6,V.s*(0.9-0.4*kc),V.s*(0.9-0.4*kc),0,Math.max(2,sc*(1+kc*2)));}   /* charging the keytar */
       if(st.shield&&st.shield[id]&&st.shield[id][1]>dn){var shl=st.shield[id][1]-dn;g.globalAlpha=shl<700&&Math.floor(now/100)%2?0.25:0.6;g.strokeStyle=["#ff6fae","#3DF2FF","#F5C518","#B98CFF"][Math.floor(now/160)%4];ART.PX.ringO(g,X,Y-V.s*0.75,V.s*0.62,V.s*0.95,0,Math.max(2,sc));g.globalAlpha=0.12;g.fillStyle="#3DF2FF";ART.PX.oval(g,X,Y-V.s*0.75,V.s*0.6,V.s*0.92,0,sc);g.globalAlpha=alive?1:0.35;}   /* sound shield bubble */
       if(st.hype&&(st.hype[id]||0)>dn){g.strokeStyle=Math.floor(now/110)%2?"#ff8a1f":"#F5C518";g.globalAlpha=0.8;ART.PX.ringO(g,X,Y+2,V.s*0.7,V.s*0.32,0,Math.max(2,sc));g.globalAlpha=alive?1:0.35;}
@@ -11762,7 +11763,7 @@ var PRACTICE=(function(){
       if(KQP.b<KQP.dur-50){fg.gain.setValueAtTime(1,at+Math.max(0.7,secL-bt2*2));fg.gain.linearRampToValueAtTime(0.0001,at+secL);}
       src.start(at,KQP.a/1000,secL);
     }else{src.connect(gain);src.start(at);}
-    src.onended=function(){if(my===job&&src)endRound(my);};
+    src.onended=function(){if(my===job&&src){if(window.__pushTrain&&mode==="push")trainNext(my);else endRound(my);}};
     /* the song's first moment reaches the ears at "at" plus the speaker delay */
     var lagMs=(at-c.currentTime+(c.outputLatency||0))*1000;
     afterStart(my,lagMs);
@@ -11856,6 +11857,13 @@ var PRACTICE=(function(){
     document.body.classList.remove("pr-busy");rotateSong();
     note("Round "+n+" done. The next song is lined up (pick another if you like). Points keep adding up until you close this page.");
   }
+  /* the training area never ends: when a song finishes, a different game song (picked at random) starts straight away */
+  function trainNext(my){var c=Tone.getContext().rawContext,pool=REPO.filter(function(t){return t.url&&!t.yt&&songTitleOf(t)!==title;});if(!pool.length)pool=REPO.filter(function(t){return t.url;});
+    var t=pool[Math.floor(Math.random()*pool.length)];if(!t){src=null;return;}
+    function get(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.arrayBuffer();});}
+    get(t.url).catch(function(e){if(t.alt)return get(t.alt);throw e;}).then(function(ab){return c.decodeAudioData(ab);}).then(function(b){if(my!==job)return;
+      buf=b;title=songTitleOf(t);songUrl=t.url;src=c.createBufferSource();src.buffer=b;src.connect(gain);src.start(c.currentTime+0.05);src.onended=function(){if(my===job&&src)trainNext(my);};})
+      .catch(function(){if(my===job)setTimeout(function(){if(my===job)trainNext(my);},1500);});}
   function stopSong(){document.body.classList.remove("pr-count");if(src){try{src.onended=null;src.stop();}catch(e){}src=null;}YTS.stop();clearInterval(scoreT);clearTimeout(startT);clearTimeout(voteT);clearTimeout(spotT);bTimers.forEach(clearTimeout);bTimers=[];}
   /* ---------- Key Quest (keyquest.js) runs its minigames through practice: a game, a song, maybe half of it ---------- */
   var KQP=null;
@@ -12503,7 +12511,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.514",SERVER_VERSION="";
+var PAGE_VERSION="1.82.515",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -14024,8 +14032,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.514"></script>
-<script src="keyquest.js?v=1.82.514"></script>
+<script src="lab.js?v=1.82.515"></script>
+<script src="keyquest.js?v=1.82.515"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and
