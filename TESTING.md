@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.505
+- Test: aiming with the touch stick or a controller now snaps to 16 directions (each of the 8 facings plus the halfway between), so shots and skills click round instead of sliding. The mouse on PC stays free aim. Verified: a drag at -18° fires at -22.5°, one at 99° fires straight down.
+- Check: aim slowly round with the right stick — it should step, not slide.
+
 ## v1.82.504
 - Party teams (Push matches and Soccer Kart from START GAME): everyone in the host's room plays on the SAME team, bots fill the rest of both sides. If there are more people than one team holds (e.g. no bots, or 3 people in a 2v2), a PICK YOUR TEAM screen comes up first: RED / BLUE with who's on each, a full side can't be picked, 15 s (or as soon as everyone has picked); anyone who didn't pick goes on the smaller side. The TV shows it without buttons. Tested: 2 players + bots ended up together; with no bots, 3 players got the pick screen, the full side locked, teams came out as picked.
 - Shredder: facing down, the guitar points straight down (and straight up facing up) instead of stopping at a diagonal.
