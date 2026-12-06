@@ -57,20 +57,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.502"></script>
-<script src="tune.js?v=1.82.502"></script>
-<script src="gfx.js?v=1.82.502"></script>
-<script src="chip.js?v=1.82.502"></script>
-<script src="assets.js?v=1.82.502"></script>
-<script src="art.js?v=1.82.502"></script>
-<script src="hero.js?v=1.82.502"></script>
-<script src="slots-world.js?v=1.82.502"></script>
-<script src="chart2.js?v=1.82.502"></script>
-<script src="qr.js?v=1.82.502"></script>
-<script src="voice.js?v=1.82.502"></script>
-<script src="instruments.js?v=1.82.502"></script>
-<script src="kart.js?v=1.82.502"></script>
-<script src="explain.js?v=1.82.502"></script>
+<script src="px8.js?v=1.82.503"></script>
+<script src="tune.js?v=1.82.503"></script>
+<script src="gfx.js?v=1.82.503"></script>
+<script src="chip.js?v=1.82.503"></script>
+<script src="assets.js?v=1.82.503"></script>
+<script src="art.js?v=1.82.503"></script>
+<script src="hero.js?v=1.82.503"></script>
+<script src="slots-world.js?v=1.82.503"></script>
+<script src="chart2.js?v=1.82.503"></script>
+<script src="qr.js?v=1.82.503"></script>
+<script src="voice.js?v=1.82.503"></script>
+<script src="instruments.js?v=1.82.503"></script>
+<script src="kart.js?v=1.82.503"></script>
+<script src="explain.js?v=1.82.503"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -103,7 +103,7 @@ body.sr-ok #songReqBtn{display:block}
 #vFsTip{display:none;position:fixed;left:50%;top:56px;transform:translateX(-50%);z-index:9500;width:min(420px,90vw);background:#1c1830;border:1px solid #D354A0;color:#fff;font:13px/1.45 'Silkscreen',ui-monospace,monospace;padding:12px 14px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 #vFsTip.on{display:block}
 #joinScreen.hidden{display:none}
-#mmMusic{display:block;margin:2px auto 14px;position:relative;z-index:2;padding:6px 12px;font:700 11px 'Silkscreen',ui-monospace,monospace;color:#cfc8f0;background:rgba(20,18,32,.85);border:2px solid #4a4070;cursor:pointer}#mmMusic.off{color:#777;border-color:#333}#mmMusic.tapme{color:#1a1030;background:#F5C518;border-color:#000;animation:mmPulse 1s ease-in-out infinite}@keyframes mmPulse{50%{transform:scale(1.08)}}
+#mmMusic{display:block;position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:calc(env(safe-area-inset-right,0px) + 10px);margin:0;z-index:30;width:40px;height:40px;padding:0;font:700 18px 'Silkscreen',ui-monospace,monospace;line-height:36px;text-align:center;color:#cfc8f0;background:rgba(20,18,32,.85);border:2px solid #4a4070;cursor:pointer}#mmMusic.off{position:fixed}#mmMusic.off::after{content:"";position:absolute;left:6px;right:6px;top:50%;height:3px;margin-top:-1px;background:#e0506a;transform:rotate(-45deg)}#mmMusic.tapme{width:auto;padding:0 10px;font-size:11px}#srvTag{display:none!important}#mmMusic.off{color:#777;border-color:#333}#mmMusic.tapme{color:#1a1030;background:#F5C518;border-color:#000;animation:mmPulse 1s ease-in-out infinite}@keyframes mmPulse{50%{transform:scale(1.08)}}
 #joinScreen.hidden #mmMusic{display:none}
 /* main menu views: menu (character + three buttons), join (room code), char (the character maker) */
 #joinScreen .jv{display:none}
@@ -1176,8 +1176,8 @@ select option,select optgroup{background:#1a1530;color:#fff}select option:checke
 <div id="vFsTip">On iPhone, Safari can't make a web page fullscreen. For a fullscreen app: tap <b>Share</b>, then <b>Add to Home Screen</b>, and open it from your home screen.</div>
 <div id="joinScreen" data-view="menu">
   <div class="join-logo"><b>Unholy</b> Keys</div>
-  <button id="mmMusic" aria-label="Menu music on or off">&#9835; MUSIC ON</button>
-  <div style="text-align:center;margin:-4px 0 6px"><span id="srvTag" class="srv-badge"></span></div>
+  <button id="mmMusic" aria-label="Menu music on or off" title="Music on / off">&#9835;</button>
+  <span id="srvTag" class="srv-badge" hidden></span>
   <!-- the main menu: your character on a little stage, and three ways in -->
   <div class="jv jv-menu">
     <canvas id="menuChar" width="220" height="230" aria-label="Your character"></canvas>
@@ -12475,9 +12475,9 @@ var MENUMUSIC=(function(){
       else if(heal===4){rebuild(true);start({type:"tap"});}       /* last resort: plain, no volume node */
       else heal=4;}
     var dead=(!started||a.paused)&&navigator.userActivation&&navigator.userActivation.hasBeenActive;
-    if(bt){bt.classList.toggle("tapme",!!dead);if(dead)bt.textContent="♫ TAP FOR MUSIC";else btn();}
+    if(bt){bt.classList.toggle("tapme",!!dead);if(dead)bt.textContent="♫ TAP";else btn();}
   },1000);
-  function btn(){var b=document.getElementById("mmMusic");if(b&&!b.classList.contains("tapme")){b.textContent=muted?"♫ MUSIC OFF":"♫ MUSIC ON";b.classList.toggle("off",muted);}}
+  function btn(){var b=document.getElementById("mmMusic");if(b&&!b.classList.contains("tapme")){b.textContent="♫";b.classList.toggle("off",muted);b.setAttribute("aria-label",muted?"Music off: tap to turn it on":"Music on: tap to mute");}}
   var b0=document.getElementById("mmMusic");if(b0){btn();b0.addEventListener("click",function(e){e.stopPropagation();
     if(b0.classList.contains("tapme")&&!muted){b0.classList.remove("tapme");if(heal>=3)rebuild(true);start(e);btn();return;}   /* "tap for music": that tap starts it */
     muted=!muted;try{localStorage.setItem("uk_menumusic",muted?"0":"1");}catch(x){}btn();if(!muted)start(e);});}
@@ -12488,7 +12488,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.502",SERVER_VERSION="";
+var PAGE_VERSION="1.82.503",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13984,8 +13984,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.502"></script>
-<script src="keyquest.js?v=1.82.502"></script>
+<script src="lab.js?v=1.82.503"></script>
+<script src="keyquest.js?v=1.82.503"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and

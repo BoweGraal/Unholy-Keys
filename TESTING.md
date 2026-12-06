@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.503
+- Main menu: the "Render server" badge is gone, and the music toggle is a small ♫ button in the top-right corner (a red slash through it when muted; "♫ TAP" while the phone is holding the music). The menu moves up with the space saved.
+- Check: main menu on a phone — tap ♫ to mute and unmute.
+
 ## v1.82.502
 - Push updates from the server ~14 a second (was ~7): smoother amp, health bars and projectiles for everyone.
 - LAN links: a linked player's shot (bolts, keytar shots, discs…) flies on your screen the moment they fire — worked out on a scratch copy of the game here; the server's real shot replaces it on the next update. Tested with 3 local players: 8 shots shown straight away, no errors.
