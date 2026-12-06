@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.497
+- Roadie cable trap: the second drop now runs the cable FROM the end you put down, the way you aim the stick, and the stick's push sets how long (up to 5 tiles; mouse: to the cursor). The aim preview shows the cable from the first end. Bots unchanged.
+- Needs the Render redeploy (art.js rule + server passes the new "leg" flag).
+- Check: Roadie, tap TRAP, aim, let go (first end); tap TRAP again, aim from that end, let go.
+
 ## v1.82.496
 - All heroes (touch): aiming a skill with the attack stick no longer auto-attacks while you aim. Tap a skill, drag the stick to aim, let go to fire; no swings/shots in between. (Confirmed: old build attacked, new build doesn't; the plain attack stick still attacks.)
 - Bassist: the resting bass is locked to his 8 facings and is the same hold on his body seen from each way round: in his right hand, head up and back over his right side. Walking a full circle steps it round him (front: up by his right side; side on: trailing up behind him; from behind: up past his right shoulder). Attacks unchanged.
