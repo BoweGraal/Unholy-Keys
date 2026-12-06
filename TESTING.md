@@ -1688,6 +1688,33 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.519
+- Main menu: Key Quest button removed (phone and TV menus) — pick Key Quest from the Jam session playlist. TV menu is now Jam session on top, Character + Practice below.
+
+## v1.82.518
+- TV mode main menu (TV / computer, never on phones): just Practice, Jam session, Key Quest, Character as big 2×2 tiles. Turns on with ?tv, when a controller connects, or the "TV MODE MENU" toggle under the buttons ("FULL MENU" switches back; remembered).
+- Jam session EXTRAS (optional, both OFF by default — you're just hosting a party): TV Connect (sets the room up for a TV and shows how to cast / mirror) and Performer ON (a performer on stage). Hosting from the TV menu turns TV on automatically.
+- In the room, START GAME has an optional TV Connect + Copy TV link (cast, mirror, or open on a laptop / smart TV) — phones work without it.
+- Check: PC main menu with a controller plugged in; Jam session extras; START GAME TV Connect.
+
+## v1.82.517
+- Jam session is now simple: type a code + JOIN, or HOST A ROOM. The TV / computer / performer choices are gone from it (hosting = just phones, no performer).
+- Optional PARTY SIZE (Any / 2 / 4 / 6 / 8): the room turns away people past that number ("That party is full") — bots don't count. Server change.
+- PLAYLIST (Any / Music Show / Push the Beat / Soccer Kart / Key Quest — "playlist" is the name for the list of big games): hosting goes straight into that game's setup (Key Quest opens its own room, Push the Beat opens the match room). Any = the START GAME picker as before.
+- Both choices are remembered for next time.
+- Check: host with party size 2 and have a third phone try to join; host with each playlist pick.
+
+## v1.82.516
+- Main menu: the Jam session (and other icon) buttons leave room for the play icon on both sides, so it no longer sits on the subtitle; subtitle shortened to "play with friends · join or start a room".
+- Check: main menu on phone and PC.
+
+## v1.82.515
+- Bassist facing away: the bass on his back now steps round evenly through left → up-left → up → up-right → right (up-left and up used to look the same).
+- Bass drummer: with DRUM UP and the drum held away from us (aiming up-ish), it's drawn behind his body.
+- DJ Deck (turntable zone): 14 → 30 damage a second (about 150 to anyone who stays in it the full 5 s, was ~70).
+- Training: no clock and it never ends — when a song finishes another game song (random, not the same one) starts straight away.
+- Check: Bassist turn a circle facing up; Bass drummer DRUM UP aiming up; DJ DECK on a dummy; leave training running past a song.
+
 ## v1.82.514
 - End screen: MATCH MVP (big gold star, the MVP card, the Play of the Game) is now the top scorer on the WINNING team only (a draw: top overall). The losing team's top scorer gets a smaller blue star (team MVP) over their pose, and a blue name. Scoreboard rows show a gold / small blue star beside those two names.
 - Drummer: base attack is drumsticks again — boomerang throws, hit going and coming back, the hand is empty while its stick is out. The swinging mallets are only the level 7 Big mallets weapon (when switched on). Bots throw from range again. Button reads STICKS.
