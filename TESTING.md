@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.527
+- Alpha: no hero tokens. Every hero is open; no locks in the picker. The main level, stage effects and weapon skins still unlock as before. (Turn tokens on later: ALPHA=false in PLEVEL.)
+
 ## v1.82.526
 - Push the Beat MAIN LEVEL (1-50): every game's XP (the same XP your heroes get) also fills your main level. Shown in the hero picker (level, bar, tokens) and on the end screen (MAIN LEVEL · +XP · LEVEL UP · what unlocked).
   - Curve: 900 XP for level 2, +90 per level after (~125 games to 50). Your past hero XP counts toward it.

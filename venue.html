@@ -63,22 +63,22 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.526"></script>
-<script src="tune.js?v=1.82.526"></script>
-<script src="gfx.js?v=1.82.526"></script>
-<script src="chip.js?v=1.82.526"></script>
-<script src="assets.js?v=1.82.526"></script>
-<script src="art.js?v=1.82.526"></script>
-<script src="hero.js?v=1.82.526"></script>
-<script src="supabase-config.js?v=1.82.526"></script>
-<script src="accounts.js?v=1.82.526"></script>
-<script src="slots-world.js?v=1.82.526"></script>
-<script src="chart2.js?v=1.82.526"></script>
-<script src="qr.js?v=1.82.526"></script>
-<script src="voice.js?v=1.82.526"></script>
-<script src="instruments.js?v=1.82.526"></script>
-<script src="kart.js?v=1.82.526"></script>
-<script src="explain.js?v=1.82.526"></script>
+<script src="px8.js?v=1.82.527"></script>
+<script src="tune.js?v=1.82.527"></script>
+<script src="gfx.js?v=1.82.527"></script>
+<script src="chip.js?v=1.82.527"></script>
+<script src="assets.js?v=1.82.527"></script>
+<script src="art.js?v=1.82.527"></script>
+<script src="hero.js?v=1.82.527"></script>
+<script src="supabase-config.js?v=1.82.527"></script>
+<script src="accounts.js?v=1.82.527"></script>
+<script src="slots-world.js?v=1.82.527"></script>
+<script src="chart2.js?v=1.82.527"></script>
+<script src="qr.js?v=1.82.527"></script>
+<script src="voice.js?v=1.82.527"></script>
+<script src="instruments.js?v=1.82.527"></script>
+<script src="kart.js?v=1.82.527"></script>
+<script src="explain.js?v=1.82.527"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8425,10 +8425,11 @@ function vibeOn(){if(typeof PRACTICE!=="undefined"&&PRACTICE.on){try{return loca
 /* Push the Beat main level: every game's XP (the same XP your heroes get) also fills one main level, 1-50. Levels give hero
    tokens (spend one to unlock a hero for real matches; Training lets you try any hero) and stage effects (the song effects
    you see in your games). Bassist, Fairy, DJ and Shredder are free; heroes you'd already played before this came in stay unlocked. */
-var PLEVEL=(function(){var FREE=["bass","bard","dj","shred"],XK="uk_push_pxp",UK="uk_push_heroes",MAX=50;
+var PLEVEL=(function(){var ALPHA=true,FREE=["bass","bard","dj","shred"],XK="uk_push_pxp",UK="uk_push_heroes",MAX=50;
   var REW=[{l:1,k:"fx",v:"glow",n:"Beat glow"},{l:3,k:"tok"},{l:5,k:"fx",v:"beams",n:"Light beams"},{l:6,k:"tok"},{l:10,k:"tok"},{l:12,k:"fx",v:"drop",n:"Drop flash"},{l:14,k:"tok"},{l:18,k:"tok"},{l:20,k:"fx",v:"conf",n:"Finale confetti"},{l:22,k:"tok"},{l:26,k:"tok"},{l:28,k:"fx",v:"dark",n:"Breakdown spotlight"},{l:30,k:"tok"},{l:35,k:"tok"},{l:40,k:"tok"},{l:45,k:"tok"},{l:50,k:"tok"}];
   var WSKINS=[null,{n:"Gold",c:"#F5C518"},{n:"Neon",c:"#3DF2FF"},{n:"Chrome",c:"#d8dce6"},{n:"Galaxy",c:"#9b5cff"},{n:"Inferno",c:"#ff6a1f"}];   /* placeholder recolours for now */
   REW=REW.concat([{l:8,k:"ws",v:1},{l:16,k:"ws",v:2},{l:24,k:"ws",v:3},{l:33,k:"ws",v:4},{l:42,k:"ws",v:5}]).sort(function(a,b){return a.l-b.l;});REW.forEach(function(r){if(r.k==="ws")r.n="Weapon skin: "+WSKINS[r.v].n;});
+  if(ALPHA)REW=REW.filter(function(r){return r.k!=="tok";});   /* alpha: no hero tokens, every hero is open */
   REW.forEach(function(r){if(r.k==="tok")r.n="Hero token";});
   function need(L){return 900+90*(L-1);}   /* XP from level L to L+1: about 125 games to reach 50 */
   function get(k,d){try{var v=localStorage.getItem(k);return v===null?d:v;}catch(e){return d;}}
@@ -8440,7 +8441,7 @@ var PLEVEL=(function(){var FREE=["bass","bard","dj","shred"],XK="uk_push_pxp",UK
   function owned(){boot();try{var o=JSON.parse(get(UK,"{}"))||{};return{u:o.u||[],g:o.g||[]};}catch(e){return{u:[],g:[]};}}
   function earned(L){return REW.filter(function(r){return r.k==="tok"&&r.l<=L;}).length;}
   function tokens(){return Math.max(0,earned(lv().L)-owned().u.length);}
-  function unlocked(c){if(FREE.indexOf(c)>=0)return true;var o=owned();return o.u.indexOf(c)>=0||o.g.indexOf(c)>=0;}
+  function unlocked(c){if(ALPHA||FREE.indexOf(c)>=0)return true;var o=owned();return o.u.indexOf(c)>=0||o.g.indexOf(c)>=0;}
   function unlock(c){if(unlocked(c)||tokens()<1)return false;var o=owned();o.u.push(c);set(UK,JSON.stringify(o));return true;}
   function has(fx){var L=lv().L;return REW.some(function(r){return r.k==="fx"&&r.v===fx&&r.l<=L;});}
   function add(n){var x0=xp(),L0=lv(x0).L,x1=x0+Math.max(0,Math.round(n)),L1=lv(x1).L;set(XK,String(x1));return{n:Math.round(n),L0:L0,L1:L1,got:REW.filter(function(r){return r.l>L0&&r.l<=L1;})};}
@@ -12632,7 +12633,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.526",SERVER_VERSION="";
+var PAGE_VERSION="1.82.527",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -14155,8 +14156,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.526"></script>
-<script src="keyquest.js?v=1.82.526"></script>
+<script src="lab.js?v=1.82.527"></script>
+<script src="keyquest.js?v=1.82.527"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and
