@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.498
+- Every held weapon now locks to the 8 facings (one drawn hold per direction, snapping as you turn), like the Bassist: Shredder guitar, keytar, drumsticks, ninja blade, mic, wrench, hook gun, baton, lute, candle, flashlight, harp, the Bass drummer's drum. Attacks, shots and skills still fire exactly where you aim. Checked all 15 heroes in all 8 directions close up.
+- Training: the swap pads sit behind you, out against the walls on your side of the dummies (they were in among the dummies by the track).
+- Training: a hooked (or shoved) dummy stays where you pulled it for 3 s, then walks back to its spot (it slid straight back).
+- Check: walk/aim a slow 360 with a few heroes; in training, hook a dummy.
+
 ## v1.82.497
 - Roadie cable trap: the second drop now runs the cable FROM the end you put down, the way you aim the stick, and the stick's push sets how long (up to 5 tiles; mouse: to the cursor). The aim preview shows the cable from the first end. Bots unchanged.
 - Needs the Render redeploy (art.js rule + server passes the new "leg" flag).
