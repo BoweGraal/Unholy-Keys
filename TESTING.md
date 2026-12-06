@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.517
+- Jam session is now simple: type a code + JOIN, or HOST A ROOM. The TV / computer / performer choices are gone from it (hosting = just phones, no performer).
+- Optional PARTY SIZE (Any / 2 / 4 / 6 / 8): the room turns away people past that number ("That party is full") — bots don't count. Server change.
+- PLAYLIST (Any / Music Show / Push the Beat / Soccer Kart / Key Quest — "playlist" is the name for the list of big games): hosting goes straight into that game's setup (Key Quest opens its own room, Push the Beat opens the match room). Any = the START GAME picker as before.
+- Both choices are remembered for next time.
+- Check: host with party size 2 and have a third phone try to join; host with each playlist pick.
+
 ## v1.82.516
 - Main menu: the Jam session (and other icon) buttons leave room for the play icon on both sides, so it no longer sits on the subtitle; subtitle shortened to "play with friends · join or start a room".
 - Check: main menu on phone and PC.
