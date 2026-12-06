@@ -26,7 +26,13 @@ function UKDPR(){return UKLOW?1:Math.min(2,window.devicePixelRatio||1);}
 #fdUI .fd-help{display:none!important}   /* no on-screen dance help: grab the sticks and see */
 body.vz-turn #fdUI .fd-help{display:none}   /* your turn: the camera is on your body, keep it clear */
 body.gaming-ski #skiSpeed{top:128px!important}   /* below the little top-3 board */
-@media (hover:none) and (pointer:coarse){#mmTvp{display:none!important}}   /* TV practice is for a computer / TV with a controller, not the phone menu */
+@media (hover:none) and (pointer:coarse){#mmTvp{display:none!important}}
+/* TV mode menu (a TV / computer with a controller): just the big four — Practice, Jam session, Key Quest, Character */
+body.mm-tv .mm-btns #mmPrac,body.mm-tv .mm-btns #mmStory,body.mm-tv .mm-btns #mmStudio,body.mm-tv .mm-btns #mmInst,body.mm-tv .mm-btns #nearRooms{display:none!important}
+body.mm-tv .mm-btns #mmTvp{display:flex!important}body.mm-tv .mm-btns .mm-join{grid-column:auto!important}body.mm-tv .mm-btns #mmTvp{order:-1}body.mm-tv .mm-btns .mm-btn{min-height:110px;font-size:24px!important}body.mm-tv .mm-btns .mm-btn small{font-size:12px!important}
+body.mm-tv .mm-btns .mm-btn:focus,body.mm-tv .mm-btns .mm-btn.pad-hl{outline:4px solid #7DF3FF;outline-offset:3px}
+#mmTvToggle{grid-column:span 2;justify-self:center;background:none;border:0;color:#9a93c0;font:700 11px 'Silkscreen',ui-monospace,monospace;letter-spacing:1px;cursor:pointer;padding:6px}
+@media (hover:none) and (pointer:coarse){#mmTvToggle{display:none}}   /* TV practice is for a computer / TV with a controller, not the phone menu */
 .mm-btn.mm-host{background:#7a3d1e;border-color:#c96a3a}
 /* typing: a clear, bigger chat bar on top of the keyboard, recent messages above it */
 body.chat-typing #chatPanel{display:flex!important;height:auto!important;max-height:46vh;background:rgba(14,10,30,.97);border-top:2px solid #D354A0;z-index:300;transition:none}
@@ -57,20 +63,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.517"></script>
-<script src="tune.js?v=1.82.517"></script>
-<script src="gfx.js?v=1.82.517"></script>
-<script src="chip.js?v=1.82.517"></script>
-<script src="assets.js?v=1.82.517"></script>
-<script src="art.js?v=1.82.517"></script>
-<script src="hero.js?v=1.82.517"></script>
-<script src="slots-world.js?v=1.82.517"></script>
-<script src="chart2.js?v=1.82.517"></script>
-<script src="qr.js?v=1.82.517"></script>
-<script src="voice.js?v=1.82.517"></script>
-<script src="instruments.js?v=1.82.517"></script>
-<script src="kart.js?v=1.82.517"></script>
-<script src="explain.js?v=1.82.517"></script>
+<script src="px8.js?v=1.82.518"></script>
+<script src="tune.js?v=1.82.518"></script>
+<script src="gfx.js?v=1.82.518"></script>
+<script src="chip.js?v=1.82.518"></script>
+<script src="assets.js?v=1.82.518"></script>
+<script src="art.js?v=1.82.518"></script>
+<script src="hero.js?v=1.82.518"></script>
+<script src="slots-world.js?v=1.82.518"></script>
+<script src="chart2.js?v=1.82.518"></script>
+<script src="qr.js?v=1.82.518"></script>
+<script src="voice.js?v=1.82.518"></script>
+<script src="instruments.js?v=1.82.518"></script>
+<script src="kart.js?v=1.82.518"></script>
+<script src="explain.js?v=1.82.518"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -167,7 +173,7 @@ body.party-tvmode #partyBtn{top:calc(env(safe-area-inset-top) + 6px);right:6px;p
 #hostPick .hp-box>b{font:700 17px 'Silkscreen',ui-monospace,monospace;color:#F5C518}#hostPick .hp-box>small{font:12px/1.4 ui-monospace,monospace;color:#a99fd8;margin-bottom:4px}
 #hostPick button{text-align:left;background:#241c44;border:2px solid #5a4b98;color:#fff;padding:11px 12px;font:700 15px 'Silkscreen',ui-monospace,monospace;cursor:pointer}
 #hostPick button span{display:block;font:11px/1.4 ui-monospace,monospace;color:#c9c0ef;margin-top:4px;text-transform:none}
-#hostPick button:active{transform:translateY(1px)}#hostPick .hp-lh{font:800 11px 'Silkscreen',monospace;color:#7DF3FF;letter-spacing:1px;margin:8px 0 4px;text-align:left}#hostPick .hp-lh em{font:10px ui-monospace,monospace;color:#9a93c0;font-style:normal;letter-spacing:0;margin-left:6px;text-transform:none}#hostPick .hp-row{display:flex;flex-wrap:wrap;gap:6px}#hostPick .hp-row button{flex:1 1 0;min-width:52px;padding:9px 4px!important;font-size:12px!important;text-align:center!important;background:#1a1430!important;border:2px solid #4a3d80!important;box-shadow:none!important}#hostPick .hp-pl button{flex:1 1 40%}#hostPick .hp-row button.on{background:#FF3DA8!important;border-color:#ffb3df!important;color:#fff}#hostPick .hp-host{margin-top:12px;text-align:center!important;font-size:18px!important}#hostPick .hp-perf{background:#1a1430;border-style:dashed}#hostPick .hp-perf i{font-style:normal;color:#E8505B;display:inline!important;margin-left:4px}#hostPick .hp-perf.on i{color:#4CC38A}#hostPick .hp-x{text-align:center;background:none;border-color:#3a2f62;color:#a99fd8;font-size:13px}
+#hostPick button:active{transform:translateY(1px)}#hostPick .hp-lh{font:800 11px 'Silkscreen',monospace;color:#7DF3FF;letter-spacing:1px;margin:8px 0 4px;text-align:left}#hostPick .hp-lh em{font:10px ui-monospace,monospace;color:#9a93c0;font-style:normal;letter-spacing:0;margin-left:6px;text-transform:none}#hostPick .hp-row{display:flex;flex-wrap:wrap;gap:6px}#hostPick .hp-row button{flex:1 1 0;min-width:52px;padding:9px 4px!important;font-size:12px!important;text-align:center!important;background:#1a1430!important;border:2px solid #4a3d80!important;box-shadow:none!important}#hostPick .hp-pl button{flex:1 1 40%}#hostPick .hp-tg button{flex:1 1 40%}#hostPick .hp-row button.on{background:#FF3DA8!important;border-color:#ffb3df!important;color:#fff}#hostPick .hp-host{margin-top:12px;text-align:center!important;font-size:18px!important}#hostPick .hp-perf{background:#1a1430;border-style:dashed}#hostPick .hp-perf i{font-style:normal;color:#E8505B;display:inline!important;margin-left:4px}#hostPick .hp-perf.on i{color:#4CC38A}#hostPick .hp-x{text-align:center;background:none;border-color:#3a2f62;color:#a99fd8;font-size:13px}
 #partyPanel{display:none;position:fixed;right:8px;top:calc(env(safe-area-inset-top) + 60px);z-index:230;width:min(380px,94vw);max-height:80vh;overflow-y:auto;background:#16112a;border:3px solid #b8407a;color:#eee;font:13px system-ui;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.6)}#partyPanel.on{display:block}
 #partyPanel button{font:700 12px system-ui;padding:6px 9px;background:#2a2148;color:#fff;border:1px solid #6a5cc0;cursor:pointer}#partyPanel button[disabled]{opacity:.4}
 .pp-h{display:flex;align-items:center;gap:8px}.pp-invite{display:block;width:100%;margin:8px 0 2px;padding:10px!important;background:linear-gradient(135deg,#d3549f,#7f77dd)!important;color:#fff!important;border:2px solid #ffb3e0!important;font:700 13px 'Silkscreen',ui-monospace,monospace!important}
@@ -1188,10 +1194,11 @@ select option,select optgroup{background:#1a1530;color:#fff}select option:checke
       <button class="mm-btn mm-char" id="mmChar"><i class="pxi" data-pxi="palette"></i> Character<small>change your look</small></button>
       <button class="mm-btn mm-prac" id="mmPrac"><i class="pxi" data-pxi="dance"></i> Practice<small>the practice zone, no show needed</small></button>
       <button class="mm-btn mm-kq" id="mmKQ">&#128477; Key Quest<small>party board game · collect the Unholy Keys</small></button>
-      <button class="mm-btn mm-tvp" id="mmTvp">🎮 TV practice<small>practice on a big screen with a controller</small></button>
+      <button class="mm-btn mm-tvp" id="mmTvp">🎮 <span class="tvp-l">TV practice</span><small>practice on a big screen with a controller</small></button>
       <button class="mm-btn mm-story" id="mmStory">&#128214; New game<small>story preview · make you and your partner</small></button>
       <button class="mm-btn mm-studio" id="mmStudio">&#127899; Studio<small>instruments, live show, recording &amp; creator tools</small></button>
       <button class="mm-btn mm-inst" id="mmInst"><i class="pxi" data-pxi="keys"></i> Instrument<small>play the phone instrument</small></button>
+      <button id="mmTvToggle">&#128250; TV MODE MENU</button>
     </div>
     <button id="mmUpd" type="button" onclick="ukCheckUpdate(this)" style="display:block;margin:10px auto 0;background:none;border:1px solid rgba(255,255,255,.25);color:rgba(255,255,255,.75);font:700 11px 'Silkscreen',ui-monospace,monospace;padding:6px 12px;border-radius:8px;cursor:pointer">&#8635; Check for update</button>
   </div>
@@ -2297,21 +2304,24 @@ var MENU=(function(){
     var d=document.createElement("div");d.id="hostPick";
     /* simple: join with a code, or host. Optional party size and what you'd like to play (the playlist) */
     var PL=[["","Any"],["show","Music Show"],["push","Push the Beat"],["ksoc","Soccer Kart"],["kq","Key Quest"]],SZ=[0,2,4,6,8];
+    var tvc=false,perf=false;   /* off by default: you're just hosting a party */
+    var tg2=function(){return '<div class="hp-row hp-tg"><button data-h="tvc" class="'+(tvc?'on':'')+'">&#128250; TV Connect: '+(tvc?'ON':'OFF')+'</button><button data-h="perf" class="'+(perf?'on':'')+'">&#127908; Performer: '+(perf?'ON':'OFF')+'</button></div>';};
     var psz=0,ppl="";try{psz=+localStorage.getItem("uk_party_size")||0;ppl=localStorage.getItem("uk_play_pref")||"";}catch(e){}if(SZ.indexOf(psz)<0)psz=0;if(!PL.some(function(x){return x[0]===ppl;}))ppl="";
     var opts=function(){return '<div class="hp-lh">PARTY SIZE <em>optional</em></div><div class="hp-row">'+SZ.map(function(n){return '<button data-h="sz" data-v="'+n+'" class="'+(psz===n?'on':'')+'">'+(n||'Any')+'</button>';}).join("")+'</div>'+
       '<div class="hp-lh">PLAYLIST <em>what you\'d like to play</em></div><div class="hp-row hp-pl">'+PL.map(function(x){return '<button data-h="pl" data-v="'+x[0]+'" class="'+(ppl===x[0]?'on':'')+'">'+x[1]+'</button>';}).join("")+'</div>';};
     d.innerHTML='<div class="hp-box"><b>&#127881; Jam session</b>'+
       '<div class="hp-code"><input id="hpCode" type="text" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters" spellcheck="false"><button data-h="join">&#9654; Join</button></div>'+
-      '<div class="hp-or">or</div><div id="hpOpts">'+opts()+'</div>'+
+      '<div class="hp-or">or</div><div id="hpOpts">'+opts()+'</div><div class="hp-lh">EXTRAS <em>optional</em></div><div id="hpTg">'+tg2()+'</div>'+
       '<button data-h="host" class="hp-host">&#127881; Host a room<span>friends join with your code</span></button>'+
       '<button data-h="x" class="hp-x">Cancel</button></div>';
     document.body.appendChild(d);var ci=d.querySelector("#hpCode");try{var rq=(location.search.match(/[?&]room=([A-Za-z]{4})/)||[])[1];if(rq)ci.value=rq.toUpperCase();}catch(e){}
     ci.addEventListener("keydown",function(ev){if(ev.key==="Enter"){ev.preventDefault();d.querySelector('[data-h="join"]').click();}});
     d.addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b&&ev.target!==d)return;if(ev.target===ci)return;var h=b?b.getAttribute("data-h"):"x";
+      if(h==="tvc"||h==="perf"){if(h==="tvc")tvc=!tvc;else perf=!perf;d.querySelector("#hpTg").innerHTML=tg2();return;}
       if(h==="sz"||h==="pl"){if(h==="sz")psz=+b.getAttribute("data-v");else ppl=b.getAttribute("data-v");try{localStorage.setItem("uk_party_size",String(psz));localStorage.setItem("uk_play_pref",ppl);}catch(e){}d.querySelector("#hpOpts").innerHTML=opts();return;}
       if(h==="join"){var c=ci.value.trim().toUpperCase();if(c.length!==4){ci.placeholder="4 LETTERS";ci.focus();return;}d.remove();document.getElementById("inRoom").value=c;view("join");document.getElementById("enterBtn").click();return;}
       d.remove();
-      if(h==="host")PARTYHOST.start({tv:false,perf:false,size:psz,game:ppl,kq:ppl==="kq",push:ppl==="push"});});};
+      if(h==="host")PARTYHOST.start({tv:tvc||document.body.classList.contains("mm-tv"),perf:perf,size:psz,game:ppl,kq:ppl==="kq",push:ppl==="push"});});};
   document.getElementById("mmChar").onclick=function(){view("char");};
   document.getElementById("mmInst").onclick=function(){saveName();location.href="index.html?instrument";};
   document.getElementById("mmStudio").onclick=function(){saveName();location.href="index.html?studio"+(location.search.match(/[?&]ws=[^&]+/)?"&"+location.search.match(/[?&](ws=[^&]+)/)[1]:"");};
@@ -2344,6 +2354,13 @@ var MENU=(function(){
     document.body.appendChild(d);d.addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b&&ev.target!==d)return;var h=b?b.getAttribute("data-h"):"x";d.remove();
       if(h==="host")PARTYHOST.start({tv:false,push:true});else if(h==="join")view("join");});};   /* host (public / private), find a game, join with a code, or practice */
   document.getElementById("mmTvp").onclick=function(){saveName();TVP.enter();};
+  /* TV mode menu: on a TV / computer (never a phone). On with ?tv, when a controller connects, or by the toggle; remembered */
+  (function(){var tg=document.getElementById("mmTvToggle"),touch=window.matchMedia&&matchMedia("(hover:none) and (pointer:coarse)").matches;
+    function set(v){document.body.classList.toggle("mm-tv",!!v);var tl=document.querySelector("#mmTvp .tvp-l");if(tl)tl.textContent=v?"Practice":"TV practice";if(tg)tg.innerHTML=v?"&#9776; FULL MENU":"&#128250; TV MODE MENU";try{localStorage.setItem("uk_tvmenu",v?"1":"0");}catch(e){}}
+    if(touch)return;var saved=null;try{saved=localStorage.getItem("uk_tvmenu");}catch(e){}
+    set(saved==="1"||(saved!=="0"&&/[?&]tv\b/.test(location.search)));
+    if(tg)tg.onclick=function(){set(!document.body.classList.contains("mm-tv"));};
+    window.addEventListener("gamepadconnected",function(){if(saved!=="0")set(true);});})();
   document.getElementById("mmStory").onclick=function(){saveName();location.href="story.html";};
   Array.prototype.forEach.call(js.querySelectorAll("[data-to]"),function(b){b.onclick=function(){view(b.getAttribute("data-to"));};});
   var mkW=document.getElementById("mkWarn");function mkLeave(){mkW.style.display="none";view("menu");}
@@ -12511,7 +12528,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.517",SERVER_VERSION="";
+var PAGE_VERSION="1.82.518",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -12661,7 +12678,8 @@ var PARTYHOST=(function(){
         '<div class="pp-games"><button data-a="pick" data-i="show">&#127908; Minigame Music Show<span>a playlist · the crowd votes a minigame for each song</span></button>'+
         '<button data-a="pick" data-i="push">&#9876; Push the Beat<span>team battle · push the amp · best of 3</span></button>'+
         '<button data-a="pick" data-i="ksoc">&#9917; Soccer Kart<span>kart soccer · one match per song</span></button>'+
-        '<button data-a="pick" data-i="kq">&#128477; Key Quest<span>party board game · collect the Unholy Keys (opens its own room)</span></button></div>';
+        '<button data-a="pick" data-i="kq">&#128477; Key Quest<span>party board game · collect the Unholy Keys (opens its own room)</span></button></div>'+
+        '<div class="pp-lh">OPTIONAL: A TV OR COMPUTER</div><div class="pp-row"><button data-a="tvopen">'+(pres?'&#9632; Stop casting':'&#128250; TV Connect')+'</button><button data-a="tvcopy">Copy TV link</button></div><div class="pp-sub" style="margin-top:2px">Cast or mirror to a TV, or open the TV link on a laptop or smart TV. Not needed: phones work on their own.</div>';
       if(hp!==lastHtml){panel.innerHTML=hp;lastHtml=hp;}return;}
     if(game0==="ksoc"){var hk='<div class="pp-h">'+back+'<b>&#9917; SOCCER KART</b><span class="pp-code">'+esc(s.code)+'</span><button data-a="close">&#10005;</button></div>';
       if(sh.on)hk+='<div class="pp-show"><b>&#9917; MATCHES ON</b> · song '+Math.max(1,sh.i)+' of '+sh.n+(sh.now?'<br><small>Now: '+esc(sh.now)+'</small>':'')+'<div class="pp-row"><button data-a="stop" class="pp-stop">&#9632; End</button></div></div>';
@@ -14033,8 +14051,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.517"></script>
-<script src="keyquest.js?v=1.82.517"></script>
+<script src="lab.js?v=1.82.518"></script>
+<script src="keyquest.js?v=1.82.518"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and

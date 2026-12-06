@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.518
+- TV mode main menu (TV / computer, never on phones): just Practice, Jam session, Key Quest, Character as big 2×2 tiles. Turns on with ?tv, when a controller connects, or the "TV MODE MENU" toggle under the buttons ("FULL MENU" switches back; remembered).
+- Jam session EXTRAS (optional, both OFF by default — you're just hosting a party): TV Connect (sets the room up for a TV and shows how to cast / mirror) and Performer ON (a performer on stage). Hosting from the TV menu turns TV on automatically.
+- In the room, START GAME has an optional TV Connect + Copy TV link (cast, mirror, or open on a laptop / smart TV) — phones work without it.
+- Check: PC main menu with a controller plugged in; Jam session extras; START GAME TV Connect.
+
 ## v1.82.517
 - Jam session is now simple: type a code + JOIN, or HOST A ROOM. The TV / computer / performer choices are gone from it (hosting = just phones, no performer).
 - Optional PARTY SIZE (Any / 2 / 4 / 6 / 8): the room turns away people past that number ("That party is full") — bots don't count. Server change.
