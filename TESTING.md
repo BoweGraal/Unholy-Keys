@@ -1688,6 +1688,18 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.508
+- Shredder guitar: 16 held positions tied to the 16 aim directions — the body still turns 8 ways, and within each facing the guitar has its own position plus the half step. From behind, the neck always clears his head (straight up goes past his left shoulder, the half steps further out either side). Checked all 16 close up.
+
+## v1.82.507
+- Shredder facing away and shooting up: the guitar neck now points up past his left shoulder and the bolts come off its tip (straight up, it hid behind his head and the shots came out of his hair).
+
+## v1.82.506
+- Bouncer: holding someone over his head he's rooted in place (was 80% speed); aim and throw as before.
+- Every hero's ult: x1.25 damage / healing / duration (Brawl's first-punch stun +15% too), and ult charge takes 50% longer (charge from damage/healing 1300 → 1950 per full bar, passive charge /1.5). Ult descriptions updated with the new times (e.g. Brawl 3 s, Guitar solo 6 s, Blackout 6 s).
+- Needs the Render redeploy (art.js rules).
+- Check: Bouncer pick-up (can't walk while holding); ults feel bigger and come less often.
+
 ## v1.82.505
 - Test: aiming with the touch stick or a controller now snaps to 16 directions (each of the 8 facings plus the halfway between), so shots and skills click round instead of sliding. The mouse on PC stays free aim. Verified: a drag at -18° fires at -22.5°, one at 99° fires straight down.
 - Check: aim slowly round with the right stick — it should step, not slide.
