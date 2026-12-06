@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.472
+Host jumping on stage gets the instrument
+- When the host of a phone room jumped on stage, the bottom half showed the full host page (LIVE, SETUP...) instead of the instrument pad. The stage instrument (index.html?guest) found the host's saved room in this browser and "resumed hosting" it, which could also fight the real host engine for the room.
+- index.html: guest mode never resumes or saves hosting.
+- Test: host a phone room, jump on stage. The bottom half shows "Tap to start playing", then the instrument. The room keeps running.
+
 ## v1.82.471
 Bard balance, finisher centre, character menu, bot counts
 - Bard balance (2 x 220 random Hard 5v5 games): it was at 56% in both runs. Whirlwind hit 11 → 9, Shred 32 → 28. Re-run: 53% and 50%. (The Fairy is 43–50%, within noise of before.)
