@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.488
+- Mohawk from the side (Maw the Pit boss, and any hero with a mohawk): the crest now runs front to back along the top of the head as a row of spikes with the shaved scalp showing, instead of a thin stripe. Front and back views unchanged; it still leans back when running.
+- Check: Pit boss walking left/right and on the diagonals.
+
 ## v1.82.487
 - Push scoreboard on phones: DMG / HEAL / PTS no longer overlap. Narrower player column, slim K/A/D columns, smaller headers, and numbers shorten to 1.7k from 1,000 up on phones (PC still shows full numbers up to 10k).
 - Check: finish a Push match on a phone — every column readable, headers not run together.

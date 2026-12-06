@@ -189,7 +189,9 @@ var UKHERO=(function(){
     /* head: narrower, facing right, with a nose */
     R(cx-1,G.headBot,3,2,sh(c.skin,0.85));var hs=B.hw-1,hx0=cx-Math.floor(hs/2),G2={};for(var k in G)G2[k]=G[k];G2.hx0=hx0;G2.hx1=hx0+hs;G2.B={};for(var k2 in B)G2.B[k2]=B[k2];G2.B.hw=hs;
     R(hx0,G.headTop,hs,B.hh,c.skin);g.clearRect(hx0,G.headTop,1,1);g.clearRect(hx0+hs-1,G.headTop,1,1);g.clearRect(hx0,G.headBot-1,1,1);R(hx0+hs,G.eyeY+1,1,2,c.skin);
-    (HAIR[d.hair]||HAIR.bald)(R,G2,c);
+    if(d.hair==="mohawk"){var mt=G.trail||0,mh=sh(c.hair,1.3);   /* side on: the crest runs front to back along the top of the head, tallest in the middle, leaning back when running */
+      for(var mx=1;mx<hs-1;mx++){var u=(mx-1)/Math.max(1,hs-3),up=Math.round(4*Math.sin(Math.PI*(0.2+0.7*u)))+(mx%2?1:-1),ox=hx0+mx-Math.round(mt*(1-u));R(ox,G.headTop-up,1,up+1,c.hair);R(ox,G.headTop-up,1,1,mx%2?mh:c.hair);}}   /* spiky: alternate spikes, the shaved scalp shows below */
+    else (HAIR[d.hair]||HAIR.bald)(R,G2,c);
     var fx=hx0+Math.floor(hs/2);if(d.hair!=="bald"&&d.hair!=="buzz")R(fx,G.eyeY-1,hx0+hs-fx,G.headBot-G.eyeY+1,c.skin);if(["long","braids","dreads","pigtails","afro"].indexOf(d.hair)>=0){R(hx0-1,G.headTop+2,3,B.hh-2,c.hair);R(hx0-1-(G.trail||0),G.headTop+B.hh+(G.bnc||0),3,4-(G.bnc||0),c.hair);}
     var ex=hx0+hs-3;R(ex,G.eyeY,1,2,OUT);R(hx0+hs-2,G.eyeY+3,2,1,sh(c.skin,0.7));
     (d.face||[]).forEach(function(f){if(f==="beard"){R(fx-1,G.eyeY+3,hx0+hs-fx+1,G.headBot-G.eyeY-1,c.hair);R(fx,G.headBot,hx0+hs-fx,2,c.hair);}else if(f==="mask")R(fx-1,G.eyeY+2,hx0+hs-fx+2,G.headBot-G.eyeY-2,c.gear);
