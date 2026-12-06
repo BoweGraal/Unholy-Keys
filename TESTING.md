@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.499
+- LAN links: players on the same WiFi now also send each other their position and pose directly (WebRTC data channels, ~30 a second), as well as through the server. Other players' movement shows up within a few ms instead of a round trip to the cloud, in every mode (walking, Push, Soccer Kart, free dance, minigames). The server is still in charge of the game (hits, scores, the amp); it only introduces players to each other.
+- Falls back by itself: if a direct link can't be made (router blocks it, different networks) that pair just keeps using the server. No STUN, so it only links devices on the same network. ?nolan turns it off. No on-screen tag (per Brian).
+- Tested with 3 local players: full mesh linked, ~29 position updates/s arriving directly, no errors.
+- Needs the Render redeploy (the server relays the link setup). Until then nothing changes.
+- Check: 2+ phones on the same WiFi in a room — other players should move noticeably smoother. (Dev check in the console: ukLan() shows links and messages received.)
+
 ## v1.82.498
 - Every held weapon now locks to the 8 facings (one drawn hold per direction, snapping as you turn), like the Bassist: Shredder guitar, keytar, drumsticks, ninja blade, mic, wrench, hook gun, baton, lute, candle, flashlight, harp, the Bass drummer's drum. Attacks, shots and skills still fire exactly where you aim. Checked all 15 heroes in all 8 directions close up.
 - Training: the swap pads sit behind you, out against the walls on your side of the dummies (they were in among the dummies by the track).

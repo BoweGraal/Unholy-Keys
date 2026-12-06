@@ -57,20 +57,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.498"></script>
-<script src="tune.js?v=1.82.498"></script>
-<script src="gfx.js?v=1.82.498"></script>
-<script src="chip.js?v=1.82.498"></script>
-<script src="assets.js?v=1.82.498"></script>
-<script src="art.js?v=1.82.498"></script>
-<script src="hero.js?v=1.82.498"></script>
-<script src="slots-world.js?v=1.82.498"></script>
-<script src="chart2.js?v=1.82.498"></script>
-<script src="qr.js?v=1.82.498"></script>
-<script src="voice.js?v=1.82.498"></script>
-<script src="instruments.js?v=1.82.498"></script>
-<script src="kart.js?v=1.82.498"></script>
-<script src="explain.js?v=1.82.498"></script>
+<script src="px8.js?v=1.82.499"></script>
+<script src="tune.js?v=1.82.499"></script>
+<script src="gfx.js?v=1.82.499"></script>
+<script src="chip.js?v=1.82.499"></script>
+<script src="assets.js?v=1.82.499"></script>
+<script src="art.js?v=1.82.499"></script>
+<script src="hero.js?v=1.82.499"></script>
+<script src="slots-world.js?v=1.82.499"></script>
+<script src="chart2.js?v=1.82.499"></script>
+<script src="qr.js?v=1.82.499"></script>
+<script src="voice.js?v=1.82.499"></script>
+<script src="instruments.js?v=1.82.499"></script>
+<script src="kart.js?v=1.82.499"></script>
+<script src="explain.js?v=1.82.499"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -2763,9 +2763,44 @@ function wsSend(obj){
   if(ws&&wsReady)ws.send(JSON.stringify(obj));
 }
 
+/* ── LAN: players on the same WiFi also send each other their moves directly (WebRTC data channels), as well as through
+   the server. The server stays in charge of everything; this only gets other players' positions and poses to you sooner
+   (a few ms across the room instead of a round trip to the cloud). If a direct link can't be made (router blocks it,
+   different networks) nothing changes: the server's copy is used as always. The server only introduces players.
+   No STUN servers: only host (same network) links, on purpose. ?nolan turns it off. ── */
+var LAN=(function(){
+  var ok=typeof RTCPeerConnection!=="undefined"&&!/[?&]nolan\b/.test(location.search),me=null,peers={},seq=0,rx=0,inSeq={},fresh={},lastP=0,pendP=null,pT=null;
+  function sig(to,d){wsSend({type:"p2p-sig",to:to,d:d});}
+  function drop(id){var p=peers[id];if(!p)return;delete peers[id];try{p.ch&&p.ch.close();}catch(e){}try{p.pc.close();}catch(e){}}
+  function wire(id,p,ch){p.ch=ch;ch.onopen=function(){p.open=true;};ch.onclose=function(){p.open=false;};
+    ch.onmessage=function(e){try{var m=JSON.parse(e.data);}catch(x){return;}if(!m||typeof m.type!=="string"||!FAST[m.type])return;m.id=id;   /* who it's from is the link, never what the message says */
+      var k=m.type+"|"+id;if(m.q<=(inSeq[k]||0))return;inSeq[k]=m.q;fresh[k]=Date.now();rx++;m._p2p=1;try{handleMsg(m);}catch(x){}};}
+  function make(id,offer){drop(id);var pc;try{pc=new RTCPeerConnection({iceServers:[]});}catch(e){return null;}var p=peers[id]={pc:pc,ch:null,open:false,ice:[],at:Date.now()};
+    pc.onicecandidate=function(e){if(e.candidate)sig(id,{c:e.candidate});};
+    pc.onconnectionstatechange=function(){var s=pc.connectionState;if(s==="failed"||s==="closed")drop(id);};
+    pc.ondatachannel=function(e){wire(id,p,e.channel);};
+    if(offer){wire(id,p,pc.createDataChannel("uk",{ordered:false,maxRetransmits:0}));pc.createOffer().then(function(o){return pc.setLocalDescription(o);}).then(function(){sig(id,{sdp:pc.localDescription});}).catch(function(){drop(id);});}
+    setTimeout(function(){if(peers[id]===p&&!p.open)drop(id);},15000);   /* no link in 15 s: this pair stays on the server */
+    return p;}
+  function onMsg(msg){if(!ok)return;
+    if(msg.type==="p2p-peers"){me=msg.me;(msg.peers||[]).forEach(function(id){if(id!==me&&String(id).indexOf("bot")!==0)make(id,true);});return;}   /* new in the room: call everyone already here */
+    if(msg.type==="p2p-sig"){var id=String(msg.from||""),d=msg.d||{};if(!id||id===me)return;var p=peers[id];
+      if(d.sdp){if(d.sdp.type==="offer"){p=make(id,false);if(!p)return;p.pc.setRemoteDescription(d.sdp).then(function(){return p.pc.createAnswer();}).then(function(a){return p.pc.setLocalDescription(a);}).then(function(){sig(id,{sdp:p.pc.localDescription});p.ice.forEach(function(c){p.pc.addIceCandidate(c).catch(function(){});});p.ice=[];}).catch(function(){drop(id);});}
+        else if(p){p.pc.setRemoteDescription(d.sdp).then(function(){p.ice.forEach(function(c){p.pc.addIceCandidate(c).catch(function(){});});p.ice=[];}).catch(function(){drop(id);});}}
+      else if(d.c&&p){if(p.pc.remoteDescription)p.pc.addIceCandidate(d.c).catch(function(){});else p.ice.push(d.c);}}}
+  function hi(){if(!ok)return;for(var id in peers)drop(id);inSeq={};fresh={};wsSend({type:"p2p-hi"});}
+  function out(m){var n=0,s=null;for(var id in peers){var p=peers[id];if(p.open&&p.ch&&p.ch.readyState==="open"){if(!s){m.q=++seq;s=JSON.stringify(m);}try{p.ch.send(s);n++;}catch(e){}}}return n;}
+  function pos(pm){if(!ok)return;var now=Date.now();if(now-lastP<30){pendP=pm;if(!pT)pT=setTimeout(function(){pT=null;if(pendP){var q=pendP;pendP=null;pos(q);}},32-(now-lastP));return;}lastP=now;pendP=null;var m={};for(var k in pm)m[k]=pm[k];out(m);}   /* up to ~30 a second straight to the others */
+  function isFresh(type,id){return Date.now()-(fresh[type+"|"+id]||0)<400;}   /* a direct copy came in lately: the server's (older) one is skipped */
+  function count(){var n=0;for(var id in peers)if(peers[id].open)n++;return n;}
+  var FAST={pos:1,pose:1};
+  return{onMsg:onMsg,hi:hi,pos:pos,send:function(m){if(ok){var c={};for(var k in m)c[k]=m[k];out(c);}},fresh:isFresh,count:count,get rx(){return rx;},get peers(){return peers;}};
+})();
+window.ukLan=function(){return {on:LAN.count(),peers:Object.keys(LAN.peers),rx:LAN.rx};};
 var posTimer=null,pendingPos=null;
 function sendPos(x,y,ex){
   var now=Date.now();
+  (function(){var lm={type:"pos",x:x,y:y};if(ex){if(ex.vx!==undefined){lm.vx=ex.vx;lm.vy=ex.vy;if(ex.kz!==undefined)lm.kz=ex.kz;}else{lm.z=ex.z;lm.r=ex.r;}}LAN.pos(lm);})();   /* straight to players on the same WiFi, every move */
   if(now-lastPosSend<(ex&&ex.vx!==undefined?50:100)){
     /* too soon: send the latest position once the gap is up, so where you stop is where others see you */
     pendingPos=[x,y,ex];
@@ -2806,6 +2841,8 @@ function netToast(t,c){var d=document.getElementById("netToast");if(!d){d=docume
 function handleMsg(msg){
   NETM.seen(msg.type);if(msg.type==="pong"){NETM.pong(msg);return;}
   if(msg.type==="batch"){(msg.m||[]).forEach(function(x){if(x&&x.type==="pos"&&x.id===myId)return;handleMsg(x);});return;}   /* the server's gathered positions: everyone else's latest */
+  if(msg.type==="p2p-peers"||msg.type==="p2p-sig"){LAN.onMsg(msg);return;}
+  if((msg.type==="pos"||msg.type==="pose")&&!msg._p2p&&msg.id!==undefined&&LAN.fresh(msg.type,msg.id))return;   /* that player is linked to us directly and its copy is newer */
   if(msg.type==="song-req-res"){SONGREQ.result(msg);return;}
   if(msg.type==="ball"){BALL.msg(msg);return;}
   if(msg.type==="drg"){DRAGON.msg(msg);return;}
@@ -2827,7 +2864,7 @@ function handleMsg(msg){
   }
   if(t==="vibe"){VIBE_ON=!!msg.on;return;}
   if(t==="room-state"){if(msg.vibe!==undefined)VIBE_ON=!!msg.vibe;if(msg.av!==undefined)TVSYNC.av(msg.av);if(msg.tvp)TVSYNC.set(msg.tvp);if(msg.band)ART.BAND.set(msg.band.m,msg.band.p);if(msg.stage)setTimeout(function(){STAGEUP.onList(msg.stage);},0);SRV.reported(msg.host,msg.hostName);if(msg.round&&msg.round.tug)setTimeout(function(){MOSH.onTug({s:msg.round.tug});},0);if(msg.version){SERVER_VERSION=String(msg.version).slice(0,20);showVersion();}
-    myId=msg.yourId||msg.myId;NOPERF=!!msg.noPerf;if(RESTARTING){RESTARTING=0;netToast("Back in! (the server updated)","#4CC38A");}
+    myId=msg.yourId||msg.myId;NOPERF=!!msg.noPerf;setTimeout(function(){try{LAN.hi();}catch(e){}},300);if(RESTARTING){RESTARTING=0;netToast("Back in! (the server updated)","#4CC38A");}
     viewers={}; /* fresh list: after a reconnect the old one still held everyone, including a stale copy of you */
     if(Array.isArray(msg.viewers)){
       msg.viewers.forEach(function(v){
@@ -4261,7 +4298,7 @@ var GAME=(function(){
     if(now-lastSend<90&&!force){if(!sendTimer)sendTimer=setTimeout(function(){sendTimer=null;sendPose();},95-(now-lastSend));return;}
     lastSend=now;lastSent=key;
     var pm={type:"pose",a:msg,c:combo};if(fd)pm.fd=fd;if(sk)pm.sk=sk;
-    wsSend(pm);
+    wsSend(pm);LAN.send(pm);
   }
   function setPose(p,hit){pose=p.slice();applyToMe(hit);}
 
@@ -12445,7 +12482,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.498",SERVER_VERSION="";
+var PAGE_VERSION="1.82.499",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13941,8 +13978,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.498"></script>
-<script src="keyquest.js?v=1.82.498"></script>
+<script src="lab.js?v=1.82.499"></script>
+<script src="keyquest.js?v=1.82.499"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and
