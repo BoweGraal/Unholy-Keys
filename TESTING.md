@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.520
+- Party menu: the INVITE button top right is now a party button (👥 + how many people). Tap it: the room code, everyone in your room (not bots), and INVITE FRIENDS (share / copy the link).
+- Check: host a room, join from a second phone, tap the party button on both.
+
 ## v1.82.519
 - Main menu: Key Quest button removed (phone and TV menus) — pick Key Quest from the Jam session playlist. TV menu is now Jam session on top, Character + Practice below.
 
