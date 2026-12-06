@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.514
+- End screen: MATCH MVP (big gold star, the MVP card, the Play of the Game) is now the top scorer on the WINNING team only (a draw: top overall). The losing team's top scorer gets a smaller blue star (team MVP) over their pose, and a blue name. Scoreboard rows show a gold / small blue star beside those two names.
+- Drummer: base attack is drumsticks again — boomerang throws, hit going and coming back, the hand is empty while its stick is out. The swinging mallets are only the level 7 Big mallets weapon (when switched on). Bots throw from range again. Button reads STICKS.
+- Check: finish a match where the other team's player outscores you; Drummer tap attack (sticks fly), then with Big mallets on (swings).
+
 ## v1.82.513
 - Bard: Taunt / Tavern brawl is now called **Whirlwind** (button, kit text, banner).
 - Whirlwind damage 9 → 22 per tick (every 0.3 s for 3 s): about 220 to anyone who stays in it, vs ~90 for a full 3-hit axe combo. Taunt pull, damage cut and cooldown unchanged.
