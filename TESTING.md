@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.486
+- Every hero: the right stick (or mouse) now turns your held weapon even while you walk another way (on touch it used to only follow your walking direction), and the weapon eases after the aim so circling the stick swings it round instead of snapping between 8 directions. Attacks still fire straight where you aim.
+- Shredder fix: with a controller the guitar didn't follow the aim at all (the controller turns your facing to the aim, which the check mistook for "not aiming"). It does now.
+- Checked all 15 heroes in a 12-step aim circle, both facing still (touch) and facing the aim (controller).
+- Check: each hero, circle the right stick slowly and fast while standing and while walking.
+
 ## v1.82.485
 - Shredder: the right stick swings the guitar. The neck follows your aim all the way round and eases after the stick, so circling it swings the guitar with you (the beam comes off the neck the way you aim, including down-left). It never jabs straight down into the floor or straight up over his face: aimed low it drops to the hips, aimed high it slides out to that side. Let go and it settles back to the normal hold for your facing. Other players see it follow their beam.
 - Check: as Shredder, circle the right stick slowly and fast, with and without the beam; aim down-left (the reported case).
