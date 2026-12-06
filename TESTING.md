@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.500
+- LAN links: a player who reloads and links again is read from the start (their message count restarts); ukLan() also shows where everyone is (dev check). Verified: with 3 local players, one walking, the others see the exact same position as the walker's own.
+
 ## v1.82.499
 - LAN links: players on the same WiFi now also send each other their position and pose directly (WebRTC data channels, ~30 a second), as well as through the server. Other players' movement shows up within a few ms instead of a round trip to the cloud, in every mode (walking, Push, Soccer Kart, free dance, minigames). The server is still in charge of the game (hits, scores, the amp); it only introduces players to each other.
 - Falls back by itself: if a direct link can't be made (router blocks it, different networks) that pair just keeps using the server. No STUN, so it only links devices on the same network. ?nolan turns it off. No on-screen tag (per Brian).
