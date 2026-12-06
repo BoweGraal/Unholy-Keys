@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.502
+- Push updates from the server ~14 a second (was ~7): smoother amp, health bars and projectiles for everyone.
+- LAN links: a linked player's shot (bolts, keytar shots, discs…) flies on your screen the moment they fire — worked out on a scratch copy of the game here; the server's real shot replaces it on the next update. Tested with 3 local players: 8 shots shown straight away, no errors.
+- Needs the Render redeploy (server update rate).
+
 ## v1.82.501
 - LAN links, Push: a linked player's attack (swing / shot animation) also goes straight to the others, so you see their swing the moment they make it; the server's copy of the same swing is skipped (no double swing), and hits / damage still come from the server.
 - Tested: 3 local players in a real Push match through the local server — links up, direct messages flowing during the match, no errors.

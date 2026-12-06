@@ -298,7 +298,7 @@ function pushTick(code) { var r = rooms[code], rd = r && r.round, c = rd && rd.p
   var ev = []; if (rd.phase === "play") ev = PUSH.tick(c.st, c.I, now, dt); else if (rd.phase === "tally" || rd.phase === "results") { ev = PUSH.timeUp(c.st); if (!ev.length) { clearInterval(c.timer); c.timer = null; return; } }
   else return;
   if (rd.phase === "play" && rd.match && (c.st.win >= 0 || now - rd.playAt >= rd.match.ms)) { ev = ev.concat(PUSH.timeUp(c.st)); pushSend(code, c, ev); pushScores(code, c); matchGameOver(code); return; }   /* a match game ends the moment the amp gets home (or time's up) */
-  if (ev.length || now - (c.sentAt || 0) > 150) pushSend(code, c, ev); if (now - (c.scAt || 0) > 1000 || ev.length) { c.scAt = now; pushScores(code, c); } }
+  if (ev.length || now - (c.sentAt || 0) > 70) pushSend(code, c, ev);   /* ~14 updates a second (was ~7): smoother amp, health and shots */ if (now - (c.scAt || 0) > 1000 || ev.length) { c.scAt = now; pushScores(code, c); } }
 /* ── PUSH IT match: best of 3, run by the server ──
    The host starts it from the lobby (everyone hanging out in the jam room). Teams are made even once (people split first,
    then bots) and kept for the whole match. Each game: a countdown, then play until the amp reaches a team's end or time's up
@@ -660,7 +660,7 @@ var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.501";
+var VERSION = "1.82.502";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);

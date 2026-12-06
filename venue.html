@@ -57,20 +57,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.501"></script>
-<script src="tune.js?v=1.82.501"></script>
-<script src="gfx.js?v=1.82.501"></script>
-<script src="chip.js?v=1.82.501"></script>
-<script src="assets.js?v=1.82.501"></script>
-<script src="art.js?v=1.82.501"></script>
-<script src="hero.js?v=1.82.501"></script>
-<script src="slots-world.js?v=1.82.501"></script>
-<script src="chart2.js?v=1.82.501"></script>
-<script src="qr.js?v=1.82.501"></script>
-<script src="voice.js?v=1.82.501"></script>
-<script src="instruments.js?v=1.82.501"></script>
-<script src="kart.js?v=1.82.501"></script>
-<script src="explain.js?v=1.82.501"></script>
+<script src="px8.js?v=1.82.502"></script>
+<script src="tune.js?v=1.82.502"></script>
+<script src="gfx.js?v=1.82.502"></script>
+<script src="chip.js?v=1.82.502"></script>
+<script src="assets.js?v=1.82.502"></script>
+<script src="art.js?v=1.82.502"></script>
+<script src="hero.js?v=1.82.502"></script>
+<script src="slots-world.js?v=1.82.502"></script>
+<script src="chart2.js?v=1.82.502"></script>
+<script src="qr.js?v=1.82.502"></script>
+<script src="voice.js?v=1.82.502"></script>
+<script src="instruments.js?v=1.82.502"></script>
+<script src="kart.js?v=1.82.502"></script>
+<script src="explain.js?v=1.82.502"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -9562,7 +9562,10 @@ var PUSHG=(function(){
   window.ukPush=function(){return{on:on,scr:lastV?[Math.round(lastV.X(me.x)),Math.round(lastV.Y(me.y))]:null,me:{x:+me.x.toFixed(2),y:+me.y.toFixed(2)},team:team,cls:st&&st.cls[myId],hp:st&&st.hp,cart:st&&st.cart,score:st&&st.score,kos:st&&st.kos,teams:st&&st.teams,win:st?st.win:-1,dead:dead,sup:st&&st.sup[myId],pick:pickOpen,beat:+beat().toFixed(2),bots:Object.keys(bots).length};};
   window.ukPushTp=function(x,y){me.x=x;me.y=y;};   /* test hook */
   window.ukPushPeer=function(m){if(!on||!st||!m||m.id===myId||!st.cls[m.id]||local())return;var now=performance.now(),c=st.cls[m.id],ae=anim[m.id]=anim[m.id]||{},a=+m.a||0,n=Math.max(0,Math.min(9,m.n|0));ae.p2p=now;   /* a LAN player's attack, straight from them: the swing / shot animation now, the server's hit result follows */
-    if({bass:1,bnc:1,drum:1,road:1,tech:1}[c]){if(c!=="bass"&&c!=="bnc")n=1;var pw=ae.sw;ae.sw={n:n,at:now,a:a,crit:!!m.crit,ch:!!(pw&&n>1&&now-pw.at<1200)};if(n===3&&c==="bass")slamFx(m.id,a);}if(XC[c]||c==="shred"||c==="lute"||c==="bard")ae.pl=now;};
+    if({bass:1,bnc:1,drum:1,road:1,tech:1}[c]){if(c!=="bass"&&c!=="bnc")n=1;var pw=ae.sw;ae.sw={n:n,at:now,a:a,crit:!!m.crit,ch:!!(pw&&n>1&&now-pw.at<1200)};if(n===3&&c==="bass")slamFx(m.id,a);}if(XC[c]||c==="shred"||c==="lute"||c==="bard")ae.pl=now;
+    try{var vw=viewers[m.id];if(vw&&I){var st2=JSON.parse(JSON.stringify(st)),dn=Date.now();st2.rocks=[];st2.pos[m.id]=[vw.x*I.w,vw.y*I.h,dn];if(st2.cd&&st2.cd[m.id])st2.cd[m.id]={};   /* their shot, worked out here on a scratch copy of the game: the projectile flies at once; the server's real one replaces it on the next update */
+      P.act(st2,I,m.id,"atk",dn,{a:a,n:m.n|0,crit:m.crit?1:0});(st2.rocks||[]).forEach(function(r){if(r.by!==m.id)return;r.i=-(++PREDN);r.pred=1;st.rocks.push(r);window.__predShots=PREDN;});}}catch(e){}};
+  var PREDN=0;
   window.ukPushAct=function(a,o){if(a==="b0")sp2Up();else if(a==="atkup")atkUp();else if(a==="atk")swing();else if(a==="g1")wallDown();else if(a==="g0")wallUp();else if(a==="rock")boulder();else if(a==="sup")superMove();};
   window.ukPushSet=function(f){if(st)f(st,P,I);};   /* test hook: poke the state */
   /* ---------- the Animation lab (venue.html?practice&animlab, or anim.html): one fighter, drawn by the real game renderer, doing one
@@ -12485,7 +12488,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.501",SERVER_VERSION="";
+var PAGE_VERSION="1.82.502",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13981,8 +13984,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.501"></script>
-<script src="keyquest.js?v=1.82.501"></script>
+<script src="lab.js?v=1.82.502"></script>
+<script src="keyquest.js?v=1.82.502"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and
