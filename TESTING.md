@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.474
+- INVITE button on the room screen: under START GAME for the host, under ADD SONG for everyone else. Anyone in a room can text friends the link: the phone's share sheet, or it copies "Come play Unholy Keys with me! Room CODE: link" (the button shows LINK COPIED).
+- Tested against a local server: the host's room showed INVITE under START GAME, and the copied text had the room's code and link.
+
 ## v1.82.473
 Invite friends button
 - The host's START GAME picker and the Push the beat / Soccer Kart setup panels have an "Invite friends · text them the link" button.

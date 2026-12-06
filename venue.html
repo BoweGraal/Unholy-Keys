@@ -57,20 +57,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.473"></script>
-<script src="tune.js?v=1.82.473"></script>
-<script src="gfx.js?v=1.82.473"></script>
-<script src="chip.js?v=1.82.473"></script>
-<script src="assets.js?v=1.82.473"></script>
-<script src="art.js?v=1.82.473"></script>
-<script src="hero.js?v=1.82.473"></script>
-<script src="slots-world.js?v=1.82.473"></script>
-<script src="chart2.js?v=1.82.473"></script>
-<script src="qr.js?v=1.82.473"></script>
-<script src="voice.js?v=1.82.473"></script>
-<script src="instruments.js?v=1.82.473"></script>
-<script src="kart.js?v=1.82.473"></script>
-<script src="explain.js?v=1.82.473"></script>
+<script src="px8.js?v=1.82.474"></script>
+<script src="tune.js?v=1.82.474"></script>
+<script src="gfx.js?v=1.82.474"></script>
+<script src="chip.js?v=1.82.474"></script>
+<script src="assets.js?v=1.82.474"></script>
+<script src="art.js?v=1.82.474"></script>
+<script src="hero.js?v=1.82.474"></script>
+<script src="slots-world.js?v=1.82.474"></script>
+<script src="chart2.js?v=1.82.474"></script>
+<script src="qr.js?v=1.82.474"></script>
+<script src="voice.js?v=1.82.474"></script>
+<script src="instruments.js?v=1.82.474"></script>
+<script src="kart.js?v=1.82.474"></script>
+<script src="explain.js?v=1.82.474"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -92,6 +92,7 @@ canvas,img,svg{-webkit-user-drag:none;-webkit-touch-callout:none}
 /* fullscreen, top left on every screen (iPhones get the Home Screen tip instead) */
 #songReqBtn{display:none;position:fixed;right:10px;top:52px;z-index:70;padding:7px 10px;border-radius:10px;font:700 12px 'Silkscreen',ui-monospace,monospace;color:#fff;background:rgba(42,31,77,.92);border:1px solid #9cff4a;cursor:pointer}
 body.sr-ok #songReqBtn{display:block}
+#inviteBtn{display:none;position:fixed;right:10px;top:96px;z-index:70;padding:7px 10px;border-radius:10px;font:700 12px 'Silkscreen',ui-monospace,monospace;color:#fff;background:linear-gradient(135deg,#d3549f,#7f77dd);border:1px solid #ffb3e0;cursor:pointer}body.sr-ok #inviteBtn,body.party-host #inviteBtn{display:block}body.party-host #inviteBtn{top:calc(env(safe-area-inset-top) + 172px)}body.party-tvmode #inviteBtn,body.host-play #inviteBtn,body.pu-on #inviteBtn,body.in-round #inviteBtn{display:none!important}
 #songReq{display:none;position:fixed;inset:0;z-index:200;background:rgba(5,3,12,.7);align-items:center;justify-content:center}#songReq.on{display:flex}
 #songReq .sr-in{width:min(360px,90vw);background:#16112a;border:2px solid #7F77DD;border-radius:12px;padding:14px;color:#eee;font:13px system-ui;display:flex;flex-direction:column;gap:6px}
 #songReq b{font:700 15px 'Silkscreen',ui-monospace,monospace}#songReq small{opacity:.7}#songReq label{margin-top:6px;opacity:.85}
@@ -1159,7 +1160,7 @@ select option,select optgroup{background:#1a1530;color:#fff}select option:checke
 <body>
 
 <!-- JOIN SCREEN -->
-<button id="vFsBtn" title="Fullscreen">&#9974;</button><button id="songReqBtn" title="Add a song to the playlist">&#127925; ADD SONG</button>
+<button id="vFsBtn" title="Fullscreen">&#9974;</button><button id="songReqBtn" title="Add a song to the playlist">&#127925; ADD SONG</button><button id="inviteBtn" title="Invite friends: text them the link to this room">&#128233; INVITE</button>
 <div id="songReq"><div class="sr-in"><b>&#127925; Add a song</b><small id="srSub">The host sees it and adds it to the playlist.</small>
 <label>Paste a YouTube link</label><div class="sr-row"><input id="srYt" type="text" placeholder="https://youtu.be/…" autocomplete="off" spellcheck="false"><button id="srYtGo">Send</button></div>
 <label>or one of the game's songs</label><div class="sr-row"><select id="srTrack"></select><button id="srTrackGo">Add</button></div><label>or a song from your phone</label><button id="srFile">&#128193; Choose a song file</button><div id="srMsg"></div><div id="srUp"></div><button id="srClose">Close</button></div></div>
@@ -2237,6 +2238,12 @@ var MAKER=ART.maker(document.getElementById("maker"),myLook,function(L){mkSync(L
 function mkCommit(){var L=MAKER.get();savedLook=JSON.parse(JSON.stringify(L));myLook=L;myColor=ART.looks.topColor(L);try{setFist();}catch(e){}
   try{localStorage.setItem("uk_look",ART.looks.pack(L));}catch(e){}MAKER.reset(L);mkSync(L);}
 (function(){var cb=document.getElementById("prVibe");if(!cb)return;try{cb.checked=localStorage.getItem("uk_vibe")==="1";}catch(e){}cb.onchange=function(){try{localStorage.setItem("uk_vibe",cb.checked?"1":"0");}catch(e){}};})();   /* practice: song effects switch (off by default) */
+/* invite: anyone in a room can text friends the link (the phone's share sheet, or copy it) */
+(function(){var b=document.getElementById("inviteBtn");if(!b)return;b.onclick=function(){var cd=roomCode||((document.getElementById("roomLbl")||{}).textContent||"").replace(/.*:\s*/,"").trim();if(!/^[A-Z0-9]{4}$/i.test(cd))return;cd=cd.toUpperCase();
+  var wq=location.search.match(/[?&](ws=[^&]+)/),url=location.origin+location.pathname+"?room="+cd+(wq?"&"+wq[1]:""),txt="Come play Unholy Keys with me! Room "+cd+": "+url;
+  if(navigator.share){navigator.share({title:"Unholy Keys",text:"Come play Unholy Keys with me! Room "+cd,url:url}).catch(function(){});return;}
+  var done=function(){b.innerHTML="&#10003; LINK COPIED";setTimeout(function(){b.innerHTML="&#128233; INVITE";},1800);},fb=function(){var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(x){prompt("Copy this invite:",txt);}ta.remove();};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,fb);else fb();};})();
 /* favourite looks: up to 12 saved in this browser. Tap one to switch to it (then Save changes to wear it), x to forget it */
 var MKFAV=(function(){var K="uk_favs",box=document.getElementById("mkFavs");if(!box)return null;var row=box.querySelector(".mf-row");
   function get(){try{var a=JSON.parse(localStorage.getItem(K)||"[]");return Array.isArray(a)?a.filter(function(x){return typeof x==="string";}):[];}catch(e){return [];}}
@@ -12299,7 +12306,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.473",SERVER_VERSION="";
+var PAGE_VERSION="1.82.474",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13795,8 +13802,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.473"></script>
-<script src="keyquest.js?v=1.82.473"></script>
+<script src="lab.js?v=1.82.474"></script>
+<script src="keyquest.js?v=1.82.474"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and
