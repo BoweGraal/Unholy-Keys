@@ -1688,6 +1688,14 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.524
+- Accounts (Supabase), switched OFF until supabase-config.js has the project URL + anon key:
+  - Everyone gets a silent guest account on first play; progress (name, look, heroes, hero XP/unlocks, loadouts, favourites) saves to the cloud.
+  - Main menu "Sign in": Google / Discord / Apple / email link. A guest signing in keeps the same account (progress kept).
+  - On a new device, signing in brings your progress over (hero XP: best of both; the rest from the account) and reloads once.
+  - supabase/schema.sql: the profiles + friends tables with row-level security (run once in Supabase).
+- Check (after setup): play as a guest on the phone, Sign in with Google, then sign in on PC — same heroes and XP.
+
 ## v1.82.523
 - Game menu: a spinning blue key in the top left whenever you're in a room or a game (phone and PC), Esc on a computer, Start on a controller. Inside: ZOOM - / % / + for whatever you're playing (tap the % to reset; saved per game, the room has its own), Resume, Fullscreen, Leave this game, Main menu. The old fullscreen button moved into it.
 - Esc in a game now opens the menu instead of quitting straight away (Leave this game is in the menu).
