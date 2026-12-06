@@ -1241,8 +1241,8 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
   var PUSH={TEAM:["#E8505B","#3B7BE8"],TNAME:["RED","BLUE"],CART_R:2.1,CART_V:1.05,CART_BACK:0.4,BACK_MS:5000,RESPAWN_MS:4000,FRESH_MS:1500,
     CLASSES:{bass:{name:"Bassist",role:"Tank",hp:500,speed:4.4,
       kit:[{k:"atk",n:"Bass hammer",d:"3-hit combo · last hit knocks back · beat = CRIT"},
-           {k:"sp1",n:"Cab charge",d:"Charge forward · shove enemies · wall slam = STUN"},
-           {k:"sp2",n:"Sub drop",d:"Floor wave · knocks down the first enemy"},
+           {k:"sp1",n:"Cab slam",d:"Charge forward · shove enemies · wall slam = STUN"},
+           {k:"sp2",n:"Sub drop",d:"Floor wave · hits the first enemy and SLOWS them 2 s"},
            {k:"sup",n:"The Drop",d:"Leap up, slam down · AOE damage + STUN"}]},
       bard:{name:"Fairy",role:"Support",hp:340,speed:5.0,
       kit:[{k:"atk",n:"Harp strum",d:"Homing notes at the enemy you aim at · beat = CRIT"},
@@ -1258,7 +1258,7 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
     BOLT:{dmg:20,v:13,range:200,r:0.45,cd:300,beat:150,solo:170},SLIDE:{len:4,dmg:20,r:0.8,cd:5000},BEAM:{range:7,w:0.55,d0:30,d1:130,ramp:2000,max:3000,cd:6000,slow:0.5,tickMs:250},SOLO:{ms:5000},
     MAUL:[{dmg:29,r:1.8,arc:1.2},{dmg:29,r:1.8,arc:1.2},{dmg:56,r:2.1,arc:1.4,kb:1.9}],ATK_MS:260,CRIT:1.5,
     SLAM:{dmg:45,r:2.3,arc:1.1,kb:2.2,cd:5000,min:450,max:2000},CHARGE:{len:5,r:0.9,dmg:30,wall:40,stun:1600,kb:2.8,probe:1.8,cd:6000},WALL:{cut:0.25,arc:1.15,slow:0.45},
-    ROCK:{dmg:70,v:9,range:11,r:0.65,kb:1.8,cd:7000},
+    ROCK:{dmg:70,v:9,range:11,r:0.65,kb:0,slow:0.5,slowMs:2000,cd:7000},
     SUP:{dmg:90,r:3.4,stun:1300,per:1300,passive:0.006,leap:650},
     NOTE:{dmg:24,v:7.5,range:8,arc:0.9,life:2400,cd:340},HEAL:{amt:75,self:25,r:8,n:3,cd:6000,v:6.5,note:30},TEMPO:{r:5,ms:4000,mul:1.4,cd:10000},PARTY:{r:6.5,ms:2500}};
   /* the built-in map: Quarry Run (58 x 24). The track winds from the attackers' room on the left round two big blocks to the
@@ -1685,7 +1685,7 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
       {k:"sup",n:"Brawl",d:"3 s of wind-up haymakers, lunging in each time · the first STUNS · steer while you punch"}]},
     lute:{name:"Bard",role:"Support",hp:360,speed:4.6,kit:[
       {k:"atk",n:"Axe-lute",d:"3-hit combo · fire = axe (damage), alt fire = lute (heal) · the 3rd hit depends on the first two"},
-      {k:"sp1",n:"Tavern brawl",d:"Taunt: enemies near you must come at you 2 s, and you spin a whirlwind for 3 s that hits everyone round you · you take less damage"},
+      {k:"sp1",n:"Whirlwind",d:"Spin a whirlwind of axe and lute for 3 s that hits everyone round you (22 every 0.3 s) · enemies near you must come at you 2 s · you take less damage"},
       {k:"sp2",n:"Lullaby",d:"Cone: enemies fall asleep 2 s · damage wakes them"},
       {k:"sup",n:"Last verse",d:"5 s: your team can't drop below 1 HP · then a big heal"}]},
     pyro:{name:"Pyro tech",role:"Utility",hp:300,speed:4.7,kit:[
@@ -1707,7 +1707,7 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
     BRAWL:{ms:2500,every:420,lunge:0.35,r:1.9,arc:0.95,dmg:37,kb:0.35,stun:800,slow:0.55},
     ROPE:{len:4,ms:4000,far:2.5},
     LUTE:{axe:{dmg:25,r:2.0,arc:1.1,kb:0.4},lute:{heal:22,r:3.0,arc:2.0,kb:0.6},cleave:{dmg:28,r:3.2,kb:1.2},chord:{heal:38,r:3.2,self:20},power:{dmg:24,heal:24,r:2.6},ms:300,slack:0.75,fin:2.6},
-    TAVERN:{r:3.5,ms:2000,cut:0.7,cd:16000,spin:{ms:3000,every:300,r:2.2,dmg:9,kb:0.5,slow:0.85}},LULL:{r:3.5,arc:0.6,ms:2000,cd:11000},VERSE:{r:8,ms:4000,heal:120},
+    TAVERN:{r:3.5,ms:2000,cut:0.7,cd:16000,spin:{ms:3000,every:300,r:2.2,dmg:22,kb:0.5,slow:0.85}},LULL:{r:3.5,arc:0.6,ms:2000,cd:11000},VERSE:{r:8,ms:4000,heal:120},
     SPARK:{dmg:7,r:2.2,arc:0.5,cd:180},CANDLE:{range:7,min:0.8,cd:700,hit:10,dps:10,burn:3000,r:1.1,bounce:0.9,v:9},PCAN:{ms:10000,every:1800,r:6,dmg:24,max:2,cd:6000,far:4},
     FJET:{ms:20000,len:5,dmg:36,kb:1.8,r:0.55,rearm:1500,max:2,cd:7000,far:5},FIN:{far:7,r:2.4,ms:3000,n:6,dmg:30,sr:1.5,big:45,stun:900},
     LBOLT:{dmg:26,v:20,range:11,r:0.4,cd:380},SPOT:{r:6,arc:0.35,dmg:15,ms:2500,cd:8000},STROBE:{r:2.5,ms:5000,slow:0.55,dps:6,cd:10000,far:6},
@@ -1721,13 +1721,13 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
     pyro:{n:"Smoke machine",d:"Smoke 6 s: your team inside is hidden",kind:"smoke",cd:12000},
     light:{n:"Follow spot",d:"Mark an enemy 4 s: they take 25% more damage",kind:"mark",r:7,arc:0.3,cd:9000}});
   Object.assign(MVMAP,{bnc:{atk:"jab",sp1:"throw",sp2:"dash",sup:"haymaker",punch:"haymaker"},lute:{atk:"sweepF",sp1:"big",sp2:"cast",sup:"big",lsw1:"sweepF",lsw2:"sweepB",lsw3:"spinSweep"},pyro:{atk:"point",sp1:"point",sp2:"throw",sup:"big"},light:{atk:"point",sp1:"point",sp2:"throw",sup:"big"}});
-  var _ySpd=PUSH.speed;PUSH.speed=function(st,id,now){var v=_ySpd(st,id,now);if(v&&yOn(st,"brawl",id,now))v*=PUSH.BRAWL.slow;if(v&&yOn(st,"whirl",id,now))v*=PUSH.TAVERN.spin.slow;if(v&&st.carry&&yCarrying(st,id,now))v*=PUSH.GRAB.slow;return v;};   /* punching: slow */
+  var _ySpd=PUSH.speed;PUSH.speed=function(st,id,now){var v=_ySpd(st,id,now);if(v&&yOn(st,"brawl",id,now))v*=PUSH.BRAWL.slow;if(v&&yOn(st,"whirl",id,now))v*=PUSH.TAVERN.spin.slow;if(v&&st.carry&&yCarrying(st,id,now))v*=PUSH.GRAB.slow;if(v&&yOn(st,"sslow",id,now))v*=PUSH.ROCK.slow;return v;};   /* hit by the Bassist's sub drop: slowed */   /* punching: slow */
   /* ---------------- the launch four (Dec 2026): Bouncer, Bard (axe-lute), Pyro tech, Lighting tech ----------------
      New timed maps: sleep (asleep: stunned until hit), blind (can barely see), lastv (Last verse: can't drop below 1),
      brawl (punching), brace (Tavern brawl: takes less), mark (Follow spot: takes more); pairs [by, until]: taunt (must go
      for by), link (Bodyguard: by takes half). Props: rope (Velvet rope), pcan (Pyro cannon), fjet (flame jet on a wall).
      Zones: strobe (slow), smoke (hides the team inside). st.fin: Finale shells waiting to land */
-  var YM=["sleep","blind","lastv","brawl","brace","mark","grabw","whirl"],YP=["taunt","link","carry"];
+  var YM=["sleep","blind","lastv","brawl","brace","mark","grabw","whirl","sslow"],YP=["taunt","link","carry"];
   function yTimed(st,k,id,until){(st[k]=st[k]||{})[id]=until;}
   function yOn(st,k,id,now){var m=st[k];if(!m)return false;var v=m[id];return v&&(v.length?v[1]:v)>now;}
   PUSH.yOn=yOn;
@@ -2190,7 +2190,7 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
       if(now-nr.t0>PUSH.NOTE.life||(!ok&&nr.go>PUSH.NOTE.range)||I.solid(nr.x,nr.y+0.3)){ev.push({k:"fizz",i:nr.i,x:+nr.x.toFixed(2),y:+nr.y.toFixed(2),h:nr.k==="heal"?1:0});st.rocks.splice(ni,1);}}
     for(var ri=st.rocks.length-1;ri>=0;ri--){var r=st.rocks[ri];if(r.k&&r.k!=="rock")continue;var sx=r.vx*dt,sy=r.vy*dt,gone=false;r.x+=sx;r.y+=sy;r.go+=Math.hypot(sx,sy);
       if(I.solid(r.x,r.y)||r.go>PUSH.ROCK.range){ev.push({k:"crumble",i:r.i,x:+r.x.toFixed(2),y:+r.y.toFixed(2)});st.rocks.splice(ri,1);continue;}
-      enemies(st,r.by,now,function(e,q){if(gone||st.teams[e]===r.team)return;if(Math.hypot(q[0]-r.x,q[1]-r.y)<PUSH.ROCK.r+0.35){gone=true;var keep=st.pos[r.by];st.pos[r.by]=[r.x-r.vx*0.05,r.y-r.vy*0.05,now];hurt(st,I,r.by,e,PUSH.ROCK.dmg,now,ev,PUSH.ROCK.kb,false);st.pos[r.by]=keep;}});
+      enemies(st,r.by,now,function(e,q){if(gone||st.teams[e]===r.team)return;if(Math.hypot(q[0]-r.x,q[1]-r.y)<PUSH.ROCK.r+0.35){gone=true;var keep=st.pos[r.by];st.pos[r.by]=[r.x-r.vx*0.05,r.y-r.vy*0.05,now];hurt(st,I,r.by,e,PUSH.ROCK.dmg,now,ev,0,false);st.pos[r.by]=keep;yTimed(st,"sslow",e,now+PUSH.ROCK.slowMs);ev.push({k:"sslow",id:e,ms:PUSH.ROCK.slowMs});}});
       if(gone){ev.push({k:"crumble",i:r.i,x:+r.x.toFixed(2),y:+r.y.toFixed(2)});st.rocks.splice(ri,1);}}
     for(var did in st.dead)if(st.dead[did]<=now){delete st.dead[did];st.hp[did]=PUSH.maxHp(st,did);delete st.pos[did];ev.push({k:"spawn",id:did});}
     for(var sid in st.teams)if(PUSH.alive(st,sid,now))st.sup[sid]=Math.min(1,(st.sup[sid]||0)+dt*PUSH.SUP.passive*supMul(st,sid));
@@ -4850,6 +4850,6 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
 
   return{slice:kqSlice,windows:function(c,dur,per,lens){return kqWindows(c,dur,per,lens);}};
   })();
-  return{KQ:KQ,neonKey:neonKey,NEON_KEYS:["#3DF2FF","#FF3DA8","#B6FF3D","#FFE83D","#B98CFF","#FF8A3D"],elbows:elbows,BALLSIM:BALLSIM,neonOf:function(L){return NEON?neonCol(L):null;},SWIM:SWIMX,RUN:RUNX,BAND:BANDX,emoteIcon:emoteIcon,EMOTES:["hearts","bigheart","clap","exclaim","confused","happy","excited","wow","omg","surprised"],UI:UI,PX:PX,MOSH:MOSHX,FIG:FIG,CTF:CTF,PUSH:PUSH,face8:face8,get neon(){return !!NEON;},setForce:function(f){FORCE=f||null;},get forcing(){return !!FORCE;},SKI:SK,PIPE:PP,KEEPY:{TYPES:KTYPES,make:keepyMake,advance:keepyAdvance,hit:keepyHit,draw:function(g,objs,P,sc,now){objs.forEach(function(o){withAdj("prop:"+o.type,g,function(){keepyDraw(g,[o],P,sc,now);});});}},rink:function(g,G0,now,k,ice){return withAdj(ice?"prop:ice":"prop:rink",g,function(){return rink(g,G0,now,k,ice);});},rinkGeom:rinkGeom,walkStep:walkStep,walkPose:walkPose,footShadow:footShadow,keyPad:keyPad,keyPadSpot:keyPadSpot,VERSION:"1.82.510",REACTS:REACTS,REACT_MS:REACT_MS,reactPose:reactPose,reactFx:reactFx,envPose:envPose,envFx:envFx,waterY:waterY,crowdPose:crowdPose,follower:follower,primeFx:primeFx,jumboFrame:jumboFrame,crowdFx:crowdFx,crowdLift:crowdLift,CROWD_MS:CROWD_MS,CROWD_KINDS:CROWD_KINDS,fxBack:fxBack,fxFront:fxFront,FX_DEFAULT:FX_DEFAULT,DANCES:DANCES,dance:dance,danceMove:danceMove,base:danceBase,DTWEAK:DTWEAK,maker:maker,drawChar:drawChar,wormPose:function(ph){return wPose(ph,0,0);},joints:joints,LIMB:LIMB,pixText:pixText,nameTag:nameTag,botIcon:botIcon,scene:scene,sceneP:sceneP,keyboard:function(g,x,y,p,l,c){return withAdj("prop:keyboard",g,function(){var r=PAINT.holes("keyboard",g,x,y,p,function(gg){return keyboard(PAINT.replaced("keyboard")?PAINT.dummy():gg,x,y,p,l,c);});PAINT.at(g,"keyboard",x,y,p);return r;});},micStand:function(g,x,y,p){return withAdj("prop:mic",g,function(){var r=PAINT.holes("mic",g,x,y,p,function(gg){return micStand(PAINT.replaced("mic")?PAINT.dummy():gg,x,y,p);});PAINT.at(g,"mic",x,y,p);return r;});},reloadAdj:adjLoad,paint:PAINT,isolate:function(p){ISO=p||null;},hideChars:function(b){HIDECHAR=!!b;},noAdj:function(b){NOADJ=!!b;},withAdj:withAdj,
+  return{KQ:KQ,neonKey:neonKey,NEON_KEYS:["#3DF2FF","#FF3DA8","#B6FF3D","#FFE83D","#B98CFF","#FF8A3D"],elbows:elbows,BALLSIM:BALLSIM,neonOf:function(L){return NEON?neonCol(L):null;},SWIM:SWIMX,RUN:RUNX,BAND:BANDX,emoteIcon:emoteIcon,EMOTES:["hearts","bigheart","clap","exclaim","confused","happy","excited","wow","omg","surprised"],UI:UI,PX:PX,MOSH:MOSHX,FIG:FIG,CTF:CTF,PUSH:PUSH,face8:face8,get neon(){return !!NEON;},setForce:function(f){FORCE=f||null;},get forcing(){return !!FORCE;},SKI:SK,PIPE:PP,KEEPY:{TYPES:KTYPES,make:keepyMake,advance:keepyAdvance,hit:keepyHit,draw:function(g,objs,P,sc,now){objs.forEach(function(o){withAdj("prop:"+o.type,g,function(){keepyDraw(g,[o],P,sc,now);});});}},rink:function(g,G0,now,k,ice){return withAdj(ice?"prop:ice":"prop:rink",g,function(){return rink(g,G0,now,k,ice);});},rinkGeom:rinkGeom,walkStep:walkStep,walkPose:walkPose,footShadow:footShadow,keyPad:keyPad,keyPadSpot:keyPadSpot,VERSION:"1.82.513",REACTS:REACTS,REACT_MS:REACT_MS,reactPose:reactPose,reactFx:reactFx,envPose:envPose,envFx:envFx,waterY:waterY,crowdPose:crowdPose,follower:follower,primeFx:primeFx,jumboFrame:jumboFrame,crowdFx:crowdFx,crowdLift:crowdLift,CROWD_MS:CROWD_MS,CROWD_KINDS:CROWD_KINDS,fxBack:fxBack,fxFront:fxFront,FX_DEFAULT:FX_DEFAULT,DANCES:DANCES,dance:dance,danceMove:danceMove,base:danceBase,DTWEAK:DTWEAK,maker:maker,drawChar:drawChar,wormPose:function(ph){return wPose(ph,0,0);},joints:joints,LIMB:LIMB,pixText:pixText,nameTag:nameTag,botIcon:botIcon,scene:scene,sceneP:sceneP,keyboard:function(g,x,y,p,l,c){return withAdj("prop:keyboard",g,function(){var r=PAINT.holes("keyboard",g,x,y,p,function(gg){return keyboard(PAINT.replaced("keyboard")?PAINT.dummy():gg,x,y,p,l,c);});PAINT.at(g,"keyboard",x,y,p);return r;});},micStand:function(g,x,y,p){return withAdj("prop:mic",g,function(){var r=PAINT.holes("mic",g,x,y,p,function(gg){return micStand(PAINT.replaced("mic")?PAINT.dummy():gg,x,y,p);});PAINT.at(g,"mic",x,y,p);return r;});},reloadAdj:adjLoad,paint:PAINT,isolate:function(p){ISO=p||null;},hideChars:function(b){HIDECHAR=!!b;},noAdj:function(b){NOADJ=!!b;},withAdj:withAdj,
     looks:{OPTS:OPTS,KEYS:KEYS,count:count,pack:pack,unpack:unpack,random:random,fromColor:fromColor,topColor:topColor,colOf:colOf,SKIN:SKIN,HAIRCOL:HAIRCOL,CLOTH:CLOTH},shade:shade};
 })();

@@ -57,20 +57,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.510"></script>
-<script src="tune.js?v=1.82.510"></script>
-<script src="gfx.js?v=1.82.510"></script>
-<script src="chip.js?v=1.82.510"></script>
-<script src="assets.js?v=1.82.510"></script>
-<script src="art.js?v=1.82.510"></script>
-<script src="hero.js?v=1.82.510"></script>
-<script src="slots-world.js?v=1.82.510"></script>
-<script src="chart2.js?v=1.82.510"></script>
-<script src="qr.js?v=1.82.510"></script>
-<script src="voice.js?v=1.82.510"></script>
-<script src="instruments.js?v=1.82.510"></script>
-<script src="kart.js?v=1.82.510"></script>
-<script src="explain.js?v=1.82.510"></script>
+<script src="px8.js?v=1.82.513"></script>
+<script src="tune.js?v=1.82.513"></script>
+<script src="gfx.js?v=1.82.513"></script>
+<script src="chip.js?v=1.82.513"></script>
+<script src="assets.js?v=1.82.513"></script>
+<script src="art.js?v=1.82.513"></script>
+<script src="hero.js?v=1.82.513"></script>
+<script src="slots-world.js?v=1.82.513"></script>
+<script src="chart2.js?v=1.82.513"></script>
+<script src="qr.js?v=1.82.513"></script>
+<script src="voice.js?v=1.82.513"></script>
+<script src="instruments.js?v=1.82.513"></script>
+<script src="kart.js?v=1.82.513"></script>
+<script src="explain.js?v=1.82.513"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -1274,7 +1274,7 @@ select option,select optgroup{background:#1a1530;color:#fff}select option:checke
   <div id="swimUI"><div id="swBanner">🐠 COIN DIVE</div><div id="swScore">0</div><div id="swHint"></div><button id="swDash" aria-label="Dash">DASH<small>Space</small></button><div id="swStick" aria-label="Flick to dash"><div class="sw-knob"></div><b>FLICK</b></div></div>
   <canvas id="pushCv"></canvas>
   <div id="pushUI"><div id="puTip"></div><div id="pushHud"></div><div id="pushBanner"></div><div id="pushHint"></div><div id="pushHp"><i></i><span></span></div>
-    <div id="pushBtns"><button id="puLute" class="noin" aria-label="Lute stick: push the way to swing the lute (heals)"><b>LUTE</b><em></em><span>heal</span></button><button id="puAtk" data-key="LMB" aria-label="Attack stick: push the way to attack, tap to attack ahead"><b>BASS</b><em></em><span>aim</span></button><button id="puS1" data-key="Q" aria-label="Cab charge"><i></i><b>CAB</b><span>hold</span></button><button id="puS2" data-key="E" aria-label="Sub drop"><i></i><em></em><b>SUB</b><span>tap</span></button><button id="puSup" data-key="R" aria-label="The Drop (super)"><i></i><b>DROP</b><span>0%</span></button><button id="puJump" data-key="SPC" aria-label="Jump"><b>JUMP</b><span>&#11014;</span></button></div>
+    <div id="pushBtns"><button id="puLute" class="noin" aria-label="Lute stick: push the way to swing the lute (heals)"><b>LUTE</b><em></em><span>heal</span></button><button id="puAtk" data-key="LMB" aria-label="Attack stick: push the way to attack, tap to attack ahead"><b>BASS</b><em></em><span>aim</span></button><button id="puS1" data-key="Q" aria-label="Cab charge"><i></i><b>CAB SLAM</b><span>hold</span></button><button id="puS2" data-key="E" aria-label="Sub drop"><i></i><em></em><b>SUB</b><span>tap</span></button><button id="puSup" data-key="R" aria-label="The Drop (super)"><i></i><b>DROP</b><span>0%</span></button><button id="puJump" data-key="SPC" aria-label="Jump"><b>JUMP</b><span>&#11014;</span></button></div>
     <div id="pushPick"></div><div id="pushBoard"></div></div>
   <canvas id="ctfCv"></canvas>
   <div id="ctfUI"><div id="ctfBanner"></div><div id="ctfScore"></div><div id="ctfTeam"></div><div id="ctfHint"></div><button id="ctfSprint" aria-label="Sprint"><i></i><b>SPRINT</b><span>hold</span></button><button id="ctfItem" aria-label="Use item"><i></i><b>&middot;</b><span>item</span></button><button id="ctfDrift" aria-label="Jump and launch"><i></i><b>LAUNCH</b><span>hold &middot; aim &middot; let go</span></button></div>
@@ -8633,8 +8633,11 @@ var CTFG=(function(){
         if(st.mega[p.id]){g.strokeStyle="#ff6fae";g.lineWidth=2;g.globalAlpha=0.4+0.3*Math.sin(now/70);ART.PX.ring(g,X,Y-6*sc,V.s*0.65);g.globalAlpha=1;}
         var cf2=C.carrying(st,p.id);if(cf2>=0)C.flag(g,X+V.s*0.18,Y-V.s*0.12,cf2,V.s*0.72,now);g.globalAlpha=1;return;}
       var lk0=p.v.look||lookOf(null,p.v.color,p.v.name),lkT=t===undefined?lk0:Object.assign({},lk0,{topHex:C.TEAM[t]});   /* everyone wears their team's colour */
+      var cf=C.carrying(st,p.id),fA=[Math.PI/2,0,-Math.PI/2,Math.PI,Math.PI/4,-Math.PI/4,-3*Math.PI/4,3*Math.PI/4][p.f|0]||0,fbx=-Math.cos(fA)*5*sc,fby=Y-15*sc+bump,fback=Math.sin(fA)<-0.1;   /* the flag rides on their back: the pole behind their shoulders, the cloth trailing behind them, turning with them all 8 ways */
+      function bflag(){if(cf<0)return;if(fbx<-0.5){g.save();g.translate(X+fbx,0);g.scale(-1,1);C.flag(g,0,fby,cf,V.s,now);g.restore();}else C.flag(g,X+fbx,fby,cf,V.s,now);}
+      if(!fback)bflag();   /* facing us or side on: their back (and the flag) is behind them */
       AVDIR=p.f;drawAvatar(X,Y-11*sc+bump,t===undefined?p.v.color:C.TEAM[t],p.id===myId?"":p.v.name,sc,false,false,mv,0,p.v.seed||0,p.id===myId,[0.25,-0.25,0.05,-0.05],9999,lkT,null);
-      var cf=C.carrying(st,p.id);if(cf>=0)C.flag(g,X+4*sc,Y-27*sc,cf,V.s,now);g.globalAlpha=1;});}
+      if(fback)bflag();g.globalAlpha=1;});}
     finally{ctx=saved;AVDIR=sDir;}
     if(sb&&sb.z>=0.6)C.drawDisco(g,V,sb.x,sb.y,sb.z,now,st.soc.drib===myId);
     if(soc)C.drawSocNet(g,I,V);   /* the nets go over everything in the goal */
@@ -8657,6 +8660,7 @@ var CTFG=(function(){
       hn.textContent=soc?(matchMedia("(pointer:fine)").matches?"Point to drive · Space / left click: jump, again: front flip · Q / right click: boost (jump then boost to fly) · Shift: slide, let go to hop + launch · E / Ctrl (R1): ease off and turn sharper · a ball on your hood rides along if you drive straight":"Drive with the stick · JUMP, again in the air: front flip · hold BOOST (jump then boost to fly) · hold SLIDE, aim, let go: hop + launch"):now<hold?"Tagged! Back in a moment…":cf2>=0?"You've got the flag! Get it back to your base":kart?(matchMedia("(pointer:fine)").matches?"Point to drive · hold left click: drift & aim, let go: LAUNCH · right click: IMPACT":"Grab their flag · LAUNCH: hold, aim, let go · IMPACT knocks your flag home"):st.flags[team].at?"They've got your flag! Tag the carrier to send it home":"Grab the "+C.TNAME[1-team].toLowerCase()+" flag · "+(matchMedia("(pointer:fine)").matches?"point to run · hold click to sprint":"block them with your body · hold SPRINT (Space)");}
   }
   window.ukCtf=function(){return{spr:{e:+spr.e.toFixed(2),on:spr.on},refill:st&&st.refill,on:on,me:{x:+me.x.toFixed(2),y:+me.y.toFixed(2)},team:team,caps:st&&st.caps,flags:st&&st.flags,score:st&&st.score,teams:st&&st.teams,beat:+beat().toFixed(2),pos:st&&st.pos,bots:Object.keys(bots).reduce(function(o,k){o[k]=[bots[k].x,bots[k].y];return o;},{})};};
+  window.ukCtfSet=function(fn){if(!/[?&]practice/.test(location.search)||!st)return;fn(st,C);};   /* test hook (test runs only) */
   window.ukCtfTp=function(x,y){if(!/[?&]practice/.test(location.search))return;me.x=x;me.y=y;};   /* test hook: move yourself (test runs only) */
   window.ukKsocTest=function(nb){window.__testKsoc=1;window.__testMode="ctf";ukWalkTest(nb===undefined?5:nb);window.__testKsoc=0;};
   window.ukSocZ=function(){return +sZ.toFixed(2)+(sBoosting?" boosting":"");};
@@ -8907,7 +8911,7 @@ var PUSHG=(function(){
     var UP=window.UKPAD;if(UP&&UP.on){var rm=Math.hypot(UP.rx,UP.ry);if(rm>0.25)armM=Math.min(1,(rm-0.25)/0.7);}
     if(armM!==null)return Math.min(d,Math.max(0.8,far*armM));return d;}
   /* queued skills: tap the skill button, then the right stick does it the way you aim (grab = start, let go = fire) */
-  var ARM={slide:{n:"SLIDE",h:"aim · let go",c:"#F5C518",len:4,cd:"sp1"},cab:{n:"CAB",h:"aim · let go: charge",c:"#8a7dff",len:5,cd:"sp1"},rock:{n:"SUB",h:"aim · let go",c:"#3DF2FF",len:8,cd:"sp2"},beam:{n:"BEAM",h:"hold · aim",c:"#ff6fae",len:0,cd:"sp2"}};
+  var ARM={slide:{n:"SLIDE",h:"aim · let go",c:"#F5C518",len:4,cd:"sp1"},cab:{n:"CAB SLAM",h:"aim · let go: charge",c:"#8a7dff",len:5,cd:"sp1"},rock:{n:"SUB",h:"aim · let go",c:"#3DF2FF",len:8,cd:"sp2"},beam:{n:"BEAM",h:"hold · aim",c:"#ff6fae",len:0,cd:"sp2"}};
   /* the new seven: how each one's buttons work. atk: auto (hold to keep firing) / combo / charge (hold, let go to fire); s1/s2: i = instant, q = queues on the stick */
   var XC={pit:{atk:"auto",cd:820,s1:"q",s2:"q",q1:["HOOK",7.5,"#c9a46a"],q2:["GONG",2.6,"#c9a46a"]},tech:{atk:"auto",cd:520,s1:"hold",s2:"q",q2:["CHARGE",5,"#F5C518"]},drum:{atk:"auto",cd:520,s1:"q",s2:"q",q1:["FILL",3.5,"#F5C518"],q2:["ROLL",1.9,"#ff6fae"]},blade:{atk:"combo",cd:220,s1:"q",s2:"i",q1:["SPIN",4,"#ff6fae"]},dj:{atk:"auto",cd:380,s1:"q",s2:"q",q1:["DECK",6,"#ff6fae"],q2:["SHIELD",6,"#3DF2FF"]},
     key:{atk:"charge",cd:1000,s1:"q",s2:"q",q1:["ARP",9,"#B98CFF"],q2:["WALL",5,"#B98CFF"]},sing:{atk:"auto",cd:520,s1:"i",s2:"i"},road:{atk:"auto",cd:480,s1:"q",s2:"q",q1:["SPEAKER",5,"#F5C518"],q2:["TRAP",4.5,"#F5C518"]},cond:{atk:"auto",cd:300,s1:"q",s2:"q",q1:["TUBA",6,"#F5C518"],q2:["CUE",8,"#F5C518"]},
@@ -8938,7 +8942,7 @@ var PUSHG=(function(){
     if(k==="beam")beamUp();else if(k==="slide")slide(a);else if(k==="rock")act("rock",{a:a});else if(k==="cab")charge(a);else if(ARM[k]&&ARM[k].act){var df=dropFar(k),ce0=k==="xsp2"&&st.cls[myId]==="road"?cabEnd():null,ao=ce0?{a:a,n:Math.round(cableLen(ce0)*10),leg:1}:df?{a:a,n:Math.max(5,Math.round(dropDist(df)*10))}:{a:a},tk=tgtKey(k);if(tk){var tt=P.aimTarget(st,myId,[me.x,me.y],a,tk,Date.now());if(tt)ao.to=tt;}act(ARM[k].act,ao);}armM=null;}   /* lock-on skills send who was highlighted */
   /* the Bassist's CAB charge: run the dash here at once (the referee does the hits) */
   function charge(a0){if(dead||!going()||P.cdLeft(st,myId,"sp1",Date.now())>0)return;var a=a0!==undefined?a0:aimAng(),q={x:me.x,y:me.y};C.move(I,q,Math.cos(a)*P.CHARGE.len,Math.sin(a)*P.CHARGE.len);if(gated())P.keepHome(I,st,myId,q,me.x,me.y);face=a;slideA={x0:me.x,y0:me.y,x1:q.x,y1:q.y,t0:performance.now(),a:a,ms:260};(anim[myId]=anim[myId]||{}).chg=performance.now();act("cab",{a:a});}
-  var LABELS={bass:[["BASS","Bass hammer"],["CAB","Cab charge: tap, then aim with the right stick and let go. Slam someone into a wall to stun them"],["SUB","Sub drop: tap, then aim with the right stick and let go"],["DROP","The Drop"]],bard:[["HARP","Harp strum"],["HEAL","Heal mode"],["TEMPO","Tempo: speed up your team"],["DANCE","Dance party"]],shred:[["BOLT","Note bolts: tap or hold"],["SLIDE","Power slide: the way you aim"],["BEAM","Feedback: tap, then hold the right stick to beam and aim"],["SOLO","Guitar solo"]],
+  var LABELS={bass:[["BASS","Bass hammer"],["CAB SLAM","Cab slam: tap, then aim with the right stick and let go. Slam someone into a wall to stun them"],["SUB","Sub drop: tap, then aim with the right stick and let go. The first enemy it hits is slowed 2 s"],["DROP","The Drop"]],bard:[["HARP","Harp strum"],["HEAL","Heal mode"],["TEMPO","Tempo: speed up your team"],["DANCE","Dance party"]],shred:[["BOLT","Note bolts: tap or hold"],["SLIDE","Power slide: the way you aim"],["BEAM","Feedback: tap, then hold the right stick to beam and aim"],["SOLO","Guitar solo"]],
     drum:[["MALLETS","Mallets: mid-range swings, hands take turns"],["FILL","Fill: roll and crash"],["ROLL","Drum roll: tap, then aim with the right stick and let go. Eight quick hits that way; keep aiming to sweep it"],["SOLO","Drum solo"]],
     blade:[["BLADES","Twin blades"],["SPIN","Pirouette: spin the way you aim"],["VANISH","Vanish"],["WALTZ","Last waltz: tap, aim at an enemy, let go"]],
     dj:[["RECORDS","Records that bounce off walls"],["DECK","Turntable: tap, aim, let go"],["SHIELD","Sound shield: a small shield for your team in the circle"],["DROP","Bass drop"]],
@@ -8949,7 +8953,7 @@ var PUSHG=(function(){
     tech:[["BASH","Drum bash: swing the bass drum"],["DRUM","Drum shield: hold to block shots for your team"],["CHARGE","Drum charge: tap, aim, let go"],["THUNDER","Thunder roll: a dome your team can't be hurt in"]],
     cond:[["BATON","Baton: heal a teammate or zap an enemy"],["TUBA","Tuba player: tap, aim, let go"],["CUE","Cue: a teammate does double"],["ORCH","Orchestra: tap, aim, let go: a ring nobody passes"]],
     bnc:[["PUNCH","Punch: jab, jab, then a haymaker that knocks back"],["GRAB","Pick up: tap, walk into an enemy, then aim and let go to throw. Into a wall = stun"],["GUARD","Bodyguard: tap, aim at a teammate (green), let go: you take half their damage"],["BRAWL","Brawl: punches, the first one stuns · keep aiming to steer"]],
-    lute:[["AXE","Axe swing (alt fire: lute swing heals) · the 3rd hit depends on the first two"],["TAUNT","Tavern brawl: enemies near you have to come at you, and you whirlwind for 3 s"],["LULLABY","Lullaby: tap, aim, let go: puts them to sleep"],["VERSE","Last verse: your team can't drop below 1, then a big heal"]],
+    lute:[["AXE","Axe swing (alt fire: lute swing heals) · the 3rd hit depends on the first two"],["WHIRLWIND","Whirlwind: spin for 3 s hitting everyone round you, and enemies near you have to come at you"],["LULLABY","Lullaby: tap, aim, let go: puts them to sleep"],["VERSE","Last verse: your team can't drop below 1, then a big heal"]],
     pyro:[["CANDLE","Roman candle: lob it where you aim · it bounces, then burns 3 s"],["CANNON","Pyro cannon: tap, aim, let go"],["JET","Flame jet: aim at a wall, let go"],["FINALE","Finale: tap, aim, let go: fireworks rain there"]],
     light:[["BOLT","Light bolt"],["SPOT","Spotlight: tap, aim, let go: blinds"],["STROBE","Strobe: tap, aim, let go: slows enemies inside"],["BLACKOUT","Blackout: every enemy goes blind"]]};
   function relabel(){var pb=$("pushBtns");if(pb)pb.classList.remove("stk2");var L=LABELS[st&&LABELS[st.cls[myId]]?st.cls[myId]:"bass"];if(altSk()){var AS0=P.ALTS[st.cls[myId]];L=[L[0],L[1],[AS0.n.split(" ")[0].replace(/!$/,"").toUpperCase().slice(0,7),AS0.n+": "+AS0.d],L[3]];}   /* the alternate skill takes spell 2's button */
@@ -9175,6 +9179,7 @@ var PUSHG=(function(){
     else if(e.k==="tuba"){if(e.id===myId)banner("TUBA!","#F5C518");}
     else if(e.k==="backup"){if(e.id===myId)banner("BACKUP DANCERS!","#FF3DA8");fx.push({k:"ring",x:e.x,y:e.y,r:1.4,t:now,col:"#FF3DA8"});}
     else if(e.k==="bkick"){(P._bk=P._bk||{})[e.i]=now;fx.push({k:"ring",x:e.x+Math.cos(e.a)*0.6,y:e.y+Math.sin(e.a)*0.6,r:0.45,t:now,col:"#ffffff"});}
+    else if(e.k==="sslow"){if(e.id===myId)banner("SLOWED","#3DF2FF");var sq=st.pos[e.id];if(sq)fx.push({k:"ring",x:sq[0],y:sq[1],r:0.9,t:now,col:"#3DF2FF"});}
     else if(e.k==="owave"){fx.push({k:"owave",x:e.x,y:e.y,r:e.r,out:e.out||2.4,t:now});}
     else if(e.k==="orch"){fx.push({k:"ring",x:e.x,y:e.y,r:e.r,t:now,col:"#F5C518"});if(e.id===myId)banner("ORCHESTRA!","#F5C518");else{var inO=Math.hypot(me.x-e.x,me.y-e.y)<e.r;if(inO)banner("BOXED IN!","#E8505B");}}
     else if(e.k==="fermata"){fx.push({k:"ring",x:e.x,y:e.y,r:e.r,t:now,col:"#B98CFF"});fx.push({k:"ring",x:e.x,y:e.y,r:e.r*0.6,t:now+100,col:"#B98CFF"});if(e.ids.indexOf(myId)>=0)banner("FROZEN","#B98CFF");else if(e.id===myId)banner("FERMATA!","#B98CFF");}
@@ -9206,7 +9211,7 @@ var PUSHG=(function(){
     else if(e.k==="punch"){var pa2=anim[e.id]=anim[e.id]||{};pa2.pl=now;pa2.pn=e.n;pa2.mv={k:"punch",t0:now};   /* each Brawl punch: the wind-up, lunge and pull back */
      fx.push({k:"cone",x:e.x,y:e.y,a:e.a+(e.n%2?0.25:-0.25),r:P.BRAWL.r,arc:0.45,t:now,col:e.n%2?"#fff":"#F5C518",thin:1});if(Math.hypot(e.x-me.x,e.y-me.y)<3)shakeAt=now;}
     else if(e.k==="whirl"){var wa0=now/70;fx.push({k:"arcT",x:e.x,y:e.y,a0:wa0,a1:wa0+Math.PI*1.8,r:P.TAVERN.spin.r,t:now,ms:300,col:e.n%2?"#4CC38A":"#E8505B"});if(e.n===1&&e.id===myId)banner("WHIRLWIND!","#E8505B");}
-    else if(e.k==="taunt"){fx.push({k:"hring",x:e.x,y:e.y,r:e.r,t:now,col:"#E8505B"});fx.push({k:"num",x:e.x,y:e.y-1.6,txt:"COME ON THEN!",col:"#E8505B",t:now,big:1});if(e.ids.indexOf(myId)>=0)banner("TAUNTED! GO FOR "+nameOf(e.id).toUpperCase(),"#E8505B");else if(e.id===myId)banner(e.ids.length?"TAVERN BRAWL! "+e.ids.length+" TAUNTED":"TAVERN BRAWL!","#E8505B");}
+    else if(e.k==="taunt"){fx.push({k:"hring",x:e.x,y:e.y,r:e.r,t:now,col:"#E8505B"});fx.push({k:"num",x:e.x,y:e.y-1.6,txt:"COME ON THEN!",col:"#E8505B",t:now,big:1});if(e.ids.indexOf(myId)>=0)banner("TAUNTED! GO FOR "+nameOf(e.id).toUpperCase(),"#E8505B");else if(e.id===myId)banner(e.ids.length?"WHIRLWIND! "+e.ids.length+" TAUNTED":"WHIRLWIND!","#E8505B");}
     else if(e.k==="lull"){fx.push({k:"cone",x:e.x,y:e.y,a:e.a,r:e.r,arc:e.arc,t:now,col:"#B98CFF"});if(e.ids.indexOf(myId)>=0)banner("ASLEEP... (A HIT WAKES YOU)","#B98CFF");else if(e.id===myId)banner(e.ids.length?"LULLABY! "+e.ids.length+" ASLEEP":"LULLABY","#B98CFF");}
     else if(e.k==="wake"){var wq=st.pos[e.id];if(wq)fx.push({k:"num",x:wq[0],y:wq[1]-1.4,txt:"AWAKE!",col:"#B98CFF",t:now});if(e.id===myId)banner("WOKEN UP","#B98CFF");}
     else if(e.k==="verse"){fx.push({k:"party",x:e.x,y:e.y,r:3,t:now});if(e.ids.indexOf(myId)>=0)banner("LAST VERSE! YOU CAN'T GO DOWN","#F5C518");}
@@ -9411,21 +9416,21 @@ var PUSHG=(function(){
         gAim=shr&&!dz?(isMe?(aimLive()?aimAng():null):(st.beam&&st.beam[id]?st.beam[id].a:null)):null;
       if(shr&&!dz){   /* the right stick swings the guitar: the neck follows your aim round, never jabbing down into the floor, and it eases after the stick so circling it swings like the real thing */
         if((f===2||f===6)&&gAim===null)nA=-Math.PI+0.75;else if(f===5&&gAim===null)nA=-0.75;   /* resting, facing away: the neck up past his left shoulder */
-        var gT=nA;if(gAim!==null){var g16=snap16(Math.atan2(Math.sin(gAim),Math.cos(gAim)));if(f===2){var gu=Math.round((g16+Math.PI/2)/(Math.PI/8));g16=gu===0?-Math.PI/2-0.3:gu>0?-Math.PI/2+0.75:-Math.PI/2-0.75;}gAim=g16;}   /* the guitar: 16 holds, the facing's own and the half step either side (the body still turns 8 ways) */   /* facing away and aiming up: the neck goes up past his left shoulder (straight up it hid behind his head and the shots came out of his hair) */   /* locked to the 8 facings too */
+        var gT=nA;if(gAim!==null){var g16=snap16(Math.atan2(Math.sin(gAim),Math.cos(gAim)));if(f===2){var gu=Math.round((g16+Math.PI/2)/(Math.PI/8));g16=gu===0?-Math.PI/2:gu>0?-Math.PI/2+0.75:-Math.PI/2-0.75;}gAim=g16;}   /* the guitar: 16 holds, the facing's own and the half step either side (the body still turns 8 ways) */   /* facing away and aiming up: the neck goes up past his left shoulder (straight up it hid behind his head and the shots came out of his hair) */   /* locked to the 8 facings too */
         if(gAim!==null){var gc=Math.cos(gAim),gsn=Math.sin(gAim),gD=Math.PI/2;gT=Math.atan2(gsn,gc);}
         if(o.gA===undefined)o.gA=gT;var gdt=Math.min(0.1,Math.max(0,(now-(o.gAt||now))/1000));o.gAt=now;var gdd=Math.atan2(Math.sin(gT-o.gA),Math.cos(gT-o.gA));o.gA=gT;   /* snaps between the 8 holds (no sweep) */   /* only the stick swings it round; turning while walking just changes hands, it never sweeps through his body */
         nA=o.gA;gleft=Math.cos(nA)<0;}
       var    /* slung low with the neck angled down; in the solo the neck goes up high */strum=o.pl&&now-o.pl<120?Math.sin((now-o.pl)/120*Math.PI)*0.5:0;   /* the guitar across the body: neck up toward the fretting hand, held like a shredder */
       if(shr&&!dz)arms=DUNGEON.armsAim(f,nA+(gleft?-0.25:0.25),nA+Math.PI+(gleft?0.5:-0.5)+strum);
       var bnc=shr&&moving?Math.abs(Math.sin(Math.max(0,beat())*Math.PI))*sc*2.5:0;   /* a little bounce to the beat as they walk */
-      var gback=shr&&(f===2||((f===5||f===6)&&(gAim===null||Math.sin(nA)<-0.7))),gx0=X+Math.cos(nA)*V.s*0.04-(gleft?-1:1)*V.s*0.06+(shr&&!gsolo?(gleft?-1:1)*Math.max(0,-Math.sin(nA))*V.s*(gback?0.42:0.3):0),gy0=Y-V.s*(gsolo?0.74:0.7)-bnc+(shr?Math.max(0,Math.sin(nA))*V.s*0.24:0)-(gback?V.s*0.2:0),solo=st.solo&&(st.solo[id]||0)>dn;
+      var gback=shr&&(f===2||((f===5||f===6)&&(gAim===null||Math.sin(nA)<-0.7))),gx0=X+Math.cos(nA)*V.s*0.04-(gleft?-1:1)*V.s*0.06+(shr&&!gsolo?(gleft?-1:1)*Math.max(0,-Math.sin(nA))*V.s*(gback?0.42:0.3):0),gy0=Y-V.s*(gsolo?0.74:0.7)-bnc+(shr?Math.max(0,Math.sin(nA))*V.s*0.24:0)-(gback?V.s*0.2:0),solo=st.solo&&(st.solo[id]||0)>dn;if(gback&&f===2&&Math.abs(nA+Math.PI/2)<0.01){gx0=X;gy0=Y-V.s*1.45-bnc;}   /* straight up from behind, the mirror of straight down: held up in front of him, the neck rising straight up over his head */
       if(solo){g.strokeStyle=Math.floor(now/90)%2?"#3DF2FF":"#ff6fae";g.globalAlpha=0.7;ART.PX.ringO(g,X,Y-V.s*0.6,V.s*0.62,V.s*0.85,0,Math.max(2,sc));g.globalAlpha=alive?1:0.35;}   /* soloing: a flickering aura */
       if(gback&&!dz)P.drawGuitar(g,gx0,gy0,V.s,nA,tc,o.pl&&now-o.pl<90);
       var lk0=p.v.look||lookOf(null,p.v.color,p.v.name),lk=t===undefined?lk0:Object.assign({},lk0,{topHex:tc});
       var stun=(st.stun[id]||0)>dn,slam=o.slam&&now-o.slam<250?Math.sin((now-o.slam)/250*Math.PI):0;
-      var chg=o.chg&&now-o.chg<320,cabBack=!bard&&!shr&&!xcl&&!st.guard[id]&&!chg,cbk=[2,5,6].indexOf(f)>=0;   /* the Bassist's cab rides on his back until he raises it */
+      var chg=o.chg&&now-o.chg<320,cabBack=!bard&&!shr&&!xcl&&!st.guard[id]&&!chg&&!(isMe&&armed==="cab"),cbk=[2,5,6].indexOf(f)>=0;   /* the Bassist's cab rides on his back until he raises it */
       if(cabBack&&!cbk)P.drawCabBack(g,X-Math.cos(ang)*V.s*0.12,Y-V.s*0.78,V.s,false);
-      AVDIR=f;AVSWORD=sw;AVSHIELD=bard||shr||xcl||cabBack?false:"up";if(chg){f=ART.face8(Math.cos(o.a||ang),Math.sin(o.a||ang),f);AVDIR=f;}AVCAB=!bard&&!shr&&!xcl;
+      var cabHeld=isMe&&armed==="cab"&&!bard&&!shr&&!xcl;AVDIR=f;AVSWORD=cabHeld?null:sw;AVSHIELD=bard||shr||xcl||cabBack?false:"up";if(chg){f=ART.face8(Math.cos(o.a||ang),Math.sin(o.a||ang),f);AVDIR=f;}AVCAB=!bard&&!shr&&!xcl;
       var sliding=shr&&(isMe?slideA:o.slide&&now-o.slide<220);if(hid)g.globalAlpha=0.35;
       var xgx=X+Math.cos(xa)*V.s*0.32+(mvo?(mvo.wx||0)*sc*(Math.cos(ang)<0?-1:1):0),xgy=Y-V.s*0.62+Math.sin(xa)*V.s*0.18+(mvo?(mvo.wy||0)*sc:0),xback=xcl&&Math.sin(xa)<-0.35;
       var gsw=xcl==="pit"&&o.gong&&now-o.gong<560?(now-o.gong)/560:-1;if(xcl==="pit"&&gsw<0&&alive)P.drawMallet(g,X,Y,V.s,ang,-1,tc);   /* the gong mallet rides on her back */
@@ -9434,7 +9439,7 @@ var PUSHG=(function(){
       if(mvo){arms=(arms||[0.15,-0.15,0,0]).slice();arms[0]+=mvo.armL||0;arms[1]+=mvo.armR||0;arms[2]=(arms[2]||0)+(mvo.legL||0);arms[3]=(arms[3]||0)+(mvo.legR||0);}
       var slk=!bard&&!shr&&!xcl&&o.sw&&o.sw.n===3?(now-o.sw.at)/SWDUR[3]:-1,slamB=slk<0||slk>1.5?0:slk<0.6?-Math.sin(slk/0.6*Math.PI/2)*2.5*sc:slk<0.85?-2.5*sc*(1-(slk-0.6)/0.25):slk<1.5?Math.sin((slk-0.85)/0.65*Math.PI)*3*sc:0;   /* the slam: rise up with it, then drop into a crouch as it lands */
       var mvX=mvo?(mvo.dx||0)*sc*(Math.cos(ang)<0?-1:1):0,mvY=slamB+(mvo?(mvo.bob||0)*sc:0)+(!mv&&alive&&!dz&&!(o.mv&&now-o.mv.t0<(P.MOVE_DUR[o.mv.k]||400))?Math.round((Math.sin(now/430+(p.v.seed||0))*0.5+0.5)*1.2)*sc:0);   /* idle: a slight bob when standing still */
-      AVHEAD=mvo&&mvo.head?mvo.head:0;var swk=o.sw?(now-o.sw.at)/(SWDUR[o.sw.n]||260):9,armW=swk<0.22?(o.sw&&o.sw.ch?1:swk/0.22):swk<1.15?1:swk<1.6?1-(swk-1.15)/0.45:0;AVARMS=!bard&&!shr&&!xcl&&!dz&&arms&&sw&&!sw.rest&&armW>0?arms.concat([armW]):null;
+      AVHEAD=mvo&&mvo.head?mvo.head:0;var swk=o.sw?(now-o.sw.at)/(SWDUR[o.sw.n]||260):9,armW=swk<0.22?(o.sw&&o.sw.ch?1:swk/0.22):swk<1.15?1:swk<1.6?1-(swk-1.15)/0.45:0;AVARMS=!bard&&!shr&&!xcl&&!dz&&arms&&sw&&!sw.rest&&armW>0?arms.concat([armW]):null;if(cabHeld&&!dz)AVARMS=DUNGEON.armsAim(f,ang-0.25,ang+0.25).concat([1]);   /* both arms out holding the cab */
       var techUp=xcl==="tech"&&st.dsh&&st.dsh[id]&&st.dsh[id].up,techCarry=xcl==="tech"&&!dz&&!techUp&&alive,techBack=techCarry&&Math.sin(F8A[f]!==undefined?F8A[f]:ang)<-0.35,techK=techCarry&&o.sw?(now-o.sw.at)/300:9,techA=techK<1&&o.sw.a!==undefined?o.sw.a:ang;   /* the Bass drummer always has his bass drum: carried in front at the waist, swung out when he bashes, planted when he shields */
       if(techBack)P.drawDrumShield(g,X,Y,V.s,F8A[f]!==undefined?F8A[f]:ang,tc,1,now,null,V,o.crash||0,1,techK);   /* from behind: the drum is on his far side, drawn under him */
       var gearHeld=xcl&&xcl!=="tech"&&!dz&&!(xcl==="pit"&&o.gong&&now-o.gong<560);if(techCarry){AVARMS=(arms||[0.15,-0.15,0,0]).slice(0,4).concat([1]);var tsd=[1,4].indexOf(f)>=0?1:[3,7].indexOf(f)>=0?-1:0;if(f===5||f===6){AVARMS[0]=0;AVARMS[1]=0;}else if(tsd>0){AVARMS[0]=0.3;AVARMS[1]=-0.9;}else if(tsd<0){AVARMS[0]=0.9;AVARMS[1]=-0.3;}else{AVARMS[0]=0.35;AVARMS[1]=-0.35;}}   /* side on: the near arm reaches to the drum; facing us or away: both hands down by the drum's ends (no crossed arms) */
@@ -12494,7 +12499,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.510",SERVER_VERSION="";
+var PAGE_VERSION="1.82.513",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -14015,8 +14020,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.510"></script>
-<script src="keyquest.js?v=1.82.510"></script>
+<script src="lab.js?v=1.82.513"></script>
+<script src="keyquest.js?v=1.82.513"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and
