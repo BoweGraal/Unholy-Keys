@@ -1688,6 +1688,27 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.476
+Singer backup dancers, training area, alt weapons at level 7, melee swing trails
+- Singer: Mic swing is replaced by BACKUP DANCERS (tap, no aim).
+  - Two dancers in your team colour step out beside her for 6 s.
+  - Each rushes the nearest enemy it can see (6 tiles) and kicks every 0.8 s for 6. Hits are credited to the Singer.
+  - They have 40 HP: enemy swings and shots knock them out, like turrets. Cooldown 16 s.
+- Singer Song: the wave rolls out faster (8 → 8.5 tiles/s), so moving targets get caught more reliably. Damage and heal are both 22.
+- Singer balance (2 x 220 random Hard games each):
+  - Old Singer: 55%.
+  - First rework (26/26, self-heal, wider arc): 71–72%. Without dancers it was still 71%, so the Song changes did it, mostly the self-heal.
+  - Shipped values: 61% in both runs.
+  - The dancers also pull bot attention (bots go for enemy props), which helps her in the sim.
+- Training (practice > Team > Training):
+  - The Push map with at least 4 dummies on the other team. They stand at spots round the middle, drift back after a knock, never attack, and return 1.5 s after a KO.
+  - Three extra swap stations (gold SWAP pads) round the map open the fighter picker.
+  - The amp stays put, there's no winner, and the song ending doesn't end the round.
+- Rewards track: the alt weapon moved to level 7 and the Spell 2 upgrade to level 3 (loadClean, the track list and the lock in the rewards page).
+- Alt weapon art: when the alt weapon is equipped, the held weapon draws 1.5x bigger with a gold glint, in game (for everyone) and on the rewards page picture, which now changes as you switch weapons.
+- Melee swings (Bassist, Drummer, Roadie, Bass drummer, Bouncer, Blade dancer): the filled cone is replaced by a swing trail like the Bard's that sweeps the area the hit covers.
+- Shared art.js changed: Render redeploy.
+
 ## v1.82.475
 - Removed the copyrighted song from songs/. It had been blanked to a 2-byte file but not deleted, so the practice list still showed it, picked it at random and failed with "decoding failed".
 - The practice song list now skips any file under 20 KB, so a blanked-out song never shows up.
