@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.477
+- Heroes page: a hero's detail page has a TRY IN TRAINING button. It opens the training area as that hero.
+  - In practice it starts straight away.
+  - From the menu or a room it reloads into practice (venue.html?practice&train=1), and asks first if you're in a room.
+  - It waits up to 3 s for a practice song to load, then trains without music if there's none.
+- Tested: venue.html?practice&train=1 opened the training area (the push game on, the dummies placed).
+
 ## v1.82.476
 Singer backup dancers, training area, alt weapons at level 7, melee swing trails
 - Singer: Mic swing is replaced by BACKUP DANCERS (tap, no aim).
