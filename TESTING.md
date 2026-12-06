@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.509
+- Conductor's Orchestra: while it stands, it blows a wave every 0.8 s — red notes rush in on enemies boxed inside (15 damage each wave), green notes ride out to teammates just outside the ring (15 heal). Tested: an enemy inside dropped 340 → 265.
+- Conductor's Cue: only goes off on a teammate it will actually reach — no target, no cast and no cooldown spent (it used to land on you).
+- Every hero's weapon now has 16 held positions while you aim (the body still turns 8 ways; just walking, it holds the facing's own position). Checked keytar and drumsticks round all 16.
+- Shredder facing away: shooting straight up the neck goes up beside his head (not behind it), and on the back diagonals with the neck up the guitar is in front of him (hidden) with just the neck past his shoulder — it no longer looks strapped across his back.
+- Needs the Render redeploy (Orchestra waves, Cue rule).
+
 ## v1.82.508
 - Shredder guitar: 16 held positions tied to the 16 aim directions — the body still turns 8 ways, and within each facing the guitar has its own position plus the half step. From behind, the neck always clears his head (straight up goes past his left shoulder, the half steps further out either side). Checked all 16 close up.
 
