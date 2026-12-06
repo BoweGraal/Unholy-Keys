@@ -57,20 +57,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.510"></script>
-<script src="tune.js?v=1.82.510"></script>
-<script src="gfx.js?v=1.82.510"></script>
-<script src="chip.js?v=1.82.510"></script>
-<script src="assets.js?v=1.82.510"></script>
-<script src="art.js?v=1.82.510"></script>
-<script src="hero.js?v=1.82.510"></script>
-<script src="slots-world.js?v=1.82.510"></script>
-<script src="chart2.js?v=1.82.510"></script>
-<script src="qr.js?v=1.82.510"></script>
-<script src="voice.js?v=1.82.510"></script>
-<script src="instruments.js?v=1.82.510"></script>
-<script src="kart.js?v=1.82.510"></script>
-<script src="explain.js?v=1.82.510"></script>
+<script src="px8.js?v=1.82.511"></script>
+<script src="tune.js?v=1.82.511"></script>
+<script src="gfx.js?v=1.82.511"></script>
+<script src="chip.js?v=1.82.511"></script>
+<script src="assets.js?v=1.82.511"></script>
+<script src="art.js?v=1.82.511"></script>
+<script src="hero.js?v=1.82.511"></script>
+<script src="slots-world.js?v=1.82.511"></script>
+<script src="chart2.js?v=1.82.511"></script>
+<script src="qr.js?v=1.82.511"></script>
+<script src="voice.js?v=1.82.511"></script>
+<script src="instruments.js?v=1.82.511"></script>
+<script src="kart.js?v=1.82.511"></script>
+<script src="explain.js?v=1.82.511"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -1274,7 +1274,7 @@ select option,select optgroup{background:#1a1530;color:#fff}select option:checke
   <div id="swimUI"><div id="swBanner">🐠 COIN DIVE</div><div id="swScore">0</div><div id="swHint"></div><button id="swDash" aria-label="Dash">DASH<small>Space</small></button><div id="swStick" aria-label="Flick to dash"><div class="sw-knob"></div><b>FLICK</b></div></div>
   <canvas id="pushCv"></canvas>
   <div id="pushUI"><div id="puTip"></div><div id="pushHud"></div><div id="pushBanner"></div><div id="pushHint"></div><div id="pushHp"><i></i><span></span></div>
-    <div id="pushBtns"><button id="puLute" class="noin" aria-label="Lute stick: push the way to swing the lute (heals)"><b>LUTE</b><em></em><span>heal</span></button><button id="puAtk" data-key="LMB" aria-label="Attack stick: push the way to attack, tap to attack ahead"><b>BASS</b><em></em><span>aim</span></button><button id="puS1" data-key="Q" aria-label="Cab charge"><i></i><b>CAB</b><span>hold</span></button><button id="puS2" data-key="E" aria-label="Sub drop"><i></i><em></em><b>SUB</b><span>tap</span></button><button id="puSup" data-key="R" aria-label="The Drop (super)"><i></i><b>DROP</b><span>0%</span></button><button id="puJump" data-key="SPC" aria-label="Jump"><b>JUMP</b><span>&#11014;</span></button></div>
+    <div id="pushBtns"><button id="puLute" class="noin" aria-label="Lute stick: push the way to swing the lute (heals)"><b>LUTE</b><em></em><span>heal</span></button><button id="puAtk" data-key="LMB" aria-label="Attack stick: push the way to attack, tap to attack ahead"><b>BASS</b><em></em><span>aim</span></button><button id="puS1" data-key="Q" aria-label="Cab charge"><i></i><b>CAB SLAM</b><span>hold</span></button><button id="puS2" data-key="E" aria-label="Sub drop"><i></i><em></em><b>SUB</b><span>tap</span></button><button id="puSup" data-key="R" aria-label="The Drop (super)"><i></i><b>DROP</b><span>0%</span></button><button id="puJump" data-key="SPC" aria-label="Jump"><b>JUMP</b><span>&#11014;</span></button></div>
     <div id="pushPick"></div><div id="pushBoard"></div></div>
   <canvas id="ctfCv"></canvas>
   <div id="ctfUI"><div id="ctfBanner"></div><div id="ctfScore"></div><div id="ctfTeam"></div><div id="ctfHint"></div><button id="ctfSprint" aria-label="Sprint"><i></i><b>SPRINT</b><span>hold</span></button><button id="ctfItem" aria-label="Use item"><i></i><b>&middot;</b><span>item</span></button><button id="ctfDrift" aria-label="Jump and launch"><i></i><b>LAUNCH</b><span>hold &middot; aim &middot; let go</span></button></div>
@@ -8907,7 +8907,7 @@ var PUSHG=(function(){
     var UP=window.UKPAD;if(UP&&UP.on){var rm=Math.hypot(UP.rx,UP.ry);if(rm>0.25)armM=Math.min(1,(rm-0.25)/0.7);}
     if(armM!==null)return Math.min(d,Math.max(0.8,far*armM));return d;}
   /* queued skills: tap the skill button, then the right stick does it the way you aim (grab = start, let go = fire) */
-  var ARM={slide:{n:"SLIDE",h:"aim · let go",c:"#F5C518",len:4,cd:"sp1"},cab:{n:"CAB",h:"aim · let go: charge",c:"#8a7dff",len:5,cd:"sp1"},rock:{n:"SUB",h:"aim · let go",c:"#3DF2FF",len:8,cd:"sp2"},beam:{n:"BEAM",h:"hold · aim",c:"#ff6fae",len:0,cd:"sp2"}};
+  var ARM={slide:{n:"SLIDE",h:"aim · let go",c:"#F5C518",len:4,cd:"sp1"},cab:{n:"CAB SLAM",h:"aim · let go: charge",c:"#8a7dff",len:5,cd:"sp1"},rock:{n:"SUB",h:"aim · let go",c:"#3DF2FF",len:8,cd:"sp2"},beam:{n:"BEAM",h:"hold · aim",c:"#ff6fae",len:0,cd:"sp2"}};
   /* the new seven: how each one's buttons work. atk: auto (hold to keep firing) / combo / charge (hold, let go to fire); s1/s2: i = instant, q = queues on the stick */
   var XC={pit:{atk:"auto",cd:820,s1:"q",s2:"q",q1:["HOOK",7.5,"#c9a46a"],q2:["GONG",2.6,"#c9a46a"]},tech:{atk:"auto",cd:520,s1:"hold",s2:"q",q2:["CHARGE",5,"#F5C518"]},drum:{atk:"auto",cd:520,s1:"q",s2:"q",q1:["FILL",3.5,"#F5C518"],q2:["ROLL",1.9,"#ff6fae"]},blade:{atk:"combo",cd:220,s1:"q",s2:"i",q1:["SPIN",4,"#ff6fae"]},dj:{atk:"auto",cd:380,s1:"q",s2:"q",q1:["DECK",6,"#ff6fae"],q2:["SHIELD",6,"#3DF2FF"]},
     key:{atk:"charge",cd:1000,s1:"q",s2:"q",q1:["ARP",9,"#B98CFF"],q2:["WALL",5,"#B98CFF"]},sing:{atk:"auto",cd:520,s1:"i",s2:"i"},road:{atk:"auto",cd:480,s1:"q",s2:"q",q1:["SPEAKER",5,"#F5C518"],q2:["TRAP",4.5,"#F5C518"]},cond:{atk:"auto",cd:300,s1:"q",s2:"q",q1:["TUBA",6,"#F5C518"],q2:["CUE",8,"#F5C518"]},
@@ -8938,7 +8938,7 @@ var PUSHG=(function(){
     if(k==="beam")beamUp();else if(k==="slide")slide(a);else if(k==="rock")act("rock",{a:a});else if(k==="cab")charge(a);else if(ARM[k]&&ARM[k].act){var df=dropFar(k),ce0=k==="xsp2"&&st.cls[myId]==="road"?cabEnd():null,ao=ce0?{a:a,n:Math.round(cableLen(ce0)*10),leg:1}:df?{a:a,n:Math.max(5,Math.round(dropDist(df)*10))}:{a:a},tk=tgtKey(k);if(tk){var tt=P.aimTarget(st,myId,[me.x,me.y],a,tk,Date.now());if(tt)ao.to=tt;}act(ARM[k].act,ao);}armM=null;}   /* lock-on skills send who was highlighted */
   /* the Bassist's CAB charge: run the dash here at once (the referee does the hits) */
   function charge(a0){if(dead||!going()||P.cdLeft(st,myId,"sp1",Date.now())>0)return;var a=a0!==undefined?a0:aimAng(),q={x:me.x,y:me.y};C.move(I,q,Math.cos(a)*P.CHARGE.len,Math.sin(a)*P.CHARGE.len);if(gated())P.keepHome(I,st,myId,q,me.x,me.y);face=a;slideA={x0:me.x,y0:me.y,x1:q.x,y1:q.y,t0:performance.now(),a:a,ms:260};(anim[myId]=anim[myId]||{}).chg=performance.now();act("cab",{a:a});}
-  var LABELS={bass:[["BASS","Bass hammer"],["CAB","Cab charge: tap, then aim with the right stick and let go. Slam someone into a wall to stun them"],["SUB","Sub drop: tap, then aim with the right stick and let go"],["DROP","The Drop"]],bard:[["HARP","Harp strum"],["HEAL","Heal mode"],["TEMPO","Tempo: speed up your team"],["DANCE","Dance party"]],shred:[["BOLT","Note bolts: tap or hold"],["SLIDE","Power slide: the way you aim"],["BEAM","Feedback: tap, then hold the right stick to beam and aim"],["SOLO","Guitar solo"]],
+  var LABELS={bass:[["BASS","Bass hammer"],["CAB SLAM","Cab slam: tap, then aim with the right stick and let go. Slam someone into a wall to stun them"],["SUB","Sub drop: tap, then aim with the right stick and let go. The first enemy it hits is slowed 2 s"],["DROP","The Drop"]],bard:[["HARP","Harp strum"],["HEAL","Heal mode"],["TEMPO","Tempo: speed up your team"],["DANCE","Dance party"]],shred:[["BOLT","Note bolts: tap or hold"],["SLIDE","Power slide: the way you aim"],["BEAM","Feedback: tap, then hold the right stick to beam and aim"],["SOLO","Guitar solo"]],
     drum:[["MALLETS","Mallets: mid-range swings, hands take turns"],["FILL","Fill: roll and crash"],["ROLL","Drum roll: tap, then aim with the right stick and let go. Eight quick hits that way; keep aiming to sweep it"],["SOLO","Drum solo"]],
     blade:[["BLADES","Twin blades"],["SPIN","Pirouette: spin the way you aim"],["VANISH","Vanish"],["WALTZ","Last waltz: tap, aim at an enemy, let go"]],
     dj:[["RECORDS","Records that bounce off walls"],["DECK","Turntable: tap, aim, let go"],["SHIELD","Sound shield: a small shield for your team in the circle"],["DROP","Bass drop"]],
@@ -9175,6 +9175,7 @@ var PUSHG=(function(){
     else if(e.k==="tuba"){if(e.id===myId)banner("TUBA!","#F5C518");}
     else if(e.k==="backup"){if(e.id===myId)banner("BACKUP DANCERS!","#FF3DA8");fx.push({k:"ring",x:e.x,y:e.y,r:1.4,t:now,col:"#FF3DA8"});}
     else if(e.k==="bkick"){(P._bk=P._bk||{})[e.i]=now;fx.push({k:"ring",x:e.x+Math.cos(e.a)*0.6,y:e.y+Math.sin(e.a)*0.6,r:0.45,t:now,col:"#ffffff"});}
+    else if(e.k==="sslow"){if(e.id===myId)banner("SLOWED","#3DF2FF");var sq=st.pos[e.id];if(sq)fx.push({k:"ring",x:sq[0],y:sq[1],r:0.9,t:now,col:"#3DF2FF"});}
     else if(e.k==="owave"){fx.push({k:"owave",x:e.x,y:e.y,r:e.r,out:e.out||2.4,t:now});}
     else if(e.k==="orch"){fx.push({k:"ring",x:e.x,y:e.y,r:e.r,t:now,col:"#F5C518"});if(e.id===myId)banner("ORCHESTRA!","#F5C518");else{var inO=Math.hypot(me.x-e.x,me.y-e.y)<e.r;if(inO)banner("BOXED IN!","#E8505B");}}
     else if(e.k==="fermata"){fx.push({k:"ring",x:e.x,y:e.y,r:e.r,t:now,col:"#B98CFF"});fx.push({k:"ring",x:e.x,y:e.y,r:e.r*0.6,t:now+100,col:"#B98CFF"});if(e.ids.indexOf(myId)>=0)banner("FROZEN","#B98CFF");else if(e.id===myId)banner("FERMATA!","#B98CFF");}
@@ -12494,7 +12495,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.510",SERVER_VERSION="";
+var PAGE_VERSION="1.82.511",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -14015,8 +14016,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.510"></script>
-<script src="keyquest.js?v=1.82.510"></script>
+<script src="lab.js?v=1.82.511"></script>
+<script src="keyquest.js?v=1.82.511"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and
