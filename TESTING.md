@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.516
+- Main menu: the Jam session (and other icon) buttons leave room for the play icon on both sides, so it no longer sits on the subtitle; subtitle shortened to "play with friends · join or start a room".
+- Check: main menu on phone and PC.
+
 ## v1.82.515
 - Bassist facing away: the bass on his back now steps round evenly through left → up-left → up → up-right → right (up-left and up used to look the same).
 - Bass drummer: with DRUM UP and the drum held away from us (aiming up-ish), it's drawn behind his body.
