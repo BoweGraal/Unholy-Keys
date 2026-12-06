@@ -1688,6 +1688,17 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.526
+- Push the Beat MAIN LEVEL (1-50): every game's XP (the same XP your heroes get) also fills your main level. Shown in the hero picker (level, bar, tokens) and on the end screen (MAIN LEVEL · +XP · LEVEL UP · what unlocked).
+  - Curve: 900 XP for level 2, +90 per level after (~125 games to 50). Your past hero XP counts toward it.
+- HERO TOKENS at levels 3, 6, 10, 14, 18, 22, 26, 30, 35, 40, 45, 50 (12 = every locked hero). Free: Bassist, Fairy, DJ, Shredder. Heroes you'd already played (any XP) stay unlocked.
+  - Locked heroes are greyed with 🔒 in the picker; tap one with a token to unlock it (asks first). Training: every hero open.
+  - A locked hero saved as your last pick starts you on a free one instead.
+- STAGE EFFECTS unlock on the main level (the song effects you see): beat glow (1), light beams (5), drop flash (12), finale confetti (20), breakdown spotlight (28). A TV screen shows them all.
+- WEAPON SKINS (placeholder recolours) at levels 8 Gold, 16 Neon, 24 Chrome, 33 Galaxy, 42 Inferno: pick one in the hero picker (WEAPON SKIN row); it applies to every hero's weapon and others see it (server rules: Render redeploy).
+- Main level, unlocked heroes and weapon skin follow your account once accounts are on.
+- Check: hero picker shows LEVEL + tokens; finish a game — the end screen shows main level XP.
+
 ## v1.82.525
 - Lighting tech Spotlight: puts a stage light on a stand in front of you, angled the way you aimed, and its beam flashes over the blinded cone for the whole blind (2.5 s), then it's gone.
 - Anyone BLIND (Spotlight or Blackout) has a flashing shut-eye marker over their head, above their health bar — enemies included.
