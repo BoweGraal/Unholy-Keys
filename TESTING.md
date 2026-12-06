@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.522
+- Training: 2 of the dummies are now YOUR teammates, standing a little behind the middle on your side. They slowly lose health (2.5% a second, down to 20%) so healers can practise. The rest are enemy dummies as before.
+- Check: training as a healer (Singer, Conductor, Lute) — heal the two teammates.
+
 ## v1.82.521
 - Free dance WIDE (the default) is the normal room view again: you're drawn the same size as everyone else. NEAR zooms in and makes you bigger (what WIDE was wrongly showing on phones).
 - Push the Beat: the hero picker stays up until the gates open (not just until GO!), and walking round the start room doesn't close it; it closes when the gates open. READY still closes it.

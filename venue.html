@@ -63,20 +63,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.521"></script>
-<script src="tune.js?v=1.82.521"></script>
-<script src="gfx.js?v=1.82.521"></script>
-<script src="chip.js?v=1.82.521"></script>
-<script src="assets.js?v=1.82.521"></script>
-<script src="art.js?v=1.82.521"></script>
-<script src="hero.js?v=1.82.521"></script>
-<script src="slots-world.js?v=1.82.521"></script>
-<script src="chart2.js?v=1.82.521"></script>
-<script src="qr.js?v=1.82.521"></script>
-<script src="voice.js?v=1.82.521"></script>
-<script src="instruments.js?v=1.82.521"></script>
-<script src="kart.js?v=1.82.521"></script>
-<script src="explain.js?v=1.82.521"></script>
+<script src="px8.js?v=1.82.522"></script>
+<script src="tune.js?v=1.82.522"></script>
+<script src="gfx.js?v=1.82.522"></script>
+<script src="chip.js?v=1.82.522"></script>
+<script src="assets.js?v=1.82.522"></script>
+<script src="art.js?v=1.82.522"></script>
+<script src="hero.js?v=1.82.522"></script>
+<script src="slots-world.js?v=1.82.522"></script>
+<script src="chart2.js?v=1.82.522"></script>
+<script src="qr.js?v=1.82.522"></script>
+<script src="voice.js?v=1.82.522"></script>
+<script src="instruments.js?v=1.82.522"></script>
+<script src="kart.js?v=1.82.522"></script>
+<script src="explain.js?v=1.82.522"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8731,16 +8731,19 @@ var PUSHG=(function(){
   /* ---- the training area (practice > Team > Training): every bot is a dummy on the other team that stands still and
      never fights back; knocked out, it's back in 1.5 s at its spot. Swap stations sit round the map (walk onto one to
      change fighter), the amp stays put and there's no winner, so you can try every hero's moves */
-  var TRAIN=false,TSPOT={};
+  var TRAIN=false,TSPOT={},TMATE={},tmLast=0;window.ukTrainMates=function(){var o={};for(var m in TMATE)o[m]=st&&[Math.round(st.hp[m]),P.maxHp(st,m),st.teams[m]];return o;};
   function trainSpot(d,off){var q=P.at(I,Math.max(1,Math.min(I.len-1,d))),q2=P.at(I,Math.max(1,Math.min(I.len-1,d+0.5))),dx=q2[0]-q[0],dy=q2[1]-q[1],L=Math.hypot(dx,dy)||1,x=q[0]-dy/L*off,y=q[1]+dx/L*off;
     for(var k=0;k<6&&I.solid&&I.solid(x,y);k++){off*=0.6;x=q[0]-dy/L*off;y=q[1]+dx/L*off;}return [x,y];}
   function trainSetup(){st.train=1;var mid=st.cart.mid||I.len/2;st.teams[myId]=0;var bl=Object.keys(viewers).filter(function(k){return k.indexOf("bot")===0;});TSPOT={};
-    bl.forEach(function(id,i){st.teams[id]=1;var off=(i%2?1:-1)*(1.2+(i%3)*0.7);TSPOT[id]=trainSpot(mid+2+i*1.6,off);});
+    TMATE={};var mates=bl.length>=4?2:bl.length>=3?1:0;   /* the first bots stand behind you on YOUR team, slowly losing health: healing practice */
+    bl.forEach(function(id,i){if(i<mates){st.teams[id]=0;TMATE[id]=1;TSPOT[id]=trainSpot(mid-3-i*1.4,(i%2?1:-1)*1.4);return;}var j=i-mates;st.teams[id]=1;var off=(j%2?1:-1)*(1.2+(j%3)*0.7);TSPOT[id]=trainSpot(mid+2+j*1.6,off);});
     st.xpads=[edgeSpot(mid-5,1),edgeSpot(mid-8,-1),edgeSpot(mid-11,1)];}   /* behind you, on your side of the dummies, out at the walls */
   function edgeSpot(d,side){var q=P.at(I,Math.max(1,Math.min(I.len-1,d))),q2=P.at(I,Math.max(1,Math.min(I.len-1,d+0.5))),dx=q2[0]-q[0],dy=q2[1]-q[1],L=Math.hypot(dx,dy)||1,nx=-dy/L*side,ny=dx/L*side,off=0,last=0;   /* training swap pads: out at the outer edge of the floor beside the track, away from the dummies */
     while(off<14){off+=0.25;if(I.solid&&I.solid(q[0]+nx*off,q[1]+ny*off))break;last=off;}var o2=Math.max(1.5,last-0.8);return [q[0]+nx*o2,q[1]+ny*o2];}
   function trainTick(now){if(!TRAIN||!st)return;st.cart.d=st.cart.mid||st.cart.d;st.win=-1;
-    for(var id in TSPOT){if(st.dead[id]&&st.dead[id]>now+1500)st.dead[id]=now+1500;}}   /* dummies come back fast */
+    for(var id in TSPOT){if(st.dead[id]&&st.dead[id]>now+1500)st.dead[id]=now+1500;}
+    var tdt=tmLast?Math.min(0.25,(now-tmLast)/1000):0;tmLast=now;
+    for(var m in TMATE){if(st.dead[m]||st.hp[m]===undefined)continue;var mx=P.maxHp(st,m);if(st.hp[m]>mx*0.2)st.hp[m]=Math.max(mx*0.2,st.hp[m]-mx*0.025*tdt);}}   /* teammates bleed 2.5% a second down to 20%: heal them */   /* dummies come back fast */
   function start(round){try{var pc0=localStorage.getItem("uk_push_cls");if(P.CLASSES[pc0])picked=pc0;}catch(e){}on=true;goCnt=-1;won=-1;var rp=round&&round.push;
     map=rp&&rp.map&&rp.map.path?rp.map:localMap();I=P.info(map);
     st=P.newState(I,Object.keys(viewers).filter(function(k){return viewers[k]!==PH;}));if(rp)P.mirror(st,rp,Date.now());
@@ -12540,7 +12543,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.521",SERVER_VERSION="";
+var PAGE_VERSION="1.82.522",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -14063,8 +14066,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.521"></script>
-<script src="keyquest.js?v=1.82.521"></script>
+<script src="lab.js?v=1.82.522"></script>
+<script src="keyquest.js?v=1.82.522"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and
