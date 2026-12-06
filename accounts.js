@@ -6,7 +6,7 @@
 var ACCOUNT=(function(){
   var CFG=window.UK_SUPA||{},ON=!!(CFG.url&&CFG.key),sb=null,user=null,ready=false,listeners=[],pushT=null,pulling=false;
   /* what follows you between devices: your look, name, heroes and their XP / unlocks, favourites */
-  var SYNC=["uk_name","uk_look","uk_gender","uk_paint","uk_paint_fx1","uk_hero_xp","uk_hero_load","uk_push_cls","uk_favs","uk_fish_tut","uk_kq_full"];
+  var SYNC=["uk_name","uk_look","uk_gender","uk_paint","uk_paint_fx1","uk_hero_xp","uk_hero_load","uk_push_cls","uk_favs","uk_fish_tut","uk_kq_full","uk_push_pxp","uk_push_heroes","uk_push_ws"];
   var MAXMERGE={uk_hero_xp:1};   /* objects of numbers: keep the higher number of each */
   function emit(){listeners.forEach(function(f){try{f(info());}catch(e){}});}
   function info(){var ids=(user&&user.identities)||[],prov=ids.map(function(i){return i.provider;}).filter(function(p){return p!=="anonymous";});
@@ -14,6 +14,8 @@ var ACCOUNT=(function(){
   function local(){var d={};SYNC.forEach(function(k){try{var v=localStorage.getItem(k);if(v!==null)d[k]=v;}catch(e){}});return d;}
   var rawSet=null;
   function apply(d){if(!d)return;pulling=true;try{SYNC.forEach(function(k){if(d[k]===undefined)return;var mine=null;try{mine=localStorage.getItem(k);}catch(e){}
+      var v=d[k];if(k==="uk_push_pxp"&&mine&&+mine>+v)v=mine;   /* main level XP: the higher */
+      if(k==="uk_push_heroes"&&mine){try{var h1=JSON.parse(mine)||{},h2=JSON.parse(v)||{},un=function(x,y){return (x||[]).concat((y||[]).filter(function(c){return (x||[]).indexOf(c)<0;}));};v=JSON.stringify({u:un(h2.u,h1.u),g:un(h2.g,h1.g)});}catch(e){}}   /* heroes: everything unlocked on either */
       var v=d[k];if(MAXMERGE[k]&&mine){try{var a=JSON.parse(mine)||{},b=JSON.parse(v)||{};for(var q in a)if(!(+b[q]>=+a[q]))b[q]=a[q];v=JSON.stringify(b);}catch(e){}}
       try{(rawSet||localStorage.setItem).call(localStorage,k,v);}catch(e){}});}finally{pulling=false;}}
   function push(now){if(!sb||!user)return;clearTimeout(pushT);var go=function(){var d=local();sb.from("profiles").upsert({id:user.id,name:(d.uk_name||"").slice(0,24),data:d,updated_at:new Date().toISOString()}).then(function(r){if(r&&r.error)console.warn("[account] save",r.error.message);});};
