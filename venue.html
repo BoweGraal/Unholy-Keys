@@ -63,22 +63,22 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.524"></script>
-<script src="tune.js?v=1.82.524"></script>
-<script src="gfx.js?v=1.82.524"></script>
-<script src="chip.js?v=1.82.524"></script>
-<script src="assets.js?v=1.82.524"></script>
-<script src="art.js?v=1.82.524"></script>
-<script src="hero.js?v=1.82.524"></script>
-<script src="supabase-config.js?v=1.82.524"></script>
-<script src="accounts.js?v=1.82.524"></script>
-<script src="slots-world.js?v=1.82.524"></script>
-<script src="chart2.js?v=1.82.524"></script>
-<script src="qr.js?v=1.82.524"></script>
-<script src="voice.js?v=1.82.524"></script>
-<script src="instruments.js?v=1.82.524"></script>
-<script src="kart.js?v=1.82.524"></script>
-<script src="explain.js?v=1.82.524"></script>
+<script src="px8.js?v=1.82.525"></script>
+<script src="tune.js?v=1.82.525"></script>
+<script src="gfx.js?v=1.82.525"></script>
+<script src="chip.js?v=1.82.525"></script>
+<script src="assets.js?v=1.82.525"></script>
+<script src="art.js?v=1.82.525"></script>
+<script src="hero.js?v=1.82.525"></script>
+<script src="supabase-config.js?v=1.82.525"></script>
+<script src="accounts.js?v=1.82.525"></script>
+<script src="slots-world.js?v=1.82.525"></script>
+<script src="chart2.js?v=1.82.525"></script>
+<script src="qr.js?v=1.82.525"></script>
+<script src="voice.js?v=1.82.525"></script>
+<script src="instruments.js?v=1.82.525"></script>
+<script src="kart.js?v=1.82.525"></script>
+<script src="explain.js?v=1.82.525"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8771,7 +8771,7 @@ var PUSHG=(function(){
   /* ---- the training area (practice > Team > Training): every bot is a dummy on the other team that stands still and
      never fights back; knocked out, it's back in 1.5 s at its spot. Swap stations sit round the map (walk onto one to
      change fighter), the amp stays put and there's no winner, so you can try every hero's moves */
-  var TRAIN=false,TSPOT={},TMATE={},tmLast=0;window.ukTrainMates=function(){var o={};for(var m in TMATE)o[m]=st&&[Math.round(st.hp[m]),P.maxHp(st,m),st.teams[m]];return o;};
+  var TRAIN=false,TSPOT={},TMATE={},tmLast=0;window.ukBlindTest=function(){if(!local()||!st)return;st.blind=st.blind||{};for(var k in st.teams)if(k!==myId)st.blind[k]=Date.now()+4000;};window.ukTrainMates=function(){var o={};for(var m in TMATE)o[m]=st&&[Math.round(st.hp[m]),P.maxHp(st,m),st.teams[m]];return o;};
   function trainSpot(d,off){var q=P.at(I,Math.max(1,Math.min(I.len-1,d))),q2=P.at(I,Math.max(1,Math.min(I.len-1,d+0.5))),dx=q2[0]-q[0],dy=q2[1]-q[1],L=Math.hypot(dx,dy)||1,x=q[0]-dy/L*off,y=q[1]+dx/L*off;
     for(var k=0;k<6&&I.solid&&I.solid(x,y);k++){off*=0.6;x=q[0]-dy/L*off;y=q[1]+dx/L*off;}return [x,y];}
   function trainSetup(){st.train=1;var mid=st.cart.mid||I.len/2;st.teams[myId]=0;var bl=Object.keys(viewers).filter(function(k){return k.indexOf("bot")===0;});TSPOT={};
@@ -9070,6 +9070,8 @@ var PUSHG=(function(){
     var lk=st.link&&st.link[id];if(lk&&lk[1]>dn){var lq=lk[0]===myId?[me.x,me.y]:st.pos[lk[0]];if(lq){g.save();g.globalAlpha=0.55;g.strokeStyle="#F5C518";g.lineWidth=z;g.setLineDash([z*3,z*2]);g.lineDashOffset=-now/50;g.beginPath();g.moveTo(X,Y-V.s*0.5);g.lineTo(V.X(lq[0]),V.Y(lq[1])-V.s*0.5);g.stroke();g.restore();}g.strokeStyle="#F5C518";g.globalAlpha=0.7;ART.PX.ringO(g,X,Y+2,V.s*0.68,V.s*0.31,0,z);g.globalAlpha=1;}
     if(st.lastv&&(st.lastv[id]||0)>dn){g.strokeStyle=Math.floor(now/100)%2?"#F5C518":"#fff6d0";g.globalAlpha=0.85;ART.PX.ringO(g,X,Y-V.s*0.6,V.s*0.6,V.s*0.85,0,z);g.globalAlpha=1;}
     if(st.brace&&(st.brace[id]||0)>dn){g.strokeStyle="#E8505B";g.globalAlpha=0.6;ART.PX.ringO(g,X,Y+2,V.s*0.72,V.s*0.33,0,z);g.globalAlpha=1;}
+    if(st.blind&&(st.blind[id]||0)>dn){var bz=Math.max(2,Math.round(V.s/10)),bx=Math.round(X),by=Math.round(Y-V.s*3.2+Math.sin(now/160)*bz*0.5);g.fillStyle="#000";g.fillRect(bx-bz*4,by-bz*2,bz*8,bz*4);g.fillStyle=Math.floor(now/180)%2?"#fff6a0":"#ffffff";   /* BLIND: a shut eye with a slash, over their head */
+      g.fillRect(bx-bz*3,by-bz,bz*6,bz);g.fillRect(bx-bz*3,by,bz,bz);g.fillRect(bx+bz*2,by,bz,bz);g.fillRect(bx-bz*2,by+bz,bz*4,bz*0.5|0||1);for(var bs=-3;bs<=3;bs++)g.fillRect(bx+bs*bz-bz/2,by-bs*bz*0.6-bz/2,bz,bz);}
     if(st.mark&&(st.mark[id]||0)>dn){var mr=V.s*0.55;g.fillStyle="#fff6a0";g.globalAlpha=0.18;ART.PX.oval(g,X,Y-V.s*0.4,mr,mr*1.4,0);g.globalAlpha=0.9;[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(c2){g.fillRect(Math.round(X+c2[0]*mr)-z,Math.round(Y-V.s*0.5+c2[1]*mr*1.2)-z,z*2,z*2);});g.globalAlpha=1;}
     if(st.grabw&&(st.grabw[id]||0)>dn){g.strokeStyle="#3D8BFF";g.globalAlpha=0.5+0.4*(Math.floor(now/120)%2);ART.PX.ringO(g,X,Y+2,V.s*P.GRAB.reach,V.s*P.GRAB.reach*0.46,0,z);g.globalAlpha=1;}   /* ready to grab: a ring as wide as his reach */
     if(st.blind&&(st.blind[id]||0)>dn&&id!==myId){g.fillStyle="#120e1e";g.globalAlpha=0.8;g.fillRect(Math.round(X-V.s*0.3),Math.round(Y-V.s*1.15),Math.round(V.s*0.6),Math.max(2,Math.round(V.s*0.14)));g.globalAlpha=1;}}   /* blind: a dark band over the eyes */
@@ -9303,7 +9305,7 @@ var PUSHG=(function(){
     else if(e.k==="jet"){fx.push({k:"zapl",x:e.x,y:e.y,x2:e.x2,y2:e.y2,t:now,col:"#ff7a2e"});for(var ju=0;ju<=1;ju+=0.125)fx.push({k:"spark",x:e.x+(e.x2-e.x)*ju,y:e.y+(e.y2-e.y)*ju-0.3,t:now+ju*120,col:ju*8%2?"#ffd34d":"#ff7a2e"});}
     else if(e.k==="finale"){FIN.push({x:e.x,y:e.y,r:e.r,t:now,ms:e.ms,team:st.teams[e.id]});if(e.id===myId)banner("FINALE!","#ff8a1f");}
     else if(e.k==="shell"){var shc=["#ff6fae","#3DF2FF","#F5C518","#4CC38A","#ff8a1f"][Math.floor(Math.random()*5)];fx.push({k:"ring",x:e.x,y:e.y,r:e.r,t:now,col:shc});fx.push({k:"party",x:e.x,y:e.y,r:e.r,t:now});if(e.big){fx.push({k:"quake",x:e.x,y:e.y,r:e.r,t:now});fx.push({k:"num",x:e.x,y:e.y-1.2,txt:"BOOM!",col:"#F5C518",t:now,big:1});}if(Math.hypot(e.x-me.x,e.y-me.y)<e.r*2)shakeAt=now;}
-    else if(e.k==="spot"){fx.push({k:"cone",x:e.x,y:e.y,a:e.a,r:e.r,arc:e.arc,t:now,col:"#fff6a0"});if(e.ids.indexOf(myId)>=0)banner("BLINDED!","#fff6a0");else if(e.id===myId)banner(e.ids.length?"SPOTLIGHT! "+e.ids.length+" BLINDED":"SPOTLIGHT","#fff6a0");}
+    else if(e.k==="spot"){fx.push({k:"spotl",x:e.x+Math.cos(e.a)*1.1,y:e.y+Math.sin(e.a)*1.1,a:e.a,r:e.r,arc:e.arc,t:now,ms:P.SPOT.ms});if(e.ids.indexOf(myId)>=0)banner("BLINDED!","#fff6a0");else if(e.id===myId)banner(e.ids.length?"SPOTLIGHT! "+e.ids.length+" BLINDED":"SPOTLIGHT","#fff6a0");}
     else if(e.k==="blackout"){BLK={t:now,ms:e.ms,team:e.t};if(e.ids.indexOf(myId)>=0)banner("BLACKOUT! YOU CAN'T SEE","#B98CFF");else if(e.id===myId)banner("BLACKOUT!","#B98CFF");}
     else if(e.k==="rope"){if(e.id===myId)banner("VELVET ROPE","#E8505B");}
     else if(e.k==="mark"){fx.push({k:"cone",x:e.x,y:e.y,a:e.a,r:e.r,arc:e.arc,t:now,col:"#fff6a0",thin:1});if(e.to===myId)banner("IN THE FOLLOW SPOT! +25% DAMAGE","#fff6a0");else if(e.id===myId)banner(e.to?"MARKED "+nameOf(e.to).toUpperCase():"MISSED","#fff6a0");}
@@ -9591,7 +9593,7 @@ var PUSHG=(function(){
       if(local()||bmid===myId){bl=P.BEAM.range;for(var bu=0.5;bu<P.BEAM.range;bu+=0.5)if(I.solid(bv.x+Math.cos(ba)*bu,bv.y+Math.sin(ba)*bu)){bl=bu;break;}}
       P.drawBeam(g,V.X(bv.x+Math.cos(ba)*0.5),V.Y(bv.y+Math.sin(ba)*0.5)-V.s*0.5,V.s,ba,bl-0.5,Math.min(1,(dn-bm.at)/P.BEAM.ramp),now);}
     try{drawVibe(g,V,now);}catch(e){}
-    fx=fx.filter(function(e){var a=(now-e.t)/(e.k==="num"?800:e.k==="quake"?700:e.k==="party"?1400:e.k==="gliss"?700:e.k==="lights"?1000:e.k==="disco"?e.ms:e.k==="arcT"?e.ms:e.k==="cone"?340:e.k==="hring"?600:e.k==="nring"?950:e.k==="owave"?700:e.k==="song"?P.SONG.r/P.SONG.v*1000+160:e.k==="band"?380:e.k==="zapl"?260:450);if(a>1)return false;
+    fx=fx.filter(function(e){var a=(now-e.t)/(e.k==="num"?800:e.k==="quake"?700:e.k==="party"?1400:e.k==="gliss"?700:e.k==="lights"?1000:e.k==="disco"?e.ms:e.k==="arcT"?e.ms:e.k==="spotl"?e.ms:e.k==="cone"?340:e.k==="hring"?600:e.k==="nring"?950:e.k==="owave"?700:e.k==="song"?P.SONG.r/P.SONG.v*1000+160:e.k==="band"?380:e.k==="zapl"?260:450);if(a>1)return false;
       if(e.k==="owave"){var ox=V.X(e.x),oy=V.Y(e.y)-V.s*0.3,ON=12,ee=1-Math.pow(1-a,2);g.globalAlpha=a<0.75?1:(1-a)/0.25;   /* the orchestra's wave: red notes rush in to the middle, green notes ride out past the ring */
         for(var oi=0;oi<ON;oi++){var oa=oi/ON*Math.PI*2+(oi%2?0.13:0);var rin=e.r*(1-ee*0.85),rout=e.r+e.out*ee;P.drawNote(g,ox+Math.cos(oa)*rin*V.s,oy+Math.sin(oa)*rin*V.s*0.85,V.s*0.8,"dmg",now+oi*70,false);P.drawNote(g,ox+Math.cos(oa+0.26)*rout*V.s,oy+Math.sin(oa+0.26)*rout*V.s*0.85,V.s*0.8,"heal",now+oi*70,false);}g.globalAlpha=1;return true;}
       if(e.k==="nring"){var nx=V.X(e.x),ny=V.Y(e.y)-V.s*0.3,nr=e.r*V.s*(0.35+0.65*(1-Math.pow(1-a,3))),N=14;g.globalAlpha=a<0.7?1:(1-a)/0.3;   /* the Bard's finisher: a ring of music notes bursting out to the edge of the song (red Shred, green Chord, both for Power) */
@@ -9626,6 +9628,12 @@ var PUSHG=(function(){
         g.globalAlpha=(1-a)*0.15;for(var bu2=0;bu2<=1;bu2+=bz/(bl*V.s)*2)for(var bw=-e.r;bw<=e.r;bw+=bz/V.s*2)g.fillRect(Math.round(V.X(e.x0+bdx*bu2+bnx*bw))-bz/2,Math.round(V.Y(e.y0+bdy*bu2+bny*bw)-V.s*0.5)-bz/2,bz,bz);g.globalAlpha=1;}
       else if(e.k==="arcT"){if(a<0)return true;var cz2=Math.max(2,Math.round(V.s/12)),ax0=V.X(e.x),ay0=V.Y(e.y)-V.s*0.5,R1=e.r*V.s,span=e.a1-e.a0,hd=Math.min(1,a*1.7),tl=Math.max(0,a*1.7-0.55);   /* a swing trail: a fiery crescent whose head follows the weapon and whose tail burns off behind it */
         var stp=Math.max(0.035,cz2*0.9/R1)/Math.abs(span)||0.05;for(var u2=tl;u2<=hd;u2+=stp){var an=e.a0+span*u2,fade=(u2-tl)/Math.max(0.001,hd-tl),thick=(e.big?0.7:0.5)*fade;for(var rb=0;rb<5;rb++){var rr3=R1*(1-thick*rb/4.2);g.globalAlpha=Math.min(1,fade*(1.2-a))*[1,0.9,0.75,0.55,0.35][rb];g.fillStyle=rb===0?(fade>0.75?"#fff6d0":e.col):rb<3?e.col:"#ff8a1f";g.fillRect(Math.round(ax0+Math.cos(an)*rr3)-cz2/2,Math.round(ay0+Math.sin(an)*rr3)-cz2/2,cz2,cz2);}}g.globalAlpha=1;}
+      else if(e.k==="spotl"){if(a<0)return true;var sz=Math.max(2,Math.round(V.s/8)),lx=V.X(e.x),ly=V.Y(e.y),R5=e.r*V.s,fl=Math.floor((now-e.t)/110)%2,fade=a>0.85?(1-a)/0.15:1;   /* the Spotlight: a stage light on a stand, its beam flashing over the cone it blinded */
+        g.save();g.globalAlpha=(fl?0.34:0.12)*fade;g.fillStyle="#fff6a0";g.beginPath();g.moveTo(lx,ly-V.s*0.9);for(var sa5=-e.arc;sa5<=e.arc+1e-6;sa5+=e.arc/8)g.lineTo(lx+Math.cos(e.a+sa5)*R5,ly+Math.sin(e.a+sa5)*R5*0.75);g.closePath();g.fill();
+        g.globalAlpha=(fl?0.9:0.45)*fade;for(var sa6=-e.arc;sa6<=e.arc+1e-6;sa6+=Math.max(0.03,sz*1.2/R5))g.fillRect(Math.round(lx+Math.cos(e.a+sa6)*R5)-sz/2,Math.round(ly+Math.sin(e.a+sa6)*R5*0.75)-sz/2,sz,sz);g.restore();
+        g.globalAlpha=fade;g.fillStyle="#1a1426";g.fillRect(Math.round(lx-sz*3),Math.round(ly-sz*0.5),sz*6,sz);g.fillRect(Math.round(lx-sz*0.5),Math.round(ly-V.s*0.75),sz,Math.round(V.s*0.75));g.fillRect(Math.round(lx-sz*2.5),Math.round(ly),sz,sz);g.fillRect(Math.round(lx+sz*1.5),Math.round(ly),sz,sz);   /* the stand: feet and pole */
+        var hdx=Math.cos(e.a),hdy=Math.sin(e.a)*0.75,hx5=lx,hy5=ly-V.s*0.9;g.fillStyle="#2a2440";for(var hk=-2;hk<=2;hk++)g.fillRect(Math.round(hx5-hdx*sz*hk-sz*1.5),Math.round(hy5-hdy*sz*hk-sz*1.5),sz*3,sz*3);   /* the can, angled the way it shines */
+        g.fillStyle=fl?"#ffffff":"#fff6a0";g.fillRect(Math.round(hx5+hdx*sz*2.5-sz),Math.round(hy5+hdy*sz*2.5-sz),sz*2,sz*2);g.globalAlpha=1;}
       else if(e.k==="cone"){var arc2=e.arc||0.66,cz=Math.max(2,Math.round(V.s/12)),cx0=V.X(e.x)+(e.ox||0)*V.s,cy0=V.Y(e.y)-V.s*0.5+(e.oy||0)*V.s,R0=e.r*V.s;g.fillStyle=e.col;
         if(e.wave){for(var wv=0;wv<3;wv++){var wq=a*1.4-wv*0.18;if(wq<=0||wq>1)continue;var wr=R0*(0.35+0.65*wq);g.globalAlpha=(1-wq)*0.85;for(var wa=-arc2;wa<=arc2+1e-6;wa+=Math.max(0.07,cz*1.3/wr))g.fillRect(Math.round(cx0+Math.cos(e.a+wa)*wr)-cz/2,Math.round(cy0+Math.sin(e.a+wa)*wr)-cz/2,cz,cz);}g.globalAlpha=1;}   /* a shout: sound waves out to its reach */
         else{var sw0=Math.min(1,a*2.6),tail=Math.max(0,a*2.6-1)*1.2;for(var ta=Math.min(sw0,1)*2*arc2,tb=tail*2*arc2,ti=0;ti<2;ti++){var rr2=R0-ti*cz*1.2;g.globalAlpha=(1-a)*(ti?0.45:0.9);for(var tt=tb;tt<=ta;tt+=Math.max(0.06,cz*1.1/rr2)){var tan=e.a-arc2+tt;g.fillRect(Math.round(cx0+Math.cos(tan)*rr2)-cz/2,Math.round(cy0+Math.sin(tan)*rr2)-cz/2,cz,cz);}}   /* a swing: its tip sweeps the edge of the reach, end to end across the arc */
@@ -12586,7 +12594,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.524",SERVER_VERSION="";
+var PAGE_VERSION="1.82.525",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -14109,8 +14117,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.524"></script>
-<script src="keyquest.js?v=1.82.524"></script>
+<script src="lab.js?v=1.82.525"></script>
+<script src="keyquest.js?v=1.82.525"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and

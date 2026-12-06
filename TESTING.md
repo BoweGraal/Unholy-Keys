@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.525
+- Lighting tech Spotlight: puts a stage light on a stand in front of you, angled the way you aimed, and its beam flashes over the blinded cone for the whole blind (2.5 s), then it's gone.
+- Anyone BLIND (Spotlight or Blackout) has a flashing shut-eye marker over their head, above their health bar — enemies included.
+- Check: Lighting tech, SPOT at the training dummies.
+
 ## v1.82.524
 - Accounts (Supabase), switched OFF until supabase-config.js has the project URL + anon key:
   - Everyone gets a silent guest account on first play; progress (name, look, heroes, hero XP/unlocks, loadouts, favourites) saves to the cloud.
