@@ -57,20 +57,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.512"></script>
-<script src="tune.js?v=1.82.512"></script>
-<script src="gfx.js?v=1.82.512"></script>
-<script src="chip.js?v=1.82.512"></script>
-<script src="assets.js?v=1.82.512"></script>
-<script src="art.js?v=1.82.512"></script>
-<script src="hero.js?v=1.82.512"></script>
-<script src="slots-world.js?v=1.82.512"></script>
-<script src="chart2.js?v=1.82.512"></script>
-<script src="qr.js?v=1.82.512"></script>
-<script src="voice.js?v=1.82.512"></script>
-<script src="instruments.js?v=1.82.512"></script>
-<script src="kart.js?v=1.82.512"></script>
-<script src="explain.js?v=1.82.512"></script>
+<script src="px8.js?v=1.82.513"></script>
+<script src="tune.js?v=1.82.513"></script>
+<script src="gfx.js?v=1.82.513"></script>
+<script src="chip.js?v=1.82.513"></script>
+<script src="assets.js?v=1.82.513"></script>
+<script src="art.js?v=1.82.513"></script>
+<script src="hero.js?v=1.82.513"></script>
+<script src="slots-world.js?v=1.82.513"></script>
+<script src="chart2.js?v=1.82.513"></script>
+<script src="qr.js?v=1.82.513"></script>
+<script src="voice.js?v=1.82.513"></script>
+<script src="instruments.js?v=1.82.513"></script>
+<script src="kart.js?v=1.82.513"></script>
+<script src="explain.js?v=1.82.513"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8953,7 +8953,7 @@ var PUSHG=(function(){
     tech:[["BASH","Drum bash: swing the bass drum"],["DRUM","Drum shield: hold to block shots for your team"],["CHARGE","Drum charge: tap, aim, let go"],["THUNDER","Thunder roll: a dome your team can't be hurt in"]],
     cond:[["BATON","Baton: heal a teammate or zap an enemy"],["TUBA","Tuba player: tap, aim, let go"],["CUE","Cue: a teammate does double"],["ORCH","Orchestra: tap, aim, let go: a ring nobody passes"]],
     bnc:[["PUNCH","Punch: jab, jab, then a haymaker that knocks back"],["GRAB","Pick up: tap, walk into an enemy, then aim and let go to throw. Into a wall = stun"],["GUARD","Bodyguard: tap, aim at a teammate (green), let go: you take half their damage"],["BRAWL","Brawl: punches, the first one stuns · keep aiming to steer"]],
-    lute:[["AXE","Axe swing (alt fire: lute swing heals) · the 3rd hit depends on the first two"],["TAUNT","Tavern brawl: enemies near you have to come at you, and you whirlwind for 3 s"],["LULLABY","Lullaby: tap, aim, let go: puts them to sleep"],["VERSE","Last verse: your team can't drop below 1, then a big heal"]],
+    lute:[["AXE","Axe swing (alt fire: lute swing heals) · the 3rd hit depends on the first two"],["WHIRLWIND","Whirlwind: spin for 3 s hitting everyone round you, and enemies near you have to come at you"],["LULLABY","Lullaby: tap, aim, let go: puts them to sleep"],["VERSE","Last verse: your team can't drop below 1, then a big heal"]],
     pyro:[["CANDLE","Roman candle: lob it where you aim · it bounces, then burns 3 s"],["CANNON","Pyro cannon: tap, aim, let go"],["JET","Flame jet: aim at a wall, let go"],["FINALE","Finale: tap, aim, let go: fireworks rain there"]],
     light:[["BOLT","Light bolt"],["SPOT","Spotlight: tap, aim, let go: blinds"],["STROBE","Strobe: tap, aim, let go: slows enemies inside"],["BLACKOUT","Blackout: every enemy goes blind"]]};
   function relabel(){var pb=$("pushBtns");if(pb)pb.classList.remove("stk2");var L=LABELS[st&&LABELS[st.cls[myId]]?st.cls[myId]:"bass"];if(altSk()){var AS0=P.ALTS[st.cls[myId]];L=[L[0],L[1],[AS0.n.split(" ")[0].replace(/!$/,"").toUpperCase().slice(0,7),AS0.n+": "+AS0.d],L[3]];}   /* the alternate skill takes spell 2's button */
@@ -9211,7 +9211,7 @@ var PUSHG=(function(){
     else if(e.k==="punch"){var pa2=anim[e.id]=anim[e.id]||{};pa2.pl=now;pa2.pn=e.n;pa2.mv={k:"punch",t0:now};   /* each Brawl punch: the wind-up, lunge and pull back */
      fx.push({k:"cone",x:e.x,y:e.y,a:e.a+(e.n%2?0.25:-0.25),r:P.BRAWL.r,arc:0.45,t:now,col:e.n%2?"#fff":"#F5C518",thin:1});if(Math.hypot(e.x-me.x,e.y-me.y)<3)shakeAt=now;}
     else if(e.k==="whirl"){var wa0=now/70;fx.push({k:"arcT",x:e.x,y:e.y,a0:wa0,a1:wa0+Math.PI*1.8,r:P.TAVERN.spin.r,t:now,ms:300,col:e.n%2?"#4CC38A":"#E8505B"});if(e.n===1&&e.id===myId)banner("WHIRLWIND!","#E8505B");}
-    else if(e.k==="taunt"){fx.push({k:"hring",x:e.x,y:e.y,r:e.r,t:now,col:"#E8505B"});fx.push({k:"num",x:e.x,y:e.y-1.6,txt:"COME ON THEN!",col:"#E8505B",t:now,big:1});if(e.ids.indexOf(myId)>=0)banner("TAUNTED! GO FOR "+nameOf(e.id).toUpperCase(),"#E8505B");else if(e.id===myId)banner(e.ids.length?"TAVERN BRAWL! "+e.ids.length+" TAUNTED":"TAVERN BRAWL!","#E8505B");}
+    else if(e.k==="taunt"){fx.push({k:"hring",x:e.x,y:e.y,r:e.r,t:now,col:"#E8505B"});fx.push({k:"num",x:e.x,y:e.y-1.6,txt:"COME ON THEN!",col:"#E8505B",t:now,big:1});if(e.ids.indexOf(myId)>=0)banner("TAUNTED! GO FOR "+nameOf(e.id).toUpperCase(),"#E8505B");else if(e.id===myId)banner(e.ids.length?"WHIRLWIND! "+e.ids.length+" TAUNTED":"WHIRLWIND!","#E8505B");}
     else if(e.k==="lull"){fx.push({k:"cone",x:e.x,y:e.y,a:e.a,r:e.r,arc:e.arc,t:now,col:"#B98CFF"});if(e.ids.indexOf(myId)>=0)banner("ASLEEP... (A HIT WAKES YOU)","#B98CFF");else if(e.id===myId)banner(e.ids.length?"LULLABY! "+e.ids.length+" ASLEEP":"LULLABY","#B98CFF");}
     else if(e.k==="wake"){var wq=st.pos[e.id];if(wq)fx.push({k:"num",x:wq[0],y:wq[1]-1.4,txt:"AWAKE!",col:"#B98CFF",t:now});if(e.id===myId)banner("WOKEN UP","#B98CFF");}
     else if(e.k==="verse"){fx.push({k:"party",x:e.x,y:e.y,r:3,t:now});if(e.ids.indexOf(myId)>=0)banner("LAST VERSE! YOU CAN'T GO DOWN","#F5C518");}
@@ -12499,7 +12499,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.512",SERVER_VERSION="";
+var PAGE_VERSION="1.82.513",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -14020,8 +14020,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.512"></script>
-<script src="keyquest.js?v=1.82.512"></script>
+<script src="lab.js?v=1.82.513"></script>
+<script src="keyquest.js?v=1.82.513"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and

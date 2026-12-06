@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.513
+- Bard: Taunt / Tavern brawl is now called **Whirlwind** (button, kit text, banner).
+- Whirlwind damage 9 → 22 per tick (every 0.3 s for 3 s): about 220 to anyone who stays in it, vs ~90 for a full 3-hit axe combo. Taunt pull, damage cut and cooldown unchanged.
+- Check: Bard, tap WHIRLWIND next to a bot — ticks show 22.
+
 ## v1.82.512
 - Capture the flag: a carried flag rides on the carrier's back — pole behind their shoulders, cloth trailing behind them — and turns with them all 8 ways (behind them facing us / side on, on top facing away).
 - Shredder shooting straight up: the mirror of straight down — the guitar held up in front of him with the neck standing straight up over his head (shots from the headstock).
