@@ -1688,6 +1688,28 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.495
+- Keytar: the keytar now points exactly where you aim, overhead and straight down included (it used to tilt at most ~30°, so aiming up held it out sideways). On touch, a charged shot also keeps the stick's last aim when you let go.
+- Drummer: the standard weapon is now plain drumsticks; the big felt mallets only show with the level 7 "Big mallets" weapon (the standard sticks were drawn as mallets all along).
+- Hero picker during a match (phone): the panel starts below the Exit button, and "Back to the fight" / "Ready" is a full-width bar pinned at the top — the cards scroll under it instead of sliding past and through the buttons.
+- Check: Keytar aim up/down with the right stick; Drummer below level 7 holds sticks; open the hero picker mid-match on a phone and scroll.
+
+## v1.82.494
+- Bassist facing away (up, up-left, up-right): the bass floated by his head/shoulder, pointing up from a hand that was down at his hip. Now he carries it low by the neck in his right hand, the heavy end out beside his leg (never between his legs). Other facings unchanged.
+- Check: Bassist walking up and aiming up/up-left/up-right with the right stick.
+
+## v1.82.493
+- Close-up 8-facing check of all 15 heroes. Fixed:
+  - Big Lou (Bouncer) and Strobe (Lighting tech): the hi-vis vest vanished side on; it now wraps round.
+  - Blaze (Pyro): the hem flames show side on; Lyric (Bard): belt and pouch show side on.
+  - Fairy: facing down-left / down-right the harp sat over her face; it's now out to the side and lower.
+  - Bass drummer: the harness strap ran across his face side on; it now comes off his shoulders (front view too).
+- Check: those heroes walking left/right and on the front diagonals.
+
+## v1.82.492
+- Bass drummer drum, fixing v1.82.491: side on, the drum was too big (covered him to the knees, cymbal over his face) and on the back diagonals it was drawn over his body even though he faces away. Now: a smaller drum (chin to belt) in front of his belly; it narrows to an oval on the three-quarter views; facing away on a diagonal it sits behind him and peeks out past his front; the cymbal sits on the front of the top rim at shoulder height.
+- Check: Bass drummer walking all 8 ways, especially up-left / up-right and left / right.
+
 ## v1.82.491
 - Bass drummer carries the drum like a real marching bass drum (Brian's photo ref): on a harness in front of his chest, chin to belt, heads facing out to his left and right. Facing us: the shell stands on his torso with a head edge-on each side and a mallet in each hand. Side on: the round head faces us in front of his chest. From behind: just the drum's ends either side of him. Same size as v1.82.464, no longer out at the hip.
 - The crash cymbal sits off the side / top rim (no longer over his face) and its extra mallet only appears during a crash.
