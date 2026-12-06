@@ -57,20 +57,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.480"></script>
-<script src="tune.js?v=1.82.480"></script>
-<script src="gfx.js?v=1.82.480"></script>
-<script src="chip.js?v=1.82.480"></script>
-<script src="assets.js?v=1.82.480"></script>
-<script src="art.js?v=1.82.480"></script>
-<script src="hero.js?v=1.82.480"></script>
-<script src="slots-world.js?v=1.82.480"></script>
-<script src="chart2.js?v=1.82.480"></script>
-<script src="qr.js?v=1.82.480"></script>
-<script src="voice.js?v=1.82.480"></script>
-<script src="instruments.js?v=1.82.480"></script>
-<script src="kart.js?v=1.82.480"></script>
-<script src="explain.js?v=1.82.480"></script>
+<script src="px8.js?v=1.82.481"></script>
+<script src="tune.js?v=1.82.481"></script>
+<script src="gfx.js?v=1.82.481"></script>
+<script src="chip.js?v=1.82.481"></script>
+<script src="assets.js?v=1.82.481"></script>
+<script src="art.js?v=1.82.481"></script>
+<script src="hero.js?v=1.82.481"></script>
+<script src="slots-world.js?v=1.82.481"></script>
+<script src="chart2.js?v=1.82.481"></script>
+<script src="qr.js?v=1.82.481"></script>
+<script src="voice.js?v=1.82.481"></script>
+<script src="instruments.js?v=1.82.481"></script>
+<script src="kart.js?v=1.82.481"></script>
+<script src="explain.js?v=1.82.481"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -345,6 +345,7 @@ body.gaming-push #moveCtl{display:flex;bottom:calc(var(--chatH) + 14px)}
 #pushBanner{position:absolute;left:50%;top:112px;transform:translateX(-50%);pointer-events:none;font:700 clamp(18px,4vw,32px)/1 'Silkscreen',ui-monospace,monospace;color:#fff;text-shadow:4px 4px 0 #000;white-space:nowrap;opacity:0}#pushBanner.pop{animation:moshPop 2.2s ease-out forwards}
 #pushHud{position:absolute;left:50%;top:4px;transform:translateX(-50%);width:min(70vw,460px);font:700 13px/16px 'Silkscreen',ui-monospace,monospace;text-shadow:2px 2px 0 #000;color:#fff;text-align:center}
 #pushHud .pu-top{display:flex;justify-content:space-between}#pushHud .pu-kad{font-size:11px;color:#c9c3e6;margin-top:2px}#pushHud .pu-kad b{color:#fff}
+#pushBoard td.lb-dm{color:#ff9a9a}#pushBoard td.lb-hl{color:#8df0b4}
 #pushBoard{display:none;position:fixed;z-index:85;left:50%;top:calc(50% + (env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))/2);transform:translate(-50%,-50%);width:min(97vw,860px);max-height:calc(100vh - 12px);max-height:calc(100dvh - 12px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow:auto;background:#120e22;box-shadow:0 0 0 4px #000,inset 0 0 0 4px #4a3d86;padding:16px 18px;pointer-events:auto;color:#fff;font:16px 'Silkscreen',ui-monospace,monospace;text-align:center}
 #pushBoard.on{display:block}#pushBoard.peek{pointer-events:none}#pushBoard .lb-h{font:700 30px 'Silkscreen',monospace;color:#F5C518;text-shadow:3px 3px 0 #000}#pushBoard .lb-s{color:#c9c3e6;margin:4px 0 10px;font-size:15px}
 #pushBoard table{width:100%;border-collapse:collapse;margin:6px 0 10px}#pushBoard th{font-size:12px;color:#c9c3e6;padding:4px 8px;text-align:right}#pushBoard th:first-child,#pushBoard td:first-child{text-align:left}
@@ -8708,8 +8709,8 @@ var PUSHG=(function(){
     if(end&&lastXp&&lastXp.length)lastXp.forEach(function(x){var hn=(window.UKHERO&&UKHERO.CAST[x.c]||{}).name||P.CLASSES[x.c].name;h+='<div class="lb-xp">+'+x.n+' XP · '+hn+' · Level '+x.t1+(x.t1>x.t0?' <b>LEVEL UP!</b>':'')+(x.got.length?'<br>UNLOCKED: '+x.got.map(function(q){return q.n;}).join(' · '):'')+'</div>'+xpBar(x);});
     (w===1?[1,0]:[0,1]).forEach(function(t){var rs=R.filter(function(r){return r.t===t;}).sort(function(x,y){return y.s-x.s||y.k-x.k;});if(!rs.length)return;
       var K=0,A=0,D=0;rs.forEach(function(r){K+=r.k;A+=r.a;D+=r.d;});
-      h+='<div class="lb-t" style="color:'+P.TEAM[t]+'">'+P.TNAME[t]+(end&&w===t?' \u2605':'')+' <span style="color:#c9c3e6;font-size:14px">K/A/D '+K+' / '+A+' / '+D+'</span></div><table><tr><th>PLAYER</th><th>K</th><th>A</th><th>D</th><th>PTS</th></tr>';
-      rs.forEach(function(r){var hc=window.UKHERO&&UKHERO.CAST[r.c];h+='<tr'+(r.id===myId?' class="me"':'')+'><td><div class="lb-p"><canvas width="64" height="64" data-c="'+r.c+(st.load&&st.load[r.id]&&st.load[r.id].sk?"~"+st.load[r.id].sk:"")+'"></canvas><span class="lb-n">'+nameOf(r.id)+'<em>'+(hc?hc.name+' · ':'')+((P.CLASSES[r.c]||{}).name||"")+'</em></span></div></td><td>'+r.k+'</td><td>'+r.a+'</td><td>'+r.d+'</td><td>'+r.s.toLocaleString()+'</td></tr>';});h+='</table>';});
+      h+='<div class="lb-t" style="color:'+P.TEAM[t]+'">'+P.TNAME[t]+(end&&w===t?' \u2605':'')+' <span style="color:#c9c3e6;font-size:14px">K/A/D '+K+' / '+A+' / '+D+'</span></div><table><tr><th>PLAYER</th><th>K</th><th>A</th><th>D</th><th>DMG</th><th>HEAL</th><th>PTS</th></tr>';var SS=st.stat||{},fk=function(v){v=Math.round(v||0);return v>=10000?(v/1000).toFixed(1)+'k':v.toLocaleString();};   /* damage and healing per player (the same totals as the awards) */
+      rs.forEach(function(r){var hc=window.UKHERO&&UKHERO.CAST[r.c];h+='<tr'+(r.id===myId?' class="me"':'')+'><td><div class="lb-p"><canvas width="64" height="64" data-c="'+r.c+(st.load&&st.load[r.id]&&st.load[r.id].sk?"~"+st.load[r.id].sk:"")+'"></canvas><span class="lb-n">'+nameOf(r.id)+'<em>'+(hc?hc.name+' · ':'')+((P.CLASSES[r.c]||{}).name||"")+'</em></span></div></td><td>'+r.k+'</td><td>'+r.a+'</td><td>'+r.d+'</td><td class="lb-dm">'+fk((SS.dmg||{})[r.id])+'</td><td class="lb-hl">'+fk((SS.heal||{})[r.id])+'</td><td>'+r.s.toLocaleString()+'</td></tr>';});h+='</table>';});
     b.innerHTML=h;setTimeout(function(){Array.prototype.forEach.call(b.querySelectorAll(".lb-xt .new[data-to]"),function(el){el.style.width=el.getAttribute("data-to")+"%";});},250);Array.prototype.forEach.call(b.querySelectorAll("canvas[data-c]"),function(cv){try{portrait(cv,cv.getAttribute("data-c"));}catch(e){}});b.classList.add("on");b.classList.toggle("peek",!end);   /* each player's hero next to their name */b.dataset.end=end?1:"";var x=b.querySelector(".lb-x");if(x)x.onclick=function(){b.classList.remove("on");b.dataset.end="";};var pc=b.querySelector(".lb-pose");if(pc)poseLoop(pc,R,best?best.id:null,w,b);var pr=b.querySelector(".pg-re");if(pr&&best)pr.onclick=function(){b.classList.remove("on");potg(best.id,function(){b.classList.add("on");});};}
   /* the little awards under the poses: most damage, most healing, most KOs, longest on the amp */
   function awards(R){var S=st.stat||{},out=[];function top(m,lab,unit){var bi=null,bv=0;R.forEach(function(r){var v=m(r);if(v>bv){bv=v;bi=r;}});if(bi&&bv>0)out.push('<div class="lb-aw"><i>'+lab+'</i><b>'+safeText(nameOf(bi.id),18)+'</b><em>'+Math.round(bv).toLocaleString()+unit+'</em></div>');}
@@ -12419,7 +12420,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.480",SERVER_VERSION="";
+var PAGE_VERSION="1.82.481",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13915,8 +13916,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.480"></script>
-<script src="keyquest.js?v=1.82.480"></script>
+<script src="lab.js?v=1.82.481"></script>
+<script src="keyquest.js?v=1.82.481"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and
