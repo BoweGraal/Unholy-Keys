@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.496
+- All heroes (touch): aiming a skill with the attack stick no longer auto-attacks while you aim. Tap a skill, drag the stick to aim, let go to fire; no swings/shots in between. (Confirmed: old build attacked, new build doesn't; the plain attack stick still attacks.)
+- Bassist: the resting bass is locked to his 8 facings and is the same hold on his body seen from each way round: in his right hand, head up and back over his right side. Walking a full circle steps it round him (front: up by his right side; side on: trailing up behind him; from behind: up past his right shoulder). Attacks unchanged.
+- Check: Bassist walk a slow 360; any hero, tap a skill and aim with the stick for a few seconds before letting go.
+
 ## v1.82.495
 - Keytar: the keytar now points exactly where you aim, overhead and straight down included (it used to tilt at most ~30°, so aiming up held it out sideways). On touch, a charged shot also keeps the stick's last aim when you let go.
 - Drummer: the standard weapon is now plain drumsticks; the big felt mallets only show with the level 7 "Big mallets" weapon (the standard sticks were drawn as mallets all along).
