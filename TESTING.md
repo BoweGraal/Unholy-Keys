@@ -1688,6 +1688,33 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.524
+- Accounts (Supabase), switched OFF until supabase-config.js has the project URL + anon key:
+  - Everyone gets a silent guest account on first play; progress (name, look, heroes, hero XP/unlocks, loadouts, favourites) saves to the cloud.
+  - Main menu "Sign in": Google / Discord / Apple / email link. A guest signing in keeps the same account (progress kept).
+  - On a new device, signing in brings your progress over (hero XP: best of both; the rest from the account) and reloads once.
+  - supabase/schema.sql: the profiles + friends tables with row-level security (run once in Supabase).
+- Check (after setup): play as a guest on the phone, Sign in with Google, then sign in on PC — same heroes and XP.
+
+## v1.82.523
+- Game menu: a spinning blue key in the top left whenever you're in a room or a game (phone and PC), Esc on a computer, Start on a controller. Inside: ZOOM - / % / + for whatever you're playing (tap the % to reset; saved per game, the room has its own), Resume, Fullscreen, Leave this game, Main menu. The old fullscreen button moved into it.
+- Esc in a game now opens the menu instead of quitting straight away (Leave this game is in the menu).
+- Roadie trap, second drop: aiming the other end now shows a solid beam from the end you put down to where the cable will land, with a white ring at the landing spot (it was a faint dotted line).
+- Check: phone — tap the key, zoom in/out in Push; PC — Esc; controller — Start. Roadie: drop one trap end, then aim the second.
+
+## v1.82.522
+- Training: 2 of the dummies are now YOUR teammates, standing a little behind the middle on your side. They slowly lose health (2.5% a second, down to 20%) so healers can practise. The rest are enemy dummies as before.
+- Check: training as a healer (Singer, Conductor, Lute) — heal the two teammates.
+
+## v1.82.521
+- Free dance WIDE (the default) is the normal room view again: you're drawn the same size as everyone else. NEAR zooms in and makes you bigger (what WIDE was wrongly showing on phones).
+- Push the Beat: the hero picker stays up until the gates open (not just until GO!), and walking round the start room doesn't close it; it closes when the gates open. READY still closes it.
+- Check: free dance on a phone (WIDE vs NEAR); start a Push match and wait — picker stays until the gates open.
+
+## v1.82.520
+- Party menu: the INVITE button top right is now a party button (👥 + how many people). Tap it: the room code, everyone in your room (not bots), and INVITE FRIENDS (share / copy the link).
+- Check: host a room, join from a second phone, tap the party button on both.
+
 ## v1.82.519
 - Main menu: Key Quest button removed (phone and TV menus) — pick Key Quest from the Jam session playlist. TV menu is now Jam session on top, Character + Practice below.
 

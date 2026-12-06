@@ -63,20 +63,22 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.519"></script>
-<script src="tune.js?v=1.82.519"></script>
-<script src="gfx.js?v=1.82.519"></script>
-<script src="chip.js?v=1.82.519"></script>
-<script src="assets.js?v=1.82.519"></script>
-<script src="art.js?v=1.82.519"></script>
-<script src="hero.js?v=1.82.519"></script>
-<script src="slots-world.js?v=1.82.519"></script>
-<script src="chart2.js?v=1.82.519"></script>
-<script src="qr.js?v=1.82.519"></script>
-<script src="voice.js?v=1.82.519"></script>
-<script src="instruments.js?v=1.82.519"></script>
-<script src="kart.js?v=1.82.519"></script>
-<script src="explain.js?v=1.82.519"></script>
+<script src="px8.js?v=1.82.524"></script>
+<script src="tune.js?v=1.82.524"></script>
+<script src="gfx.js?v=1.82.524"></script>
+<script src="chip.js?v=1.82.524"></script>
+<script src="assets.js?v=1.82.524"></script>
+<script src="art.js?v=1.82.524"></script>
+<script src="hero.js?v=1.82.524"></script>
+<script src="supabase-config.js?v=1.82.524"></script>
+<script src="accounts.js?v=1.82.524"></script>
+<script src="slots-world.js?v=1.82.524"></script>
+<script src="chart2.js?v=1.82.524"></script>
+<script src="qr.js?v=1.82.524"></script>
+<script src="voice.js?v=1.82.524"></script>
+<script src="instruments.js?v=1.82.524"></script>
+<script src="kart.js?v=1.82.524"></script>
+<script src="explain.js?v=1.82.524"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -98,12 +100,15 @@ canvas,img,svg{-webkit-user-drag:none;-webkit-touch-callout:none}
 /* fullscreen, top left on every screen (iPhones get the Home Screen tip instead) */
 #songReqBtn{display:none;position:fixed;right:10px;top:52px;z-index:70;padding:7px 10px;border-radius:10px;font:700 12px 'Silkscreen',ui-monospace,monospace;color:#fff;background:rgba(42,31,77,.92);border:1px solid #9cff4a;cursor:pointer}
 body.sr-ok #songReqBtn{display:block}
+#partyMenu{display:none;position:fixed;right:10px;top:calc(env(safe-area-inset-top) + 132px);z-index:72;width:220px;background:#120c26;border:2px solid #7f77dd;box-shadow:0 6px 24px rgba(0,0,0,.6);padding:8px;color:#fff}#partyMenu.on{display:block}#partyMenu .pm-h{display:flex;align-items:center;gap:6px;font:700 11px Silkscreen,monospace;color:#9a93c0;letter-spacing:1px}#partyMenu .pm-h b{color:#7DF3FF;flex:1}#partyMenu .pm-h button{background:none;border:0;color:#fff;cursor:pointer;font-size:14px}#partyMenu .pm-l{max-height:40vh;overflow:auto;margin:6px 0}#partyMenu .pm-p{display:flex;align-items:center;gap:7px;padding:5px 2px;font:700 13px system-ui;border-top:1px solid rgba(255,255,255,.07)}#partyMenu .pm-p i{width:10px;height:10px;flex:none}#partyMenu .pm-p em{color:#9a93c0;font-style:normal;font-size:11px}#partyMenu .pm-inv{width:100%;padding:9px;background:linear-gradient(135deg,#d3549f,#7f77dd);border:1px solid #ffb3e0;color:#fff;font:700 12px Silkscreen,monospace;cursor:pointer}body.party-host #partyMenu{top:calc(env(safe-area-inset-top) + 208px)}
 #inviteBtn{display:none;position:fixed;right:10px;top:96px;z-index:70;padding:7px 10px;border-radius:10px;font:700 12px 'Silkscreen',ui-monospace,monospace;color:#fff;background:linear-gradient(135deg,#d3549f,#7f77dd);border:1px solid #ffb3e0;cursor:pointer}body.sr-ok #inviteBtn,body.party-host #inviteBtn{display:block}body.party-host #inviteBtn{top:calc(env(safe-area-inset-top) + 172px)}body.party-tvmode #inviteBtn,body.host-play #inviteBtn,body.pu-on #inviteBtn,body.in-round #inviteBtn{display:none!important}
 #songReq{display:none;position:fixed;inset:0;z-index:200;background:rgba(5,3,12,.7);align-items:center;justify-content:center}#songReq.on{display:flex}
 #songReq .sr-in{width:min(360px,90vw);background:#16112a;border:2px solid #7F77DD;border-radius:12px;padding:14px;color:#eee;font:13px system-ui;display:flex;flex-direction:column;gap:6px}
 #songReq b{font:700 15px 'Silkscreen',ui-monospace,monospace}#songReq small{opacity:.7}#songReq label{margin-top:6px;opacity:.85}
 #songReq .sr-row{display:flex;gap:6px}#songReq input{flex:1;min-width:0;padding:9px;border-radius:8px;border:1px solid #5a4cb0;background:#0c0918;color:#fff;font:14px system-ui}
 #songReq button{padding:9px 12px;border-radius:8px;border:1px solid #5a4cb0;background:#2d2360;color:#fff;font:700 13px system-ui;cursor:pointer}#songReq #srMsg{min-height:18px;color:#F5C518}
+#gmKey{display:none;position:fixed;left:10px;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:74;width:40px;height:40px;padding:2px;background:rgba(14,10,28,.85);border:2px solid #3DF2FF;box-shadow:0 0 10px rgba(61,242,255,.45);cursor:pointer}#gmKey.on{display:block}#gmKey canvas{width:32px;height:32px;image-rendering:pixelated;display:block}body #vFsBtn{display:none!important}
+#gameMenu{display:none;position:fixed;inset:0;z-index:95;background:rgba(5,3,14,.6);align-items:center;justify-content:center}#gameMenu.on{display:flex}#gameMenu .gm-box{width:min(300px,86vw);background:#120c26;border:3px solid #3DF2FF;box-shadow:0 0 18px rgba(61,242,255,.35);padding:14px;display:flex;flex-direction:column;gap:8px;color:#fff}#gameMenu .gm-box>b{font:800 20px Silkscreen,monospace;color:#7DF3FF;text-align:center;letter-spacing:2px}#gameMenu .gm-lh{font:700 11px Silkscreen,monospace;color:#9a93c0;letter-spacing:1px}#gameMenu button{padding:11px;background:#241c44;border:2px solid #5a4b98;color:#fff;font:700 14px Silkscreen,monospace;cursor:pointer}#gameMenu .gm-z{display:flex;gap:6px}#gameMenu .gm-z button{flex:1;font-size:20px;padding:8px}#gameMenu .gm-z .gm-zv{flex:1.4;font-size:14px}#gameMenu .gm-home{background:#3a1830;border-color:#b8407a}
 #vFsBtn{position:fixed;left:10px;top:10px;z-index:70;padding:7px 10px;border-radius:10px;font:700 13px 'Silkscreen',ui-monospace,monospace;color:#ddd;background:rgba(20,18,32,.85);border:1px solid rgba(127,119,221,.5);cursor:pointer}
 #vFsBtn:hover{color:#fff;border-color:#D354A0}
 #vFsTip{display:none;position:fixed;left:50%;top:56px;transform:translateX(-50%);z-index:9500;width:min(420px,90vw);background:#1c1830;border:1px solid #D354A0;color:#fff;font:13px/1.45 'Silkscreen',ui-monospace,monospace;padding:12px 14px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
@@ -145,7 +150,8 @@ body.gaming-push #pmChip{display:none}
 #pmCard{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);z-index:270;display:none;text-align:center;font:700 14px 'Silkscreen',ui-monospace,monospace;background:#120e22;border:4px solid #F5C518;box-shadow:6px 6px 0 #000;padding:14px 20px;color:#fff;min-width:240px;pointer-events:none}
 #pmCard.on{display:block;animation:pmPop .35s steps(4)}#pmCard b{display:block;font-size:24px;margin:4px 0}#pmCard small{display:block;font-size:11px;color:#c9c2f0;margin-top:4px}
 @keyframes pmPop{0%{transform:translate(-50%,-50%) scale(.6)}100%{transform:translate(-50%,-50%) scale(1)}}
-#mmKQ{display:none!important}.mm-tvp{background:#2f6e4a!important}.mm-kq{background:#123a4a!important;border-color:#3DF2FF!important;box-shadow:0 0 12px rgba(61,242,255,.45)}.mm-party{background:#b8407a!important}
+#mmKQ{display:none!important}.mm-acct{background:#1d3a5c!important;border-color:#5aa9ff!important}.mm-btns #mmAcct[hidden]{display:none!important}
+#acctBox{position:fixed;inset:0;z-index:96;background:rgba(5,3,14,.7);display:flex;align-items:center;justify-content:center}#acctBox .ab{width:min(340px,90vw);background:#120c26;border:3px solid #5aa9ff;padding:16px;color:#fff;display:flex;flex-direction:column;gap:8px}#acctBox b{font:800 18px Silkscreen,monospace;color:#7DF3FF;text-align:center}#acctBox p{margin:0;font:13px/1.4 system-ui;color:#c9c3e6;text-align:center}#acctBox button{padding:11px;background:#241c44;border:2px solid #5a4b98;color:#fff;font:700 14px Silkscreen,monospace;cursor:pointer}#acctBox input{padding:10px;background:#0e0a1e;border:2px solid #5a4b98;color:#fff;font:14px system-ui}#acctBox .ab-row{display:flex;gap:6px}#acctBox .ab-row>*{flex:1}#acctBox .ab-x{background:#2a1830;border-color:#b8407a}.mm-tvp{background:#2f6e4a!important}.mm-kq{background:#123a4a!important;border-color:#3DF2FF!important;box-shadow:0 0 12px rgba(61,242,255,.45)}.mm-party{background:#b8407a!important}
 #partyEngine{position:fixed;left:0;bottom:0;width:480px;height:360px;opacity:0.01;pointer-events:none;border:0;z-index:-1}   /* big enough that YouTube will play in it (and run its ads), but unseen behind everything */
 #partyWait{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(8,5,18,.92);color:#fff;font:700 16px 'Silkscreen',ui-monospace,monospace}#partyWait small{font:12px system-ui;opacity:.75}
 .party-toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:260;background:#16112a;border:2px solid #F5C518;color:#fff;padding:8px 14px;font:700 13px system-ui;max-width:90vw;text-align:center}
@@ -1175,7 +1181,7 @@ select option,select optgroup{background:#1a1530;color:#fff}select option:checke
 <body>
 
 <!-- JOIN SCREEN -->
-<button id="vFsBtn" title="Fullscreen">&#9974;</button><button id="songReqBtn" title="Add a song to the playlist">&#127925; ADD SONG</button><button id="inviteBtn" title="Invite friends: text them the link to this room">&#128233; INVITE</button>
+<button id="vFsBtn" title="Fullscreen">&#9974;</button><button id="songReqBtn" title="Add a song to the playlist">&#127925; ADD SONG</button><button id="inviteBtn" title="Your party: who's here and invite friends">&#128101; 1</button>
 <div id="songReq"><div class="sr-in"><b>&#127925; Add a song</b><small id="srSub">The host sees it and adds it to the playlist.</small>
 <label>Paste a YouTube link</label><div class="sr-row"><input id="srYt" type="text" placeholder="https://youtu.be/…" autocomplete="off" spellcheck="false"><button id="srYtGo">Send</button></div>
 <label>or one of the game's songs</label><div class="sr-row"><select id="srTrack"></select><button id="srTrackGo">Add</button></div><label>or a song from your phone</label><button id="srFile">&#128193; Choose a song file</button><div id="srMsg"></div><div id="srUp"></div><button id="srClose">Close</button></div></div>
@@ -1198,6 +1204,7 @@ select option,select optgroup{background:#1a1530;color:#fff}select option:checke
       <button class="mm-btn mm-story" id="mmStory">&#128214; New game<small>story preview · make you and your partner</small></button>
       <button class="mm-btn mm-studio" id="mmStudio">&#127899; Studio<small>instruments, live show, recording &amp; creator tools</small></button>
       <button class="mm-btn mm-inst" id="mmInst"><i class="pxi" data-pxi="keys"></i> Instrument<small>play the phone instrument</small></button>
+      <button class="mm-btn mm-acct" id="mmAcct" hidden><i class="pxi" data-pxi="palette"></i> <span class="ac-l">Account</span><small class="ac-s">sign in to play on any device</small></button>
       <button id="mmTvToggle">&#128250; TV MODE MENU</button>
     </div>
     <button id="mmUpd" type="button" onclick="ukCheckUpdate(this)" style="display:block;margin:10px auto 0;background:none;border:1px solid rgba(255,255,255,.25);color:rgba(255,255,255,.75);font:700 11px 'Silkscreen',ui-monospace,monospace;padding:6px 12px;border-radius:8px;cursor:pointer">&#8635; Check for update</button>
@@ -2257,11 +2264,21 @@ function mkCommit(){var L=MAKER.get();savedLook=JSON.parse(JSON.stringify(L));my
   try{localStorage.setItem("uk_look",ART.looks.pack(L));}catch(e){}MAKER.reset(L);mkSync(L);}
 (function(){var cb=document.getElementById("prVibe");if(!cb)return;try{cb.checked=localStorage.getItem("uk_vibe")==="1";}catch(e){}cb.onchange=function(){try{localStorage.setItem("uk_vibe",cb.checked?"1":"0");}catch(e){}};})();   /* practice: song effects switch (off by default) */
 /* invite: anyone in a room can text friends the link (the phone's share sheet, or copy it) */
-(function(){var b=document.getElementById("inviteBtn");if(!b)return;b.onclick=function(){var cd=roomCode||((document.getElementById("roomLbl")||{}).textContent||"").replace(/.*:\s*/,"").trim();if(!/^[A-Z0-9]{4}$/i.test(cd))return;cd=cd.toUpperCase();
+(function(){var b=document.getElementById("inviteBtn");if(!b)return;var ukInvite=window.ukInvite=function(){var cd=roomCode||((document.getElementById("roomLbl")||{}).textContent||"").replace(/.*:\s*/,"").trim();if(!/^[A-Z0-9]{4}$/i.test(cd))return;cd=cd.toUpperCase();
   var wq=location.search.match(/[?&](ws=[^&]+)/),url=location.origin+location.pathname+"?room="+cd+(wq?"&"+wq[1]:""),txt="Come play Unholy Keys with me! Room "+cd+": "+url;
   if(navigator.share){navigator.share({title:"Unholy Keys",text:"Come play Unholy Keys with me! Room "+cd,url:url}).catch(function(){});return;}
-  var done=function(){b.innerHTML="&#10003; LINK COPIED";setTimeout(function(){b.innerHTML="&#128233; INVITE";},1800);},fb=function(){var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(x){prompt("Copy this invite:",txt);}ta.remove();};
-  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,fb);else fb();};})();
+  var done=function(){var pi=document.querySelector("#partyMenu .pm-inv");if(pi){pi.innerHTML="&#10003; LINK COPIED";setTimeout(function(){pi.innerHTML="&#128233; INVITE FRIENDS";},1800);}},fb=function(){var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(x){prompt("Copy this invite:",txt);}ta.remove();};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,fb);else fb();};
+  /* the party menu: top right, who's in your room + invite */
+  var m=document.createElement("div");m.id="partyMenu";document.body.appendChild(m);
+  function esc2(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function people(){var L=[];if(myId&&myId!=="me")L.push({id:myId,n:myName||"You",me:1});for(var id in viewers){if(id===myId)continue;var v=viewers[id];if(!v||v.bot||/^bot/i.test(id))continue;L.push({id:id,n:v.name||"Someone"});}return L;}
+  function draw(){var L=people(),cd=(roomCode||"").toUpperCase();b.innerHTML="&#128101; "+Math.max(1,L.length);
+    if(!m.classList.contains("on"))return;m.innerHTML='<div class="pm-h">PARTY <b>'+esc2(cd)+'</b><button data-pm="x">&#10005;</button></div><div class="pm-l">'+L.map(function(p){return '<div class="pm-p'+(p.me?' me':'')+'"><i style="background:'+((viewers[p.id]&&viewers[p.id].color)||myColor)+'"></i>'+esc2(p.n)+(p.me?' <em>you</em>':'')+'</div>';}).join("")+'</div><button data-pm="inv" class="pm-inv">&#128233; INVITE FRIENDS</button>';}
+  b.onclick=function(ev){ev.stopPropagation();m.classList.toggle("on");draw();};
+  m.addEventListener("click",function(ev){ev.stopPropagation();var a=ev.target.getAttribute("data-pm");if(a==="x")m.classList.remove("on");else if(a==="inv")ukInvite();});
+  document.addEventListener("click",function(){m.classList.remove("on");});
+  setInterval(draw,1000);draw();})();
 /* favourite looks: up to 12 saved in this browser. Tap one to switch to it (then Save changes to wear it), x to forget it */
 var MKFAV=(function(){var K="uk_favs",box=document.getElementById("mkFavs");if(!box)return null;var row=box.querySelector(".mf-row");
   function get(){try{var a=JSON.parse(localStorage.getItem(K)||"[]");return Array.isArray(a)?a.filter(function(x){return typeof x==="string";}):[];}catch(e){return [];}}
@@ -2354,6 +2371,21 @@ var MENU=(function(){
     document.body.appendChild(d);d.addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b&&ev.target!==d)return;var h=b?b.getAttribute("data-h"):"x";d.remove();
       if(h==="host")PARTYHOST.start({tv:false,push:true});else if(h==="join")view("join");});};   /* host (public / private), find a game, join with a code, or practice */
   document.getElementById("mmTvp").onclick=function(){saveName();TVP.enter();};
+  /* Account: shown once accounts are switched on (supabase-config.js). Guests are signed in silently; this links a real sign-in */
+  (function(){var b=document.getElementById("mmAcct");if(!b||typeof ACCOUNT==="undefined")return;
+    ACCOUNT.on(function(a){b.hidden=!a.on;var l=b.querySelector(".ac-l"),sm=b.querySelector(".ac-s");if(a.signedIn){l.textContent="Account";sm.textContent="signed in"+(a.email?" · "+a.email:a.providers.length?" with "+a.providers[0]:"")+" · progress saved";}else{l.textContent="Sign in";sm.textContent="save your progress · play on any device";}});
+    function esc3(t){return String(t||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+    b.onclick=function(){var a=ACCOUNT.info(),d=document.createElement("div");d.id="acctBox";
+      d.innerHTML='<div class="ab">'+(a.signedIn?'<b>&#128100; Account</b><p>Signed in'+(a.email?' as '+esc3(a.email):'')+'. Your heroes, XP, unlocks and look are saved to your account. Sign in the same way on another phone or PC to carry on there.</p><button data-ab="out">Sign out</button>':
+        '<b>&#128100; Sign in</b><p>Your progress is saved on this device. Sign in to keep it safe and play on your phone and PC with the same heroes and unlocks.</p>'+
+        '<button data-ab="google">Google</button><button data-ab="discord">Discord</button><button data-ab="apple">Apple</button><div class="ab-row"><input id="abMail" type="email" placeholder="or your email" autocomplete="email"><button data-ab="mail" style="flex:0 0 auto">Send link</button></div><p id="abMsg"></p>')+
+        '<button data-ab="x" class="ab-x">Close</button></div>';
+      document.body.appendChild(d);var msg=function(t){var m=d.querySelector("#abMsg");if(m)m.textContent=t;};
+      d.addEventListener("click",function(ev){var t=ev.target.closest("[data-ab]");if(!t){if(ev.target===d)d.remove();return;}var k=t.getAttribute("data-ab");
+        if(k==="x"){d.remove();return;}
+        if(k==="out"){ACCOUNT.signOut().then(function(){d.remove();});return;}
+        if(k==="mail"){var em=(d.querySelector("#abMail").value||"").trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){msg("Type your email first");return;}msg("Sending…");ACCOUNT.emailLink(em).then(function(r){if(r&&r.error)msg("Couldn't send: "+r.error.message);else msg("Check your email and tap the link (on this device).");}).catch(function(e){msg("Couldn't send: "+(e&&e.message||e));});return;}
+        ACCOUNT.save();ACCOUNT.signIn(k).then(function(r){if(r&&r.error)msg("Couldn't sign in: "+r.error.message);}).catch(function(e){msg("Couldn't sign in: "+(e&&e.message||e));});});};})();
   /* TV mode menu: on a TV / computer (never a phone). On with ?tv, when a controller connects, or by the toggle; remembered */
   (function(){var tg=document.getElementById("mmTvToggle"),touch=window.matchMedia&&matchMedia("(hover:none) and (pointer:coarse)").matches;
     function set(v){document.body.classList.toggle("mm-tv",!!v);var tl=document.querySelector("#mmTvp .tvp-l");if(tl)tl.textContent=v?"Practice":"TV practice";if(tg)tg.innerHTML=v?"&#9776; FULL MENU":"&#128250; TV MODE MENU";try{localStorage.setItem("uk_tvmenu",v?"1":"0");}catch(e){}}
@@ -2579,15 +2611,34 @@ var GZS={};try{GZS=JSON.parse(localStorage.getItem("uk_gz")||"{}")||{};}catch(e)
 var GZ_PC=!!(window.matchMedia&&matchMedia("(pointer:fine)").matches);
 function gzDef(k){return k==="free"&&GZ_PC?1.5:k==="fish"?1.35:k==="sweep"?2.4:1;}   /* the supermarket: close in on you, the camera follows (the store is life size, bigger than the screen) */   /* fishing: a little closer, so the line and the fish are easy to see */   /* a computer: free dance starts at 150% */
 var GZ_ON=/[?&]zoom\b/.test(location.search);   /* the zoom control is off for now: only with ?zoom in the address (saved zooms only apply then too) */
-window.ukGZ=function(k){if(TVSCREEN)return 1;var z=(GZ_ON||k==="ksoc")&&k&&+GZS[k];return z>0.2&&z<5?z:gzDef(k);};
-var GZNAME={run:"Music run",sweep:"Sweep",ctf:"CTF",kflag:"Kart flag",ksoc:"Kart soccer",ski:"Ski",kart:"Mars Rally",pipe:"Half pipe",free:"Free dance",mosh:"Mosh pit",skate:"Roller rink",ice:"Ice rink",keepy:"Keepy uppy",walk:"Walk race",step:"Step dance",aim:"Target dance",keys:"Note highway",keys4:"Highway 4 keys",crowd:"Crowd vote",fish:"Fishing",pond:"Pool fishing",dungeon:"Dungeon",sweep:"The Big Sweep",boats:"Bumper boats",ball:"Ball run",dragon:"Dragon riders",swim:"Coin dive",push:"Push the beat"};
-function gzKey(){var m=typeof GAME!=="undefined"&&GAME.mode;if(!m)return null;if(m==="ctf")return document.body.classList.contains("ctf-soc")?"ksoc":document.body.classList.contains("ctf-kart")?"kflag":"ctf";if(m==="skate"&&typeof ICE!=="undefined"&&ICE)return "ice";return m;}
+window.ukGZ=function(k){if(TVSCREEN)return 1;var z=k&&+GZS[k];return z>0.2&&z<5?z:gzDef(k);};
+var GZNAME={room:"Room",run:"Music run",sweep:"Sweep",ctf:"CTF",kflag:"Kart flag",ksoc:"Kart soccer",ski:"Ski",kart:"Mars Rally",pipe:"Half pipe",free:"Free dance",mosh:"Mosh pit",skate:"Roller rink",ice:"Ice rink",keepy:"Keepy uppy",walk:"Walk race",step:"Step dance",aim:"Target dance",keys:"Note highway",keys4:"Highway 4 keys",crowd:"Crowd vote",fish:"Fishing",pond:"Pool fishing",dungeon:"Dungeon",sweep:"The Big Sweep",boats:"Bumper boats",ball:"Ball run",dragon:"Dragon riders",swim:"Coin dive",push:"Push the beat"};
+function gzKey(){var m=typeof GAME!=="undefined"&&GAME.mode;if(!m){var vv=document.getElementById("venue");return vv&&vv.classList.contains("on")&&!TVSCREEN?"room":null;}if(m==="ctf")return document.body.classList.contains("ctf-soc")?"ksoc":document.body.classList.contains("ctf-kart")?"kflag":"ctf";if(m==="skate"&&typeof ICE!=="undefined"&&ICE)return "ice";return m;}
 function gzUI(){var k=gzKey(),show=!!k&&GZ_ON,b=document.getElementById("gzBox");
   if(!b){if(!show)return;b=document.createElement("div");b.id="gzBox";b.innerHTML='<button data-z="-1" aria-label="Zoom out">\u2212</button><span title="Tap to reset to 100%"></span><button data-z="1" aria-label="Zoom in">+</button>';document.body.appendChild(b);
     b.addEventListener("pointerdown",function(e){e.preventDefault();e.stopPropagation();var t=e.target.closest("[data-z],span"),k2=gzKey();if(!t||!k2)return;
       var z=window.ukGZ(k2);z=t.tagName==="SPAN"?1:Math.max(0.5,Math.min(2.5,Math.round((z+0.1*(+t.getAttribute("data-z")))*10)/10));if(Math.abs(z-gzDef(k2))<0.001)delete GZS[k2];else GZS[k2]=z;try{localStorage.setItem("uk_gz",JSON.stringify(GZS));}catch(x){}gzUI();},true);}
   b.classList.toggle("on",show);if(show)b.querySelector("span").textContent=(GZNAME[k]||k)+" "+Math.round(window.ukGZ(k)*100)+"%";}
 setInterval(gzUI,400);
+/* the game menu: the blue key (top left), Esc on a computer, Start on a controller. Zoom in / out for whatever you're playing, fullscreen, leave */
+var GMENU=(function(){var k=null,m=null,open=false;
+  function venueOn(){var v=document.getElementById("venue");return !!v&&v.classList.contains("on")&&!TVSCREEN;}
+  function build(){k=document.createElement("button");k.id="gmKey";k.title="Menu (Esc · Start)";k.setAttribute("aria-label","Menu");var c=document.createElement("canvas");c.width=34;c.height=34;k.appendChild(c);document.body.appendChild(k);
+    var t0=performance.now();(function spin(){var g=c.getContext("2d");g.clearRect(0,0,34,34);try{ART.neonKey(g,17,17,2,"#3DF2FF",((performance.now()-t0)/4000)%1,0.9);}catch(e){}requestAnimationFrame(spin);})();
+    k.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();k.blur();toggle();});
+    m=document.createElement("div");m.id="gameMenu";document.body.appendChild(m);
+    m.addEventListener("click",function(e){e.stopPropagation();var b=e.target.closest("[data-gm]");if(!b){if(e.target===m)toggle(false);return;}var a=b.getAttribute("data-gm"),gk=gzKey();
+      if(a==="zi"||a==="zo"||a==="zr"){if(!gk)return;var z=window.ukGZ(gk);z=a==="zr"?gzDef(gk):Math.max(gk==="room"||gk==="free"?1:0.5,Math.min(2.5,Math.round((z+(a==="zi"?0.1:-0.1))*10)/10));if(Math.abs(z-gzDef(gk))<0.001)delete GZS[gk];else GZS[gk]=z;try{localStorage.setItem("uk_gz",JSON.stringify(GZS));}catch(x){}draw();return;}
+      if(a==="fs"){var fb=document.getElementById("vFsBtn");if(fb)fb.click();return;}
+      if(a==="leave"){toggle(false);if(GAME.mode){GAME.stop();if(ROUND.active())ROUND.sitOut();if(window.ukPracticeStop)window.ukPracticeStop();}return;}
+      if(a==="home"){if(confirm("Leave the room and go back to the main menu?"))location.href=location.pathname+(location.search.match(/[?&]ws=[^&]+/)?"?"+location.search.match(/[?&](ws=[^&]+)/)[1]:"");return;}
+      toggle(false);});}
+  function draw(){if(!m)return;var gk=gzKey(),z=gk?Math.round(window.ukGZ(gk)*100):100;
+    m.innerHTML='<div class="gm-box"><b>MENU</b>'+(gk?'<div class="gm-lh">ZOOM · '+(GZNAME[gk]||gk)+'</div><div class="gm-z"><button data-gm="zo" aria-label="Zoom out">-</button><button data-gm="zr" class="gm-zv" title="Reset">'+z+'%</button><button data-gm="zi" aria-label="Zoom in">+</button></div>':'')+
+      '<button data-gm="x">&#9654; Resume</button><button data-gm="fs">&#9974; Fullscreen</button>'+(GAME.mode?'<button data-gm="leave">&#10005; Leave this game</button>':'')+'<button data-gm="home" class="gm-home">&#8962; Main menu</button></div>';}
+  function toggle(v){if(!m)return;open=v===undefined?!open:!!v;if(open&&!venueOn())open=false;m.classList.toggle("on",open);if(open)draw();}
+  setInterval(function(){if(!k&&document.body)build();if(k)k.classList.toggle("on",venueOn());if(open&&!venueOn())toggle(false);},400);
+  return{toggle:toggle,isOpen:function(){return open;},venueOn:venueOn};})();
 window.ukGzSet=function(k,z){if(z===1)delete GZS[k];else GZS[k]=z;try{localStorage.setItem("uk_gz",JSON.stringify(GZS));}catch(x){}};   /* test hook */
 /* scroll-wheel zoom on the venue floor (PC): wheel up zooms in, wheel down out, anchored low so the dancers grow upward; taps are mapped back through it */
 var VZ=1,VZ_AY=0.62,FD_WIDE=true;   /* free dance: the WIDE button shows the whole room at normal zoom */
@@ -3456,7 +3507,7 @@ document.addEventListener("keydown",function(e){
   if(d){e.preventDefault();setHeld(d,true);return;}
   if(e.key==="Enter"||e.code==="KeyT"){e.preventDefault();openTalk();return;}
   if(e.code==="Space"){e.preventDefault();if(!e.repeat)GAME.toggle();return;}
-  if(e.key==="Escape"&&GAME.mode){e.preventDefault();GAME.stop();if(ROUND.active())ROUND.sitOut();if(window.ukPracticeStop)window.ukPracticeStop();return;}
+  if(e.key==="Escape"&&GAME.mode){e.preventDefault();GMENU.toggle();return;}
 });
 var LIMBKEY={KeyD:0,KeyK:1,KeyF:2,KeyJ:3};   /* left arm, right arm, left leg, right leg */
 var HWKEY={KeyA:0,KeyS:1,KeyD:2,KeyF:3,KeyG:4,KeyH:5,KeyJ:6};   /* note highway lanes */
@@ -4506,7 +4557,7 @@ var GAME=(function(){
       var L=ui.querySelector('.fd-turn[data-turn="1"]'),R=ui.querySelector('.fd-turn[data-turn="-1"]');   /* turn right sits on the left edge, turn left on the right */if(L){L.style.left=(6-r.left)+"px";L.style.right="auto";}if(R){R.style.right=(6-(window.innerWidth-r.right))+"px";R.style.left="auto";}};   /* the turn arrows sit out at the screen edges, beside the hand controls */
     window.addEventListener("resize",placeTurns);setInterval(placeTurns,1000);setTimeout(placeTurns,50);
     var wb=ui.querySelector(".fd-mini [data-wide]");if(wb&&wb.parentNode.parentNode!==ui)ui.appendChild(wb.parentNode);   /* top left corner, clear of the dance lists and style tabs */
-    if(wb){var placeWide=function(){var m=wb.parentNode;m.style.left="";[ui.querySelector(".fd-l"),document.getElementById("vFsBtn")].forEach(function(c){if(!c)return;var q=c.getBoundingClientRect(),r=m.getBoundingClientRect();if(q.width&&q.top<r.bottom&&q.bottom>r.top&&q.left<r.right&&q.right>r.left)m.style.left=Math.round(q.right+8)+"px";});};   /* clear of the fullscreen button too */   /* landscape: the dance list runs to the top, so sit just right of it */
+    if(wb){var placeWide=function(){var m=wb.parentNode;m.style.left="";[ui.querySelector(".fd-l"),document.getElementById("vFsBtn"),document.getElementById("gmKey")].forEach(function(c){if(!c)return;var q=c.getBoundingClientRect(),r=m.getBoundingClientRect();if(q.width&&q.top<r.bottom&&q.bottom>r.top&&q.left<r.right&&q.right>r.left)m.style.left=Math.round(q.right+8)+"px";});};   /* clear of the fullscreen button too */   /* landscape: the dance list runs to the top, so sit just right of it */
       window.addEventListener("resize",placeWide);setInterval(placeWide,1000);setTimeout(placeWide,60);
       var wl=function(){wb.innerHTML='<span class="'+(FD_WIDE?"on":"")+'">WIDE</span><span class="'+(FD_WIDE?"":"on")+'">NEAR</span>';wb.title=FD_WIDE?"Showing the whole room (tap to zoom in on you)":"Zoomed in on you (tap to see the whole room)";};wl();wb.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();wb.blur();FD_WIDE=!FD_WIDE;try{localStorage.setItem("uk_fdwide",FD_WIDE?"1":"0");}catch(x){}wl();});}
     var jb=ui.querySelector(".fd-jump");if(jb)jb.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();jb.blur();react("jump");jb.classList.add("pop");setTimeout(function(){jb.classList.remove("pop");},150);});
@@ -4647,7 +4698,7 @@ var GAME=(function(){
   /* ---------- free dance ----------
      You dance right on the floor (or centre stage on your spotlight turn), where you can still see the
      stage. Grab a hand or foot on your own character and drag it; tap anywhere else on the floor to walk there. */
-  function freeS(){return DEVICE.kind==='pc'?3:4;}   /* bigger on touch screens, so the hands and feet are easy to grab */
+  function freeS(){return FD_WIDE?2:DEVICE.kind==='pc'?3:4;}   /* WIDE: you're the same size as everyone (the normal room view); NEAR: bigger, so the hands and feet are easy to see */   /* bigger on touch screens, so the hands and feet are easy to grab */
   function ptr(e){var r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];}
   function limbKey(i,on){
     if(mode!=="free")return;
@@ -8695,7 +8746,7 @@ var CTFG=(function(){
 function padShown(){return window.UKIN?UKIN.dev==="pad":!!(window.UKPAD&&UKPAD.on);}   /* button hints follow what you're playing with right now */
 var PUSH_PAD_HINT="\uD83C\uDFAE L stick: move \u00B7 R stick: aim \u00B7 R1: fire \u00B7 R2: alt fire \u00B7 L1 / \u25A1: spell 1 \u00B7 L2 / \u25CB: spell 2 \u00B7 \u25B3: ultimate \u00B7 \u2715: jump";
 var PUSHG=(function(){
-  var wasPad=false;var P=ART.PUSH,C=ART.CTF,on=false,map=null,I=null,st=null,me={x:0,y:0},face=0,f8=0,kb=[0,0],team=0,lastT=0,bots={},anim={},MUZ={},HANDS={},RSP={},rspN=0,fx=[],picked="bass",pickOpen=false,cv=null,g=null,GO_BEAT=8,goCnt=-1,lastV=null,
+  var wasPad=false,wasGated=true;var P=ART.PUSH,C=ART.CTF,on=false,map=null,I=null,st=null,me={x:0,y:0},face=0,f8=0,kb=[0,0],team=0,lastT=0,bots={},anim={},MUZ={},HANDS={},RSP={},rspN=0,fx=[],picked="bass",pickOpen=false,cv=null,g=null,GO_BEAT=8,goCnt=-1,lastV=null,
       shakeAt=-1e9,cmb=0,swEnd=0,wallOn=false,wantWall=false,dead=false,deadSeen=0,hudSig="",won=-1,lastTick=0,ptsSent=0,spect=false;
   var COMBO=600,SWDUR=[0,320,240,420],COMBO_REST=380;   /* the breather after a 3rd hit (it was missing: the 3rd hit of the Bassist and Blade dancer combos threw an error and never went out) */
   function $(id){return document.getElementById(id);}
@@ -8720,16 +8771,19 @@ var PUSHG=(function(){
   /* ---- the training area (practice > Team > Training): every bot is a dummy on the other team that stands still and
      never fights back; knocked out, it's back in 1.5 s at its spot. Swap stations sit round the map (walk onto one to
      change fighter), the amp stays put and there's no winner, so you can try every hero's moves */
-  var TRAIN=false,TSPOT={};
+  var TRAIN=false,TSPOT={},TMATE={},tmLast=0;window.ukTrainMates=function(){var o={};for(var m in TMATE)o[m]=st&&[Math.round(st.hp[m]),P.maxHp(st,m),st.teams[m]];return o;};
   function trainSpot(d,off){var q=P.at(I,Math.max(1,Math.min(I.len-1,d))),q2=P.at(I,Math.max(1,Math.min(I.len-1,d+0.5))),dx=q2[0]-q[0],dy=q2[1]-q[1],L=Math.hypot(dx,dy)||1,x=q[0]-dy/L*off,y=q[1]+dx/L*off;
     for(var k=0;k<6&&I.solid&&I.solid(x,y);k++){off*=0.6;x=q[0]-dy/L*off;y=q[1]+dx/L*off;}return [x,y];}
   function trainSetup(){st.train=1;var mid=st.cart.mid||I.len/2;st.teams[myId]=0;var bl=Object.keys(viewers).filter(function(k){return k.indexOf("bot")===0;});TSPOT={};
-    bl.forEach(function(id,i){st.teams[id]=1;var off=(i%2?1:-1)*(1.2+(i%3)*0.7);TSPOT[id]=trainSpot(mid+2+i*1.6,off);});
+    TMATE={};var mates=bl.length>=4?2:bl.length>=3?1:0;   /* the first bots stand behind you on YOUR team, slowly losing health: healing practice */
+    bl.forEach(function(id,i){if(i<mates){st.teams[id]=0;TMATE[id]=1;TSPOT[id]=trainSpot(mid-3-i*1.4,(i%2?1:-1)*1.4);return;}var j=i-mates;st.teams[id]=1;var off=(j%2?1:-1)*(1.2+(j%3)*0.7);TSPOT[id]=trainSpot(mid+2+j*1.6,off);});
     st.xpads=[edgeSpot(mid-5,1),edgeSpot(mid-8,-1),edgeSpot(mid-11,1)];}   /* behind you, on your side of the dummies, out at the walls */
   function edgeSpot(d,side){var q=P.at(I,Math.max(1,Math.min(I.len-1,d))),q2=P.at(I,Math.max(1,Math.min(I.len-1,d+0.5))),dx=q2[0]-q[0],dy=q2[1]-q[1],L=Math.hypot(dx,dy)||1,nx=-dy/L*side,ny=dx/L*side,off=0,last=0;   /* training swap pads: out at the outer edge of the floor beside the track, away from the dummies */
     while(off<14){off+=0.25;if(I.solid&&I.solid(q[0]+nx*off,q[1]+ny*off))break;last=off;}var o2=Math.max(1.5,last-0.8);return [q[0]+nx*o2,q[1]+ny*o2];}
   function trainTick(now){if(!TRAIN||!st)return;st.cart.d=st.cart.mid||st.cart.d;st.win=-1;
-    for(var id in TSPOT){if(st.dead[id]&&st.dead[id]>now+1500)st.dead[id]=now+1500;}}   /* dummies come back fast */
+    for(var id in TSPOT){if(st.dead[id]&&st.dead[id]>now+1500)st.dead[id]=now+1500;}
+    var tdt=tmLast?Math.min(0.25,(now-tmLast)/1000):0;tmLast=now;
+    for(var m in TMATE){if(st.dead[m]||st.hp[m]===undefined)continue;var mx=P.maxHp(st,m);if(st.hp[m]>mx*0.2)st.hp[m]=Math.max(mx*0.2,st.hp[m]-mx*0.025*tdt);}}   /* teammates bleed 2.5% a second down to 20%: heal them */   /* dummies come back fast */
   function start(round){try{var pc0=localStorage.getItem("uk_push_cls");if(P.CLASSES[pc0])picked=pc0;}catch(e){}on=true;goCnt=-1;won=-1;var rp=round&&round.push;
     map=rp&&rp.map&&rp.map.path?rp.map:localMap();I=P.info(map);
     st=P.newState(I,Object.keys(viewers).filter(function(k){return viewers[k]!==PH;}));if(rp)P.mirror(st,rp,Date.now());
@@ -9053,7 +9107,10 @@ var PUSHG=(function(){
       if(!ce){var tdd=dropDist(armed==="xsp1"?P.TURRET.far:P.TRAP.far);line(tdd,z);var tx2=V.X(me.x+cc*tdd),ty2=V.Y(me.y+ss*tdd);g.globalAlpha=pul+0.2;g.strokeStyle=ak.c;ART.PX.ringO(g,tx2,ty2,V.s*0.4,V.s*0.22,0,Math.max(2,z));g.globalAlpha=1;}
       if(ce){var cL=cableLen(ce),ex=ce.x+cc*cL,ey=ce.y+ss*cL;   /* one end down: the cable runs from it the way you aim, as long as you push */
         g.globalAlpha=pul+0.2;g.strokeStyle=ak.c;ART.PX.ringO(g,V.X(ex),V.Y(ey),V.s*0.4,V.s*0.22,0,Math.max(2,z));ART.PX.ringO(g,V.X(ce.x),V.Y(ce.y),V.s*0.3,V.s*0.16,0,Math.max(2,z));
-        g.globalAlpha=pul+0.25;g.strokeStyle=ak.c;g.lineWidth=Math.max(2,z);g.setLineDash([z*3,z*2]);g.beginPath();g.moveTo(V.X(ce.x),V.Y(ce.y));g.lineTo(V.X(ex),V.Y(ey));g.stroke();g.setLineDash([]);g.globalAlpha=1;}}   /* the trap lands at the end of the line; with one end down, the cable runs from it */
+        var bx0=V.X(ce.x),by0=V.Y(ce.y),bx1=V.X(ex),by1=V.Y(ey),bw=Math.max(z*2,Math.round(V.s/5)),bn=Math.max(2,Math.round(Math.hypot(bx1-bx0,by1-by0)/(z*1.2)));   /* a solid beam where the cable will lie, like the first drop's aim line */
+        g.globalAlpha=Math.min(1,pul+0.35);g.fillStyle=ak.c;for(var bi=0;bi<=bn;bi++){var bu=bi/bn;g.fillRect(Math.round(bx0+(bx1-bx0)*bu)-bw/2,Math.round(by0+(by1-by0)*bu)-bw/2,bw,bw);}
+        g.globalAlpha=Math.min(1,pul+0.55);g.fillStyle="#fff";for(var bj=0;bj<=bn;bj+=2){var bu2=bj/bn;g.fillRect(Math.round(bx0+(bx1-bx0)*bu2)-z/2,Math.round(by0+(by1-by0)*bu2)-z/2,z,z);}g.fillRect(Math.round(bx1)-bw,Math.round(by1)-bw,bw*2,bw*2);
+        g.globalAlpha=0.9;g.strokeStyle="#fff";ART.PX.ringO(g,bx1,by1,V.s*0.45,V.s*0.25,0,Math.max(2,z));g.globalAlpha=1;}}   /* the trap lands at the end of the line; with one end down, the cable runs from it */
     else if(kind==="tuba"||kind==="orch"){var od=dropDist(kind==="orch"?P.ORCH.far:P.TUBA.far);line(od,z);var ox3=V.X(me.x+cc*od),oy3=V.Y(me.y+ss*od);g.globalAlpha=pul+0.2;g.strokeStyle=ak.c;g.lineWidth=Math.max(2,z);
       if(kind==="orch"){g.beginPath();g.arc(ox3,oy3,P.ORCH.r*V.s,0,Math.PI*2);g.stroke();}else{ART.PX.ringO(g,ox3,oy3,V.s*0.5,V.s*0.26,0,Math.max(2,z));g.globalAlpha=pul*0.25;g.beginPath();g.arc(ox3,oy3,P.TUBA.r*V.s,0,Math.PI*2);g.stroke();}g.globalAlpha=1;}   /* tuba: where he'll stand, and how far he reaches; orchestra: the ring */
     else if(kind==="none"){}
@@ -9268,7 +9325,7 @@ var PUSHG=(function(){
     if(goNow()&&window.UKPAD&&UKPAD.on&&Math.hypot(UKPAD.rx,UKPAD.ry)>0.45){armA=Math.atan2(UKPAD.ry,UKPAD.rx);armUp();}   /* a controller: same, the right stick starts the roll */
     if(pickOpen&&st){var sg=Object.keys(st.teams).filter(function(k){return st.teams[k]===team;}).sort().map(function(k){return st.cls[k];}).join(",");if(sg!==pickSig){var fresh=!pickSig;pickSig=sg;if(!fresh)openPick();}}else pickSig="";   /* a teammate changed hero while you're picking: redraw, so what's taken is right */
     var bnow=beat(),go=going();
-    var cnt=bnow>=GO_BEAT?0:bnow>=GO_BEAT-4?Math.ceil(GO_BEAT-bnow):bnow>-50?9:-1;if(cnt!==goCnt){if(cnt===0&&goCnt>0){banner("GO!","#4CC38A");closePick();}else if(cnt>0&&cnt<=4)banner(String(cnt),"#F5C518");goCnt=cnt;}
+    var cnt=bnow>=GO_BEAT?0:bnow>=GO_BEAT-4?Math.ceil(GO_BEAT-bnow):bnow>-50?9:-1;if(cnt!==goCnt){if(cnt===0&&goCnt>0){banner("GO!","#4CC38A");}else if(cnt>0&&cnt<=4)banner(String(cnt),"#F5C518");goCnt=cnt;}
     if(spect){var sc0=P.at(I,st.cart.d);me.x=sc0[0];me.y=sc0[1];return;}
     if(slideA){var sk=(now-slideA.t0)/(slideA.ms||200);if(sk>=1){me.x=slideA.x1;me.y=slideA.y1;slideA=null;}else{me.x=slideA.x0+(slideA.x1-slideA.x0)*sk;me.y=slideA.y0+(slideA.y1-slideA.y0)*sk;}}
     if(stk.id!==null&&stk.a!==null&&going()&&!dead){face=stk.a;if(armed){}   /* aiming a skill with the stick: just aim, no attacking until it is let go */
@@ -9284,7 +9341,8 @@ var PUSHG=(function(){
     else if(atkHeld&&xcls()&&XC[xcls()].atk==="auto"&&going())xAtk();
     if(beamOn&&now-lastTick>120){lastTick=now;var bA=beamAng();if(local()){if(st.beam&&st.beam[myId])st.beam[myId].a=bA;else beamOn=false;}else wsSend({type:"push-act",a:"ba",o:{a:+bA.toFixed(3)}});}
     dead=!P.alive(st,myId,dn);
-    if(go&&!spect&&!LAB){var onp=!dead&&P.onPad(I,st,myId,me.x,me.y);if(onp&&!wasPad){openPick();}else if(!onp&&wasPad&&pickOpen)closePick();wasPad=onp;}   /* the swap pad */
+    if(go&&!spect&&!LAB){var onp=!dead&&P.onPad(I,st,myId,me.x,me.y);if(onp&&!wasPad){openPick();}else if(!onp&&wasPad&&pickOpen&&!gated())closePick();wasPad=onp;}   /* the swap pad; before the gates open the picker stays up while you walk round the start room */
+    if(pickOpen&&!pickFor&&wasGated&&!gated())closePick();wasGated=gated();   /* choose your hero lasts until the gates open */   /* the swap pad */
     var crr=P.carrier&&P.carrier(st,myId,dn);if(crr&&st.pos[crr]){me.x=st.pos[crr][0];me.y=st.pos[crr][1];kb=[0,0];}   /* picked up: you go where the Bouncer goes */
       if(go&&!dead&&!slideA&&!crr){var inp=input(),sp=P.speed(st,myId,dn),gx0=me.x,gy0=me.y,fdr=P.forceDir&&P.forceDir(st,myId,dn,me.x,me.y);if(fdr)inp={x:fdr[0]*0.8+inp.x*0.2,y:fdr[1]*0.8+inp.y*0.2};(P.moveAs?function(p,a,b){P.moveAs(I,st,myId,p,a,b);}:function(p,a,b){C.move(I,p,a,b);})(me,(inp.x*sp+kb[0])*dt,(inp.y*sp+kb[1])*dt);   /* taunted: dragged toward the Bard; the Velvet rope stops you */if(gated())P.keepHome(I,st,myId,me,gx0,gy0);var dm=Math.pow(0.04,dt);kb=[kb[0]*dm,kb[1]*dm];
       var padAim=window.UKPAD&&window.UKPAD.on&&(aimAng(),padA!==null&&performance.now()-padAt<1500);if(padAim)face=padA;
@@ -9599,7 +9657,7 @@ var PUSHG=(function(){
     try{var vw=viewers[m.id];if(vw&&I){var st2=JSON.parse(JSON.stringify(st)),dn=Date.now();st2.rocks=[];st2.pos[m.id]=[vw.x*I.w,vw.y*I.h,dn];if(st2.cd&&st2.cd[m.id])st2.cd[m.id]={};   /* their shot, worked out here on a scratch copy of the game: the projectile flies at once; the server's real one replaces it on the next update */
       P.act(st2,I,m.id,"atk",dn,{a:a,n:m.n|0,crit:m.crit?1:0});(st2.rocks||[]).forEach(function(r){if(r.by!==m.id)return;r.i=-(++PREDN);r.pred=1;st.rocks.push(r);window.__predShots=PREDN;});}}catch(e){}};
   var PREDN=0;
-  window.ukPushAct=function(a,o){if(a==="b0")sp2Up();else if(a==="atkup")atkUp();else if(a==="atk")swing();else if(a==="g1")wallDown();else if(a==="g0")wallUp();else if(a==="rock")boulder();else if(a==="sup")superMove();};
+  window.ukPushAct=function(a,o){if(a==="b0")sp2Up();else if(a==="atkup")atkUp();else if(a==="atk")swing();else if(a==="g1")wallDown();else if(a==="g0")wallUp();else if(a==="rock")boulder();else if(a==="sup")superMove();else if(a==="xsp1"||a==="xsp2")xSpell(a.slice(1));};
   window.ukPushSet=function(f){if(st)f(st,P,I);};   /* test hook: poke the state */
   /* ---------- the Animation lab (venue.html?practice&animlab, or anim.html): one fighter, drawn by the real game renderer, doing one
      move on a loop. Pick a fighter and a move, scrub it, nudge it with sliders, save frames; they play in game on this device and go
@@ -12528,7 +12586,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.519",SERVER_VERSION="";
+var PAGE_VERSION="1.82.524",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -12852,7 +12910,7 @@ var PAD=(function(){
     var map=btnMap();
     for(var b=0;b<B.length;b++){var was=!!prev[b],is=!!B[b];if(was===is)continue;prev[b]=is;
       if(oskOn&&is&&(b===2||b===3||b===9)){var ob=document.querySelector(b===2?'#padOsk [data-a="bs"]':b===3?'#padOsk [data-a="sp"]':'#padOsk [data-a="ok"]');if(ob)ob.click();continue;}   /* the on-screen keyboard: X deletes, Y space, Start done */
-      if(b===9&&is){if(document.body.classList.contains("pr-count")||(typeof ROUND!=="undefined"&&ROUND.counting)){if(window.ukPrSkip)window.ukPrSkip();}else key("Enter",true),key("Enter",false);continue;}   /* Start: skip the timer */
+      if(b===9&&is){if(document.body.classList.contains("pr-count")||(typeof ROUND!=="undefined"&&ROUND.counting)){if(window.ukPrSkip)window.ukPrSkip();}else if(GMENU.venueOn()&&!document.body.classList.contains("pu-picking"))GMENU.toggle();else key("Enter",true),key("Enter",false);continue;}   /* Start: skip the timer, or the game menu */
       if(b===8){if(is){key("Escape",true);key("Escape",false);}continue;}   /* Back */
       if(fl){var hl=cur&&now-floorNav<6000;   /* on the dance floor: the stick walks, A dances; the D-pad picks one of the buttons on screen, then A presses it and B lets go */
         if(b>=12&&b<=15){if(is){nav({12:"u",13:"d",14:"l",15:"r"}[b]);floorNav=now;}continue;}
@@ -14051,8 +14109,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.519"></script>
-<script src="keyquest.js?v=1.82.519"></script>
+<script src="lab.js?v=1.82.524"></script>
+<script src="keyquest.js?v=1.82.524"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and

@@ -1,0 +1,46 @@
+/* Unholy Keys accounts (Supabase).
+   Everyone gets an account silently the first time they play (anonymous sign-in), and their progress is saved to the cloud.
+   Signing in with Google / Discord / Apple / an email link turns that into a real account you can open on any device: on a
+   new device, signing in brings your progress over (hero XP takes the best of both, everything else the newest).
+   Switched off until supabase-config.js has the project URL and public (anon) key. */
+var ACCOUNT=(function(){
+  var CFG=window.UK_SUPA||{},ON=!!(CFG.url&&CFG.key),sb=null,user=null,ready=false,listeners=[],pushT=null,pulling=false;
+  /* what follows you between devices: your look, name, heroes and their XP / unlocks, favourites */
+  var SYNC=["uk_name","uk_look","uk_gender","uk_paint","uk_paint_fx1","uk_hero_xp","uk_hero_load","uk_push_cls","uk_favs","uk_fish_tut","uk_kq_full"];
+  var MAXMERGE={uk_hero_xp:1};   /* objects of numbers: keep the higher number of each */
+  function emit(){listeners.forEach(function(f){try{f(info());}catch(e){}});}
+  function info(){var ids=(user&&user.identities)||[],prov=ids.map(function(i){return i.provider;}).filter(function(p){return p!=="anonymous";});
+    return{on:ON,ready:ready,signedIn:!!user&&!user.is_anonymous,guest:!!user&&!!user.is_anonymous,id:user&&user.id,email:user&&user.email||"",providers:prov,name:(user&&user.user_metadata&&(user.user_metadata.full_name||user.user_metadata.name))||""};}
+  function local(){var d={};SYNC.forEach(function(k){try{var v=localStorage.getItem(k);if(v!==null)d[k]=v;}catch(e){}});return d;}
+  var rawSet=null;
+  function apply(d){if(!d)return;pulling=true;try{SYNC.forEach(function(k){if(d[k]===undefined)return;var mine=null;try{mine=localStorage.getItem(k);}catch(e){}
+      var v=d[k];if(MAXMERGE[k]&&mine){try{var a=JSON.parse(mine)||{},b=JSON.parse(v)||{};for(var q in a)if(!(+b[q]>=+a[q]))b[q]=a[q];v=JSON.stringify(b);}catch(e){}}
+      try{(rawSet||localStorage.setItem).call(localStorage,k,v);}catch(e){}});}finally{pulling=false;}}
+  function push(now){if(!sb||!user)return;clearTimeout(pushT);var go=function(){var d=local();sb.from("profiles").upsert({id:user.id,name:(d.uk_name||"").slice(0,24),data:d,updated_at:new Date().toISOString()}).then(function(r){if(r&&r.error)console.warn("[account] save",r.error.message);});};
+    if(now)go();else pushT=setTimeout(go,3000);}
+  function pull(){if(!sb||!user)return Promise.resolve(null);return sb.from("profiles").select("data,code").eq("id",user.id).maybeSingle().then(function(r){if(r&&r.error){console.warn("[account] load",r.error.message);return null;}return r&&r.data;});}
+  /* first time on this account here: bring the cloud copy in (merged), then save the merged result back */
+  function syncIn(){return pull().then(function(row){var seen=null;try{seen=localStorage.getItem("uk_acct_seen");}catch(e){}
+      if(row&&row.data&&Object.keys(row.data).length&&seen!==user.id){apply(row.data);try{localStorage.setItem("uk_acct_seen",user.id);}catch(e){}push(true);setTimeout(function(){location.reload();},300);return;}   /* reload so the game picks up the loaded save */
+      try{localStorage.setItem("uk_acct_seen",user.id);}catch(e){}if(!row)push(true);else push();});}
+  function watchSaves(){try{rawSet=Storage.prototype.setItem;var mine=localStorage;Storage.prototype.setItem=function(k,v){rawSet.call(this,k,v);if(this===mine&&!pulling&&SYNC.indexOf(k)>=0)push();};}catch(e){}
+    document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"&&pushT){push(true);}});}
+  function load(cb){if(window.supabase&&window.supabase.createClient)return cb();var s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js";s.onload=cb;s.onerror=function(){console.warn("[account] couldn't load Supabase");};document.head.appendChild(s);}
+  function start(){if(!ON)return;load(function(){try{sb=window.supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});}catch(e){console.warn("[account]",e);return;}
+      sb.auth.onAuthStateChange(function(ev,ses){var was=user&&user.id;user=ses&&ses.user||null;ready=true;emit();if(user&&user.id!==was)syncIn();});
+      sb.auth.getSession().then(function(r){var ses=r&&r.data&&r.data.session;if(ses){user=ses.user;ready=true;emit();syncIn();return;}
+        sb.auth.signInAnonymously().then(function(r2){if(r2&&r2.error){console.warn("[account] guest",r2.error.message);ready=true;emit();}});});   /* a silent guest account */
+      watchSaves();});}
+  function back(){return location.origin+location.pathname;}
+  /* sign in: a guest links the provider to the account they already have (keeps their progress). If that provider already
+     belongs to another account (signed up on another device), sign in to that one instead; its save is merged in */
+  function signIn(provider){if(!sb)return Promise.reject(new Error("off"));
+    if(user&&user.is_anonymous&&sb.auth.linkIdentity)return sb.auth.linkIdentity({provider:provider,options:{redirectTo:back()}}).then(function(r){if(r&&r.error){if(/already|exists|linked/i.test(r.error.message||""))return sb.auth.signInWithOAuth({provider:provider,options:{redirectTo:back()}});throw r.error;}return r;});
+    return sb.auth.signInWithOAuth({provider:provider,options:{redirectTo:back()}});}
+  function emailLink(email){if(!sb)return Promise.reject(new Error("off"));
+    if(user&&user.is_anonymous)return sb.auth.updateUser({email:email},{emailRedirectTo:back()}).then(function(r){if(r&&r.error&&/already|registered|exists/i.test(r.error.message||""))return sb.auth.signInWithOtp({email:email,options:{emailRedirectTo:back(),shouldCreateUser:false}});return r;});   /* confirm it and the guest account becomes yours */
+    return sb.auth.signInWithOtp({email:email,options:{emailRedirectTo:back()}});}
+  function signOut(){if(!sb)return Promise.resolve();try{localStorage.removeItem("uk_acct_seen");}catch(e){}return sb.auth.signOut().then(function(){return sb.auth.signInAnonymously();});}
+  start();
+  return{info:info,on:function(f){listeners.push(f);f(info());},signIn:signIn,emailLink:emailLink,signOut:signOut,save:function(){push(true);},client:function(){return sb;}};
+})();
