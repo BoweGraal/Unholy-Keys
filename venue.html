@@ -57,20 +57,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.493"></script>
-<script src="tune.js?v=1.82.493"></script>
-<script src="gfx.js?v=1.82.493"></script>
-<script src="chip.js?v=1.82.493"></script>
-<script src="assets.js?v=1.82.493"></script>
-<script src="art.js?v=1.82.493"></script>
-<script src="hero.js?v=1.82.493"></script>
-<script src="slots-world.js?v=1.82.493"></script>
-<script src="chart2.js?v=1.82.493"></script>
-<script src="qr.js?v=1.82.493"></script>
-<script src="voice.js?v=1.82.493"></script>
-<script src="instruments.js?v=1.82.493"></script>
-<script src="kart.js?v=1.82.493"></script>
-<script src="explain.js?v=1.82.493"></script>
+<script src="px8.js?v=1.82.494"></script>
+<script src="tune.js?v=1.82.494"></script>
+<script src="gfx.js?v=1.82.494"></script>
+<script src="chip.js?v=1.82.494"></script>
+<script src="assets.js?v=1.82.494"></script>
+<script src="art.js?v=1.82.494"></script>
+<script src="hero.js?v=1.82.494"></script>
+<script src="slots-world.js?v=1.82.494"></script>
+<script src="chart2.js?v=1.82.494"></script>
+<script src="qr.js?v=1.82.494"></script>
+<script src="voice.js?v=1.82.494"></script>
+<script src="instruments.js?v=1.82.494"></script>
+<script src="kart.js?v=1.82.494"></script>
+<script src="explain.js?v=1.82.494"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -9250,13 +9250,13 @@ var PUSHG=(function(){
   function isBass(){return st&&st.cls[myId]==="bass";}
   function slamFx(id,a){if(LAB)return;var D=SWDUR[3];setTimeout(function(){if(!on||!st)return;var q=id===myId?[me.x,me.y]:st.pos[id];if(!q)return;var t=performance.now(),x=q[0]+Math.cos(a)*1.45,y=q[1]+Math.sin(a)*0.9+0.1;   /* where the bass head lands, just in front of them */
       fx.push({k:"quake",x:x,y:y,r:1.5,t:t});fx.push({k:"dust",x:x,y:y,t:t});fx.push({k:"dust",x:x+0.4,y:y+0.2,t:t+40});fx.push({k:"ring",x:x,y:y,r:1.1,t:t,col:"#F5C518"});if(Math.hypot(x-me.x,y-me.y)<5)shakeAt=t;},D*0.88);}
-  function maulOf(id,f,ang,now,col){var a=anim[id],sw=a&&a.sw,sg=Math.cos(ang)>=0.05?1:Math.cos(ang)<=-0.05?-1:(f===2?-1:1),rest=Math.sin(ang)<-0.35?-Math.PI/2+0.45*sg:ang+Math.PI-0.1*sg,back=-sg;   /* facing away: resting up over his shoulder, not pointing at his feet */
+  function maulOf(id,f,ang,now,col){var a=anim[id],sw=a&&a.sw,sg=Math.cos(ang)>=0.05?1:Math.cos(ang)<=-0.05?-1:(f===2?-1:1),sh=Math.sin(ang)<-0.35,rest=sh?Math.PI/2-1.0*(f===3||f===7?-1:1):ang+Math.PI-0.1*sg,back=-sg;   /* facing away: carried low by the neck in his hand, the heavy end out by his leg (it used to point up over his shoulder from a hand down at his hip, so it floated by his head) */   /* facing away: resting up over his shoulder, not pointing at his feet */
     if(sw){var D=SWDUR[sw.n]||260,k=(now-sw.at)/D,A=sw.a,s2=Math.cos(A)>=0.05?1:Math.cos(A)<=-0.05?-1:sg;
       var a1=sw.n===2?A+0.6*s2:sw.n===3?A-Math.PI/2*s2:A+Math.PI-0.1*s2,sp=sw.n===2?-(Math.PI/2+0.6)*s2:sw.n===3?(Math.PI/2+0.15)*s2:(Math.PI+0.7)*s2;
       if(k<1){var e=sw.n===3?k*k:1-Math.pow(1-k,2);return{a:a1+sp*e,len:sw.n===3?27:24,glow:!!sw.crit,tail:0,dir:sp<0?-1:1,spin:false,bass:true,col:col,cv:1,cr:{a1:a1,a2:a1+sp*e,al:1,fl:0.62,rf:1}};}
       if(k<1.9)return{a:a1+sp,len:24,glow:false,tail:0,dir:1,spin:false,bass:true,col:col,cv:1,cr:k<1.6?{a1:a1,a2:a1+sp,al:1-(k-1)/0.6,fl:0.62,rf:1}:null};}
     if(st.guard[id])return{a:Math.PI/2+back*0.5,len:22,glow:false,tail:0,dir:1,spin:false,bass:true,col:col,rest:true};
-    return{a:rest,len:22,glow:false,tail:0,dir:1,spin:false,bass:true,col:col,rest:true};}
+    return{a:rest,len:22,glow:false,tail:0,dir:1,spin:false,bass:true,col:col,rest:true,sh:sh};}
   /* health bars: big, coloured by how hurt (green / yellow / red), light frame for teammates, with a white chunk for damage just taken */
   var hpLag={};
   function hpCol(fr){return fr>0.6?"#4CE07A":fr>0.3?"#F5C518":"#FF4A4A";}
@@ -12432,7 +12432,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.493",SERVER_VERSION="";
+var PAGE_VERSION="1.82.494",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13928,8 +13928,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.493"></script>
-<script src="keyquest.js?v=1.82.493"></script>
+<script src="lab.js?v=1.82.494"></script>
+<script src="keyquest.js?v=1.82.494"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and

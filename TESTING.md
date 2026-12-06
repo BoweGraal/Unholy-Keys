@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.494
+- Bassist facing away (up, up-left, up-right): the bass floated by his head/shoulder, pointing up from a hand that was down at his hip. Now he carries it low by the neck in his right hand, the heavy end out beside his leg (never between his legs). Other facings unchanged.
+- Check: Bassist walking up and aiming up/up-left/up-right with the right stick.
+
 ## v1.82.493
 - Close-up 8-facing check of all 15 heroes. Fixed:
   - Big Lou (Bouncer) and Strobe (Lighting tech): the hi-vis vest vanished side on; it now wraps round.
