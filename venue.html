@@ -57,20 +57,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.509"></script>
-<script src="tune.js?v=1.82.509"></script>
-<script src="gfx.js?v=1.82.509"></script>
-<script src="chip.js?v=1.82.509"></script>
-<script src="assets.js?v=1.82.509"></script>
-<script src="art.js?v=1.82.509"></script>
-<script src="hero.js?v=1.82.509"></script>
-<script src="slots-world.js?v=1.82.509"></script>
-<script src="chart2.js?v=1.82.509"></script>
-<script src="qr.js?v=1.82.509"></script>
-<script src="voice.js?v=1.82.509"></script>
-<script src="instruments.js?v=1.82.509"></script>
-<script src="kart.js?v=1.82.509"></script>
-<script src="explain.js?v=1.82.509"></script>
+<script src="px8.js?v=1.82.510"></script>
+<script src="tune.js?v=1.82.510"></script>
+<script src="gfx.js?v=1.82.510"></script>
+<script src="chip.js?v=1.82.510"></script>
+<script src="assets.js?v=1.82.510"></script>
+<script src="art.js?v=1.82.510"></script>
+<script src="hero.js?v=1.82.510"></script>
+<script src="slots-world.js?v=1.82.510"></script>
+<script src="chart2.js?v=1.82.510"></script>
+<script src="qr.js?v=1.82.510"></script>
+<script src="voice.js?v=1.82.510"></script>
+<script src="instruments.js?v=1.82.510"></script>
+<script src="kart.js?v=1.82.510"></script>
+<script src="explain.js?v=1.82.510"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8884,10 +8884,10 @@ var PUSHG=(function(){
     if(stk.id!==null&&stk.a!==null)return stk.a;var UP=window.UKPAD;if(UP&&UP.on){var pn=performance.now();if(Math.hypot(UP.rx,UP.ry)>0.3){padA=snap16(Math.atan2(UP.ry,UP.rx));padAt=pn;}if(padA!==null&&pn-padAt<1500)return padA;}   /* a controller: the right stick aims (and holds its aim a moment after you let go) */
     if(mouse.on&&FINEP&&lastV){var dx=mouse.x-lastV.X(me.x),dy=mouse.y-(lastV.Y(me.y)-lastV.s*0.5);if(Math.hypot(dx,dy)>8)return Math.atan2(dy,dx);}return face;}
   function input(){var x=(held.right?1:0)-(held.left?1:0),y=(held.down?1:0)-(held.up?1:0);if(joy.id!==null&&Math.hypot(joy.x,joy.y)>0.15){x=joy.x;y=joy.y;}var m=Math.hypot(x,y);if(m>1){x/=m;y/=m;}return{x:x,y:y};}
-  function act(a,o){if(!on||!going()||pickOpen&&a!=="g0")return;var now=Date.now();o=o||{};if(o.a===undefined)o.a=aimAng();
+  function act(a,o){if(!on||!going()||pickOpen&&a!=="g0")return;var now=Date.now();o=o||{};if(o.a===undefined)o.a=aimAng();var mzo=MUZ[myId];if(mzo&&o.mx===undefined){o.mx=+mzo.dx.toFixed(2);o.my=+(mzo.dy+0.5).toFixed(2);}   /* where the weapon tip is: shots start there */
     var cl0=st&&st.cls[myId];if(FINEP&&mouse.on&&lastV&&o.n===undefined&&((a==="sp1"&&(cl0==="dj"||cl0==="cond"))||(a==="sup"&&cl0==="road")||(a==="sp2"&&cl0==="road")))o.n=Math.max(5,Math.round(Math.hypot(mouse.x-lastV.X(me.x),mouse.y-(lastV.Y(me.y)-lastV.s*0.5))/lastV.s*10));   /* PC: zones and the stage dive land under the cursor */
     if(local()){st.pos[myId]=[me.x,me.y,now];events(P.act(st,I,myId,a,now,o));}
-    else{wsSend({type:"push-act",a:a,o:{a:+o.a.toFixed(3),n:o.n|0,crit:o.crit?1:0,heal:o.heal?1:0,x:+me.x.toFixed(2),y:+me.y.toFixed(2)}});if(a==="atk")LAN.send({type:"pa",a:+o.a.toFixed(3),n:o.n|0,crit:o.crit?1:0});   /* players on the same WiFi see the swing at once */
+    else{wsSend({type:"push-act",a:a,o:{a:+o.a.toFixed(3),n:o.n|0,crit:o.crit?1:0,heal:o.heal?1:0,x:+me.x.toFixed(2),y:+me.y.toFixed(2),mx:o.mx||0,my:o.my||0}});if(a==="atk")LAN.send({type:"pa",a:+o.a.toFixed(3),n:o.n|0,crit:o.crit?1:0});   /* players on the same WiFi see the swing at once */
       if(a==="atk"){var am=anim[myId]=anim[myId]||{},pw2=am.sw,tn=performance.now();am.sw={n:o.n,at:tn,a:o.a,crit:o.crit,ch:!!(pw2&&o.n>1&&tn-pw2.at<1200)};if(o.n===3&&isBass()&&!local())slamFx(myId,o.a);}   /* show your own swing at once */
       if(a==="g1"){(st.guard[myId]={a:o.a,at:now});}if(a==="g0"){delete st.guard[myId];}}}
   function onBeat(){var b=beat();if(b<0)return false;var f=b-Math.floor(b);return f<0.18||f>0.88;}
@@ -9410,6 +9410,7 @@ var PUSHG=(function(){
       var gsolo=shr&&st.solo&&(st.solo[id]||0)>dn,gleft=[3,6,7,2,5].indexOf(f)>=0,gtilt=gsolo?-0.8:0.28,nA=(gleft?Math.PI-gtilt:gtilt)+(mvo&&shr?(mvo.ga||0)*(gleft?-1:1):0),
         gAim=shr&&!dz?(isMe?(aimLive()?aimAng():null):(st.beam&&st.beam[id]?st.beam[id].a:null)):null;
       if(shr&&!dz){   /* the right stick swings the guitar: the neck follows your aim round, never jabbing down into the floor, and it eases after the stick so circling it swings like the real thing */
+        if((f===2||f===6)&&gAim===null)nA=-Math.PI+0.75;else if(f===5&&gAim===null)nA=-0.75;   /* resting, facing away: the neck up past his left shoulder */
         var gT=nA;if(gAim!==null){var g16=snap16(Math.atan2(Math.sin(gAim),Math.cos(gAim)));if(f===2){var gu=Math.round((g16+Math.PI/2)/(Math.PI/8));g16=gu===0?-Math.PI/2-0.3:gu>0?-Math.PI/2+0.75:-Math.PI/2-0.75;}gAim=g16;}   /* the guitar: 16 holds, the facing's own and the half step either side (the body still turns 8 ways) */   /* facing away and aiming up: the neck goes up past his left shoulder (straight up it hid behind his head and the shots came out of his hair) */   /* locked to the 8 facings too */
         if(gAim!==null){var gc=Math.cos(gAim),gsn=Math.sin(gAim),gD=Math.PI/2;gT=Math.atan2(gsn,gc);}
         if(o.gA===undefined)o.gA=gT;var gdt=Math.min(0.1,Math.max(0,(now-(o.gAt||now))/1000));o.gAt=now;var gdd=Math.atan2(Math.sin(gT-o.gA),Math.cos(gT-o.gA));o.gA=gT;   /* snaps between the 8 holds (no sweep) */   /* only the stick swings it round; turning while walking just changes hands, it never sweeps through his body */
@@ -9417,7 +9418,7 @@ var PUSHG=(function(){
       var    /* slung low with the neck angled down; in the solo the neck goes up high */strum=o.pl&&now-o.pl<120?Math.sin((now-o.pl)/120*Math.PI)*0.5:0;   /* the guitar across the body: neck up toward the fretting hand, held like a shredder */
       if(shr&&!dz)arms=DUNGEON.armsAim(f,nA+(gleft?-0.25:0.25),nA+Math.PI+(gleft?0.5:-0.5)+strum);
       var bnc=shr&&moving?Math.abs(Math.sin(Math.max(0,beat())*Math.PI))*sc*2.5:0;   /* a little bounce to the beat as they walk */
-      var gback=shr&&(f===2||((f===5||f===6)&&Math.sin(nA)<-0.7)),gx0=X+Math.cos(nA)*V.s*0.04-(gleft?-1:1)*V.s*0.06+(shr&&!gsolo?(gleft?-1:1)*Math.max(0,-Math.sin(nA))*V.s*(gback?0.42:0.3):0),gy0=Y-V.s*(gsolo?0.74:0.7)-bnc+(shr?Math.max(0,Math.sin(nA))*V.s*0.24:0),solo=st.solo&&(st.solo[id]||0)>dn;
+      var gback=shr&&(f===2||((f===5||f===6)&&(gAim===null||Math.sin(nA)<-0.7))),gx0=X+Math.cos(nA)*V.s*0.04-(gleft?-1:1)*V.s*0.06+(shr&&!gsolo?(gleft?-1:1)*Math.max(0,-Math.sin(nA))*V.s*(gback?0.42:0.3):0),gy0=Y-V.s*(gsolo?0.74:0.7)-bnc+(shr?Math.max(0,Math.sin(nA))*V.s*0.24:0)-(gback?V.s*0.2:0),solo=st.solo&&(st.solo[id]||0)>dn;
       if(solo){g.strokeStyle=Math.floor(now/90)%2?"#3DF2FF":"#ff6fae";g.globalAlpha=0.7;ART.PX.ringO(g,X,Y-V.s*0.6,V.s*0.62,V.s*0.85,0,Math.max(2,sc));g.globalAlpha=alive?1:0.35;}   /* soloing: a flickering aura */
       if(gback&&!dz)P.drawGuitar(g,gx0,gy0,V.s,nA,tc,o.pl&&now-o.pl<90);
       var lk0=p.v.look||lookOf(null,p.v.color,p.v.name),lk=t===undefined?lk0:Object.assign({},lk0,{topHex:tc});
@@ -9442,7 +9443,7 @@ var PUSHG=(function(){
       var hm=f===1||f===4?1:f===3||f===7?-1:(hmir?-1:1),hOn=bard&&!hback&&!dz;
       var sgOn=xcl==="sing"&&gearHeld&&AVGEAR&&o.sing&&now-o.sing<520&&[2,5,6].indexOf(f)<0;
       if(sgOn){var sgm=f===1||f===4?1:f===3||f===7?-1:(Math.cos(ang)<0?-1:1),sgb=Math.sin((now-o.sing)/90)*0.4;var sgr=sgm;AVARMS=null;AVREACH=[[sgr*5.5,-8.6+sgb],[sgr*4.4,-7.4+sgb]];AVGEAR.a=sgm>0?-Math.PI/2-0.55:-Math.PI/2+0.55;}   /* singing: the mic up at her mouth in both hands */
-      var gOn=shr&&!gback&&!dz;
+      var gOn=shr&&!gback&&!dz;if(shr&&gback&&!dz){AVREACH=[[2,-3.2],[-2,-3.2]];P.lastArms=null;}   /* facing away: both hands are on the guitar in front of him, out of sight (like the front view, just from behind) */
       if(gOn){var gm=gleft?-1:1,pvx=(gx0-X)/sc,pvy=(gy0+(sliding?4*sc:0)-(Y-11*sc-(bnc||0)+(sliding?4*sc:0)))/sc,shot=o.pl&&now-o.pl<160,
           fd=gsolo?6+Math.sin(now/70)*2.2+Math.sin(now/23)*0.8:shot?7:6.5+Math.sin(now/600)*0.4,   /* the fretting hand: up and down the neck in the solo */
           pick=gsolo?Math.sin(now/28)*1.6:shot?Math.sin((now-o.pl)/160*Math.PI*3)*1.8:Math.sin(Math.max(0,beat())*Math.PI*2)*0.8,   /* the picking hand: tremolo in the solo, a fast strum on a shot, idle strum on the beat */
@@ -12493,7 +12494,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.509",SERVER_VERSION="";
+var PAGE_VERSION="1.82.510",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -14014,8 +14015,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.509"></script>
-<script src="keyquest.js?v=1.82.509"></script>
+<script src="lab.js?v=1.82.510"></script>
+<script src="keyquest.js?v=1.82.510"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and

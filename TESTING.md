@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.510
+- Shots leave from the weapon itself, for every hero: your game sends where your weapon's tip is with each attack/skill, and any projectile it makes (bolts, keytar shots, discs, sticks, mics, candles…) starts there instead of the middle of the player (never through a wall; max 1.4 tiles out). Verified: Shredder shooting up, the bolt starts 0.57 tiles left (at the neck); DJ discs from the hand.
+- Shredder facing away (up, up-left, up-right), resting or shooting: both hands are hidden on the guitar in front of him (like the front view from behind), held at his chest with the neck up past his shoulder — no more hands dangling at his sides or the neck sticking out of his hip.
+- Needs the Render redeploy (server passes the weapon tip; the rule is in art.js).
+
 ## v1.82.509
 - Conductor's Orchestra: while it stands, it blows a wave every 0.8 s — red notes rush in on enemies boxed inside (15 damage each wave), green notes ride out to teammates just outside the ring (15 heal). Tested: an enemy inside dropped 340 → 265.
 - Conductor's Cue: only goes off on a teammate it will actually reach — no target, no cast and no cooldown spent (it used to land on you).
