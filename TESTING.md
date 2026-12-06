@@ -1688,6 +1688,31 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.501
+- LAN links, Push: a linked player's attack (swing / shot animation) also goes straight to the others, so you see their swing the moment they make it; the server's copy of the same swing is skipped (no double swing), and hits / damage still come from the server.
+- Tested: 3 local players in a real Push match through the local server — links up, direct messages flowing during the match, no errors.
+
+## v1.82.500
+- LAN links: a player who reloads and links again is read from the start (their message count restarts); ukLan() also shows where everyone is (dev check). Verified: with 3 local players, one walking, the others see the exact same position as the walker's own.
+
+## v1.82.499
+- LAN links: players on the same WiFi now also send each other their position and pose directly (WebRTC data channels, ~30 a second), as well as through the server. Other players' movement shows up within a few ms instead of a round trip to the cloud, in every mode (walking, Push, Soccer Kart, free dance, minigames). The server is still in charge of the game (hits, scores, the amp); it only introduces players to each other.
+- Falls back by itself: if a direct link can't be made (router blocks it, different networks) that pair just keeps using the server. No STUN, so it only links devices on the same network. ?nolan turns it off. No on-screen tag (per Brian).
+- Tested with 3 local players: full mesh linked, ~29 position updates/s arriving directly, no errors.
+- Needs the Render redeploy (the server relays the link setup). Until then nothing changes.
+- Check: 2+ phones on the same WiFi in a room — other players should move noticeably smoother. (Dev check in the console: ukLan() shows links and messages received.)
+
+## v1.82.498
+- Every held weapon now locks to the 8 facings (one drawn hold per direction, snapping as you turn), like the Bassist: Shredder guitar, keytar, drumsticks, ninja blade, mic, wrench, hook gun, baton, lute, candle, flashlight, harp, the Bass drummer's drum. Attacks, shots and skills still fire exactly where you aim. Checked all 15 heroes in all 8 directions close up.
+- Training: the swap pads sit behind you, out against the walls on your side of the dummies (they were in among the dummies by the track).
+- Training: a hooked (or shoved) dummy stays where you pulled it for 3 s, then walks back to its spot (it slid straight back).
+- Check: walk/aim a slow 360 with a few heroes; in training, hook a dummy.
+
+## v1.82.497
+- Roadie cable trap: the second drop now runs the cable FROM the end you put down, the way you aim the stick, and the stick's push sets how long (up to 5 tiles; mouse: to the cursor). The aim preview shows the cable from the first end. Bots unchanged.
+- Needs the Render redeploy (art.js rule + server passes the new "leg" flag).
+- Check: Roadie, tap TRAP, aim, let go (first end); tap TRAP again, aim from that end, let go.
+
 ## v1.82.496
 - All heroes (touch): aiming a skill with the attack stick no longer auto-attacks while you aim. Tap a skill, drag the stick to aim, let go to fire; no swings/shots in between. (Confirmed: old build attacked, new build doesn't; the plain attack stick still attacks.)
 - Bassist: the resting bass is locked to his 8 facings and is the same hold on his body seen from each way round: in his right hand, head up and back over his right side. Walking a full circle steps it round him (front: up by his right side; side on: trailing up behind him; from behind: up past his right shoulder). Attacks unchanged.

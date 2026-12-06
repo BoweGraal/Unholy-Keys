@@ -660,7 +660,7 @@ var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.496";
+var VERSION = "1.82.501";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);
@@ -883,6 +883,24 @@ function onMessage(ws, raw, isBinary) {
   /* ── Performer broadcasts ── */
   /* ── Voice between songs (performer and audience): the server only introduces people and passes their WebRTC
      setup messages along; the audio itself goes straight between players. At most VOICE_MAX talkers per room. ── */
+  /* ── LAN links: players on the same WiFi also send each other positions directly (WebRTC). The server only introduces
+     them (who's in the room) and passes the setup messages along; it stays in charge of the game either way. ── */
+  if (ws.room && rooms[ws.room] && (msg.type === "p2p-hi" || msg.type === "p2p-sig")) {
+    var lr = rooms[ws.room]; lr.p2p = lr.p2p || new Map();
+    lr.p2p.forEach(function(w, k) { if (!w || w.readyState !== 1 || w.room !== ws.room) lr.p2p.delete(k); });
+    if (msg.type === "p2p-hi") {
+      if (!ws.viewerId || ws.bot || !allow(ws, "p2phi", 4, 0.2)) return;
+      var lme = ws.viewerId, lpeers = []; lr.p2p.forEach(function(w, k) { if (k !== lme) lpeers.push(k); });
+      lr.p2p.set(lme, ws);
+      try { ws.send(JSON.stringify({ type: "p2p-peers", me: lme, peers: lpeers.slice(0, 12) })); } catch (e) {}
+      return;
+    }
+    var lfrom = ws.viewerId, lto = lr.p2p.get(String(msg.to || ""));
+    if (!lfrom || lr.p2p.get(lfrom) !== ws || !lto || !allow(ws, "p2psig", 160, 60)) return;
+    var ld = msg.d && typeof msg.d === "object" ? msg.d : null; if (!ld || JSON.stringify(ld).length > 8000) return;
+    try { lto.send(JSON.stringify({ type: "p2p-sig", from: lfrom, d: ld })); } catch (e) {}
+    return;
+  }
   if (ws.room && rooms[ws.room] && typeof msg.type === "string" && msg.type.indexOf("voice-") === 0) {
     var vr = rooms[ws.room], vid = ws.role === "performer" ? "performer" : ws.viewerId;
     if (!vid && msg.type !== "voice-songs") return;
@@ -1251,7 +1269,7 @@ function onMessage(ws, raw, isBinary) {
       if (["atk", "g1", "ga", "g0", "rock", "sup", "heal", "tempo", "slide", "cab", "sp1", "sp2", "sh1", "sha", "sh0", "jump", "b1", "ba", "b0", "alt"].indexOf(pa) < 0) return;   /* alt: the alternate skill (rewards tier 6) */
       var pq3 = pc3.st.pos[ws.viewerId], px3 = +po.x, py3 = +po.y; if (pq3 && isFinite(px3) && isFinite(py3) && Math.hypot(px3 - pq3[0], py3 - pq3[1]) < 1.5 && !pc3.I.solid(px3, py3)) pc3.st.pos[ws.viewerId] = [px3, py3, Date.now()];   /* shots leave from where you are on your screen, not where your last position update had you */
       if (["slide", "cab", "sup", "alt", "sp1", "sp2", "jump"].indexOf(pa) >= 0) ws.moveFree = Date.now() + 900;   /* dashes, charges, leaps: big moves allowed for a moment */
-      var pev = pushRewound(ws, pc3, function() { return PUSH.act(pc3.st, pc3.I, ws.viewerId, pa, Date.now(), { a: +po.a || 0, n: intIn(po.n, 0, 400, 1), crit: !!po.crit, heal: !!po.heal, to: typeof po.to === "string" ? po.to.slice(0, 40) : undefined }); });   /* n: combo hit, charge, or how far away (tenths of a tile) a zone lands */
+      var pev = pushRewound(ws, pc3, function() { return PUSH.act(pc3.st, pc3.I, ws.viewerId, pa, Date.now(), { a: +po.a || 0, n: intIn(po.n, 0, 400, 1), crit: !!po.crit, heal: !!po.heal, to: typeof po.to === "string" ? po.to.slice(0, 40) : undefined, leg: !!po.leg });   /* leg: the cable trap's second drop runs from the first end */ });   /* n: combo hit, charge, or how far away (tenths of a tile) a zone lands */
       if (pev.length) { pushSend(ws.room, pc3, pev); pushScores(ws.room, pc3); }
       return;
     }
