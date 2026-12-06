@@ -12,7 +12,7 @@ var fs = require("fs"), path = require("path"), vm = require("vm");
 
 var NAMES = ["Rook", "Moth", "Vex", "Juno", "Kestrel", "Nyx", "Pike", "Sable", "Wren", "Ash", "Ember", "Quill", "Onyx", "Lark", "Fable", "Rune"];
 var COLORS = ["#1D9E75", "#E0A030", "#8A6BD1", "#E05050", "#5F9EA0", "#3CB371", "#DB7093", "#5FB4F0"];
-var MAX_FILL = 8;
+var MAX_FILL = 10;   /* up to 5 v 5 */
 var CHAT = {
   hang: ["yo!", "this place is sick", "who's up next?", "love this room", "hi everyone 👋", "anyone else here for the vibes", "the lights tho", "can we get a mosh pit later", "brb grabbing a drink", "this is my favourite spot"],
   song: ["this slaps", "🔥🔥🔥", "turn it up!", "ok this one's a banger", "encore!!", "vibing", "the drop is coming i can feel it", "LETS GOOO", "so good", "🎶"],
