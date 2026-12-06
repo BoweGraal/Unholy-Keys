@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.492
+- Bass drummer drum, fixing v1.82.491: side on, the drum was too big (covered him to the knees, cymbal over his face) and on the back diagonals it was drawn over his body even though he faces away. Now: a smaller drum (chin to belt) in front of his belly; it narrows to an oval on the three-quarter views; facing away on a diagonal it sits behind him and peeks out past his front; the cymbal sits on the front of the top rim at shoulder height.
+- Check: Bass drummer walking all 8 ways, especially up-left / up-right and left / right.
+
 ## v1.82.491
 - Bass drummer carries the drum like a real marching bass drum (Brian's photo ref): on a harness in front of his chest, chin to belt, heads facing out to his left and right. Facing us: the shell stands on his torso with a head edge-on each side and a mallet in each hand. Side on: the round head faces us in front of his chest. From behind: just the drum's ends either side of him. Same size as v1.82.464, no longer out at the hip.
 - The crash cymbal sits off the side / top rim (no longer over his face) and its extra mallet only appears during a crash.
