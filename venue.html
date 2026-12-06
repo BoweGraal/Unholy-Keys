@@ -57,20 +57,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.469"></script>
-<script src="tune.js?v=1.82.469"></script>
-<script src="gfx.js?v=1.82.469"></script>
-<script src="chip.js?v=1.82.469"></script>
-<script src="assets.js?v=1.82.469"></script>
-<script src="art.js?v=1.82.469"></script>
-<script src="hero.js?v=1.82.469"></script>
-<script src="slots-world.js?v=1.82.469"></script>
-<script src="chart2.js?v=1.82.469"></script>
-<script src="qr.js?v=1.82.469"></script>
-<script src="voice.js?v=1.82.469"></script>
-<script src="instruments.js?v=1.82.469"></script>
-<script src="kart.js?v=1.82.469"></script>
-<script src="explain.js?v=1.82.469"></script>
+<script src="px8.js?v=1.82.470"></script>
+<script src="tune.js?v=1.82.470"></script>
+<script src="gfx.js?v=1.82.470"></script>
+<script src="chip.js?v=1.82.470"></script>
+<script src="assets.js?v=1.82.470"></script>
+<script src="art.js?v=1.82.470"></script>
+<script src="hero.js?v=1.82.470"></script>
+<script src="slots-world.js?v=1.82.470"></script>
+<script src="chart2.js?v=1.82.470"></script>
+<script src="qr.js?v=1.82.470"></script>
+<script src="voice.js?v=1.82.470"></script>
+<script src="instruments.js?v=1.82.470"></script>
+<script src="kart.js?v=1.82.470"></script>
+<script src="explain.js?v=1.82.470"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -1328,6 +1328,7 @@ select option,select optgroup{background:#1a1530;color:#fff}select option:checke
       <select id="prMode" style="display:none"><option value="step">Step dance</option><option value="aim">Target dance</option><option value="keys">Note highway</option><option value="keys4">Note highway (4 keys)</option><option value="free">Free dance (vote)</option><option value="skate">Roller rink</option><option value="ice">Ice rink</option><option value="keepy">Keepy uppy</option><option value="kart">Mars Rally</option><option value="mosh">Mosh pit</option><option value="walk">Dance walk race</option><option value="pipe">Half pipe</option><option value="ski">Ski</option><option value="fish">Fishing</option><option value="pond">Pool fishing</option><option value="sweep">The Big Sweep</option><option value="dungeon">Dungeon</option><option value="boats">Bumper boats</option><option value="ball">Ball run</option><option value="dragon">Dragon riders</option><option value="swim">Coin dive</option><option value="ctf">Capture the flag</option><option value="kflag">Kart flag</option><option value="ksoc">Kart soccer</option><option value="push">Push the beat</option><option value="quest">Key Quest</option></select>
       <select id="prSecs"><option value="18">18 s countdown</option><option value="25">25 s countdown</option><option value="30">30 s countdown</option></select>
       <select id="prLevel"><option value="0.8">Easy</option><option value="1" selected>Normal</option><option value="1.2">Hard</option><option value="1.5">Expert</option></select>
+      <label id="prVibeL" title="Push the beat / Soccer Kart: the song drives the map (chorus, the drop, finale fireworks, lights)"><input type="checkbox" id="prVibe"> &#127878; Song effects</label>
       <select id="prBots"><option value="0">No other dancers</option><option value="3" selected>3 practice dancers</option><option value="8">8 practice dancers</option></select>
       <select id="prKind" hidden style="display:none!important" aria-hidden="true"><option value="" selected>Normal round</option></select><select id="prPmap" style="display:none" title="Which Push the beat map"><option value="">Maps take turns</option><option value="quarry">Quarry Run</option><option value="shaft">Deep Shaft (mine)</option></select>
       <button id="prGo" disabled>Start round</button>
@@ -2232,6 +2233,7 @@ function mkSync(L){mkDirty=ART.looks.pack(L)!==ART.looks.pack(savedLook);var b=d
 var MAKER=ART.maker(document.getElementById("maker"),myLook,function(L){mkSync(L);});
 function mkCommit(){var L=MAKER.get();savedLook=JSON.parse(JSON.stringify(L));myLook=L;myColor=ART.looks.topColor(L);try{setFist();}catch(e){}
   try{localStorage.setItem("uk_look",ART.looks.pack(L));}catch(e){}MAKER.reset(L);mkSync(L);}
+(function(){var cb=document.getElementById("prVibe");if(!cb)return;try{cb.checked=localStorage.getItem("uk_vibe")==="1";}catch(e){}cb.onchange=function(){try{localStorage.setItem("uk_vibe",cb.checked?"1":"0");}catch(e){}};})();   /* practice: song effects switch (off by default) */
 /* favourite looks: up to 12 saved in this browser. Tap one to switch to it (then Save changes to wear it), x to forget it */
 var MKFAV=(function(){var K="uk_favs",box=document.getElementById("mkFavs");if(!box)return null;var row=box.querySelector(".mf-row");
   function get(){try{var a=JSON.parse(localStorage.getItem(K)||"[]");return Array.isArray(a)?a.filter(function(x){return typeof x==="string";}):[];}catch(e){return [];}}
@@ -2801,7 +2803,8 @@ function handleMsg(msg){
     backToJoin(safeText(msg.msg,80)||"Could not join that room");
     return;
   }
-  if(t==="room-state"){if(msg.av!==undefined)TVSYNC.av(msg.av);if(msg.tvp)TVSYNC.set(msg.tvp);if(msg.band)ART.BAND.set(msg.band.m,msg.band.p);if(msg.stage)setTimeout(function(){STAGEUP.onList(msg.stage);},0);SRV.reported(msg.host,msg.hostName);if(msg.round&&msg.round.tug)setTimeout(function(){MOSH.onTug({s:msg.round.tug});},0);if(msg.version){SERVER_VERSION=String(msg.version).slice(0,20);showVersion();}
+  if(t==="vibe"){VIBE_ON=!!msg.on;return;}
+  if(t==="room-state"){if(msg.vibe!==undefined)VIBE_ON=!!msg.vibe;if(msg.av!==undefined)TVSYNC.av(msg.av);if(msg.tvp)TVSYNC.set(msg.tvp);if(msg.band)ART.BAND.set(msg.band.m,msg.band.p);if(msg.stage)setTimeout(function(){STAGEUP.onList(msg.stage);},0);SRV.reported(msg.host,msg.hostName);if(msg.round&&msg.round.tug)setTimeout(function(){MOSH.onTug({s:msg.round.tug});},0);if(msg.version){SERVER_VERSION=String(msg.version).slice(0,20);showVersion();}
     myId=msg.yourId||msg.myId;NOPERF=!!msg.noPerf;if(RESTARTING){RESTARTING=0;netToast("Back in! (the server updated)","#4CC38A");}
     viewers={}; /* fresh list: after a reconnect the old one still held everyone, including a stale copy of you */
     if(Array.isArray(msg.viewers)){
@@ -8205,8 +8208,11 @@ var SKI=(function(){
 /* the song's light show over a team game's map (Push the beat, Soccer Kart): a floor pulse on the beat (stronger in the
    chorus and finale), sweeping beams in the chorus, darkness in the breakdown, a white flash on the drop, finale confetti.
    k: the part playing ("" when none); fx, fy: where the camera's focus is on screen (for the breakdown's dark ring) */
+var VIBE_ON=false;   /* song effects: off unless turned on when the game starts (online: the host's switch, sent by the server; practice: the switch in the practice panel) */
+window.ukVibeOn=function(){return VIBE_ON;};
+function vibeOn(){if(typeof PRACTICE!=="undefined"&&PRACTICE.on){try{return localStorage.getItem("uk_vibe")==="1";}catch(e){return false;}}return VIBE_ON;}
 var VIBEGFX=(function(){var S={k:"",drop:0,conf:[]};
-  function partNow(){if(window.__vibeForce!=null)return window.__vibeForce;if(typeof PRACTICE!=="undefined"&&PRACTICE.on){var c=typeof ROUND!=="undefined"&&ROUND.chart&&ROUND.chart(),p=typeof ROUND!=="undefined"&&ROUND.pos?ROUND.pos():-1e9;if(!c||!(p>-1e8))return "";var sx=c.sections||[],k="";for(var i=0;i<sx.length&&sx[i][0]<=p;i++)k=sx[i][1];return k;}return typeof PART!=="undefined"?PART:"";}
+  function partNow(){if(window.__vibeForce!=null)return window.__vibeForce;if(!vibeOn())return "";if(typeof PRACTICE!=="undefined"&&PRACTICE.on){var c=typeof ROUND!=="undefined"&&ROUND.chart&&ROUND.chart(),p=typeof ROUND!=="undefined"&&ROUND.pos?ROUND.pos():-1e9;if(!c||!(p>-1e8))return "";var sx=c.sections||[],k="";for(var i=0;i<sx.length&&sx[i][0]<=p;i++)k=sx[i][1];return k;}return typeof PART!=="undefined"?PART:"";}
   function draw(g,now,k,fx,fy,s){var W=g.canvas.width,H=g.canvas.height;if(k!==S.k){if(k==="finale"||(k==="chorus"&&S.k==="breakdown"))S.drop=now;S.k=k;}
     var ph=0;try{ph=BEAT.phase(now);}catch(e){}if(!isFinite(ph)||ph<0)ph=0;var pl=Math.pow(1-ph,3),bt=0;try{bt=Math.floor(GAME.beatPos());}catch(e){}
     var amt={chorus:0.13,finale:0.16,solo:0.07,verse:0.04,bridge:0.04,intro:0.03,outro:0.02}[k]||0,col=k==="finale"?"#F5C518":k==="chorus"?(bt%2?"#3DF2FF":"#FF3DA8"):k==="solo"?"#3DF2FF":"#7f77dd";
@@ -8928,7 +8934,7 @@ var PUSHG=(function(){
   /* ---- what happened (from the server, or the rules run here) ---- */
   /* the song drives the map: which part is playing (practice reads the song's chart; online the room's music tells the server) */
   var VIBE_FORCE=null;window.ukVibeTest=function(k){VIBE_FORCE=k;};   /* tests: pretend the song is at this part */
-  function songPartNow(){if(VIBE_FORCE!==null)return VIBE_FORCE;var c=typeof ROUND!=="undefined"&&ROUND.chart&&ROUND.chart(),p=typeof ROUND!=="undefined"&&ROUND.pos?ROUND.pos():-1e9;if(!c||!(p>-1e8))return "";var sx=c.sections||[],k="";for(var i=0;i<sx.length&&sx[i][0]<=p;i++)k=sx[i][1];return k;}
+  function songPartNow(){if(VIBE_FORCE!==null)return VIBE_FORCE;if(!vibeOn())return "";var c=typeof ROUND!=="undefined"&&ROUND.chart&&ROUND.chart(),p=typeof ROUND!=="undefined"&&ROUND.pos?ROUND.pos():-1e9;if(!c||!(p>-1e8))return "";var sx=c.sections||[],k="";for(var i=0;i<sx.length&&sx[i][0]<=p;i++)k=sx[i][1];return k;}
   var VIBEFX={at:0,drop:0,seenDrop:0,bangs:[]};
   /* the map's light show: a floor pulse on the beat (stronger in the chorus and finale), sweeping beams in the chorus,
      darkness in the breakdown, a white flash on the drop, warning rings where the finale's fireworks will land, confetti */
@@ -12284,7 +12290,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.469",SERVER_VERSION="";
+var PAGE_VERSION="1.82.470",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -12399,9 +12405,10 @@ var PARTYHOST=(function(){
     ["pointerdown","keydown","keyup"].forEach(function(n){panel.addEventListener(n,function(e){e.stopPropagation();});});
     setInterval(function(){render(false);},700);}
   function act(a,i){var e=eng();if(!e)return;
-    if(a==="pick"){if(i==="kq"){if(confirm("Key Quest runs in its own room. Close this room and start a Key Quest room? (Friends join again with the new code.)")){try{e.stop();}catch(x){}location.href=location.pathname+"?kqhost=1";}return;}setGame(i);render(true);return;}
+    if(a==="pick"){if(i==="kq"){if(confirm("Key Quest runs in its own room. Close this room and start a Key Quest room? (Friends join again with the new code.)")){try{e.stop();}catch(x){}location.href=location.pathname+"?kqhost=1";}return;}try{e.vibe(0);}catch(x){}setGame(i);render(true);return;}   /* each game starts with song effects off */
     if(a==="games"){var bz=(e.matchState()&&!e.matchState().over)||(e.state().show||{}).on;if(bz){toast("End the current game first");return;}setGame(null);render(true);return;}
     if(a==="ksn"){ksN=+i;render(true);return;}
+    if(a==="vibe"){e.vibe(+i===1);render(true);return;}
     if(a==="ksgo"){e.unlock();if(!e.play("ksoc",ksN))toast("Add some songs first: each song is one Soccer Kart match");else panel.classList.remove("on");render(true);return;}
     if(a==="close")panel.classList.remove("on");
     else if(a==="mstart"){e.unlock();e.match("start",{ms:mLen,music:mMusic&&e.state().items.length>0});panel.classList.remove("on");}
@@ -12433,6 +12440,7 @@ var PARTYHOST=(function(){
       if(sh.on)hk+='<div class="pp-show"><b>&#9917; MATCHES ON</b> · song '+Math.max(1,sh.i)+' of '+sh.n+(sh.now?'<br><small>Now: '+esc(sh.now)+'</small>':'')+'<div class="pp-row"><button data-a="stop" class="pp-stop">&#9632; End</button></div></div>';
       else hk+='<div class="pp-sub">Each song is one kart soccer match. Friends join with code <b>'+esc(s.code)+'</b>.</div>'+
         '<div class="pp-lh">BOTS: FILL THE TEAMS TO</div><div class="pp-row pp-n">'+[0,4,6,8].map(function(n){var bf=e.bots().fill;return '<button data-a="bots" data-i="'+n+'" class="'+(bf===n?"on":"")+'">'+(n?(n/2)+" v "+(n/2):"No bots")+'</button>';}).join("")+'</div>'+
+        '<div class="pp-lh">SONG EFFECTS</div><div class="pp-row pp-n"><button data-a="vibe" data-i="0" class="'+(e.vibe()?'':'on')+'">Off</button><button data-a="vibe" data-i="1" class="'+(e.vibe()?'on':'')+'">&#127878; On</button></div><div class="pp-sub" style="margin-top:2px">'+'Lights, beams and confetti on the pitch that follow the song.'+'</div>'+
         '<div class="pp-lh">MATCHES</div><div class="pp-row pp-n">'+[1,3,5].map(function(n){return '<button data-a="ksn" data-i="'+n+'" class="'+(ksN===n?'on':'')+'">'+n+' song'+(n>1?'s':'')+'</button>';}).join("")+'</div>'+
         '<div class="pp-lh">SONGS ('+s.items.length+')<button data-a="add">+ Add songs</button></div>'+(s.items.length?'<div class="pp-list">'+s.items.map(function(it,k){return '<div class="pp-it"><span>'+(k+1)+'. '+esc(it.t)+'</span><button data-a="rm" data-i="'+k+'">&#10005;</button></div>';}).join("")+'</div>':'<div class="pp-empty">Add a song for each match.</div>')+
         '<button data-a="ksgo" class="pp-go"'+(s.items.length?'':' disabled')+'>&#9917; START SOCCER KART</button>';
@@ -12442,6 +12450,7 @@ var PARTYHOST=(function(){
         '<div class="pp-sub">Friends join with code <b>'+esc(s.code)+'</b>. In the room: '+nP+' '+(nP===1?'person':'people')+(nB?' + '+nB+' bot'+(nB>1?'s':''):'')+'. Teams are made even when you start.</div>';
       if(m&&!m.over)hm+='<div class="pp-show"><b>&#9876; MATCH ON · GAME '+m.g+'</b><br>RED '+m.wins[0]+' – '+m.wins[1]+' BLUE · first to 2<div class="pp-row"><button data-a="mstop" class="pp-stop">&#9632; End the match</button></div></div>';
       else{hm+='<div class="pp-lh">BOTS: FILL THE TEAMS TO</div><div class="pp-row pp-n">'+[0,4,6,8].map(function(n){var bf=e.bots().fill;return '<button data-a="bots" data-i="'+n+'" class="'+(bf===n?"on":"")+'">'+(n?(n/2)+" v "+(n/2):"No bots")+'</button>';}).join("")+'</div>'+
+        '<div class="pp-lh">SONG EFFECTS</div><div class="pp-row pp-n"><button data-a="vibe" data-i="0" class="'+(e.vibe()?'':'on')+'">Off</button><button data-a="vibe" data-i="1" class="'+(e.vibe()?'on':'')+'">&#127878; On</button></div><div class="pp-sub" style="margin-top:2px">'+'The song changes the match: chorus = faster amp, the drop = a shockwave, finale = fireworks. Needs music.'+'</div>'+
         '<div class="pp-lh">GAME LENGTH</div><div class="pp-row pp-n">'+[180000,240000,300000].map(function(n){return '<button data-a="mlen" data-i="'+n+'" class="'+(mLen===n?'on':'')+'">'+(n/60000)+' min</button>';}).join("")+'</div>'+
         '<div class="pp-lh">MUSIC (OPTIONAL) · '+s.items.length+' SONG'+(s.items.length===1?'':'S')+'<button data-a="add">+ Add songs</button></div>'+
         (s.items.length?'<div class="pp-list">'+s.items.map(function(it,k){return '<div class="pp-it"><span>'+(k+1)+'. '+esc(it.t)+(it.by?' <i>· '+esc(it.by)+'</i>':'')+'</span><button data-a="rm" data-i="'+k+'">&#10005;</button></div>';}).join("")+'</div><div class="pp-row"><button data-a="mmusic" class="'+(mMusic?'on':'')+'">'+(mMusic?'&#127925; Play them during the match':'&#128263; No music')+'</button></div>':'<div class="pp-empty">No songs: the match plays without music. Add some (or let people send theirs) for a soundtrack.</div>')+
@@ -13772,8 +13781,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.469"></script>
-<script src="keyquest.js?v=1.82.469"></script>
+<script src="lab.js?v=1.82.470"></script>
+<script src="keyquest.js?v=1.82.470"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and

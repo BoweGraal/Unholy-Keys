@@ -1688,6 +1688,15 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.470
+Song effects are optional (off by default)
+- The Push the beat and Soccer Kart setup panels (START GAME) have a SONG EFFECTS Off / On switch. It starts Off every time you pick a game.
+- The host's switch goes to the server (new "vibe" message, room.vibe) and on to everyone. It's also in room-state for people who join late.
+- When it's off, the server ignores song parts for the Push rules (no faster amp, drop or fireworks) and nobody gets the light show. Turning it off mid-game clears the current part.
+- Practice: a "Song effects" checkbox next to the practice settings (off by default, remembered in this browser).
+- Tested against a local server: switched On in Soccer Kart (the client saw it), then picked Push the beat and it was Off again.
+- server/server.js, index.html and venue.html changed: Render redeploy.
+
 ## v1.82.469
 The song drives the map (Push the beat + Soccer Kart)
 - The part of the song that's playing (intro, verse, chorus, solo, bridge, breakdown, finale, outro) now changes the game.
