@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.487
+- Push scoreboard on phones: DMG / HEAL / PTS no longer overlap. Narrower player column, slim K/A/D columns, smaller headers, and numbers shorten to 1.7k from 1,000 up on phones (PC still shows full numbers up to 10k).
+- Check: finish a Push match on a phone — every column readable, headers not run together.
+
 ## v1.82.486
 - Every hero: the right stick (or mouse) now turns your held weapon even while you walk another way (on touch it used to only follow your walking direction), and the weapon eases after the aim so circling the stick swings it round instead of snapping between 8 directions. Attacks still fire straight where you aim.
 - Shredder fix: with a controller the guitar didn't follow the aim at all (the controller turns your facing to the aim, which the check mistook for "not aiming"). It does now.
