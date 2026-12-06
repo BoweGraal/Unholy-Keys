@@ -1688,6 +1688,64 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.478
+New minigame: Music run
+- An auto-runner race on a course built from the song (ART.RUN.build in art.js, the same on every screen from the chart and the round).
+- One floor tile per beat, and the obstacles sit on beats, so running in time you meet each one right on the beat:
+  - Amp stacks: jump over.
+  - Pits: jump across.
+  - Lighting trusses: slide under.
+  - Notes to grab.
+  - Busier in the chorus, solo and finale (obstacles can come every beat), calm in the intro and breakdown.
+- Hitting an obstacle stumbles you back 1.4 beats (2 for a pit). Running clean you catch up at 9% faster than the beat.
+- Scoring: 20 per obstacle cleared, more with a combo; notes 5; a finish bonus of 150.
+- Everyone races at once:
+  - The others run alongside as ghosts with their names.
+  - Your place ("2nd of 5") is by who's least behind the beat.
+  - A track bar shows everyone's position.
+  - State goes out in the pose: sk.cx = how far behind, cy = height, t = run/jump/slide/stumble.
+- Controls: the JUMP / SLIDE buttons, or tap the right / left half of the screen, or Space/Up and Down/S.
+- Where it's available:
+  - Practice (Party > Music run).
+  - The show's game list and crowd vote (Party category, lsGames button).
+  - The server's allowed modes.
+  - Server bots stumble now and then and catch up.
+  - Practice bots miss the odd obstacle.
+- Tested in a phone landscape practice: the course scrolls, obstacles and notes draw, ghosts race, auto-jumping cleared obstacles, and doing nothing dropped me to 4th.
+- index.html, server/server.js, server/bots.js and art.js changed: Render redeploy.
+
+## v1.82.477
+- Heroes page: a hero's detail page has a TRY IN TRAINING button. It opens the training area as that hero.
+  - In practice it starts straight away.
+  - From the menu or a room it reloads into practice (venue.html?practice&train=1), and asks first if you're in a room.
+  - It waits up to 3 s for a practice song to load, then trains without music if there's none.
+- Tested: venue.html?practice&train=1 opened the training area (the push game on, the dummies placed).
+
+## v1.82.476
+Singer backup dancers, training area, alt weapons at level 7, melee swing trails
+- Singer: Mic swing is replaced by BACKUP DANCERS (tap, no aim).
+  - Two dancers in your team colour step out beside her for 6 s.
+  - Each rushes the nearest enemy it can see (6 tiles) and kicks every 0.8 s for 6. Hits are credited to the Singer.
+  - They have 40 HP: enemy swings and shots knock them out, like turrets. Cooldown 16 s.
+- Singer Song: the wave rolls out faster (8 → 8.5 tiles/s), so moving targets get caught more reliably. Damage and heal are both 22.
+- Singer balance (2 x 220 random Hard games each):
+  - Old Singer: 55%.
+  - First rework (26/26, self-heal, wider arc): 71–72%. Without dancers it was still 71%, so the Song changes did it, mostly the self-heal.
+  - Shipped values: 61% in both runs.
+  - The dancers also pull bot attention (bots go for enemy props), which helps her in the sim.
+- Training (practice > Team > Training):
+  - The Push map with at least 4 dummies on the other team. They stand at spots round the middle, drift back after a knock, never attack, and return 1.5 s after a KO.
+  - Three extra swap stations (gold SWAP pads) round the map open the fighter picker.
+  - The amp stays put, there's no winner, and the song ending doesn't end the round.
+- Rewards track: the alt weapon moved to level 7 and the Spell 2 upgrade to level 3 (loadClean, the track list and the lock in the rewards page).
+- Alt weapon art: when the alt weapon is equipped, the held weapon draws 1.5x bigger with a gold glint, in game (for everyone) and on the rewards page picture, which now changes as you switch weapons.
+- Melee swings (Bassist, Drummer, Roadie, Bass drummer, Bouncer, Blade dancer): the filled cone is replaced by a swing trail like the Bard's that sweeps the area the hit covers.
+- Shared art.js changed: Render redeploy.
+
+## v1.82.475
+- Removed the copyrighted song from songs/. It had been blanked to a 2-byte file but not deleted, so the practice list still showed it, picked it at random and failed with "decoding failed".
+- The practice song list now skips any file under 20 KB, so a blanked-out song never shows up.
+
 ## v1.82.474
 - INVITE button on the room screen: under START GAME for the host, under ADD SONG for everyone else. Anyone in a room can text friends the link: the phone's share sheet, or it copies "Come play Unholy Keys with me! Room CODE: link" (the button shows LINK COPIED).
 - Tested against a local server: the host's room showed INVITE under START GAME, and the copied text had the room's code and link.
