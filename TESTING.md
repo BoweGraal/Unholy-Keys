@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.523
+- Game menu: a spinning blue key in the top left whenever you're in a room or a game (phone and PC), Esc on a computer, Start on a controller. Inside: ZOOM - / % / + for whatever you're playing (tap the % to reset; saved per game, the room has its own), Resume, Fullscreen, Leave this game, Main menu. The old fullscreen button moved into it.
+- Esc in a game now opens the menu instead of quitting straight away (Leave this game is in the menu).
+- Roadie trap, second drop: aiming the other end now shows a solid beam from the end you put down to where the cable will land, with a white ring at the landing spot (it was a faint dotted line).
+- Check: phone — tap the key, zoom in/out in Push; PC — Esc; controller — Start. Roadie: drop one trap end, then aim the second.
+
 ## v1.82.522
 - Training: 2 of the dummies are now YOUR teammates, standing a little behind the middle on your side. They slowly lose health (2.5% a second, down to 20%) so healers can practise. The rest are enemy dummies as before.
 - Check: training as a healer (Singer, Conductor, Lute) — heal the two teammates.
