@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.508
+- Shredder guitar: 16 held positions tied to the 16 aim directions — the body still turns 8 ways, and within each facing the guitar has its own position plus the half step. From behind, the neck always clears his head (straight up goes past his left shoulder, the half steps further out either side). Checked all 16 close up.
+
 ## v1.82.507
 - Shredder facing away and shooting up: the guitar neck now points up past his left shoulder and the bolts come off its tip (straight up, it hid behind his head and the shots came out of his hair).
 
