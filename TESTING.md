@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.490
+- Pyro Roman candle damage for players: on touch / controller the lob distance came from how far you pushed the stick (a centre tap always threw ~5 tiles), so candles sailed over close fights and did almost nothing. Now if an enemy is roughly where you aim (within ~23°), the candle drops on them. No enemy in line: stick push still sets the distance. Mouse unchanged.
+- Candle rules: minimum lob 2 → 0.8 tiles (close fights), splash 0.9 → 1.1 tiles. Bots already aimed perfectly; balance sim with bots: Pyro 59–60% (was 57–58%), top damage.
+- Needs the Render redeploy (art.js rules).
+- Check: Pyro on phone, attack an enemy 1–3 tiles away — the candle lands on them.
+
 ## v1.82.489
 - Fix (v485/486 regression): turning while walking (no aim) made the Shredder's guitar sweep all the way round through his body when the facing crossed sides, even on a small turn. Now only aiming with the right stick / controller eases the weapon round; a walking turn that flips the guitar to the other side just switches it straight over. Same rule for every hero's held weapon.
 - Check: as Shredder on touch, walk and turn slowly from right to up (no right stick) — no sweep. Then circle the right stick — it still swings.

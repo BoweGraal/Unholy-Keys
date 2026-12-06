@@ -57,20 +57,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.489"></script>
-<script src="tune.js?v=1.82.489"></script>
-<script src="gfx.js?v=1.82.489"></script>
-<script src="chip.js?v=1.82.489"></script>
-<script src="assets.js?v=1.82.489"></script>
-<script src="art.js?v=1.82.489"></script>
-<script src="hero.js?v=1.82.489"></script>
-<script src="slots-world.js?v=1.82.489"></script>
-<script src="chart2.js?v=1.82.489"></script>
-<script src="qr.js?v=1.82.489"></script>
-<script src="voice.js?v=1.82.489"></script>
-<script src="instruments.js?v=1.82.489"></script>
-<script src="kart.js?v=1.82.489"></script>
-<script src="explain.js?v=1.82.489"></script>
+<script src="px8.js?v=1.82.490"></script>
+<script src="tune.js?v=1.82.490"></script>
+<script src="gfx.js?v=1.82.490"></script>
+<script src="chip.js?v=1.82.490"></script>
+<script src="assets.js?v=1.82.490"></script>
+<script src="art.js?v=1.82.490"></script>
+<script src="hero.js?v=1.82.490"></script>
+<script src="slots-world.js?v=1.82.490"></script>
+<script src="chart2.js?v=1.82.490"></script>
+<script src="qr.js?v=1.82.490"></script>
+<script src="voice.js?v=1.82.490"></script>
+<script src="instruments.js?v=1.82.490"></script>
+<script src="kart.js?v=1.82.490"></script>
+<script src="explain.js?v=1.82.490"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8879,6 +8879,8 @@ var PUSHG=(function(){
   function luteTouch(){return !!(st&&st.cls[myId]==="lute"&&!FINEP&&!padShown());}
   /* how far the Roman candle lobs (n = 10 + tenths of a tile): the cursor's distance on PC, how far the stick is pushed on a phone or controller */
   function lobN(){var CA=P.CANDLE,f=null;if(FINEP&&mouse.on&&lastV)return Math.min(400,10+Math.round(Math.max(CA.min,Math.min(CA.range,Math.hypot(mouse.x-lastV.X(me.x),mouse.y-(lastV.Y(me.y)-lastV.s*0.5))/lastV.s))*10));
+    var la=aimAng(),best=null,bd=1e9,nw=Date.now();for(var e in st.pos){if(e===myId||st.teams[e]===undefined||st.teams[e]===team||!P.alive(st,e,nw))continue;var q=st.pos[e],dx=q[0]-me.x,dy=q[1]-me.y,dd=Math.hypot(dx,dy);if(dd>CA.range+0.6||dd<0.3)continue;var da=Math.abs(Math.atan2(Math.sin(Math.atan2(dy,dx)-la),Math.cos(Math.atan2(dy,dx)-la)));if(da>0.4)continue;if(dd<bd){bd=dd;best=e;}}
+    if(best!==null)return 10+Math.round(Math.max(CA.min,Math.min(CA.range,bd-CA.bounce*0.5))*10);   /* touch / controller: an enemy roughly where you aim gets the candle dropped on them (the stick's push was too rough to judge the distance, so lobs sailed over close fights) */
     if(stk.id!==null&&stk.m!=null)f=stk.m;else{var UP=window.UKPAD;if(UP&&UP.on){var m=Math.hypot(UP.rx,UP.ry);if(m>0.3)f=Math.min(1,m);}}return f==null?0:10+Math.round((CA.min+(CA.range-CA.min)*Math.max(0,(f-0.35)/0.65))*10);}
   function keyFire(){if(!keyCh)return;var now=performance.now(),ch=Math.min(100,Math.round((now-keyCh)/12));keyCh=0;if(dead||!going())return;var a=aimAng();face=a;(anim[myId]=anim[myId]||{}).pl=now;act("atk",{a:a,n:ch,crit:onBeat()});}
   function xSpell(k){var c=xcls(),X=XC[c],q=X[k==="sp1"?"s1":"s2"];if(q==="hold"){drumToggle();return;}   /* a held skill (the drum shield): queues, then holding the stick holds it up */if(q==="q"){var info=X[k==="sp1"?"q1":"q2"];ARM["x"+k]={n:info[0],h:"aim · let go",c:info[2],len:info[1],cd:k,act:k};arm("x"+k);return;}if(dead)return;act(k,{a:aimAng()});}
@@ -12430,7 +12432,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.489",SERVER_VERSION="";
+var PAGE_VERSION="1.82.490",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13926,8 +13928,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.489"></script>
-<script src="keyquest.js?v=1.82.489"></script>
+<script src="lab.js?v=1.82.490"></script>
+<script src="keyquest.js?v=1.82.490"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and
