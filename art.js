@@ -34,7 +34,7 @@ var ART=(function(){
     botCol:{label:"Bottoms colour",n:CLOTH.length,col:CLOTH},
     extra:{label:"Extra",names:["Nothing","Shades","Headphones","Cap","Bandana","Mask"]},
     shoes:{label:"Shoes",names:["Sneakers","White sneakers","Red sneakers","Boots","High-tops","Dress shoes","Sandals","Pointy shoes","Rain boots","Platforms"]},
-    hat:{label:"Hat",names:["No hat","Hard hat","Chef hat","Fire helmet","Police cap","Top hat","Cowboy hat","Wizard hat","Crown","Beret","Feathered cap","Hood","Racing helmet","Goggles","Witch hat","Abs"]},
+    hat:{label:"Hat",names:["No hat","Hard hat","Chef hat","Fire helmet","Police cap","Top hat","Cowboy hat","Wizard hat","Crown","Beret","Feathered cap","Hood","Racing helmet","Goggles","Witch hat","Abs","Cap","Beanie","Headphones","Bandana","Tiara","Visor","Horns","Flower crown"]},
     face:{label:"Face",names:["Plain","Moustache","Beard","Goatee","Glasses","Round glasses","Eye patch","Freckles","Blush","Stubble"]},
     held:{label:"Holding",names:["Nothing","Violin","Electric guitar"]}
   };
@@ -42,7 +42,7 @@ var ART=(function(){
   OPTS.hair.g="muufuufufffffuuffmmmuffumuffuu";   /* Bald, Buzz, Bowl cut, Quiff, Widow's peak: m. Long, Ponytail, Bob, Bangs, Bun, Pigtails, Braid, Long waves, Pixie, Shoulder length, High ponytail, Bob & headband, Side tail: f */
   OPTS.face.g="ummmuuuuum";                        /* moustache, beard, goatee, stubble */
   OPTS.bottom.g="uufuuuuuuuuuf";                   /* skirt, mini skirt */
-  function gOk(key,i,gd){var t=OPTS[key].g;if(!t||!gd||gd==="b")return true;var c=t[i]||"u";return c==="u"||c===gd;}
+  function gOk(key,i,gd){if(key==="hat"&&i>=16&&typeof window!=="undefined"&&window.ukHatOk&&!window.ukHatOk(i))return false;var t=OPTS[key].g;if(!t||!gd||gd==="b")return true;var c=t[i]||"u";return c==="u"||c===gd;}
   var KEYS=["skin","hair","hairCol","top","topCol","bottom","botCol","extra","shoes","hat","face","held"];
   function count(k){var o=OPTS[k];return o.names?o.names.length:o.n;}
   var B36="0123456789abcdefghijklmnopqrstuvwxyz";
@@ -151,7 +151,7 @@ var ART=(function(){
     var skin=colOf(L,"skin"),hc=colOf(L,"hair"),tc=colOf(L,"top"),bc=colOf(L,"bot");
     var tcD=shade(tc,-0.25),tcL=shade(tc,0.25),bcD=shade(bc,-0.25),skD=shade(skin,-0.18),hcD=shade(hc,-0.3),shoe="#2A2238";
     var aL=st.armL,aR=st.armR,lL=st.legL,lR=st.legR,hd=st.head||0,hy=Math.round(Math.max(0,hd)*3);   /* head: bowed forward (1) or flung back (-1) */
-    var HTc=L.hat|0;HATCLIP=HTc&&HTc!==8&&HTc!==13?-14+hy:null;   /* every hat but the crown and goggles (they sit on top of the hair) */
+    var HTc=L.hat|0;HATCLIP=HTc&&HTc!==8&&HTc!==13&&HTc<18?-14+hy:null;   /* every hat but the crown and goggles (they sit on top of the hair) */
     SEC="hair";MIRHAT=!!(st.mir&&FT);   /* turned left: hair isn't mirrored with the body, so a side parting or tail stays on its own side */
     /* behind the head: afro, long hair, the hood */
     if(L.hair===5){px(-7,-19,14,9,hc);px(-6,-20,12,1,hc);px(-8,-17,1,6,hc);px(7,-17,1,6,hc);}
@@ -298,6 +298,14 @@ var ART=(function(){
       if(ht===11){var hd3="#6A4A30";px(-5,-16+hy,9,2,hd3);px(-7,-14+hy,4,10,hd3);px(-5,-5+hy,7,1,hd3);px(3,-15+hy,1,2,hd3);}
       if(ht===12){px(-5,-17+hy,10,10,"#D8303A");px(1,-13+hy,4,3,"#3a3a5a");px(2,-13+hy,2,1,"#8AC8FF");px(-5,-17+hy,10,1,WH);px(-5,-12+hy,1,5,WH);}
       if(ht===13){px(-4,-15+hy,8,1,"#3a3650");px(1,-17+hy,3,3,"#C8C8D8");px(2,-16+hy,1,1,"#6FE0C0");}
+      if(ht===16){px(-5,-17+hy,9,3,"#2D4E9B");px(-5,-14+hy,9,1,"#1E3570");px(3,-14+hy,5,1,"#1E3570");}
+      if(ht===17){px(-5,-18+hy,10,5,"#B83A3A");px(-5,-14+hy,10,1,"#8A2828");px(-1,-19+hy,2,1,"#D85A5A");}
+      if(ht===18){px(-5,-17+hy,9,1,"#26222F");px(-2,-13+hy,3,5,"#26222F");px(-1,-12+hy,1,3,"#3DF2FF");}
+      if(ht===19){px(-5,-14+hy,10,2,"#E8505B");px(-7,-13+hy,2,1,"#E8505B");px(-8,-12+hy,1,2,"#E8505B");}
+      if(ht===20){px(-4,-15+hy,8,1,"#C9CED8");px(2,-17+hy,2,2,"#F5C518");}
+      if(ht===21){px(-4,-12+hy,10,3,"#26222F");px(1,-11+hy,5,1,"#3DF2FF");}
+      if(ht===22){px(-2,-16+hy,2,2,"#EDEDF5");px(-3,-18+hy,2,2,"#EDEDF5");px(-3,-19+hy,1,1,"#EDEDF5");}
+      if(ht===23){px(-5,-15+hy,10,1,"#4CC38A");px(-4,-16+hy,2,2,"#F28AC0");px(0,-17+hy,2,2,"#F5D03C");px(3,-16+hy,2,2,"#9B7FE0");}
       if(ht===14){var WH1="#4A4A5A",WH2="#666678",WH3="#2C2C38",WB="#F09A2E",WB2="#F5C518",WX="#F5E04A";px(-8,-13+hy,16,1,WH3);px(-6,-14+hy,13,1,WH1);px(-5,-16+hy,10,2,WB);px(-5,-16+hy,10,1,WB2);px(-5,-18+hy,9,2,WH1);px(-5,-20+hy,7,2,WH1);px(-6,-21+hy,5,1,WH1);px(-8,-22+hy,5,1,WH1);px(-10,-23+hy,3,1,WH1);px(-10,-22+hy,1,1,WH3);px(-1,-19+hy,1,1,WX);px(0,-18+hy,1,1,WX);px(1,-19+hy,1,1,WX);px(5,-14+hy,1,1,WX);}
     };
     var backHat=function(){var ht=HT;
@@ -315,6 +323,14 @@ var ART=(function(){
       if(ht===12){px(-6,-17+hy,12,9,"#D8303A");px(-6,-17+hy,12,1,WH);px(-1,-17+hy,2,9,WH);}
       if(ht===14){MIRHAT=!!(st.mir&&BT);try{var WH1="#4A4A5A",WH2="#666678",WH3="#2C2C38",WB="#F09A2E",WB2="#F5C518",WX="#F5E04A";px(-9,-13+hy,18,1,WH3);px(-8,-14+hy,16,1,WH1);px(-6,-16+hy,12,2,WB);px(-5,-18+hy,10,2,WH1);px(-4,-20+hy,8,2,WH1);px(-3,-21+hy,5,1,WH1);px(-5,-22+hy,5,1,WH1);px(-7,-23+hy,3,1,WH1);px(-7,-22+hy,1,1,WH3);}finally{MIRHAT=false;}}
       if(ht===13){px(-6,-15+hy,12,1,"#3a3650");}
+      if(ht===16){px(-6,-17+hy,12,3,"#2D4E9B");px(-6,-14+hy,12,1,"#1E3570");px(-2,-15+hy,4,1,"#5a7ac8");}
+      if(ht===17){px(-6,-18+hy,12,5,"#B83A3A");px(-6,-14+hy,12,1,"#8A2828");px(-1,-19+hy,2,1,"#D85A5A");}
+      if(ht===18){px(-6,-17+hy,12,1,"#26222F");px(-8,-12+hy,2,4,"#26222F");px(6,-12+hy,2,4,"#26222F");}
+      if(ht===19){px(-6,-14+hy,12,2,"#E8505B");px(-1,-13+hy,2,3,"#E8505B");px(-2,-10+hy,1,2,"#B83A44");px(1,-10+hy,1,2,"#B83A44");}
+      if(ht===20){px(-4,-15+hy,8,1,"#C9CED8");}
+      if(ht===21){px(-7,-12+hy,14,2,"#26222F");}
+      if(ht===22){px(-7,-16+hy,2,2,"#EDEDF5");px(-8,-18+hy,2,2,"#EDEDF5");px(5,-16+hy,2,2,"#EDEDF5");px(6,-18+hy,2,2,"#EDEDF5");}
+      if(ht===23){px(-6,-15+hy,12,1,"#4CC38A");px(-5,-16+hy,2,2,"#9B7FE0");px(-1,-16+hy,2,2,"#F28AC0");px(3,-16+hy,2,2,"#F5D03C");}
     };
     if(D===1){
       /* ---- side: facing right, so the right arm and leg are nearest; the far ones are a shade darker, behind ---- */
@@ -585,6 +601,16 @@ var ART=(function(){
     if(ht===9){px(-6,-17+hy,11,3,"#C83040");px(-4,-18+hy,7,1,"#C83040");px(3,-18+hy,1,1,"#C83040");px(-6,-15+hy,11,1,"#A02030");}   /* beret */
     if(ht===10){px(-6,-17+hy,12,3,"#3A7A3A");px(-7,-14+hy,14,1,"#2A5A2A");px(3,-21+hy,1,5,"#E8505B");px(4,-22+hy,1,3,"#F08080");px(2,-20+hy,1,2,"#E8505B");}   /* feathered cap */
     if(ht===11){var hd2="#6A4A30";px(-6,-16+hy,12,2,hd2);px(-7,-14+hy,2,9,hd2);px(5,-14+hy,2,9,hd2);px(-6,-15+hy,12,1,shade(hd2,0.2));px(-5,-5+hy,10,1,hd2);}   /* hood */
+    if(ht>=16)(function(){
+      if(ht===16){px(-6,-17+hy,12,3,"#2D4E9B");px(-6,-14+hy,12,1,"#1E3570");px(-3,-14+hy,8,1,"#1E3570");px(-1,-18+hy,2,1,"#2D4E9B");}   /* cap */
+      if(ht===17){px(-6,-18+hy,12,5,"#B83A3A");px(-6,-14+hy,12,1,"#8A2828");px(-1,-19+hy,2,1,"#D85A5A");for(var bx2=-5;bx2<6;bx2+=2)px(bx2,-17+hy,1,3,"#A03232");}   /* beanie */
+      if(ht===18){px(-6,-17+hy,12,1,"#26222F");px(-7,-16+hy,1,4,"#26222F");px(6,-16+hy,1,4,"#26222F");px(-8,-12+hy,2,4,"#26222F");px(6,-12+hy,2,4,"#26222F");px(-8,-11+hy,1,2,"#3DF2FF");px(7,-11+hy,1,2,"#3DF2FF");}   /* headphones */
+      if(ht===19){px(-6,-14+hy,12,2,"#E8505B");px(-6,-13+hy,12,1,"#B83A44");px(5,-13+hy,2,1,"#E8505B");px(6,-12+hy,1,2,"#E8505B");px(-3,-14+hy,1,1,"#fff");px(2,-14+hy,1,1,"#fff");}   /* bandana */
+      if(ht===20){px(-4,-15+hy,8,1,"#C9CED8");px(-1,-17+hy,2,2,"#F5C518");px(-3,-16+hy,1,1,"#C9CED8");px(2,-16+hy,1,1,"#C9CED8");px(0,-17+hy,1,1,"#FFF6B0");}   /* tiara */
+      if(ht===21){px(-7,-12+hy,14,3,"#26222F");px(-6,-11+hy,12,1,"#3DF2FF");}   /* visor */
+      if(ht===22){px(-7,-16+hy,2,2,"#EDEDF5");px(-8,-18+hy,2,2,"#EDEDF5");px(-8,-19+hy,1,1,"#EDEDF5");px(5,-16+hy,2,2,"#EDEDF5");px(6,-18+hy,2,2,"#EDEDF5");px(7,-19+hy,1,1,"#EDEDF5");}   /* horns */
+      if(ht===23){px(-6,-15+hy,12,1,"#4CC38A");px(-6,-16+hy,2,2,"#F28AC0");px(-2,-17+hy,2,2,"#F5D03C");px(2,-16+hy,2,2,"#9B7FE0");px(5,-16+hy,2,2,"#F28AC0");px(-5,-16+hy,1,1,"#F5D03C");}   /* flower crown */
+    })();
     if(ht===13){px(-6,-15+hy,12,1,"#3a3650");px(-5,-17+hy,4,3,"#C8C8D8");px(1,-17+hy,4,3,"#C8C8D8");px(-4,-16+hy,2,1,"#6FE0C0");px(2,-16+hy,2,1,"#6FE0C0");px(-1,-16+hy,2,1,"#3a3650");}   /* goggles pushed up on the head */
     if(ht===12){px(-6,-17+hy,12,9,"#D8303A");px(-6,-12+hy,12,1,BLK);px(-5,-12+hy,10,3,"#3a3a5a");px(-4,-12+hy,3,1,"#8AC8FF");px(-6,-17+hy,12,1,WH);px(-1,-17+hy,2,5,WH);}   /* racing helmet: the visor down */
     var witchF=function(){MIRHAT=!!(st.mir&&FT);try{var WH1="#4A4A5A",WH2="#666678",WH3="#2C2C38",WB="#F09A2E",WB2="#F5C518",WX="#F5E04A";px(-9,-13+hy,18,1,WH3);px(-8,-14+hy,16,1,WH1);px(-6,-16+hy,12,2,WB);px(-6,-16+hy,12,1,WB2);px(-5,-18+hy,10,2,WH1);px(-4,-20+hy,8,2,WH1);px(-2,-21+hy,5,1,WH1);px(0,-22+hy,5,1,WH1);px(4,-23+hy,3,1,WH1);px(6,-22+hy,1,1,WH3);px(-5,-18+hy,1,2,WH2);px(-4,-20+hy,1,2,WH2);px(-7,-14+hy,3,1,WH2);px(-3,-20+hy,1,1,WX);px(-1,-20+hy,1,1,WX);px(-2,-19+hy,1,1,WX);px(-3,-18+hy,1,1,WX);px(-1,-18+hy,1,1,WX);px(-6,-14+hy,1,1,WX);px(5,-14+hy,1,1,WX);}finally{MIRHAT=false;}};   /* witch hat (Bowe's): floppy brim, orange band, a cone curling over, its sigils */
@@ -1358,8 +1384,14 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
       dj?{t:9,k:"variant",n:PUSH.VARIANT[cls].n}:{t:9,k:"skin",v:4,n:"Platinum skin"},{t:10,k:"up",v:"sup",n:"Super upgrade: charges 20% faster"+(dj?" + Platinum skin":"")}];return T;};
   /* what a loadout may hold at a tier (the referee trusts the tier the player's device reports, but nothing above it) */
   PUSH.skinMax=function(cls,tier){var dj=!!PUSH.VARIANT[cls];return tier>=(dj?10:9)?4:tier>=8?3:tier>=4?2:tier>=1?1:0;};
+  /* hero hats: three per hero, unlocked by the hero's level (1, 4, 8). Once unlocked the hat is also yours for your own
+     character (the main character's hat list: MAINHAT). Names are the heroes' hat drawings (hero.js) */
+  PUSH.HHATS={bass:["horns","beanie","crown"],bard:["flower","crown","tiara"],shred:["cap","bandana","crown"],drum:["cap","phones","crown"],blade:["hood","bandana","visor"],dj:["phones","cap","crown"],key:["beret","phones","crown"],sing:["flower","beret","crown"],road:["cap","hood","crown"],pit:["horns","bandana","hood"],tech:["goggles","cap","crown"],cond:["beret","feather","crown"],bnc:["beanie","visor","crown"],lute:["beret","hood","crown"],pyro:["goggles","horns","crown"],light:["visor","phones","cap"]};
+  PUSH.HHAT_T=[1,4,8];
+  PUSH.MAINHAT={crown:8,beret:9,feather:10,hood:11,goggles:13,cap:16,beanie:17,phones:18,bandana:19,tiara:20,visor:21,horns:22,flower:23};
+  PUSH.HHAT_N={horns:"Horns",beanie:"Beanie",crown:"Crown",flower:"Flower crown",tiara:"Tiara",cap:"Cap",bandana:"Bandana",phones:"Headphones",hood:"Hood",visor:"Visor",beret:"Beret",goggles:"Goggles",feather:"Feathered cap"};
   PUSH.loadClean=function(cls,L,tier){L=L||{};tier=Math.max(0,Math.min(10,tier|0));var sk=L.sk|0,skMax=PUSH.skinMax(cls,tier);
-    return{tier:tier,w:L.w&&tier>=7&&PUSH.ALTW[cls]?1:0,a:L.a&&tier>=6&&PUSH.ALTS[cls]?1:0,v:L.v&&tier>=9&&PUSH.VARIANT[cls]?1:0,tr:L.tr&&tier>=2?1:0,sk:Math.max(0,Math.min(skMax,sk)),ws:Math.max(0,Math.min(5,L.ws|0)),up:{sp1:tier>=5,sp2:tier>=3,sup:tier>=10}};};
+    return{tier:tier,w:L.w&&tier>=7&&PUSH.ALTW[cls]?1:0,a:L.a&&tier>=6&&PUSH.ALTS[cls]?1:0,v:L.v&&tier>=9&&PUSH.VARIANT[cls]?1:0,tr:L.tr&&tier>=2?1:0,sk:Math.max(0,Math.min(skMax,sk)),ws:Math.max(0,Math.min(5,L.ws|0)),h:(function(){var h=L.h|0;return h>0&&h<=3&&PUSH.HHATS[cls]&&tier>=PUSH.HHAT_T[h-1]?h:0;})(),up:{sp1:tier>=5,sp2:tier>=3,sup:tier>=10}};};
   var WC={};
   PUSH.W=function(st,id,key){var base=PUSH[key],L=st.load&&st.load[id],cls=st.cls[id],A=PUSH.ALTW[cls];if(!L||!L.w||!A||A.key!==key)return base;var ck=cls+key;if(WC[ck])return WC[ck];var out;
     if(A.arr)out=base.map(function(M){var q={};for(var k in M)q[k]=M[k];q.dmg=Math.round(M.dmg*A.arr.mul);q.r=M.r+(A.arr.rAdd||0);q.cdm=A.arr.cdm||1;return q;});else{out={};for(var k2 in base)out[k2]=base[k2];for(var k3 in A.m)out[k3]=A.m[k3];}
@@ -4858,6 +4890,6 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
 
   return{slice:kqSlice,windows:function(c,dur,per,lens){return kqWindows(c,dur,per,lens);}};
   })();
-  return{KQ:KQ,neonKey:neonKey,NEON_KEYS:["#3DF2FF","#FF3DA8","#B6FF3D","#FFE83D","#B98CFF","#FF8A3D"],elbows:elbows,BALLSIM:BALLSIM,neonOf:function(L){return NEON?neonCol(L):null;},SWIM:SWIMX,RUN:RUNX,BAND:BANDX,emoteIcon:emoteIcon,EMOTES:["hearts","bigheart","clap","exclaim","confused","happy","excited","wow","omg","surprised"],UI:UI,PX:PX,MOSH:MOSHX,FIG:FIG,CTF:CTF,PUSH:PUSH,face8:face8,get neon(){return !!NEON;},setForce:function(f){FORCE=f||null;},get forcing(){return !!FORCE;},SKI:SK,PIPE:PP,KEEPY:{TYPES:KTYPES,make:keepyMake,advance:keepyAdvance,hit:keepyHit,draw:function(g,objs,P,sc,now){objs.forEach(function(o){withAdj("prop:"+o.type,g,function(){keepyDraw(g,[o],P,sc,now);});});}},rink:function(g,G0,now,k,ice){return withAdj(ice?"prop:ice":"prop:rink",g,function(){return rink(g,G0,now,k,ice);});},rinkGeom:rinkGeom,walkStep:walkStep,walkPose:walkPose,footShadow:footShadow,keyPad:keyPad,keyPadSpot:keyPadSpot,VERSION:"1.82.527",REACTS:REACTS,REACT_MS:REACT_MS,reactPose:reactPose,reactFx:reactFx,envPose:envPose,envFx:envFx,waterY:waterY,crowdPose:crowdPose,follower:follower,primeFx:primeFx,jumboFrame:jumboFrame,crowdFx:crowdFx,crowdLift:crowdLift,CROWD_MS:CROWD_MS,CROWD_KINDS:CROWD_KINDS,fxBack:fxBack,fxFront:fxFront,FX_DEFAULT:FX_DEFAULT,DANCES:DANCES,dance:dance,danceMove:danceMove,base:danceBase,DTWEAK:DTWEAK,maker:maker,drawChar:drawChar,wormPose:function(ph){return wPose(ph,0,0);},joints:joints,LIMB:LIMB,pixText:pixText,nameTag:nameTag,botIcon:botIcon,scene:scene,sceneP:sceneP,keyboard:function(g,x,y,p,l,c){return withAdj("prop:keyboard",g,function(){var r=PAINT.holes("keyboard",g,x,y,p,function(gg){return keyboard(PAINT.replaced("keyboard")?PAINT.dummy():gg,x,y,p,l,c);});PAINT.at(g,"keyboard",x,y,p);return r;});},micStand:function(g,x,y,p){return withAdj("prop:mic",g,function(){var r=PAINT.holes("mic",g,x,y,p,function(gg){return micStand(PAINT.replaced("mic")?PAINT.dummy():gg,x,y,p);});PAINT.at(g,"mic",x,y,p);return r;});},reloadAdj:adjLoad,paint:PAINT,isolate:function(p){ISO=p||null;},hideChars:function(b){HIDECHAR=!!b;},noAdj:function(b){NOADJ=!!b;},withAdj:withAdj,
+  return{KQ:KQ,neonKey:neonKey,NEON_KEYS:["#3DF2FF","#FF3DA8","#B6FF3D","#FFE83D","#B98CFF","#FF8A3D"],elbows:elbows,BALLSIM:BALLSIM,neonOf:function(L){return NEON?neonCol(L):null;},SWIM:SWIMX,RUN:RUNX,BAND:BANDX,emoteIcon:emoteIcon,EMOTES:["hearts","bigheart","clap","exclaim","confused","happy","excited","wow","omg","surprised"],UI:UI,PX:PX,MOSH:MOSHX,FIG:FIG,CTF:CTF,PUSH:PUSH,face8:face8,get neon(){return !!NEON;},setForce:function(f){FORCE=f||null;},get forcing(){return !!FORCE;},SKI:SK,PIPE:PP,KEEPY:{TYPES:KTYPES,make:keepyMake,advance:keepyAdvance,hit:keepyHit,draw:function(g,objs,P,sc,now){objs.forEach(function(o){withAdj("prop:"+o.type,g,function(){keepyDraw(g,[o],P,sc,now);});});}},rink:function(g,G0,now,k,ice){return withAdj(ice?"prop:ice":"prop:rink",g,function(){return rink(g,G0,now,k,ice);});},rinkGeom:rinkGeom,walkStep:walkStep,walkPose:walkPose,footShadow:footShadow,keyPad:keyPad,keyPadSpot:keyPadSpot,VERSION:"1.82.528",REACTS:REACTS,REACT_MS:REACT_MS,reactPose:reactPose,reactFx:reactFx,envPose:envPose,envFx:envFx,waterY:waterY,crowdPose:crowdPose,follower:follower,primeFx:primeFx,jumboFrame:jumboFrame,crowdFx:crowdFx,crowdLift:crowdLift,CROWD_MS:CROWD_MS,CROWD_KINDS:CROWD_KINDS,fxBack:fxBack,fxFront:fxFront,FX_DEFAULT:FX_DEFAULT,DANCES:DANCES,dance:dance,danceMove:danceMove,base:danceBase,DTWEAK:DTWEAK,maker:maker,drawChar:drawChar,wormPose:function(ph){return wPose(ph,0,0);},joints:joints,LIMB:LIMB,pixText:pixText,nameTag:nameTag,botIcon:botIcon,scene:scene,sceneP:sceneP,keyboard:function(g,x,y,p,l,c){return withAdj("prop:keyboard",g,function(){var r=PAINT.holes("keyboard",g,x,y,p,function(gg){return keyboard(PAINT.replaced("keyboard")?PAINT.dummy():gg,x,y,p,l,c);});PAINT.at(g,"keyboard",x,y,p);return r;});},micStand:function(g,x,y,p){return withAdj("prop:mic",g,function(){var r=PAINT.holes("mic",g,x,y,p,function(gg){return micStand(PAINT.replaced("mic")?PAINT.dummy():gg,x,y,p);});PAINT.at(g,"mic",x,y,p);return r;});},reloadAdj:adjLoad,paint:PAINT,isolate:function(p){ISO=p||null;},hideChars:function(b){HIDECHAR=!!b;},noAdj:function(b){NOADJ=!!b;},withAdj:withAdj,
     looks:{OPTS:OPTS,KEYS:KEYS,count:count,pack:pack,unpack:unpack,random:random,fromColor:fromColor,topColor:topColor,colOf:colOf,SKIN:SKIN,HAIRCOL:HAIRCOL,CLOTH:CLOTH},shade:shade};
 })();

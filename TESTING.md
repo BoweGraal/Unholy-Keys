@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.528
+- HERO HATS: every hero has 3 hats, unlocked at that hero's level 1, 4 and 8 (the crown is usually the level 8 one). Pick it in the hero picker's HAT row (Original = their own look). Other players see it (server rules: Render redeploy).
+- Your main character can wear a hero's hat once you've unlocked it on any hero: 8 new character hats (Cap, Beanie, Headphones, Bandana, Tiara, Visor, Horns, Flower crown) only show in the character maker once unlocked; Crown, Beret, Feathered cap, Hood and Goggles were already free.
+- Check: hero picker HAT row; Character > Hat after unlocking a hat.
+
 ## v1.82.527
 - Alpha: no hero tokens. Every hero is open; no locks in the picker. The main level, stage effects and weapon skins still unlock as before. (Turn tokens on later: ALPHA=false in PLEVEL.)
 
