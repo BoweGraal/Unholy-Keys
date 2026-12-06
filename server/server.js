@@ -307,11 +307,31 @@ function pushTick(code) { var r = rooms[code], rd = r && r.round, c = rd && rd.p
 var MATCH_GAME_MS = 240000, MATCH_GAP_MS = 9000;
 function matchPublic(m) { return { g: m.g, wins: m.wins, best: 3, over: m.over ? 1 : 0, winner: m.winner === undefined ? -1 : m.winner, ms: m.ms }; }
 function matchTeams(r) { var hum = [], bot = [], t = {}; r.viewers.forEach(function(v, id) { if (v.ws && v.ws.watch) return; (v.ws && v.ws.bot ? bot : hum).push(id); });
+  if (hum.length && hum.length <= Math.floor((hum.length + bot.length) / 2)) { var side = Math.random() < 0.5 ? 0 : 1, ph = {}; hum.forEach(function(id) { ph[id] = side; }); return teamsFrom(hum, bot, ph); }   /* the party all fits on one team: together, bots on the other side */
   [hum, bot].forEach(function(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } });
   var n = [0, 0]; hum.concat(bot).forEach(function(id) { var k = n[0] <= n[1] ? 0 : 1; if (n[0] === n[1]) k = Math.random() < 0.5 ? 0 : 1; t[id] = k; n[k]++; });   /* people split first, then bots fill in evenly */
   return t; }
+/* ── The party: everyone who joined the host's room plays on the same team (bots make up the rest of both teams). If there
+   are more people than one team has room for, a team pick screen comes up first (15 s; anyone who doesn't pick is put on
+   the smaller side). ── */
+function partySplit(r) { var hum = [], bot = []; r.viewers.forEach(function(v, id) { if (v.ws && v.ws.watch) return; (v.ws && v.ws.bot ? bot : hum).push(id); });
+  return { hum: hum, bot: bot, cap: Math.floor((hum.length + bot.length) / 2) }; }
+function teamsFrom(hum, bot, humT) { var t = {}, n = [0, 0]; hum.forEach(function(id) { var k = humT[id] === 1 ? 1 : 0; t[id] = k; n[k]++; });
+  bot = bot.slice(); for (var i = bot.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = bot[i]; bot[i] = bot[j]; bot[j] = x; }
+  bot.forEach(function(id) { var k = n[0] <= n[1] ? 0 : 1; t[id] = k; n[k]++; }); return t; }
+function teamPickPublic(r) { var tp = r.teamPick, names = {}; tp.hum.forEach(function(id) { var v = r.viewers.get(id); names[id] = v ? (v.name || "Player") : "Player"; });
+  return { type: "team-pick", cap: tp.cap, picks: tp.picks, names: names, left: Math.max(0, tp.until - Date.now()), mode: tp.mode }; }
+function teamPickStart(code, mode, then) { var r = rooms[code], P = partySplit(r); if (r.teamPick && r.teamPick.timer) clearTimeout(r.teamPick.timer);
+  r.teamPick = { mode: mode, hum: P.hum, cap: Math.max(P.cap, Math.ceil(P.hum.length / 2)), picks: {}, until: Date.now() + 15000, then: then };
+  r.teamPick.timer = setTimeout(function() { teamPickDone(code); }, 15000); broadcast(code, teamPickPublic(r)); }
+function teamPickDone(code) { var r = rooms[code], tp = r && r.teamPick; if (!tp) return; clearTimeout(tp.timer); r.teamPick = null;
+  var n = [0, 0], humT = {}; tp.hum.forEach(function(id) { if (tp.picks[id] === 0 || tp.picks[id] === 1) { humT[id] = tp.picks[id]; n[tp.picks[id]]++; } });
+  tp.hum.forEach(function(id) { if (humT[id] === undefined) { var k = n[0] <= n[1] ? 0 : 1; humT[id] = k; n[k]++; } });   /* didn't pick: the smaller side */
+  broadcast(code, { type: "team-pick", done: 1 }); tp.then(humT); }
 function matchStart(code, o) { var r = rooms[code]; if (!r || !PUSH) return; roundStop(r); if (r.round && r.round.push && r.round.push.timer) clearInterval(r.round.push.timer);
-  r.match = { g: 0, wins: [0, 0], ms: intIn(o && o.ms, 60000, 600000, MATCH_GAME_MS), teams: matchTeams(r) };
+  var PS = partySplit(r); if (PS.hum.length >= 2 && PS.hum.length > PS.cap && !(o && o.humT)) { teamPickStart(code, "push", function(humT) { matchStart(code, Object.assign({}, o, { humT: humT })); }); return; }   /* more people than one team holds: pick teams first */
+  var mtm = o && o.humT ? teamsFrom(PS.hum, PS.bot, o.humT) : matchTeams(r);
+  r.match = { g: 0, wins: [0, 0], ms: intIn(o && o.ms, 60000, 600000, MATCH_GAME_MS), teams: mtm };
   broadcast(code, { type: "push-match", m: matchPublic(r.match), start: 1 }); setTimeout(function() { matchGame(code); }, 1500); }
 function matchGame(code) { var r = rooms[code], m = r && r.match; if (!m || m.over) return;
   m.g++; if (r.stage && Object.keys(r.stage).length) stageClear(code, "song"); roundStop(r); if (r.round && r.round.push && r.round.push.timer) clearInterval(r.round.push.timer);
@@ -476,6 +496,7 @@ function roundFinish(code) {
 function roundMessage(ws, msg) {
   var code = ws.room, r = rooms[code], rd = r.round;
   if (msg.type === "round-start") {
+    if (msg.mode === "ctf" && !msg._humT && r) { var CPS = partySplit(r); if (CPS.hum.length >= 2 && CPS.hum.length > CPS.cap) { teamPickStart(code, "ctf", function(humT) { msg._humT = humT; if (rooms[code]) roundMessage(ws, msg); }); return; } }   /* team games: more people than one team holds, pick teams first */
     if (r && r.stage && Object.keys(r.stage).length) stageClear(ws.room, "song");
     var mode = msg.mode === "aim" || msg.mode === "free" || msg.mode === "keys" || msg.mode === "keys4" || msg.mode === "mosh" || msg.mode === "skate" || msg.mode === "keepy" || msg.mode === "kart" || msg.mode === "walk" || msg.mode === "pipe" || msg.mode === "ski" || msg.mode === "fish" || msg.mode === "boats" || msg.mode === "swim" || msg.mode === "run" || msg.mode === "ball" || msg.mode === "dragon" || msg.mode === "pond" || msg.mode === "dungeon" || msg.mode === "sweep" || (msg.mode === "ctf" && CTF) || (msg.mode === "push" && PUSH) ? msg.mode : "step";
     roundStop(r);
@@ -489,6 +510,7 @@ function roundMessage(ws, msg) {
     if (mode === "push") { r.pushMapN = (r.pushMapN || 0) + 1; var pmp = PUSH.mapFor ? PUSH.mapFor(msg.pmap && PUSH.MAPKEYS.indexOf(msg.pmap) >= 0 ? msg.pmap : r.pushMapN - 1) : PUSH.defaultMap(), pmi = PUSH.info(pmp), pids = []; r.viewers.forEach(function(v, id) { if (!(v.ws && v.ws.watch)) pids.push(id); });
       rd.push = { map: pmp, I: pmi, st: PUSH.newState(pmi, pids) }; pids.forEach(function(id) { PUSH.pick(rd.push.st, id, "shred"); }); rd.isBattle = false; rd.push.timer = setInterval(function() { pushTick(code); }, 100); }
     if (mode === "ctf") { BOTS.ctfEven(code); var kf = !!msg.kflag, cm = CTF.clean(msg.ctf) || (kf ? CTF.kartDefault() : CTF.defaultMap()); if (kf) cm = CTF.kartMap(cm); var ks = !!msg.ksoc && !!CTF.socMap; if (ks) { kf = true; cm = CTF.socMap(); } var ci = CTF.info(cm); rd.ctf = { map: cm, I: ci, kart: kf, soc: ks, st: CTF.newState(ci, Array.from(r.viewers.keys()), kf) }; rd.isBattle = false;
+      (function() { var CP2 = partySplit(r), ht = msg._humT; if (!ht && CP2.hum.length && CP2.hum.length <= CP2.cap) { var sd = Math.random() < 0.5 ? 0 : 1; ht = {}; CP2.hum.forEach(function(id) { ht[id] = sd; }); } if (ht) { var tt = teamsFrom(CP2.hum, CP2.bot, ht); for (var tid in tt) rd.ctf.st.teams[tid] = tt[tid]; } })();   /* the party together (or the teams they picked) */
       if (ks) { CTF.socInit(rd.ctf.st, ci, Date.now() + (rd.cdMs || 0)); var sc0 = rd.ctf; sc0.last = Date.now(); sc0.timer = setInterval(function() { var rr = rooms[code], rr2 = rr && rr.round; if (!rr2 || rr2.ctf !== sc0) { clearInterval(sc0.timer); return; } if (rr2.phase !== "play") { sc0.last = Date.now(); return; }
         var nw = Date.now(), ev = CTF.socTick(sc0.st, sc0.I, nw, (nw - sc0.last) / 1000); sc0.last = nw; for (var gsid in sc0.st.score) { var gsv = rr.viewers.get(gsid); if (gsv) { gsv.roundScore = sc0.st.score[gsid]; gsv.danced = true; } }
         broadcast(code, { type: "ctf", soc: CTF.socPub(sc0.st, nw), caps: sc0.st.caps, ev: ev }); }, SOC_TICK_MS); }   /* Kart soccer: the referee runs the ball 30 times a second (crisper aerials and bounces) */ }
@@ -660,7 +682,7 @@ var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.503";
+var VERSION = "1.82.504";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);
@@ -939,6 +961,10 @@ function onMessage(ws, raw, isBinary) {
     }
     return;
   }
+  if (ws.room && rooms[ws.room] && msg.type === "team-pick") {
+    var tpr = rooms[ws.room], tpp = tpr && tpr.teamPick, tpt = msg.t === 1 ? 1 : msg.t === 0 ? 0 : -1; if (!tpp || tpt < 0 || tpp.hum.indexOf(ws.viewerId) < 0 || !allow(ws, "tpick", 10, 3)) return;
+      var tpc = 0; for (var tk in tpp.picks) if (tpp.picks[tk] === tpt && tk !== ws.viewerId) tpc++; if (tpc >= tpp.cap) return;   /* that side is full */
+      tpp.picks[ws.viewerId] = tpt; broadcast(ws.room, teamPickPublic(tpr)); if (tpp.hum.every(function(id) { return tpp.picks[id] === 0 || tpp.picks[id] === 1; })) { clearTimeout(tpp.timer); tpp.timer = setTimeout(function() { teamPickDone(ws.room); }, 1200); } return; }
   if (ws.role === "performer" && ws.room && rooms[ws.room]) {
     if (msg.type === "round-start" || msg.type === "round-play" || msg.type === "round-end" || msg.type === "round-vote" || msg.type === "round-bvote") { roundMessage(ws, msg); return; }
     /* fill the room with bots up to this many people (0 = no bots) */

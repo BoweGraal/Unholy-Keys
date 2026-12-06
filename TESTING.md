@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.504
+- Party teams (Push matches and Soccer Kart from START GAME): everyone in the host's room plays on the SAME team, bots fill the rest of both sides. If there are more people than one team holds (e.g. no bots, or 3 people in a 2v2), a PICK YOUR TEAM screen comes up first: RED / BLUE with who's on each, a full side can't be picked, 15 s (or as soon as everyone has picked); anyone who didn't pick goes on the smaller side. The TV shows it without buttons. Tested: 2 players + bots ended up together; with no bots, 3 players got the pick screen, the full side locked, teams came out as picked.
+- Shredder: facing down, the guitar points straight down (and straight up facing up) instead of stopping at a diagonal.
+- Bass drummer: a bigger drum (chin to thighs), and from behind you now see its ends sticking out either side of him (his mallets are hidden in front of him).
+- Needs the Render redeploy (party teams / team pick are server rules).
+
 ## v1.82.503
 - Main menu: the "Render server" badge is gone, and the music toggle is a small ♫ button in the top-right corner (a red slash through it when muted; "♫ TAP" while the phone is holding the music). The menu moves up with the space saved.
 - Check: main menu on a phone — tap ♫ to mute and unmute.

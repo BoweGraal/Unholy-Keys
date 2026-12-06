@@ -57,20 +57,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.503"></script>
-<script src="tune.js?v=1.82.503"></script>
-<script src="gfx.js?v=1.82.503"></script>
-<script src="chip.js?v=1.82.503"></script>
-<script src="assets.js?v=1.82.503"></script>
-<script src="art.js?v=1.82.503"></script>
-<script src="hero.js?v=1.82.503"></script>
-<script src="slots-world.js?v=1.82.503"></script>
-<script src="chart2.js?v=1.82.503"></script>
-<script src="qr.js?v=1.82.503"></script>
-<script src="voice.js?v=1.82.503"></script>
-<script src="instruments.js?v=1.82.503"></script>
-<script src="kart.js?v=1.82.503"></script>
-<script src="explain.js?v=1.82.503"></script>
+<script src="px8.js?v=1.82.504"></script>
+<script src="tune.js?v=1.82.504"></script>
+<script src="gfx.js?v=1.82.504"></script>
+<script src="chip.js?v=1.82.504"></script>
+<script src="assets.js?v=1.82.504"></script>
+<script src="art.js?v=1.82.504"></script>
+<script src="hero.js?v=1.82.504"></script>
+<script src="slots-world.js?v=1.82.504"></script>
+<script src="chart2.js?v=1.82.504"></script>
+<script src="qr.js?v=1.82.504"></script>
+<script src="voice.js?v=1.82.504"></script>
+<script src="instruments.js?v=1.82.504"></script>
+<script src="kart.js?v=1.82.504"></script>
+<script src="explain.js?v=1.82.504"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -2922,6 +2922,7 @@ function handleMsg(msg){
     if(msg.look)performer.look=lookOf(msg.look,performer.color,performer.name);
   }
   else if(t==="push-match"){MATCHUI.on(msg);}
+  else if(t==="team-pick"){TEAMPICK.on(msg);}
   else if(t==="round"){if(msg.match)MATCHUI.set(msg.match);ROUND.onMsg(msg);if(msg.phase==="result"&&window.KQ)KQ.live.result(msg.ranking||[]);}
   else if(t==="round-scores"){ROUND.scores(msg);}
   else if(t==="gvote"){GVOTE.on(msg);}
@@ -9408,7 +9409,7 @@ var PUSHG=(function(){
         gAim=shr&&!dz?(isMe?(aimLive()?aimAng():null):(st.beam&&st.beam[id]?st.beam[id].a:null)):null;
       if(shr&&!dz){   /* the right stick swings the guitar: the neck follows your aim round, never jabbing down into the floor, and it eases after the stick so circling it swings like the real thing */
         var gT=nA;if(gAim!==null&&F8A[f]!==undefined)gAim=F8A[f];   /* locked to the 8 facings too */
-        if(gAim!==null){var gc=Math.cos(gAim),gsn=Math.sin(gAim),gD=0.75;if(gsn>Math.sin(gD)){gsn=Math.sin(gD);gc=(gc<0?-1:1)*Math.cos(gD);}else if(gsn<-Math.sin(1.15)){gsn=-Math.sin(1.15);gc=(gc<0?-1:1)*Math.cos(1.15);}gT=Math.atan2(gsn,gc);}
+        if(gAim!==null){var gc=Math.cos(gAim),gsn=Math.sin(gAim),gD=Math.PI/2;gT=Math.atan2(gsn,gc);}
         if(o.gA===undefined)o.gA=gT;var gdt=Math.min(0.1,Math.max(0,(now-(o.gAt||now))/1000));o.gAt=now;var gdd=Math.atan2(Math.sin(gT-o.gA),Math.cos(gT-o.gA));o.gA=gT;   /* snaps between the 8 holds (no sweep) */   /* only the stick swings it round; turning while walking just changes hands, it never sweeps through his body */
         nA=o.gA;gleft=Math.cos(nA)<0;}
       var    /* slung low with the neck angled down; in the solo the neck goes up high */strum=o.pl&&now-o.pl<120?Math.sin((now-o.pl)/120*Math.PI)*0.5:0;   /* the guitar across the body: neck up toward the fretting hand, held like a shredder */
@@ -12488,7 +12489,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.503",SERVER_VERSION="";
+var PAGE_VERSION="1.82.504",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -12673,6 +12674,31 @@ var PARTYHOST=(function(){
   return{start:start,get on(){return on;},get tv(){return tvOn;},tvMode:tvMode,eng:eng,unlock:function(){var e=eng();if(e)e.unlock();},get room(){return typeof roomCode!=="undefined"?roomCode:"";}};
 })();window.PARTYHOST=PARTYHOST;
 /* PUSH IT match: the score chip (RED 1 – 0 BLUE · game 2) and the cards between games */
+/* ── Team pick: more people in the party than one team holds, so everyone picks RED or BLUE before the game (15 s; the
+   server puts anyone who doesn't pick on the smaller side). A full side can't be picked. The TV just shows it. ── */
+var TEAMPICK=(function(){var el=null,st=null,tmr=null,TC=["#E8505B","#3B7BE8"],TN=["RED","BLUE"];
+  function css(){if(document.getElementById("tpCss"))return;var c=document.createElement("style");c.id="tpCss";c.textContent=
+    "#teamPick{position:fixed;inset:0;z-index:9500;display:none;align-items:center;justify-content:center;background:rgba(8,6,16,.88);font-family:'Silkscreen',ui-monospace,monospace;color:#fff;padding:calc(env(safe-area-inset-top,0px) + 12px) 12px calc(env(safe-area-inset-bottom,0px) + 12px)}"+
+    "#teamPick.on{display:flex}#teamPick .tp-box{width:min(94vw,560px);background:#120e22;box-shadow:0 0 0 3px #000,inset 0 0 0 3px #4a3d86;padding:14px;text-align:center}"+
+    "#teamPick h2{margin:0 0 4px;font:700 20px 'Silkscreen',monospace;color:#F5C518;text-shadow:3px 3px 0 #000}#teamPick .tp-sub{font-size:11px;color:#c9c3e6;margin-bottom:12px}"+
+    "#teamPick .tp-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}#teamPick .tp-col{background:#1a1430;padding:8px;min-height:120px;box-shadow:inset 0 0 0 2px #3a2f63}"+
+    "#teamPick .tp-col button{width:100%;min-height:48px;font:700 15px 'Silkscreen',monospace;color:#fff;border:0;cursor:pointer;box-shadow:inset -3px -3px 0 rgba(0,0,0,.35),0 0 0 3px #000;margin-bottom:8px}"+
+    "#teamPick .tp-col button:disabled{opacity:.4;cursor:not-allowed}#teamPick .tp-col.mine{box-shadow:inset 0 0 0 3px #F5C518}#teamPick .tp-n{font-size:12px;padding:3px 0;color:#e8e4ff}#teamPick .tp-n.me{color:#F5C518}"+
+    "#teamPick .tp-wait{margin-top:10px;font-size:11px;color:#9a93c4}#teamPick .tp-t{color:#F5C518}";document.head.appendChild(c);}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function draw(){if(!el||!st)return;var me=typeof myId!=="undefined"?myId:null,cnt=[0,0],cols=[[],[]],wait=[];
+    for(var id in st.names){var p=st.picks[id];if(p===0||p===1){cnt[p]++;cols[p].push(id);}else wait.push(id);}
+    var left=Math.max(0,Math.ceil((st.until-Date.now())/1000)),tv=typeof TVSCREEN!=="undefined"&&TVSCREEN,mine=me&&st.picks[me];
+    var h='<div class="tp-box"><h2>PICK YOUR TEAM</h2><div class="tp-sub">'+(st.mode==="ctf"?"Soccer Kart":"Push the Beat")+' · up to '+st.cap+' a side · <span class="tp-t">'+left+'s</span></div><div class="tp-cols">';
+    for(var t=0;t<2;t++){h+='<div class="tp-col'+(mine===t?' mine':'')+'">'+(tv||!(me in st.names)?'<div style="font:700 15px Silkscreen,monospace;color:'+TC[t]+';padding:12px 0">'+TN[t]+'</div>':'<button data-t="'+t+'" style="background:'+TC[t]+'"'+(cnt[t]>=st.cap&&mine!==t?' disabled':'')+'>'+(mine===t?'&#10003; ':'')+TN[t]+' '+cnt[t]+'/'+st.cap+'</button>');
+      cols[t].forEach(function(id){h+='<div class="tp-n'+(id===me?' me':'')+'">'+esc(st.names[id])+'</div>';});h+='</div>';}
+    h+='</div>'+(wait.length?'<div class="tp-wait">Still picking: '+wait.map(function(id){return esc(st.names[id]);}).join(", ")+'</div>':'<div class="tp-wait">Everyone\'s in: starting…</div>')+'</div>';
+    el.innerHTML=h;Array.prototype.forEach.call(el.querySelectorAll("button[data-t]"),function(b){b.onclick=function(){wsSend({type:"team-pick",t:+b.getAttribute("data-t")});};});}
+  function on(msg){css();if(!el){el=document.createElement("div");el.id="teamPick";document.body.appendChild(el);}
+    if(msg.done){st=null;el.classList.remove("on");document.body.classList.remove("team-picking");clearInterval(tmr);tmr=null;return;}
+    st=msg;st.until=Date.now()+(+msg.left||0);el.classList.add("on");document.body.classList.add("team-picking");draw();if(!tmr)tmr=setInterval(function(){var tt=el.querySelector(".tp-t");if(tt&&st)tt.textContent=Math.max(0,Math.ceil((st.until-Date.now())/1000))+"s";},500);}
+  window.ukTeamPick=function(){return st;};
+  return{on:on};})();
 var MATCHUI=(function(){var m=null,chip=null,card=null,hideT=null;
   function el(){if(!chip){chip=document.createElement("div");chip.id="pmChip";document.body.appendChild(chip);card=document.createElement("div");card.id="pmCard";document.body.appendChild(card);}}
   function score(){return '<span class="r">RED '+m.wins[0]+'</span> – <span class="b">'+m.wins[1]+' BLUE</span>';}
@@ -13984,8 +14010,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.503"></script>
-<script src="keyquest.js?v=1.82.503"></script>
+<script src="lab.js?v=1.82.504"></script>
+<script src="keyquest.js?v=1.82.504"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and
