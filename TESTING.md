@@ -1688,6 +1688,25 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.505
+- Test: aiming with the touch stick or a controller now snaps to 16 directions (each of the 8 facings plus the halfway between), so shots and skills click round instead of sliding. The mouse on PC stays free aim. Verified: a drag at -18° fires at -22.5°, one at 99° fires straight down.
+- Check: aim slowly round with the right stick — it should step, not slide.
+
+## v1.82.504
+- Party teams (Push matches and Soccer Kart from START GAME): everyone in the host's room plays on the SAME team, bots fill the rest of both sides. If there are more people than one team holds (e.g. no bots, or 3 people in a 2v2), a PICK YOUR TEAM screen comes up first: RED / BLUE with who's on each, a full side can't be picked, 15 s (or as soon as everyone has picked); anyone who didn't pick goes on the smaller side. The TV shows it without buttons. Tested: 2 players + bots ended up together; with no bots, 3 players got the pick screen, the full side locked, teams came out as picked.
+- Shredder: facing down, the guitar points straight down (and straight up facing up) instead of stopping at a diagonal.
+- Bass drummer: a bigger drum (chin to thighs), and from behind you now see its ends sticking out either side of him (his mallets are hidden in front of him).
+- Needs the Render redeploy (party teams / team pick are server rules).
+
+## v1.82.503
+- Main menu: the "Render server" badge is gone, and the music toggle is a small ♫ button in the top-right corner (a red slash through it when muted; "♫ TAP" while the phone is holding the music). The menu moves up with the space saved.
+- Check: main menu on a phone — tap ♫ to mute and unmute.
+
+## v1.82.502
+- Push updates from the server ~14 a second (was ~7): smoother amp, health bars and projectiles for everyone.
+- LAN links: a linked player's shot (bolts, keytar shots, discs…) flies on your screen the moment they fire — worked out on a scratch copy of the game here; the server's real shot replaces it on the next update. Tested with 3 local players: 8 shots shown straight away, no errors.
+- Needs the Render redeploy (server update rate).
+
 ## v1.82.501
 - LAN links, Push: a linked player's attack (swing / shot animation) also goes straight to the others, so you see their swing the moment they make it; the server's copy of the same swing is skipped (no double swing), and hits / damage still come from the server.
 - Tested: 3 local players in a real Push match through the local server — links up, direct messages flowing during the match, no errors.
