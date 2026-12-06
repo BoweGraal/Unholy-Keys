@@ -57,20 +57,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.477"></script>
-<script src="tune.js?v=1.82.477"></script>
-<script src="gfx.js?v=1.82.477"></script>
-<script src="chip.js?v=1.82.477"></script>
-<script src="assets.js?v=1.82.477"></script>
-<script src="art.js?v=1.82.477"></script>
-<script src="hero.js?v=1.82.477"></script>
-<script src="slots-world.js?v=1.82.477"></script>
-<script src="chart2.js?v=1.82.477"></script>
-<script src="qr.js?v=1.82.477"></script>
-<script src="voice.js?v=1.82.477"></script>
-<script src="instruments.js?v=1.82.477"></script>
-<script src="kart.js?v=1.82.477"></script>
-<script src="explain.js?v=1.82.477"></script>
+<script src="px8.js?v=1.82.478"></script>
+<script src="tune.js?v=1.82.478"></script>
+<script src="gfx.js?v=1.82.478"></script>
+<script src="chip.js?v=1.82.478"></script>
+<script src="assets.js?v=1.82.478"></script>
+<script src="art.js?v=1.82.478"></script>
+<script src="hero.js?v=1.82.478"></script>
+<script src="slots-world.js?v=1.82.478"></script>
+<script src="chart2.js?v=1.82.478"></script>
+<script src="qr.js?v=1.82.478"></script>
+<script src="voice.js?v=1.82.478"></script>
+<script src="instruments.js?v=1.82.478"></script>
+<script src="kart.js?v=1.82.478"></script>
+<script src="explain.js?v=1.82.478"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -434,7 +434,14 @@ body.gaming-ctf #moveCtl{display:flex;bottom:calc(var(--chatH) + 14px)}
 /* ── ski ── */
 /* ── fishing & bumper boats ── */
 #transCv{display:none;position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none;transform-origin:50% 22%;image-rendering:pixelated}#transCv.on{display:block}
-#fishUI,#pondUI,#dgUI,#swpUI,#boatsUI,#swimUI{display:none;position:fixed;inset:0;z-index:21;pointer-events:none}#fishUI.on,#pondUI.on,#dgUI.on,#swpUI.on,#boatsUI.on,#swimUI.on{display:block}
+#fishUI,#pondUI,#dgUI,#swpUI,#boatsUI,#runCv{display:none;position:fixed;inset:0;z-index:60;touch-action:none}#runCv.on{display:block}
+#runUI{display:none;position:fixed;inset:0;z-index:61;pointer-events:none;font-family:'Silkscreen',ui-monospace,monospace}#runUI.on{display:block}
+#rnTop{position:absolute;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 8px);display:flex;gap:12px;align-items:center;color:#fff;font-size:15px;text-shadow:2px 2px 0 #000}#rnTop b{color:#F5C518}#rnTop i{color:#9cff4a;font-style:normal}
+#rnBar{position:absolute;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 36px);height:8px;background:#241c44;border:2px solid #5a4b98}#rnBar i{position:absolute;top:-4px;width:10px;height:12px;margin-left:-5px;border:1px solid #000}
+#rnBanner{position:absolute;left:0;right:0;top:30%;text-align:center;color:#F5C518;font-size:30px;text-shadow:3px 3px 0 #000;opacity:0}#rnBanner.pop{animation:rnPop 1.4s ease-out}@keyframes rnPop{0%{opacity:0;transform:scale(.6)}15%{opacity:1;transform:scale(1.1)}70%{opacity:1}100%{opacity:0}}
+#rnJump,#rnSlide{pointer-events:auto;position:absolute;bottom:calc(env(safe-area-inset-bottom) + 14px);width:38vw;max-width:220px;height:84px;border:3px solid #fff;color:#fff;font:700 18px 'Silkscreen',monospace;touch-action:none}#rnJump small,#rnSlide small{display:block;font-size:10px;opacity:.7}
+#rnJump{right:12px;background:#c8407e}#rnSlide{left:12px;background:#3a2f7a}
+#swimUI{display:none;position:fixed;inset:0;z-index:21;pointer-events:none}#fishUI.on,#pondUI.on,#dgUI.on,#swpUI.on,#boatsUI.on,#swimUI.on{display:block}
 #dgRoom{position:absolute;right:14px;top:90px;font:700 13px 'Silkscreen',ui-monospace,monospace;color:#c9b8ff;text-shadow:0 2px 0 #000}#dgHearts{position:absolute;right:14px;top:110px;font:900 22px ui-monospace,monospace;color:#ff4d6d;text-shadow:0 2px 0 #000;letter-spacing:2px}
 #fiBanner,#poBanner,#dgBanner,#swpBanner,#bbBanner,#swBanner{position:absolute;left:50%;top:20%;transform:translateX(-50%);font:900 clamp(24px,6vw,52px)/1 'Silkscreen',ui-monospace,monospace;color:#fff;text-shadow:0 0 16px #3DF2FF,0 3px 0 #000;white-space:nowrap;opacity:0}
 #fiBanner.pop,#poBanner.pop,#dgBanner.pop,#swpBanner.pop,#bbBanner.pop,#swBanner.pop{animation:moshPop 2.2s ease-out forwards}
@@ -1310,6 +1317,7 @@ select option,select optgroup{background:#1a1530;color:#fff}select option:checke
       <button data-c="party" data-m="ball">&#9898; Ball run</button>
       <button data-c="party" data-m="dragon">&#128009; Dragon riders</button>
       <button data-c="water" data-m="swim">&#128032; Coin dive</button>
+      <button data-c="party" data-m="run">&#127939; Music run</button>
       <button data-c="team" data-m="ctf">&#128681; Capture the flag</button>
       <button data-c="team" data-m="push">&#128266; Push the beat</button>
       <button data-c="team" data-m="train">&#127919; Training</button>
@@ -1330,7 +1338,7 @@ select option,select optgroup{background:#1a1530;color:#fff}select option:checke
       <button id="prYtCancel">Stop adding</button>
     </div>
     <div class="r" style="margin-top:8px">
-      <select id="prMode" style="display:none"><option value="step">Step dance</option><option value="aim">Target dance</option><option value="keys">Note highway</option><option value="keys4">Note highway (4 keys)</option><option value="free">Free dance (vote)</option><option value="skate">Roller rink</option><option value="ice">Ice rink</option><option value="keepy">Keepy uppy</option><option value="kart">Mars Rally</option><option value="mosh">Mosh pit</option><option value="walk">Dance walk race</option><option value="pipe">Half pipe</option><option value="ski">Ski</option><option value="fish">Fishing</option><option value="pond">Pool fishing</option><option value="sweep">The Big Sweep</option><option value="dungeon">Dungeon</option><option value="boats">Bumper boats</option><option value="ball">Ball run</option><option value="dragon">Dragon riders</option><option value="swim">Coin dive</option><option value="ctf">Capture the flag</option><option value="kflag">Kart flag</option><option value="ksoc">Kart soccer</option><option value="push">Push the beat</option><option value="train">Training (Push heroes)</option><option value="quest">Key Quest</option></select>
+      <select id="prMode" style="display:none"><option value="step">Step dance</option><option value="aim">Target dance</option><option value="keys">Note highway</option><option value="keys4">Note highway (4 keys)</option><option value="free">Free dance (vote)</option><option value="skate">Roller rink</option><option value="ice">Ice rink</option><option value="keepy">Keepy uppy</option><option value="kart">Mars Rally</option><option value="mosh">Mosh pit</option><option value="walk">Dance walk race</option><option value="pipe">Half pipe</option><option value="ski">Ski</option><option value="fish">Fishing</option><option value="pond">Pool fishing</option><option value="sweep">The Big Sweep</option><option value="dungeon">Dungeon</option><option value="boats">Bumper boats</option><option value="ball">Ball run</option><option value="dragon">Dragon riders</option><option value="swim">Coin dive</option><option value="ctf">Capture the flag</option><option value="kflag">Kart flag</option><option value="ksoc">Kart soccer</option><option value="run">Music run</option><option value="push">Push the beat</option><option value="train">Training (Push heroes)</option><option value="quest">Key Quest</option></select>
       <select id="prSecs"><option value="18">18 s countdown</option><option value="25">25 s countdown</option><option value="30">30 s countdown</option></select>
       <select id="prLevel"><option value="0.8">Easy</option><option value="1" selected>Normal</option><option value="1.2">Hard</option><option value="1.5">Expert</option></select>
       <label id="prVibeL" title="Push the beat / Soccer Kart: the song drives the map (chorus, the drop, finale fireworks, lights)"><input type="checkbox" id="prVibe"> &#127878; Song effects</label>
@@ -2553,7 +2561,7 @@ var GZ_PC=!!(window.matchMedia&&matchMedia("(pointer:fine)").matches);
 function gzDef(k){return k==="free"&&GZ_PC?1.5:k==="fish"?1.35:k==="sweep"?2.4:1;}   /* the supermarket: close in on you, the camera follows (the store is life size, bigger than the screen) */   /* fishing: a little closer, so the line and the fish are easy to see */   /* a computer: free dance starts at 150% */
 var GZ_ON=/[?&]zoom\b/.test(location.search);   /* the zoom control is off for now: only with ?zoom in the address (saved zooms only apply then too) */
 window.ukGZ=function(k){if(TVSCREEN)return 1;var z=(GZ_ON||k==="ksoc")&&k&&+GZS[k];return z>0.2&&z<5?z:gzDef(k);};
-var GZNAME={sweep:"Sweep",ctf:"CTF",kflag:"Kart flag",ksoc:"Kart soccer",ski:"Ski",kart:"Mars Rally",pipe:"Half pipe",free:"Free dance",mosh:"Mosh pit",skate:"Roller rink",ice:"Ice rink",keepy:"Keepy uppy",walk:"Walk race",step:"Step dance",aim:"Target dance",keys:"Note highway",keys4:"Highway 4 keys",crowd:"Crowd vote",fish:"Fishing",pond:"Pool fishing",dungeon:"Dungeon",sweep:"The Big Sweep",boats:"Bumper boats",ball:"Ball run",dragon:"Dragon riders",swim:"Coin dive",push:"Push the beat"};
+var GZNAME={run:"Music run",sweep:"Sweep",ctf:"CTF",kflag:"Kart flag",ksoc:"Kart soccer",ski:"Ski",kart:"Mars Rally",pipe:"Half pipe",free:"Free dance",mosh:"Mosh pit",skate:"Roller rink",ice:"Ice rink",keepy:"Keepy uppy",walk:"Walk race",step:"Step dance",aim:"Target dance",keys:"Note highway",keys4:"Highway 4 keys",crowd:"Crowd vote",fish:"Fishing",pond:"Pool fishing",dungeon:"Dungeon",sweep:"The Big Sweep",boats:"Bumper boats",ball:"Ball run",dragon:"Dragon riders",swim:"Coin dive",push:"Push the beat"};
 function gzKey(){var m=typeof GAME!=="undefined"&&GAME.mode;if(!m)return null;if(m==="ctf")return document.body.classList.contains("ctf-soc")?"ksoc":document.body.classList.contains("ctf-kart")?"kflag":"ctf";if(m==="skate"&&typeof ICE!=="undefined"&&ICE)return "ice";return m;}
 function gzUI(){var k=gzKey(),show=!!k&&GZ_ON,b=document.getElementById("gzBox");
   if(!b){if(!show)return;b=document.createElement("div");b.id="gzBox";b.innerHTML='<button data-z="-1" aria-label="Zoom out">\u2212</button><span title="Tap to reset to 100%"></span><button data-z="1" aria-label="Zoom in">+</button>';document.body.appendChild(b);
@@ -2685,7 +2693,7 @@ function connectWS(){
 
 /* ── The crowd picks the next game: a vote panel with the choices, live counts and a timer ── */
 var GVOTE=(function(){
-  var NM={sweep:"\uD83D\uDED2 The Big Sweep",ctf:"\uD83D\uDEA9 Capture the flag",kflag:"\uD83C\uDFCE\uFE0F Kart flag",ksoc:"\u26BD Kart soccer",step:"\u2B06\uFE0F Step dance",aim:"\uD83C\uDFAF Target dance",keys:"\uD83C\uDFB9 Note highway",keys4:"\uD83E\uDD41 Highway \u00B7 4 keys",mosh:"\uD83E\uDD18 Mosh pit",skate:"\uD83D\uDEFC Roller rink",ice:"\u26F8\uFE0F Ice rink",keepy:"\uD83C\uDF88 Keepy uppy",kart:"\uD83C\uDFCD Mars Rally",walk:"\uD83D\uDC83 Dance walk race",pipe:"\uD83D\uDEF9 Half pipe",ski:"\u26F7 Ski",fish:"\uD83C\uDFA3 Fishing",pond:"\uD83C\uDFA3 Pool fishing",dungeon:"\uD83D\uDDE1 Dungeon",boats:"\uD83D\uDEA4 Bumper boats",ball:"\u26AA Ball run",dragon:"\uD83D\uDC09 Dragon riders",swim:"\uD83D\uDC20 Coin dive",push:"\uD83D\uDD0A Push the beat"};
+  var NM={run:"\uD83C\uDFC3 Music run",sweep:"\uD83D\uDED2 The Big Sweep",ctf:"\uD83D\uDEA9 Capture the flag",kflag:"\uD83C\uDFCE\uFE0F Kart flag",ksoc:"\u26BD Kart soccer",step:"\u2B06\uFE0F Step dance",aim:"\uD83C\uDFAF Target dance",keys:"\uD83C\uDFB9 Note highway",keys4:"\uD83E\uDD41 Highway \u00B7 4 keys",mosh:"\uD83E\uDD18 Mosh pit",skate:"\uD83D\uDEFC Roller rink",ice:"\u26F8\uFE0F Ice rink",keepy:"\uD83C\uDF88 Keepy uppy",kart:"\uD83C\uDFCD Mars Rally",walk:"\uD83D\uDC83 Dance walk race",pipe:"\uD83D\uDEF9 Half pipe",ski:"\u26F7 Ski",fish:"\uD83C\uDFA3 Fishing",pond:"\uD83C\uDFA3 Pool fishing",dungeon:"\uD83D\uDDE1 Dungeon",boats:"\uD83D\uDEA4 Bumper boats",ball:"\u26AA Ball run",dragon:"\uD83D\uDC09 Dragon riders",swim:"\uD83D\uDC20 Coin dive",push:"\uD83D\uDD0A Push the beat"};
   var st=null,mine=null,tmr=null,hideT=null,SPIN_MS=3400;
   /* the wheel: an arrow hops along the tops of the games, quick then slowing, and lands on the one picked */
   function spinPlan(){var g=[];st.opts.forEach(function(m,k){if(m!=="rand")g.push(k);});var wk=g.indexOf(st.opts.indexOf(st.win));if(wk<0)wk=0;
@@ -3213,7 +3221,8 @@ function moveTick(){
   if(typeof BOATS!=="undefined"&&BOATS.on){requestAnimationFrame(moveTick);return;}   /* the boat drives you */
   if(typeof BALL!=="undefined"&&BALL.isOutMe()){requestAnimationFrame(moveTick);return;}
   if(typeof DRAGON!=="undefined"&&DRAGON.isOutMe()){requestAnimationFrame(moveTick);return;}   /* your dragon fell: you watch */   /* flattened: you watch from the side */
-  if(typeof SWIM!=="undefined"&&SWIM.on){requestAnimationFrame(moveTick);return;}   /* swimming moves you */
+  if(typeof SWIM!=="undefined"&&SWIM.on){requestAnimationFrame(moveTick);return;}
+  if(typeof RUN!=="undefined"&&RUN.on){requestAnimationFrame(moveTick);return;}   /* swimming moves you */
   if(typeof WALK!=="undefined"&&WALK.on){requestAnimationFrame(moveTick);return;}
   if(GAME.mode==="free"){if(!(GAME.fStyle>0))flickJump(joy.x,joy.y,now);jumpTick(dt);}   /* jumping: a flick of the stick (the dance sticks do their own) */
   if(typeof PIPE!=="undefined"&&PIPE.on){requestAnimationFrame(moveTick);return;}
@@ -4244,7 +4253,7 @@ var GAME=(function(){
   function sendPose(force){
     var now=Date.now(),fd=mode==="free"?fdState():mode==="walk"?WALK.fd():mode==="pipe"?PIPE.fd():mode==="keepy"?KEEPY.fd():mode==="mosh"?MOSH.fd():mode==="skate"&&FIG.on?FIG.fd():null,msg=pose.map(function(a){return Math.round(a*100);});
     if(fd){var rg=ART.dance(fd.s,fd.m,fd.c.map(function(v){return v/100;}),beatPos());msg=[rg.armL,rg.armR,rg.legL,rg.legR].map(function(a){return Math.round(a*100);});}   /* older pages see roughly the right pose */
-    var sk=mode==="skate"?SKATE.wire():mode==="keepy"?KEEPY.wire():mode==="kart"?KART.wire():mode==="walk"?WALK.wire():mode==="pipe"?PIPE.wire():mode==="ski"?SKI.wire():mode==="fish"?FISH.wire():mode==="pond"?POND.wire():mode==="dungeon"?DUNGEON.wire():mode==="sweep"?SWEEP.wire():mode==="boats"?BOATS.wire():mode==="swim"?SWIM.wire():mode==="ball"?BALL.wire():mode==="dragon"?DRAGON.wire():null;
+    var sk=mode==="skate"?SKATE.wire():mode==="keepy"?KEEPY.wire():mode==="kart"?KART.wire():mode==="walk"?WALK.wire():mode==="run"?RUN.wire():mode==="pipe"?PIPE.wire():mode==="ski"?SKI.wire():mode==="fish"?FISH.wire():mode==="pond"?POND.wire():mode==="dungeon"?DUNGEON.wire():mode==="sweep"?SWEEP.wire():mode==="boats"?BOATS.wire():mode==="swim"?SWIM.wire():mode==="ball"?BALL.wire():mode==="dragon"?DRAGON.wire():null;
     var key=(fd?"fd"+fd.s+"."+fd.m+"."+fd.c.join(",")+(fd.h?"h"+fd.h.join("."):"")+(fd.b?"b"+fd.b:"")+(fd.sp?"s"+fd.sp.join("."):""):msg.join(","))+"|"+combo+(sk?"|"+sk.h+"."+sk.f+"."+sk.t:"");
     if(key===lastSent&&!force&&(!sk||now-lastSend<1000))return;   /* in a game, resend now and then: someone who just (re)joined needs it */
     if(now-lastSend<90&&!force){if(!sendTimer)sendTimer=setTimeout(function(){sendTimer=null;sendPose();},95-(now-lastSend));return;}
@@ -5204,6 +5213,7 @@ var GAME=(function(){
     if(mode==="ball"){BALL.tick();raf=requestAnimationFrame(tick);return;}
     if(mode==="dragon"){DRAGON.tick();raf=requestAnimationFrame(tick);return;}
     if(mode==="swim"){SWIM.tick();raf=requestAnimationFrame(tick);return;}
+    if(mode==="run"){RUN.tick();raf=requestAnimationFrame(tick);return;}
     if(mode==="kart"){KART.tick();raf=requestAnimationFrame(tick);return;}
     if(mode==="walk"){WALK.tick();raf=requestAnimationFrame(tick);return;}
     if(mode==="pipe"){PIPE.tick();raf=requestAnimationFrame(tick);return;}
@@ -5218,19 +5228,19 @@ var GAME=(function(){
     raf=requestAnimationFrame(tick);
   }
   function start(m,round){
-    if(m!=="free"&&m!=="step"&&m!=="aim"&&m!=="keys"&&m!=="keys4"&&m!=="mosh"&&m!=="skate"&&m!=="keepy"&&m!=="kart"&&m!=="walk"&&m!=="pipe"&&m!=="ski"&&m!=="ctf"&&m!=="fish"&&m!=="pond"&&m!=="dungeon"&&m!=="sweep"&&m!=="boats"&&m!=="swim"&&m!=="ball"&&m!=="dragon"&&m!=="push")return;
+    if(m!=="free"&&m!=="step"&&m!=="aim"&&m!=="keys"&&m!=="keys4"&&m!=="mosh"&&m!=="skate"&&m!=="keepy"&&m!=="kart"&&m!=="walk"&&m!=="pipe"&&m!=="ski"&&m!=="ctf"&&m!=="fish"&&m!=="pond"&&m!=="dungeon"&&m!=="sweep"&&m!=="boats"&&m!=="swim"&&m!=="run"&&m!=="ball"&&m!=="dragon"&&m!=="push")return;
     if(mode)stop(true);
     four=m==="keys4";if(four)m="keys";
     rnd=round||null;rndIdx=0;sentScore=-1;fCtl=[0,0,0,0];
     if(window.ukLvRefresh)window.ukLvRefresh();if(rnd){rnd.diff=diffOf(rnd.n);if(rnd.chart){var rawC=rnd.chart,g2r=four?gen2(rawC,rnd.diff):null;if(g2r)rnd.chart=g2r;else if(m==="step")rnd.chart=stepChart(rawC,rnd.diff);else{rnd.chart=easeChart(rnd.chart,rnd.diff);if(four||m==="keys"||m==="aim")rnd.chart=pump4(rnd.chart,rnd.diff,rawC);}}}clkOff=null;clkJumps=0;swoopEnd=-1e9;aimLast={t:-1e9,x:0.5,y:0.5};finger={};onFire=false;fireT=-1e9;document.getElementById("gamePanel").classList.remove("onfire");laneDown=[false,false,false,false,false,false,false];flash=[0,0,0,0,0,0,0];hype=0.3;keyCur=3;lastFreeHold=-1e9;freeHoldEnd=-1e9;
     initAudio();
-    mode=m;myDance=m==="free"||m==="mosh"||m==="skate"||m==="keepy"||m==="kart"||m==="walk"||m==="pipe"||m==="ski"||m==="ctf"||m==="fish"||m==="pond"||m==="dungeon"||m==="sweep"||m==="boats"||m==="swim"||m==="ball"||m==="dragon"||m==="push"?4:5;
+    mode=m;myDance=m==="free"||m==="mosh"||m==="skate"||m==="keepy"||m==="kart"||m==="walk"||m==="pipe"||m==="ski"||m==="ctf"||m==="fish"||m==="pond"||m==="dungeon"||m==="sweep"||m==="boats"||m==="swim"||m==="run"||m==="ball"||m==="dragon"||m==="push"?4:5;
     cv=document.getElementById("gameCv");g=cv.getContext("2d");
     pose=REST.slice();combo=0;keyT=[null,null,null,null];keyHeld=[false,false,false,false];grab={};
     notes=[];score=0;best=0;hits=0;misses=0;judge="";lastGen=-1;lastSlot=0;startT=performance.now();
     /* free dance happens on the floor itself; the other two games open their pad in the middle */
-    document.body.classList.toggle("gaming",m!=="free"&&m!=="mosh"&&m!=="skate"&&m!=="keepy"&&m!=="kart"&&m!=="walk"&&m!=="pipe"&&m!=="ski"&&m!=="ctf"&&m!=="fish"&&m!=="pond"&&m!=="dungeon"&&m!=="sweep"&&m!=="boats"&&m!=="swim"&&m!=="ball"&&m!=="dragon"&&m!=="push");document.body.classList.toggle("gaming-step",m==="step");document.body.classList.toggle("gaming-free",m==="free");document.body.classList.toggle("gaming-keys",m==="keys");document.body.setAttribute("data-game",m);
-    document.getElementById("gamePanel").classList.toggle("on",m!=="free"&&m!=="mosh"&&m!=="skate"&&m!=="keepy"&&m!=="kart"&&m!=="walk"&&m!=="pipe"&&m!=="ski"&&m!=="ctf"&&m!=="fish"&&m!=="pond"&&m!=="dungeon"&&m!=="sweep"&&m!=="boats"&&m!=="swim"&&m!=="ball"&&m!=="dragon"&&m!=="push");
+    document.body.classList.toggle("gaming",m!=="free"&&m!=="mosh"&&m!=="skate"&&m!=="keepy"&&m!=="kart"&&m!=="walk"&&m!=="pipe"&&m!=="ski"&&m!=="ctf"&&m!=="fish"&&m!=="pond"&&m!=="dungeon"&&m!=="sweep"&&m!=="boats"&&m!=="swim"&&m!=="run"&&m!=="ball"&&m!=="dragon"&&m!=="push");document.body.classList.toggle("gaming-step",m==="step");document.body.classList.toggle("gaming-free",m==="free");document.body.classList.toggle("gaming-keys",m==="keys");document.body.setAttribute("data-game",m);
+    document.getElementById("gamePanel").classList.toggle("on",m!=="free"&&m!=="mosh"&&m!=="skate"&&m!=="keepy"&&m!=="kart"&&m!=="walk"&&m!=="pipe"&&m!=="ski"&&m!=="ctf"&&m!=="fish"&&m!=="pond"&&m!=="dungeon"&&m!=="sweep"&&m!=="boats"&&m!=="swim"&&m!=="run"&&m!=="ball"&&m!=="dragon"&&m!=="push");
     if(m==="mosh")MOSH.start(rnd);
     if(m==="skate")SKATE.start(rnd);
     if(m==="keepy")KEEPY.start(rnd);
@@ -5239,6 +5249,7 @@ var GAME=(function(){
     if(m==="ball")BALL.start(rnd);
     if(m==="dragon")DRAGON.start(rnd);
     if(m==="swim")SWIM.start(rnd);
+    if(m==="run")RUN.start(rnd);
     if(m==="kart")KART.start(rnd);
     if(m==="walk")WALK.start(rnd);
     if(m==="pipe")PIPE.start(rnd);
@@ -5246,7 +5257,7 @@ var GAME=(function(){
     if(m==="ctf")CTFG.start(rnd);
     if(m==="push")PUSHG.start(rnd);
     lastFit=0;DEVICE.fit();
-    document.getElementById("gameTitle").textContent=m==="push"?"🔊 Push the beat":m==="dragon"?"🐉 Dragon riders":m==="ball"?"⚪ Ball run":m==="swim"?"🐠 Coin dive":m==="fish"?"🎣 Fishing":m==="pond"?"🎣 Pool fishing":m==="dungeon"?"🗡 Dungeon":m==="sweep"?"🛒 The Big Sweep":m==="boats"?"🚤 Bumper boats":m==="ctf"?"🚩 Capture the flag":m==="ski"?"⛷ Ski":m==="pipe"?"🛹 Half pipe":m==="walk"?"💃 Dance walk race":m==="kart"?"🏍 Mars Rally":m==="keepy"?"🎈 Keepy uppy":m==="skate"?(ICE?"⛸ Ice rink":"🛼 Roller rink"):m==="mosh"?"🤘 Mosh pit":m==="free"?"🕺 Free dance":m==="aim"?"🎯 Target dance":m==="keys"?(four?"🥁 Note highway · 4 keys":"🎹 Note highway"):"⬆️ Step dance";
+    document.getElementById("gameTitle").textContent=m==="push"?"🔊 Push the beat":m==="run"?"🏃 Music run":m==="dragon"?"🐉 Dragon riders":m==="ball"?"⚪ Ball run":m==="swim"?"🐠 Coin dive":m==="fish"?"🎣 Fishing":m==="pond"?"🎣 Pool fishing":m==="dungeon"?"🗡 Dungeon":m==="sweep"?"🛒 The Big Sweep":m==="boats"?"🚤 Bumper boats":m==="ctf"?"🚩 Capture the flag":m==="ski"?"⛷ Ski":m==="pipe"?"🛹 Half pipe":m==="walk"?"💃 Dance walk race":m==="kart"?"🏍 Mars Rally":m==="keepy"?"🎈 Keepy uppy":m==="skate"?(ICE?"⛸ Ice rink":"🛼 Roller rink"):m==="mosh"?"🤘 Mosh pit":m==="free"?"🕺 Free dance":m==="aim"?"🎯 Target dance":m==="keys"?(four?"🥁 Note highway · 4 keys":"🎹 Note highway"):"⬆️ Step dance";
     if(m==="free")setTimeout(function(){if(fStyle<=0)fdPick(1);else fdRender();},0);   /* no blank freestyle: you start in the Two-step */
     document.getElementById("moveHint").textContent=m==="push"?(padShown()?PUSH_PAD_HINT:matchMedia("(pointer:fine)").matches?"Move: WASD · aim with the mouse · hold left click: attack · right click: alt fire · Q: spell 1 · E: spell 2 · R: ultimate · Space: jump":"Move: the left stick · aim and attack with the right stick · tap a spell, hold any move to see what it does"):m==="dragon"?(matchMedia("(pointer:fine)").matches?"Fly: WASD / arrows · 🔥 left click (fuller bar = bigger) · eat fire notes, right click = SUPER · dodge the imps":"Fly: the stick · 🔥 FIRE (fuller bar = bigger) · eat fire notes, then SUPER · dodge the imps"):m==="ball"?"Run with the arrows / WASD or the stick · keep away from the giant ball · last one standing wins the round":m==="swim"?"Swim with the arrows / WASD or the stick · flick the stick or click to dash that way · on the beat = PERFECT · grab the notes (🎵 = double points)":m==="sweep"?"Push your cart: stick / arrows · GRAB (Space) takes the item in front of you (into the cart if it's close, else in your hands: GRAB at your cart drops it in) · CART (E) lets go / takes it back · full cart → the CHECKOUT at the front banks it · ☕ grinder & 🍬 candy bar ($1.00 ±3¢) bonuses · 🎈 inflatables pay out at the end":m==="dungeon"?"Move: stick / arrows · SWORD (Space) swings (on the beat = CRIT), hold to charge a spin · BLOCK (E, hold) raises your shield · ROLL (Q / Shift) dodges":m==="pond"?"CAST · hold REEL to rise, let go to sink · stick slides the box · stay on the fish · NET when it's over it":m==="fish"?"Drag the water to aim · swoop up to cast · 🐟 under the float bites: flick ← → to jerk the float, ⟳ pulls it in · ❗ turn the reel to hook · ⟳ to the beat ♩ · 🥅 net":m==="boats"?"Steer with the arrows / WASD or the stick · BOOST (Space) to ram · knock them off the edge, don't fall off yourself":m==="ctf"?"Arrows / WASD or the stick to run · hold SPRINT (Space) · grab their flag, bring it home · tag their carrier · block them with your body":m==="ski"?"Point to steer, click to hop · down the mountain; flag zones then jump zones; Space pops you up so you can cut onto a new line":m==="pipe"?"Tap BEAT (Space) on the beat to build speed · swipe at the lip for a dance trick · A/D to lean and spin":m==="walk"?"Keep your cursor in the circle to dance-walk to the finish":m==="kart"?"Push the stick (or WASD) the way you want to go, further is faster, pull back to reverse · Space taps DRIFT to hop, hold it through the turn":m==="keepy"?"Shuffle round with the arrows / WASD or the stick (push it right out sideways to T-step) · Space to jump, again in the air to double jump · Q spin · E twirl · head them up!":m==="skate"&&ICE?"Figure skating routine: you skate the path with everyone · Space (or TAP) on the beat · hold it to spin · arrows dance in the free dance · build speed, then jump on the drop":m==="skate"?"Skate with the arrows / WASD or the stick · JUMP with Space · in the air: hold a direction for tricks":m==="free"?(("ontouchstart" in window)?"Drag your hands and feet to dance · tap the floor to walk":"Drag your hands and feet (or D F J K) · click the floor or arrow keys to walk · Space to jump · Esc to stop"):m==="aim"?"Click each target as its ring closes on it · arrows or WASD walk · Space to stop":m==="keys"&&four?"Play each note on the beat: D F J K (or the arrows), or tap its key · Space to stop":m==="keys"?"Play each note as it lands: A S D F G H J, or tap its key · Space to stop":"Hit each arrow as it reaches the top: arrow keys or the pad · Space to stop";
     var b=document.getElementById("danceBtn");b.classList.add("on");b.innerHTML="&#128131; Stop";
@@ -5269,6 +5280,7 @@ var GAME=(function(){
     if(mode==="ball")BALL.stop();
     if(mode==="dragon")DRAGON.stop();
     if(mode==="swim")SWIM.stop();
+    if(mode==="run")RUN.stop();
     if(mode==="kart")KART.stop();
     if(mode==="walk")WALK.stop();
     if(mode==="pipe")PIPE.stop();
@@ -7287,6 +7299,83 @@ var SWIM=(function(){
   window.ukSwimAt=function(x,y){px=x*W;py=y*H;vx=vy=0;};
   window.ukSwimJoy=function(x,y){if(x===null){joy.id=null;joy.x=joy.y=0;return;}joy.id=5;joy.x=x;joy.y=y;};
   return{start:start,stop:stop,tick:tick,dash:dash,draw:draw,wire:wire,pose:pose,onMsg:onMsg,swimOn:swimOn,get on(){return on;}};
+})();
+/* ============================================================
+   MUSIC RUN (Dec 2026): an auto-runner race on a course built from the song (ART.RUN). You run one step per beat; amps
+   to jump, pits to jump across, trusses to slide under, all sitting on beats, so running in time you meet each one right
+   on the beat. Hit one and you stumble back; running clean you catch up. Everyone races the same course: the others run
+   alongside as ghosts, the leader is whoever's least behind the beat. Jump: tap the right side / Space / Up. Slide: the
+   left side / Down. Each player's state goes out in the pose (sk): cx = how far behind (x100 beats), cy = height (x100),
+   t = 0 run, 1 jump, 2 slide, 3 stumble, h = combo
+   ============================================================ */
+var RUN=(function(){
+  var on=false,cv=null,g=null,ui=null,lv=null,lag=0,jumpAt=-9,slideAt=-9,hurtAt=-9,score=0,combo=0,best=0,passed=0,lastB=0,pops=[],botS={},done=false,notesGot={},nextOb=0;
+  var JD=0.92,JH=1.75,SD=0.85;
+  function $(id){return document.getElementById(id);}
+  function runOn(){return GAME.mode==="run"||(typeof ROUND!=="undefined"&&ROUND.mode==="run");}
+  function chart(){return ROUND.chart&&ROUND.chart();}
+  function songPos(){var p=ROUND.pos();return p>-1e8?p:null;}
+  function beatNow(){var c=chart(),p=songPos();if(c&&p!==null)return ART.PIPE.beatAt(c,p);return GAME.beatPos();}
+  function level(){var c=chart();if(!c)return lv;var r=ART.RUN.build(c,(typeof ROUND!=="undefined"&&ROUND.n)||1);if(r!==lv){lv=r;nextOb=0;notesGot={};}return lv;}
+  function myX(b){return b-lag;}
+  function jumpY(b){var u=(b-jumpAt)/JD;return u>0&&u<1?4*JH*u*(1-u):0;}
+  function sliding(b){return b-slideAt>=0&&b-slideAt<SD;}
+  function hurt(b){return b-hurtAt>=0&&b-hurtAt<0.7;}
+  function build(){if(cv)return;cv=document.createElement("canvas");cv.id="runCv";document.body.appendChild(cv);g=cv.getContext("2d");
+    ui=document.createElement("div");ui.id="runUI";ui.innerHTML='<div id="rnTop"><b id="rnPlace">1st</b><span id="rnScore">0</span><i id="rnCombo"></i></div><div id="rnBar"></div><div id="rnBanner"></div><button id="rnSlide">SLIDE<small>&#8595; / S</small></button><button id="rnJump">JUMP<small>Space / &#8593;</small></button>';document.body.appendChild(ui);
+    var pd=function(f){return function(e){e.preventDefault();e.stopPropagation();f();};};$("rnJump").addEventListener("pointerdown",pd(jump));$("rnSlide").addEventListener("pointerdown",pd(slide));
+    cv.addEventListener("pointerdown",function(e){e.preventDefault();if(e.clientX>innerWidth/2)jump();else slide();});}
+  function size(){var d=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(innerWidth*d);cv.height=Math.round(innerHeight*d);cv.style.width=innerWidth+"px";cv.style.height=innerHeight+"px";}
+  function start(round){build();size();on=true;lag=0;jumpAt=slideAt=hurtAt=-9;score=0;combo=0;best=0;passed=0;pops=[];botS={};done=false;notesGot={};nextOb=0;lv=null;
+    document.body.classList.add("gaming-run");cv.classList.add("on");ui.classList.add("on");banner("RUN TO THE BEAT!");}
+  function stop(){on=false;document.body.classList.remove("gaming-run");if(cv)cv.classList.remove("on");if(ui)ui.classList.remove("on");}
+  function banner(t){var b=$("rnBanner");if(!b)return;b.textContent=t;b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");}
+  function jump(){if(!on||done)return;var b=beatNow();if(jumpY(b)>0.15||hurt(b))return;jumpAt=b;slideAt=-9;try{if(navigator.vibrate)navigator.vibrate(12);}catch(e){}}
+  function slide(){if(!on||done)return;var b=beatNow();if(jumpY(b)>0.3||hurt(b))return;slideAt=b;}
+  function add(n,txt,col){score+=n;GAME.moshPts(n);pops.push({t:performance.now(),txt:txt+(n?" +"+n:""),col:col||"#fff"});}
+  /* the course: cross each obstacle, see if you cleared it */
+  function step(b){var L=level();if(!L)return;var x=myX(b),K=L.K;
+    while(nextOb<L.obs.length&&L.obs[nextOb].b+0.5<x){var o=L.obs[nextOb];nextOb++;if(o.hit)continue;combo++;best=Math.max(best,combo);passed++;add(Math.round(20*(1+Math.min(combo,20)/10)),combo>=5?"x"+combo:"","#9cff4a");}
+    for(var i=nextOb;i<L.obs.length&&L.obs[i].b-1<x;i++){var o2=L.obs[i];if(o2.hit||hurt(b))continue;var k=K[o2.k],dx=Math.abs(x-o2.b);if(dx>k.w/2)continue;var y=jumpY(b),bad=o2.k==="amp"?y<k.h:o2.k==="pit"?y<=0.02:!sliding(b);
+      if(bad){o2.hit=1;hurtAt=b;lag+=o2.k==="pit"?2:1.4;combo=0;add(0,o2.k==="pit"?"FELL!":"OOF!","#ff6b6b");try{if(navigator.vibrate)navigator.vibrate([30,40,30]);}catch(e){}}}
+    L.notes.forEach(function(n,i){if(notesGot[i])return;if(Math.abs(n.b-x)<0.3&&Math.abs(n.y-(jumpY(b)+(sliding(b)?0.2:0.6)))<0.7){notesGot[i]=1;add(5,"","#F5C518");}});
+    if(!hurt(b)&&lag>0)lag=Math.max(0,lag-(b-lastB)*0.09);   /* running clean: catch back up to the beat */
+    if(!done&&x>=L.end){done=true;add(150,"FINISH!","#F5C518");banner("FINISH!");}}
+  function state(b){return hurt(b)?3:jumpY(b)>0.02?1:sliding(b)?2:0;}
+  function wire(){var b=beatNow();return{h:Math.min(60,combo),f:0,t:state(b),cx:Math.round(Math.min(10,lag)*100),cy:Math.round(jumpY(b)*100)};}
+  /* this screen's practice dancers run too: each misses now and then */
+  function botTick(b){Object.keys(viewers).forEach(function(id){if(id.indexOf("bot")!==0)return;var v=viewers[id],L=level();if(!v||!L)return;var bs=botS[id]||(botS[id]={lag:0,hurt:-9,jump:-9,slide:-9,skill:0.72+((id.charCodeAt(id.length-1)%5)*0.05),seen:{}});
+    var x=b-bs.lag;L.obs.forEach(function(o,i){if(bs.seen[i]||o.b-x>0.45||o.b-x<-0.5)return;bs.seen[i]=1;if(Math.random()>bs.skill){bs.hurt=b;bs.lag+=o.k==="pit"?2:1.4;}else if(o.k==="truss")bs.slide=b;else bs.jump=b-0.35;});
+    if(b-bs.hurt>0.7&&bs.lag>0)bs.lag=Math.max(0,bs.lag-0.004);var u=(b-bs.jump)/JD,y=u>0&&u<1?4*JH*u*(1-u):0;
+    v.dance=4;v.sk={h:0,f:0,t:b-bs.hurt<0.7?3:y>0.02?1:b-bs.slide<SD?2:0,d:0,cx:Math.round(Math.min(10,bs.lag)*100),cy:Math.round(y*100),cf:0};});}
+  function tick(){if(!on)return;var b=beatNow();step(b);if(typeof LBOTS==="function"&&LBOTS())botTick(b);lastB=b;var me=viewers[myId];if(me)me.dance=4;try{GAME.moshPose([0.6,-0.6,0.3,-0.3]);if(GAME.poseNow)GAME.poseNow();}catch(e){}draw(b);hud(b);}
+  function racers(b){var out=[];Object.keys(viewers).forEach(function(id){var v=viewers[id];if(!v||v===PH)return;if(id===myId){out.push({id:id,me:1,lag:lag,y:jumpY(b),t:state(b),v:v});return;}if(v.dance!==4||!v.sk)return;out.push({id:id,lag:(v.sk.cx||0)/100,y:(v.sk.cy||0)/100,t:v.sk.t|0,v:v});});return out;}
+  function hud(b){var R=racers(b).sort(function(a,c){return a.lag-c.lag;}),pl=1+R.findIndex(function(r){return r.me;}),sf=["th","st","nd","rd"][pl%10<4&&Math.floor(pl/10)!==1?pl%10:0];
+    $("rnPlace").textContent=pl+sf+" of "+R.length;$("rnScore").textContent=score.toLocaleString();$("rnCombo").textContent=combo>=3?"COMBO x"+combo:"";
+    var L=level();if(L){var span=L.end-L.start||1,h="";R.forEach(function(r){var f=Math.max(0,Math.min(1,(b-r.lag-L.start)/span));h+='<i style="left:'+(f*100).toFixed(1)+'%;background:'+(r.me?"#F5C518":(r.v.color||"#7f77dd"))+'"></i>';});$("rnBar").innerHTML=h;}}
+  /* drawing: side on, the camera on you, the course scrolling past one tile per beat */
+  function draw(b){var W=cv.width,H=cv.height,L=level(),U=Math.round(Math.min(W/8.5,H/4.6)),gy=Math.round(H*0.68),cx=myX(b)-2.2,X=function(x){return Math.round((x-cx)*U);},ph=((b%1)+1)%1,pl=Math.pow(1-ph,3);
+    g.fillStyle="#120c24";g.fillRect(0,0,W,H);
+    for(var k=0;k<3;k++){g.globalAlpha=0.06+0.05*pl;g.fillStyle=k%2?"#3DF2FF":"#FF3DA8";var bx=((k*W*0.4-cx*U*0.2)%(W*1.2)+W*1.2)%(W*1.2)-W*0.1;g.beginPath();g.moveTo(bx,0);g.lineTo(bx-W*0.12,gy);g.lineTo(bx+W*0.12,gy);g.closePath();g.fill();}g.globalAlpha=1;   /* stage lights, slow parallax */
+    for(var sx=Math.floor(cx)-1;sx<cx+W/U+1;sx++){var px=X(sx),pit=false;if(L)for(var i=0;i<L.obs.length;i++){var o=L.obs[i];if(o.k==="pit"&&Math.abs(o.b-sx-0.5)<0.01){pit=true;break;}}
+      var onB=Math.abs(sx-Math.floor(b-lag))<1&&false;g.fillStyle=(sx&1)?"#2a1f4d":"#33275c";g.fillRect(px,gy,U,H-gy);g.fillStyle=(sx&1)?"#5a4b98":"#6d5cb4";g.fillRect(px,gy,U,Math.max(3,U/14));
+      g.fillStyle="rgba(255,255,255,"+(0.05+0.25*pl)+")";g.fillRect(px+Math.round(U/2)-1,gy+Math.max(3,U/14),2,Math.round(U/5));}   /* a floor tile per beat, the beat line pulses */
+    if(L){L.obs.forEach(function(o){var x=X(o.b);if(x<-U*2||x>W+U*2)return;var K=L.K[o.k];
+        if(o.k==="pit"){var w=K.w*U;g.fillStyle="#05030c";g.fillRect(x-w/2,gy,w,H-gy);g.fillStyle="rgba(255,61,168,"+(0.25+0.3*pl)+")";g.fillRect(x-w/2,gy+U*0.3,w,Math.max(2,U/12));}
+        else if(o.k==="amp"){var w2=K.w*U,h2=K.h*U;g.fillStyle="#1b1726";g.fillRect(x-w2/2,gy-h2,w2,h2);g.fillStyle="#3a3550";g.fillRect(x-w2/2+3,gy-h2+3,w2-6,h2-6);g.fillStyle="#0c0a12";g.beginPath();g.arc(x,gy-h2/2,Math.min(w2,h2)*0.3,0,Math.PI*2);g.fill();g.fillStyle=o.hit?"#E8505B":"#F5C518";g.fillRect(x-w2/2+4,gy-h2+4,Math.max(2,U/16),Math.max(2,U/16));}
+        else{var w3=K.w*U,yb=gy-K.y*U;g.fillStyle="#8a8fa8";g.fillRect(x-w3/2,0,Math.max(2,U/16),yb);g.fillRect(x+w3/2-Math.max(2,U/16),0,Math.max(2,U/16),yb);g.fillStyle=o.hit?"#E8505B":"#c9cde0";g.fillRect(x-w3/2,yb-U*0.22,w3,U*0.22);for(var zz=0;zz<4;zz++){g.fillStyle="#5a5f78";g.fillRect(x-w3/2+zz*w3/4,yb-U*0.22,2,U*0.22);}g.fillStyle="rgba(245,197,24,"+(0.3+0.4*pl)+")";g.fillRect(x-w3/2,yb,w3,3);}});
+      L.notes.forEach(function(n,i){if(notesGot[i])return;var x=X(n.b);if(x<-U||x>W+U)return;try{ART.PUSH.drawNote(g,x-U*0.15,gy-n.y*U-U*0.3,U*0.6,"dmg",performance.now()+i*90,false);}catch(e){}});
+      var fx=X(L.end);if(fx<W+U){g.fillStyle="#F5C518";for(var fy=0;fy<gy;fy+=U*0.25){g.fillStyle=(Math.floor(fy/(U*0.25))%2)?"#fff":"#111";g.fillRect(fx,fy,U*0.25,U*0.25);}}}
+    var R=racers(b);R.sort(function(a,c){return (a.me?1:0)-(c.me?1:0);});R.forEach(function(r){var x=X(b-r.lag),sc=Math.max(1,Math.round(U/25)),y=gy-r.y*U-sc*13;if(x<-U||x>W+U)return;g.globalAlpha=r.me?1:0.45;
+      var st=r.t===2?{dir:1,armL:0.8,armR:-0.8,legL:1.2,legR:0.9,bob:6}:r.t===3?{dir:1,armL:2.5,armR:-2.5,legL:0.2,legR:-0.2,mouth:true}:r.t===1?{dir:1,armL:2.6,armR:-2.6,legL:0.7,legR:-0.4}:(function(){var w=ART.walkPose({k:1,ph:b*2,dx:1,dy:0,sp:0.6});w.dir=1;return w;})();
+      try{var lk=r.v.look||ART.looks.fromColor(r.v.color||"#D354A0");ART.drawChar(g,x,y+(r.t===2?sc*5:0),sc,lk,st);}catch(e){}
+      if(!r.me){g.globalAlpha=0.8;g.fillStyle="#fff";g.font=Math.round(U*0.18)+"px Silkscreen,monospace";g.textAlign="center";g.fillText(String(r.v.name||"").slice(0,10),x,y-sc*16);}g.globalAlpha=1;});
+    var now=performance.now();pops=pops.filter(function(q){var a=(now-q.t)/700;if(a>1)return false;if(!q.txt)return true;g.globalAlpha=1-a;g.fillStyle=q.col;g.font="bold "+Math.round(U*0.3)+"px Silkscreen,monospace";g.textAlign="center";g.fillText(q.txt,X(myX(b)),gy-U*1.6-a*U*0.6);g.globalAlpha=1;return true;});}
+  window.addEventListener("resize",function(){if(on&&cv)size();});
+  window.addEventListener("keydown",function(e){if(!on)return;if(e.code==="Space"||e.code==="ArrowUp"||e.code==="KeyW"){e.preventDefault();if(!e.repeat)jump();}else if(e.code==="ArrowDown"||e.code==="KeyS"){e.preventDefault();if(!e.repeat)slide();}},true);
+  window.ukRun=function(){var b=beatNow(),L=level();return{on:on,lag:+lag.toFixed(2),score:score,combo:combo,passed:passed,obs:L?L.obs.length:0,next:L&&L.obs[nextOb]?L.obs[nextOb]:null,x:+myX(b).toFixed(2),t:state(b)};};
+  window.ukRunJump=jump;window.ukRunSlide=slide;
+  return{start:start,stop:stop,tick:tick,wire:wire,runOn:runOn,get on(){return on;}};
 })();
 /* ============================================================
    2-PARTER TRANSITIONS: when the next game carries straight on from the last one (ice rink -> ski, fishing ->
@@ -10401,7 +10490,7 @@ var BATTLE = (function() {
 })();
 var ROUND=(function(){
   var rd=null,corr=0,lastD=null,playPerf=0,endAt=0,sat=false,totals=[],myVote="",timer=null,alignT=null,hideT=null,top=null,bi=0;
-  var NAMES={step:"Step dance",aim:"Target dance",keys:"Note highway",keys4:"Note highway · 4 keys",free:"Free dance",mosh:"Mosh pit",skate:"Roller rink",ski:"Ski",pipe:"Half pipe",walk:"Dance walk race",keepy:"Keepy uppy",kart:"Mars Rally",ctf:"Capture the flag",fish:"Fishing",pond:"Pool fishing",dungeon:"Dungeon",sweep:"The Big Sweep",boats:"Bumper boats",ball:"Ball run",dragon:"Dragon riders",swim:"Coin dive",push:"Push the beat"},ORD=["1st","2nd","3rd"];
+  var NAMES={run:"Music run",step:"Step dance",aim:"Target dance",keys:"Note highway",keys4:"Note highway · 4 keys",free:"Free dance",mosh:"Mosh pit",skate:"Roller rink",ski:"Ski",pipe:"Half pipe",walk:"Dance walk race",keepy:"Keepy uppy",kart:"Mars Rally",ctf:"Capture the flag",fish:"Fishing",pond:"Pool fishing",dungeon:"Dungeon",sweep:"The Big Sweep",boats:"Bumper boats",ball:"Ball run",dragon:"Dragon riders",swim:"Coin dive",push:"Push the beat"},ORD=["1st","2nd","3rd"];
   function ord(n){return ORD[n-1]||n+"th";}
   function box(){return document.getElementById("roundBox");}
   function mk(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
@@ -10463,7 +10552,7 @@ var ROUND=(function(){
     clearTimeout(hideT);hideT=null;
   }
   function hide(){var b=box();b.className="";b.textContent="";try{EXPLAIN.hide();}catch(e){}}
-  function lvl(){return rd.mode==="free"||rd.mode==="mosh"||rd.mode==="skate"||rd.mode==="keepy"||rd.mode==="kart"||rd.mode==="walk"||rd.mode==="pipe"||rd.mode==="ski"||rd.mode==="ctf"||rd.mode==="fish"||rd.mode==="pond"||rd.mode==="dungeon"||rd.mode==="sweep"||rd.mode==="boats"||rd.mode==="swim"||rd.mode==="ball"||rd.mode==="dragon"||rd.mode==="push"?"":" · "+GAME.DIFFS[GAME.diffOf(rd.n)];}
+  function lvl(){return rd.mode==="free"||rd.mode==="mosh"||rd.mode==="skate"||rd.mode==="keepy"||rd.mode==="kart"||rd.mode==="walk"||rd.mode==="pipe"||rd.mode==="ski"||rd.mode==="ctf"||rd.mode==="fish"||rd.mode==="pond"||rd.mode==="dungeon"||rd.mode==="sweep"||rd.mode==="boats"||rd.mode==="swim"||rd.mode==="run"||rd.mode==="ball"||rd.mode==="dragon"||rd.mode==="push"?"":" · "+GAME.DIFFS[GAME.diffOf(rd.n)];}
   function head(){return mk("div","rb-head","Round "+rd.n+" · "+(rd.isBattle?"⚔ ":"")+(rd.ksoc?"Kart soccer":rd.kflag?"Kart flag":NAMES[rd.mode]||"Dance")+(rd.isBattle?" battle":"")+lvl());}
   /* the 2-parter's handover: no explainer, just what's next and how long */
   function linkCard(){var left=Math.max(0,Math.ceil((endAt-performance.now())/1000));
@@ -11529,7 +11618,7 @@ var PRACTICE=(function(){
       if(mode==="walk"||mode==="pipe"||mode==="ski"){v.dance=4;return;}      /* WALK races them; PIPE skates them */
       if(mode==="ctf"){v.dance=4;var cs=window.ukCtf&&ukCtf().score;b.score=cs&&cs[b.id]||0;return;}   /* capture the flag keeps its own score */
       if(mode==="push"){v.dance=4;var ps=window.ukPush&&ukPush().score;b.score=Math.round(ps&&ps[b.id]||0);return;}   /* capture the flag keeps its own score */
-      if(mode==="mosh"||mode==="skate"||mode==="keepy"||mode==="kart"||mode==="fish"||mode==="pond"||mode==="dungeon"||mode==="sweep"||mode==="dungeon"||mode==="sweep"||mode==="boats"||mode==="swim"||mode==="ball"||mode==="dragon"){v.dance=4;if(Math.random()<0.5)b.score+=Math.round((4+16*b.skill)*Math.random());return;}      /* the mosh moves them (MOSH); here they just score */
+      if(mode==="mosh"||mode==="skate"||mode==="keepy"||mode==="kart"||mode==="fish"||mode==="pond"||mode==="dungeon"||mode==="sweep"||mode==="dungeon"||mode==="sweep"||mode==="boats"||mode==="swim"||mode==="run"||mode==="ball"||mode==="dragon"){v.dance=4;if(Math.random()<0.5)b.score+=Math.round((4+16*b.skill)*Math.random());return;}      /* the mosh moves them (MOSH); here they just score */
       if(Math.random()<b.skill){b.combo++;b.score+=Math.round(perStep*(0.6+b.skill*0.4)*(1+Math.floor(b.combo/10)*0.1));}else b.combo=0;
       v.pose=POSES[Math.floor(Math.random()*4)];v.combo=b.combo;v.hitT=Date.now();
     });
@@ -11546,7 +11635,7 @@ var PRACTICE=(function(){
     initAudio();save();
     try{Tone.start();Tone.getContext().rawContext.resume();}catch(e){}
     (function(){var sel=$("prLevel"),i=sel.selectedIndex;if(i<0){var q=+sel.value||1;i=q<0.9?0:q<1.1?1:q<1.35?2:3;sel.selectedIndex=i;}window.ukForceDiff=i;try{localStorage.setItem("uk_lv",String(i+1));}catch(e){}if(window.ukLvRefresh)window.ukLvRefresh();})();   /* the menu picks the real difficulty: Easy, Normal, Hard, Expert */
-    mode=$("prMode").value;var trn=mode==="train";if(trn)mode="push";window.__pushTrain=trn?1:0;var ice=mode==="ice";if(ice)mode="skate";var ksoc=mode==="ksoc",kflag=mode==="kflag"||ksoc;if(kflag)mode="ctf";battle=$("prKind").value==="battle"&&mode!=="mosh"&&mode!=="skate"&&mode!=="keepy"&&mode!=="kart"&&mode!=="walk"&&mode!=="pipe"&&mode!=="ski"&&mode!=="ctf"&&mode!=="fish"&&mode!=="pond"&&mode!=="dungeon"&&mode!=="sweep"&&mode!=="boats"&&mode!=="swim"&&mode!=="push";plan=null;var secs=KQP?8:$("prMode").value==="push"?20:Math.max(18,+$("prSecs").value||18),level=+$("prLevel").value;
+    mode=$("prMode").value;var trn=mode==="train";if(trn)mode="push";window.__pushTrain=trn?1:0;var ice=mode==="ice";if(ice)mode="skate";var ksoc=mode==="ksoc",kflag=mode==="kflag"||ksoc;if(kflag)mode="ctf";battle=$("prKind").value==="battle"&&mode!=="mosh"&&mode!=="skate"&&mode!=="keepy"&&mode!=="kart"&&mode!=="walk"&&mode!=="pipe"&&mode!=="ski"&&mode!=="ctf"&&mode!=="fish"&&mode!=="pond"&&mode!=="dungeon"&&mode!=="sweep"&&mode!=="boats"&&mode!=="swim"&&mode!=="run"&&mode!=="push";plan=null;var secs=KQP?8:$("prMode").value==="push"?20:Math.max(18,+$("prSecs").value||18),level=+$("prLevel").value;
     var nbt=+$("prBots").value||0;if(trn)nbt=Math.max(4,nbt);else if((mode==="ctf"||mode==="push")&&(nbt+1)%2)nbt++;   /* training: at least 4 dummies to hit */   /* capture the flag needs even teams: one more practice dancer if you'd be odd */
     stopSong();makeBots(nbt);try{MENUMUSIC.kill();}catch(e){}duck=mode==="push"||ksoc;   /* games where the sound effects matter (Push the beat, kart soccer): the song plays quieter */
     document.body.classList.add("pr-busy");
@@ -11598,7 +11687,7 @@ var PRACTICE=(function(){
   function afterStart(my,lagMs){
     document.body.classList.remove("pr-count");window.__skipPressed=false;
     playAt=performance.now()+lagMs;
-    viewers.me.dance=0;bots.forEach(function(b){if(viewers[b.id])viewers[b.id].dance=mode==="free"||mode==="mosh"||mode==="skate"||mode==="keepy"||mode==="kart"||mode==="walk"||mode==="pipe"||mode==="ski"||mode==="ctf"||mode==="fish"||mode==="pond"||mode==="dungeon"||mode==="sweep"||mode==="boats"||mode==="swim"||mode==="push"||battle?4:5;});
+    viewers.me.dance=0;bots.forEach(function(b){if(viewers[b.id])viewers[b.id].dance=mode==="free"||mode==="mosh"||mode==="skate"||mode==="keepy"||mode==="kart"||mode==="walk"||mode==="pipe"||mode==="ski"||mode==="ctf"||mode==="fish"||mode==="pond"||mode==="dungeon"||mode==="sweep"||mode==="boats"||mode==="swim"||mode==="run"||mode==="push"||battle?4:5;});
     ROUND.onMsg({type:"round",phase:"play",n:n,ts0:null,pos:-lagMs});
     if(battle){battleStart(my);return;}
     /* free dance: lock in the spotlight 35% of the way through (at least 20 s in), as the server does in a show */
@@ -12330,7 +12419,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.477",SERVER_VERSION="";
+var PAGE_VERSION="1.82.478",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -12715,7 +12804,7 @@ var TVP=(function(){
     free:"L stick: feet + walk at the edge  ·  R stick: hands  ·  A jump  ·  Y next dance  ·  B next move  ·  LB / RB turn",
     dragon:"L stick fly  ·  A fire (hold to charge)  ·  B super  ·  flick L ↑ then ↓ to spin",pond:"L stick slides the box  ·  A cast / hold to reel / net",sweep:"L stick push  ·  A grab / drop (hold at a bonus)  ·  B let go / take the cart",dungeon:"L stick move  ·  A sword (on the beat: CRIT; hold: spin)  ·  B shield (hold)  ·  X roll",
     keepy:"L stick shuffle  ·  A jump (twice: double)  ·  X spin  ·  B twirl",ctf:"L stick run  ·  A or LT sprint",push:"L stick move  ·  R stick aim  ·  R1 fire  ·  R2 alt fire  ·  L1 / \u25A1 spell 1  ·  L2 / \u25CB spell 2  ·  \u25B3 ultimate  ·  \u2715 jump",kart:"L stick drive  ·  A drift",
-    boats:"L stick steer  ·  A boost",ball:"L stick run",swim:"L stick swim  ·  flick it to dash",skate:"L stick skate  ·  A jump",pipe:"A on the beat  ·  L stick lean",mosh:"L stick move  ·  R stick aim your swing  ·  A headbang",
+    boats:"L stick steer  ·  A boost",run:"A jump  ·  B slide",ball:"L stick run",swim:"L stick swim  ·  flick it to dash",skate:"L stick skate  ·  A jump",pipe:"A on the beat  ·  L stick lean",mosh:"L stick move  ·  R stick aim your swing  ·  A headbang",
     aim:"Any of A B X Y hits the next target  ·  hold it to ride a swoop  ·  View stops",keys:"LT  LB  D-pad \u2190  D-pad \u2193 / A  X / D-pad \u2192  RB / Y  RT / B  =  the 7 keys",walk:"L stick keeps your dancer in the circle",ski:"L stick steer  ·  A jump  ·  in the air: D-pad for tricks",fish:"L stick aim and swoop the line  ·  A cast / reel",
     ksoc:"L stick drive  ·  A jump (again: flip)  ·  X boost  ·  LT slide  ·  B / RB turn sharper",kflag:"L stick drive  ·  A jump  ·  X boost  ·  LT slide",quest:"L stick / D-pad move  ·  A roll / pick"};
     if(m==="ctf"&&document.body.classList.contains("ctf-soc"))m="ksoc";else if(m==="ctf"&&document.body.classList.contains("ctf-kart"))m="kflag";else if(m==="keys"&&typeof GAME!=="undefined"&&GAME.four)m="keys4";
@@ -13826,8 +13915,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.477"></script>
-<script src="keyquest.js?v=1.82.477"></script>
+<script src="lab.js?v=1.82.478"></script>
+<script src="keyquest.js?v=1.82.478"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and

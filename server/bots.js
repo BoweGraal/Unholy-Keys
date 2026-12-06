@@ -128,6 +128,9 @@ module.exports = function(api) {
     if (playing && rd.mode === "fish") { fish(b, now); }
     if (playing && rd.mode === "boats") { boats(b, now); }
     if (playing && rd.mode === "ball") { ball(b, now); }
+    if (playing && rd.mode === "run") { var rn = b.rn || (b.rn = { lag: 0, hurt: 0, jump: 0, skill: 0.93 + Math.random() * 0.05, at: now }); var rdt = Math.min(1, (now - rn.at) / 500); rn.at = now;   /* Music run: a stumble now and then puts the bot behind; running clean it catches up */
+      if (now > rn.hurt && Math.random() < rdt * (1 - rn.skill) * 1.6) { rn.hurt = now + 420; rn.lag = Math.min(10, rn.lag + 1.4); } else if (now > rn.hurt) rn.lag = Math.max(0, rn.lag - rdt * 0.09);
+      if (now > rn.jump + 460 && Math.random() < rdt * 0.5) rn.jump = now; }
     if (playing && rd.mode === "dragon") { dragon(b, now); }
     if (playing && rd.mode === "mosh") { mosh(b, now, rd); }
     if (playing && rd.mode === "ctf") { ctf(b, now, rd); }
@@ -165,7 +168,7 @@ module.exports = function(api) {
   /* in a round: dance along, report a score (bots are decent, rarely great), vote in battles, push in the mosh */
   function round(b, now) {
     var rd = b.rd, pos = now - rd.playAt, ch = rd.chart, bpm = ch && ch.bpm || 120;
-    var style = rd.mode === "free" || rd.mode === "mosh" || rd.mode === "skate" || rd.mode === "keepy" || rd.mode === "kart" || rd.mode === "walk" || rd.mode === "pipe" || rd.mode === "ski" || rd.mode === "ctf" || rd.mode === "push" || rd.mode === "fish" || rd.mode === "boats" || rd.mode === "swim" || rd.battle ? 4 : 5;
+    var style = rd.mode === "free" || rd.mode === "mosh" || rd.mode === "skate" || rd.mode === "keepy" || rd.mode === "kart" || rd.mode === "walk" || rd.mode === "pipe" || rd.mode === "ski" || rd.mode === "ctf" || rd.mode === "push" || rd.mode === "fish" || rd.mode === "boats" || rd.mode === "swim" || rd.mode === "run" || rd.battle ? 4 : 5;
     if (!b.dancing || b.style !== style) { b.dancing = true; b.style = style; b.act({ type: "dance", style: style }); }
     pose(b, now, bpm);
     var slot = -1, bs = rd.b && rd.b.slots, be = rd.b && rd.b.entrants;
@@ -464,6 +467,7 @@ module.exports = function(api) {
     if (b.rd && b.rd.mode === "kart") { pm.sk = { h: b.kh || 0, f: b.kf ? 1 : 0, t: 0 }; pm.a = [210, -210, 25, -25]; }
     else if (b.rd && b.rd.mode === "fish" && b.fi) { pm.sk = { h: Math.min(60, b.fi.n), f: b.fi.s === 7 ? 1 : 0, t: b.fi.s }; pm.a = b.fi.s === 6 ? [290, -290, 20, -20] : [-55, 55, 0, 0]; }
     else if (b.rd && b.rd.mode === "dragon") { var dg = b.dg || {}; pm.sk = { h: dg.hp || 0, f: 0, t: dg.down ? 2 : 0 }; pm.a = dg.down ? [40, -40, 0, 0] : [95, -95, 50, -50]; }
+    else if (b.rd && b.rd.mode === "run" && b.rn) { var ju = (now - b.rn.jump) / 460, jy = ju > 0 && ju < 1 ? 4 * 1.75 * ju * (1 - ju) : 0; pm.sk = { h: 0, f: 0, t: now < b.rn.hurt ? 3 : jy > 0.02 ? 1 : 0, cx: Math.round(b.rn.lag * 100), cy: Math.round(jy * 100) }; }
     else if (b.rd && b.rd.mode === "ball" && b.bl) { pm.sk = { h: 0, f: 0, t: b.bl.out ? 1 : 0 }; pm.a = b.bl.out ? [20, -20, 0, 0] : [140, -140, 30, -30]; }
     else if (b.rd && b.rd.mode === "boats" && b.bb) { pm.sk = { h: 0, f: 0, t: b.bb.out ? 9 : ((Math.round(b.bb.hd / (Math.PI / 4)) % 8) + 8) % 8 }; pm.a = b.bb.out ? [40, -40, 0, 0] : [110, -110, 10, -10]; }
     else if (b.rd && b.rd.mode === "ski" && b.sk2) { var cr = now < b.sk2.crash; pm.sk = { h: Math.max(0, Math.min(60, Math.floor(Math.max(0, b.sk2.y) / 1000))), f: cr ? 1 : 0, t: cr ? 9 : Math.max(0, Math.min(6, Math.round(b.sk2.a / (Math.PI / 6)) + 3)) }; pm.a = cr ? [260, -260, 120, -120] : [90, -90, 15, -15]; }

@@ -1688,6 +1688,32 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.478
+New minigame: Music run
+- An auto-runner race on a course built from the song (ART.RUN.build in art.js, the same on every screen from the chart and the round).
+- One floor tile per beat, and the obstacles sit on beats, so running in time you meet each one right on the beat:
+  - Amp stacks: jump over.
+  - Pits: jump across.
+  - Lighting trusses: slide under.
+  - Notes to grab.
+  - Busier in the chorus, solo and finale (obstacles can come every beat), calm in the intro and breakdown.
+- Hitting an obstacle stumbles you back 1.4 beats (2 for a pit). Running clean you catch up at 9% faster than the beat.
+- Scoring: 20 per obstacle cleared, more with a combo; notes 5; a finish bonus of 150.
+- Everyone races at once:
+  - The others run alongside as ghosts with their names.
+  - Your place ("2nd of 5") is by who's least behind the beat.
+  - A track bar shows everyone's position.
+  - State goes out in the pose: sk.cx = how far behind, cy = height, t = run/jump/slide/stumble.
+- Controls: the JUMP / SLIDE buttons, or tap the right / left half of the screen, or Space/Up and Down/S.
+- Where it's available:
+  - Practice (Party > Music run).
+  - The show's game list and crowd vote (Party category, lsGames button).
+  - The server's allowed modes.
+  - Server bots stumble now and then and catch up.
+  - Practice bots miss the odd obstacle.
+- Tested in a phone landscape practice: the course scrolls, obstacles and notes draw, ghosts race, auto-jumping cleared obstacles, and doing nothing dropped me to 4th.
+- index.html, server/server.js, server/bots.js and art.js changed: Render redeploy.
+
 ## v1.82.477
 - Heroes page: a hero's detail page has a TRY IN TRAINING button. It opens the training area as that hero.
   - In practice it starts straight away.
