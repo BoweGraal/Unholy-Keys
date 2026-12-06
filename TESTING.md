@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.512
+- Capture the flag: a carried flag rides on the carrier's back — pole behind their shoulders, cloth trailing behind them — and turns with them all 8 ways (behind them facing us / side on, on top facing away).
+- Shredder shooting straight up: the mirror of straight down — the guitar held up in front of him with the neck standing straight up over his head (shots from the headstock).
+- Bassist: with Cab slam lined up on the stick he takes the cab off his back and holds it out in front with both arms (the bass goes away until he charges).
+- Check: carry a flag and walk a circle; Shredder aim straight up; Bassist tap CAB SLAM.
+
 ## v1.82.511
 - Bassist: Sub drop no longer knocks back — the first enemy it hits takes its damage and is SLOWED to half speed for 2 s (blue ring + "SLOWED" for them). Tested: 70 damage, speed 4.6 → 2.3.
 - Bassist: Cab charge is now called CAB SLAM (button, hero page, tips).
