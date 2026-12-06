@@ -57,20 +57,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.487"></script>
-<script src="tune.js?v=1.82.487"></script>
-<script src="gfx.js?v=1.82.487"></script>
-<script src="chip.js?v=1.82.487"></script>
-<script src="assets.js?v=1.82.487"></script>
-<script src="art.js?v=1.82.487"></script>
-<script src="hero.js?v=1.82.487"></script>
-<script src="slots-world.js?v=1.82.487"></script>
-<script src="chart2.js?v=1.82.487"></script>
-<script src="qr.js?v=1.82.487"></script>
-<script src="voice.js?v=1.82.487"></script>
-<script src="instruments.js?v=1.82.487"></script>
-<script src="kart.js?v=1.82.487"></script>
-<script src="explain.js?v=1.82.487"></script>
+<script src="px8.js?v=1.82.489"></script>
+<script src="tune.js?v=1.82.489"></script>
+<script src="gfx.js?v=1.82.489"></script>
+<script src="chip.js?v=1.82.489"></script>
+<script src="assets.js?v=1.82.489"></script>
+<script src="art.js?v=1.82.489"></script>
+<script src="hero.js?v=1.82.489"></script>
+<script src="slots-world.js?v=1.82.489"></script>
+<script src="chart2.js?v=1.82.489"></script>
+<script src="qr.js?v=1.82.489"></script>
+<script src="voice.js?v=1.82.489"></script>
+<script src="instruments.js?v=1.82.489"></script>
+<script src="kart.js?v=1.82.489"></script>
+<script src="explain.js?v=1.82.489"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -9343,7 +9343,7 @@ var PUSHG=(function(){
       var shr=st.cls[id]==="shred",bard=st.cls[id]==="bard",dz=st.dance&&(st.dance[id]||0)>dn,fast=st.fast&&(st.fast[id]||0)>dn;
       if(dz){f=Math.floor(now/160)%8;f=[0,4,1,5,2,6,3,7][f];}   /* made to dance: spinning round, arms going */
       if(shr&&st.beam&&st.beam[id])ang=isMe?beamAng():st.beam[id].a;
-      var angD=ang;if(!dz){if(o.eA===undefined)o.eA=ang;var edt=Math.min(0.1,Math.max(0,(now-(o.eAt||now))/1000));o.eAt=now;o.eA+=Math.atan2(Math.sin(ang-o.eA),Math.cos(ang-o.eA))*(1-Math.exp(-edt*14));angD=o.eA;}   /* the held weapon eases after the aim, so circling the stick swings it round instead of snapping (attacks still go straight where you aim) */
+      var angD=ang;if(!dz){if(o.eA===undefined)o.eA=ang;var edt=Math.min(0.1,Math.max(0,(now-(o.eAt||now))/1000));o.eAt=now;var edd=Math.atan2(Math.sin(ang-o.eA),Math.cos(ang-o.eA));if(!(isMe&&aimLive())&&Math.abs(edd)>0.9)o.eA=ang;else o.eA+=edd*(1-Math.exp(-edt*14));angD=o.eA;}   /* the held weapon eases after the aim, so circling the stick swings it round instead of snapping (attacks still go straight where you aim) */
       var mvo=null;if(o.mv&&!dz){var mvt=(now-o.mv.t0)/(P.MOVE_DUR[o.mv.k]||400);if(mvt>=0&&mvt<1)mvo=P.movePose(st.cls[id],o.mv.k,mvt);}
       var sto=dz?null:P.stancePose(st.cls[id]);if(sto){var mv2=Object.assign({},mvo||{});for(var sk in sto)mv2[sk]=(mv2[sk]||0)+sto[sk];mvo=mv2;}   /* the class stance under everything */
       var xsw=xcl&&o.pl&&now-o.pl<200?(now-o.pl)/200:-1,xa=mvo&&xcl?ang+(mvo.ga||0)*(Math.cos(ang)<0?-1:1):xsw>=0&&(xcl==="blade"||xcl==="road"||xcl==="sing"||xcl==="drum")?(xcl==="road"?ang-1.35+2.7*xsw:ang-1.1+2.2*xsw):angD;   /* a swing / throw: the gear sweeps across */
@@ -9356,7 +9356,7 @@ var PUSHG=(function(){
         gAim=shr&&!dz?(isMe?(aimLive()?aimAng():null):(st.beam&&st.beam[id]?st.beam[id].a:null)):null;
       if(shr&&!dz){   /* the right stick swings the guitar: the neck follows your aim round, never jabbing down into the floor, and it eases after the stick so circling it swings like the real thing */
         var gT=nA;if(gAim!==null){var gc=Math.cos(gAim),gsn=Math.sin(gAim),gD=0.75;if(gsn>Math.sin(gD)){gsn=Math.sin(gD);gc=(gc<0?-1:1)*Math.cos(gD);}else if(gsn<-Math.sin(1.15)){gsn=-Math.sin(1.15);gc=(gc<0?-1:1)*Math.cos(1.15);}gT=Math.atan2(gsn,gc);}
-        if(o.gA===undefined)o.gA=gT;var gdt=Math.min(0.1,Math.max(0,(now-(o.gAt||now))/1000));o.gAt=now;var gdd=Math.atan2(Math.sin(gT-o.gA),Math.cos(gT-o.gA));o.gA+=gdd*(1-Math.exp(-gdt*(gAim!==null?13:8)));
+        if(o.gA===undefined)o.gA=gT;var gdt=Math.min(0.1,Math.max(0,(now-(o.gAt||now))/1000));o.gAt=now;var gdd=Math.atan2(Math.sin(gT-o.gA),Math.cos(gT-o.gA));if(gAim===null&&Math.abs(gdd)>0.9)o.gA=gT;else o.gA+=gdd*(1-Math.exp(-gdt*(gAim!==null?13:8)));   /* only the stick swings it round; turning while walking just changes hands, it never sweeps through his body */
         nA=o.gA;gleft=Math.cos(nA)<0;}
       var    /* slung low with the neck angled down; in the solo the neck goes up high */strum=o.pl&&now-o.pl<120?Math.sin((now-o.pl)/120*Math.PI)*0.5:0;   /* the guitar across the body: neck up toward the fretting hand, held like a shredder */
       if(shr&&!dz)arms=DUNGEON.armsAim(f,nA+(gleft?-0.25:0.25),nA+Math.PI+(gleft?0.5:-0.5)+strum);
@@ -12430,7 +12430,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.487",SERVER_VERSION="";
+var PAGE_VERSION="1.82.489",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13926,8 +13926,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.487"></script>
-<script src="keyquest.js?v=1.82.487"></script>
+<script src="lab.js?v=1.82.489"></script>
+<script src="keyquest.js?v=1.82.489"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and
