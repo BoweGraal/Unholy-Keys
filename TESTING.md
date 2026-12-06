@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.521
+- Free dance WIDE (the default) is the normal room view again: you're drawn the same size as everyone else. NEAR zooms in and makes you bigger (what WIDE was wrongly showing on phones).
+- Push the Beat: the hero picker stays up until the gates open (not just until GO!), and walking round the start room doesn't close it; it closes when the gates open. READY still closes it.
+- Check: free dance on a phone (WIDE vs NEAR); start a Push match and wait — picker stays until the gates open.
+
 ## v1.82.520
 - Party menu: the INVITE button top right is now a party button (👥 + how many people). Tap it: the room code, everyone in your room (not bots), and INVITE FRIENDS (share / copy the link).
 - Check: host a room, join from a second phone, tap the party button on both.

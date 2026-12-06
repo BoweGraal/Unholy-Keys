@@ -63,20 +63,20 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.520"></script>
-<script src="tune.js?v=1.82.520"></script>
-<script src="gfx.js?v=1.82.520"></script>
-<script src="chip.js?v=1.82.520"></script>
-<script src="assets.js?v=1.82.520"></script>
-<script src="art.js?v=1.82.520"></script>
-<script src="hero.js?v=1.82.520"></script>
-<script src="slots-world.js?v=1.82.520"></script>
-<script src="chart2.js?v=1.82.520"></script>
-<script src="qr.js?v=1.82.520"></script>
-<script src="voice.js?v=1.82.520"></script>
-<script src="instruments.js?v=1.82.520"></script>
-<script src="kart.js?v=1.82.520"></script>
-<script src="explain.js?v=1.82.520"></script>
+<script src="px8.js?v=1.82.521"></script>
+<script src="tune.js?v=1.82.521"></script>
+<script src="gfx.js?v=1.82.521"></script>
+<script src="chip.js?v=1.82.521"></script>
+<script src="assets.js?v=1.82.521"></script>
+<script src="art.js?v=1.82.521"></script>
+<script src="hero.js?v=1.82.521"></script>
+<script src="slots-world.js?v=1.82.521"></script>
+<script src="chart2.js?v=1.82.521"></script>
+<script src="qr.js?v=1.82.521"></script>
+<script src="voice.js?v=1.82.521"></script>
+<script src="instruments.js?v=1.82.521"></script>
+<script src="kart.js?v=1.82.521"></script>
+<script src="explain.js?v=1.82.521"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -4658,7 +4658,7 @@ var GAME=(function(){
   /* ---------- free dance ----------
      You dance right on the floor (or centre stage on your spotlight turn), where you can still see the
      stage. Grab a hand or foot on your own character and drag it; tap anywhere else on the floor to walk there. */
-  function freeS(){return DEVICE.kind==='pc'?3:4;}   /* bigger on touch screens, so the hands and feet are easy to grab */
+  function freeS(){return FD_WIDE?2:DEVICE.kind==='pc'?3:4;}   /* WIDE: you're the same size as everyone (the normal room view); NEAR: bigger, so the hands and feet are easy to see */   /* bigger on touch screens, so the hands and feet are easy to grab */
   function ptr(e){var r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];}
   function limbKey(i,on){
     if(mode!=="free")return;
@@ -8706,7 +8706,7 @@ var CTFG=(function(){
 function padShown(){return window.UKIN?UKIN.dev==="pad":!!(window.UKPAD&&UKPAD.on);}   /* button hints follow what you're playing with right now */
 var PUSH_PAD_HINT="\uD83C\uDFAE L stick: move \u00B7 R stick: aim \u00B7 R1: fire \u00B7 R2: alt fire \u00B7 L1 / \u25A1: spell 1 \u00B7 L2 / \u25CB: spell 2 \u00B7 \u25B3: ultimate \u00B7 \u2715: jump";
 var PUSHG=(function(){
-  var wasPad=false;var P=ART.PUSH,C=ART.CTF,on=false,map=null,I=null,st=null,me={x:0,y:0},face=0,f8=0,kb=[0,0],team=0,lastT=0,bots={},anim={},MUZ={},HANDS={},RSP={},rspN=0,fx=[],picked="bass",pickOpen=false,cv=null,g=null,GO_BEAT=8,goCnt=-1,lastV=null,
+  var wasPad=false,wasGated=true;var P=ART.PUSH,C=ART.CTF,on=false,map=null,I=null,st=null,me={x:0,y:0},face=0,f8=0,kb=[0,0],team=0,lastT=0,bots={},anim={},MUZ={},HANDS={},RSP={},rspN=0,fx=[],picked="bass",pickOpen=false,cv=null,g=null,GO_BEAT=8,goCnt=-1,lastV=null,
       shakeAt=-1e9,cmb=0,swEnd=0,wallOn=false,wantWall=false,dead=false,deadSeen=0,hudSig="",won=-1,lastTick=0,ptsSent=0,spect=false;
   var COMBO=600,SWDUR=[0,320,240,420],COMBO_REST=380;   /* the breather after a 3rd hit (it was missing: the 3rd hit of the Bassist and Blade dancer combos threw an error and never went out) */
   function $(id){return document.getElementById(id);}
@@ -9279,7 +9279,7 @@ var PUSHG=(function(){
     if(goNow()&&window.UKPAD&&UKPAD.on&&Math.hypot(UKPAD.rx,UKPAD.ry)>0.45){armA=Math.atan2(UKPAD.ry,UKPAD.rx);armUp();}   /* a controller: same, the right stick starts the roll */
     if(pickOpen&&st){var sg=Object.keys(st.teams).filter(function(k){return st.teams[k]===team;}).sort().map(function(k){return st.cls[k];}).join(",");if(sg!==pickSig){var fresh=!pickSig;pickSig=sg;if(!fresh)openPick();}}else pickSig="";   /* a teammate changed hero while you're picking: redraw, so what's taken is right */
     var bnow=beat(),go=going();
-    var cnt=bnow>=GO_BEAT?0:bnow>=GO_BEAT-4?Math.ceil(GO_BEAT-bnow):bnow>-50?9:-1;if(cnt!==goCnt){if(cnt===0&&goCnt>0){banner("GO!","#4CC38A");closePick();}else if(cnt>0&&cnt<=4)banner(String(cnt),"#F5C518");goCnt=cnt;}
+    var cnt=bnow>=GO_BEAT?0:bnow>=GO_BEAT-4?Math.ceil(GO_BEAT-bnow):bnow>-50?9:-1;if(cnt!==goCnt){if(cnt===0&&goCnt>0){banner("GO!","#4CC38A");}else if(cnt>0&&cnt<=4)banner(String(cnt),"#F5C518");goCnt=cnt;}
     if(spect){var sc0=P.at(I,st.cart.d);me.x=sc0[0];me.y=sc0[1];return;}
     if(slideA){var sk=(now-slideA.t0)/(slideA.ms||200);if(sk>=1){me.x=slideA.x1;me.y=slideA.y1;slideA=null;}else{me.x=slideA.x0+(slideA.x1-slideA.x0)*sk;me.y=slideA.y0+(slideA.y1-slideA.y0)*sk;}}
     if(stk.id!==null&&stk.a!==null&&going()&&!dead){face=stk.a;if(armed){}   /* aiming a skill with the stick: just aim, no attacking until it is let go */
@@ -9295,7 +9295,8 @@ var PUSHG=(function(){
     else if(atkHeld&&xcls()&&XC[xcls()].atk==="auto"&&going())xAtk();
     if(beamOn&&now-lastTick>120){lastTick=now;var bA=beamAng();if(local()){if(st.beam&&st.beam[myId])st.beam[myId].a=bA;else beamOn=false;}else wsSend({type:"push-act",a:"ba",o:{a:+bA.toFixed(3)}});}
     dead=!P.alive(st,myId,dn);
-    if(go&&!spect&&!LAB){var onp=!dead&&P.onPad(I,st,myId,me.x,me.y);if(onp&&!wasPad){openPick();}else if(!onp&&wasPad&&pickOpen)closePick();wasPad=onp;}   /* the swap pad */
+    if(go&&!spect&&!LAB){var onp=!dead&&P.onPad(I,st,myId,me.x,me.y);if(onp&&!wasPad){openPick();}else if(!onp&&wasPad&&pickOpen&&!gated())closePick();wasPad=onp;}   /* the swap pad; before the gates open the picker stays up while you walk round the start room */
+    if(pickOpen&&!pickFor&&wasGated&&!gated())closePick();wasGated=gated();   /* choose your hero lasts until the gates open */   /* the swap pad */
     var crr=P.carrier&&P.carrier(st,myId,dn);if(crr&&st.pos[crr]){me.x=st.pos[crr][0];me.y=st.pos[crr][1];kb=[0,0];}   /* picked up: you go where the Bouncer goes */
       if(go&&!dead&&!slideA&&!crr){var inp=input(),sp=P.speed(st,myId,dn),gx0=me.x,gy0=me.y,fdr=P.forceDir&&P.forceDir(st,myId,dn,me.x,me.y);if(fdr)inp={x:fdr[0]*0.8+inp.x*0.2,y:fdr[1]*0.8+inp.y*0.2};(P.moveAs?function(p,a,b){P.moveAs(I,st,myId,p,a,b);}:function(p,a,b){C.move(I,p,a,b);})(me,(inp.x*sp+kb[0])*dt,(inp.y*sp+kb[1])*dt);   /* taunted: dragged toward the Bard; the Velvet rope stops you */if(gated())P.keepHome(I,st,myId,me,gx0,gy0);var dm=Math.pow(0.04,dt);kb=[kb[0]*dm,kb[1]*dm];
       var padAim=window.UKPAD&&window.UKPAD.on&&(aimAng(),padA!==null&&performance.now()-padAt<1500);if(padAim)face=padA;
@@ -12539,7 +12540,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.520",SERVER_VERSION="";
+var PAGE_VERSION="1.82.521",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -14062,8 +14063,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.520"></script>
-<script src="keyquest.js?v=1.82.520"></script>
+<script src="lab.js?v=1.82.521"></script>
+<script src="keyquest.js?v=1.82.521"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and
