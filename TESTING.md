@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.541
+Jam session host — Just play any game:
+- [ ] Host a jam on PC → START GAME → JUST PLAY grid lists every game
+- [ ] Pick one (e.g. Mars Rally) with no songs added → a built-in song starts and the game begins within ~10 s; the host plays too
+- [ ] Friends in the room play it too
+- [ ] After it ends: PLAY AGAIN or pick another from the panel; ← Games goes back to the full list
+
 ## v1.82.540
 Beat Battle online — stuck as Shredder / not shooting (needs a Render redeploy):
 - [ ] Hosted game with 2+ players: pick a different hero before the gates open → you really become that hero, and it attacks
