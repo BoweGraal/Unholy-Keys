@@ -1688,6 +1688,17 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.539
+Soccer Kart — the second jump press now reads the stick against the way the car faces (needs a Render redeploy):
+- [ ] Stick in the middle → a second hop: higher, no spin, no launch
+- [ ] Up → front flip, launches forward
+- [ ] Left / Right → barrel roll, launches sideways (the car keeps facing forward)
+- [ ] Up-left / Up-right → diagonal flip, launches diagonally forward
+- [ ] Down → back flip: slows the car, no backward launch; a ball it hits pops UP
+- [ ] Down-left / Down-right → back diagonal rolling the opposite way: slows, no launch
+- [ ] The second press only works within ~1.3 s of the first jump
+- [ ] Other players see the right flip in online play
+
 ## v1.82.538
 - Bass drummer drum has depth: on the diagonals (three-quarter) the drum is drawn as a cylinder — the near head, then the shell running back to the far hoop with tension rods and shading underneath. Straight side on only a sliver of shell shows behind the head.
 
