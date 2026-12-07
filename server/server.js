@@ -682,7 +682,7 @@ var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.538";
+var VERSION = "1.82.539";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);
@@ -1303,7 +1303,7 @@ function onMessage(ws, raw, isBinary) {
     }
     if (msg.type === "ctf-act") {   /* Kart Flag: the pulse, or using your item */
       var ard = rooms[ws.room] && rooms[ws.room].round, ac = ard && ard.ctf;
-      if (ac && ac.soc && ard.phase === "play") { if (!allow(ws, "socact", 8, 4)) return; var sev = CTF.socAct(ac.st, ws.viewerId, String(msg.a || ""), { a: +msg.ang || 0 }, Date.now()); if (sev.length) broadcast(ws.room, { type: "ctf", soc: CTF.socPub(ac.st, Date.now()), caps: ac.st.caps, ev: sev }); return; }   /* Kart soccer: hop / flip */
+      if (ac && ac.soc && ard.phase === "play") { if (!allow(ws, "socact", 8, 4)) return; var sev = CTF.socAct(ac.st, ws.viewerId, String(msg.a || ""), { a: +msg.ang || 0, k: String(msg.k || "").slice(0, 3), sd: msg.sd > 0 ? 1 : msg.sd < 0 ? -1 : 0 }, Date.now()); if (sev.length) broadcast(ws.room, { type: "ctf", soc: CTF.socPub(ac.st, Date.now()), caps: ac.st.caps, ev: sev }); return; }   /* Kart soccer: hop / flip */
       if (!ac || !ac.kart || ard.phase !== "play" || !allow(ws, "ctfact", 4, 2)) return;
       var aev = msg.a === "pulse" ? CTF.pulse(ac.st, ac.I, ws.viewerId, Date.now()) : msg.a === "use" ? CTF.use(ac.st, ac.I, ws.viewerId, Date.now()) : [];
       if (aev.length) { for (var asid in ac.st.score) { var asv = rooms[ws.room].viewers.get(asid); if (asv) { asv.roundScore = ac.st.score[asid]; asv.danced = true; } } var am = ctfPublic(ac); delete am.map; am.type = "ctf"; am.ev = aev; broadcast(ws.room, am); }
