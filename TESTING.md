@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.542
+Beat Battle match — Skip timer (needs a Render redeploy):
+- [ ] Hosted Beat Battle match: every player presses Skip timer → the game starts right away (was stuck on "Waiting · 2/2 ready")
+- [ ] Games 2 and 3 of the match skip too
+
 ## v1.82.541
 Jam session host — Just play any game:
 - [ ] Host a jam on PC → START GAME → JUST PLAY grid lists every game
