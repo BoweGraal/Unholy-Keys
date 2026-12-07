@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.530
+- Game menu (blue key / Esc / Start): new REWARDS button → Hero rewards (each hero's track: skins, hats, weapons, skills — the Heroes page) or Push the Beat rewards (your main level, its XP bar and every unlock by level, ticked once you have it; scrolls to your next one).
+- Check: key → Rewards → both pages; Back returns to Rewards.
+
 ## v1.82.529
 - SKILL SKINS (placeholder recolours) on the main level: Ember (4), Frost (15), Venom (25), Royal (37), Blood moon (48). Pick one in the hero picker's SKILL SKIN row; your skills' effects (rings, cones, beams, sparks, the Spotlight beam) take its colour. Damage numbers and weapon swing trails stay the same. Others see it (server rules: Render redeploy).
 - Check: hero picker SKILL SKIN row (needs level 4); use a skill.
