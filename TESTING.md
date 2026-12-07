@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.535
+- Bass drummer is now the DRUMLINE CAPTAIN: standard build, marching jacket with gold braid, white shako with a team-colour plume, drum harness.
+- The carried drum: wider shell, sits at chest-to-thigh height on the harness. Front / back: the shell across his front (heads at both sides, wider than his body). Side and three-quarter: the drum hangs OUT in front of him, its shell against his belly with the harness strap from his shoulder (it no longer cuts through his body). Checked all 8 facings, the planted Drum shield poses and the portrait.
+- Check: Bass drummer, walk a full circle.
+
 ## v1.82.534
 - Hero parts for the Bass drummer redesign options (not used by any hero yet): shako hat, ear defenders, handlebar moustache, drum harness, marching-jacket braid, fur collar.
 

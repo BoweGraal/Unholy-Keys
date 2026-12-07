@@ -147,7 +147,7 @@ var UKHERO=(function(){
     sing: D("Diva","std","long","tiara",["lips"],["sash"],{skin:S2,hair:"#F28AC0",top:"#F5D03C",bot:"#26222F",shoe:"#D354A0",coat:"#F5D03C"},{sleeve:"long",coat:1,boots:"big"}),
     road: D("Moose","heavy","long","beanie",["beard"],["skull"],{skin:S2,hair:"#6a4428",top:"#26222F",bot:"#2D4E9B",shoe:"#5A3A22",gear:"#b83a3a"},{sleeve:"short",boots:"big"}),
     pit:  D("Maw","heavy","mohawk",null,["mask"],["pads","spikes","belt"],{skin:S2,hair:"#E8505B",top:"#3a2a1a",bot:"#5A3A22",shoe:"#1a1a24",gear:"#26222F"},{sleeve:"none",boots:"big"}),
-    tech: D("Grease","heavy","bald","beanie",["beard"],["apron"],{skin:S2,hair:"#b83a3a",top:"#5A5670",bot:"#2F5A8F",shoe:"#5A3A22",gear:"#7a4e2a"},{sleeve:"short",boots:"big"}),
+    tech: D("Grease","std","buzz","shako",[],["frogging","harness"],{skin:S2,hair:"#2a1a14",top:"#8a1a2a",bot:"#1a1426",shoe:"#1a1426",gear:"#EDEDF5"},{sleeve:"long",boots:"big"}),   /* the Drumline Captain: marching jacket with gold braid, a shako with a plume (team colour), the drum harness */
     cond: D("Maestro","slim","long",null,["stache"],["tie","tails"],{skin:S1,hair:"#D8D8E0",top:"#1e1a2a",bot:"#1e1a2a",shoe:"#0e0a14"},{sleeve:"long"}),
     /* the launch four (Brian's picks, Dec 5 2026) */
     bnc:  D("Big Lou","heavy","buzz","cap",["beard"],["hivis"],{skin:S2,hair:"#3a2a1e",top:"#26222F",bot:"#2a2a34",shoe:"#1a1a24",gear:"#1a1a24"},{sleeve:"short",boots:"big"}),
