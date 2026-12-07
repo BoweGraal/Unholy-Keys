@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.536
+- Bass drummer from behind: the drum is the same width as from the front (it was much wider), so only the two head rims show at his sides.
+
 ## v1.82.535
 - Bass drummer is now the DRUMLINE CAPTAIN: standard build, marching jacket with gold braid, white shako with a team-colour plume, drum harness.
 - The carried drum: wider shell, sits at chest-to-thigh height on the harness. Front / back: the shell across his front (heads at both sides, wider than his body). Side and three-quarter: the drum hangs OUT in front of him, its shell against his belly with the harness strap from his shoulder (it no longer cuts through his body). Checked all 8 facings, the planted Drum shield poses and the portrait.
