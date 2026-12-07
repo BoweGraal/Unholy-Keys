@@ -151,7 +151,9 @@ var UKHERO=(function(){
 
   /* ---------- skins (unlocked on each hero's rewards track): "shred~2" is Static in Midnight. Recolours of the clothes, never the body ---------- */
   var SKINS=["Original","Encore","Midnight","Gold record","Platinum"],ENC={bass:"#7a2a8a",bard:"#8a2f4a",shred:"#2F8F6A",drum:"#E8505B",blade:"#4a2a6a",dj:"#3DB2FF",key:"#6a2a2a",sing:"#3FC8B8",road:"#2f6a3a",pit:"#2a3a6a",tech:"#8a6a2a",cond:"#5a1a2a",bnc:"#6a1a1a",lute:"#2a4a8a",pyro:"#6a2a8a",light:"#2a6a5a"},SKC={};
-  function skinned(key){if(CAST[key])return CAST[key];if(SKC[key])return SKC[key];var q=String(key).split("~"),b=CAST[q[0]],n=q[1]|0;if(!b)return null;if(!n)return b;
+  function skinned(key){if(CAST[key])return CAST[key];if(SKC[key])return SKC[key];var q=String(key).split("~"),b=CAST[q[0]],n=q[1]|0;if(!b)return null;
+    if(q[2]&&HEAD[q[2]]){var hb=skinned(q[0]+(n?"~"+n:"")),hd={};for(var hk in hb)hd[hk]=hb[hk];hd.head=q[2];SKC[key]=hd;return hd;}   /* "shred~0~cap": wearing a hat from his rewards */
+    if(!n)return b;
     var c={};for(var k in b.c)c[k]=b.c[k];
     if(n===1){c.top=ENC[q[0]]||c.top;if(c.coat)c.coat=c.top;c.acc="#F5C518";}
     else if(n===2){c.top="#14122a";c.bot="#1e1a3a";if(c.coat)c.coat="#14122a";c.acc="#3DF2FF";c.gear="#3DF2FF";c.shoe="#0e0a14";}

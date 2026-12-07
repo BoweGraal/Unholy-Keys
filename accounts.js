@@ -6,7 +6,7 @@
 var ACCOUNT=(function(){
   var CFG=window.UK_SUPA||{},ON=!!(CFG.url&&CFG.key),sb=null,user=null,ready=false,listeners=[],pushT=null,pulling=false;
   /* what follows you between devices: your look, name, heroes and their XP / unlocks, favourites */
-  var SYNC=["uk_name","uk_look","uk_gender","uk_paint","uk_paint_fx1","uk_hero_xp","uk_hero_load","uk_push_cls","uk_favs","uk_fish_tut","uk_kq_full","uk_push_pxp","uk_push_heroes","uk_push_ws"];
+  var SYNC=["uk_name","uk_look","uk_gender","uk_paint","uk_paint_fx1","uk_hero_xp","uk_hero_load","uk_push_cls","uk_favs","uk_fish_tut","uk_kq_full","uk_push_pxp","uk_push_heroes","uk_push_ws","uk_push_ss"];
   var MAXMERGE={uk_hero_xp:1};   /* objects of numbers: keep the higher number of each */
   function emit(){listeners.forEach(function(f){try{f(info());}catch(e){}});}
   function info(){var ids=(user&&user.identities)||[],prov=ids.map(function(i){return i.provider;}).filter(function(p){return p!=="anonymous";});
