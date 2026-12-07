@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.532
+- Bass drummer portrait (Heroes page, hero picker, rewards): turned three-quarters with the drum carried at his waist the way he holds it in a game — his face is clear (the drum used to sit over his head).
+
 ## v1.82.531
 - Renamed Push the Beat / Push it → BEAT BATTLE everywhere players see it: game titles, the START GAME picker, the Jam session playlist, practice, the team pick, the match card (BEAT BATTLE · BEST OF 3), the round title (server: "BEAT BATTLE · Game n"), the Heroes page and Rewards (Beat Battle rewards). The in-match HUD still says "PUSH IT →" as the instruction (push the amp).
 - Check: START GAME list, practice game list, rewards menu.
