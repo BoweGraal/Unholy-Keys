@@ -63,22 +63,22 @@ body.chat-typing #chatLogBtn{display:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.536"></script>
-<script src="tune.js?v=1.82.536"></script>
-<script src="gfx.js?v=1.82.536"></script>
-<script src="chip.js?v=1.82.536"></script>
-<script src="assets.js?v=1.82.536"></script>
-<script src="art.js?v=1.82.536"></script>
-<script src="hero.js?v=1.82.536"></script>
-<script src="supabase-config.js?v=1.82.536"></script>
-<script src="accounts.js?v=1.82.536"></script>
-<script src="slots-world.js?v=1.82.536"></script>
-<script src="chart2.js?v=1.82.536"></script>
-<script src="qr.js?v=1.82.536"></script>
-<script src="voice.js?v=1.82.536"></script>
-<script src="instruments.js?v=1.82.536"></script>
-<script src="kart.js?v=1.82.536"></script>
-<script src="explain.js?v=1.82.536"></script>
+<script src="px8.js?v=1.82.537"></script>
+<script src="tune.js?v=1.82.537"></script>
+<script src="gfx.js?v=1.82.537"></script>
+<script src="chip.js?v=1.82.537"></script>
+<script src="assets.js?v=1.82.537"></script>
+<script src="art.js?v=1.82.537"></script>
+<script src="hero.js?v=1.82.537"></script>
+<script src="supabase-config.js?v=1.82.537"></script>
+<script src="accounts.js?v=1.82.537"></script>
+<script src="slots-world.js?v=1.82.537"></script>
+<script src="chart2.js?v=1.82.537"></script>
+<script src="qr.js?v=1.82.537"></script>
+<script src="voice.js?v=1.82.537"></script>
+<script src="instruments.js?v=1.82.537"></script>
+<script src="kart.js?v=1.82.537"></script>
+<script src="explain.js?v=1.82.537"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -9585,7 +9585,8 @@ var PUSHG=(function(){
       var techUp=xcl==="tech"&&st.dsh&&st.dsh[id]&&st.dsh[id].up,techCarry=xcl==="tech"&&!dz&&!techUp&&alive,techBack=techCarry&&Math.sin(F8A[f]!==undefined?F8A[f]:ang)<-0.35,techK=techCarry&&o.sw?(now-o.sw.at)/300:9,techA=techK<1&&o.sw.a!==undefined?o.sw.a:ang;   /* the Bass drummer always has his bass drum: carried in front at the waist, swung out when he bashes, planted when he shields */
       var dshB=techUp&&alive&&Math.sin(st.dsh[id].a)<-0.35;if(dshB){var dsb=st.dsh[id];P.drawDrumShield(g,X,Y,V.s,dsb.a,tc,dsb.hp/P.DSH.hp,now,P.drumSeg(st,id),V,o.crash||0);}   /* drum up and held away from us: it's on his far side, drawn under him */
       if(techBack)P.drawDrumShield(g,X,Y,V.s,F8A[f]!==undefined?F8A[f]:ang,tc,1,now,null,V,o.crash||0,1,techK);   /* from behind: the drum is on his far side, drawn under him */
-      var gearHeld=xcl&&xcl!=="tech"&&!dz&&!(xcl==="pit"&&o.gong&&now-o.gong<560);if(techCarry){AVARMS=(arms||[0.15,-0.15,0,0]).slice(0,4).concat([1]);var tsd=[1,4].indexOf(f)>=0?1:[3,7].indexOf(f)>=0?-1:0;if(f===5||f===6){AVARMS[0]=0;AVARMS[1]=0;}else if(tsd>0){AVARMS[0]=0.3;AVARMS[1]=-0.9;}else if(tsd<0){AVARMS[0]=0.9;AVARMS[1]=-0.3;}else{AVARMS[0]=0.35;AVARMS[1]=-0.35;}}   /* side on: the near arm reaches to the drum; facing us or away: both hands down by the drum's ends (no crossed arms) */
+      var gearHeld=xcl&&xcl!=="tech"&&!dz&&!(xcl==="pit"&&o.gong&&now-o.gong<560);if(techCarry){AVARMS=(arms||[0.15,-0.15,0,0]).slice(0,4).concat([1]);var tsd=[1,4].indexOf(f)>=0?1:[3,7].indexOf(f)>=0?-1:0;var dhd=!techBack&&P.drumHands?P.drumHands(X,Y,V.s,F8A[f]!==undefined?F8A[f]:ang):null;if(dhd){var cvt=function(q){return[(q[0]-X)/sc,(q[1]-(Y-11*sc))/sc];},nh=cvt(dhd.near),fh2=cvt(dhd.far);AVREACH=dhd.sg>0?[fh2,nh]:[nh,fh2];P.lastArms=null;}   /* side on and three-quarter: both hands on the drum, each holding a mallet (the near one low on the near head, the far one on the back rim) */
+      if(f===5||f===6){AVARMS[0]=0;AVARMS[1]=0;}else if(tsd>0){AVARMS[0]=0.3;AVARMS[1]=-0.9;}else if(tsd<0){AVARMS[0]=0.9;AVARMS[1]=-0.3;}else{AVARMS[0]=0.35;AVARMS[1]=-0.35;}}   /* side on: the near arm reaches to the drum; facing us or away: both hands down by the drum's ends (no crossed arms) */
       if(gearHeld){AVARMS=arms.concat([1]);AVGEAR={cls:xcl,a:xa,col:wsk&&PLEVEL.WSKINS[wsk]?"ws:"+wc:tc,glow:xsw>=0,alt:!!(st.load&&st.load[id]&&st.load[id].w&&P.ALTW[xcl])};P.lastGear=null;}if(gearHeld&&xcl==="drum"){var dho=[1,1];st.rocks.forEach(function(rr){if(rr.k==="stick"&&rr.by===id&&rr.hand!==undefined)dho[rr.hand]=0;});AVGEAR.hold=dho;P.lastHands=null;}   /* the Drummer juggles: a hand with its stick in the air is empty */   /* the weapon in the hand: arms reach the way it's aimed, the weapon drawn at the hand */   /* eased in at the start of a swing and back out after */   /* the Bassist's hands follow the bass while he swings; at rest they hang and it trails behind */AVADD=mvo&&(mvo.armL||mvo.armR||mvo.legL||mvo.legR||mvo.rot)?{armL:mvo.armL||0,armR:mvo.armR||0,legL:mvo.legL||0,legR:mvo.legR||0,rot:mvo.rot||0}:null;
       if(LAB&&isMe)LAB.cur={hd:mvo&&mvo.head?mvo.head:0,rot:mvo&&mvo.rot?mvo.rot:0,wx:mvo?(mvo.wx||0):0,wy:mvo?(mvo.wy||0):0,X:X+mvX,Y:Y+mvY,sc:sc,s:V.s,arms:[0.15+(mvo&&mvo.armL||0),-0.15+(mvo&&mvo.armR||0),mvo&&mvo.legL||0,mvo&&mvo.legR||0],ga:xcl?xa:shr?nA:sw?sw.a:ang,flipX:Math.cos(ang)<0?-1:1,mir:[3,6,7].indexOf(f)>=0};   /* the Animation lab's pull boxes read where the body is */
       var hm=f===1||f===4?1:f===3||f===7?-1:(hmir?-1:1),hOn=bard&&!hback&&!dz;
@@ -12655,7 +12656,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.536",SERVER_VERSION="";
+var PAGE_VERSION="1.82.537",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -14178,8 +14179,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.536"></script>
-<script src="keyquest.js?v=1.82.536"></script>
+<script src="lab.js?v=1.82.537"></script>
+<script src="keyquest.js?v=1.82.537"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and
