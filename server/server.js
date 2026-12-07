@@ -336,7 +336,7 @@ function matchStart(code, o) { var r = rooms[code]; if (!r || !PUSH) return; rou
 function matchGame(code) { var r = rooms[code], m = r && r.match; if (!m || m.over) return;
   m.g++; if (r.stage && Object.keys(r.stage).length) stageClear(code, "song"); roundStop(r); if (r.round && r.round.push && r.round.push.timer) clearInterval(r.round.push.timer);
   r.roundN = (r.roundN || 0) + 1; var cd = PUSH.PICK_MS || 20000, beats = []; for (var b = 0; b < m.ms; b += 500) beats.push(b);   /* no song needed: a 120 bpm beat for the on-the-beat crits */
-  var rd = r.round = { n: r.roundN, mode: "push", isBattle: false, tug: { s: [0, 0], done: false }, title: "PUSH IT · Game " + m.g, phase: "countdown", chart: { bpm: 120, dur: m.ms, gameMs: m.ms, beats: beats, steps: [], arrows: 0, peaks: [], drop: 0, keys: [], sections: [], hand: 0 },
+  var rd = r.round = { n: r.roundN, mode: "push", isBattle: false, tug: { s: [0, 0], done: false }, title: "BEAT BATTLE · Game " + m.g, phase: "countdown", chart: { bpm: 120, dur: m.ms, gameMs: m.ms, beats: beats, steps: [], arrows: 0, peaks: [], drop: 0, keys: [], sections: [], hand: 0 },
     startAt: Date.now() + cd, ts0: null, playAt: 0, votes: new Map(), dancers: [], tick: null, timer: null, match: m };
   r.viewers.forEach(function(v) { v.roundScore = 0; v.roundBase = 0; v.danced = false; });
   var pmp = PUSH.mapFor ? PUSH.mapFor((m.g || 1) - 1) : PUSH.defaultMap(), pmi = PUSH.info(pmp), pids = []; r.viewers.forEach(function(v, id) { if (!(v.ws && v.ws.watch)) pids.push(id); });
@@ -682,7 +682,7 @@ var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.530";
+var VERSION = "1.82.538";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);

@@ -1688,6 +1688,33 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.538
+- Bass drummer drum has depth: on the diagonals (three-quarter) the drum is drawn as a cylinder — the near head, then the shell running back to the far hoop with tension rods and shading underneath. Straight side on only a sliver of shell shows behind the head.
+
+## v1.82.537
+- Bass drummer side on and three-quarter (both ways, mirrored): both arms now reach to the drum, each hand holding a mallet — the near one low on the near head, the far one on the back rim (no more arm hanging empty by his side).
+
+## v1.82.536
+- Bass drummer from behind: the drum is the same width as from the front (it was much wider), so only the two head rims show at his sides.
+
+## v1.82.535
+- Bass drummer is now the DRUMLINE CAPTAIN: standard build, marching jacket with gold braid, white shako with a team-colour plume, drum harness.
+- The carried drum: wider shell, sits at chest-to-thigh height on the harness. Front / back: the shell across his front (heads at both sides, wider than his body). Side and three-quarter: the drum hangs OUT in front of him, its shell against his belly with the harness strap from his shoulder (it no longer cuts through his body). Checked all 8 facings, the planted Drum shield poses and the portrait.
+- Check: Bass drummer, walk a full circle.
+
+## v1.82.534
+- Hero parts for the Bass drummer redesign options (not used by any hero yet): shako hat, ear defenders, handlebar moustache, drum harness, marching-jacket braid, fur collar.
+
+## v1.82.533
+- Instrument picker: CHIPTUNE now has its own tile on the picker's home page (all the chip.js instruments: leads, arps, bass & waves, FM / SID / noise, drum kit, sound FX). They were filed under Synths → 8-bit, so they were hard to find.
+
+## v1.82.532
+- Bass drummer portrait (Heroes page, hero picker, rewards): turned three-quarters with the drum carried at his waist the way he holds it in a game — his face is clear (the drum used to sit over his head).
+
+## v1.82.531
+- Renamed Push the Beat / Push it → BEAT BATTLE everywhere players see it: game titles, the START GAME picker, the Jam session playlist, practice, the team pick, the match card (BEAT BATTLE · BEST OF 3), the round title (server: "BEAT BATTLE · Game n"), the Heroes page and Rewards (Beat Battle rewards). The in-match HUD still says "PUSH IT →" as the instruction (push the amp).
+- Check: START GAME list, practice game list, rewards menu.
+
 ## v1.82.530
 - Game menu (blue key / Esc / Start): new REWARDS button → Hero rewards (each hero's track: skins, hats, weapons, skills — the Heroes page) or Push the Beat rewards (your main level, its XP bar and every unlock by level, ticked once you have it; scrolls to your next one).
 - Check: key → Rewards → both pages; Back returns to Rewards.
