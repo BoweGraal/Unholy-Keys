@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.543
+Beat Battle bots — getting stuck on walls (needs a Render redeploy):
+- [ ] Bots (healers following teammates especially) don't stay snagged on wall corners: after ~1 s they step around and re-path
+- [ ] A bot knocked into a wall pops back out
+- [ ] Bots still wait in their room until the gates open
+
 ## v1.82.542
 Beat Battle match — Skip timer (needs a Render redeploy):
 - [ ] Hosted Beat Battle match: every player presses Skip timer → the game starts right away (was stuck on "Waiting · 2/2 ready")
