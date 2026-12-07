@@ -682,7 +682,7 @@ var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.539";
+var VERSION = "1.82.541";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);
@@ -1291,7 +1291,9 @@ function onMessage(ws, raw, isBinary) {
       pushSend(ws.room, pcB, PUSH.botPick(pcB.st, pcB.I, ws.viewerId, String(msg.id || ""), String(msg.c || ""), function(id) { return !!bsB[id]; }, Date.now(), rdB.phase === "countdown")); return; }
     if (msg.type === "push-act" || msg.type === "push-pick") {   /* Push the beat: a move (maul, wall, boulder, super), or picking your class */
       var prd3 = rooms[ws.room] && rooms[ws.room].round, pc3 = prd3 && prd3.push; if (!pc3 || !allow(ws, "pushact", 14, 8)) return;
-      if (msg.type === "push-pick") { if (prd3.phase === "countdown" || (prd3.phase === "play" && (!PUSH.canSwap || PUSH.canSwap(pc3.I, pc3.st, ws.viewerId, Date.now())))) { var r3 = rooms[ws.room], bset3 = {}; if (r3) r3.viewers.forEach(function(v) { if (v.ws && v.ws.bot) bset3[v.ws.viewerId] = 1; });
+      if (msg.type === "push-pick") { var inRoom3 = prd3.phase === "play" && prd3.playAt && Date.now() - prd3.playAt < (PUSH.GATE_BEAT || 20) * 500 + 1500;   /* the gates are still shut: everyone is in their start room, swap freely (it used to need the pad, so a pick made before the gates opened was dropped and the screen and server disagreed on your hero: stuck as Shredder, attacks for the wrong hero did nothing) */
+        if (prd3.phase === "play" && !inRoom3 && PUSH.canSwap && !PUSH.canSwap(pc3.I, pc3.st, ws.viewerId, Date.now())) { pushSend(ws.room, pc3, [{ k: "pickno", id: ws.viewerId, why: "pad" }]); return; }   /* refused: tell the player, so their screen goes back to the hero they really are */
+        if (prd3.phase === "countdown" || prd3.phase === "play") { var r3 = rooms[ws.room], bset3 = {}; if (r3) r3.viewers.forEach(function(v) { if (v.ws && v.ws.bot) bset3[v.ws.viewerId] = 1; });
           var pev = PUSH.tryPick ? PUSH.tryPick(pc3.st, ws.viewerId, String(msg.c || "shred"), function(id) { return !!bset3[id]; }, Date.now()) : (PUSH.pick(pc3.st, ws.viewerId, String(msg.c || "shred")), []); if (PUSH.setLoad && msg.load && typeof msg.load === "object" && pc3.st.cls[ws.viewerId] === String(msg.c)) PUSH.setLoad(pc3.st, ws.viewerId, msg.load); pushSend(ws.room, pc3, pev); } return; }   /* the hero's rewards loadout (skin, alt weapon, ...) comes with the pick */   /* the team rules: tank cap, keep a tank and a healer */
       if (prd3.phase !== "play") return; var po = msg.o && typeof msg.o === "object" ? msg.o : {}, pa = String(msg.a || "");
       if (["atk", "g1", "ga", "g0", "rock", "sup", "heal", "tempo", "slide", "cab", "sp1", "sp2", "sh1", "sha", "sh0", "jump", "b1", "ba", "b0", "alt"].indexOf(pa) < 0) return;   /* alt: the alternate skill (rewards tier 6) */
