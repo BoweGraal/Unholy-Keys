@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.529
+- SKILL SKINS (placeholder recolours) on the main level: Ember (4), Frost (15), Venom (25), Royal (37), Blood moon (48). Pick one in the hero picker's SKILL SKIN row; your skills' effects (rings, cones, beams, sparks, the Spotlight beam) take its colour. Damage numbers and weapon swing trails stay the same. Others see it (server rules: Render redeploy).
+- Check: hero picker SKILL SKIN row (needs level 4); use a skill.
+
 ## v1.82.528
 - HERO HATS: every hero has 3 hats, unlocked at that hero's level 1, 4 and 8 (the crown is usually the level 8 one). Pick it in the hero picker's HAT row (Original = their own look). Other players see it (server rules: Render redeploy).
 - Your main character can wear a hero's hat once you've unlocked it on any hero: 8 new character hats (Cap, Beanie, Headphones, Bandana, Tiara, Visor, Horns, Flower crown) only show in the character maker once unlocked; Crown, Beret, Feathered cap, Hood and Goggles were already free.
