@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.538
+- Bass drummer drum has depth: on the diagonals (three-quarter) the drum is drawn as a cylinder — the near head, then the shell running back to the far hoop with tension rods and shading underneath. Straight side on only a sliver of shell shows behind the head.
+
 ## v1.82.537
 - Bass drummer side on and three-quarter (both ways, mirrored): both arms now reach to the drum, each hand holding a mallet — the near one low on the near head, the far one on the back rim (no more arm hanging empty by his side).
 
