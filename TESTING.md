@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.531
+- Renamed Push the Beat / Push it → BEAT BATTLE everywhere players see it: game titles, the START GAME picker, the Jam session playlist, practice, the team pick, the match card (BEAT BATTLE · BEST OF 3), the round title (server: "BEAT BATTLE · Game n"), the Heroes page and Rewards (Beat Battle rewards). The in-match HUD still says "PUSH IT →" as the instruction (push the amp).
+- Check: START GAME list, practice game list, rewards menu.
+
 ## v1.82.530
 - Game menu (blue key / Esc / Start): new REWARDS button → Hero rewards (each hero's track: skins, hats, weapons, skills — the Heroes page) or Push the Beat rewards (your main level, its XP bar and every unlock by level, ticked once you have it; scrolls to your next one).
 - Check: key → Rewards → both pages; Back returns to Rewards.
