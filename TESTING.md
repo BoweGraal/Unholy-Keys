@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.544
+Soccer Kart — real 3D flips (needs a Render redeploy for other players' sides):
+- [ ] Barrel rolls turn the kart over sideways in 3D (no flat squash)
+- [ ] Diagonal and back-diagonal flips tumble at the angle, back flip tumbles backward
+- [ ] Other players' flips animate the whole way (were a frozen frame) and roll to the right side
+
 ## v1.82.543
 Beat Battle bots — getting stuck on walls (needs a Render redeploy):
 - [ ] Bots (healers following teammates especially) don't stay snagged on wall corners: after ~1 s they step around and re-path

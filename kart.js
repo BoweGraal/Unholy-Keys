@@ -154,10 +154,12 @@
   /* ---- the front flip (Kart soccer): the same little 3D boxes tipped end over end, nose down, underside up, back round.
      ROLLN pitch steps for each of the 16 headings, built when first needed; each is one whole image (no driver, they're upside down) ---- */
   var ROLLN = 12, ROLLS = {};
-  function rollFrame(th, ph, P) {
-    var c = Math.cos(th), s = Math.sin(th), cp = Math.cos(ph), sp = Math.sin(ph), ZC = 4, faces = [];
-    function pit(p) { var x = p[0], z = p[2] - ZC; return [x * cp + z * sp, p[1], ZC - x * sp + z * cp]; }   /* nose (+x) dips down as ph grows */
-    function pitN(n) { return [n[0] * cp + n[2] * sp, n[1], -n[0] * sp + n[2] * cp]; }
+  function rollFrame(th, ph, P, tu) {
+    /* tu: which way it tumbles, in the car's own frame (0 nose first = front flip, PI back flip, +-PI/2 a barrel roll to that side, the diagonals between): a real turn of the 3D boxes about the axis across that way */
+    var c = Math.cos(th), s = Math.sin(th), cp = Math.cos(ph), sp = Math.sin(ph), ZC = 4, faces = [], ax = -Math.sin(tu || 0), ay = Math.cos(tu || 0);
+    function rv(x, y, z) { var cx = ay * z, cy2 = -ax * z, cz = ax * y - ay * x, d = ax * x + ay * y; return [x * cp + cx * sp + ax * d * (1 - cp), y * cp + cy2 * sp + ay * d * (1 - cp), z * cp + cz * sp]; }   /* Rodrigues, axis (ax, ay, 0) */
+    function pit(p) { var r = rv(p[0], p[1], p[2] - ZC); return [r[0], r[1], r[2] + ZC]; }   /* tu 0: nose (+x) dips down as ph grows */
+    function pitN(n) { return rv(n[0], n[1], n[2]); }
     BOXES.forEach(function (bx) {
       var x0 = bx[0], x1 = bx[1], y0 = bx[2], y1 = bx[3], z0 = bx[4], z1 = bx[5], col = P[bx[6]];
       var F = [[[x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1], [1, 0, 0]], [[x0, y1, z0], [x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [-1, 0, 0]],
@@ -182,8 +184,8 @@
       if (nb) { o[k] = 18; o[k + 1] = 12; o[k + 2] = 26; o[k + 3] = 255; } }
     im.data.set(o); g.putImageData(im, 0, 0); return cv;
   }
-  function rollImg(col, a, u) { var key = col, R = ROLLS[key] || (ROLLS[key] = {}), i = idx16(a), j = ((Math.round(u * ROLLN) % ROLLN) + ROLLN) % ROLLN, kk = i + "|" + j;
-    if (!R[kk]) { var b = hexRgb(col), P = { b: b, dk: b.map(function (v) { return v * 0.5; }), lt: b.map(function (v) { return Math.min(255, v * 1.25 + 30); }), tire: [28, 24, 34], seat: [42, 34, 56], metal: [184, 188, 203], lamp: [255, 242, 160], bump: [70, 64, 92] }; R[kk] = rollFrame(i * STEP16, j / ROLLN * TAU, P); }
+  function rollImg(col, a, u, tu) { var key = col, R = ROLLS[key] || (ROLLS[key] = {}), i = idx16(a), j = ((Math.round(u * ROLLN) % ROLLN) + ROLLN) % ROLLN, ti = ((Math.round((tu || 0) / (Math.PI / 4)) % 8) + 8) % 8, kk = i + "|" + j + "|" + ti;
+    if (!R[kk]) { var b = hexRgb(col), P = { b: b, dk: b.map(function (v) { return v * 0.5; }), lt: b.map(function (v) { return Math.min(255, v * 1.25 + 30); }), tire: [28, 24, 34], seat: [42, 34, 56], metal: [184, 188, 203], lamp: [255, 242, 160], bump: [70, 64, 92] }; R[kk] = rollFrame(i * STEP16, j / ROLLN * TAU, P, ti * Math.PI / 4); }
     return R[kk]; }
   function proj(p) { return [OX + p[0], OY + p[1] * CY - p[2] * SZ]; }
   function frame(th, P) {
@@ -715,7 +717,7 @@
 
   /* draw one kart + driver at a screen spot, for checking every angle */
   /* a kart mid front flip at screen x, y (u: 0..1 round the flip), the same size as K.preview draws it (no driver: they're upside down for most of it) */
-  K.roll = function (ctx, x, y, a, v, z, u, o) { o = o || {}; var s = z || 2, ks = s * 1.2, img = rollImg(v.color || "#e33", a, u), bx = x - OX * ks, by = y - OY * ks;
+  K.roll = function (ctx, x, y, a, v, z, u, o) { o = o || {}; var s = z || 2, ks = s * 1.2, img = rollImg(v.color || "#e33", a, u, o.tu), bx = x - OX * ks, by = y - OY * ks;
     ctx.save(); ctx.imageSmoothingEnabled = false; ctx.drawImage(img, bx, by, FW * ks, FH * ks); ctx.restore(); };
   K.preview = function (ctx, x, y, a, v, z, turn, o) { o = o || {}; var c0 = { x: cam.x, y: cam.y, z: cam.z }, w0 = VW, h0 = VH, e0 = env; VW = 0; VH = 0; cam.z = z || 2; cam.x = -x / cam.z; cam.y = -y / cam.z;
     if (o.avatar || !env) env = { avatar: o.avatar || function () {}, beat: (env && env.beat) || function () { return (performance.now() % 500) / 500; } };   /* a page with no race running (the performer's map) passes its own driver painter */
