@@ -60,6 +60,8 @@ var UKHERO=(function(){
     pigtails:function(R,G,c){var b=G.bnc||0,sw=G.sway||0;R(G.hx0,G.headTop-1,G.B.hw,3,c.hair);R(G.hx0-4,G.headTop+1,3,3,c.hair);R(G.hx0-4+(sw<0?-1:0),G.headTop+4+(sw<0?b:0),3,3,c.hair);R(G.hx1+1,G.headTop+1,3,3,c.hair);R(G.hx1+1+(sw>0?1:0),G.headTop+4+(sw>0?b:0),3,3,c.hair);   /* each tail bounces on its own side's step */R(G.hx0-2,G.headTop+1,2,2,c.acc);R(G.hx1,G.headTop+1,2,2,c.acc);},
     flame:function(R,G,c){R(G.hx0,G.headTop-1,G.B.hw,3,c.hair);for(var i=0;i<G.B.hw;i+=2)R(G.hx0+i,G.headTop-3-(i%4?3:1),2,4+(i%4?2:0),i%4?c.hair:sh(c.hair,1.35));}};
   var HEAD={
+    shako:function(R,G,c){R(G.hx0,G.headTop-6,G.B.hw,7,c.gear);R(G.hx0,G.headTop-6,G.B.hw,1,sh(c.gear,0.8));R(G.hx1-1,G.headTop-6,1,7,sh(c.gear,0.8));R(G.hx0-1,G.headTop,G.B.hw+2,2,"#1a1426");R(G.hx0,G.headTop-2,G.B.hw,1,"#F5C518");R(G.cx-1,G.headTop-5,2,2,"#F5C518");R(G.cx-1,G.headTop-9,2,3,c.acc);R(G.cx-2,G.headTop-8,1,2,sh(c.acc,1.3));},   /* a tall marching-band hat with a plume */
+    earmuffs:function(R,G,c){R(G.hx0-1,G.headTop-2,G.B.hw+2,1,c.gear);R(G.hx0-3,G.eyeY-2,3,5,c.gear);R(G.hx1,G.eyeY-2,3,5,c.gear);R(G.hx0-3,G.eyeY-2,3,1,sh(c.gear,1.35));R(G.hx1,G.eyeY-2,3,1,sh(c.gear,1.35));},   /* ear defenders */
     helmet:function(R,G,c){R(G.hx0-1,G.headTop-2,G.B.hw+2,5,c.gear);R(G.hx0-1,G.headTop+2,G.B.hw+2,1,sh(c.gear,0.7));R(G.cx-1,G.headTop-3,2,1,c.acc);},
     hardhat:function(R,G,c){R(G.hx0-2,G.headTop+1,G.B.hw+4,1,c.gear);R(G.hx0,G.headTop-3,G.B.hw,4,c.gear);R(G.cx,G.headTop-3,1,4,sh(c.gear,0.75));},
     tophat:function(R,G,c){R(G.hx0-2,G.headTop,G.B.hw+4,1,c.gear);R(G.hx0+1,G.headTop-7,G.B.hw-2,7,c.gear);R(G.hx0+1,G.headTop-2,G.B.hw-2,1,c.acc);},
@@ -81,6 +83,7 @@ var UKHERO=(function(){
     flower:function(R,G,c){R(G.hx0-1,G.headTop-1,2,2,"#F28AC0");R(G.hx0,G.headTop-2,1,1,"#F5D03C");R(G.hx1-1,G.headTop-1,2,2,"#9BE15D");},
     visor:function(R,G,c){R(G.hx0-1,G.eyeY-1,G.B.hw+2,3,c.gear);R(G.hx0,G.eyeY,G.B.hw,1,c.acc);}};
   var FACE={
+    stache:function(R,G,c){R(G.cx-4,G.eyeY+2,8,2,c.hair);R(G.cx-5,G.eyeY+3,1,2,c.hair);R(G.cx+4,G.eyeY+3,1,2,c.hair);},   /* a handlebar moustache */
     beard:function(R,G,c){R(G.hx0,G.eyeY+3,G.B.hw,G.headBot-G.eyeY-1,c.hair);R(G.hx0+1,G.headBot,G.B.hw-2,2,c.hair);R(G.cx-1,G.eyeY+3,2,1,sh(c.skin,0.6));},
     stache:function(R,G,c){R(G.cx-3,G.eyeY+3,6,1,c.hair);R(G.cx-4,G.eyeY+4,1,1,c.hair);R(G.cx+3,G.eyeY+4,1,1,c.hair);},
     shades:function(R,G,c){R(G.hx0+1,G.eyeY,G.B.hw-2,2,OUT);R(G.hx0+2,G.eyeY,1,1,"#6a6a8a");R(G.cx+1,G.eyeY,1,1,"#6a6a8a");},
@@ -91,6 +94,9 @@ var UKHERO=(function(){
     glasses:function(R,G,c){R(G.cx-4,G.eyeY-1,3,3,OUT);R(G.cx+1,G.eyeY-1,3,3,OUT);R(G.cx-3,G.eyeY,1,1,"#bfe8ff");R(G.cx+2,G.eyeY,1,1,"#bfe8ff");R(G.cx-1,G.eyeY,2,1,OUT);},
     lips:function(R,G,c){R(G.cx-1,G.eyeY+3,2,1,"#c0306a");}};
   var EXTRA={
+    harness:function(R,G,c){var w=rowW(G,G.torsoTop),x0=G.cx-Math.floor(w/2);for(var i=0;i<G.B.th;i++){R(x0+1+Math.round(i*(w-3)/G.B.th),G.torsoTop+i,2,1,"#2a2236");R(x0+w-3-Math.round(i*(w-3)/G.B.th),G.torsoTop+i,2,1,"#2a2236");}R(G.cx-1,G.torsoTop+Math.floor(G.B.th/2)-1,3,3,"#C9CED8");},   /* drum harness: crossed straps with a buckle */
+    frogging:function(R,G,c){for(var y=G.torsoTop+2;y<G.legTop-2;y+=2){var w=rowW(G,y);R(G.cx-Math.floor(w/2)+2,y,w-4,1,"#F5C518");}R(G.cx,G.torsoTop,1,G.legTop-G.torsoTop,"#F5C518");},   /* marching jacket braid */
+    fur:function(R,G,c){var w=rowW(G,G.torsoTop),x0=G.cx-Math.floor(w/2);R(x0-2,G.torsoTop-1,w+4,4,"#8a6a4a");for(var x=x0-2;x<x0+w+2;x+=2)R(x,G.torsoTop+3,1,1,"#6a4a2a");R(x0-2,G.torsoTop-1,w+4,1,"#b08a60");},   /* a fur collar over the shoulders */
     pads:function(R,G,c){var w=rowW(G,G.torsoTop),x0=G.cx-Math.floor(w/2);R(x0-G.B.aw-1,G.torsoTop-1,G.B.aw+3,4,c.gear);R(x0+w-2,G.torsoTop-1,G.B.aw+3,4,c.gear);R(x0-G.B.aw-1,G.torsoTop-1,G.B.aw+3,1,sh(c.gear,1.35));R(x0+w-2,G.torsoTop-1,G.B.aw+3,1,sh(c.gear,1.35));},
     spikes:function(R,G,c){var w=rowW(G,G.torsoTop),x0=G.cx-Math.floor(w/2);[x0-G.B.aw,x0+w+G.B.aw-1].forEach(function(x){R(x,G.torsoTop-3,1,3,"#C9CED8");R(x+(x<G.cx?1:-1),G.torsoTop-2,1,2,"#C9CED8");});},
     belt:function(R,G,c){var w=rowW(G,G.legTop-2);R(G.cx-Math.floor(w/2),G.legTop-2,w,2,c.gear);R(G.cx-1,G.legTop-2,3,2,"#F5C518");},

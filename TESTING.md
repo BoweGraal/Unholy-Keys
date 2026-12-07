@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.534
+- Hero parts for the Bass drummer redesign options (not used by any hero yet): shako hat, ear defenders, handlebar moustache, drum harness, marching-jacket braid, fur collar.
+
 ## v1.82.533
 - Instrument picker: CHIPTUNE now has its own tile on the picker's home page (all the chip.js instruments: leads, arps, bass & waves, FM / SID / noise, drum kit, sound FX). They were filed under Synths → 8-bit, so they were hard to find.
 
