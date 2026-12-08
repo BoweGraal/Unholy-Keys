@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.553
+- Controller: press Start in a game, and the game menu opens with Resume picked. The D-pad moves, A picks, B closes it.
+- Controller on the practice floor: the D-pad's yellow box now shows on the bottom-right buttons (Free dance, Heroes, Start game, Leave practice). Up and down move between them, and A presses.
+- Free dance with a controller: the sub-move buttons now show above the button strip at the bottom. B steps through them.
+
 ## v1.82.552
 Practice Beat Battle after a win:
 - [ ] Push the amp all the way (or win any other way before the song ends) → the replay and scoreboard play, then the round ends about 13 s later and you're back in practice (it used to sit there until the song ran out)
