@@ -22,24 +22,36 @@
 #slots .r{display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid #221a38;font-size:12px}#slots .r canvas{image-rendering:pixelated;background:#0b0814;flex:none}#slots .r i{font-style:normal;margin-left:auto;font:9px Silkscreen,monospace;padding:2px 4px}
 #slots .real{background:#2f8f6a;color:#fff}#slots .prev{background:#F5C518;color:#2a1a00}#slots .ph{background:#2a2244;color:#a89ed0}
 #drop{position:fixed;inset:0;z-index:9;display:none;align-items:center;justify-content:center;background:rgba(10,6,20,.8);border:4px dashed #3DF2FF;font:16px Silkscreen,monospace;color:#3DF2FF;text-align:center;padding:20px}
+#ed{position:fixed;left:8px;top:48px;bottom:48px;width:min(300px,86vw);background:#120d1e;border:2px solid #3DF2FF;z-index:7;display:none;overflow:auto;padding:8px;font-size:12px}
+#ed h3{font:11px Silkscreen,monospace;color:#3DF2FF;margin:6px 0 4px}#ed .tabs{display:flex;gap:4px;flex-wrap:wrap}#ed button,#cut button{font:10px Silkscreen,monospace;background:#1e1630;color:#e8e4ff;border:2px solid #3a2a5a;padding:4px 6px;cursor:pointer}#ed button.on,#cut button.on{border-color:#FFE83D;color:#FFE83D}
+#ed .pal{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}#ed .pal div{border:2px solid #2a2244;background:#0b0814;cursor:pointer;padding:2px;line-height:0}#ed .pal div.on{border-color:#FFE83D}#ed .pal canvas{image-rendering:pixelated}
+#ed input,#ed textarea{width:100%;background:#0b0814;color:#e8e4ff;border:1px solid #3a2a5a;font:12px Tiny5,monospace;padding:3px;margin:2px 0 6px}#ed .row{display:flex;gap:4px;flex-wrap:wrap;margin:4px 0}#ed p{color:#a89ed0;margin:4px 0}
+#cut{position:fixed;inset:20px;z-index:8;background:#0e0a18;border:3px solid #FFE83D;display:none;flex-direction:column;padding:8px;gap:6px}#cut .bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px}#cut .bar input[type=number]{width:52px;background:#0b0814;color:#e8e4ff;border:1px solid #3a2a5a;font:12px Tiny5,monospace}
+#cut .main{flex:1;display:flex;gap:8px;min-height:0}#cut .sheet{flex:1;overflow:auto;background:repeating-conic-gradient(#1a1230 0 25%,#120d1e 0 50%) 0 0/16px 16px;border:2px solid #2a2244;position:relative}#cut .sheet canvas{image-rendering:pixelated;display:block;cursor:crosshair}
+#cut .side{width:250px;overflow:auto;font-size:12px}#cut select{width:100%;background:#0b0814;color:#e8e4ff;border:1px solid #3a2a5a;font:12px Tiny5,monospace;padding:3px}#cut .prev{background:#0b0814;border:2px solid #2a2244;margin:6px 0;line-height:0;display:inline-block}#cut .prev canvas{image-rendering:pixelated}
+#cut .list div{display:flex;align-items:center;gap:6px;border-bottom:1px solid #221a38;padding:3px 0}#cut .list canvas{image-rendering:pixelated;background:#0b0814}
 #toast{position:fixed;left:50%;top:52px;transform:translateX(-50%);background:#000;border:2px solid #4CC38A;padding:6px 10px;z-index:8;display:none;font-size:12px}
 </style>
 </head>
 <body>
 <canvas id="cv"></canvas>
-<div id="top"><span id="where"></span><button data-s="lake">Lake cabin</button><button data-s="city">Game Central</button><button data-s="arcade">Arcade</button><span class="sp"></span><button id="names">Names</button><button id="slotBtn">Art slots</button></div>
+<div id="top"><span id="where"></span><button data-s="lake">Lake cabin</button><button data-s="city">Game Central</button><button data-s="arcade">Arcade</button><span class="sp"></span><button id="names">Names</button><button id="edBtn">Edit</button><button id="cutBtn">Cut tiles</button><button id="slotBtn">Art slots</button></div>
 <div id="prompt"></div>
 <div id="say"><b></b><span></span></div>
 <div id="hint">WASD / arrows / left stick: walk · E / Space / A: look, talk, go in · drop PNGs named like a slot to try them</div>
 <div id="slots"></div>
 <div id="drop">Drop PNGs named like a slot<br>(tile_grass.png, bld_arcade.png …)<br>to see them in the world</div>
 <div id="toast"></div>
-<script src="px8.js?v=1.82.548"></script>
-<script src="assets.js?v=1.82.548"></script>
-<script src="art.js?v=1.82.548"></script>
-<script src="hero.js?v=1.82.548"></script>
-<script src="slots-world.js?v=1.82.548"></script>
-<script src="slots-town.js?v=1.82.548"></script>
+<div id="ed"></div>
+<div id="cut"><div class="bar"><b style="font:12px Silkscreen,monospace;color:#FFE83D">CUT TILES FROM A SHEET</b><label><input type="file" id="cutFile" accept="image/png,image/*"> </label>
+  Tile <input type="number" id="cW" value="16" min="1"> × <input type="number" id="cH" value="16" min="1"> · offset <input type="number" id="cOX" value="0" min="0"> <input type="number" id="cOY" value="0" min="0"> · gap <input type="number" id="cG" value="0" min="0"> · zoom <input type="number" id="cZ" value="3" min="1" max="8"><span style="flex:1"></span><button id="cutClose">Done</button></div>
+  <div class="main"><div class="sheet" id="cutSheet"><canvas id="cutCv"></canvas></div><div class="side" id="cutSide"></div></div></div>
+<script src="px8.js?v=1.82.549"></script>
+<script src="assets.js?v=1.82.549"></script>
+<script src="art.js?v=1.82.549"></script>
+<script src="hero.js?v=1.82.549"></script>
+<script src="slots-world.js?v=1.82.549"></script>
+<script src="slots-town.js?v=1.82.549"></script>
 <script>
 /* ==== WORLD MOCKUP ====
    A walkable look at the story world: grandpa's storm-wrecked cabin on the lake, Game Central (the city: the arcade, the race
@@ -121,11 +133,12 @@ function move(p,dx,dy){var r=0.28;function ok(x,y){return !solidAt(x-r,y)&&!soli
 
 /* ---------- input: keyboard, a controller, touch ---------- */
 var keys={},stick=null,tapAt=0;
-addEventListener("keydown",function(e){keys[e.code]=true;if(e.code==="KeyE"||e.code==="Space"||e.code==="Enter"){e.preventDefault();act();}if(e.code==="Escape")closeSay();if(e.code==="KeyN"||e.code==="Tab"){e.preventDefault();toggleNames();}});
+addEventListener("keydown",function(e){if(e.target&&(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA"||e.target.tagName==="SELECT"))return;keys[e.code]=true;if(ED.on&&edKey(e))return;if(e.code==="KeyE"||e.code==="Space"||e.code==="Enter"){e.preventDefault();act();}if(e.code==="Escape")closeSay();if(e.code==="KeyN"||e.code==="Tab"){e.preventDefault();toggleNames();}});
 addEventListener("keyup",function(e){keys[e.code]=false;});
-cv.addEventListener("pointerdown",function(e){stick={id:e.pointerId,x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,t:performance.now()};cv.setPointerCapture(e.pointerId);});
-cv.addEventListener("pointermove",function(e){if(stick&&stick.id===e.pointerId){stick.x=e.clientX;stick.y=e.clientY;}});
-cv.addEventListener("pointerup",function(e){if(stick&&stick.id===e.pointerId){if(performance.now()-stick.t<250&&Math.hypot(stick.x-stick.x0,stick.y-stick.y0)<12)act();stick=null;}});
+cv.addEventListener("contextmenu",function(e){e.preventDefault();});
+cv.addEventListener("pointerdown",function(e){if(ED.on){edDown(e);return;}stick={id:e.pointerId,x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,t:performance.now()};cv.setPointerCapture(e.pointerId);});
+cv.addEventListener("pointermove",function(e){if(ED.on){edMove(e);return;}if(stick&&stick.id===e.pointerId){stick.x=e.clientX;stick.y=e.clientY;}});
+cv.addEventListener("pointerup",function(e){if(ED.on){edUp(e);return;}if(stick&&stick.id===e.pointerId){if(performance.now()-stick.t<250&&Math.hypot(stick.x-stick.x0,stick.y-stick.y0)<12)act();stick=null;}});
 var padPrev=[];
 function inputVec(){var x=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0),y=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0);
   var gs=navigator.getGamepads?navigator.getGamepads():[];for(var i=0;i<gs.length;i++){var p=gs[i];if(!p||!p.connected)continue;var ax=p.axes[0]||0,ay=p.axes[1]||0;if(Math.hypot(ax,ay)>0.2){x=ax;y=ay;}var B=p.buttons.map(function(b){return b.pressed;});
@@ -148,12 +161,12 @@ function sx(x){return (x-cam.x)*T*Z+W/2;}function sy(y){return (y-cam.y)*T*Z+H/2
 var last=0;
 function frame(now){requestAnimationFrame(frame);var dt=Math.min(0.05,(now-(last||now))/1000);last=now;
   /* walk */
-  var v=say?[0,0]:inputVec(),sp=4.4*dt;me.mv=Math.hypot(v[0],v[1])>0.1;if(me.mv){move(me,v[0]*sp,v[1]*sp);me.f=ART.face8?ART.face8(v[0],v[1],me.f):me.f;me.ph+=dt*11;trail.push([me.x,me.y]);if(trail.length>400)trail.shift();}
-  var ex=S.exits.find(function(e){return me.x>=e.x0&&me.x<=e.x1&&me.y>=e.y0&&me.y<=e.y1;});if(ex){go(ex.to,ex.at);return;}
+  var v=say||ED.on?[0,0]:inputVec(),sp=4.4*dt;if(ED.on)edPan(dt);me.mv=Math.hypot(v[0],v[1])>0.1;if(me.mv){move(me,v[0]*sp,v[1]*sp);me.f=ART.face8?ART.face8(v[0],v[1],me.f):me.f;me.ph+=dt*11;trail.push([me.x,me.y]);if(trail.length>400)trail.shift();}
+  var ex=ED.on?null:S.exits.find(function(e){return me.x>=e.x0&&me.x<=e.x1&&me.y>=e.y0&&me.y<=e.y1;});if(ex){go(ex.to,ex.at);return;}
   /* your partner follows a few steps behind */
   var tg=trail.length>22?trail[trail.length-22]:null;if(tg){var dx=tg[0]-pal.x,dy=tg[1]-pal.y,d=Math.hypot(dx,dy);pal.mv=d>0.12;if(pal.mv){var st=Math.min(d,4.6*dt*(d>1.5?1.4:1));pal.x+=dx/d*st;pal.y+=dy/d*st;pal.f=ART.face8?ART.face8(dx,dy,pal.f):pal.f;pal.ph+=dt*11;}}else pal.mv=false;
   /* camera: follows you, kept inside the scene */
-  var vw=W/(T*Z),vh=H/(T*Z);cam.x+=(me.x-cam.x)*Math.min(1,dt*8);cam.y+=(me.y-cam.y)*Math.min(1,dt*8);cam.x=S.w<=vw?S.w/2:Math.max(vw/2,Math.min(S.w-vw/2,cam.x));cam.y=S.h<=vh?S.h/2:Math.max(vh/2,Math.min(S.h-vh/2,cam.y));
+  var vw=W/(T*Z),vh=H/(T*Z);if(!ED.on){cam.x+=(me.x-cam.x)*Math.min(1,dt*8);cam.y+=(me.y-cam.y)*Math.min(1,dt*8);}cam.x=S.w<=vw?S.w/2:Math.max(vw/2,Math.min(S.w-vw/2,cam.x));cam.y=S.h<=vh?S.h/2:Math.max(vh/2,Math.min(S.h-vh/2,cam.y));
   g.setTransform(DPR,0,0,DPR,0,0);g.imageSmoothingEnabled=false;g.fillStyle="#0b0814";g.fillRect(0,0,W,H);
   var x0=Math.max(0,Math.floor(cam.x-vw/2)-1),x1=Math.min(S.w-1,Math.ceil(cam.x+vw/2)+1),y0=Math.max(0,Math.floor(cam.y-vh/2)-1),y1=Math.min(S.h-1,Math.ceil(cam.y+vh/2)+1);
   for(var y=y0;y<=y1;y++)for(var x=x0;x<=x1;x++){var X=Math.floor(sx(x)),Y=Math.floor(sy(y));tileAt(S.gr[y][x],X,Y,now);}
@@ -165,7 +178,8 @@ function frame(now){requestAnimationFrame(frame);var dt=Math.min(0.05,(now-(last
   if(S.dark){g.fillStyle="rgba(12,6,30,"+S.dark+")";g.fillRect(0,0,W,H);g.save();g.globalCompositeOperation="lighter";S.objs.forEach(function(o){if(!o.glow)return;var X=sx(o.x),Y=sy(o.y)-(o.id==="prop_lamp"?28:20)*Z*0.5,r=T*Z*(o.id==="prop_lamp"?2.2:1.1);if(X<-r||X>W+r||Y<-r||Y>H+r)return;var gr2=g.createRadialGradient(X,Y,0,X,Y,r);gr2.addColorStop(0,o.glow+(o.id==="prop_lamp"?"44":"26"));gr2.addColorStop(1,o.glow+"00");g.fillStyle=gr2;g.fillRect(X-r,Y-r,r*2,r*2);});
     var signs={bld_arcade:"#FF3DA8",prop_gc_arch:"#3DF2FF",bld_event_center:"#FFE83D",prop_grandstand:"#E8505B"};S.objs.forEach(function(o){var c=signs[o.id];if(!c)return;var m=UKA.meta(o.id),X=sx(o.x),Y=sy(o.y)-m.h*Z*0.85,r=m.w*Z*0.55;var gr3=g.createRadialGradient(X,Y,0,X,Y,r);gr3.addColorStop(0,c+"44");gr3.addColorStop(1,c+"00");g.fillStyle=gr3;g.fillRect(X-r,Y-r,r*2,r*2);});g.restore();}
   /* names over the cabinets: the one you're next to, or all of them (N / Y) */
-  var nb=nearest();S.objs.forEach(function(o){if(!o.label)return;if(!showNames&&o!==nb)return;var X=sx(o.x),Y=sy(o.y)-UKA.meta(o.id).h*Z-6;g.font="bold "+Math.max(8,Z*3)+"px Silkscreen,monospace";g.textAlign="center";g.textBaseline="bottom";var tw=g.measureText(o.label).width+8;g.fillStyle="rgba(0,0,0,0.8)";g.fillRect(X-tw/2,Y-Z*3-6,tw,Z*3+6);g.fillStyle=o.col||"#fff";g.fillText(o.label,X,Y-2);});
+  if(ED.on)edDraw(now);
+  var nb=ED.on?null:nearest();S.objs.forEach(function(o){if(!o.label)return;if(!showNames&&o!==nb)return;var X=sx(o.x),Y=sy(o.y)-UKA.meta(o.id).h*Z-6;g.font="bold "+Math.max(8,Z*3)+"px Silkscreen,monospace";g.textAlign="center";g.textBaseline="bottom";var tw=g.measureText(o.label).width+8;g.fillStyle="rgba(0,0,0,0.8)";g.fillRect(X-tw/2,Y-Z*3-6,tw,Z*3+6);g.fillStyle=o.col||"#fff";g.fillText(o.label,X,Y-2);});
   var pr=$("prompt");if(nb&&!say){var m2=UKA.meta(nb.id),PX=nb.door?sx(nb.door[0]):sx(nb.x),PY=nb.door?sy(nb.door[1])-T*Z*1.6:sy(nb.y)-(m2?m2.h:16)*Z-(nb.label?Z*3+14:4);pr.style.display="block";pr.style.left=PX+"px";pr.style.top=PY+"px";pr.textContent=(nb.go&&(nb.door||nb.id==="prop_door"||nb.id==="prop_sign_trail")?"GO · ":"LOOK · ")+(nb.name||"");}else pr.style.display="none";}
 function draw1(o,now){var m=UKA.meta(o.id);if(!m)return;var fr=m.frames>1?UKA.frameAt(o.id,now):0;UKA.draw(g,o.id,sx(o.x),sy(o.y),Z,{ax:0.5,ay:1,frame:fr,col:o.col});}
 
@@ -174,8 +188,8 @@ function toast(t){var e=$("toast");e.textContent=t;e.style.display="block";clear
 var dz=$("drop"),dragN=0;
 addEventListener("dragenter",function(e){e.preventDefault();dragN++;dz.style.display="flex";});addEventListener("dragleave",function(){dragN=Math.max(0,dragN-1);if(!dragN)dz.style.display="none";});
 addEventListener("dragover",function(e){e.preventDefault();});
-addEventListener("drop",function(e){e.preventDefault();dragN=0;dz.style.display="none";var ok=[],bad=[];var fs=Array.prototype.slice.call(e.dataTransfer.files||[]);
-  fs.forEach(function(f){var id=f.name.replace(/\.png$/i,"").trim();var m=UKA.meta(id);if(!m){bad.push(f.name);return;}var im=new Image();im.onload=function(){UKA.preview(id,im);if(im.width!==m.w*m.frames||im.height!==m.h)toast(id+": "+im.width+"×"+im.height+", the slot wants "+(m.w*m.frames)+"×"+m.h+" (stretched for now)");if($("slots").style.display==="block")slotList();};im.src=URL.createObjectURL(f);ok.push(id);});
+addEventListener("drop",function(e){e.preventDefault();dragN=0;dz.style.display="none";if($("cut").style.display==="flex"){var f0=e.dataTransfer.files&&e.dataTransfer.files[0];if(f0)cutOpen(f0);return;}var ok=[],bad=[];var fs=Array.prototype.slice.call(e.dataTransfer.files||[]);
+  fs.forEach(function(f){var id=f.name.replace(/\.png$/i,"").trim();var m=UKA.meta(id);if(!m){bad.push(f.name);return;}var im=new Image(),fr2=new FileReader();fr2.onload=function(){artKeep(id,fr2.result);};fr2.readAsDataURL(f);im.onload=function(){UKA.preview(id,im);if(im.width!==m.w*m.frames||im.height!==m.h)toast(id+": "+im.width+"×"+im.height+", the slot wants "+(m.w*m.frames)+"×"+m.h+" (stretched for now)");if($("slots").style.display==="block")slotList();};im.src=URL.createObjectURL(f);ok.push(id);});
   toast((ok.length?"Trying "+ok.join(", "):"")+(bad.length?(ok.length?" · ":"")+"no slot named "+bad.join(", "):""));});
 /* the art slots this scene uses: placeholder, trying a PNG, or real art */
 function used(){var u={};for(var y=0;y<S.h;y++)for(var x=0;x<S.w;x++){u[S.gr[y][x]]=1;if(S.ov[y][x])u[S.ov[y][x]]=1;}S.objs.forEach(function(o){u[o.id]=1;});return Object.keys(u).filter(function(k){return !!UKA.meta(k);});}
@@ -186,6 +200,91 @@ $("slotBtn").onclick=function(){var b=$("slots"),on=b.style.display!=="block";b.
 $("names").onclick=toggleNames;
 Array.prototype.forEach.call(document.querySelectorAll("#top [data-s]"),function(b){b.onclick=function(){go(b.getAttribute("data-s"));b.blur();};});
 UKA.onChange(function(){});
+/* ==== LEVEL EDITOR ====
+   Edit (top bar): paint ground tiles, lay dock / overlay tiles, mark where you can't walk, and place, move and delete props
+   and buildings (with what they say when you look at them). Changes save on this device as you go; Export / Import moves a
+   scene as a JSON file (send it over and it can go into the game), Reset puts the scene back the way it was. Ctrl+Z undoes. */
+var ED={on:false,mode:"ground",pick:{ground:"tile_grass",overlay:"tile_dock",obj:"prop_pine"},sel:null,drag:null,paint:0,undo:[],mx:0,my:0,hover:null};
+var DEF={};Object.keys(SC).forEach(function(k){DEF[k]=snapScene(SC[k]);});
+function snapScene(sc){return JSON.stringify({gr:sc.gr,ov:sc.ov,walk:sc.walk,objs:sc.objs,w:sc.w,h:sc.h});}
+function applyScene(sc,j){var o=typeof j==="string"?JSON.parse(j):j;if(!o||!o.gr)return;sc.gr=o.gr;sc.ov=o.ov;sc.walk=o.walk;sc.objs=o.objs;sc.w=o.w||sc.w;sc.h=o.h||sc.h;}
+Object.keys(SC).forEach(function(k){try{var sv=localStorage.getItem("uk_town_"+k);if(sv)applyScene(SC[k],sv);}catch(e){}});   /* your edits from last time */
+function edSave(){try{localStorage.setItem("uk_town_"+cur,snapScene(S));}catch(e){toast("Couldn't save on this device (storage full?)");}}
+function edPush(){ED.undo.push(snapScene(S));if(ED.undo.length>40)ED.undo.shift();}
+function edUndo(){var u=ED.undo.pop();if(!u)return;applyScene(S,u);ED.sel=null;edSave();edPanel();}
+function mouseTile(e){return{x:(e.clientX-W/2)/(T*Z)+cam.x,y:(e.clientY-H/2)/(T*Z)+cam.y};}
+function objAt(p){var hit=null;S.objs.forEach(function(o){var m=UKA.meta(o.id);if(!m)return;var w=m.w/T,h=m.h/T;if(p.x>=o.x-w/2&&p.x<=o.x+w/2&&p.y>=o.y-h&&p.y<=o.y)hit=o;});return hit;}
+function paintAt(p,erase){var tx=Math.floor(p.x),ty=Math.floor(p.y);if(tx<0||ty<0||tx>=S.w||ty>=S.h)return;
+  if(ED.mode==="ground")S.gr[ty][tx]=erase?"tile_grass":ED.pick.ground;else if(ED.mode==="overlay")S.ov[ty][tx]=erase?null:ED.pick.overlay;else if(ED.mode==="walk")S.walk[ty][tx]=!!erase;}
+function edDown(e){var p=mouseTile(e);ED.mx=e.clientX;ED.my=e.clientY;try{cv.setPointerCapture(e.pointerId);}catch(x){}var erase=e.button===2||e.altKey;
+  if(ED.mode==="obj"){var o=objAt(p);if(erase){if(o){edPush();S.objs.splice(S.objs.indexOf(o),1);ED.sel=null;edSave();edPanel();}return;}
+    if(o){ED.sel=o;edPush();ED.drag={dx:o.x-p.x,dy:o.y-p.y};edPanel();return;}
+    var m=UKA.meta(ED.pick.obj);if(!m)return;edPush();var w=m.w/T,nw={id:ED.pick.obj,x:Math.round(p.x*4)/4,y:Math.round(p.y*4)/4,solid:m.h>=24?[-w*0.4,-Math.min(1.2,m.h/T*0.35),w*0.4,0]:null,name:"",say:""};if(m.tint)nw.col="#FF3DA8";
+    S.objs.push(nw);ED.sel=nw;edSave();edPanel();return;}
+  edPush();ED.paint=erase?2:1;paintAt(p,erase);}
+function edMove(e){var p=mouseTile(e);ED.hover=p;if(ED.drag&&ED.sel){ED.sel.x=Math.round((p.x+ED.drag.dx)*4)/4;ED.sel.y=Math.round((p.y+ED.drag.dy)*4)/4;return;}if(ED.paint)paintAt(p,ED.paint===2);}
+function edUp(){if(ED.drag||ED.paint)edSave();ED.drag=null;ED.paint=0;}
+function edKey(e){if((e.ctrlKey||e.metaKey)&&e.code==="KeyZ"){e.preventDefault();edUndo();return true;}if((e.code==="Delete"||e.code==="Backspace")&&ED.sel){e.preventDefault();edPush();S.objs.splice(S.objs.indexOf(ED.sel),1);ED.sel=null;edSave();edPanel();return true;}
+  if(e.code==="Digit1"){ED.mode="ground";edPanel();return true;}if(e.code==="Digit2"){ED.mode="overlay";edPanel();return true;}if(e.code==="Digit3"){ED.mode="walk";edPanel();return true;}if(e.code==="Digit4"){ED.mode="obj";edPanel();return true;}
+  if(e.code==="Equal"||e.code==="NumpadAdd"){Z=Math.min(6,Z+1);return true;}if(e.code==="Minus"||e.code==="NumpadSubtract"){Z=Math.max(1,Z-1);return true;}return false;}
+function edPan(dt){var x=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0),y=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0);cam.x+=x*dt*14;cam.y+=y*dt*14;}
+function edDraw(now){var vw=W/(T*Z),vh=H/(T*Z),x0=Math.max(0,Math.floor(cam.x-vw/2)),x1=Math.min(S.w-1,Math.ceil(cam.x+vw/2)),y0=Math.max(0,Math.floor(cam.y-vh/2)),y1=Math.min(S.h-1,Math.ceil(cam.y+vh/2));
+  g.save();g.globalAlpha=0.18;g.strokeStyle="#ffffff";g.lineWidth=1;for(var x=x0;x<=x1+1;x++){g.beginPath();g.moveTo(Math.round(sx(x))+0.5,0);g.lineTo(Math.round(sx(x))+0.5,H);g.stroke();}for(var y=y0;y<=y1+1;y++){g.beginPath();g.moveTo(0,Math.round(sy(y))+0.5);g.lineTo(W,Math.round(sy(y))+0.5);g.stroke();}g.restore();
+  if(ED.mode==="walk"){g.fillStyle="rgba(232,80,91,0.38)";for(var yy=y0;yy<=y1;yy++)for(var xx=x0;xx<=x1;xx++)if(!S.walk[yy][xx])g.fillRect(sx(xx),sy(yy),T*Z,T*Z);g.strokeStyle="rgba(232,80,91,0.9)";S.objs.forEach(function(o){[o.solid,o.solid2].forEach(function(b){if(b)g.strokeRect(sx(o.x+b[0]),sy(o.y+b[1]),(b[2]-b[0])*T*Z,(b[3]-b[1])*T*Z);});});}
+  if(ED.sel){var m=UKA.meta(ED.sel.id);if(m){g.strokeStyle="#FFE83D";g.lineWidth=2;g.strokeRect(sx(ED.sel.x)-m.w*Z/2,sy(ED.sel.y)-m.h*Z,m.w*Z,m.h*Z);}}
+  var hp=ED.hover;if(hp&&ED.mode!=="obj"){g.strokeStyle="#3DF2FF";g.lineWidth=2;g.strokeRect(sx(Math.floor(hp.x)),sy(Math.floor(hp.y)),T*Z,T*Z);}
+  if(hp&&ED.mode==="obj"&&!ED.drag&&!objAt(hp)){g.globalAlpha=0.5;UKA.draw(g,ED.pick.obj,sx(Math.round(hp.x*4)/4),sy(Math.round(hp.y*4)/4),Z,{ax:0.5,ay:1,col:"#FF3DA8"});g.globalAlpha=1;}}
+function thumb(id,max){var m=UKA.meta(id),c=document.createElement("canvas"),k=Math.max(1,Math.floor(max/Math.max(m.w,m.h)));c.width=m.w*k;c.height=m.h*k;var cg=c.getContext("2d");cg.imageSmoothingEnabled=false;UKA.draw(cg,id,0,0,k,{col:"#FF3DA8"});return c;}
+function edPanel(){var b=$("ed");if(!ED.on){b.style.display="none";return;}b.style.display="block";b.innerHTML="";
+  var h='<h3>EDIT · '+esc(S.name.toUpperCase())+'</h3><div class="tabs">'+[["ground","1 Ground"],["overlay","2 Dock / overlay"],["walk","3 Can't walk"],["obj","4 Props & buildings"]].map(function(t){return '<button data-m="'+t[0]+'" class="'+(ED.mode===t[0]?"on":"")+'">'+t[1]+'</button>';}).join("")+'</div>';
+  h+='<p>'+({ground:"Left click / drag paints the tile below. Right click puts grass back.",overlay:"Laid over the ground (dock planks over water). Right click clears.",walk:"Left click / drag blocks a tile (red), right click opens it. Red outlines are the props' solid boxes.",obj:"Pick one below, click to place it. Click one to select and drag to move; right click or Delete removes it."})[ED.mode]+' WASD pans, + / − zoom, Ctrl+Z undoes.</p>';
+  b.innerHTML=h;Array.prototype.forEach.call(b.querySelectorAll("[data-m]"),function(x){x.onclick=function(){ED.mode=x.getAttribute("data-m");ED.sel=null;edPanel();};});
+  var all=UKA.slots().map(function(m){return m.id;}),list=ED.mode==="ground"||ED.mode==="overlay"?all.filter(function(id){var m=UKA.meta(id);return id.indexOf("tile_")===0&&m.w===16&&m.h===16;}):ED.mode==="obj"?all.filter(function(id){return /^(prop|bld)_/.test(id);}):[];
+  if(list.length){var pal=document.createElement("div");pal.className="pal";list.forEach(function(id){var d=document.createElement("div");d.title=id;if(ED.pick[ED.mode==="obj"?"obj":ED.mode]===id)d.className="on";d.appendChild(thumb(id,ED.mode==="obj"?40:32));d.onclick=function(){ED.pick[ED.mode==="obj"?"obj":ED.mode]=id;edPanel();};pal.appendChild(d);});b.appendChild(pal);}
+  if(ED.mode==="obj"&&ED.sel){var o=ED.sel,f=document.createElement("div");f.innerHTML='<h3>SELECTED · '+esc(o.id)+'</h3>Name<input id="eN" value="'+esc(o.name||"")+'">Says when you look at it<textarea id="eS" rows="3">'+esc(o.say||"")+'</textarea>'+(UKA.meta(o.id).tint?'Colour <input id="eC" type="color" value="'+(o.col||"#FF3DA8")+'" style="width:60px;height:26px;padding:0">':'')+'<div class="row"><button id="eSolid">'+(o.solid?"Solid: on":"Solid: off")+'</button><button id="eDel">Delete</button></div>';b.appendChild(f);
+    $("eN").oninput=function(){o.name=this.value;edSave();};$("eS").oninput=function(){o.say=this.value;edSave();};if($("eC"))$("eC").oninput=function(){o.col=this.value;edSave();};
+    $("eSolid").onclick=function(){edPush();var m=UKA.meta(o.id),w=m.w/T;o.solid=o.solid?null:[-w*0.4,-Math.min(1.2,m.h/T*0.35),w*0.4,0];o.solid2=null;edSave();edPanel();};$("eDel").onclick=function(){edPush();S.objs.splice(S.objs.indexOf(o),1);ED.sel=null;edSave();edPanel();};}
+  var io=document.createElement("div");io.innerHTML='<h3>THIS SCENE</h3><div class="row"><button id="eUndo">Undo</button><button id="eExp">Export JSON</button><button id="eImp">Import JSON</button><button id="eReset">Reset scene</button></div><p>Edits save on this device as you go. Export sends a scene to someone (or into the game).</p>';b.appendChild(io);
+  $("eUndo").onclick=edUndo;$("eExp").onclick=function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([snapScene(S)],{type:"application/json"}));a.download="scene-"+cur+".json";a.click();};
+  $("eImp").onclick=function(){var i=document.createElement("input");i.type="file";i.accept=".json,application/json";i.onchange=function(){var f=i.files[0];if(!f)return;f.text().then(function(t){try{edPush();applyScene(S,t);edSave();edPanel();toast("Scene imported");}catch(x){toast("That isn't a scene file");}});};i.click();};
+  $("eReset").onclick=function(){if(!confirm("Put "+S.name+" back the way it was? Your edits to it are lost."))return;edPush();applyScene(S,DEF[cur]);try{localStorage.removeItem("uk_town_"+cur);}catch(x){}ED.sel=null;edPanel();};}
+function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+$("edBtn").onclick=function(){ED.on=!ED.on;this.classList.toggle("on",ED.on);ED.sel=null;closeSay();edPanel();$("hint").textContent=ED.on?"EDITING · WASD pans · 1 ground · 2 dock · 3 can't walk · 4 props · + / − zoom · Ctrl+Z undo":"WASD / arrows / left stick: walk · E / Space / A: look, talk, go in · drop PNGs named like a slot to try them";this.blur();};
+
+/* ==== CUT TILES ====
+   Open a tileset sheet (a bought pack's PNG), set the tile size (and offset / gap if the sheet has them), drag over the tiles
+   you want, pick the slot, Use. It shows in the world at once and is kept on this device; Download gives you the slot's PNG to
+   save in Assets/slots/. A selection can be several tiles (a building, or an animation's frames side by side). */
+var CUT={img:null,sel:null,dn:null};
+var ART_KEY="uk_town_art";function artLoad(){var m={};try{m=JSON.parse(localStorage.getItem(ART_KEY)||"{}")||{};}catch(e){}return m;}
+function artKeep(id,url){var m=artLoad();if(url)m[id]=url;else delete m[id];try{localStorage.setItem(ART_KEY,JSON.stringify(m));}catch(e){toast("Too much tried art to keep on this device; it still works until you reload");}}
+(function(){var m=artLoad();Object.keys(m).forEach(function(id){if(!UKA.meta(id))return;var im=new Image();im.onload=function(){UKA.preview(id,im);};im.src=m[id];});})();   /* art you tried last time */
+function cg(){return{w:Math.max(1,+$("cW").value||16),h:Math.max(1,+$("cH").value||16),ox:+$("cOX").value||0,oy:+$("cOY").value||0,gap:+$("cG").value||0,z:Math.max(1,Math.min(8,+$("cZ").value||3))};}
+function cutDraw(){var c=$("cutCv"),G=cg();if(!CUT.img){c.width=400;c.height=120;var x=c.getContext("2d");x.fillStyle="#cbbfe8";x.font="14px Silkscreen,monospace";x.fillText("Open a sheet (or drop one here)",20,60);return;}
+  c.width=CUT.img.width*G.z;c.height=CUT.img.height*G.z;var x2=c.getContext("2d");x2.imageSmoothingEnabled=false;x2.drawImage(CUT.img,0,0,c.width,c.height);x2.strokeStyle="rgba(255,255,255,0.22)";x2.lineWidth=1;
+  for(var px=G.ox;px<=CUT.img.width;px+=G.w+G.gap){x2.beginPath();x2.moveTo(px*G.z+0.5,0);x2.lineTo(px*G.z+0.5,c.height);x2.stroke();}for(var py=G.oy;py<=CUT.img.height;py+=G.h+G.gap){x2.beginPath();x2.moveTo(0,py*G.z+0.5);x2.lineTo(c.width,py*G.z+0.5);x2.stroke();}
+  if(CUT.sel){var s=CUT.sel;x2.strokeStyle="#FFE83D";x2.lineWidth=3;x2.strokeRect(s.x*G.z,s.y*G.z,s.w*G.z,s.h*G.z);}}
+function cellAt(e){var G=cg(),r=$("cutCv").getBoundingClientRect(),px=(e.clientX-r.left)/G.z,py=(e.clientY-r.top)/G.z;return{cx:Math.max(0,Math.floor((px-G.ox)/(G.w+G.gap))),cy:Math.max(0,Math.floor((py-G.oy)/(G.h+G.gap)))};}
+function selFrom(a,b){var G=cg(),cx0=Math.min(a.cx,b.cx),cy0=Math.min(a.cy,b.cy),cx1=Math.max(a.cx,b.cx),cy1=Math.max(a.cy,b.cy);return{x:G.ox+cx0*(G.w+G.gap),y:G.oy+cy0*(G.h+G.gap),w:(cx1-cx0+1)*G.w+(cx1-cx0)*G.gap,h:(cy1-cy0+1)*G.h+(cy1-cy0)*G.gap,n:cx1-cx0+1};}
+$("cutCv").addEventListener("pointerdown",function(e){if(!CUT.img)return;CUT.dn=cellAt(e);CUT.sel=selFrom(CUT.dn,CUT.dn);cutDraw();cutSide();});
+$("cutCv").addEventListener("pointermove",function(e){if(!CUT.dn||!(e.buttons&1))return;CUT.sel=selFrom(CUT.dn,cellAt(e));cutDraw();});
+addEventListener("pointerup",function(){if(CUT.dn){CUT.dn=null;cutSide();}});
+function crop(){var s=CUT.sel,c=document.createElement("canvas");c.width=s.w;c.height=s.h;var x=c.getContext("2d");x.imageSmoothingEnabled=false;
+  if(cg().gap&&s.n>1){/* frames side by side: drop the gaps between them */c.width=s.n*cg().w;var fw=cg().w;for(var i=0;i<s.n;i++)x.drawImage(CUT.img,s.x+i*(fw+cg().gap),s.y,fw,s.h,i*fw,0,fw,s.h);}else x.drawImage(CUT.img,s.x,s.y,s.w,s.h,0,0,s.w,s.h);return c;}
+function cutSide(){var b=$("cutSide"),ids=UKA.slots().map(function(m){return m.id;});var s=CUT.sel,cw=s?(cg().gap&&s.n>1?s.n*cg().w:s.w):0;
+  var fit=s?ids.filter(function(id){var m=UKA.meta(id);return m.w*m.frames===cw&&m.h===s.h;}):[];
+  var h='<b style="font:11px Silkscreen,monospace;color:#3DF2FF">SELECTION</b><br>'+(s?cw+" × "+s.h+" px":"Drag over tiles on the sheet")+'<div class="prev" id="cutPrev"></div><br>Use it for slot<select id="cutSlot">'+
+    (fit.length?'<optgroup label="Same size">'+fit.map(function(id){return '<option value="'+id+'">'+id+'</option>';}).join("")+'</optgroup>':'')+'<optgroup label="All slots">'+ids.map(function(id){var m=UKA.meta(id);return '<option value="'+id+'">'+id+' ('+(m.w*m.frames)+'×'+m.h+')</option>';}).join("")+'</optgroup></select>'+
+    '<div style="margin:6px 0;display:flex;gap:4px"><button id="cutUse">Use</button><button id="cutDl">Download PNG</button></div><b style="font:11px Silkscreen,monospace;color:#3DF2FF">ART YOU\'VE TRIED</b><div class="list" id="cutList"></div>';
+  b.innerHTML=h;if(s){var pc=crop(),k=Math.max(1,Math.min(4,Math.floor(200/Math.max(pc.width,pc.height)))),c2=document.createElement("canvas");c2.width=pc.width*k;c2.height=pc.height*k;var x=c2.getContext("2d");x.imageSmoothingEnabled=false;x.drawImage(pc,0,0,c2.width,c2.height);$("cutPrev").appendChild(c2);}
+  $("cutUse").onclick=function(){if(!s){toast("Drag over some tiles first");return;}var id=$("cutSlot").value,m=UKA.meta(id),pc=crop(),url=pc.toDataURL("image/png"),im=new Image();im.onload=function(){UKA.preview(id,im);artKeep(id,url);cutSide();toast(id+(m.w*m.frames!==pc.width||m.h!==pc.height?" (stretched: the slot is "+(m.w*m.frames)+"×"+m.h+")":"")+" is in the world");};im.src=url;};
+  $("cutDl").onclick=function(){if(!s)return;var id=$("cutSlot").value;crop().toBlob(function(bl){var a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=id+".png";a.click();});};
+  var am=artLoad(),L=$("cutList");Object.keys(am).forEach(function(id){var r=document.createElement("div");r.appendChild(thumb(id,28));var t=document.createElement("span");t.textContent=id;t.style.flex="1";r.appendChild(t);var dl=document.createElement("button");dl.textContent="\u2B07";dl.title="Download "+id+".png";dl.onclick=function(){var a=document.createElement("a");a.href=am[id];a.download=id+".png";a.click();};r.appendChild(dl);
+    var x2=document.createElement("button");x2.textContent="\u2715";x2.title="Back to the placeholder";x2.onclick=function(){UKA.preview(id,null);artKeep(id,null);cutSide();};r.appendChild(x2);L.appendChild(r);});if(!Object.keys(am).length)L.innerHTML='<div style="color:#a89ed0">Nothing yet</div>';}
+function cutOpen(f){var im=new Image();im.onload=function(){CUT.img=im;CUT.sel=null;var big=Math.max(im.width,im.height);$("cZ").value=big>1200?1:big>500?2:3;cutDraw();cutSide();};im.src=URL.createObjectURL(f);}
+$("cutFile").onchange=function(){if(this.files[0])cutOpen(this.files[0]);};["cW","cH","cOX","cOY","cG","cZ"].forEach(function(k){$(k).oninput=function(){CUT.sel=null;cutDraw();cutSide();};});
+$("cutBtn").onclick=function(){var c=$("cut");c.style.display="flex";cutDraw();cutSide();this.blur();};$("cutClose").onclick=function(){$("cut").style.display="none";};
+$("cutSheet").addEventListener("drop",function(e){e.preventDefault();e.stopPropagation();dragN=0;$("drop").style.display="none";var f=e.dataTransfer.files&&e.dataTransfer.files[0];if(f)cutOpen(f);});
 go(SC[location.hash.slice(1)]?location.hash.slice(1):"lake");requestAnimationFrame(frame);
 window.ukTown=function(){return{scene:cur,me:[+me.x.toFixed(2),+me.y.toFixed(2)],pal:[+pal.x.toFixed(2),+pal.y.toFixed(2)],Z:Z,near:nearest()&&nearest().name};};   /* test hook */
 window.ukTownGo=function(k,x,y){go(k,x!=null?[x,y]:null);};

@@ -1688,6 +1688,15 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.549
+World mockup tools (town.html):
+- [ ] Edit (top bar): 1 Ground paints tiles (drag; right click = grass), 2 Dock / overlay, 3 Can't walk (red; right click opens), 4 Props & buildings (click to place, click + drag to move, right click / Delete removes)
+- [ ] Selected prop: name, what it says when you look at it, colour (for colour slots), solid on/off
+- [ ] WASD pans, + / − zoom, Ctrl+Z undo; edits are still there after a reload; Export / Import JSON; Reset scene
+- [ ] Cut tiles: open a tileset sheet, set tile size / offset / gap, drag over tiles, pick a slot (same-size slots listed first), Use → it's in the world at once
+- [ ] A multi-tile selection works for buildings and animation frames side by side
+- [ ] Tried art (cut or dropped PNGs) is kept after a reload; ⬇ downloads the slot PNG, ✕ goes back to the placeholder
+
 ## v1.82.548
 World mockup (town.html, also linked from the Art slots page):
 - [ ] Lake cabin: the storm-wrecked cabin, broken dock out to the little motor boat (gaps and one missing plank you can't walk on), wrecked shed, debris, fallen pine, reeds and lily pads
