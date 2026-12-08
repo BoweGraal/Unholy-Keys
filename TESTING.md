@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.550
+Jam host keeps the controls; room players sized for big screens:
+- [ ] Host a jam on PC, reload the page (or an update lands) → within ~90 s it goes straight back into hosting the SAME room, START GAME back, no duplicate "you" in the party list
+- [ ] Come back later (up to 10 min): the main menu offers "BACK TO HOSTING <room>"; if the room has closed you get a fresh one
+- [ ] Main menu from the game menu while hosting asks "Leave and end your party?" and doesn't offer to come back
+- [ ] On a big / wide PC window the people in the jam room are as chunky as the room (they were tiny); phones look the same as before
+
 ## v1.82.549
 World mockup tools (town.html):
 - [ ] Edit (top bar): 1 Ground paints tiles (drag; right click = grass), 2 Dock / overlay, 3 Can't walk (red; right click opens), 4 Props & buildings (click to place, click + drag to move, right click / Delete removes)

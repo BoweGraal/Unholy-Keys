@@ -85,22 +85,22 @@ body.tv-screen:not(.tv-embed) #couchJoin{display:block}#couchLayer.on~#couchJoin
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.549"></script>
-<script src="tune.js?v=1.82.549"></script>
-<script src="gfx.js?v=1.82.549"></script>
-<script src="chip.js?v=1.82.549"></script>
-<script src="assets.js?v=1.82.549"></script>
-<script src="art.js?v=1.82.549"></script>
-<script src="hero.js?v=1.82.549"></script>
-<script src="supabase-config.js?v=1.82.549"></script>
-<script src="accounts.js?v=1.82.549"></script>
-<script src="slots-world.js?v=1.82.549"></script>
-<script src="chart2.js?v=1.82.549"></script>
-<script src="qr.js?v=1.82.549"></script>
-<script src="voice.js?v=1.82.549"></script>
-<script src="instruments.js?v=1.82.549"></script>
-<script src="kart.js?v=1.82.549"></script>
-<script src="explain.js?v=1.82.549"></script>
+<script src="px8.js?v=1.82.550"></script>
+<script src="tune.js?v=1.82.550"></script>
+<script src="gfx.js?v=1.82.550"></script>
+<script src="chip.js?v=1.82.550"></script>
+<script src="assets.js?v=1.82.550"></script>
+<script src="art.js?v=1.82.550"></script>
+<script src="hero.js?v=1.82.550"></script>
+<script src="supabase-config.js?v=1.82.550"></script>
+<script src="accounts.js?v=1.82.550"></script>
+<script src="slots-world.js?v=1.82.550"></script>
+<script src="chart2.js?v=1.82.550"></script>
+<script src="qr.js?v=1.82.550"></script>
+<script src="voice.js?v=1.82.550"></script>
+<script src="instruments.js?v=1.82.550"></script>
+<script src="kart.js?v=1.82.550"></script>
+<script src="explain.js?v=1.82.550"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -2720,7 +2720,7 @@ var GMENU=(function(){var k=null,m=null,open=false;
       if(a==="rew"){page="rew";draw();return;}if(a==="back"){page="";draw();return;}if(a==="prew"){page="prew";draw();return;}
       if(a==="hrew"){toggle(false);if(window.ukHeroRewards)window.ukHeroRewards();return;}
       if(a==="leave"){toggle(false);if(GAME.mode){GAME.stop();if(ROUND.active())ROUND.sitOut();if(window.ukPracticeStop)window.ukPracticeStop();}return;}
-      if(a==="home"){if(confirm("Leave the room and go back to the main menu?"))location.href=location.pathname+(location.search.match(/[?&]ws=[^&]+/)?"?"+location.search.match(/[?&](ws=[^&]+)/)[1]:"");return;}
+      if(a==="home"){if(confirm(document.body.classList.contains("party-host")?"Leave and end your party? (Everyone in room "+(typeof roomCode!=="undefined"?roomCode:"")+" is sent home.)":"Leave the room and go back to the main menu?")){try{PARTYHOST.hostClear();}catch(x){}location.href=location.pathname+(location.search.match(/[?&]ws=[^&]+/)?"?"+location.search.match(/[?&](ws=[^&]+)/)[1]:"");}return;}
       toggle(false);});}
   function draw(){if(!m)return;var gk=gzKey(),z=gk?Math.round(window.ukGZ(gk)*100):100;
     if(page==="rew"){m.innerHTML='<div class="gm-box"><b>REWARDS</b><button data-gm="hrew">&#127942; Hero rewards<span>each hero\'s track: skins, hats, weapons, skills</span></button><button data-gm="prew">&#9876; Beat Battle rewards<span>your main level: stage effects, weapon &amp; skill skins</span></button><button data-gm="back">&#8592; Back</button></div>';return;}
@@ -12918,7 +12918,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.549",SERVER_VERSION="";
+var PAGE_VERSION="1.82.550",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13003,11 +13003,16 @@ var PARTYHOST=(function(){
   var gamePref="",kqMode=false,kqPub=false,pushMode=false,mLen=240000,mMusic=true,game0=null,ksN=3;   /* game0: what START GAME picked (null: the picker shows) */
   function setGame(g){game0=g;pushMode=g==="push";document.body.classList.toggle("push-host",pushMode);if(btn)btn.innerHTML=g==="push"?"&#9876; MATCH":g?"&#127881; HOST":"&#9654; START GAME";
     if(pushMode){var e1=eng();if(e1&&e1.bots().fill<8)e1.bots(8);}lastHtml="";}
-  function start(opt){pushMode=!!(opt&&opt.push);gamePref=(opt&&opt.game)||"";withTv=!(opt&&opt.tv===false);kqMode=!!(opt&&opt.kq);kqPub=!!(opt&&opt.pub);if(kqMode)withTv=false;var nm=$("inName").value.trim();if(!nm){MENU.view("menu");var nI=$("inName");nI.placeholder="Type your name first";try{nI.focus();}catch(e){}return;}
+  /* you're hosting: what's needed to get the room back if this page reloads (an update, the phone dropping the page) */
+  var HKEY="uk_party_host";function hostRec(){try{var v=JSON.parse(localStorage.getItem(HKEY)||"null");return v&&v.room&&v.key&&Date.now()-v.at<10*60000?v:null;}catch(e){return null;}}
+  function hostSave(){if(!on||!fr)return;var e=eng(),c=e&&e.code&&e.code(),k=e&&e.key&&e.key();if(c&&k)try{localStorage.setItem(HKEY,JSON.stringify({room:c,key:k,opt:lastOpt,at:Date.now()}));}catch(x){}}
+  function hostClear(){try{localStorage.removeItem(HKEY);}catch(e){}}
+  var lastOpt={};setInterval(hostSave,4000);
+  function start(opt){lastOpt=Object.assign({},opt||{});delete lastOpt.resume;pushMode=!!(opt&&opt.push);gamePref=(opt&&opt.game)||"";withTv=!(opt&&opt.tv===false);kqMode=!!(opt&&opt.kq);kqPub=!!(opt&&opt.pub);if(kqMode)withTv=false;var nm=$("inName").value.trim();if(!nm){MENU.view("menu");var nI=$("inName");nI.placeholder="Type your name first";try{nI.focus();}catch(e){}return;}
     if(on)return;on=true;
     var q=location.search.match(/[?&]ws=([^&]+)/);fr=document.createElement("iframe");fr.id="partyEngine";fr.setAttribute("allow","autoplay; fullscreen");fr.setAttribute("aria-hidden","true");
-    fr.src="index.html?host&party=1&pn="+encodeURIComponent(nm.slice(0,16))+(withTv?"":"&tv=0")+(opt&&opt.perf===false?"&noperf=1":"")+(opt&&opt.size?"&psize="+opt.size:"")+(kqMode?"&kq=1"+(kqPub?"&pub=1":""):"")+(q?"&ws="+q[1]:"");document.body.appendChild(fr);
-    wait=document.createElement("div");wait.id="partyWait";wait.innerHTML="<b>&#127881; Setting up your party…</b><small>Making your room</small>";document.body.appendChild(wait);
+    fr.src="index.html?host&party=1&pn="+encodeURIComponent(nm.slice(0,16))+(withTv?"":"&tv=0")+(opt&&opt.perf===false?"&noperf=1":"")+(opt&&opt.size?"&psize="+opt.size:"")+(kqMode?"&kq=1"+(kqPub?"&pub=1":""):"")+(opt&&opt.resume?"&resume="+encodeURIComponent(opt.resume.room)+"&rk="+encodeURIComponent(opt.resume.key):"")+(q?"&ws="+q[1]:"");document.body.appendChild(fr);
+    wait=document.createElement("div");wait.id="partyWait";wait.innerHTML=opt&&opt.resume?"<b>&#128225; Getting your room back…</b><small>Room "+esc(opt.resume.room)+"</small>":"<b>&#127881; Setting up your party…</b><small>Making your room</small>";document.body.appendChild(wait);
     var t0=Date.now(),iv=setInterval(function(){var e=eng(),c=e&&e.code&&e.code();
       if(c){clearInterval(iv);join(c);}
       else if(Date.now()-t0>25000){clearInterval(iv);wait.innerHTML="<b>Couldn't reach the server</b><small>Check your connection and try again.</small>";setTimeout(function(){try{wait.remove();fr.remove();}catch(x){}fr=null;on=false;},3500);}},400);}
@@ -13112,7 +13117,13 @@ var PARTYHOST=(function(){
     else h+='<div class="pp-lh">SHOW LENGTH</div><div class="pp-row pp-n">'+[3,5,8,99].map(function(n){return '<button data-a="n" data-i="'+n+'" class="'+(showN===n?'on':'')+'">'+(n===99?'All':n+' songs')+'</button>';}).join("")+'</div>'+
       '<button data-a="start" class="pp-go"'+(s.items.length?'':' disabled')+'>&#9654; START THE SHOW</button><div class="pp-sub">Games are voted by the crowd, with a break between each (everyone can vote to skip it).</div>';
     if(h!==lastHtml){panel.innerHTML=h;lastHtml=h;}}
-  return{start:start,get on(){return on;},get tv(){return tvOn;},tvMode:tvMode,eng:eng,unlock:function(){var e=eng();if(e)e.unlock();},get room(){return typeof roomCode!=="undefined"?roomCode:"";}};
+  /* back from a reload: straight back into hosting if it was a moment ago, or offer it on the main menu */
+  setTimeout(function(){var r=hostRec();if(!r||on||TVSCREEN||HOSTPLAY||/[?&](practice|room|asplayer|couch)/.test(location.search))return;var nI=$("inName");if(nI&&!nI.value.trim()){try{nI.value=localStorage.getItem("uk_name")||"";}catch(e){}}
+    if(Date.now()-r.at<90000&&nI&&nI.value.trim()){start(Object.assign({},r.opt||{},{resume:{room:r.room,key:r.key}}));return;}
+    var b=document.createElement("div");b.id="hostBack";b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 10px);transform:translateX(-50%);z-index:9500;background:#1a1230;border:3px solid #F5C518;box-shadow:inset 0 0 0 2px #000;padding:8px 10px;display:flex;gap:8px;align-items:center;font:700 11px 'Silkscreen',monospace;color:#fff";
+    b.innerHTML='<span>&#128225; You were hosting room '+esc(r.room)+'</span><button style="font:inherit;background:#F5C518;color:#2a1a00;border:2px solid #000;padding:6px 8px;cursor:pointer">BACK TO HOSTING</button><button aria-label="Dismiss" style="font:inherit;background:none;color:#cbbfe8;border:0;cursor:pointer">&#10005;</button>';
+    document.body.appendChild(b);var bs=b.querySelectorAll("button");bs[0].onclick=function(){b.remove();var nI2=$("inName");if(nI2&&!nI2.value.trim()){MENU.view("menu");nI2.placeholder="Type your name first";return;}start(Object.assign({},r.opt||{},{resume:{room:r.room,key:r.key}}));};bs[1].onclick=function(){b.remove();hostClear();};},900);
+  return{start:start,hostClear:hostClear,get on(){return on;},get tv(){return tvOn;},tvMode:tvMode,eng:eng,unlock:function(){var e=eng();if(e)e.unlock();},get room(){return typeof roomCode!=="undefined"?roomCode:"";}};
 })();window.PARTYHOST=PARTYHOST;
 /* PUSH IT match: the score chip (RED 1 – 0 BLUE · game 2) and the cards between games */
 /* ── Team pick: more people in the party than one team holds, so everyone picks RED or BLUE before the game (15 s; the
@@ -14043,6 +14054,8 @@ function fdTurn(wk,isMe,x,y,t){
   else if(t-wk.ft>=100){var sp=Math.hypot(x-wk.fx,y-wk.fy)/(t-wk.ft)*1000/Math.max(1,W);wk.fs=wk.fs*0.5+sp*0.5;wk.fx=x;wk.fy=y;wk.ft=t;}
   return wk.fs>=0.88*TUNE.v("walk.speed")*0.55;
 }
+/* people in the room: as chunky as the room around them (the room's pixels grow with the screen; people stayed at 2 and looked tiny on a big monitor) */
+function roomS(){return Math.max(2,Math.round(Math.max(2,Math.round(Math.min(W/240,H/170)))*0.6));}
 function crowdAge(){return CROWD.kind?performance.now()-CROWD.t0:1e9;}
 function crowdCheck(){var fx=SHOWFX;if(fx&&fx.crowd&&fx.crowdT&&fx.crowdT!==CROWD.lastT){CROWD.lastT=fx.crowdT;CROWD.kind=fx.crowd;CROWD.t0=performance.now();}}
 /* the effects already set off before you arrived don't replay for you */
@@ -14351,7 +14364,7 @@ function renderLoop(){
     var freeMe=ids[i]===myId&&GAME.mode==="free";
     if(!v.look)v.look=lookOf(null,v.color,v.name);
     /* a crowd surprise: float up, or point both hands at the stage and fire lasers, sparkle or burn */
-    var cAge=crowdAge(),ck=cAge<ART.CROWD_MS?CROWD.kind:"",sc2=freeMe?GAME.freeS():(v!==PH&&PIPE.pipeRound()&&(v.dance===4||ids[i]===myId&&PIPE.on)?3:2),dyy=vy+ART.crowdLift(ck,cAge,sc2),cp=freeMe?GAME.pose:vp,cdn=v.dance,cfd=freeMe?GAME.fd:v.fd,hands=null;
+    var cAge=crowdAge(),ck=cAge<ART.CROWD_MS?CROWD.kind:"",sc2=freeMe?GAME.freeS():(v!==PH&&PIPE.pipeRound()&&(v.dance===4||ids[i]===myId&&PIPE.on)?roomS()+1:roomS()),dyy=vy+ART.crowdLift(ck,cAge,sc2),cp=freeMe?GAME.pose:vp,cdn=v.dance,cfd=freeMe?GAME.fd:v.fd,hands=null;
     if(ids[i]===myId)VZ_H=Math.max(40,sc2*31);
     if(ck==="lasers"){
       var JJ=limbJoints(vx,dyy,sc2,0),tg=v._tg={x:W/2+Math.sin(now/650+(v.seed||0))*W*0.32,y:STAGE_TOP*H+12};
@@ -14451,8 +14464,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.549"></script>
-<script src="keyquest.js?v=1.82.549"></script>
+<script src="lab.js?v=1.82.550"></script>
+<script src="keyquest.js?v=1.82.550"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and
