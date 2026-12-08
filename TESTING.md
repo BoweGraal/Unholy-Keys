@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.552
+Practice Beat Battle after a win:
+- [ ] Push the amp all the way (or win any other way before the song ends) → the replay and scoreboard play, then the round ends about 13 s later and you're back in practice (it used to sit there until the song ran out)
+- [ ] Training mode is unchanged (no winner, keeps going)
+
 ## v1.82.551
 Phantom second player from the mouse:
 - [ ] Clicking with a gaming mouse / wireless receiver no longer adds a P2 (devices that only pretend to be controllers are ignored)

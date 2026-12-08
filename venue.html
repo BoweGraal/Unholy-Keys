@@ -85,22 +85,22 @@ body.tv-screen:not(.tv-embed) #couchJoin{display:block}#couchLayer.on~#couchJoin
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.551"></script>
-<script src="tune.js?v=1.82.551"></script>
-<script src="gfx.js?v=1.82.551"></script>
-<script src="chip.js?v=1.82.551"></script>
-<script src="assets.js?v=1.82.551"></script>
-<script src="art.js?v=1.82.551"></script>
-<script src="hero.js?v=1.82.551"></script>
-<script src="supabase-config.js?v=1.82.551"></script>
-<script src="accounts.js?v=1.82.551"></script>
-<script src="slots-world.js?v=1.82.551"></script>
-<script src="chart2.js?v=1.82.551"></script>
-<script src="qr.js?v=1.82.551"></script>
-<script src="voice.js?v=1.82.551"></script>
-<script src="instruments.js?v=1.82.551"></script>
-<script src="kart.js?v=1.82.551"></script>
-<script src="explain.js?v=1.82.551"></script>
+<script src="px8.js?v=1.82.552"></script>
+<script src="tune.js?v=1.82.552"></script>
+<script src="gfx.js?v=1.82.552"></script>
+<script src="chip.js?v=1.82.552"></script>
+<script src="assets.js?v=1.82.552"></script>
+<script src="art.js?v=1.82.552"></script>
+<script src="hero.js?v=1.82.552"></script>
+<script src="supabase-config.js?v=1.82.552"></script>
+<script src="accounts.js?v=1.82.552"></script>
+<script src="slots-world.js?v=1.82.552"></script>
+<script src="chart2.js?v=1.82.552"></script>
+<script src="qr.js?v=1.82.552"></script>
+<script src="voice.js?v=1.82.552"></script>
+<script src="instruments.js?v=1.82.552"></script>
+<script src="kart.js?v=1.82.552"></script>
+<script src="explain.js?v=1.82.552"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -9497,7 +9497,7 @@ var PUSHG=(function(){
     else if(e.k==="spawn"){if(e.id===myId){dead=false;var sp=P.spawnOf(I,st,myId);me.x=sp[0];me.y=sp[1];kb=[0,0];banner("BACK IN!","#4CC38A");}else if(bots[e.id]){var s2=P.spawnOf(I,st,e.id);bots[e.id].x=s2[0];bots[e.id].y=s2[1];}}
     else if(e.k==="half")banner(e.t===team?"IT'S ON THEIR SIDE!":"IT'S ON YOUR SIDE!",P.TEAM[e.t]);
     else if(e.k==="cart"&&e.s==="contest")banner("CONTESTED!","#F5C518");
-    else if(e.k==="win"){won=e.t;if(!spect){lastXp=xpEnd(team===e.t);(lastXp||[]).forEach(function(x){if(x.t1>x.t0)setTimeout(function(){banner("LEVEL "+x.t1+"! "+(x.got[0]?x.got[0].n.toUpperCase():""),"#F5C518");},600);});}if(local()&&team===e.t)GAME.moshPts(500);if(!LAB)setTimeout(function(){var R0=boardRows(),mv=mvpOf(R0,e.t);if(mv)potg(mv.id,function(){board(true);});else board(true);},2200);}}}
+    else if(e.k==="win"){won=e.t;if(!spect){lastXp=xpEnd(team===e.t);(lastXp||[]).forEach(function(x){if(x.t1>x.t0)setTimeout(function(){banner("LEVEL "+x.t1+"! "+(x.got[0]?x.got[0].n.toUpperCase():""),"#F5C518");},600);});}if(local()&&team===e.t)GAME.moshPts(500);if(local()&&!TRAIN&&!LAB&&PRACTICE.on&&PRACTICE.pushDone&&!songOver())PRACTICE.pushDone(13000);if(!LAB)setTimeout(function(){var R0=boardRows(),mv=mvpOf(R0,e.t);if(mv)potg(mv.id,function(){board(true);});else board(true);},2200);}}}
   function onMsg(m){if(!on||!st)return;var ex=st.guard[myId];P.mirror(st,m,Date.now());if(!local()&&st.cls[myId]&&picked!==st.cls[myId]&&Date.now()-pickAt>2500){picked=st.cls[myId];if(pickOpen)openPick();relabel();}   /* the server is the judge of your hero: if a pick never went through, the screen goes back to what you really are (no more acting as one hero while the server has you as another) */if(wallOn&&ex&&!st.guard[myId]&&m.ev&&!m.ev.some(function(e){return e.k==="slam"||e.k==="wall0";}))st.guard[myId]=ex;team=P.teamOf(st,myId);events(m.ev);}
   /* ---- the frame ---- */
   var pickSig="";
@@ -12399,7 +12399,8 @@ var PRACTICE=(function(){
   function train(){$("prMode").value="train";try{var tb=document.querySelector('[data-m="train"]');if(tb)tb.click();}catch(e){}$("prMode").value="train";var tries=0;(function go(){if(!$("prGo").disabled){document.body.classList.remove("pr-open");start();return;}if(++tries<12){setTimeout(go,250);return;}document.body.classList.remove("pr-open");window.__pushTrain=1;window.__testMode="push";window.ukWalkTest(Math.max(4,+$("prBots").value||0));})();}   /* no song ready yet: train without music */   /* waits for the song to load, then starts */
   return{get on(){return on;},enter:enter,train:train,vote:vote,bvote:bvote,moshBonus:moshBonus,
      botScore:function(id,s){bots.forEach(function(b){if(b.id===id)b.score=s;});},
-     walkDone:function(){var my=job;setTimeout(function(){if(my===job)endRound(my);},3500);}};   /* dance walk race: everyone's over the line */
+     walkDone:function(){var my=job;setTimeout(function(){if(my===job)endRound(my);},3500);},
+     pushDone:function(ms){var my=job;setTimeout(function(){if(my===job)endRound(my);},ms||12000);}};   /* Beat Battle won before the song's end: the replay and the scoreboard, then the round ends (it used to wait out the song) */   /* dance walk race: everyone's over the line */
 })();
 
 /* ============================================================
@@ -12923,7 +12924,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.551",SERVER_VERSION="";
+var PAGE_VERSION="1.82.552",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -14469,8 +14470,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.551"></script>
-<script src="keyquest.js?v=1.82.551"></script>
+<script src="lab.js?v=1.82.552"></script>
+<script src="keyquest.js?v=1.82.552"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and
