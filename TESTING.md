@@ -1688,6 +1688,14 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.547
+Couch co-op in hosted rooms (same one-game system as practice):
+- [ ] Host a jam on the PC by the TV, start Beat Battle; press A on a second controller → P2 joins the room on its own connection (the server balances teams)
+- [ ] P2–P4 move, attack, use skills and pick fighters (on the swap pad mid-game); damage counts on the server
+- [ ] Shared / split panes, colour markers and the skill bar work like in practice; chat is hidden while several play
+- [ ] Next game of the match: the extra players are still in and pick again
+- [ ] Leaving the room (main menu) removes the extra players from the room too
+
 ## v1.82.546
 Couch co-op in ONE game (practice Beat Battle, no server needed):
 - [ ] Practice → Team → Beat Battle with a controller as P1 (or keyboard/mouse); press A on another controller → P2 joins on your team (up to P4)
