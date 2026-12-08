@@ -85,22 +85,22 @@ body.tv-screen:not(.tv-embed) #couchJoin{display:block}#couchLayer.on~#couchJoin
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.550"></script>
-<script src="tune.js?v=1.82.550"></script>
-<script src="gfx.js?v=1.82.550"></script>
-<script src="chip.js?v=1.82.550"></script>
-<script src="assets.js?v=1.82.550"></script>
-<script src="art.js?v=1.82.550"></script>
-<script src="hero.js?v=1.82.550"></script>
-<script src="supabase-config.js?v=1.82.550"></script>
-<script src="accounts.js?v=1.82.550"></script>
-<script src="slots-world.js?v=1.82.550"></script>
-<script src="chart2.js?v=1.82.550"></script>
-<script src="qr.js?v=1.82.550"></script>
-<script src="voice.js?v=1.82.550"></script>
-<script src="instruments.js?v=1.82.550"></script>
-<script src="kart.js?v=1.82.550"></script>
-<script src="explain.js?v=1.82.550"></script>
+<script src="px8.js?v=1.82.551"></script>
+<script src="tune.js?v=1.82.551"></script>
+<script src="gfx.js?v=1.82.551"></script>
+<script src="chip.js?v=1.82.551"></script>
+<script src="assets.js?v=1.82.551"></script>
+<script src="art.js?v=1.82.551"></script>
+<script src="hero.js?v=1.82.551"></script>
+<script src="supabase-config.js?v=1.82.551"></script>
+<script src="accounts.js?v=1.82.551"></script>
+<script src="slots-world.js?v=1.82.551"></script>
+<script src="chart2.js?v=1.82.551"></script>
+<script src="qr.js?v=1.82.551"></script>
+<script src="voice.js?v=1.82.551"></script>
+<script src="instruments.js?v=1.82.551"></script>
+<script src="kart.js?v=1.82.551"></script>
+<script src="explain.js?v=1.82.551"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -2537,7 +2537,7 @@ if(TVSCREEN)setTimeout(function(){
 var COUCH=(function(){if(!TVSCREEN||/[?&]embed=1\b/.test(location.search))return null;window.__couchHost=true;
   var COL=["#F5C518","#4CE36B","#FF4FD8","#FFFFFF"],slots=[],layer=null,hud=null,prevB={},backAt={},merged={},lastSig="",HUDH=96;
   function el(t,c){var e=document.createElement(t);if(c)e.className=c;return e;}
-  function pads(){return navigator.getGamepads?navigator.getGamepads():[];}
+  function pads(){var a=navigator.getGamepads?navigator.getGamepads():[];return Array.prototype.map.call(a,function(g0){return g0&&isRealPad(g0)?g0:null;});}
   function pressed(b){return typeof b==="object"?(b.pressed||b.value>0.5):b>0.5;}
   function famOf(id){id=String(id||"").toLowerCase();return /054c|playstation|dualshock|dualsense|ps[345]|^wireless controller/.test(id)?"ps":/057e|nintendo|switch|joy-con|pro controller/.test(id)?"sw":"xbox";}
   function ensure(){if(layer)return;layer=el("div");layer.id="couchLayer";hud=el("div");hud.id="couchHud";layer.appendChild(hud);document.body.appendChild(layer);
@@ -8883,8 +8883,13 @@ var CTFG=(function(){
    ============================================================ */
 function padShown(){return window.UKIN?UKIN.dev==="pad":!!(window.UKPAD&&UKPAD.on);}   /* button hints follow what you're playing with right now */
 /* the controllers this page reads: a couch player reads only its own one (handed in by the TV page); the TV page with couch players reads none itself */
-function gpList(){if(window.__padSrc){var g0=null;try{g0=window.__padSrc();}catch(e){}return g0?[g0]:[];}if(window.__couchHost||COUCHN)return [];var a=navigator.getGamepads?navigator.getGamepads():[],tk=window.__padTaken;if(tk)a=Array.prototype.map.call(a,function(g0){return g0&&tk[g0.index]?null:g0;});return a;}   /* a controller playing as P2-P4 in this game isn't also P1's */
-document.addEventListener("keydown",function(e){if(e.isTrusted)window.__kbmAt=performance.now();},true);document.addEventListener("pointerdown",function(e){if(e.isTrusted&&e.pointerType==="mouse")window.__kbmAt=performance.now();},true);
+/* is this a real game controller? Some mice, keyboards and wireless receivers show up as "gamepads" too: a click on one of
+   those looked like A on a second controller and joined a phantom player */
+function isRealPad(g){if(!g||!g.connected)return false;var id=String(g.id||"");if(/mouse|keyboard|kbd|receiver|unifying|lightspeed|headset|consumer control|system control|touchpad|trackpad|pen\b|stylus|webcam|audio/i.test(id))return false;
+  var nb=(g.buttons||[]).length,na=(g.axes||[]).length;if(g.mapping==="standard")return nb>=10&&na>=2;return nb>=8&&na>=2&&/pad|controller|joystick|xbox|xinput|playstation|dualshock|dualsense|054c|045e|057e|nintendo|joy-con|8bitdo|logitech dual|f310|f710|stadia|luna/i.test(id);}
+window.ukRealPad=isRealPad;
+function gpList(){if(window.__padSrc){var g0=null;try{g0=window.__padSrc();}catch(e){}return g0?[g0]:[];}if(window.__couchHost||COUCHN)return [];var a=navigator.getGamepads?navigator.getGamepads():[],tk=window.__padTaken;a=Array.prototype.map.call(a,function(g0){return g0&&isRealPad(g0)&&!(tk&&tk[g0.index])?g0:null;});return a;}   /* a controller playing as P2-P4 in this game isn't also P1's */
+document.addEventListener("keydown",function(e){if(e.isTrusted)window.__kbmAt=performance.now();},true);document.addEventListener("pointerdown",function(e){if(e.isTrusted&&e.pointerType==="mouse")window.__kbmAt=performance.now();},true);document.addEventListener("mouseup",function(e){if(e.isTrusted)window.__kbmAt=performance.now();},true);
 /* couch co-op: what the TV page needs to know about this player (who, which game, a menu open, the Beat Battle skill bar) */
 window.ukCouchInfo=function(){if(!myId)return null;var p=null;try{p=window.ukCouchPush&&window.ukCouchPush();}catch(e){}var md=typeof GAME!=="undefined"&&GAME.mode||"";
   return{id:myId,p:p,mode:md,menu:GMENU.isOpen()||(typeof PAD!=="undefined"&&PAD.on&&!PAD.playing()&&!p)};};
@@ -9648,7 +9653,7 @@ var PUSHG=(function(){
   function couchTag(g,br,V,cp){var hw=Math.round(V.s*1.1),hh=Math.max(4,Math.round(V.s/7)),hy=br.ht!=null?Math.round(br.Y+(br.ht-11-3)*Math.max(1,Math.round(V.s/16))-hh):Math.round(br.Y-V.s*2.05),fz=Math.max(8,Math.round(V.s*0.3)),tx="P"+cp.n;
     g.save();g.font="bold "+fz+"px 'Press Start 2P',monospace";var tw=Math.ceil(g.measureText(tx).width)+6,bx=Math.round(br.X-hw/2)-tw-3,by=Math.round(hy+hh/2-fz/2-3);g.fillStyle="#000";g.fillRect(bx-1,by-1,tw+2,fz+8);g.fillStyle=cp.col;g.fillRect(bx,by,tw,fz+6);g.fillStyle="#111";g.textAlign="left";g.textBaseline="top";g.fillText(tx,bx+3,by+3);g.restore();}
   /* ---- local players: controllers joining, their buttons, the panes, the picker in a pane, the skill bar ---- */
-  function gpads(){return navigator.getGamepads?navigator.getGamepads():[];}
+  function gpads(){var a=navigator.getGamepads?navigator.getGamepads():[];return Array.prototype.map.call(a,function(g0){return g0&&isRealPad(g0)?g0:null;});}
   function heroList(){return Object.keys(P.CLASSES).filter(function(c){return TRAIN||PLEVEL.unlocked(c);});}
   var padLast={},padPrev={};
   function p1Pad(){var gs=gpads(),tk=window.__padTaken||{};for(var i=0;i<gs.length;i++){var g0=gs[i];if(g0&&g0.connected&&!tk[i]){var kbm=window.__kbmAt||0;return kbm&&kbm>(padLast[i]||0)&&performance.now()-kbm<20000?-1:i;}}return -1;}   /* P1's controller: the first one, unless P1 is on the keyboard / mouse right now */
@@ -9681,7 +9686,7 @@ var PUSHG=(function(){
   /* controllers: one not playing yet joins with A or Start (while you're in practice Beat Battle) */
   function padsJoin(now){var gs=gpads(),p1=p1Pad();for(var i=0;i<gs.length;i++){var g0=gs[i];if(!g0||!g0.connected)continue;var B=padBtns(g0),pb=padPrev[i]||[];padPrev[i]=B;
       var any=B.some(function(x){return x;});if(i===p1||LP.some(function(l){return l.pi===i;})){if(any)padLast[i]=now;continue;}
-      if((B[0]&&!pb[0])||(B[9]&&!pb[9])){lpAdd(i);var nl=LP.find(function(l){return l.pi===i;});if(nl)nl.fam=famOf2(g0.id);}if(any)padLast[i]=now;}}
+      if(((B[0]&&!pb[0])||(B[9]&&!pb[9]))&&!(window.__kbmAt&&now-window.__kbmAt<400)){lpAdd(i);var nl=LP.find(function(l){return l.pi===i;});if(nl)nl.fam=famOf2(g0.id);}if(any)padLast[i]=now;}}
   function lpChoose(nc){if(!P.CLASSES[nc]||!st)return;var was=st.cls[myId];if(going()&&!gated()&&!P.canSwap(I,st,myId,Date.now())){banner("GO TO YOUR SWAP PAD","#F5C518");return;}
     picked=nc;if(was!==nc){armed=null;armA=null;beamOn=false;wallOn=wantWall=false;keyCh=0;healMode=false;atkHeld=false;if(going())banner("NOW: "+P.CLASSES[nc].name.toUpperCase(),"#4CC38A");}
     if(!local()){pickAt=Date.now();wsSend({type:"push-pick",c:nc,load:NPRIM?{}:myLoad(nc)});if(!NPRIM)try{localStorage.setItem("uk_push_cls",nc);}catch(e){}return;}   /* hosted: the server decides (each extra player on their own connection) */
@@ -12918,7 +12923,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.550",SERVER_VERSION="";
+var PAGE_VERSION="1.82.551",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -14464,8 +14469,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.550"></script>
-<script src="keyquest.js?v=1.82.550"></script>
+<script src="lab.js?v=1.82.551"></script>
+<script src="keyquest.js?v=1.82.551"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and
