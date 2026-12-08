@@ -1688,6 +1688,16 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.545
+Couch co-op on the TV (open the room's TV link on the computer plugged into the TV, controllers plugged into it):
+- [ ] Press A (or Start) on a controller → it joins as P1 (yellow), then P2 (green), P3 (pink), P4 (white)
+- [ ] Each player gets their own pane in the room and any game; menus and the fighter picker work with that controller only
+- [ ] Beat Battle: players close together share ONE full screen framed on all of them; walk apart → it splits (2 = side by side, 3-4 = 2×2)
+- [ ] Coloured ring at each couch player's feet and a P1/P2 tag by their health bar, on every pane
+- [ ] Bottom bar: each player's colour, hero, health, and the four moves (RB / LB / LT / Y) with cooldowns and ultimate charge
+- [ ] Knocked out shows "back in Ns"; picking shows "Picking a fighter…"
+- [ ] Hold View/Share for 2 s → that player leaves; unplugging for 8 s leaves too
+
 ## v1.82.544
 Soccer Kart — real 3D flips (needs a Render redeploy for other players' sides):
 - [ ] Barrel rolls turn the kart over sideways in 3D (no flat squash)
