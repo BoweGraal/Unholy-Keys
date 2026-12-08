@@ -1688,6 +1688,16 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.548
+World mockup (town.html, also linked from the Art slots page):
+- [ ] Lake cabin: the storm-wrecked cabin, broken dock out to the little motor boat (gaps and one missing plank you can't walk on), wrecked shed, debris, fallen pine, reeds and lily pads
+- [ ] Your own character (your saved look) walks with WASD / arrows / stick / touch; your partner follows a few steps behind
+- [ ] The trail sign or the west path goes to Game Central; the avenue's west end goes back to the lake
+- [ ] Game Central: GAME CENTRAL neon arch, plaza and fountain, the arcade, the race zone (track, curbs, start gantry, karts, grandstand), the event center; evening light with glowing signs and lamps
+- [ ] The arcade: a cabinet for all 26 games (names over the one you're next to, N / Y shows all), 4 Beat Battle VR pods, the Key Quest table, the prize counter, the exit
+- [ ] E / Space / A looks at things and goes through doors
+- [ ] Drop PNGs named like a slot (e.g. tile_grass.png) → they show in the world at once; Art slots button lists every slot in the scene with its size and status
+
 ## v1.82.547
 Couch co-op in hosted rooms (same one-game system as practice):
 - [ ] Host a jam on the PC by the TV, start Beat Battle; press A on a second controller → P2 joins the room on its own connection (the server balances teams)
