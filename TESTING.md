@@ -1688,6 +1688,59 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.549
+World mockup tools (town.html):
+- [ ] Edit (top bar): 1 Ground paints tiles (drag; right click = grass), 2 Dock / overlay, 3 Can't walk (red; right click opens), 4 Props & buildings (click to place, click + drag to move, right click / Delete removes)
+- [ ] Selected prop: name, what it says when you look at it, colour (for colour slots), solid on/off
+- [ ] WASD pans, + / − zoom, Ctrl+Z undo; edits are still there after a reload; Export / Import JSON; Reset scene
+- [ ] Cut tiles: open a tileset sheet, set tile size / offset / gap, drag over tiles, pick a slot (same-size slots listed first), Use → it's in the world at once
+- [ ] A multi-tile selection works for buildings and animation frames side by side
+- [ ] Tried art (cut or dropped PNGs) is kept after a reload; ⬇ downloads the slot PNG, ✕ goes back to the placeholder
+
+## v1.82.548
+World mockup (town.html, also linked from the Art slots page):
+- [ ] Lake cabin: the storm-wrecked cabin, broken dock out to the little motor boat (gaps and one missing plank you can't walk on), wrecked shed, debris, fallen pine, reeds and lily pads
+- [ ] Your own character (your saved look) walks with WASD / arrows / stick / touch; your partner follows a few steps behind
+- [ ] The trail sign or the west path goes to Game Central; the avenue's west end goes back to the lake
+- [ ] Game Central: GAME CENTRAL neon arch, plaza and fountain, the arcade, the race zone (track, curbs, start gantry, karts, grandstand), the event center; evening light with glowing signs and lamps
+- [ ] The arcade: a cabinet for all 26 games (names over the one you're next to, N / Y shows all), 4 Beat Battle VR pods, the Key Quest table, the prize counter, the exit
+- [ ] E / Space / A looks at things and goes through doors
+- [ ] Drop PNGs named like a slot (e.g. tile_grass.png) → they show in the world at once; Art slots button lists every slot in the scene with its size and status
+
+## v1.82.547
+Couch co-op in hosted rooms (same one-game system as practice):
+- [ ] Host a jam on the PC by the TV, start Beat Battle; press A on a second controller → P2 joins the room on its own connection (the server balances teams)
+- [ ] P2–P4 move, attack, use skills and pick fighters (on the swap pad mid-game); damage counts on the server
+- [ ] Shared / split panes, colour markers and the skill bar work like in practice; chat is hidden while several play
+- [ ] Next game of the match: the extra players are still in and pick again
+- [ ] Leaving the room (main menu) removes the extra players from the room too
+
+## v1.82.546
+Couch co-op in ONE game (practice Beat Battle, no server needed):
+- [ ] Practice → Team → Beat Battle with a controller as P1 (or keyboard/mouse); press A on another controller → P2 joins on your team (up to P4)
+- [ ] Each player picks their fighter in their own pane (◀ ▶ / LB RB change, A pick; P1 on keyboard: ← → and Enter)
+- [ ] Together on one team and close: one shared screen framing everyone; walk apart: it splits (2 side by side, 3–4 in a 2×2)
+- [ ] Every hero's full moveset works for P2–P4 (attacks, both spells, aimed skills on the right stick, ultimate, jump)
+- [ ] Knockback, dashes and banners hit the right player; each pane shows its own players' banners
+- [ ] Bottom bar: colour, hero, health, the four moves with cooldowns; knocked out / picking messages
+- [ ] Hold View/Share 2 s: that player leaves; next practice round: everyone's still in and picks again
+
+## v1.82.545
+Couch co-op on the TV (open the room's TV link on the computer plugged into the TV, controllers plugged into it):
+- [ ] Press A (or Start) on a controller → it joins as P1 (yellow), then P2 (green), P3 (pink), P4 (white)
+- [ ] Each player gets their own pane in the room and any game; menus and the fighter picker work with that controller only
+- [ ] Beat Battle: players close together share ONE full screen framed on all of them; walk apart → it splits (2 = side by side, 3-4 = 2×2)
+- [ ] Coloured ring at each couch player's feet and a P1/P2 tag by their health bar, on every pane
+- [ ] Bottom bar: each player's colour, hero, health, and the four moves (RB / LB / LT / Y) with cooldowns and ultimate charge
+- [ ] Knocked out shows "back in Ns"; picking shows "Picking a fighter…"
+- [ ] Hold View/Share for 2 s → that player leaves; unplugging for 8 s leaves too
+
+## v1.82.544
+Soccer Kart — real 3D flips (needs a Render redeploy for other players' sides):
+- [ ] Barrel rolls turn the kart over sideways in 3D (no flat squash)
+- [ ] Diagonal and back-diagonal flips tumble at the angle, back flip tumbles backward
+- [ ] Other players' flips animate the whole way (were a frozen frame) and roll to the right side
+
 ## v1.82.543
 Beat Battle bots — getting stuck on walls (needs a Render redeploy):
 - [ ] Bots (healers following teammates especially) don't stay snagged on wall corners: after ~1 s they step around and re-path
