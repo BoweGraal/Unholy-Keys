@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.556
+- Supabase is switched on (supabase-config.js has the project URL and publishable key). Accounts and cloud saves are now live for everyone.
+- Main menu: play as normal. In Supabase > Authentication > Users, an anonymous user appears for you (the silent guest account).
+- Art studio (https://bowegraal.github.io/Unholy-Keys/art-studio.html): Sign in with bribowe@gmail.com, open the emailed link, and the top right shows "You're the reviewer (Brian)". Team: add Ygor.
+
 ## v1.82.555
 - New page: art-studio.html, the art studio in the repo (it replaces the Claude artifact). It needs the one-time Supabase setup, then supabase/studio.sql run once with your email in the last line.
 - Not set up yet: the page opens in preview. All 251 assets show with live references and templates, but there's no signing in.
