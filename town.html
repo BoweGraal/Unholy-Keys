@@ -46,12 +46,12 @@
 <div id="cut"><div class="bar"><b style="font:12px Silkscreen,monospace;color:#FFE83D">CUT TILES FROM A SHEET</b><label><input type="file" id="cutFile" accept="image/png,image/*"> </label>
   Tile <input type="number" id="cW" value="16" min="1"> × <input type="number" id="cH" value="16" min="1"> · offset <input type="number" id="cOX" value="0" min="0"> <input type="number" id="cOY" value="0" min="0"> · gap <input type="number" id="cG" value="0" min="0"> · zoom <input type="number" id="cZ" value="3" min="1" max="8"><span style="flex:1"></span><button id="cutClose">Done</button></div>
   <div class="main"><div class="sheet" id="cutSheet"><canvas id="cutCv"></canvas></div><div class="side" id="cutSide"></div></div></div>
-<script src="px8.js?v=1.82.550"></script>
-<script src="assets.js?v=1.82.550"></script>
-<script src="art.js?v=1.82.550"></script>
-<script src="hero.js?v=1.82.550"></script>
-<script src="slots-world.js?v=1.82.550"></script>
-<script src="slots-town.js?v=1.82.550"></script>
+<script src="px8.js?v=1.82.554"></script>
+<script src="assets.js?v=1.82.554"></script>
+<script src="art.js?v=1.82.554"></script>
+<script src="hero.js?v=1.82.554"></script>
+<script src="slots-world.js?v=1.82.554"></script>
+<script src="slots-town.js?v=1.82.554"></script>
 <script>
 /* ==== WORLD MOCKUP ====
    A walkable look at the story world: grandpa's storm-wrecked cabin on the lake, Game Central (the city: the arcade, the race
@@ -141,7 +141,7 @@ cv.addEventListener("pointermove",function(e){if(ED.on){edMove(e);return;}if(sti
 cv.addEventListener("pointerup",function(e){if(ED.on){edUp(e);return;}if(stick&&stick.id===e.pointerId){if(performance.now()-stick.t<250&&Math.hypot(stick.x-stick.x0,stick.y-stick.y0)<12)act();stick=null;}});
 var padPrev=[];
 function inputVec(){var x=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0),y=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0);
-  var gs=navigator.getGamepads?navigator.getGamepads():[];for(var i=0;i<gs.length;i++){var p=gs[i];if(!p||!p.connected)continue;var ax=p.axes[0]||0,ay=p.axes[1]||0;if(Math.hypot(ax,ay)>0.2){x=ax;y=ay;}var B=p.buttons.map(function(b){return b.pressed;});
+  var gs=navigator.getGamepads?navigator.getGamepads():[];for(var i=0;i<gs.length;i++){var p=gs[i];if(!p||!p.connected||(window.ukRealPad&&!window.ukRealPad(p))||(p.buttons||[]).length<8)continue;var ax=p.axes[0]||0,ay=p.axes[1]||0;if(Math.hypot(ax,ay)>0.2){x=ax;y=ay;}var B=p.buttons.map(function(b){return b.pressed;});
     if(B[12])y=-1;if(B[13])y=1;if(B[14])x=-1;if(B[15])x=1;if(B[0]&&!padPrev[0])act();if(B[1]&&!padPrev[1])closeSay();if(B[3]&&!padPrev[3])toggleNames();padPrev=B;break;}
   if(stick){var dx=stick.x-stick.x0,dy=stick.y-stick.y0,m=Math.hypot(dx,dy);if(m>10){x=dx/Math.max(m,40);y=dy/Math.max(m,40);}}var mm=Math.hypot(x,y);if(mm>1){x/=mm;y/=mm;}return[x,y];}
 /* looking at things: the nearest thing with something to say in front of you */

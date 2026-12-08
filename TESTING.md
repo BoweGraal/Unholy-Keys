@@ -1688,6 +1688,29 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.554
+- Hero picker is full screen, both in a Beat Battle game (PICK YOUR FIGHTER / SWITCH FIGHTER) and on the HEROES screen. Heroes are on the left, grouped Tank / Healers / Utility / DPS. The hero you're on is on the right, with its kit, rewards track and loadout.
+- Controller: the D-pad moves over the heroes, and the right side shows each hero as you land on it. A picks. In the game, A plays that hero. On HEROES, A makes them your next game's hero.
+- Controller: D-pad right goes into the loadout (hat, skin, weapon, skill 2, kit, trail). It only stops on things you've unlocked, and A equips them. The highlight stays where it was after each pick.
+- Controller: B closes the picker. Start no longer opens the game menu on top of it.
+- Phone: the details show under the list, and tapping a hero on HEROES scrolls down to them.
+
+## v1.82.553
+- Controller: press Start in a game, and the game menu opens with Resume picked. The D-pad moves, A picks, B closes it.
+- Controller on the practice floor: the D-pad's yellow box now shows on the bottom-right buttons (Free dance, Heroes, Start game, Leave practice). Up and down move between them, and A presses.
+- Free dance with a controller: the sub-move buttons now show above the button strip at the bottom. B steps through them.
+
+## v1.82.552
+Practice Beat Battle after a win:
+- [ ] Push the amp all the way (or win any other way before the song ends) → the replay and scoreboard play, then the round ends about 13 s later and you're back in practice (it used to sit there until the song ran out)
+- [ ] Training mode is unchanged (no winner, keeps going)
+
+## v1.82.551
+Phantom second player from the mouse:
+- [ ] Clicking with a gaming mouse / wireless receiver no longer adds a P2 (devices that only pretend to be controllers are ignored)
+- [ ] A real second controller still joins with A / Start
+- [ ] Button hints don't flip to controller names when you click the mouse
+
 ## v1.82.550
 Jam host keeps the controls; room players sized for big screens:
 - [ ] Host a jam on PC, reload the page (or an update lands) → within ~90 s it goes straight back into hosting the SAME room, START GAME back, no duplicate "you" in the party list
