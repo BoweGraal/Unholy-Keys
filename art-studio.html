@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unholy Keys Art Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a game studio's art board, busy but tidy; the artist's checklist and the producer's review desk in one.
+   IDEA: the arcade's prize wall: every asset a little framed tile, lit when it's done.
+   PICTURE: the live sprites themselves, drawn by the game's own code, in every card.
+   COLOUR and TYPE: the game's night purple, neon pink / cyan / lime / yellow for status; Silkscreen headings, Tiny5 body.
+   LAYOUT: progress band, priority tabs, filter row, a dense grid of cards; a side drawer for one asset. */
+:root{color-scheme:dark;--bg:#0d0918;--panel:#17112a;--line:#2c2248;--ink:#ece8ff;--dim:#9d93c4;--pink:#FF3DA8;--cyan:#3DF2FF;--lime:#B6FF3D;--yel:#FFE83D;--red:#ff5d6c;--ok:#4CE36B}
+:root[data-theme=light]{--bg:#f2eefb;--panel:#ffffff;--line:#d8d0ee;--ink:#1a1230;--dim:#5e5584}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Tiny5,ui-monospace,monospace;overflow-x:clip}
+h1,h2,h3,.sk{font-family:Silkscreen,monospace;font-weight:700;margin:0}
+button{font:12px Silkscreen,monospace;background:var(--panel);color:var(--ink);border:2px solid var(--line);padding:9px 12px;cursor:pointer;min-height:40px}
+button:hover{border-color:var(--cyan)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--yel);outline-offset:1px}
+button.on{border-color:var(--yel);color:var(--yel)}button.go{background:var(--pink);border-color:var(--pink);color:#160818}button.ok{background:var(--ok);border-color:var(--ok);color:#06210d}button.bad{border-color:var(--red);color:var(--red)}
+canvas{image-rendering:pixelated}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="supabase-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+</head>
+<body>
+<style>
+.top{padding:22px max(4vw,14px) 14px;background:linear-gradient(180deg,#1d1238,var(--bg));border-bottom:3px solid #000}
+.top .row{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap}
+.top h1{font-size:clamp(26px,4vw,40px);line-height:1.05;color:var(--yel);text-shadow:3px 3px 0 #4a1a3a}
+.top .sub{color:var(--dim);max-width:70ch;margin-top:6px}
+.who{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{font:11px Silkscreen,monospace;padding:6px 9px;border:2px solid var(--line);background:var(--panel)}
+.big{display:flex;gap:18px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.meter{flex:1 1 320px;height:18px;background:#000;border:2px solid #000;display:flex}.meter i{display:block;height:100%}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--dim)}.legend b{display:inline-block;width:12px;height:12px;margin-right:5px;vertical-align:-1px;border:1px solid #000}
+</style>
+<header class="top">
+  <div class="row"><div><h1>Unholy Keys art studio</h1><div class="sub" id="sub">Every sprite, tile and character part the game needs, in the order to draw them. Open one for its reference, template and size; submit the PNG right here.</div></div>
+  <div class="who"><span class="chip" id="role">Loading…</span><button id="queueBtn" hidden>Review queue</button><button id="zipBtn" hidden>Download approved (ZIP)</button><button id="teamBtn" hidden>Team</button><button id="authBtn" hidden>Sign in</button></div></div>
+  <div class="big"><span class="sk" id="pct" style="font-size:22px">0%</span><div class="meter" id="meter"></div><div class="legend"><span><b style="background:#3a3058"></b>Needed</span><span><b style="background:var(--cyan)"></b>In progress</span><span><b style="background:var(--yel)"></b>Submitted</span><span><b style="background:var(--red)"></b>Changes asked</span><span><b style="background:var(--ok)"></b>Approved</span></div></div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line);padding:10px max(4vw,14px);display:flex;flex-direction:column;gap:8px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}.tabs button{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left}
+.tabs .tm{width:120px;height:5px;background:#000;display:flex}.tabs .tm i{height:100%}
+.filters{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.filters input{flex:1 1 200px;font:16px Tiny5,monospace;background:var(--panel);color:var(--ink);border:2px solid var(--line);padding:8px 10px;min-height:40px}
+</style>
+<nav class="bar"><div class="tabs" id="tabs"></div><div class="filters" id="filters"></div></nav>
+
+<style>
+main{padding:16px max(4vw,14px) 60px}
+.grp{margin:18px 0 8px;display:flex;align-items:baseline;gap:10px}.grp h2{font-size:15px;color:var(--cyan)}.grp span{color:var(--dim);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.card{background:var(--panel);border:2px solid var(--line);cursor:pointer;display:flex;flex-direction:column;text-align:left;padding:0;min-height:0;font:inherit;color:inherit}
+.card:hover{border-color:var(--cyan)}.card .pic{height:112px;display:flex;align-items:center;justify-content:center;background:repeating-conic-gradient(#1b1430 0 25%,#140f24 0 50%) 0 0/12px 12px;border-bottom:2px solid #000;position:relative}
+.card .pic canvas,.card .pic img{max-width:92%;max-height:96px;image-rendering:pixelated}.card .meta{padding:7px 8px 8px}.card .nm{font-size:15px;line-height:1.15}.card .sz{color:var(--dim);font-size:12px}
+.pill{position:absolute;left:6px;top:6px;font:9px Silkscreen,monospace;padding:3px 5px;color:#111;border:1px solid #000}
+.st-todo{background:#3a3058;color:#cbbfe8}.st-wip{background:var(--cyan)}.st-sub{background:var(--yel)}.st-chg{background:var(--red)}.st-ok{background:var(--ok)}
+.empty{color:var(--dim);padding:30px 0}
+</style>
+<main id="main"><p class="empty">Drawing every asset…</p></main>
+
+<style>
+.dr{position:fixed;inset:0 0 0 auto;width:min(620px,100vw);background:var(--bg);border-left:3px solid var(--pink);z-index:20;overflow:auto;transform:translateX(105%);transition:transform .2s;padding:18px 18px 40px}
+.dr.on{transform:none}.shade{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:19;display:none}.shade.on{display:block}
+.dr h2{font-size:20px;line-height:1.1;color:var(--yel);margin-right:50px}.dr .x{position:absolute;right:14px;top:14px}
+.dr .spec{color:var(--dim);margin:6px 0 12px}.dr h3{font-size:12px;color:var(--cyan);margin:16px 0 6px}
+.refbox{background:repeating-conic-gradient(#1b1430 0 25%,#140f24 0 50%) 0 0/16px 16px;border:2px solid #000;padding:10px;display:flex;justify-content:center;overflow:auto}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.drop{display:block;cursor:pointer;border:3px dashed var(--line);padding:16px;text-align:center;color:var(--dim)}.drop.hot{border-color:var(--cyan);color:var(--cyan)}
+.dr textarea{width:100%;font:16px Tiny5,monospace;background:var(--panel);color:var(--ink);border:2px solid var(--line);padding:8px;margin:6px 0}
+.sub1{border:2px solid var(--line);background:var(--panel);padding:8px;margin:8px 0;display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start}
+.sub1 .im{background:repeating-conic-gradient(#1b1430 0 25%,#140f24 0 50%) 0 0/10px 10px;border:1px solid #000;padding:4px;line-height:0}.sub1 img{image-rendering:pixelated;max-width:180px;max-height:160px}
+.log{font-size:13px;color:var(--dim);border-left:3px solid var(--line);padding-left:10px}.log div{margin:4px 0}.log b{color:var(--ink);font-weight:400}
+.note{background:#241a3a;border-left:4px solid var(--yel);padding:8px 10px;margin:8px 0;font-size:14px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#000;border:2px solid var(--ok);padding:9px 14px;z-index:30;display:none;font-size:14px;max-width:92vw}
+details.help{margin:18px 0 0;background:var(--panel);border:2px solid var(--line);padding:10px 14px}details.help summary{cursor:pointer;font:12px Silkscreen,monospace;color:var(--yel)}details.help li{margin:4px 0}
+</style>
+<div class="shade" id="shade"></div>
+<aside class="dr" id="dr" aria-label="Asset"></aside>
+<div class="toast" id="toast"></div>
+<style>
+.modal{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:16px}.modal.on{display:flex}
+.modal .box{background:var(--bg);border:3px solid var(--pink);padding:20px;width:min(460px,100%);max-height:92vh;overflow:auto}
+.modal h2{font-size:18px;color:var(--yel);margin-bottom:8px}.modal p{color:var(--dim);margin:6px 0 12px}
+.modal input,.modal select{width:100%;font:16px Tiny5,monospace;background:var(--panel);color:var(--ink);border:2px solid var(--line);padding:9px 10px;margin:4px 0 8px;min-height:42px}
+.mem{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}.mem span{flex:1;overflow:hidden;text-overflow:ellipsis}
+</style>
+<div class="modal" id="signIn"><div class="box"><h2>Sign in to the art studio</h2><p>Use the email Brian added to the team. We'll email you a sign-in link.</p>
+<input id="em" type="email" placeholder="you@example.com" autocomplete="email"><div class="btns"><button class="go" id="emBtn">Email me a link</button><button id="gBtn">Sign in with Google</button><button id="siX">Not now</button></div><p id="siMsg"></p></div></div>
+<div class="modal" id="team"><div class="box"><h2>The art team</h2><p>People here can sign in and submit art. Only the owner approves.</p><div id="mems"></div>
+<h3 style="font-size:12px;color:var(--cyan);margin:14px 0 4px">ADD SOMEONE</h3><input id="tmName" placeholder="Name (shown on their submissions)"><input id="tmEmail" type="email" placeholder="Their email"><select id="tmRole"><option value="artist">Artist: submits art</option><option value="owner">Owner: also approves</option></select>
+<div class="btns"><button class="go" id="tmAdd">Add to the team</button><button id="tmX">Done</button></div></div></div>
+
+<script src="assets.js"></script>
+<script src="art.js"></script>
+<script src="hero.js"></script>
+<script src="slots-world.js"></script>
+<script src="slots-town.js"></script>
+<script src="kart.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),esc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TEAM="#E8505B",ST={todo:"Needed",wip:"In progress",sub:"Submitted",chg:"Changes asked",ok:"Approved"},STC={todo:"#3a3058",wip:"#3DF2FF",sub:"#FFE83D",chg:"#ff5d6c",ok:"#4CE36B"};
+function cvs(w,h){const c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d");g.imageSmoothingEnabled=false;return [c,g];}
+
+/* ===== the catalogue: every asset, in the order to draw them ===== */
+const SECS=[["char","1 · Character creator"],["push","2 · Beat Battle heroes"],["kart","3 · Soccer Kart"],["world","4 · City & town levels"],["items","5 · Tools & items"],["story","6 · Story extras"]];
+const ITEMS=[];function add(o){ITEMS.push(o);}
+/* character creator: one entry per option, drawn on a plain base in four views */
+const BASE={skin:1,hair:1,hairCol:1,top:0,topCol:9,bottom:0,botCol:6,extra:0,shoes:0,hat:0,face:0,held:0};
+const CW=32,CH=48,VIEWS=[0,4,1,2];   /* front, three-quarter, side, back */
+function charStrip(look,q,ghost){const [c,g]=cvs(CW*VIEWS.length*q,CH*q);VIEWS.forEach((d,i)=>{g.save();if(ghost)g.globalAlpha=0.28;try{ART.drawChar(g,(i*CW+16)*q,30*q,q,look,{dir:d});}catch(e){}g.restore();});return c;}
+const OPT=ART.looks.OPTS,PARTS=[["hair","Hair",{hat:0}],["hat","Hats",{}],["face","Faces",{}],["extra","Extras",{}],["top","Tops",{}],["bottom","Bottoms",{}],["shoes","Shoes",{}],["held","Held",{}]];
+add({k:"char-body",sec:"char",grp:"Base body",name:"Base body (all skin tones)",w:CW*4,h:CH,frames:4,note:"The bare character every part sits on: front, three-quarter, side, back, left to right. Skin in shades of one colour so each tone can be swapped in.",ref:q=>charStrip(Object.assign({},BASE,{hair:0,top:0}),q),tpl:()=>charStrip(Object.assign({},BASE,{hair:0}),1,true)});
+PARTS.forEach(([key,label,fix])=>{(OPT[key].names||[]).forEach((nm,i)=>{if(i===0&&/^(No|Nothing|Plain|Bald)/.test(nm))return;const L=Object.assign({},BASE,fix,{[key]:i});
+  add({k:"char-"+key+"-"+i,sec:"char",grp:label,name:nm,w:CW*4,h:CH,frames:4,note:"Draw the "+label.toLowerCase().replace(/s$/,"")+" only, over the faded body in the template: front, three-quarter, side, back. Clothes in shades of pure magenta #ff00ff so the colour picker can recolour them.",ref:q=>charStrip(L,q),tpl:()=>{const [c,g]=cvs(CW*4,CH);g.drawImage(charStrip(BASE,1,true),0,0);return c;}});});});
+/* Beat Battle: the sixteen heroes in eight facings, then their held gear */
+const HW=40,HH=52,H8=[0,4,1,5,2,6,3,7];
+function heroStrip(k,q,ghost){const [c,g]=cvs(HW*8*q,HH*q);H8.forEach((d,i)=>{g.save();if(ghost)g.globalAlpha=0.3;try{ART.drawChar(g,(i*HW+20)*q,34*q,q,{hero:k,team:TEAM},{dir:d});}catch(e){}g.restore();});return c;}
+Object.keys(ART.PUSH.CLASSES).forEach(k=>{const C=ART.PUSH.CLASSES[k],role=(ART.PUSH.ROLE&&ART.PUSH.ROLE[k])||"";
+  add({k:"hero-"+k,sec:"push",grp:"Heroes",name:C.name,w:HW*8,h:HH,frames:8,note:"Eight facings, left to right: front, front-right, right, back-right, back, back-left, left, front-left (the lefts can be the rights flipped). Team colour in shades of pure magenta. "+(role?"Role: "+role+". ":"")+C.hp+" HP.",ref:q=>heroStrip(k,q),tpl:()=>heroStrip(k,1,true)});});
+/* every art slot, sorted into its section */
+const SLOTSEC=g=>/held gear/.test(g)?"push":/^World|ground tiles|Story: props|Story: buildings/.test(g)?"world":/items/.test(g)?"items":"story";
+UKA.slots().forEach(m=>{add({k:m.id,slot:1,sec:SLOTSEC(m.group||""),grp:(m.group||"Other").replace(/^(Story|World|Beat Battle): /,""),name:m.id.replace(/^(tile|prop|bld|item|gear|bg|portrait)_/,"").replace(/_/g," "),w:m.w*m.frames,h:m.h,frames:m.frames,tint:m.tint,
+  note:(m.note||"")+(m.tint?" Parts that take the player's colour: shades of pure magenta #ff00ff.":"")+(m.frames>1?" "+m.frames+" frames side by side.":""),ref:q=>{const [c,g]=cvs(m.w*m.frames*q,m.h*q);for(let f=0;f<m.frames;f++)UKA.draw(g,m.id,f*m.w*q,0,q,{frame:f,col:TEAM});return c;},tpl:()=>UKA.fallback(m.id)});});
+/* Soccer Kart: the kart (16 headings), then the pieces the game still draws by hand */
+add({k:"kart-body",sec:"kart",grp:"Kart",name:"Kart (16 headings)",w:24*16,h:24,frames:16,note:"Top-down kart, 16 headings going round clockwise from facing right. Body in shades of magenta (team colour). The flips reuse it, so keep the shape simple.",ref:q=>{const [c,g]=cvs(24*8*q,24*q);for(let i=0;i<8;i++){try{KART.roll(g,(i*24+12)*q,15*q,i*Math.PI/4,{color:TEAM},q*0.55,0);}catch(e){}}return c;},tpl:null});
+[["kart-ball","Ball","Soccer ball seen from above, 4 spin frames.",16*4,16],["kart-goal","Goal","Goal mouth and net seen from the front, team colour in magenta.",64,40],["kart-boost","Boost pad","Floor pad that fills the boost meter; 3 glow frames.",16*3,16],["kart-pitch","Pitch tiles","Grass stripes, white lines, centre circle quarter, corner arc: 16×16 tiles.",16*4,16],["kart-flip","Flip trail","Swoosh effect behind a flipping kart, 4 frames.",24*4,24],["kart-score","Scoreboard","Score panel over the pitch: two team digits and the clock.",96,24]].forEach(([k,nm,nt,w,h])=>add({k:k,sec:"kart",grp:"Pitch & effects",name:nm,w:w,h:h,note:nt+" (Drawn in code in the game right now; no picture to copy here.)",ref:null,tpl:null}));
+/* tools and items the story needs that don't have a slot yet */
+["Axe","Pickaxe","Hammer","Saw","Shovel","Hoe","Watering can","Fishing rod","Bait","Lantern","Lantern oil","Lighter","Hook shot","Lumber","Nails","Rope","Copper ore","Iron ore","Copper ingot","Iron ingot","Gem","Keys (the Unholy Keys)","Wrench","Bucket"].forEach(nm=>add({k:"item-"+nm.toLowerCase().replace(/[^a-z]+/g,"-").replace(/-$/,""),sec:"items",grp:"Tools & items to make",name:nm,w:16,h:16,note:"A 16×16 icon for the inventory and the hotbar, on a see-through background.",ref:null,tpl:null}));
+const BYK={};ITEMS.forEach(o=>BYK[o.k]=o);
+
+/* ===== shared state: who's signed in, the items' status (Supabase: supabase/studio.sql) ===== */
+const CFG=window.UK_SUPA||{},SB=CFG.url&&CFG.key&&window.supabase?window.supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;   /* same login as the game on this site */
+let me=null,owner=false,canWrite=false,DOCS={},URLS={},secOn=location.hash.slice(1)&&SECS.some(s=>s[0]===location.hash.slice(1))?location.hash.slice(1):"char",stOn="all",q="",open=null;
+function stOf(k){const d=DOCS[k];return d&&d.st||"todo";}
+function toast(t,bad){const e=$("toast");e.textContent=t;e.style.borderColor=bad?"var(--red)":"var(--ok)";e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",3600);}
+function nameOf(n){return me&&n===me.name?"You":n||"Someone";}
+function urlOf(x){return x&&URLS[x.path]||"";}
+/* ===== drawing the board ===== */
+const THUMB={};
+function thumb(o){if(THUMB[o.k])return THUMB[o.k].cloneNode?copy(THUMB[o.k]):null;let c=null;try{if(o.ref){const big=Math.max(o.w,o.h);c=o.ref(big>200?1:big>60?2:big>24?3:4);}}catch(e){}if(!c){const [c2,g]=cvs(48,48);g.fillStyle="#2c2248";g.fillRect(8,8,32,32);g.fillStyle="#9d93c4";g.font="20px Silkscreen";g.textAlign="center";g.fillText("?",24,32);c=c2;}THUMB[o.k]=c;return copy(c);}
+function copy(c){const [d,g]=cvs(c.width,c.height);g.drawImage(c,0,0);return d;}
+function counts(list){const n={todo:0,wip:0,sub:0,chg:0,ok:0};list.forEach(o=>n[stOf(o.k)]++);return n;}
+function meter(el,n,tot){el.innerHTML=["ok","sub","chg","wip"].map(s=>'<i style="width:'+(n[s]/tot*100)+'%;background:'+STC[s]+'"></i>').join("");}
+function head(){const n=counts(ITEMS),tot=ITEMS.length;$("pct").textContent=Math.round(n.ok/tot*100)+"% · "+n.ok+" / "+tot+" approved";meter($("meter"),n,tot);
+  $("tabs").innerHTML=SECS.map(([k,l])=>{const L=ITEMS.filter(o=>o.sec===k),c=counts(L);return '<button data-s="'+k+'" class="'+(k===secOn?"on":"")+'">'+esc(l)+' <span style="color:var(--dim)">'+c.ok+'/'+L.length+'</span><span class="tm">'+["ok","sub","chg","wip"].map(s=>'<i style="width:'+(c[s]/L.length*120)+'px;background:'+STC[s]+'"></i>').join("")+'</span></button>';}).join("");
+  const L=ITEMS.filter(o=>o.sec===secOn),c=counts(L);$("filters").innerHTML=[["all","All "+L.length],["todo","Needed "+c.todo],["wip","In progress "+c.wip],["sub","Submitted "+c.sub],["chg","Changes asked "+c.chg],["ok","Approved "+c.ok]].map(([k,l])=>'<button data-f="'+k+'" class="'+(stOn===k?"on":"")+'">'+l+'</button>').join("")+'<input id="q" placeholder="Search this section" value="'+esc(q)+'">';
+  const qi=$("q");qi.oninput=()=>{q=qi.value;board();};
+  const nq=ITEMS.filter(o=>stOf(o.k)==="sub").length;$("queueBtn").textContent="Review queue ("+nq+")";}
+function board(){const L=ITEMS.filter(o=>o.sec===secOn&&(stOn==="all"||stOf(o.k)===stOn)&&(!q||(o.name+" "+o.grp+" "+o.k).toLowerCase().includes(q.toLowerCase())));const m=$("main");m.innerHTML="";
+  if(!L.length){m.innerHTML='<p class="empty">Nothing here with that filter.</p>';return;}
+  const groups=[];L.forEach(o=>{let g=groups.find(x=>x.n===o.grp);if(!g)groups.push(g={n:o.grp,l:[]});g.l.push(o);});
+  groups.forEach(gp=>{const h=document.createElement("div");h.className="grp";h.innerHTML='<h2>'+esc(gp.n)+'</h2><span>'+gp.l.length+'</span>';m.appendChild(h);const gr=document.createElement("div");gr.className="grid";
+    gp.l.forEach(o=>{const b=document.createElement("button");b.className="card";const s=stOf(o.k),d=DOCS[o.k],last=d&&d.subs&&d.subs.length?d.subs[d.subs.length-1]:null;
+      b.innerHTML='<div class="pic"><span class="pill st-'+s+'">'+ST[s].toUpperCase()+'</span></div><div class="meta"><div class="nm"></div><div class="sz">'+o.w+'×'+o.h+(o.frames>1?' · '+o.frames+' frames':'')+'</div></div>';b.querySelector(".nm").textContent=o.name;
+      const pic=b.querySelector(".pic");if(last&&urlOf(last)){const im=document.createElement("img");im.src=urlOf(last);im.alt="";pic.appendChild(im);}else{const t=thumb(o);if(t)pic.appendChild(t);}
+      b.onclick=()=>show(o.k);gr.appendChild(b);});m.appendChild(gr);});
+  const hp=document.createElement("details");hp.className="help";hp.innerHTML='<summary>How this works</summary><ul><li><b>Signing in:</b> Brian adds you to the team (the Team button) with your email; then Sign in, and use the link we email you (or Google with the same email).</li><li><b>Ygor:</b> open an asset, download its template (the right size, with the current placeholder or a faded body as a guide), draw it, then drop the PNG on the asset and submit. "Working on it" tells everyone it\'s yours.</li><li><b>Brian:</b> the review queue lists everything submitted. Approve it, or ask for changes with a note; it goes back to Ygor marked "Changes asked".</li><li>Approved art downloads one at a time, or all at once as a ZIP laid out for the game (art slots go in Assets/slots/ with manifest.json).</li><li>The references are drawn live by the game\'s own code, so they always match what\'s in the game today.</li></ul>';m.appendChild(hp);}
+function paint(){head();board();if(open)show(open,true);}
+
+/* ===== one asset ===== */
+function show(k,keep){const o=BYK[k];if(!o)return;open=k;const d=DOCS[k]||{},s=stOf(k),dr=$("dr");if(!keep)dr.scrollTop=0;
+  const subs=(d.subs||[]).slice().reverse(),log=(d.log||[]).slice().reverse();
+  let h='<button class="x" id="dX" aria-label="Close">✕</button><h2></h2><div class="spec"><span class="pill st-'+s+'" style="position:static;display:inline-block">'+ST[s].toUpperCase()+'</span> · '+esc(o.grp)+' · <b>'+o.w+' × '+o.h+' px</b>'+(o.frames>1?' · '+o.frames+' frames side by side':'')+(o.slot?' · art slot <code>'+esc(o.k)+'</code>':'')+'</div><div class="note"></div>';
+  const chg=log.find(x=>x.k==="chg");if(s==="chg"&&chg)h+='<div class="note" style="border-color:var(--red)"><b style="font:11px Silkscreen,monospace;color:var(--red)">CHANGES ASKED</b><br><span id="chgT"></span></div>';
+  h+='<h3>REFERENCE · IN THE GAME TODAY</h3><div class="refbox" id="ref"></div><div class="btns">'+(o.ref?'<button id="dlRef">Download reference PNG</button>':'')+(o.tpl?'<button id="dlTpl">Download template PNG</button>':'')+'</div>';
+  if(canWrite)h+='<h3>SUBMIT ART</h3><label class="drop" id="drop">Drop a PNG here, or <u>choose one</u><input type="file" id="fi" accept="image/png" hidden></label><textarea id="nt" rows="2" placeholder="A note for the reviewer (optional)"></textarea><div class="btns"><button class="go" id="subBtn" disabled>Submit</button>'+(s!=="ok"&&s!=="wip"?'<button id="wipBtn">I\'m working on it</button>':'')+'</div>';
+  if(owner&&subs.length)h+='<h3>REVIEW</h3><textarea id="rv" rows="2" placeholder="What to change (needed to send it back)"></textarea><div class="btns"><button class="ok" id="okBtn">Approve the latest</button><button class="bad" id="chgBtn">Send back for changes</button></div>';
+  h+='<h3>SUBMISSIONS · '+subs.length+'</h3><div id="subs">'+(subs.length?"":'<p class="spec">Nothing submitted yet.</p>')+'</div><h3>HISTORY</h3><div class="log" id="log">'+(log.length?"":'<div>Nothing yet.</div>')+'</div>';
+  dr.innerHTML=h;dr.querySelector("h2").textContent=o.name;dr.querySelector(".note").textContent=o.note;if($("chgT"))$("chgT").textContent=chg.t||"";
+  try{if(o.ref){const big=Math.max(o.w,o.h),r=o.ref(big>300?2:big>120?3:big>40?4:6);$("ref").appendChild(r);}else $("ref").innerHTML='<p class="spec" style="margin:20px">No picture yet: this one is drawn by hand in the game\'s code. Go by the size and notes.</p>';}catch(e){}
+  subs.forEach((x,i)=>{const r=document.createElement("div");r.className="sub1";r.innerHTML='<div class="im"></div><div><b class="sk" style="font-size:11px"></b><div class="spec" style="margin:2px 0"></div><div class="nt"></div><div class="btns"></div></div>';
+    if(urlOf(x)){const im=document.createElement("img");im.src=urlOf(x);im.alt="Submission";r.querySelector(".im").appendChild(im);}
+    r.querySelector("b").textContent=(i===0?"LATEST · ":"")+(x.w&&x.h?x.w+"×"+x.h:"");r.querySelector(".spec").textContent=nameOf(x.by)+" · "+new Date(x.at).toLocaleString();r.querySelector(".nt").textContent=x.n||"";
+    if(x.w&&(x.w!==o.w||x.h!==o.h)){const w2=document.createElement("div");w2.style.color="var(--red)";w2.textContent="Size is "+x.w+"×"+x.h+"; the asset is "+o.w+"×"+o.h+".";r.querySelector(".nt").appendChild(w2);}
+    if(urlOf(x)){const b=document.createElement("button");b.textContent="Download PNG";b.onclick=()=>saveUrl(urlOf(x),o.k+".png");r.querySelector(".btns").appendChild(b);}$("subs").appendChild(r);});
+  const KN={sub:"submitted",ok:"approved",chg:"sent back",wip:"started working on it"};log.forEach(x=>{const r=document.createElement("div");r.innerHTML='<b></b> <span></span>';r.querySelector("b").textContent=nameOf(x.by);r.querySelector("span").textContent=(KN[x.k]||x.k)+(x.t?": "+x.t:"")+" · "+new Date(x.at).toLocaleString();$("log").appendChild(r);});
+  $("dX").onclick=close;if($("dlRef"))$("dlRef").onclick=()=>saveCanvas(o.ref(1),o.k+"-reference.png");if($("dlTpl"))$("dlTpl").onclick=()=>{const t=o.tpl();t?saveCanvas(t,o.k+"-template.png"):toast("No template for this one",1);};
+  if(canWrite){let file=null;const dz=$("drop"),fi=$("fi"),sb=$("subBtn");function pick(f){if(!f||!/png/i.test(f.type)){toast("A PNG, please",1);return;}file=f;dz.textContent="Ready: "+f.name;sb.disabled=false;}
+    fi.onchange=()=>pick(fi.files[0]);dz.ondragover=e=>{e.preventDefault();dz.classList.add("hot");};dz.ondragleave=()=>dz.classList.remove("hot");dz.ondrop=e=>{e.preventDefault();dz.classList.remove("hot");pick(e.dataTransfer.files[0]);};
+    sb.onclick=()=>submit(o,file,$("nt").value);if($("wipBtn"))$("wipBtn").onclick=()=>change(o.k,"wip","");}
+  if(owner&&subs.length){$("okBtn").onclick=()=>change(o.k,"ok",$("rv").value);$("chgBtn").onclick=()=>{const t=$("rv").value.trim();if(!t){toast("Say what to change first",1);$("rv").focus();return;}change(o.k,"chg",t);};}
+  dr.classList.add("on");$("shade").classList.add("on");}
+function close(){open=null;$("dr").classList.remove("on");$("shade").classList.remove("on");}
+$("shade").onclick=close;addEventListener("keydown",e=>{if(e.key==="Escape")close();});
+
+/* ===== writing: submit, approve, send back (database functions check who's allowed) ===== */
+let busy=false;
+async function rpc(fn,args){if(!SB||!me){toast("Sign in first",1);return false;}if(busy)return false;busy=true;try{const r=await SB.rpc(fn,args);if(r.error)throw r.error;return true;}catch(e){toast("Couldn't save: "+(e&&e.message||"try again"),1);return false;}finally{busy=false;}}
+async function submit(o,file,note){if(!file)return;const sb=$("subBtn");sb.disabled=true;sb.textContent="Uploading…";
+  try{const dim=await new Promise(res=>{const im=new Image();im.onload=()=>res([im.width,im.height]);im.onerror=()=>res([0,0]);im.src=URL.createObjectURL(file);});
+    const path=o.k+"/"+Date.now()+".png",up=await SB.storage.from("studio").upload(path,file,{contentType:"image/png",upsert:false});if(up.error)throw up.error;
+    const ok=await rpc("studio_submit",{p_key:o.k,p_path:path,p_note:String(note||""),p_w:dim[0],p_h:dim[1]});
+    if(ok){toast("Submitted "+o.name+(dim[0]&&(dim[0]!==o.w||dim[1]!==o.h)?" (heads up: it's "+dim[0]+"×"+dim[1]+", the asset is "+o.w+"×"+o.h+")":""));await load();}else{sb.disabled=false;sb.textContent="Submit";}}
+  catch(e){toast("Upload failed: "+(e&&e.message||"try again"),1);sb.disabled=false;sb.textContent="Submit";}}
+async function change(k,st,t){const ok=await rpc("studio_mark",{p_key:k,p_kind:st,p_note:String(t||"")});if(ok){toast(st==="ok"?"Approved":st==="chg"?"Sent back for changes":"Marked as in progress");await load();}}
+
+/* ===== downloads ===== */
+function saveBlob(b,name){const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000);}
+function saveCanvas(c,name){c.toBlob(b=>saveBlob(b,name),"image/png");}
+async function saveUrl(u,name){try{const r=await fetch(u);saveBlob(await r.blob(),name);}catch(e){toast("Couldn't fetch that file",1);}}
+$("zipBtn").onclick=async()=>{if(typeof JSZip==="undefined"){toast("The ZIP tool didn't load",1);return;}const L=ITEMS.filter(o=>stOf(o.k)==="ok");if(!L.length){toast("Nothing approved yet",1);return;}const z=new JSZip(),slots=[];toast("Packing "+L.length+" files…");
+  for(const o of L){const d=DOCS[o.k],x=d.subs&&d.subs[d.subs.length-1];if(!x||!urlOf(x))continue;try{const b=await (await fetch(urlOf(x))).blob();if(o.slot){z.file("Assets/slots/"+o.k+".png",b);slots.push(o.k);}else z.file("art/"+o.sec+"/"+o.k+".png",b);}catch(e){}}
+  z.file("Assets/slots/manifest.json",JSON.stringify(slots,null,1));saveBlob(await z.generateAsync({type:"blob"}),"unholy-keys-approved-art.zip");};
+$("queueBtn").onclick=()=>{const first=ITEMS.find(o=>stOf(o.k)==="sub");if(!first){toast("Nothing waiting for review");return;}secOn=first.sec;stOn="sub";paint();};
+
+/* ===== loading: statuses, submissions and history, then short-lived links to the PNGs ===== */
+let loading=null;
+async function load(){if(!SB||!me)return;if(loading)return loading;loading=(async()=>{try{
+    const [it,su,lg]=await Promise.all([SB.from("studio_items").select("key,st"),SB.from("studio_subs").select("key,path,by_name,note,w,h,at").order("at",{ascending:true}).limit(5000),SB.from("studio_log").select("key,by_name,kind,note,at").order("at",{ascending:true}).limit(10000)]);
+    const err=it.error||su.error||lg.error;if(err)throw err;const o={},get=k=>o[k]||(o[k]={st:"todo",subs:[],log:[]});
+    it.data.forEach(r=>get(r.key).st=r.st);su.data.forEach(r=>get(r.key).subs.push({path:r.path,by:r.by_name,at:Date.parse(r.at),n:r.note,w:r.w,h:r.h}));lg.data.forEach(r=>get(r.key).log.push({by:r.by_name,at:Date.parse(r.at),k:r.kind,t:r.note}));
+    const need=su.data.map(r=>r.path).filter(p=>!URLS[p]);for(let i=0;i<need.length;i+=200){const r=await SB.storage.from("studio").createSignedUrls(need.slice(i,i+200),6*3600);(r.data||[]).forEach(x=>{if(x.signedUrl)URLS[x.path]=x.signedUrl;});}
+    DOCS=o;paint();}catch(e){toast("Couldn't load the tracker: "+(e&&e.message||""),1);}finally{loading=null;}})();return loading;}
+let liveT=null;function live(){if(!SB)return;SB.channel("studio").on("postgres_changes",{event:"*",schema:"public",table:"studio_items"},()=>{clearTimeout(liveT);liveT=setTimeout(load,400);}).on("postgres_changes",{event:"*",schema:"public",table:"studio_subs"},()=>{clearTimeout(liveT);liveT=setTimeout(load,400);}).subscribe();
+  setInterval(()=>{if(document.visibilityState==="visible")load();},60000);}   /* (and a check every minute, in case live updates aren't on) */
+
+/* ===== signing in and the team ===== */
+const back=()=>location.origin+location.pathname;
+function modal(id,on){$(id).classList.toggle("on",on);}
+async function who(){if(!SB){$("role").textContent="Preview · Supabase isn't set up yet";return;}
+  const ses=(await SB.auth.getSession()).data.session,u=ses&&ses.user;me=null;
+  if(u&&!u.is_anonymous&&u.email){const r=await SB.rpc("studio_me");me=r.data||null;if(!me)$("role").textContent="Signed in as "+u.email+" · not on the art team yet (ask Brian)";}
+  else $("role").textContent="View only · sign in to submit";
+  owner=!!me&&me.role==="owner";canWrite=!!me;if(me)$("role").textContent=owner?"You're the reviewer ("+me.name+")":"Signed in as "+me.name+" · you can submit art";
+  $("queueBtn").hidden=$("zipBtn").hidden=$("teamBtn").hidden=!owner;$("authBtn").hidden=false;$("authBtn").textContent=u&&!u.is_anonymous?"Sign out":"Sign in";
+  if(me)await load();else{DOCS={};paint();}}
+$("authBtn").onclick=async()=>{const u=SB&&(await SB.auth.getSession()).data.session;if(u&&u.user&&!u.user.is_anonymous){await SB.auth.signOut();who();return;}modal("signIn",true);$("em").focus();};
+$("siX").onclick=()=>modal("signIn",false);
+$("emBtn").onclick=async()=>{const em=$("em").value.trim();if(!/\S+@\S+\.\S+/.test(em)){$("siMsg").textContent="That doesn't look like an email.";return;}$("emBtn").disabled=true;
+  const r=await SB.auth.signInWithOtp({email:em,options:{emailRedirectTo:back()}});$("emBtn").disabled=false;$("siMsg").textContent=r.error?"Couldn't send it: "+r.error.message:"Check your email for the sign-in link, then open it on this device.";};
+$("gBtn").onclick=()=>SB.auth.signInWithOAuth({provider:"google",options:{redirectTo:back()}});
+async function team(){const r=await SB.from("studio_members").select("email,role,name").order("role");const m=$("mems");m.innerHTML="";(r.data||[]).forEach(x=>{const d=document.createElement("div");d.className="mem";d.innerHTML='<span></span><span class="chip"></span>';d.children[0].textContent=(x.name||"?")+" · "+x.email;d.children[1].textContent=x.role;
+    if(x.role!=="owner"){const b=document.createElement("button");b.className="bad";b.textContent="Remove";b.onclick=async()=>{if(await rpc("studio_set_member",{p_email:x.email,p_role:"",p_name:""}))team();};d.appendChild(b);}m.appendChild(d);});}
+$("teamBtn").onclick=()=>{modal("team",true);team();};$("tmX").onclick=()=>modal("team",false);
+$("tmAdd").onclick=async()=>{const em=$("tmEmail").value.trim(),nm=$("tmName").value.trim();if(!/\S+@\S+\.\S+/.test(em)||!nm){toast("A name and an email, please",1);return;}if(await rpc("studio_set_member",{p_email:em,p_role:$("tmRole").value,p_name:nm})){$("tmEmail").value=$("tmName").value="";toast(nm+" is on the team. Send them this page's link.");team();}};
+
+/* ===== wiring ===== */
+$("tabs").onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;secOn=b.dataset.s;stOn="all";q="";try{history.replaceState(null,"","#"+secOn);}catch(x){}paint();};
+$("filters").onclick=e=>{const b=e.target.closest("[data-f]");if(!b)return;secOn=secOn;stOn=b.dataset.f;head();board();};
+paint();
+if(SB){SB.auth.onAuthStateChange((ev)=>{if(ev==="SIGNED_IN"||ev==="SIGNED_OUT"||ev==="USER_UPDATED"){modal("signIn",false);who();}});live();}
+who();
+}
+</script>
+</body>
+</html>

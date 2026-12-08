@@ -1688,6 +1688,20 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.556
+- Supabase is switched on (supabase-config.js has the project URL and publishable key). Accounts and cloud saves are now live for everyone.
+- Main menu: play as normal. In Supabase > Authentication > Users, an anonymous user appears for you (the silent guest account).
+- Art studio (https://bowegraal.github.io/Unholy-Keys/art-studio.html): Sign in with bribowe@gmail.com, open the emailed link, and the top right shows "You're the reviewer (Brian)". Team: add Ygor.
+
+## v1.82.555
+- New page: art-studio.html, the art studio in the repo (it replaces the Claude artifact). It needs the one-time Supabase setup, then supabase/studio.sql run once with your email in the last line.
+- Not set up yet: the page opens in preview. All 251 assets show with live references and templates, but there's no signing in.
+- Owner (you): sign in with your email link or Google. Your name shows top right, with Review queue, ZIP and Team buttons. Team: add Ygor's name and email as an Artist.
+- Artist (Ygor): sign in with the email you added. Open an asset, drop a PNG, add a note, and submit. It turns yellow (Submitted) for everyone within a few seconds. He sees no Approve buttons.
+- Review: Approve turns it green. "Send back for changes" needs a note and turns it red, with the note on the asset.
+- Someone signed in but not on the team sees "not on the art team yet" and can't submit.
+- ZIP: approved art downloads laid out for the repo (Assets/slots/*.png + manifest.json, art/<section>/*.png).
+
 ## v1.82.554
 - Hero picker is full screen, both in a Beat Battle game (PICK YOUR FIGHTER / SWITCH FIGHTER) and on the HEROES screen. Heroes are on the left, grouped Tank / Healers / Utility / DPS. The hero you're on is on the right, with its kit, rewards track and loadout.
 - Controller: the D-pad moves over the heroes, and the right side shows each hero as you land on it. A picks. In the game, A plays that hero. On HEROES, A makes them your next game's hero.
