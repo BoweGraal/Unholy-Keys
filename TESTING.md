@@ -1688,6 +1688,16 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.546
+Couch co-op in ONE game (practice Beat Battle, no server needed):
+- [ ] Practice → Team → Beat Battle with a controller as P1 (or keyboard/mouse); press A on another controller → P2 joins on your team (up to P4)
+- [ ] Each player picks their fighter in their own pane (◀ ▶ / LB RB change, A pick; P1 on keyboard: ← → and Enter)
+- [ ] Together on one team and close: one shared screen framing everyone; walk apart: it splits (2 side by side, 3–4 in a 2×2)
+- [ ] Every hero's full moveset works for P2–P4 (attacks, both spells, aimed skills on the right stick, ultimate, jump)
+- [ ] Knockback, dashes and banners hit the right player; each pane shows its own players' banners
+- [ ] Bottom bar: colour, hero, health, the four moves with cooldowns; knocked out / picking messages
+- [ ] Hold View/Share 2 s: that player leaves; next practice round: everyone's still in and picks again
+
 ## v1.82.545
 Couch co-op on the TV (open the room's TV link on the computer plugged into the TV, controllers plugged into it):
 - [ ] Press A (or Start) on a controller → it joins as P1 (yellow), then P2 (green), P3 (pink), P4 (white)
