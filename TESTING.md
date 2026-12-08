@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.557
+- PC main menu fills the screen. On a big monitor the logo, your character and the buttons scale up together (about 1.4× at 1920×850, 2.2× at 2560×1300), with no scrollbar. Resize the window and it re-fits. Phones and small windows are unchanged.
+
 ## v1.82.556
 - Supabase is switched on (supabase-config.js has the project URL and publishable key). Accounts and cloud saves are now live for everyone.
 - Main menu: play as normal. In Supabase > Authentication > Users, an anonymous user appears for you (the silent guest account).

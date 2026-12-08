@@ -85,22 +85,22 @@ body.tv-screen:not(.tv-embed) #couchJoin{display:block}#couchLayer.on~#couchJoin
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.556"></script>
-<script src="tune.js?v=1.82.556"></script>
-<script src="gfx.js?v=1.82.556"></script>
-<script src="chip.js?v=1.82.556"></script>
-<script src="assets.js?v=1.82.556"></script>
-<script src="art.js?v=1.82.556"></script>
-<script src="hero.js?v=1.82.556"></script>
-<script src="supabase-config.js?v=1.82.556"></script>
-<script src="accounts.js?v=1.82.556"></script>
-<script src="slots-world.js?v=1.82.556"></script>
-<script src="chart2.js?v=1.82.556"></script>
-<script src="qr.js?v=1.82.556"></script>
-<script src="voice.js?v=1.82.556"></script>
-<script src="instruments.js?v=1.82.556"></script>
-<script src="kart.js?v=1.82.556"></script>
-<script src="explain.js?v=1.82.556"></script>
+<script src="px8.js?v=1.82.557"></script>
+<script src="tune.js?v=1.82.557"></script>
+<script src="gfx.js?v=1.82.557"></script>
+<script src="chip.js?v=1.82.557"></script>
+<script src="assets.js?v=1.82.557"></script>
+<script src="art.js?v=1.82.557"></script>
+<script src="hero.js?v=1.82.557"></script>
+<script src="supabase-config.js?v=1.82.557"></script>
+<script src="accounts.js?v=1.82.557"></script>
+<script src="slots-world.js?v=1.82.557"></script>
+<script src="chart2.js?v=1.82.557"></script>
+<script src="qr.js?v=1.82.557"></script>
+<script src="voice.js?v=1.82.557"></script>
+<script src="instruments.js?v=1.82.557"></script>
+<script src="kart.js?v=1.82.557"></script>
+<script src="explain.js?v=1.82.557"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -2444,6 +2444,16 @@ var MENU=(function(){
     set(saved==="1"||(saved!=="0"&&/[?&]tv\b/.test(location.search)));
     if(tg)tg.onclick=function(){set(!document.body.classList.contains("mm-tv"));};
     window.addEventListener("gamepadconnected",function(){if(saved!=="0")set(true);});})();
+  /* a PC screen: the main menu (logo + your character + the buttons) is drawn at its normal size, then scaled to fill
+     the window, so a big monitor doesn't get a small menu floating in the middle. Re-fits on resize and when the menu changes */
+  (function(){var js=document.getElementById("joinScreen");if(!js||!window.matchMedia)return;var mq=matchMedia("(pointer:fine) and (min-width:980px) and (min-height:560px)"),busy=false;
+    function fit(){if(busy)return;busy=true;try{var lg=js.querySelector(".join-logo"),mn=js.querySelector(".jv-menu");if(!lg||!mn)return;lg.style.zoom=mn.style.zoom="";
+      if(!mq.matches||js.getAttribute("data-view")!=="menu"||getComputedStyle(js).display==="none")return;
+      var a=lg.getBoundingClientRect(),b=mn.getBoundingClientRect(),w=Math.max(a.width,b.width),h=b.bottom-a.top;if(!w||!h)return;
+      var z=Math.min(innerWidth*0.9/w,innerHeight*0.84/h);z=Math.max(1,Math.min(2.4,Math.floor(z*20)/20));if(z>1.04)lg.style.zoom=mn.style.zoom=z;}finally{busy=false;}}
+    var t=null;function soon(){clearTimeout(t);t=setTimeout(fit,60);}
+    addEventListener("resize",soon);try{new MutationObserver(soon).observe(js,{attributes:true,attributeFilter:["data-view","style","class"]});new MutationObserver(soon).observe(document.body,{attributes:true,attributeFilter:["class"]});}catch(e){}
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(soon);setTimeout(fit,0);setTimeout(fit,800);window.ukMenuFit=fit;})();
   document.getElementById("mmStory").onclick=function(){saveName();location.href="story.html";};
   Array.prototype.forEach.call(js.querySelectorAll("[data-to]"),function(b){b.onclick=function(){view(b.getAttribute("data-to"));};});
   var mkW=document.getElementById("mkWarn");function mkLeave(){mkW.style.display="none";view("menu");}
@@ -12961,7 +12971,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.556",SERVER_VERSION="";
+var PAGE_VERSION="1.82.557",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -14511,8 +14521,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.556"></script>
-<script src="keyquest.js?v=1.82.556"></script>
+<script src="lab.js?v=1.82.557"></script>
+<script src="keyquest.js?v=1.82.557"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and
