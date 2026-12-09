@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.575 — Kart soccer tuning: ball speed
+- TUNE has Ball speed (0.3x–1.6x: how fast the ball travels) and Ball top speed (the cap on hard hits, default 22). Practice and Watch bots only.
+- Watch bots on phones: the walk stick is hidden and the bar at the bottom fits the screen (long text trims with …, Stop stays visible).
+
 ## v1.82.574 — Kart soccer tuning: more sliders, works in Watch bots
 - TUNE (top left in Soccer Kart) now also shows while watching bots.
 - New sliders: Game speed (slow-mo/fast, practice and watch only), Bot speed, Acceleration, Turning. Kart speed and the ball/jump sliders were already there.
