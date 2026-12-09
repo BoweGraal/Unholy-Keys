@@ -1688,6 +1688,25 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.568
+- Placed counters: Roadie's and Pyro tech's spell buttons show how many you have out. Roadie: Speaker stack and Cable trap. Pyro tech: Pyro cannon and Flame jet.
+- The badge reads e.g. "1/2". It's grey at 0, blue when some are out, and orange when all are out, meaning the next one replaces your oldest.
+- On PC and TV the skill bar label reads e.g. "STACK 2/2".
+
+## v1.82.567
+- Super counters: the super button shows a ×N badge with how many the super would catch right now. It's grey at ×0 and glows green at 1 or more:
+  - Fairy, Dance party: enemies in range
+  - DJ, Bass drop: enemies in range
+  - Bassist, The Drop: enemies in range
+  - Bard, Last verse: teammates in range
+  - Blade dancer, Last waltz: enemies in its aim cone
+  - Singer, Encore: teammates who are down
+- The ranges match the area circles. On PC and TV the skill bar label reads e.g. "DANCE PARTY ×3". Other heroes show no badge.
+
+## v1.82.566
+- Singer's Song looks like a heal now: green and mint rings, all three notes are green heal notes, and little + sparkles drift up off the wave. It still shows gold on a beat crit. Enemies it hits still show red damage numbers.
+- Singer's Encore button shows how many teammates it would bring back right now: a "×2" badge in the corner. It's grey at ×0 and glows green when someone's down. On PC and TV the skill bar label reads "ENCORE ×2".
+
 ## v1.82.565: role balance pass (needs a Render redeploy for online games)
 - Tanks hit less, so their value is HP and control:
   - Bass drummer cymbal 50 → 30
