@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.577 — PC: only no-aim skills fire on press
+- Keyboard + mouse: Drum Roll (E), Pit Gong (E) and Shredder Feedback beam (E, held) go off the moment you press.
+- Everything with a range, target or landing spot is back to press, aim, click: Fill, Cab slam, Sub drop, Slide, throws, placements, lock-ons, aimed supers.
+
 ## v1.82.576 — PC: aimed skills fire on press
 - Keyboard + mouse: Q / E / right click / the super key fire aimed skills at the cursor the moment you press. No more arm-then-click-and-release step. Covers every queued skill: drum Roll and Fill, Cab slam, Sub drop, Slide, the alt skills, aimed supers, throws.
 - Held skills (Shredder's Feedback beam) start on press and stop when you let go of the key.
