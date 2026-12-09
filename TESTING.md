@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.576 — PC: aimed skills fire on press
+- Keyboard + mouse: Q / E / right click / the super key fire aimed skills at the cursor the moment you press. No more arm-then-click-and-release step. Covers every queued skill: drum Roll and Fill, Cab slam, Sub drop, Slide, the alt skills, aimed supers, throws.
+- Held skills (Shredder's Feedback beam) start on press and stop when you let go of the key.
+- Controllers and phones are unchanged: tap, aim with the stick/drag, let go.
+
 ## v1.82.575 — Kart soccer tuning: ball speed
 - TUNE has Ball speed (0.3x–1.6x: how fast the ball travels) and Ball top speed (the cap on hard hits, default 22). Practice and Watch bots only.
 - Watch bots on phones: the walk stick is hidden and the bar at the bottom fits the screen (long text trims with …, Stop stays visible).
