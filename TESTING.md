@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.574 — Kart soccer tuning: more sliders, works in Watch bots
+- TUNE (top left in Soccer Kart) now also shows while watching bots.
+- New sliders: Game speed (slow-mo/fast, practice and watch only), Bot speed, Acceleration, Turning. Kart speed and the ball/jump sliders were already there.
+- Settings save on this device and apply right away. "Copy values" copies the changed numbers to send over; "Reset all" goes back to defaults.
+
 ## v1.82.573 — Beat Battle: slower running feet
 - Heroes' legs step about 5 times a second at full speed (was about 11). They step once per ~0.9 tile covered, so the feet match the ground better.
 - Slow moves (slowed, whirlwind) step slower too. Standing still stops the feet as before.

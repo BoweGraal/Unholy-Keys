@@ -85,22 +85,22 @@ body.tv-screen:not(.tv-embed) #couchJoin{display:block}#couchLayer.on~#couchJoin
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.573"></script>
-<script src="tune.js?v=1.82.573"></script>
-<script src="gfx.js?v=1.82.573"></script>
-<script src="chip.js?v=1.82.573"></script>
-<script src="assets.js?v=1.82.573"></script>
-<script src="art.js?v=1.82.573"></script>
-<script src="hero.js?v=1.82.573"></script>
-<script src="supabase-config.js?v=1.82.573"></script>
-<script src="accounts.js?v=1.82.573"></script>
-<script src="slots-world.js?v=1.82.573"></script>
-<script src="chart2.js?v=1.82.573"></script>
-<script src="qr.js?v=1.82.573"></script>
-<script src="voice.js?v=1.82.573"></script>
-<script src="instruments.js?v=1.82.573"></script>
-<script src="kart.js?v=1.82.573"></script>
-<script src="explain.js?v=1.82.573"></script>
+<script src="px8.js?v=1.82.574"></script>
+<script src="tune.js?v=1.82.574"></script>
+<script src="gfx.js?v=1.82.574"></script>
+<script src="chip.js?v=1.82.574"></script>
+<script src="assets.js?v=1.82.574"></script>
+<script src="art.js?v=1.82.574"></script>
+<script src="hero.js?v=1.82.574"></script>
+<script src="supabase-config.js?v=1.82.574"></script>
+<script src="accounts.js?v=1.82.574"></script>
+<script src="slots-world.js?v=1.82.574"></script>
+<script src="chart2.js?v=1.82.574"></script>
+<script src="qr.js?v=1.82.574"></script>
+<script src="voice.js?v=1.82.574"></script>
+<script src="instruments.js?v=1.82.574"></script>
+<script src="kart.js?v=1.82.574"></script>
+<script src="explain.js?v=1.82.574"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -1046,7 +1046,7 @@ body.practice #prDance{display:none}
 body.practice.pr-count #danceBtn,body.practice.pr-count #prExit{display:none!important}   /* counting down: just the card and its Skip timer (Exit stays top left) */
 #roundBox .rb-skip{display:block;margin:12px auto 0;pointer-events:auto;cursor:pointer;font:700 13px 'Silkscreen',ui-monospace,monospace;color:#fff;background:#c8407e;border:2px solid #ff8ac8;padding:10px 18px}
 #prWatch{display:none}body.practice:not(.pr-busy):not(.watching) #prWatch{display:block}body.watching #prStart,body.watching #prWatch,body.watching #danceBtn,body.watching #heroBtn{display:none!important}
-body.watching #miniLB .r.me{display:none!important}body.watching #ctfUI button,body.watching #ctfTeam,body.watching #ctfHint,body.watching #socTune{display:none!important}body.pu-watch #pushBtns,body.pu-watch #puTip,body.pu-watch #moveHint,body.pu-watch #pushPick{display:none!important}
+body.watching #miniLB .r.me{display:none!important}body.watching #ctfUI button,body.watching #ctfTeam,body.watching #ctfHint{display:none!important}body.pu-watch #pushBtns,body.pu-watch #puTip,body.pu-watch #moveHint,body.pu-watch #pushPick{display:none!important}
 #wtSet,#wtSum{position:fixed;inset:0;z-index:950;display:none;align-items:center;justify-content:center;background:rgba(5,3,12,.72);padding:16px}#wtSet.on,#wtSum.on{display:flex}
 #wtSet .bx,#wtSum .bx{background:#120e22;border:3px solid #F5C518;box-shadow:0 0 0 3px #000;padding:18px 20px;width:min(460px,100%);max-height:92vh;overflow:auto;font:12px/1.6 'Press Start 2P',monospace;color:#e8e2ff}
 #wtSum .bx{width:min(760px,100%)}#wtSet h2,#wtSum h2{font-size:16px;color:#F5C518;margin:0 0 10px}#wtSet label{display:block;margin:10px 0 4px;color:#c9c3e6;font-size:10px}
@@ -8663,16 +8663,18 @@ var CTFG=(function(){
      back and fly on it while the meter lasts */
   /* the Kart soccer tuning menu (the gear, top left): zoom and the feel of the karts and the ball, saved on this device.
      Practice runs everything here, so it all applies; online the server runs the ball, so only your kart and zoom change */
-  var TUNE_K="uk_ksoc_tune",TDEF=null,TSL=[["zoom","Zoom",0.5,2.5,0.05,1.3,"%"],["K_SPEED","Kart speed",5,16,0.5,9.5,""],["BOOSTX","Boost power",1.2,2.6,0.05,1.75,"x"],["KJUMP","Jump height",3,12,0.25,6.5,""],["LIFT_V","Air boost lift",1,7,0.1,3.4,""],["AIR_TURN","Air turning",4,20,0.5,11,""],["KG","Kart gravity",8,28,0.5,16,""],
+  var TUNE_K="uk_ksoc_tune",TDEF=null,TSL=[["zoom","Zoom",0.5,2.5,0.05,1.3,"%"],["TSCALE","Game speed (practice)",0.25,1.5,0.05,1,"x"],["K_SPEED","Kart speed",5,16,0.5,9.5,""],["BOTSP","Bot speed",0.4,1.5,0.05,1,"x"],["ACC","Acceleration",0.3,2.5,0.05,1,"x"],["TURN","Turning",0.4,2.5,0.05,1,"x"],["BOOSTX","Boost power",1.2,2.6,0.05,1.75,"x"],["KJUMP","Jump height",3,12,0.25,6.5,""],["LIFT_V","Air boost lift",1,7,0.1,3.4,""],["AIR_TURN","Air turning",4,20,0.5,11,""],["KG","Kart gravity",8,28,0.5,16,""],
     ["G","Ball gravity",5,30,0.5,10,""],["FLOORB","Ball bounce",0.2,0.95,0.01,0.66,""],["WALL","Wall bounce",0.3,1,0.01,0.7,""],["FRIC","Ball rolling drag",0.05,1.5,0.05,0.5,""],["POP","Hit pop",0.3,2.2,0.05,1,"x"],["FLIP_V","Flip kick power",8,30,0.5,18,""]];
+  function kT(k){return soc&&C.SOC[k]!==undefined?C.SOC[k]:1;}   /* tuning multipliers (1 = normal), soccer only */
   function tuneGet(){try{return JSON.parse(localStorage.getItem(TUNE_K)||"{}")||{};}catch(e){return {};}}
   function tuneApply(){if(!TDEF){TDEF={K_SPEED:C.K_SPEED};}var T=tuneGet();TSL.forEach(function(q){if(q[0]==="zoom"){if(T.zoom)GZS.ksoc=T.zoom;else GZS.ksoc=matchMedia("(pointer:coarse)").matches?0.8:1.3;return;}   /* phones start zoomed out to 80% so you can see more of the pitch */var v=T[q[0]]!==undefined?+T[q[0]]:q[5];if(q[0]==="K_SPEED")C.K_SPEED=soc?v:TDEF.K_SPEED;else C.SOC[q[0]]=v;});}
   function tuneUI(){var b=$("socTune");if(!b){b=document.createElement("div");b.id="socTune";b.innerHTML='<button class="st-g" aria-label="Tuning">TUNE</button><div class="st-p"></div>';document.body.appendChild(b);b.querySelector(".st-g").onclick=function(){b.classList.toggle("open");tuneUI();};}
     var p2=b.querySelector(".st-p");if(!b.classList.contains("open")){p2.innerHTML="";return;}var T=tuneGet(),h='<div class="st-h">TUNING <span>'+(PRACTICE.on||LBOTS()?"practice: everything applies":"online: your kart + zoom only")+'</span></div>';
     TSL.forEach(function(q){var v=T[q[0]]!==undefined?+T[q[0]]:q[0]==="zoom"&&matchMedia("(pointer:coarse)").matches?0.8:q[5];h+='<label><span>'+q[1]+'</span><input type="range" min="'+q[2]+'" max="'+q[3]+'" step="'+q[4]+'" value="'+v+'" data-k="'+q[0]+'"><b>'+(q[6]==="%"?Math.round(v*100)+"%":(Math.round(v*100)/100)+q[6])+'</b></label>';});
-    h+='<button class="lay-go st-lay">MOVE &amp; RESIZE BUTTONS</button><div class="st-r"><button class="st-x">Reset all</button><button class="st-c">Close</button></div>';p2.innerHTML=h;p2.querySelector(".st-lay").onclick=function(){b.classList.remove("open");tuneUI();if(window.UKLAYOUT)UKLAYOUT.edit();};
+    h+='<button class="lay-go st-lay">MOVE &amp; RESIZE BUTTONS</button><div class="st-r"><button class="st-x">Reset all</button><button class="st-cp">Copy values</button><button class="st-c">Close</button></div>';p2.innerHTML=h;p2.querySelector(".st-lay").onclick=function(){b.classList.remove("open");tuneUI();if(window.UKLAYOUT)UKLAYOUT.edit();};
     Array.prototype.forEach.call(p2.querySelectorAll("input"),function(el){el.oninput=function(){var T2=tuneGet(),k=el.getAttribute("data-k"),q=TSL.filter(function(z){return z[0]===k;})[0];T2[k]=+el.value;if(Math.abs(T2[k]-q[5])<1e-6)delete T2[k];try{localStorage.setItem(TUNE_K,JSON.stringify(T2));}catch(e){}tuneApply();el.nextSibling.textContent=q[6]==="%"?Math.round(el.value*100)+"%":(Math.round(el.value*100)/100)+q[6];};});
-    p2.querySelector(".st-x").onclick=function(){try{localStorage.removeItem(TUNE_K);}catch(e){}tuneApply();tuneUI();};p2.querySelector(".st-c").onclick=function(){b.classList.remove("open");tuneUI();};}
+    p2.querySelector(".st-x").onclick=function(){try{localStorage.removeItem(TUNE_K);}catch(e){}tuneApply();tuneUI();};p2.querySelector(".st-c").onclick=function(){b.classList.remove("open");tuneUI();};
+    p2.querySelector(".st-cp").onclick=function(){var T3=tuneGet(),tx="Kart soccer tuning: "+(Object.keys(T3).length?Object.keys(T3).map(function(k){var q=TSL.filter(function(z){return z[0]===k;})[0];return (q?q[1]:k)+" "+T3[k]+(q?" (default "+q[5]+")":"");}).join(", "):"all defaults");var bt=this;try{navigator.clipboard.writeText(tx).then(function(){bt.textContent="Copied!";setTimeout(function(){bt.textContent="Copy values";},1500);});}catch(e){prompt("Copy:",tx);}};}   /* send the numbers to make them the new defaults */
   /* the hop: a tap is a little hop; hold the button and you go the full height. Letting go while still rising off the ground
      cuts the climb (like a platformer jump), so the height is how long you hold it */
   var SHORT_HOP=0.45;
@@ -8763,7 +8765,7 @@ var CTFG=(function(){
   function input(){if(joy.id==="pad")padUsed=performance.now();var x=(held.right?1:0)-(held.left?1:0),y=(held.down?1:0)-(held.up?1:0);if(joy.id!==null&&Math.hypot(joy.x,joy.y)>0.15){x=joy.x;y=joy.y;}
     else if(!x&&!y&&matchMedia("(pointer:fine)").matches&&!(window.UKPAD&&UKPAD.on&&(mouse.at||0)<padUsed)){var ms=mouseStick();if(ms){x=ms.x;y=ms.y;}}var mm=Math.hypot(x,y);if(mm>1){x/=mm;y/=mm;}return{x:x,y:y};}
   function tick(){
-    if(!on)return;var now=performance.now(),dt=Math.min(0.05,(now-(lastT||now))/1000);lastT=now;
+    if(!on)return;var now=performance.now(),dt=Math.min(0.05,(now-(lastT||now))/1000);lastT=now;if(soc&&(PRACTICE.on||LBOTS()))dt*=kT("TSCALE");   /* Game speed slider: slow motion / fast forward (local play only) */
     var bnow=beat(),going=bnow>=GO_BEAT;
     /* everyone waits on the start line for the first 8 beats: count it in so nobody thinks it's stuck */
     var cnt=going?0:bnow>=GO_BEAT-4?Math.ceil(GO_BEAT-bnow):bnow>-50?9:-1;if(cnt!==goCnt){if(cnt===0&&goCnt>0)banner("GO!","#4CC38A");else if(cnt>0&&cnt<=4)banner(String(cnt),"#F5C518");else if(cnt===9)banner("GET READY","#F5C518");goCnt=cnt;}
@@ -8777,19 +8779,19 @@ var CTFG=(function(){
         sBoosting=sBoostHeld&&sBoost>0&&!inF;
         if(inA){var lift=sBoosting&&!sFlipped,top=C.SOC.LIFT_MAX;if(lift){sVz+=(C.SOC.LIFT_V-sVz)*Math.min(1,dt*9);if(sZ>=top-0.05)sVz=Math.min(sVz,0);}else sVz-=C.SOC.KG*dt;sZ+=sVz*dt;if(sZ>top){sZ=top;sVz=Math.min(0,sVz);}if(sZ<=0){sZ=0;sVz=0;sFlipped=false;}}   /* in the air: gravity; BOOST after a jump (no flip) is LIFT + BOOST: you climb at the same steady rate however you were moving (up to a ceiling, then hold), leaning back */
         if(drift&&!inA){   /* the slide, exactly as in Mars Rally: a little hop, then you slide (slowing) while you aim with the stick and the charge builds */
-          if(mg>0.2){var ta1=Math.atan2(inp2.y,inp2.x);ka+=Math.atan2(Math.sin(ta1-ka),Math.cos(ta1-ka))*Math.min(1,dt*(hopT>0?7:10));face=ART.face8(Math.cos(ka),Math.sin(ka),face);}
+          if(mg>0.2){var ta1=Math.atan2(inp2.y,inp2.x);ka+=Math.atan2(Math.sin(ta1-ka),Math.cos(ta1-ka))*Math.min(1,dt*(hopT>0?7:10)*kT("TURN"));face=ART.face8(Math.cos(ka),Math.sin(ka),face);}
           if(hopT>0)hopT=Math.max(0,hopT-dt);else kv*=Math.pow(0.3,dt);dCharge=Math.min(C.K_AIM_MS/1000,dCharge+dt);sBoost=Math.min(1,sBoost+dt*0.09);}
         else if(inF){if(sFlipK==="b"||sFlipK==="bd")kv*=Math.pow(0.25,dt);else{ma=sFlipA;kv=Math.max(kv,C.K_SPEED*1.25);}}   /* a flip: the launch carries you that way (the car keeps facing where it faced: a barrel roll goes sideways); a back flip just slows you */
-        else{if(mg>0.2){var sta=Math.atan2(inp2.y,inp2.x),sda=Math.atan2(Math.sin(sta-ka),Math.cos(sta-ka)),str=dt*(inA?C.SOC.AIR_TURN:(7-3*Math.min(1,kv/C.K_SPEED)))*(soc&&sTight?1.9:1);ka+=Math.max(-str,Math.min(str,sda));face=ART.face8(Math.cos(ka),Math.sin(ka),face);}
+        else{if(mg>0.2){var sta=Math.atan2(inp2.y,inp2.x),sda=Math.atan2(Math.sin(sta-ka),Math.cos(sta-ka)),str=dt*(inA?C.SOC.AIR_TURN:(7-3*Math.min(1,kv/C.K_SPEED))*kT("TURN"))*(soc&&sTight?1.9:1);ka+=Math.max(-str,Math.min(str,sda));face=ART.face8(Math.cos(ka),Math.sin(ka),face);}
           if(sBoosting){sBoost=Math.max(0,sBoost-dt*0.5);ma=ka;kv+=(C.K_SPEED*C.SOC.BOOSTX-kv)*Math.min(1,dt*3);}   /* BOOST */
-          else{sBoost=Math.min(1,sBoost+dt*0.09);var stv=C.K_SPEED*Math.min(1,mg)*(sTight?0.72:1);if(sn<boostT)stv=Math.max(stv,kv);if(!inA)kv+=(stv-kv)*Math.min(1,dt*(sn<boostT?0.9:stv>kv?2.4:3.2));}}}
+          else{sBoost=Math.min(1,sBoost+dt*0.09);var stv=C.K_SPEED*Math.min(1,mg)*(sTight?0.72:1);if(sn<boostT)stv=Math.max(stv,kv);if(!inA)kv+=(stv-kv)*Math.min(1,dt*(sn<boostT?0.9:stv>kv?2.4:3.2)*kT("ACC"));}}}
       else if(going&&!spin){var da=0;
         if(drift){   /* LAUNCH held: the same hop as Mars Rally, then you land in a slide that slows down while you aim with the stick; the charge builds while you hold */
-          if(mg>0.2){var ta0=Math.atan2(inp2.y,inp2.x);ka+=Math.atan2(Math.sin(ta0-ka),Math.cos(ta0-ka))*Math.min(1,dt*(hopT>0?7:10));face=ART.face8(Math.cos(ka),Math.sin(ka),face);}
+          if(mg>0.2){var ta0=Math.atan2(inp2.y,inp2.x);ka+=Math.atan2(Math.sin(ta0-ka),Math.cos(ta0-ka))*Math.min(1,dt*(hopT>0?7:10)*kT("TURN"));face=ART.face8(Math.cos(ka),Math.sin(ka),face);}
           if(hopT>0)hopT=Math.max(0,hopT-dt);else kv*=Math.pow(0.3,dt);
           dCharge=Math.min(C.K_AIM_MS/1000,dCharge+dt);}
-        else{if(mg>0.2){var ta=Math.atan2(inp2.y,inp2.x);da=Math.atan2(Math.sin(ta-ka),Math.cos(ta-ka));var tr2=dt*(7-3*Math.min(1,kv/C.K_SPEED));ka+=Math.max(-tr2,Math.min(tr2,da));face=ART.face8(Math.cos(ka),Math.sin(ka),face);}
-          var tv=C.K_SPEED*Math.min(1,mg)*(carry?C.CARRY:1)*(now<nitroT?1.6:1);if(now<boostT)tv=Math.max(tv,kv);kv+=(tv-kv)*Math.min(1,dt*(now<boostT?0.9:(tv>kv?2.4:3.2)));}}
+        else{if(mg>0.2){var ta=Math.atan2(inp2.y,inp2.x);da=Math.atan2(Math.sin(ta-ka),Math.cos(ta-ka));var tr2=dt*(7-3*Math.min(1,kv/C.K_SPEED))*kT("TURN");ka+=Math.max(-tr2,Math.min(tr2,da));face=ART.face8(Math.cos(ka),Math.sin(ka),face);}
+          var tv=C.K_SPEED*Math.min(1,mg)*(carry?C.CARRY:1)*(now<nitroT?1.6:1);if(now<boostT)tv=Math.max(tv,kv);kv+=(tv-kv)*Math.min(1,dt*(now<boostT?0.9:(tv>kv?2.4:3.2))*kT("ACC"));}}
       else{kv*=Math.pow(0.02,dt);if(spin){ka+=dt*14;drift=false;dCharge=0;}}
       ma+=Math.atan2(Math.sin(ka-ma),Math.cos(ka-ma))*Math.min(1,dt*(drift?0:soc&&sZ>0.02?(sBoosting?40:7):14));   /* the way you're actually moving: in the air it follows the nose slowly, but under LIFT + BOOST you go where you point */
       var pd2=I.pad(me.x,me.y);if(pd2)push=[pd2[0]*C.SPEED*C.PAD,pd2[1]*C.SPEED*C.PAD];
@@ -8817,8 +8819,8 @@ var CTFG=(function(){
     if(soc){Object.keys(viewers).forEach(function(id){if(id.indexOf("bot")!==0)return;var v=viewers[id],b=bots[id],nw=Date.now();C.teamOf(st,id);
         if(!b){var sp=C.spawnOf(I,st,id);b=bots[id]={x:sp[0],y:sp[1],ka:st.teams[id]?Math.PI:0,kv:0,hopAt:0,flipDue:0,flipA:0};}
         if(st.soc.ko>nw){var ks=C.spawnOf(I,st,id);b.x=ks[0];b.y=ks[1];b.ka=st.teams[id]?Math.PI:0;b.kv=0;b.flipDue=0;b.flipEnd=0;st.soc.vel[id]=[0,0];v.x=v.tx=b.x/I.w;v.y=v.ty=b.y/I.h;v.dance=4;C.step(st,I,id,b.x,b.y,nw);return;}   /* kick-off: parked on its spot */
-        var sLv=window.ukForceDiff===undefined||window.ukForceDiff===null?1:window.ukForceDiff,o=C.socBot(st,I,id,b,nw,[0.4,0.55,0.7,0.8][sLv]||0.55),md=Math.hypot(o.x,o.y);if(sLv<3){o.x*=[0.72,0.82,0.9][sLv];o.y*=[0.72,0.82,0.9][sLv];}   /* practice difficulty */if(md>0.05){var ta=Math.atan2(o.y,o.x),da=Math.atan2(Math.sin(ta-b.ka),Math.cos(ta-b.ka));b.ka+=Math.max(-dt*6,Math.min(dt*6,da));}
-        var tv=C.K_SPEED*(o.sp||0)*(md>0.05?Math.max(0.3,Math.cos(Math.min(1.5,Math.abs(Math.atan2(Math.sin(Math.atan2(o.y,o.x)-b.ka),Math.cos(Math.atan2(o.y,o.x)-b.ka)))))):0);if(nw<b.flipEnd){b.ka=b.flipA;tv=C.K_SPEED*1.25;}b.kv+=(tv-b.kv)*Math.min(1,dt*2.5);
+        var sLv=window.ukForceDiff===undefined||window.ukForceDiff===null?1:window.ukForceDiff,o=C.socBot(st,I,id,b,nw,[0.4,0.55,0.7,0.8][sLv]||0.55),md=Math.hypot(o.x,o.y);if(sLv<3){o.x*=[0.72,0.82,0.9][sLv];o.y*=[0.72,0.82,0.9][sLv];}   /* practice difficulty */if(md>0.05){var ta=Math.atan2(o.y,o.x),da=Math.atan2(Math.sin(ta-b.ka),Math.cos(ta-b.ka));b.ka+=Math.max(-dt*6*kT("TURN"),Math.min(dt*6*kT("TURN"),da));}
+        var tv=C.K_SPEED*kT("BOTSP")*(o.sp||0)*(md>0.05?Math.max(0.3,Math.cos(Math.min(1.5,Math.abs(Math.atan2(Math.sin(Math.atan2(o.y,o.x)-b.ka),Math.cos(Math.atan2(o.y,o.x)-b.ka)))))):0);if(nw<b.flipEnd){b.ka=b.flipA;tv=C.K_SPEED*1.25;}b.kv+=(tv-b.kv)*Math.min(1,dt*2.5*kT("ACC"));
         var ox=b.x,oy=b.y;C.move(I,b,Math.cos(b.ka)*b.kv*dt,Math.sin(b.ka)*b.kv*dt);var gv=[(b.x-ox)/dt,(b.y-oy)/dt];st.soc.vel[id]=gv;
         v.x=v.tx=b.x/I.w;v.y=v.ty=b.y/I.h;v.dance=4;C.step(st,I,id,b.x,b.y,nw);
         if(o.act==="hop"&&nw>b.hopAt+900){b.hopAt=nw;events(C.socAct(st,id,"hop",{},nw));b.flipDue=nw+140+Math.random()*120;b.flipA=o.flipA;}
@@ -13065,7 +13067,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a||document.body.classList.contains("watching"))return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill,start:start,get pos(){return a?a.currentTime:-1;}};
 })();window.ukMenuMusic=function(){return MENUMUSIC;};
-var PAGE_VERSION="1.82.573",SERVER_VERSION="";
+var PAGE_VERSION="1.82.574",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -14615,8 +14617,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.573"></script>
-<script src="keyquest.js?v=1.82.573"></script>
+<script src="lab.js?v=1.82.574"></script>
+<script src="keyquest.js?v=1.82.574"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and
