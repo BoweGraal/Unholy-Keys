@@ -1688,6 +1688,14 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.571
+- New on the practice floor: Watch bots (eye button). Ten bots play Beat Battle 5v5 on a loop while you watch. You aren't in the match.
+  - Setup: bot difficulty (Easy / Normal / Hard / Expert), how long to run (5 min to 2 hours, or until you stop it), and match length (2–5 min).
+  - Every match deals new heroes (each team gets a tank, two supports and two damage).
+  - When a match ends the scoreboard shows for about 9 s, then the next match starts.
+  - The bar at the bottom shows the match number, difficulty, Red / Blue / draw wins and time left, plus a Stop button. Esc also stops.
+  - When time's up (or you stop), a results table shows each hero's games, win %, damage and healing per game, KOs and deaths. "Copy as text" copies it so you can paste it here; "Watch again" repeats the same settings.
+
 ## v1.82.570
 - Bard: the combo finisher's ring of notes (Chord, Power chord, Cleave) bursts out at the top of the big third swing, about a third of a second in. It used to burst out the moment the swing started.
 
