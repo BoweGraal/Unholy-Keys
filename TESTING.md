@@ -1688,6 +1688,22 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.559
+- Beat Battle: every area buff or debuff now flashes its exact area as a filled circle when it goes off:
+  - Fairy: Tempo (cyan), Dance party (pink)
+  - Drummer: Fill landing stun (gold)
+  - DJ: Sound shield (cyan), Bass drop (pink)
+  - Pit boss: Gong (orange)
+  - Bass drummer: Thunder roll (gold)
+  - Bassist: The Drop (gold)
+  - Conductor: Tuba (green)
+- Placed zones (DJ Turntable, Lighting tech Strobe, Smoke) flash at their real size when they land. They used to flash a small fixed ring.
+- Area circles stay up 0.9 s (was 0.6 s).
+- Unchanged:
+  - Hype, Whirlwind, Last verse and the alt skills already had circles.
+  - Cone moves (Lullaby, Spotlight, Drum roll, Follow spot) show cones.
+  - Encore and Blackout are map-wide.
+
 ## v1.82.558
 - Bard: Last verse is easy to see now, even in the middle of Whirlwind. A big gold "LAST VERSE!" pops above the Bard and a gold circle shows its reach. Everyone covered gets a thick gold ring with a seconds-left counter. The Bard's banner says how many are covered.
 - Bard: tested Whirlwind, then Last verse. Both go off, the team can't drop below 1 HP for 4 s, then the heal lands. (It already worked; it was just hard to see.)
