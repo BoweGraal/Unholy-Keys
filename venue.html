@@ -85,22 +85,22 @@ body.tv-screen:not(.tv-embed) #couchJoin{display:block}#couchLayer.on~#couchJoin
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.571"></script>
-<script src="tune.js?v=1.82.571"></script>
-<script src="gfx.js?v=1.82.571"></script>
-<script src="chip.js?v=1.82.571"></script>
-<script src="assets.js?v=1.82.571"></script>
-<script src="art.js?v=1.82.571"></script>
-<script src="hero.js?v=1.82.571"></script>
-<script src="supabase-config.js?v=1.82.571"></script>
-<script src="accounts.js?v=1.82.571"></script>
-<script src="slots-world.js?v=1.82.571"></script>
-<script src="chart2.js?v=1.82.571"></script>
-<script src="qr.js?v=1.82.571"></script>
-<script src="voice.js?v=1.82.571"></script>
-<script src="instruments.js?v=1.82.571"></script>
-<script src="kart.js?v=1.82.571"></script>
-<script src="explain.js?v=1.82.571"></script>
+<script src="px8.js?v=1.82.573"></script>
+<script src="tune.js?v=1.82.573"></script>
+<script src="gfx.js?v=1.82.573"></script>
+<script src="chip.js?v=1.82.573"></script>
+<script src="assets.js?v=1.82.573"></script>
+<script src="art.js?v=1.82.573"></script>
+<script src="hero.js?v=1.82.573"></script>
+<script src="supabase-config.js?v=1.82.573"></script>
+<script src="accounts.js?v=1.82.573"></script>
+<script src="slots-world.js?v=1.82.573"></script>
+<script src="chart2.js?v=1.82.573"></script>
+<script src="qr.js?v=1.82.573"></script>
+<script src="voice.js?v=1.82.573"></script>
+<script src="instruments.js?v=1.82.573"></script>
+<script src="kart.js?v=1.82.573"></script>
+<script src="explain.js?v=1.82.573"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -1046,7 +1046,7 @@ body.practice #prDance{display:none}
 body.practice.pr-count #danceBtn,body.practice.pr-count #prExit{display:none!important}   /* counting down: just the card and its Skip timer (Exit stays top left) */
 #roundBox .rb-skip{display:block;margin:12px auto 0;pointer-events:auto;cursor:pointer;font:700 13px 'Silkscreen',ui-monospace,monospace;color:#fff;background:#c8407e;border:2px solid #ff8ac8;padding:10px 18px}
 #prWatch{display:none}body.practice:not(.pr-busy):not(.watching) #prWatch{display:block}body.watching #prStart,body.watching #prWatch,body.watching #danceBtn,body.watching #heroBtn{display:none!important}
-body.watching #miniLB .r.me{display:none!important}body.pu-watch #pushBtns,body.pu-watch #puTip,body.pu-watch #moveHint,body.pu-watch #pushPick{display:none!important}
+body.watching #miniLB .r.me{display:none!important}body.watching #ctfUI button,body.watching #ctfTeam,body.watching #ctfHint,body.watching #socTune{display:none!important}body.pu-watch #pushBtns,body.pu-watch #puTip,body.pu-watch #moveHint,body.pu-watch #pushPick{display:none!important}
 #wtSet,#wtSum{position:fixed;inset:0;z-index:950;display:none;align-items:center;justify-content:center;background:rgba(5,3,12,.72);padding:16px}#wtSet.on,#wtSum.on{display:flex}
 #wtSet .bx,#wtSum .bx{background:#120e22;border:3px solid #F5C518;box-shadow:0 0 0 3px #000;padding:18px 20px;width:min(460px,100%);max-height:92vh;overflow:auto;font:12px/1.6 'Press Start 2P',monospace;color:#e8e2ff}
 #wtSum .bx{width:min(760px,100%)}#wtSet h2,#wtSum h2{font-size:16px;color:#F5C518;margin:0 0 10px}#wtSet label{display:block;margin:10px 0 4px;color:#c9c3e6;font-size:10px}
@@ -1348,7 +1348,8 @@ select option,select optgroup{background:#1a1530;color:#fff}select option:checke
   <div id="swimUI"><div id="swBanner">🐠 COIN DIVE</div><div id="swScore">0</div><div id="swHint"></div><button id="swDash" aria-label="Dash">DASH<small>Space</small></button><div id="swStick" aria-label="Flick to dash"><div class="sw-knob"></div><b>FLICK</b></div></div>
   <canvas id="pushCv"></canvas>
   <div id="pushUI"><div id="puTip"></div><div id="pushHud"></div><div id="pushBanner"></div><div id="pushHint"></div><div id="pushHp"><i></i><span></span></div>
-    <div id="wtSet"><div class="bx"><h2>&#128065; WATCH BOTS</h2><div>Ten bots play Beat Battle 5v5 on a loop. Every match deals new heroes. You just watch.</div>
+    <div id="wtSet"><div class="bx"><h2>&#128065; WATCH BOTS</h2><div>Ten bots play on a loop while you watch, with the menu music on.</div>
+      <label for="wtGame">Game</label><select id="wtGame"><option value="push" selected>Beat Battle 5v5 (new heroes every match)</option><option value="ksoc">Soccer Kart 5v5</option></select>
       <label for="wtLv">Bot difficulty</label><select id="wtLv"><option value="0">Easy</option><option value="1">Normal</option><option value="2" selected>Hard</option><option value="3">Expert</option></select>
       <label for="wtMin">Run for</label><select id="wtMin"><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="20" selected>20 minutes</option><option value="30">30 minutes</option><option value="60">1 hour</option><option value="120">2 hours</option><option value="0">Until I stop it</option></select>
       <label for="wtLen">Match length (the song)</label><select id="wtLen"><option value="120000">2 minutes</option><option value="180000">3 minutes</option><option value="240000" selected>4 minutes</option><option value="300000">5 minutes</option></select>
@@ -8624,7 +8625,7 @@ var CTFG=(function(){
     if(ART.MOSH)ART.MOSH.TUG_MS=T("mp.tugMs");}
   setTimeout(function(){ctfTune();TUNE.onChange(ctfTune);},0);
   var sTight=false;   /* kart soccer: R1 held, a little slower, much sharper turning */
-  var soc=false,sZ=0,sVz=0,sBoostHeld=false,sFlipped=false,sHop=-1e9,sFlip=-1e9,sFlipA=0,sFlipK="f",sFlipS=0,REMFL={},sHeld=false,sBoost=1,sBoosting=false,sLastSrv=0,sBall=null,sPred=0,C=ART.CTF,kart=false,ka=0,ma=0,kv=0,nitroT=0,kfx=[],drift=false,dCharge=0,dDir=0,boostT=0,launchCd=0,hopT=0,sparks=[],spr={e:1,on:false},sprWant=false,on=false,map=null,I=null,st=null,me={x:0,y:0},push=[0,0],hold=0,lastT=0,team=0,others={},bots={},banT=0,roundN=0,face=0,cv=null,g=null,GO_BEAT=8;
+  var CW=null,soc=false,sZ=0,sVz=0,sBoostHeld=false,sFlipped=false,sHop=-1e9,sFlip=-1e9,sFlipA=0,sFlipK="f",sFlipS=0,REMFL={},sHeld=false,sBoost=1,sBoosting=false,sLastSrv=0,sBall=null,sPred=0,C=ART.CTF,kart=false,ka=0,ma=0,kv=0,nitroT=0,kfx=[],drift=false,dCharge=0,dDir=0,boostT=0,launchCd=0,hopT=0,sparks=[],spr={e:1,on:false},sprWant=false,on=false,map=null,I=null,st=null,me={x:0,y:0},push=[0,0],hold=0,lastT=0,team=0,others={},bots={},banT=0,roundN=0,face=0,cv=null,g=null,GO_BEAT=8;
   function $(id){return document.getElementById(id);}
   function ctfRound(){return GAME.mode==="ctf"||(typeof ROUND!=="undefined"&&ROUND.mode==="ctf");}
   function songPos(){var p=ROUND.pos();return p>-1e8?p:-1e9;}
@@ -8649,10 +8650,11 @@ var CTFG=(function(){
     if(soc){C.socInit(st,I,Date.now()+400);sHop=sFlip=-1e9;sHeld=false;sZ=0;sVz=0;sBoostHeld=false;sFlipped=false;sBoost=1;sBoosting=false;sLastSrv=0;if(rc&&rc.soc)C.socMirror(st,rc.soc,Date.now());}   /* Kart soccer */
     if(rc){if(rc.teams)st.teams=rc.teams;if(rc.flags)st.flags=rc.flags;if(rc.caps)st.caps=rc.caps;kmirror(rc);}
     ka=ma=team?Math.PI:0;kv=0;nitroT=0;kfx=[];drift=false;dCharge=0;boostT=0;sparks=[];document.body.classList.toggle("ctf-kart",kart);document.body.classList.toggle("ctf-soc",soc);document.body.classList.toggle("kf-items",kart&&!!C.K_ITEMS);
-    team=C.teamOf(st,myId);var sp=C.spawnOf(I,st,myId);me={x:sp[0],y:sp[1]};push=[0,0];hold=0;others={};bots={};spr={e:1,on:false};sprWant=false;wireSprint();
+    CW=soc&&!rc&&window.__ctfWatch&&window.__ctfWatch.on?window.__ctfWatch:null;if(CW){["teams","pos","spin"].forEach(function(f){if(st[f])delete st[f][myId];});if(st.soc){["vel","kz","hop"].forEach(function(f){if(st.soc[f])delete st.soc[f][myId];});}CW.started(st);}   /* watching bots play soccer: you're not on the pitch, the camera follows the ball */
+    team=CW?0:C.teamOf(st,myId);var sp=CW?[I.w/2,I.h/2]:C.spawnOf(I,st,myId);me={x:sp[0],y:sp[1]};push=[0,0];hold=0;others={};bots={};spr={e:1,on:false};sprWant=false;wireSprint();
     cv=$("ctfCv");g=cv.getContext("2d");cv.classList.add("on");document.body.classList.add("gaming-ctf");$("ctfUI").classList.add("on");hud();banner(soc?"⚽ KART SOCCER":kart?"🏎️ KART FLAG":"🚩 CAPTURE THE FLAG","#F5C518");if(soc)setTimeout(function(){if(on&&soc)banner("JUMP · JUMP AGAIN: FLIP · HOLD BOOST","#ff6fae");},2200);else if(kart)setTimeout(function(){if(on&&kart)banner("LAUNCH to fly · IMPACT steals your flag back","#ff6fae");},2200);
   }
-  function stop(){on=false;ctfScreen(null);var wasSoc=soc;soc=false;if(wasSoc){tuneApply();var stb=$("socTune");if(stb)stb.classList.remove("open");}document.body.classList.remove("gaming-ctf","ctf-kart","ctf-soc");var u=$("ctfUI");if(u)u.classList.remove("on");var c=$("ctfCv");if(c)c.classList.remove("on");}
+  function stop(){on=false;CW=null;ctfScreen(null);var wasSoc=soc;soc=false;if(wasSoc){tuneApply();var stb=$("socTune");if(stb)stb.classList.remove("open");}document.body.classList.remove("gaming-ctf","ctf-kart","ctf-soc");var u=$("ctfUI");if(u)u.classList.remove("on");var c=$("ctfCv");if(c)c.classList.remove("on");}
   /* the sprint button (bottom right) and Space / Shift: hold to sprint while the meter has charge */
   /* Kart flag drift: hold to slide, let go for a boost if it charged */
   /* Kart soccer: one button. Press: HOP. Press again in the air: FLIP-KICK the way you're pointing. Keep holding: BOOST (meter) */
@@ -8724,7 +8726,8 @@ var CTFG=(function(){
   function respawn(){var sp=C.spawnOf(I,st,myId);me.x=sp[0];me.y=sp[1];push=[0,0];hold=performance.now()+1500;}
   function nameOf(id){return id===myId?"You":(viewers[id]&&viewers[id].name)||"Someone";}
   function events(ev){(ev||[]).forEach(function(e){
-    if(soc){if(e.k==="goal"){banner((e.by===myId?"YOU SCORED! ":e.own?"OWN GOAL! ":"")+C.TNAME[e.t]+" "+e.s[0]+" - "+e.s[1],C.TEAM[e.t]);if(e.by===myId&&PRACTICE.on)GAME.moshPts(500);setTimeout(function(){if(!on||!soc)return;var sp=C.spawnOf(I,st,myId);me.x=sp[0];me.y=sp[1];kv=0;ka=ma=team?Math.PI:0;sBoost=1;sZ=0;sVz=0;sFlipped=false;},1400);}   /* back to your spot for the kick-off */
+    if(soc&&CW&&e.k==="goal"){try{CW.goal(e);}catch(x){}banner((e.by&&viewers[e.by]?viewers[e.by].name.toUpperCase()+" SCORES! ":e.own?"OWN GOAL! ":"")+C.TNAME[e.t]+" "+e.s[0]+" - "+e.s[1],C.TEAM[e.t]);}
+    else if(soc){if(e.k==="goal"){banner((e.by===myId?"YOU SCORED! ":e.own?"OWN GOAL! ":"")+C.TNAME[e.t]+" "+e.s[0]+" - "+e.s[1],C.TEAM[e.t]);if(e.by===myId&&PRACTICE.on)GAME.moshPts(500);setTimeout(function(){if(!on||!soc)return;var sp=C.spawnOf(I,st,myId);me.x=sp[0];me.y=sp[1];kv=0;ka=ma=team?Math.PI:0;sBoost=1;sZ=0;sVz=0;sFlipped=false;},1400);}   /* back to your spot for the kick-off */
       else if(e.k==="bpad"){var pq=C.socPads(I)[e.i];if(pq)kfx.push({x:pq[0],y:pq[1],r:1.2,t:performance.now(),col:"#F5C518"});if(st.soc){st.soc.pads=st.soc.pads||[0,0,0,0];st.soc.pads[e.i]=Date.now()+C.SOC.PAD_MS;}if(e.id===myId){sBoost=1;banner("BOOST FULL!","#F5C518");}}
       else if(e.k==="kick"){kfx.push({x:st.soc.b.x,y:st.soc.b.y,r:0.9,t:performance.now(),col:"#F5C518"});if(e.id===myId)banner("FLIP KICK!","#F5C518");}
       else if(e.k==="bank"){kfx.push({x:e.x,y:e.y,r:0.7,t:performance.now(),col:"#3DF2FF"});}   /* off the boards: a flash where it hit */
@@ -8764,6 +8767,9 @@ var CTFG=(function(){
     var bnow=beat(),going=bnow>=GO_BEAT;
     /* everyone waits on the start line for the first 8 beats: count it in so nobody thinks it's stuck */
     var cnt=going?0:bnow>=GO_BEAT-4?Math.ceil(GO_BEAT-bnow):bnow>-50?9:-1;if(cnt!==goCnt){if(cnt===0&&goCnt>0)banner("GO!","#4CC38A");else if(cnt>0&&cnt<=4)banner(String(cnt),"#F5C518");else if(cnt===9)banner("GET READY","#F5C518");goCnt=cnt;}
+    if(CW){var wb=st.soc&&st.soc.b;if(wb){me.x+=(wb.x-me.x)*Math.min(1,dt*3);me.y+=(wb.y-me.y)*Math.min(1,dt*3);}   /* watching: the camera eases after the ball; the bots and the ball play on */
+      if(going){botTick(dt,now);events(C.socTick(st,I,Date.now(),dt));var wch=ROUND.chart&&ROUND.chart(),wend=wch?(wch.gameMs||wch.dur||0):0;if(wend&&songPos()>=wend&&!CW.fin){CW.fin=1;var wsc=st.soc?st.soc.score:[0,0];try{CW.done(st,wsc[0]>wsc[1]?0:wsc[1]>wsc[0]?1:2,wsc.slice());}catch(x){}}}
+      return;}
     var sm=C.sprint(spr,sprWant&&going&&now>hold&&Math.hypot(input().x,input().y)>0.2,dt);try{sprintHud();}catch(e){}
     if(kart){var inp2=input(),mg=Math.hypot(inp2.x,inp2.y),spin=(st.spin[myId]||0)>Date.now(),carry=C.carrying(st,myId)>=0;
       if(soc&&(!going||st.soc&&st.soc.ko>Date.now())){var ksp=C.spawnOf(I,st,myId);me.x=ksp[0];me.y=ksp[1];ka=ma=team?Math.PI:0;kv=0;sZ=0;sVz=0;drift=false;dCharge=0;hopT=0;sFlipped=false;sFlip=-1e9;sBoost=1;face=ART.face8(Math.cos(ka),0,face);}   /* lined up on your kick-off spot, facing their goal */
@@ -8863,7 +8869,7 @@ var CTFG=(function(){
     if(vidOn){var bw=Math.max(2,Math.round(V.s/8));g.strokeStyle="#2a2440";g.lineWidth=bw;g.strokeRect(V.X(CS.vid.x)-bw/2,V.Y(CS.vid.y)-bw/2,CS.vid.w*V.s+bw,CS.vid.h*V.s+bw);}
     if(perfHere()&&!soc){C.platform(g,V,CS.plat,now);var psv=PERF_S,pc=ctx;PERF_S=Math.max(1,Math.round(V.s/16));ctx=g;try{drawPerformer(V.X(CS.px),V.Y(CS.py));}finally{PERF_S=psv;ctx=pc;}}   /* the performer, in the middle of the arena on a little stage */
     /* everyone in the game, back to front */
-    var list=[];Object.keys(viewers).forEach(function(id){var vv=viewers[id];if(!vv||vv===PH)return;if(id!==myId&&vv.dance!==4)return;
+    var list=[];Object.keys(viewers).forEach(function(id){var vv=viewers[id];if(!vv||vv===PH)return;if(CW&&id===myId)return;if(id!==myId&&vv.dance!==4)return;
       var o=others[id]||(others[id]={x:vv.x*I.w,y:vv.y*I.h,f:0});var tx=id===myId?me.x:vv.x*I.w,ty=id===myId?me.y:vv.y*I.h;if(soc&&id!==myId&&(beat()<GO_BEAT||st.soc&&st.soc.ko>Date.now())){var osp=C.spawnOf(I,st,id);tx=osp[0];ty=osp[1];o.ka=st.teams[id]?Math.PI:0;}
       if(id===myId){o.x=tx;o.y=ty;}else{var mvx=tx-o.x,mvy=ty-o.y;if(Math.hypot(mvx,mvy)>4){o.x=tx;o.y=ty;}else{o.x+=mvx*0.3;o.y+=mvy*0.3;if(Math.hypot(mvx,mvy)>0.05)o.f=ART.face8(mvx,mvy,o.f);}}
       /* how fast they're going (tiles a second, smoothed) drives a stride: feet step with the distance covered, sprinting lifts the knees */
@@ -9860,7 +9866,7 @@ var PUSHG=(function(){
     /* everyone and the cart, back to front */
     var list=[];Object.keys(viewers).forEach(function(id){var vv=viewers[id];if(!vv||vv===PH||spect&&id===myId)return;if(id!==myId&&vv.dance!==4)return;if(st.teams[id]===undefined&&id!==myId)P.teamOf(st,id);
       var x=id===myId?me.x:vv.x*I.w,y=id===myId?me.y:vv.y*I.h,o=anim[id]||(anim[id]={});if(id!==myId){if(o.px!==undefined){var mx=x-o.px,my=y-o.py;if(Math.hypot(mx,my)>0.03)o.mv=Math.atan2(my,mx);o.sp=Math.hypot(mx,my);}o.px=x;o.py=y;}
-      var wdt=Math.min(0.1,Math.max(0.001,(now-(o.wt||now))/1000)),wd=o.wpx!==undefined?Math.hypot(x-o.wpx,y-o.wpy):0;if(wd>2)wd=0;o.wt=now;o.wpx=x;o.wpy=y;o.wph=(o.wph||0)+wd*2.5;o.wsp=(o.wsp||0)*0.75+(wd/wdt)*0.25;   /* feet step with the ground actually covered, not the clock */
+      var wdt=Math.min(0.1,Math.max(0.001,(now-(o.wt||now))/1000)),wd=o.wpx!==undefined?Math.hypot(x-o.wpx,y-o.wpy):0;if(wd>2)wd=0;o.wt=now;o.wpx=x;o.wpy=y;o.wph=(o.wph||0)+Math.min(wd*1.15,wdt*5.2);o.wsp=(o.wsp||0)*0.75+(wd/wdt)*0.25;   /* feet step with the ground actually covered, not the clock */
       list.push({id:id,v:vv,x:x,y:y});});
     list.push({cart:1,y:cp[1]+0.3});list.sort(function(a,b){return a.y-b.y;});
     var sc=Math.max(1,Math.round(V.s/16)),saved=ctx,sDir=AVDIR,bars=[];ctx=g;
@@ -12465,37 +12471,44 @@ var PRACTICE=(function(){
   function wtLeft(){return WT&&WT.until?Math.max(0,WT.until-Date.now()):-1;}
   function wtMinTx(ms){var m=Math.round(ms/6000)/10;return (m%1?m.toFixed(1):String(m))+" min";}
   function wtFmt(ms){var s2=Math.round(ms/1000);return Math.floor(s2/60)+":"+("0"+s2%60).slice(-2);}
-  function wtInfo(){var el=document.getElementById("wtInfo");if(!el||!WT)return;var L=wtLeft(),w=WT.wins;el.textContent="MATCH "+WT.n+" · "+WTH[WT.lv].toUpperCase()+" · RED "+w[0]+" BLUE "+w[1]+(w[2]?" DRAW "+w[2]:"")+(L>=0?" · "+wtFmt(L)+" LEFT":"");}
+  function wtInfo(){var el=document.getElementById("wtInfo");if(!el||!WT)return;var L=wtLeft(),w=WT.wins;el.textContent=(WT.game==="ksoc"?"SOCCER":"BEAT BATTLE")+" · MATCH "+WT.n+" · "+WTH[WT.lv].toUpperCase()+" · RED "+w[0]+" BLUE "+w[1]+(w[2]?" DRAW "+w[2]:"")+(L>=0?" · "+wtFmt(L)+" LEFT":"");}
   function wtNext(){if(!WT)return;if(WT.until&&Date.now()>=WT.until){wtEnd();return;}WT.n++;WT.cur=null;window.ukForceDiff=WT.lv;var beats=[];for(var i=0;i<Math.ceil(WT.len/500)+40;i++)beats.push(i*500);
-    window.__testChart={bpm:120,beats:beats,steps:[],dur:WT.len};window.__pushWatch=WT;window.ukPushTest(10);wtInfo();}
+    window.__testChart={bpm:120,beats:beats,steps:[],dur:WT.len};if(WT.game==="ksoc"){window.__pushWatch=null;window.__ctfWatch=WT;window.ukKsocTest(10);}else{window.__ctfWatch=null;window.__pushWatch=WT;window.ukPushTest(10);}wtInfo();}
   function wtRecord(st,t){if(!WT||WT.cur&&WT.cur.done)return;var S=st.stat||{},m={n:WT.n,win:t,ms:Date.now()-(WT.cur?WT.cur.t0:Date.now()),comp:[[],[]]};
     Object.keys(st.teams).forEach(function(id){if(id.indexOf("bot")!==0)return;var c=st.cls[id],tm=st.teams[id];if(!c)return;var T=WT.tally[c]||(WT.tally[c]={g:0,w:0,d:0,dmg:0,heal:0,kos:0,deaths:0});
       T.g++;if(t===tm)T.w++;else if(t===2)T.d++;T.dmg+=(S.dmg&&S.dmg[id])||0;T.heal+=(S.heal&&S.heal[id])||0;T.kos+=(st.kos&&st.kos[id])||0;T.deaths+=(st.deaths&&st.deaths[id])||0;m.comp[tm]&&m.comp[tm].push(c);});
     WT.wins[t>1?2:t]++;WT.games.push(m);if(WT.cur)WT.cur.done=true;wtInfo();}
-  function wtStart(o){WT={on:true,lv:o.lv,until:o.mins>0?Date.now()+o.mins*60000:0,mins:o.mins,len:o.len,n:0,tally:{},games:[],wins:[0,0,0],cur:null,
+  function wtStart(o){WT={on:true,game:o.game||"push",goals:{},lv:o.lv,until:o.mins>0?Date.now()+o.mins*60000:0,mins:o.mins,len:o.len,n:0,tally:{},games:[],wins:[0,0,0],cur:null,
       started:function(st){WT.cur={t0:Date.now(),done:false};},
-      done:function(st,t){wtRecord(st,t);var my=WT;setTimeout(function(){if(WT!==my)return;stopAll();setTimeout(function(){if(WT===my)wtNext();},1500);},9000);}};   /* the scoreboard shows ~9 s, then the next match */
-    document.body.classList.add("watching");document.body.classList.remove("pr-open");clearInterval(wtTimer);wtTimer=setInterval(function(){wtInfo();if(WT&&WT.until&&Date.now()>=WT.until&&!document.body.classList.contains("pr-busy"))wtEnd();},1000);wtNext();}
+      goal:function(e){var nm=e.by&&viewers[e.by]?viewers[e.by].name:null;if(nm&&!e.own)WT.goals[nm]=(WT.goals[nm]||0)+1;},
+      done:function(st,t,score){if(WT.game==="ksoc"){if(WT.cur&&WT.cur.done)return;WT.games.push({n:WT.n,win:t,score:score||[0,0]});WT.wins[t>1?2:t]++;if(WT.cur)WT.cur.done=true;wtInfo();}else wtRecord(st,t);var my=WT;setTimeout(function(){if(WT!==my)return;stopAll();setTimeout(function(){if(WT===my)wtNext();},1500);},WT.game==="ksoc"?5000:9000);}};   /* the scoreboard shows ~9 s, then the next match */
+    document.body.classList.add("watching");try{MENUMUSIC.start({type:"click",isTrusted:true});}catch(e){}   /* the chill menu songs play under the matches */
+    document.body.classList.remove("pr-open");clearInterval(wtTimer);wtTimer=setInterval(function(){wtInfo();if(WT&&WT.until&&Date.now()>=WT.until&&!document.body.classList.contains("pr-busy"))wtEnd();},1000);wtNext();}
   var wtTimer=null;
-  function wtEnd(){var R=WT;WT=null;window.__pushWatch=null;clearInterval(wtTimer);document.body.classList.remove("watching");try{stopAll();}catch(e){}if(R)wtSummary(R);}
+  function wtEnd(){var R=WT;WT=null;window.__pushWatch=null;window.__ctfWatch=null;clearInterval(wtTimer);document.body.classList.remove("watching");try{stopAll();}catch(e){}if(R)wtSummary(R);}
   function wtRows(R){return Object.keys(R.tally).map(function(c){var T=R.tally[c],P2=window.ART&&ART.PUSH,nm=P2&&P2.CLASSES[c]?P2.CLASSES[c].name:c,rl=P2&&P2.ROLE?({tank:"Tank",heal:"Support",dps:"Damage"}[P2.R2?P2.R2(c):P2.ROLE[c]]||""):"";
       return {c:c,name:nm,role:rl,g:T.g,wr:T.g?Math.round((T.w+T.d*0.5)/T.g*100):0,dmg:T.g?Math.round(T.dmg/T.g):0,heal:T.g?Math.round(T.heal/T.g):0,kos:T.g?(T.kos/T.g).toFixed(1):"0",deaths:T.g?(T.deaths/T.g).toFixed(1):"0"};}).sort(function(a,b){return b.wr-a.wr||b.g-a.g;});}
-  function wtText(R){var rows=wtRows(R),played=R.games.length;return "Watch bots: "+played+" matches, "+WTH[R.lv]+" bots, "+wtMinTx(R.len)+" songs\nRed "+R.wins[0]+" / Blue "+R.wins[1]+(R.wins[2]?" / Draw "+R.wins[2]:"")+"\n\nHero | Role | Games | Win % | Dmg/game | Heal/game | KOs/game | Deaths/game\n"+rows.map(function(r){return [r.name,r.role,r.g,r.wr+"%",r.dmg,r.heal,r.kos,r.deaths].join(" | ");}).join("\n");}
+  function wtText(R){var rows=wtRows(R),played=R.games.length;if(R.game==="ksoc"){var so=wtSocText(R);return "Watch bots: Soccer Kart, "+played+" matches, "+WTH[R.lv]+" bots\nRed "+R.wins[0]+" / Blue "+R.wins[1]+(R.wins[2]?" / Draw "+R.wins[2]:"")+", "+so.gl+" goals\n\n"+so.lines.join("\n")+(so.top.length?"\n\nTop scorers: "+so.top.map(function(n){return n+" "+R.goals[n];}).join(", "):"");}return "Watch bots: "+played+" matches, "+WTH[R.lv]+" bots, "+wtMinTx(R.len)+" songs\nRed "+R.wins[0]+" / Blue "+R.wins[1]+(R.wins[2]?" / Draw "+R.wins[2]:"")+"\n\nHero | Role | Games | Win % | Dmg/game | Heal/game | KOs/game | Deaths/game\n"+rows.map(function(r){return [r.name,r.role,r.g,r.wr+"%",r.dmg,r.heal,r.kos,r.deaths].join(" | ");}).join("\n");}
+  function wtSocText(R){var g=R.games,gl=g.reduce(function(a,m){return a+m.score[0]+m.score[1];},0),top=Object.keys(R.goals).sort(function(a,b){return R.goals[b]-R.goals[a];});
+    return {gl:gl,top:top,lines:g.map(function(m){return "Match "+m.n+": Red "+m.score[0]+" - "+m.score[1]+" Blue"+(m.win===2?" (draw)":"");})};}
   function wtSummary(R){var box=document.getElementById("wtSumIn"),rows=wtRows(R),played=R.games.length;WT_LAST=R;
+    if(R.game==="ksoc"){var so=wtSocText(R);box.innerHTML=!played?"<p>No match finished before you stopped.</p>":"<p>Soccer Kart · "+played+" match"+(played>1?"es":"")+" · "+WTH[R.lv]+" bots · "+wtMinTx(R.len)+" matches<br>Red won "+R.wins[0]+", Blue won "+R.wins[1]+(R.wins[2]?", "+R.wins[2]+" draw"+(R.wins[2]>1?"s":""):"")+" · "+so.gl+" goal"+(so.gl===1?"":"s")+" ("+(so.gl/played).toFixed(1)+" a match)</p>"+
+      "<table><tr><th>Match</th><th>Red</th><th>Blue</th><th>Result</th></tr>"+R.games.map(function(m){return "<tr><td>"+m.n+"</td><td>"+m.score[0]+"</td><td>"+m.score[1]+"</td><td>"+(m.win===2?"Draw":m.win===0?"Red":"Blue")+"</td></tr>";}).join("")+"</table>"+
+      (so.top.length?"<p style='margin-top:10px'>Top scorers: "+so.top.slice(0,5).map(function(n){return n+" "+R.goals[n];}).join(", ")+"</p>":"");document.getElementById("wtSum").classList.add("on");return;}
     if(!played){box.innerHTML="<p>No match finished before you stopped.</p>";}
     else box.innerHTML="<p>"+played+" match"+(played>1?"es":"")+" · "+WTH[R.lv]+" bots · "+wtMinTx(R.len)+" songs<br>Red won "+R.wins[0]+", Blue won "+R.wins[1]+(R.wins[2]?", "+R.wins[2]+" draw"+(R.wins[2]>1?"s":""):"")+"</p><table><tr><th>Hero</th><th>Role</th><th>Games</th><th>Win %</th><th>Dmg/game</th><th>Heal/game</th><th>KOs</th><th>Deaths</th></tr>"+
       rows.map(function(r){return "<tr><td>"+r.name+"</td><td>"+r.role+"</td><td>"+r.g+"</td><td>"+r.wr+"%</td><td>"+r.dmg+"</td><td>"+r.heal+"</td><td>"+r.kos+"</td><td>"+r.deaths+"</td></tr>";}).join("")+"</table><div class='note'>Win % counts a draw as half a win. KOs and deaths are per game. Bots pick heroes their team needs (one tank, two supports, two damage), so tanks and supports show up more often.</div>";
     document.getElementById("wtSum").classList.add("on");}
   var WT_LAST=null;
   (function(){var $w=function(id){return document.getElementById(id);};
-    if($w("prWatch"))$w("prWatch").onclick=function(e){e.preventDefault();try{var sv=JSON.parse(localStorage.getItem("uk_watch")||"null");if(sv){$w("wtLv").value=String(sv.lv);$w("wtMin").value=String(sv.mins);$w("wtLen").value=String(sv.len);}}catch(x){}$w("wtSet").classList.add("on");$w("wtGo").focus();};
+    if($w("prWatch"))$w("prWatch").onclick=function(e){e.preventDefault();try{var sv=JSON.parse(localStorage.getItem("uk_watch")||"null");if(sv){if(sv.game)$w("wtGame").value=sv.game;$w("wtLv").value=String(sv.lv);$w("wtMin").value=String(sv.mins);$w("wtLen").value=String(sv.len);}}catch(x){}$w("wtSet").classList.add("on");$w("wtGo").focus();};
     if($w("wtX"))$w("wtX").onclick=function(){$w("wtSet").classList.remove("on");};
-    if($w("wtGo"))$w("wtGo").onclick=function(){var o={lv:+$w("wtLv").value,mins:+$w("wtMin").value,len:+$w("wtLen").value};try{localStorage.setItem("uk_watch",JSON.stringify(o));}catch(x){}$w("wtSet").classList.remove("on");wtStart(o);};
+    if($w("wtGo"))$w("wtGo").onclick=function(){var o={game:$w("wtGame").value,lv:+$w("wtLv").value,mins:+$w("wtMin").value,len:+$w("wtLen").value};try{localStorage.setItem("uk_watch",JSON.stringify(o));}catch(x){}$w("wtSet").classList.remove("on");wtStart(o);};
     if($w("wtStop"))$w("wtStop").onclick=function(){wtEnd();};
     if($w("wtClose"))$w("wtClose").onclick=function(){$w("wtSum").classList.remove("on");};
-    if($w("wtAgain"))$w("wtAgain").onclick=function(){$w("wtSum").classList.remove("on");if(WT_LAST)wtStart({lv:WT_LAST.lv,mins:WT_LAST.mins,len:WT_LAST.len});};
+    if($w("wtAgain"))$w("wtAgain").onclick=function(){$w("wtSum").classList.remove("on");if(WT_LAST)wtStart({game:WT_LAST.game,lv:WT_LAST.lv,mins:WT_LAST.mins,len:WT_LAST.len});};
     if($w("wtCopy"))$w("wtCopy").onclick=function(){if(!WT_LAST)return;var t=wtText(WT_LAST);try{navigator.clipboard.writeText(t);$w("wtCopy").textContent="Copied";setTimeout(function(){$w("wtCopy").textContent="Copy as text";},1500);}catch(x){}};})();
-  window.ukWatch=function(o){wtStart(o||{lv:2,mins:5,len:120000});};window.ukWatchState=function(){return WT?{n:WT.n,wins:WT.wins.slice(),games:WT.games.length,tally:JSON.parse(JSON.stringify(WT.tally))}:null;};window.ukWatchEnd=function(){wtEnd();};   /* tests */
+  window.ukWatch=function(o){wtStart(o||{lv:2,mins:5,len:120000});};window.ukWatchState=function(){return WT?{n:WT.n,wins:WT.wins.slice(),games:WT.games.length,tally:JSON.parse(JSON.stringify(WT.tally)),goals:WT.goals,last:WT.games[WT.games.length-1]}:null;};window.ukWatchEnd=function(){wtEnd();};   /* tests */
   window.ukWalkTest=function(nb){var my=++job;makeBots(nb===undefined?3:nb);mode=window.__testMode||"walk";window.__testMode=null;battle=false;n++;var beats=[];for(var i=0;i<600;i++)beats.push(i*500);
     chart=window.__testChart||{bpm:120,beats:beats,steps:[],dur:300000};window.__testChart=null;var off=window.__testPos||0;window.__testPos=0;var tIce=!!window.__testIce;window.__testIce=0;ROUND.onMsg({type:"round",phase:"countdown",n:n,mode:mode,ice:tIce,kflag:!!window.__testKflag||!!window.__testKsoc,ksoc:!!window.__testKsoc,chart:chart,ms:800,title:mode==="push"?"Push test":mode==="ctf"?"CTF test":mode==="ski"?"Ski test":mode==="pipe"?"Pipe test":"Walk test"});
     setTimeout(function(){if(my===job)afterStart(my,-off);},800);};
@@ -12982,7 +12995,8 @@ var MENUMUSIC=(function(){
   try{if(navigator.audioSession)navigator.audioSession.type="playback";}catch(e){}
   function menuOn(){var j=document.getElementById("joinScreen");return !!j&&!j.classList.contains("hidden")&&getComputedStyle(j).display!=="none";}
   /* it also keeps playing in practice while you're just on the dance floor or free dancing (no round or other game running) */
-  function want(){var b=document.body,g=b&&b.getAttribute("data-game");return menuOn()||(!!b&&b.classList.contains("practice")&&!b.classList.contains("pr-busy")&&(!g||g==="free"))||partyIdle(b,g);}
+  function want(){var b=document.body,g=b&&b.getAttribute("data-game");if(b&&b.classList.contains("watching"))return true;   /* Watch bots: the chill menu songs play under the matches */
+    return menuOn()||(!!b&&b.classList.contains("practice")&&!b.classList.contains("pr-busy")&&(!g||g==="free"))||partyIdle(b,g);}
   /* hosting a party: the normal music plays from the host's phone (so out of the TV when it's mirrored) whenever no song is on:
      jam time, the game vote, the breaks between songs */
   function partyIdle(b,g){try{if(!b||!b.classList.contains("party-host")||!window.PARTYHOST||!PARTYHOST.on)return false;var e=PARTYHOST.eng(),s=e&&e.state();
@@ -13048,10 +13062,10 @@ var MENUMUSIC=(function(){
   window.ukMenuMusicBreak=function(how){if(!a)return;if(how==="pause")a.pause();else if(how==="ctx"&&ac)ac.suspend();else if(how==="src"){a.src="songs/nope.mp3";}};   /* test: break it on purpose */
   window.ukMenuMusic=function(){return{held:sysHeld,ctx:ac?ac.state:null,started:started,muted:muted,vol:+vol.toFixed(3),paused:a?a.paused:null,src:a?a.src:null,menu:menuOn(),want:want(),track:LIST[cur],gain:!!gn,plain:plain,heal:heal,t:a?+a.currentTime.toFixed(1):0};};
   /* a game's song is starting: the menu music stops now, whatever state it's in */
-  function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
-  return{get on(){return started;},kill:kill};
-})();
-var PAGE_VERSION="1.82.571",SERVER_VERSION="";
+  function kill(){if(!a||document.body.classList.contains("watching"))return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
+  return{get on(){return started;},kill:kill,start:start,get pos(){return a?a.currentTime:-1;}};
+})();window.ukMenuMusic=function(){return MENUMUSIC;};
+var PAGE_VERSION="1.82.573",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -14601,8 +14615,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.571"></script>
-<script src="keyquest.js?v=1.82.571"></script>
+<script src="lab.js?v=1.82.573"></script>
+<script src="keyquest.js?v=1.82.573"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and

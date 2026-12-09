@@ -1688,6 +1688,17 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.573 — Beat Battle: slower running feet
+- Heroes' legs step about 5 times a second at full speed (was about 11). They step once per ~0.9 tile covered, so the feet match the ground better.
+- Slow moves (slowed, whirlwind) step slower too. Standing still stops the feet as before.
+
+## v1.82.572 — Watch bots: Soccer Kart + menu music
+- Practice → Watch bots → Game: pick **Soccer Kart 5v5**. Ten bots play; you're not on the pitch, the camera follows the ball.
+- Goal banners name the scorer. The bar shows SOCCER · MATCH n · RED/BLUE wins. Next match starts ~5 s after the clock hits 0.
+- The summary lists each score, wins/draws, goals per match and top scorers. Copy works.
+- The chill menu songs play under Watch bots matches (both games). They stop when you stop watching.
+- Beat Battle watch still works the same.
+
 ## v1.82.571
 - New on the practice floor: Watch bots (eye button). Ten bots play Beat Battle 5v5 on a loop while you watch. You aren't in the match.
   - Setup: bot difficulty (Easy / Normal / Hard / Expert), how long to run (5 min to 2 hours, or until you stop it), and match length (2–5 min).
