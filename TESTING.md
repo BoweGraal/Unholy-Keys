@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.566
+- Singer's Song looks like a heal now: green and mint rings, all three notes are green heal notes, and little + sparkles drift up off the wave. It still shows gold on a beat crit. Enemies it hits still show red damage numbers.
+- Singer's Encore button shows how many teammates it would bring back right now: a "×2" badge in the corner. It's grey at ×0 and glows green when someone's down. On PC and TV the skill bar label reads "ENCORE ×2".
+
 ## v1.82.565: role balance pass (needs a Render redeploy for online games)
 - Tanks hit less, so their value is HP and control:
   - Bass drummer cymbal 50 → 30
