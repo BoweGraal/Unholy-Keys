@@ -1688,6 +1688,16 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.563
+- Fairy on a phone gets two sticks like the Bard. The red HARP stick always sends damage notes. The green HEAL stick sends healing notes to a teammate. The heal switch button is gone in this layout, and the controller and PC controls are unchanged.
+- Fairy's harp:
+  - Facing you, she holds it in front of her chest, below her face, with one hand on the pillar and one in the strings. It used to stick out to her right with an arm stretched across.
+  - Facing down-left or down-right, it's held in close and low, so it no longer covers her face.
+
+## v1.82.562
+- Singer: every Song attack goes through now. The attack button repeated every 0.52 s but the server only takes one every 0.65 s, so about half were thrown away. Real Song damage and healing go from about 21 to 34 per second.
+- New: tools/dps-sim.js runs every hero through art.js (the same rules as the server) and measures weapon, spell and super damage and healing. Run it with: node tools/dps-sim.js > dps.json
+
 ## v1.82.561
 - Phone in landscape, practice floor: you can walk all the way down to the bottom. It used to stop about halfway, because the hidden chat bar still kept 160px free.
 - Practice: the "Instrument / Mode / Tempo" text no longer sits under the Leave practice button.
