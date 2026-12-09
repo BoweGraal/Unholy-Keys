@@ -85,22 +85,22 @@ body.tv-screen:not(.tv-embed) #couchJoin{display:block}#couchLayer.on~#couchJoin
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.560"></script>
-<script src="tune.js?v=1.82.560"></script>
-<script src="gfx.js?v=1.82.560"></script>
-<script src="chip.js?v=1.82.560"></script>
-<script src="assets.js?v=1.82.560"></script>
-<script src="art.js?v=1.82.560"></script>
-<script src="hero.js?v=1.82.560"></script>
-<script src="supabase-config.js?v=1.82.560"></script>
-<script src="accounts.js?v=1.82.560"></script>
-<script src="slots-world.js?v=1.82.560"></script>
-<script src="chart2.js?v=1.82.560"></script>
-<script src="qr.js?v=1.82.560"></script>
-<script src="voice.js?v=1.82.560"></script>
-<script src="instruments.js?v=1.82.560"></script>
-<script src="kart.js?v=1.82.560"></script>
-<script src="explain.js?v=1.82.560"></script>
+<script src="px8.js?v=1.82.561"></script>
+<script src="tune.js?v=1.82.561"></script>
+<script src="gfx.js?v=1.82.561"></script>
+<script src="chip.js?v=1.82.561"></script>
+<script src="assets.js?v=1.82.561"></script>
+<script src="art.js?v=1.82.561"></script>
+<script src="hero.js?v=1.82.561"></script>
+<script src="supabase-config.js?v=1.82.561"></script>
+<script src="accounts.js?v=1.82.561"></script>
+<script src="slots-world.js?v=1.82.561"></script>
+<script src="chart2.js?v=1.82.561"></script>
+<script src="qr.js?v=1.82.561"></script>
+<script src="voice.js?v=1.82.561"></script>
+<script src="instruments.js?v=1.82.561"></script>
+<script src="kart.js?v=1.82.561"></script>
+<script src="explain.js?v=1.82.561"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -1083,7 +1083,7 @@ body.practice #chatPanel,body.practice #talkBtn,body.practice #voiceBtn,body.pra
 @keyframes vtPulse{0%,100%{box-shadow:4px 4px 0 #000}50%{box-shadow:0 0 0 4px rgba(127,119,221,.6),4px 4px 0 #000}}#voiceBtn.song{border-color:#8f88b8;color:#8f88b8}#voiceBtn.talk{background:#1f3a2c}
 body.practice #moveCtl{bottom:calc(var(--chatH) + 18px)}
 body.practice #moveHint{bottom:190px}
-body.practice #hudBR{bottom:18px}
+body.practice #hudBR{display:none}   /* the live show's instrument / tempo box: it sat under the practice buttons and means nothing in practice */
 body.embed #prBar{top:12px}
 body.embed #roundBox{top:12px}
 body.practice:not(.pr-busy) #roundBox{top:180px}
@@ -3442,7 +3442,7 @@ function floorMaxY(){
   if(typeof DRAGON!=="undefined"&&DRAGON.on)return DRAGON.maxY();
   if(typeof DUNGEON!=="undefined"&&DUNGEON.dunOn())return DUNGEON.maxY();
   if(typeof SWEEP!=="undefined"&&SWEEP.sweepOn())return SWEEP.maxY();   /* the supermarket: right down to the checkouts */   /* the dungeon: the whole room (the hidden chat still has a size in landscape) */   /* dragon riders: the whole sky (a landscape phone lost half of it to the chat's space) */
-  var cp=document.getElementById("chatPanel"),top=cp&&getComputedStyle(cp).display!=="none"?cp.getBoundingClientRect().top:H-160;
+  var cp=document.getElementById("chatPanel"),top=cp&&getComputedStyle(cp).display!=="none"?cp.getBoundingClientRect().top:(W>H?H-18:H-160);   /* no chat showing (practice): a landscape phone gets the whole floor. It used to keep 160px free, half of a 390px-tall screen */
   return Math.min(FLOOR_BOTTOM-0.02,(top-14)/H);
 }
 /* the joystick: drag anywhere in the ring; how far you pull sets how fast you walk */
@@ -12973,7 +12973,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a)return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill};
 })();
-var PAGE_VERSION="1.82.560",SERVER_VERSION="";
+var PAGE_VERSION="1.82.561",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -14523,8 +14523,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.560"></script>
-<script src="keyquest.js?v=1.82.560"></script>
+<script src="lab.js?v=1.82.561"></script>
+<script src="keyquest.js?v=1.82.561"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and

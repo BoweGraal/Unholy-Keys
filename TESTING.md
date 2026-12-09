@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.561
+- Phone in landscape, practice floor: you can walk all the way down to the bottom. It used to stop about halfway, because the hidden chat bar still kept 160px free.
+- Practice: the "Instrument / Mode / Tempo" text no longer sits under the Leave practice button.
+
 ## v1.82.560
 - New game (story.html) character maker: the preview no longer spins on its own. It stands facing you.
 - Under each preview: SPIN turns spinning on or off. Stopping goes back to facing you. ↺ / ↻ turn one step and hold that side. Your choice is remembered.
