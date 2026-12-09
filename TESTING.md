@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.564
+- Bard's Last verse description says 5 s again. Supers get a ×1.25 boost when the game loads, so it really lasts 5 s and heals 150. The 4 s text in 558 was wrong.
+
 ## v1.82.563
 - Fairy on a phone gets two sticks like the Bard. The red HARP stick always sends damage notes. The green HEAL stick sends healing notes to a teammate. The heal switch button is gone in this layout, and the controller and PC controls are unchanged.
 - Fairy's harp:
