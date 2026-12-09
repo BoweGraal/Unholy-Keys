@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.569 (needs a Render redeploy for online games)
+- Bard: the combo finishers no longer heal the whole team at full strength. The Chord (three green swings) and Power chord (mixed) now share a pool of twice their heal across everyone they reach. Chord: one or two teammates get the full 38; three get 25 each; four get 19 each. The Bard's own self-heal is unchanged.
+- Bard team healing per second: 1 teammate 68 (unchanged), 2 teammates 93, 3 teammates 92 (was 117), 4 teammates 93 (was 142). The Singer stays the group healer.
+- Try it: swing green through a crowd of teammates. Each should get noticeably less than a lone teammate does.
+
 ## v1.82.568
 - Placed counters: Roadie's and Pyro tech's spell buttons show how many you have out. Roadie: Speaker stack and Cable trap. Pyro tech: Pyro cannon and Flame jet.
 - The badge reads e.g. "1/2". It's grey at 0, blue when some are out, and orange when all are out, meaning the next one replaces your oldest.
