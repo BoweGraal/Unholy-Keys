@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.558
+- Bard: Last verse is easy to see now, even in the middle of Whirlwind. A big gold "LAST VERSE!" pops above the Bard and a gold circle shows its reach. Everyone covered gets a thick gold ring with a seconds-left counter. The Bard's banner says how many are covered.
+- Bard: tested Whirlwind, then Last verse. Both go off, the team can't drop below 1 HP for 4 s, then the heal lands. (It already worked; it was just hard to see.)
+- Bard's Last verse text now says 4 s (it said 5 s, but it has always lasted 4).
+
 ## v1.82.557
 - PC main menu fills the screen. On a big monitor the logo, your character and the buttons scale up together (about 1.4× at 1920×850, 2.2× at 2560×1300), with no scrollbar. Resize the window and it re-fits. Phones and small windows are unchanged.
 
