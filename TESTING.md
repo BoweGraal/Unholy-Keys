@@ -1688,6 +1688,57 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.565: role balance pass (needs a Render redeploy for online games)
+- Tanks hit less, so their value is HP and control:
+  - Bass drummer cymbal 50 → 30
+  - Bassist maul 29/29/56 → 22/22/42
+  - Bouncer shoves 30/30/38 → 25/25/32
+  - Pit boss pellets 7 → 8
+- Damage hits more:
+  - Shredder bolt 20 → 22, Power slide 20 → 35
+  - Drummer sticks 16 → 19, Fill 25 → 40, Drum solo hits about 35% softer (680 → about 440 total)
+  - Blade dancer Pirouette 32 → 50
+  - Keytar shot 24–100 → 34–140
+- Utility:
+  - DJ records 20 → 23
+  - Pit boss Hook 25 → 35
+  - Lighting tech Spotlight 15 → 30
+  - Pyro cannon bursts 24 → 20
+- Healers:
+  - Fairy damage notes 24 → 17 (heal notes unchanged)
+  - Conductor baton heal 24 → 26
+  - Bard lute heal 22 → 33
+  - Singer Song 22 dmg / 22 heal → 27 / 38
+  - Singer Backup dancers' kick 6 → 10
+- Expected per second, one target, no crits (from tools/dps-sim.js):
+  - Tanks 56–77 with spells
+  - Damage 78–111
+  - Utility 73–93
+  - Healers 49–64 damage, 59–93 healing
+- Play-test: tanks should feel tanky but not the top damage. The Keytar's full charge should nearly two-shot a damage hero. The Singer should feel like a real healer. The Fairy should have to choose between hurting and healing.
+
+## v1.82.564
+- Bard's Last verse description says 5 s again. Supers get a ×1.25 boost when the game loads, so it really lasts 5 s and heals 150. The 4 s text in 558 was wrong.
+
+## v1.82.563
+- Fairy on a phone gets two sticks like the Bard. The red HARP stick always sends damage notes. The green HEAL stick sends healing notes to a teammate. The heal switch button is gone in this layout, and the controller and PC controls are unchanged.
+- Fairy's harp:
+  - Facing you, she holds it in front of her chest, below her face, with one hand on the pillar and one in the strings. It used to stick out to her right with an arm stretched across.
+  - Facing down-left or down-right, it's held in close and low, so it no longer covers her face.
+
+## v1.82.562
+- Singer: every Song attack goes through now. The attack button repeated every 0.52 s but the server only takes one every 0.65 s, so about half were thrown away. Real Song damage and healing go from about 21 to 34 per second.
+- New: tools/dps-sim.js runs every hero through art.js (the same rules as the server) and measures weapon, spell and super damage and healing. Run it with: node tools/dps-sim.js > dps.json
+
+## v1.82.561
+- Phone in landscape, practice floor: you can walk all the way down to the bottom. It used to stop about halfway, because the hidden chat bar still kept 160px free.
+- Practice: the "Instrument / Mode / Tempo" text no longer sits under the Leave practice button.
+
+## v1.82.560
+- New game (story.html) character maker: the preview no longer spins on its own. It stands facing you.
+- Under each preview: SPIN turns spinning on or off. Stopping goes back to facing you. ↺ / ↻ turn one step and hold that side. Your choice is remembered.
+- Controller: □ / X toggles spin. Keyboard: V.
+
 ## v1.82.559
 - Beat Battle: every area buff or debuff now flashes its exact area as a filled circle when it goes off:
   - Fairy: Tempo (cyan), Dance party (pink)
