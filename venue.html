@@ -85,22 +85,22 @@ body.tv-screen:not(.tv-embed) #couchJoin{display:block}#couchLayer.on~#couchJoin
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.574"></script>
-<script src="tune.js?v=1.82.574"></script>
-<script src="gfx.js?v=1.82.574"></script>
-<script src="chip.js?v=1.82.574"></script>
-<script src="assets.js?v=1.82.574"></script>
-<script src="art.js?v=1.82.574"></script>
-<script src="hero.js?v=1.82.574"></script>
-<script src="supabase-config.js?v=1.82.574"></script>
-<script src="accounts.js?v=1.82.574"></script>
-<script src="slots-world.js?v=1.82.574"></script>
-<script src="chart2.js?v=1.82.574"></script>
-<script src="qr.js?v=1.82.574"></script>
-<script src="voice.js?v=1.82.574"></script>
-<script src="instruments.js?v=1.82.574"></script>
-<script src="kart.js?v=1.82.574"></script>
-<script src="explain.js?v=1.82.574"></script>
+<script src="px8.js?v=1.82.575"></script>
+<script src="tune.js?v=1.82.575"></script>
+<script src="gfx.js?v=1.82.575"></script>
+<script src="chip.js?v=1.82.575"></script>
+<script src="assets.js?v=1.82.575"></script>
+<script src="art.js?v=1.82.575"></script>
+<script src="hero.js?v=1.82.575"></script>
+<script src="supabase-config.js?v=1.82.575"></script>
+<script src="accounts.js?v=1.82.575"></script>
+<script src="slots-world.js?v=1.82.575"></script>
+<script src="chart2.js?v=1.82.575"></script>
+<script src="qr.js?v=1.82.575"></script>
+<script src="voice.js?v=1.82.575"></script>
+<script src="instruments.js?v=1.82.575"></script>
+<script src="kart.js?v=1.82.575"></script>
+<script src="explain.js?v=1.82.575"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -1046,7 +1046,7 @@ body.practice #prDance{display:none}
 body.practice.pr-count #danceBtn,body.practice.pr-count #prExit{display:none!important}   /* counting down: just the card and its Skip timer (Exit stays top left) */
 #roundBox .rb-skip{display:block;margin:12px auto 0;pointer-events:auto;cursor:pointer;font:700 13px 'Silkscreen',ui-monospace,monospace;color:#fff;background:#c8407e;border:2px solid #ff8ac8;padding:10px 18px}
 #prWatch{display:none}body.practice:not(.pr-busy):not(.watching) #prWatch{display:block}body.watching #prStart,body.watching #prWatch,body.watching #danceBtn,body.watching #heroBtn{display:none!important}
-body.watching #miniLB .r.me{display:none!important}body.watching #ctfUI button,body.watching #ctfTeam,body.watching #ctfHint{display:none!important}body.pu-watch #pushBtns,body.pu-watch #puTip,body.pu-watch #moveHint,body.pu-watch #pushPick{display:none!important}
+body.watching #miniLB .r.me{display:none!important}body.watching #ctfUI button,body.watching #ctfTeam,body.watching #ctfHint,body.watching #dpad,body.watching #swStick,body.watching #dgStick,body.watching #moshStick{display:none!important}body.watching #wtBar{max-width:calc(100vw - 16px);box-sizing:border-box}body.watching #wtInfo{overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}@media (max-width:700px){#wtBar{font-size:8px!important;gap:6px!important;padding:6px 8px!important}}body.pu-watch #pushBtns,body.pu-watch #puTip,body.pu-watch #moveHint,body.pu-watch #pushPick{display:none!important}
 #wtSet,#wtSum{position:fixed;inset:0;z-index:950;display:none;align-items:center;justify-content:center;background:rgba(5,3,12,.72);padding:16px}#wtSet.on,#wtSum.on{display:flex}
 #wtSet .bx,#wtSum .bx{background:#120e22;border:3px solid #F5C518;box-shadow:0 0 0 3px #000;padding:18px 20px;width:min(460px,100%);max-height:92vh;overflow:auto;font:12px/1.6 'Press Start 2P',monospace;color:#e8e2ff}
 #wtSum .bx{width:min(760px,100%)}#wtSet h2,#wtSum h2{font-size:16px;color:#F5C518;margin:0 0 10px}#wtSet label{display:block;margin:10px 0 4px;color:#c9c3e6;font-size:10px}
@@ -8664,7 +8664,7 @@ var CTFG=(function(){
   /* the Kart soccer tuning menu (the gear, top left): zoom and the feel of the karts and the ball, saved on this device.
      Practice runs everything here, so it all applies; online the server runs the ball, so only your kart and zoom change */
   var TUNE_K="uk_ksoc_tune",TDEF=null,TSL=[["zoom","Zoom",0.5,2.5,0.05,1.3,"%"],["TSCALE","Game speed (practice)",0.25,1.5,0.05,1,"x"],["K_SPEED","Kart speed",5,16,0.5,9.5,""],["BOTSP","Bot speed",0.4,1.5,0.05,1,"x"],["ACC","Acceleration",0.3,2.5,0.05,1,"x"],["TURN","Turning",0.4,2.5,0.05,1,"x"],["BOOSTX","Boost power",1.2,2.6,0.05,1.75,"x"],["KJUMP","Jump height",3,12,0.25,6.5,""],["LIFT_V","Air boost lift",1,7,0.1,3.4,""],["AIR_TURN","Air turning",4,20,0.5,11,""],["KG","Kart gravity",8,28,0.5,16,""],
-    ["G","Ball gravity",5,30,0.5,10,""],["FLOORB","Ball bounce",0.2,0.95,0.01,0.66,""],["WALL","Wall bounce",0.3,1,0.01,0.7,""],["FRIC","Ball rolling drag",0.05,1.5,0.05,0.5,""],["POP","Hit pop",0.3,2.2,0.05,1,"x"],["FLIP_V","Flip kick power",8,30,0.5,18,""]];
+    ["BALLSPD","Ball speed",0.3,1.6,0.05,1,"x"],["MAXV","Ball top speed",8,34,1,22,""],["G","Ball gravity",5,30,0.5,10,""],["FLOORB","Ball bounce",0.2,0.95,0.01,0.66,""],["WALL","Wall bounce",0.3,1,0.01,0.7,""],["FRIC","Ball rolling drag",0.05,1.5,0.05,0.5,""],["POP","Hit pop",0.3,2.2,0.05,1,"x"],["FLIP_V","Flip kick power",8,30,0.5,18,""]];
   function kT(k){return soc&&C.SOC[k]!==undefined?C.SOC[k]:1;}   /* tuning multipliers (1 = normal), soccer only */
   function tuneGet(){try{return JSON.parse(localStorage.getItem(TUNE_K)||"{}")||{};}catch(e){return {};}}
   function tuneApply(){if(!TDEF){TDEF={K_SPEED:C.K_SPEED};}var T=tuneGet();TSL.forEach(function(q){if(q[0]==="zoom"){if(T.zoom)GZS.ksoc=T.zoom;else GZS.ksoc=matchMedia("(pointer:coarse)").matches?0.8:1.3;return;}   /* phones start zoomed out to 80% so you can see more of the pitch */var v=T[q[0]]!==undefined?+T[q[0]]:q[5];if(q[0]==="K_SPEED")C.K_SPEED=soc?v:TDEF.K_SPEED;else C.SOC[q[0]]=v;});}
@@ -13067,7 +13067,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a||document.body.classList.contains("watching"))return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill,start:start,get pos(){return a?a.currentTime:-1;}};
 })();window.ukMenuMusic=function(){return MENUMUSIC;};
-var PAGE_VERSION="1.82.574",SERVER_VERSION="";
+var PAGE_VERSION="1.82.575",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -14617,8 +14617,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.574"></script>
-<script src="keyquest.js?v=1.82.574"></script>
+<script src="lab.js?v=1.82.575"></script>
+<script src="keyquest.js?v=1.82.575"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and
