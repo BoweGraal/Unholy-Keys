@@ -19,6 +19,7 @@ header{text-align:center;padding:14px 12px 4px}h1{font:22px Silkscreen,monospace
 .ph .who{margin-left:auto;font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:4px;padding:2px 6px}
 .rel{font-size:12px;color:var(--love);margin:-2px 0 6px}
 .view{display:flex;gap:10px;align-items:center}
+.pv{display:flex;flex-direction:column;align-items:center;gap:4px;flex:none}.pvb{display:flex;gap:4px}.pvb button{font:inherit;font-size:11px;min-width:34px;min-height:30px;padding:4px 8px;background:#1a1530;color:#c9c3e6;border:2px solid #3a3260;cursor:pointer}.pvb button.on{background:#F5C518;color:#1a1000;border-color:#F5C518}
 .view canvas{image-rendering:pixelated;width:150px;height:150px;background:radial-gradient(ellipse at 50% 88%,#2a2244 0 24%,transparent 52%);flex:none}
 .stats{flex:1;display:flex;flex-direction:column;gap:3px}.stats .st{display:flex;align-items:center;gap:6px;font-size:12px}.stats .st span{width:72px;color:var(--dim)}
 .pips{display:flex;gap:2px}.pips i{width:12px;height:8px;background:#2a2244;display:block}.pips i.on{background:#F5C518}.pips i.bonus{background:#4CC38A}
@@ -59,16 +60,17 @@ a{color:var(--dim)}
   </div>
   <div class="panel p2" id="pB"></div>
 </div>
-<script src="px8.js?v=1.82.559"></script>
-<script src="assets.js?v=1.82.559"></script>
-<script src="art.js?v=1.82.559"></script>
-<script src="slots-world.js?v=1.82.559"></script>
-<script src="cutscene.js?v=1.82.559"></script>
-<script src="story-opening.js?v=1.82.559"></script>
+<script src="px8.js?v=1.82.560"></script>
+<script src="assets.js?v=1.82.560"></script>
+<script src="art.js?v=1.82.560"></script>
+<script src="slots-world.js?v=1.82.560"></script>
+<script src="cutscene.js?v=1.82.560"></script>
+<script src="story-opening.js?v=1.82.560"></script>
 <script>
 (function(){
   var LK=ART.looks,O=LK.OPTS;
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){}return null;}
+  var VIEW=[{spin:false,i:0},{spin:false,i:0}];try{var vs0=JSON.parse(ls("uk_story_view")||"null");if(vs0&&vs0.length===2)VIEW=vs0;}catch(e){}
   /* strengths: five stats, 0-5. A knack sets the base; the bonus point is yours to place */
   var STATS=[["str","Strength"],["craft","Carpentry"],["fish","Fishing"],["smith","Smithing"],["music","Music"]];
   /* each character's own strengths (no picker): you're the handy one, raised round your grandfather's tools; your partner's happiest on the water with an instrument */
@@ -111,7 +113,7 @@ a{color:var(--dim)}
   function panelHTML(pi){var c=C[pi],s=stats(c),kn=OWN[pi];
     var h='<div class="ph"><b>'+(pi?"YOUR PARTNER ♥":"YOU")+'</b><span class="who">'+ctrlName(pi)+'</span></div>';
     if(pi)h+='<div class="rel">Your best friend… and later, your romantic partner</div>';
-    h+='<div class="view"><canvas width="40" height="40" id="cv'+pi+'"></canvas><div class="stats">';
+    h+='<div class="view"><div class="pv"><canvas width="40" height="40" id="cv'+pi+'"></canvas><div class="pvb"><button data-turn="-1" data-vp="'+pi+'" title="Turn left" aria-label="Turn left">↺</button><button data-spin="'+pi+'" class="'+(VIEW[pi].spin?'on':'')+'" title="Spin on / off (controller □ / X, keyboard V)">SPIN</button><button data-turn="1" data-vp="'+pi+'" title="Turn right" aria-label="Turn right">↻</button></div></div><div class="stats">';
     STATS.forEach(function(st){var base=kn.s[st[0]],b=false;h+='<div class="st"><span>'+st[1]+'</span><div class="pips">';for(var i=0;i<5;i++)h+='<i class="'+(i<base?"on":i<base+(b?1:0)?"bonus":"")+'"></i>';h+='</div></div>';});
     h+='<div class="knack">'+kn.n+': '+kn.d+'</div></div></div><div class="rows">';for(var r=0;r<ROWS.length;r++)h+=rowHTML(pi,r);h+='</div>';
     return h;}
@@ -133,6 +135,7 @@ a{color:var(--dim)}
   /* input: who moves which cursor */
   function nav(who,act){var cu=CUR[who];
     if(MODE===2)cu.p=who;
+    if(act=="view"){spinToggle(MODE===2?who:cu.p);return;}
     if(act==="up")cu.r=(cu.r+ROWS.length-1)%ROWS.length;else if(act==="down")cu.r=(cu.r+1)%ROWS.length;
     else if(act==="left"||act==="right"){if(ROWS[cu.r]==="ready")return;change(cu.p,ROWS[cu.r],act==="left"?-1:1);return;}
     else if(act==="ok"){if(ROWS[cu.r]==="name"){var inp=document.querySelector('input[data-p="'+cu.p+'"]');if(inp&&!padUsed){inp.focus();return;}}if(ROWS[cu.r]==="ready")toggleReady(cu.p);else{cu.r=ROWS.length-1;}}
@@ -142,18 +145,24 @@ a{color:var(--dim)}
   var padUsed=false;
   document.addEventListener("keydown",function(e){if(document.activeElement&&document.activeElement.tagName==="INPUT")return;var k=e.code,two=MODE===2,a=null,who=0;
     var P1={KeyW:"up",KeyS:"down",KeyA:"left",KeyD:"right",KeyE:"ok",Space:"ok",KeyQ:"rand"},P2={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right",Enter:"ok",ShiftRight:"rand",ShiftLeft:"rand"};
-    if(two){if(P1[k]){a=P1[k];who=0;}else if(P2[k]){a=P2[k];who=1;}}else{a=P1[k]||P2[k]||(k==="KeyR"?"rand":k==="Tab"?"swap":null);}
+    if(two){if(P1[k]){a=P1[k];who=0;}else if(P2[k]){a=P2[k];who=1;}}else{a=P1[k]||P2[k]||(k==="KeyR"?"rand":k==="Tab"?"swap":k==="KeyV"?"view":null);}
     if(a){e.preventDefault();padUsed=false;nav(who,a);}});
   function padList(){var out=[],gp=navigator.getGamepads?navigator.getGamepads():[];for(var i=0;i<gp.length;i++)if(gp[i]&&gp[i].connected)out.push(gp[i]);return out;}
   var PREV=[{},{}],REP=[{},{}];
   function pollPads(now){var pads=padList();pads.slice(0,2).forEach(function(p,i){var who=MODE===2?i:0,b=function(n){return p.buttons[n]&&p.buttons[n].pressed;},ax=p.axes||[];
-      var st={up:b(12)||ax[1]<-0.55,down:b(13)||ax[1]>0.55,left:b(14)||ax[0]<-0.55,right:b(15)||ax[0]>0.55,ok:b(0),rand:b(3),swap:b(4)||b(5),start:b(9)};
+      var st={up:b(12)||ax[1]<-0.55,down:b(13)||ax[1]>0.55,left:b(14)||ax[0]<-0.55,right:b(15)||ax[0]>0.55,ok:b(0),rand:b(3),swap:b(4)||b(5),start:b(9),view:b(2)};
       if(i===1&&MODE===1&&st.ok&&!PREV[i].ok){MODE=2;joined2=true;persist();render();}   /* a second controller pressing ✕ makes it a 2-player game */
       for(var k in st){var was=PREV[i][k];if(st[k]&&(!was||(["up","down","left","right"].indexOf(k)>=0&&now-REP[i][k]>(REP[i][k+"_n"]?110:380)))){if(was)REP[i][k+"_n"]=1;else REP[i][k+"_n"]=0;REP[i][k]=now;padUsed=true;nav(who,k);}}
       PREV[i]=st;});}
   /* the previews turn slowly; the heart beats */
   var DIRS=[0,4,1,5,2,6,3,7];
-  function frame(t){pollPads(t);[0,1].forEach(function(pi){var cv=document.getElementById("cv"+pi);if(!cv)return;var g=cv.getContext("2d");g.clearRect(0,0,40,40);var d=DIRS[Math.floor(t/900+pi*4)%8],bob=Math.sin(t/400+pi)>0.6?1:0;
+  /* the preview stands still facing you; SPIN turns it round, the arrows turn it a step (and stop the spin) */
+  function viewSave(){ls("uk_story_view",JSON.stringify(VIEW));}
+  function viewBtns(pi){var b=document.querySelector('[data-spin="'+pi+'"]');if(b)b.classList.toggle("on",!!VIEW[pi].spin);}
+  function spinToggle(pi){var v=VIEW[pi];if(v.spin){v.spin=false;v.i=0;}else v.spin=true;viewSave();viewBtns(pi);}   /* stopping the spin goes back to facing you */
+  function turn(pi,d){var v=VIEW[pi];if(v.spin){v.spin=false;v.i=Math.floor(performance.now()/900+pi*4)%8;}v.i=(v.i+d+8)%8;viewSave();viewBtns(pi);}
+  document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-spin],[data-turn]");if(!t)return;e.stopPropagation();if(t.hasAttribute("data-spin"))spinToggle(+t.getAttribute("data-spin"));else turn(+t.getAttribute("data-vp"),+t.getAttribute("data-turn"));},true);
+  function frame(t){pollPads(t);[0,1].forEach(function(pi){var cv=document.getElementById("cv"+pi);if(!cv)return;var g=cv.getContext("2d");g.clearRect(0,0,40,40);var d=VIEW[pi].spin?DIRS[Math.floor(t/900+pi*4)%8]:DIRS[VIEW[pi].i],bob=Math.sin(t/400+pi)>0.6?1:0;
       ART.drawChar(g,20,26-bob*0,1,C[pi].look,{dir:d});});
     var h=document.getElementById("heart").getContext("2d"),HP=[".XX...XX..","XXXX.XXXX.","XXXXXXXXX.","XXXXXXXXX.",".XXXXXXX..","..XXXXX...","...XXX....","....X....."],beat=Math.floor(t/500)%2;h.clearRect(0,0,11,10);
     HP.forEach(function(r,y){for(var x=0;x<r.length;x++)if(r[x]==="X"){h.fillStyle=(x===1&&y===1)||(x===2&&y===1)?"#ffd0e0":beat?"#ff5d8f":"#e8406f";h.fillRect(x+(beat?0:0),y+1,1,1);}});

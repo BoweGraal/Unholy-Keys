@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.560
+- New game (story.html) character maker: the preview no longer spins on its own. It stands facing you.
+- Under each preview: SPIN turns spinning on or off. Stopping goes back to facing you. ↺ / ↻ turn one step and hold that side. Your choice is remembered.
+- Controller: □ / X toggles spin. Keyboard: V.
+
 ## v1.82.559
 - Beat Battle: every area buff or debuff now flashes its exact area as a filled circle when it goes off:
   - Fairy: Tempo (cyan), Dance party (pink)
