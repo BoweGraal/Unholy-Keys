@@ -85,22 +85,22 @@ body.tv-screen:not(.tv-embed) #couchJoin{display:block}#couchLayer.on~#couchJoin
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.575"></script>
-<script src="tune.js?v=1.82.575"></script>
-<script src="gfx.js?v=1.82.575"></script>
-<script src="chip.js?v=1.82.575"></script>
-<script src="assets.js?v=1.82.575"></script>
-<script src="art.js?v=1.82.575"></script>
-<script src="hero.js?v=1.82.575"></script>
-<script src="supabase-config.js?v=1.82.575"></script>
-<script src="accounts.js?v=1.82.575"></script>
-<script src="slots-world.js?v=1.82.575"></script>
-<script src="chart2.js?v=1.82.575"></script>
-<script src="qr.js?v=1.82.575"></script>
-<script src="voice.js?v=1.82.575"></script>
-<script src="instruments.js?v=1.82.575"></script>
-<script src="kart.js?v=1.82.575"></script>
-<script src="explain.js?v=1.82.575"></script>
+<script src="px8.js?v=1.82.576"></script>
+<script src="tune.js?v=1.82.576"></script>
+<script src="gfx.js?v=1.82.576"></script>
+<script src="chip.js?v=1.82.576"></script>
+<script src="assets.js?v=1.82.576"></script>
+<script src="art.js?v=1.82.576"></script>
+<script src="hero.js?v=1.82.576"></script>
+<script src="supabase-config.js?v=1.82.576"></script>
+<script src="accounts.js?v=1.82.576"></script>
+<script src="slots-world.js?v=1.82.576"></script>
+<script src="chart2.js?v=1.82.576"></script>
+<script src="qr.js?v=1.82.576"></script>
+<script src="voice.js?v=1.82.576"></script>
+<script src="instruments.js?v=1.82.576"></script>
+<script src="kart.js?v=1.82.576"></script>
+<script src="explain.js?v=1.82.576"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -9184,7 +9184,7 @@ var PUSHG=(function(){
     try{P.lastGear=null;if(k==="tech"){st.armL=0.2;st.armR=-0.2;ART.drawChar(gg,24,31,1,{hero:k0,team:col},Object.assign(st,{dir:4}));P.drawDrumShield(gg,24,42,16,Math.PI/4,col,1,0,null,null,0,1,9);return;}   /* the Bass drummer: turned three-quarters, the drum carried at his waist the way he holds it in a game (face clear) */
     ART.drawChar(gg,21,32,1,{hero:k0,team:col},st);var h=P.lastGear;if(h&&special){if(k==="bass")P.drawBassProp(gg,h.x,h.y,1,ga,col);else if(k==="bard")P.drawHarp(gg,h.x+3,h.y-2,12,false,false);else P.drawGuitar(gg,h.x,h.y,16,-0.62,col,false);}}catch(e){}}
   /* ---- input ---- */
-  var kbShield=false,lastSha=0,kbArm=false;var mouse={on:false,x:0,y:0,held:false},kbHeld=false,FINEP=matchMedia("(pointer:fine)").matches;
+  var kbShield=false,lastSha=0,kbArm=false,kbNow=null,kbHold=null;   /* kbNow: a real keyboard/mouse press is being handled (PC: you already aim with the mouse, so skills fire at once) */var mouse={on:false,x:0,y:0,held:false},kbHeld=false,FINEP=matchMedia("(pointer:fine)").matches;
   /* keyboard spells fire at the mouse straight away (no queueing on the stick) */
   /* keyboard spells: aimed (queued) ones arm like tapping the button, then left click does them where you point (click and hold for the beam);
      the rest fire straight at the mouse */
@@ -9255,7 +9255,9 @@ var PUSHG=(function(){
   function keyFire(){if(!keyCh)return;var now=performance.now(),ch=Math.min(100,Math.round((now-keyCh)/12));keyCh=0;if(dead||!going())return;var a=stkLastA!==null&&now-stkLastT<300?stkLastA:aimAng();stkLastA=null;face=a;(anim[myId]=anim[myId]||{}).pl=now;act("atk",{a:a,n:ch,crit:onBeat()});}
   function xSpell(k){var c=xcls(),X=XC[c],q=X[k==="sp1"?"s1":"s2"];if(q==="hold"){drumToggle();return;}   /* a held skill (the drum shield): queues, then holding the stick holds it up */if(q==="q"){var info=X[k==="sp1"?"q1":"q2"];ARM["x"+k]={n:info[0],h:"aim · let go",c:info[2],len:info[1],cd:k,act:k};arm("x"+k);return;}if(dead)return;act(k,{a:aimAng()});}
   var SLOTC={sp1:"#3D8BFF",sp2:"#B98CFF",sup:"#F5C518"};   /* each skill box's hue: the stick and the aim preview take it while queued */
-  function arm(k){if(dead||!going())return;if(ARM[k]&&SLOTC[ARM[k].cd])ARM[k].c=SLOTC[ARM[k].cd];if(armed===k){armed=null;relabel();return;}if(!ARM[k].hold&&P.cdLeft(st,myId,ARM[k].cd,Date.now())>0)return;armed=k;relabel();}
+  function arm(k){if(dead||!going())return;if(ARM[k]&&SLOTC[ARM[k].cd])ARM[k].c=SLOTC[ARM[k].cd];if(armed===k){armed=null;relabel();if(!kbNow)return;}if(!ARM[k].hold&&P.cdLeft(st,myId,ARM[k].cd,Date.now())>0)return;armed=k;relabel();
+    if(kbNow){armA=aimAng();if(ARM[k].hold||k==="beam"){kbHold={k:k,code:kbNow};armDown();}else armUp();}}   /* PC (keyboard + mouse): no aim-and-release step, it goes off at the cursor the moment you press; held ones (the beam) last while the key is down */
+  function kbRelease(code){if(!kbHold||kbHold.code!==code)return false;var h=kbHold;kbHold=null;if(armed===h.k){armA=aimAng();armUp();}return true;}
   function armDown(){if(armed==="beam")beamDown();else if(ARM[armed]&&ARM[armed].hold)act("sh1",{a:aimAng()});}
   function armUp(){var k=armed,a=armA!==null?armA:face;armed=null;armA=null;relabel();face=a;if(ARM[k]&&ARM[k].hold){act("sh0",{a:a});return;}
     if(k==="beam")beamUp();else if(k==="slide")slide(a);else if(k==="rock")act("rock",{a:a});else if(k==="cab")charge(a);else if(ARM[k]&&ARM[k].act){var df=dropFar(k),ce0=k==="xsp2"&&st.cls[myId]==="road"?cabEnd():null,ao=ce0?{a:a,n:Math.round(cableLen(ce0)*10),leg:1}:df?{a:a,n:Math.max(5,Math.round(dropDist(df)*10))}:{a:a},tk=tgtKey(k);if(tk){var tt=P.aimTarget(st,myId,[me.x,me.y],a,tk,Date.now());if(tt)ao.to=tt;}act(ARM[k].act,ao);}armM=null;}   /* lock-on skills send who was highlighted */
@@ -9425,13 +9427,13 @@ var PUSHG=(function(){
         el.addEventListener("contextmenu",function(e){e.preventDefault();});}
       bind(b,false);bind(lb,true);})();hold("puS1",function(){if(isBard()||isShred()||xcls())return wallDown();arm("cab");});hold("puSup",superMove);hold("puS2",function(){if(altSk()||isBard()||xcls())return boulder();arm(isShred()?"beam":"rock");});
     /* SUB / TEMPO / CAB / SLIDE / BEAM are buttons; the aimed ones queue onto the right stick */
-    document.addEventListener("keydown",function(e){if(!on||GAME.mode!=="push"||e.target&&e.target.tagName==="INPUT")return;if(e.isTrusted&&!e.repeat&&chKey(e.code)){e.preventDefault();e.stopPropagation();return;}if(LP.length>1&&LP[0]&&LP[0].ch)return;if(pkDown(e.code,e.repeat))e.preventDefault();},true);
-    document.addEventListener("keyup",function(e){if(!on||GAME.mode!=="push")return;pkUp(e.code);},true);
+    document.addEventListener("keydown",function(e){if(!on||GAME.mode!=="push"||e.target&&e.target.tagName==="INPUT")return;if(e.isTrusted&&!e.repeat&&chKey(e.code)){e.preventDefault();e.stopPropagation();return;}if(LP.length>1&&LP[0]&&LP[0].ch)return;kbNow=e.isTrusted&&FINEP?e.code:null;try{if(pkDown(e.code,e.repeat))e.preventDefault();}finally{kbNow=null;}},true);
+    document.addEventListener("keyup",function(e){if(!on||GAME.mode!=="push")return;if(e.isTrusted&&kbRelease(e.code))return;pkUp(e.code);},true);
     function onArena(e){var t=e.target;return !!t&&(t.id==="pushCv"||t===document.body)&&!pickOpen;}
     /* pointermove, not mousemove: the pointerdown handler cancels the default, and that stops mousemove while a button is held (the crosshair froze) */
     window.addEventListener("pointermove",function(e){if(!on||e.pointerType!=="mouse")return;mouse.on=true;mouse.x=e.clientX;mouse.y=e.clientY;},true);
-    window.addEventListener("pointerdown",function(e){if(!on||LAB||e.pointerType!=="mouse"||!onArena(e))return;e.preventDefault();e.stopPropagation();mouse.on=true;mouse.x=e.clientX;mouse.y=e.clientY;if(e.button===0){if(armed){mouse.arm=true;armA=aimAng();armDown();}else{mouse.held=true;if(isBard())pluck(false);else swing();}}else if(e.button===2)altDown();},true);
-    window.addEventListener("pointerup",function(e){if(on&&e.pointerType==="mouse"&&e.button===2){altUp();return;}if(on&&e.pointerType==="mouse"&&e.button===0){if(mouse.arm){mouse.arm=false;armA=aimAng();if(armed)armUp();return;}mouse.held=false;atkUp();}},true);
+    window.addEventListener("pointerdown",function(e){if(!on||LAB||e.pointerType!=="mouse"||!onArena(e))return;e.preventDefault();e.stopPropagation();mouse.on=true;mouse.x=e.clientX;mouse.y=e.clientY;if(e.button===0){if(armed){mouse.arm=true;armA=aimAng();armDown();}else{mouse.held=true;if(isBard())pluck(false);else swing();}}else if(e.button===2){kbNow="M2";try{altDown();}finally{kbNow=null;}}},true);
+    window.addEventListener("pointerup",function(e){if(on&&e.pointerType==="mouse"&&e.button===2){if(!kbRelease("M2"))altUp();return;}if(on&&e.pointerType==="mouse"&&e.button===0){if(mouse.arm){mouse.arm=false;armA=aimAng();if(armed)armUp();return;}mouse.held=false;atkUp();}},true);
     window.addEventListener("blur",function(){altUp();mouse.held=false;kbHeld=false;if(mouse.arm){mouse.arm=false;if(armed)armUp();}});
     window.addEventListener("contextmenu",function(e){if(on&&onArena(e))e.preventDefault();});}
   /* ---- what happened (from the server, or the rules run here) ---- */
@@ -13067,7 +13069,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a||document.body.classList.contains("watching"))return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill,start:start,get pos(){return a?a.currentTime:-1;}};
 })();window.ukMenuMusic=function(){return MENUMUSIC;};
-var PAGE_VERSION="1.82.575",SERVER_VERSION="";
+var PAGE_VERSION="1.82.576",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -14617,8 +14619,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.575"></script>
-<script src="keyquest.js?v=1.82.575"></script>
+<script src="lab.js?v=1.82.576"></script>
+<script src="keyquest.js?v=1.82.576"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and
