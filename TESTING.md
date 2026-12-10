@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.581 — Bigger amp circle, Pyro direct hits
+- Beat Battle: the amp's control circle is bigger (radius 2.5 tiles, was 2.1). Pushing, contesting and the last stand all use it.
+- Pyro tech Roman candle: a ball that hits an enemy dead on in flight (within ~0.6 tiles, after the first bit of the arc) stops there, lands on them and burns on that spot, no bounce. Misses still land, bounce and burn as before.
+
 ## v1.82.580 — Kart soccer: cleaner turning, flips
 - On the ground the turn eases in and out and slows as the kart lines up with your stick, so it doesn't snap or wobble. Top turn speed is a bit lower at low speed (TUNE › Turning still scales it).
 - After a jump the kart doesn't turn for 0.5 s, so a side flip / barrel roll or back flip goes the way you push instead of the car spinning to face it. Air turning works as before after that.
