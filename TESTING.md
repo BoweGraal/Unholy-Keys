@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.584 — Shots leave the weapon: sweep
+- Checked every shooter in 5 aim directions with the shot-origin marker (Keytar, Lighting tech, Pyro tech, DJ, Drummer, Singer, Conductor, Roadie, Shredder, Fairy, Ashcaller, Ashmender, Kilncaller): the human heroes all fire from the weapon's tip.
+- Fixed: the new Unholy heroes had no weapon point (their sprite skips the person rig), so their shots came from the middle of the body. Now: the Ashcaller's and Ashmender's staff orb, the Kilncaller's censer, the Lancer's lance tip, the tortoise's core.
+- Note: aiming away from the camera (up), the keytar is hidden behind the body, so the shot starts up by the head/shoulder where the hidden keytar is.
+- Debug: `window.__muzDbg=1` in the console draws a magenta dot where shots leave.
+
 ## v1.82.583 — Keytar: straight aim dots, 20% less damage
 - Holding the keytar's attack (stick on phone, or charging with the mouse) shows a straight line of dots out from where the shot leaves, 6 tiles long (white when fully charged). No more curvy long guide.
 - Keytar damage -20%: tap shot 34 → 27, full charge 140 → 112, Arpeggio bolts 20 → 16.
