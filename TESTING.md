@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.580 — Kart soccer: cleaner turning, flips
+- On the ground the turn eases in and out and slows as the kart lines up with your stick, so it doesn't snap or wobble. Top turn speed is a bit lower at low speed (TUNE › Turning still scales it).
+- After a jump the kart doesn't turn for 0.5 s, so a side flip / barrel roll or back flip goes the way you push instead of the car spinning to face it. Air turning works as before after that.
+
 ## v1.82.579 — Beat Battle: final countdown, overtime, last stand · Elite tortoise skin
 - **Countdown:** the last 10 seconds show a big number at the top (red for 3-2-1).
 - **Overtime:** when time runs out, if the team that's behind is on the amp, the game keeps going (OVERTIME on the clock and screen). It ends 0.7 s after they step off, or after 45 s. Push it past the middle and the other team has to get on it to keep it going. Works online (results wait for it) and in practice/watch bots.
