@@ -1688,6 +1688,15 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.586 — Controller button names: pick the style
+- Menu (blue key / Start) → **Button names: Auto / Xbox / PlayStation / Nintendo**. Auto shows what was detected. All on-screen hints (Beat Battle buttons, menus, tips) switch to the names you pick; saved on this device.
+- Why: some pads pretend to be another kind (an 8BitDo SN30 Pro in its Mac mode shows up as a PlayStation pad, so the game showed ✕ ○ □ △). Pick Nintendo for it.
+- 8BitDo pads that say they're 8BitDo now default to Nintendo names. Buttons still work by position: bottom = jump, R1/R = fire, L1/L = spell 1, L2/ZL = spell 2, top = ultimate.
+
+## v1.82.585 — 8BitDo controllers: buttons in the right places
+- Soccer Kart on a controller: **B (bottom) = jump, Y (left) = boost, L shoulder = boost** (by position, so it's the same on Xbox / PlayStation / Switch-style pads).
+- 8BitDo pads in D-input mode (they report their buttons in a different order) are now put back into the standard positions, everywhere in the game (menus, Beat Battle, couch players too).
+
 ## v1.82.584 — Shots leave the weapon: sweep
 - Checked every shooter in 5 aim directions with the shot-origin marker (Keytar, Lighting tech, Pyro tech, DJ, Drummer, Singer, Conductor, Roadie, Shredder, Fairy, Ashcaller, Ashmender, Kilncaller): the human heroes all fire from the weapon's tip.
 - Fixed: the new Unholy heroes had no weapon point (their sprite skips the person rig), so their shots came from the middle of the body. Now: the Ashcaller's and Ashmender's staff orb, the Kilncaller's censer, the Lancer's lance tip, the tortoise's core.
