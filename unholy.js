@@ -186,6 +186,8 @@
     var g = c.getContext("2d"); if (!g) return; g.clearRect(0, 0, c.width, c.height);
     var s = c.width / 2.2; drawTort(g, c.width / 2, c.height * 0.94, s, { f: 4, lava: col, now: Date.now() });
   }
-  window.UNHOLY = { drawTort: drawTort, portrait: portrait, LAVA: LAVA, lava: lava,
+  /* whose lava: neon blue; the Elite legendary skin (skin 5) is purple; the picker's preview shows it on you only */
+  function lavaOf(load, mine){ return (load && (load.sk | 0) === 4) || (mine && lava() === "purple") ? "purple" : "blue"; }
+  window.UNHOLY = { drawTort: drawTort, lavaOf: lavaOf, portrait: portrait, LAVA: LAVA, lava: lava,
     setLava: function(v){ try { localStorage.setItem("uk_lava", v); } catch (e) {} } };
 })();
