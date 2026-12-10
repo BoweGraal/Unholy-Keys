@@ -55,7 +55,7 @@ module.exports = function(api) {
     api.onMessage(b, Buffer.from(JSON.stringify({ type: "join-room", room: code, name: name, color: as ? (as.color || pick(COLORS)) : pick(COLORS), look: as && as.look ? as.look : randomLook() })), false);
     if (!b.viewerId) return null;
     var me = r.viewers.get(b.viewerId); if (me) { b.x = me.x; b.y = me.y; }
-    b.timer = setInterval(function() { think(b); }, 200);
+    b.timer = setInterval(function() { try { think(b); } catch (e) { if (!b.errAt || Date.now() - b.errAt > 60000) { b.errAt = Date.now(); console.error("[bots] " + (e && e.stack || e)); } } }, 200);   /* a bot bug never takes the server (and every room) down */
     return b;
   }
   function removeBot(b) { clearInterval(b.timer); b.dead = true; api.onClose(b); }
@@ -229,7 +229,7 @@ module.exports = function(api) {
   }
   /* Dragon riders: weave about the left of the sky; in the boss fight, now and then a volley lands on the organ */
   function dragon(b, now) {
-    var rd = b.rd, gm = rd.chart && rd.chart.gameMs > 20000 ? rd.chart.gameMs : 90000, ph = (now - rd.playAt) / gm;
+    var rd = b.rd, gm = rd.chart && rd.chart.gameMs > 20000 ? rd.chart.gameMs : 90000, ph = (now - rd.playAt) / gm, boss = now - rd.playAt > Math.max(gm * 0.3, gm - 90000);   /* the boss: the song's last 90 s (as the players see it) */
     if (!b.dg || b.dg.n0 !== rd.n) b.dg = { n0: rd.n, posAt: 0, hitAt: 0, w: Math.random() * 6, hp: 5, down: false, dmgAt: now };
     var o = b.dg;
     /* hit now and then (more in the boss fight); five hits and its dragon falls */

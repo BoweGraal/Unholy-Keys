@@ -1688,6 +1688,14 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.588
+- **Server crash in Dragon riders fixed.** The bots' Dragon riders brain used an undefined `boss` (since v1.82.86), so the first bot tick in a Dragon riders round threw and took the whole relay down. Every room dropped; a phone party host got "Room not found" and the join screen. Boss now = the song's last 90 s, same as the players see.
+- A bot error is now caught and logged (once a minute) instead of crashing the server.
+- Dropped mid-room with no warning (server fell over and restarted): the venue keeps retrying quietly for a minute while the host brings the room back, instead of kicking you to the join screen.
+- Party host: "Back to hosting your room" (and the join-your-own-room prompt) walks you back into your party room on the phone, or resumes it after a reload. It no longer opens the PC studio page.
+- Join screen hides leftover host/game buttons (START GAME / game name, host panel, Dragon FIRE).
+- Test: phone party host → Just play → Dragon riders, bots in. Server stays up. Kill and restart the server mid-game: you stay in the room. Render redeploy needed.
+
 ## v1.82.587 — The Unholy heroes are hidden unless turned on
 - Off by default: the Cinder tortoise, Obsidian lancer, Ashcaller, Ashmender and Kilncaller don't show in the hero picker and bots don't pick them. A saved pick of one of them falls back to the Shredder.
 - Turn them on (saved on the device):
