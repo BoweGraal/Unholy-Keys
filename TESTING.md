@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.583 — Keytar: straight aim dots, 20% less damage
+- Holding the keytar's attack (stick on phone, or charging with the mouse) shows a straight line of dots out from where the shot leaves, 6 tiles long (white when fully charged). No more curvy long guide.
+- Keytar damage -20%: tap shot 34 → 27, full charge 140 → 112, Arpeggio bolts 20 → 16.
+
 ## v1.82.582 — Four hooded Unholy heroes (in the pool)
 All four use one shared hooded sprite in 8 directions ("neon + white": the robe is the lava colour, white-hot trim, black gear, an empty black face with glowing eyes). Blue lava standard; the 5th skin ("Elite ★ legendary") or PREVIEW ELITE in the picker = purple. They're in the normal pool (bots and watch bots can pick them).
 - **Obsidian lancer (TANK, 560 HP):** Lance thrust (poke, poke, lunge) · Rock shield (hold Q: blocks the front like the Drum tech's drum, breaks if it takes too much) · Lance charge (E, aim) · **Impale** (super, aim: a line of lava spikes, stuns the first).
