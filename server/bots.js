@@ -107,7 +107,9 @@ module.exports = function(api) {
     b.rd = null;
   }
   /* say something, unless another bot here said the same thing in the last couple of minutes */
+  var BOT_CHAT = false;   /* bots keep quiet in chat for now (Brian, Dec 2026): flip to true to bring their lines back */
   function say(b, t) {
+    if (!BOT_CHAT) return;
     var r = rooms[b.room]; if (b.dead || !r) return;
     var now = Date.now(), said = r.botSaid || (r.botSaid = []);
     while (said.length && now - said[0].t > 120000) said.shift();
