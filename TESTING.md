@@ -1693,7 +1693,6 @@ Needs a Render redeploy (server.js changed).
 - **Overtime:** when time runs out, if the team that's behind is on the amp, the game keeps going (OVERTIME on the clock and screen). It ends 0.7 s after they step off, or after 45 s. Push it past the middle and the other team has to get on it to keep it going. Works online (results wait for it) and in practice/watch bots.
 - **Last stand:** the amp can't reach a team's end while one of them is alive in the amp's circle at that end. It stops just short ("HOLDS THE LINE!").
 - **Cinder tortoise Elite:** blue lava is the standard; the legendary skin (5th skin, "Elite ★ legendary", hero level 9) has purple lava that everyone sees. PREVIEW ELITE in the picker shows it on you only, on this device.
-- Fixed in testing: nothing else changed in the cart.
 
 ## v1.82.578 — New hero: Cinder tortoise (the Unholy) · quieter AoE circles
 - Beat Battle picker → TANK row → **Cinder tortoise** (620 HP, slow). Volcanic rock shell, neon lava cracks, a glowing core. Drawn 8 ways with its own walk, punch, stomp, shell and eruption poses.
