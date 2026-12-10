@@ -85,23 +85,23 @@ body.tv-screen:not(.tv-embed) #couchJoin{display:block}#couchLayer.on~#couchJoin
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.584"></script>
-<script src="tune.js?v=1.82.584"></script>
-<script src="gfx.js?v=1.82.584"></script>
-<script src="chip.js?v=1.82.584"></script>
-<script src="assets.js?v=1.82.584"></script>
-<script src="art.js?v=1.82.584"></script>
-<script src="unholy.js?v=1.82.584"></script>
-<script src="hero.js?v=1.82.584"></script>
-<script src="supabase-config.js?v=1.82.584"></script>
-<script src="accounts.js?v=1.82.584"></script>
-<script src="slots-world.js?v=1.82.584"></script>
-<script src="chart2.js?v=1.82.584"></script>
-<script src="qr.js?v=1.82.584"></script>
-<script src="voice.js?v=1.82.584"></script>
-<script src="instruments.js?v=1.82.584"></script>
-<script src="kart.js?v=1.82.584"></script>
-<script src="explain.js?v=1.82.584"></script>
+<script src="px8.js?v=1.82.585"></script>
+<script src="tune.js?v=1.82.585"></script>
+<script src="gfx.js?v=1.82.585"></script>
+<script src="chip.js?v=1.82.585"></script>
+<script src="assets.js?v=1.82.585"></script>
+<script src="art.js?v=1.82.585"></script>
+<script src="unholy.js?v=1.82.585"></script>
+<script src="hero.js?v=1.82.585"></script>
+<script src="supabase-config.js?v=1.82.585"></script>
+<script src="accounts.js?v=1.82.585"></script>
+<script src="slots-world.js?v=1.82.585"></script>
+<script src="chart2.js?v=1.82.585"></script>
+<script src="qr.js?v=1.82.585"></script>
+<script src="voice.js?v=1.82.585"></script>
+<script src="instruments.js?v=1.82.585"></script>
+<script src="kart.js?v=1.82.585"></script>
+<script src="explain.js?v=1.82.585"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8954,7 +8954,11 @@ function padShown(){return window.UKIN?UKIN.dev==="pad":!!(window.UKPAD&&UKPAD.o
 function isRealPad(g){if(!g||!g.connected)return false;var id=String(g.id||"");if(/mouse|keyboard|kbd|receiver|unifying|lightspeed|headset|consumer control|system control|touchpad|trackpad|pen\b|stylus|webcam|audio/i.test(id))return false;
   var nb=(g.buttons||[]).length,na=(g.axes||[]).length;if(g.mapping==="standard")return nb>=10&&na>=2;return nb>=8&&na>=2&&/pad|controller|joystick|xbox|xinput|playstation|dualshock|dualsense|054c|045e|057e|nintendo|joy-con|8bitdo|logitech dual|f310|f710|stadia|luna/i.test(id);}
 window.ukRealPad=isRealPad;
-function gpList(){if(window.__padSrc){var g0=null;try{g0=window.__padSrc();}catch(e){}return g0?[g0]:[];}if(window.__couchHost||COUCHN)return [];var a=navigator.getGamepads?navigator.getGamepads():[],tk=window.__padTaken;a=Array.prototype.map.call(a,function(g0){return g0&&isRealPad(g0)&&!(tk&&tk[g0.index])?g0:null;});return a;}   /* a controller playing as P2-P4 in this game isn't also P1's */
+/* 8BitDo pads in their D-input mode (mapping not "standard") report the face buttons in Nintendo order (A 0, B 1, X 3, Y 4, L 6, R 7 ...): put them back in the
+   standard positions so B (bottom) is the jump button, Y (left) boost, L boost, like every other controller (Brian's SN30 Pro, Dec 10) */
+function padFix(g0){if(!g0||g0.mapping==="standard"||!/8bitdo|2dc8/i.test(String(g0.id||"")))return g0;var R=g0.buttons||[],off={pressed:false,value:0},nb=[1,0,4,3,6,7,8,9,10,11,13,14].map(function(i){return R[i]||off;});
+  return{id:g0.id,index:g0.index,connected:g0.connected,mapping:g0.mapping,axes:g0.axes,timestamp:g0.timestamp,buttons:nb.concat(Array.prototype.slice.call(R,12)),vibrationActuator:g0.vibrationActuator,__fixed:1};}
+function gpList(){if(window.__padSrc){var g0=null;try{g0=window.__padSrc();}catch(e){}return g0?[g0]:[];}if(window.__couchHost||COUCHN)return [];var a=navigator.getGamepads?navigator.getGamepads():[],tk=window.__padTaken;a=Array.prototype.map.call(a,function(g0){return g0&&isRealPad(g0)&&!(tk&&tk[g0.index])?padFix(g0):null;});return a;}window.ukPadList=function(){return gpList();};   /* a controller playing as P2-P4 in this game isn't also P1's */
 document.addEventListener("keydown",function(e){if(e.isTrusted)window.__kbmAt=performance.now();},true);document.addEventListener("pointerdown",function(e){if(e.isTrusted&&e.pointerType==="mouse")window.__kbmAt=performance.now();},true);document.addEventListener("mouseup",function(e){if(e.isTrusted)window.__kbmAt=performance.now();},true);
 /* couch co-op: what the TV page needs to know about this player (who, which game, a menu open, the Beat Battle skill bar) */
 window.ukCouchInfo=function(){if(!myId)return null;var p=null;try{p=window.ukCouchPush&&window.ukCouchPush();}catch(e){}var md=typeof GAME!=="undefined"&&GAME.mode||"";
@@ -9769,7 +9773,7 @@ var PUSHG=(function(){
   function heroList(){return Object.keys(P.CLASSES).filter(function(c){return TRAIN||PLEVEL.unlocked(c);});}
   var padLast={},padPrev={};
   function p1Pad(){var gs=gpads(),tk=window.__padTaken||{};for(var i=0;i<gs.length;i++){var g0=gs[i];if(g0&&g0.connected&&!tk[i]){var kbm=window.__kbmAt||0;return kbm&&kbm>(padLast[i]||0)&&performance.now()-kbm<20000?-1:i;}}return -1;}   /* P1's controller: the first one, unless P1 is on the keyboard / mouse right now */
-  function padBtns(g0){var B=(g0.buttons||[]).map(function(b){return typeof b==="object"?(b.pressed||b.value>0.5):b>0.5;});if(g0.mapping!=="standard"){var ax=g0.axes||[];for(var q=B.length;q<16;q++)B[q]=false;if(ax.length>=6){B[14]=ax[ax.length-2]<-0.5;B[15]=ax[ax.length-2]>0.5;B[12]=ax[ax.length-1]<-0.5;B[13]=ax[ax.length-1]>0.5;}}return B;}
+  function padBtns(g0){g0=padFix(g0);var B=(g0.buttons||[]).map(function(b){return typeof b==="object"?(b.pressed||b.value>0.5):b>0.5;});if(g0.mapping!=="standard"){var ax=g0.axes||[];for(var q=B.length;q<16;q++)B[q]=false;if(ax.length>=6){B[14]=ax[ax.length-2]<-0.5;B[15]=ax[ax.length-2]>0.5;B[12]=ax[ax.length-1]<-0.5;B[13]=ax[ax.length-1]>0.5;}}return B;}
   function dz2(x,y){var m=Math.hypot(x,y);if(m<0.18)return [0,0];var k=Math.min(1,(m-0.18)/0.82)/m;return [x*k,y*k];}
   function famOf2(id){id=String(id||"").toLowerCase();return /054c|playstation|dualshock|dualsense|ps[345]|^wireless controller/.test(id)?"ps":/057e|nintendo|switch|joy-con|pro controller/.test(id)?"sw":"xbox";}
   var LPPEND=[];
@@ -13139,7 +13143,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a||document.body.classList.contains("watching"))return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill,start:start,get pos(){return a?a.currentTime:-1;}};
 })();window.ukMenuMusic=function(){return MENUMUSIC;};
-var PAGE_VERSION="1.82.584",SERVER_VERSION="";
+var PAGE_VERSION="1.82.585",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -14689,8 +14693,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.584"></script>
-<script src="keyquest.js?v=1.82.584"></script>
+<script src="lab.js?v=1.82.585"></script>
+<script src="keyquest.js?v=1.82.585"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and
