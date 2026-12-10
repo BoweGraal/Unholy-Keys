@@ -295,9 +295,11 @@ function pushSend(code, c, ev) { c.sentAt = Date.now(); var m = pushPublic(c, fa
 /* the referee's clock: boulders, respawns, the cart; the song ending with the cart short of the end is a win for the defenders */
 function pushTick(code) { var r = rooms[code], rd = r && r.round, c = rd && rd.push; if (!c) return; var now = Date.now(), dt = Math.min(0.25, (now - (c.t || now)) / 1000); c.t = now;
   if ((rd.phase === "countdown" || rd.phase === "play") && PUSH.fill && now - (c.fillAt || 0) > 500) { c.fillAt = now; var bset = {}; r.viewers.forEach(function(v) { if (v.ws && v.ws.bot) bset[v.ws.viewerId] = 1; }); PUSH.fill(c.st, now, function(id) { return !!bset[id]; }, c.I); }   /* bots take the classes the team is missing */
-  var ev = []; if (rd.phase === "play") ev = PUSH.tick(c.st, c.I, now, dt); else if (rd.phase === "tally" || rd.phase === "results") { ev = PUSH.timeUp(c.st); if (!ev.length) { clearInterval(c.timer); c.timer = null; return; } }
+  var over = rd.phase === "play" && rd.match && now - rd.playAt >= rd.match.ms, ev = [];   /* time's up: overtime keeps it running while the team behind is on the amp */
+  if (rd.phase === "play" && !over) ev = PUSH.tick(c.st, c.I, now, dt);
+  else if (over || rd.phase === "tally" || rd.phase === "results") { ev = PUSH.timeUp(c.st, c.I, now, dt); if (!over && !ev.length && c.st.win >= 0) { clearInterval(c.timer); c.timer = null; return; } }
   else return;
-  if (rd.phase === "play" && rd.match && (c.st.win >= 0 || now - rd.playAt >= rd.match.ms)) { ev = ev.concat(PUSH.timeUp(c.st)); pushSend(code, c, ev); pushScores(code, c); matchGameOver(code); return; }   /* a match game ends the moment the amp gets home (or time's up) */
+  if (rd.phase === "play" && rd.match && c.st.win >= 0) { pushSend(code, c, ev); pushScores(code, c); matchGameOver(code); return; }   /* a match game ends the moment the amp gets home (or time's up) */
   if (ev.length || now - (c.sentAt || 0) > 70) pushSend(code, c, ev);   /* ~14 updates a second (was ~7): smoother amp, health and shots */ if (now - (c.scAt || 0) > 1000 || ev.length) { c.scAt = now; pushScores(code, c); } }
 /* ── PUSH IT match: best of 3, run by the server ──
    The host starts it from the lobby (everyone hanging out in the jam room). Teams are made even once (people split first,
@@ -454,6 +456,10 @@ function share1000(list) {
   list.map(function(x, i) { return i; }).sort(function(a, b) { return (raw[b] - Math.floor(raw[b])) - (raw[a] - Math.floor(raw[a])); })
     .slice(0, 1000 - given).forEach(function(i) { list[i].pts++; });
 }
+/* Beat Battle overtime: the results wait until the amp game is decided (60 s at most) */
+function finishSettled(code) { var r = rooms[code], rd = r && r.round, c = rd && rd.push; if (!rd) return;
+  if (c && c.st && c.st.win < 0 && c.timer) { rd.otAt = rd.otAt || Date.now(); if (Date.now() - rd.otAt < 60000) { rd.timer = setTimeout(function() { finishSettled(code); }, 400); return; } }
+  roundFinish(code); }
 function roundFinish(code) {
   var r = rooms[code]; if (!r || !r.round) return;
   var rd = r.round; roundStop(r);
@@ -566,7 +572,7 @@ function roundMessage(ws, msg) {
     } else {
       rd.phase = "tally";                                                 /* a moment for final scores to arrive */
       broadcast(code, { type: "round", phase: "tally", n: rd.n });
-      rd.timer = setTimeout(function() { roundFinish(code); }, 1500);
+      rd.timer = setTimeout(function() { finishSettled(code); }, 1500);
     }
     return;
   }
@@ -682,7 +688,7 @@ var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.577";
+var VERSION = "1.82.579";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);

@@ -1688,6 +1688,22 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.579 — Beat Battle: final countdown, overtime, last stand · Elite tortoise skin
+- **Countdown:** the last 10 seconds show a big number at the top (red for 3-2-1).
+- **Overtime:** when time runs out, if the team that's behind is on the amp, the game keeps going (OVERTIME on the clock and screen). It ends 0.7 s after they step off, or after 45 s. Push it past the middle and the other team has to get on it to keep it going. Works online (results wait for it) and in practice/watch bots.
+- **Last stand:** the amp can't reach a team's end while one of them is alive in the amp's circle at that end. It stops just short ("HOLDS THE LINE!").
+- **Cinder tortoise Elite:** blue lava is the standard; the legendary skin (5th skin, "Elite ★ legendary", hero level 9) has purple lava that everyone sees. PREVIEW ELITE in the picker shows it on you only, on this device.
+
+## v1.82.578 — New hero: Cinder tortoise (the Unholy) · quieter AoE circles
+- Beat Battle picker → TANK row → **Cinder tortoise** (620 HP, slow). Volcanic rock shell, neon lava cracks, a glowing core. Drawn 8 ways with its own walk, punch, stomp, shell and eruption poses.
+  - Fist (combo): punch, punch, two-fisted slam (knockback).
+  - Shell up (Q / spell 1): 2.5 s, takes 75% less, slow, can't punch. Tap again to come out early.
+  - Fissure (E / spell 2): aim, let go: a lava crack 6 tiles long (40 dmg, slows 40% for 2 s).
+  - Eruption (super): 3 blasts round him, 0.7 s apart (45 each, knockback), the first stuns.
+  - Bots can pick and play him too (watch bots will deal him).
+- **Lava colour test:** in the picker with the tortoise selected, LAVA (TEST): Neon blue / Purple. This device only.
+- **AoE circles:** the filled "where it reached" circle now shows only for your own skills, and it's much fainter and shorter.
+
 ## v1.82.577 — PC: only no-aim skills fire on press
 - Keyboard + mouse: Drum Roll (E), Pit Gong (E) and Shredder Feedback beam (E, held) go off the moment you press.
 - Everything with a range, target or landing spot is back to press, aim, click: Fill, Cab slam, Sub drop, Slide, throws, placements, lock-ons, aimed supers.
