@@ -181,6 +181,159 @@
     }
     g.globalAlpha = 1;
   }
+
+  /* ============================================================
+     THE HOODED UNHOLY (Dec 2026): one shared body, 8 ways, "neon + white": the robe is the lava colour, white-hot trim,
+     black obsidian hands and gear, an empty black face with two glowing eyes. Gear by hero:
+       lanc  Obsidian lancer: horned hood, long jagged lance, horned rock shield (raised = guard)
+       ashc  Ashcaller: floppy hood, orb staff
+       amend Ashmender: tall pointed hood, keyhole staff
+       kiln  Kilncaller: cowl and mantle, swinging censer
+     drawHood(g, X, Y, s, o): o = {cls, f, ph, pose ("atk" | "cast" | "guard"), lava, now, flare}
+     ============================================================ */
+  var HW = 40, HH = 40, HCX = 20, HFOOT = 37;
+  var NEON = { blue: ["#083eb0", "#1276ff", "#46c4ff", "#bef4ff"], purple: ["#5412a4", "#942ef0", "#ce74ff", "#f4ceff"] };
+  var BLK = ["#0c0912", "#16121e", "#241f32", "#38324a"], WHT = ["#9aa6c8", "#d4dcf2", "#f4f6ff", "#ffffff"], VOIDC = "#05030a";
+  var HM = { stone: 1, cloth: 2, white: 3, void: 4 };
+  function HL(){ var L = { mat: new Uint8Array(HW * HH) }; ["lava", "hot", "cut"].forEach(function(k){ L[k] = new Uint8Array(HW * HH); }); return L; }
+  function hp(L, k, x, y, v){ x = Math.round(x); y = Math.round(y); if (x < 0 || y < 0 || x >= HW || y >= HH) return; var i = y * HW + x;
+    if (HM[k]){ L.mat[i] = v === 0 ? 0 : HM[k]; L.lava[i] = 0; L.hot[i] = 0; L.cut[i] = 0; } else L[k][i] = v === undefined ? 255 : v; }
+  function hel(L, k, cx, cy, rx, ry, v){ for (var y = Math.floor(cy - ry - 1); y <= cy + ry + 1; y++) for (var x = Math.floor(cx - rx - 1); x <= cx + rx + 1; x++){ var dx = (x + 0.5 - cx) / rx, dy = (y + 0.5 - cy) / ry; if (dx * dx + dy * dy <= 1) hp(L, k, x, y, v); } }
+  function hpoly(L, k, pts, v){ var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; pts.forEach(function(q){ x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); });
+    for (var y = Math.floor(y0); y <= y1; y++) for (var x = Math.floor(x0); x <= x1; x++){ var px = x + 0.5, py = y + 0.5, ins = false;
+      for (var i = 0, j = pts.length - 1; i < pts.length; j = i++){ var a = pts[i], b = pts[j]; if ((a[1] > py) !== (b[1] > py) && px < (b[0] - a[0]) * (py - a[1]) / (b[1] - a[1]) + a[0]) ins = !ins; }
+      if (ins) hp(L, k, x, y, v); } }
+  function hline(L, k, x0, y0, x1, y1, w, v){ var n = Math.ceil(Math.hypot(x1 - x0, y1 - y0) * 2) + 1; for (var i = 0; i <= n; i++){ var x = x0 + (x1 - x0) * i / n, y = y0 + (y1 - y0) * i / n; if (w > 1) hel(L, k, x, y, w / 2, w / 2, v); else hp(L, k, x, y, v); } }
+  function harc(L, k, cx, cy, rx, ry, a0, a1, v){ for (var t = a0; t <= a1; t += 0.04) hp(L, k, cx + Math.cos(t) * rx, cy + Math.sin(t) * ry, v); }
+
+  /* one view: v 0 front, 4 front-right, 1 right, 5 back-right, 2 back (left views are mirrored) */
+  function buildHood(v, cls, P){
+    var L = HL(), l1 = P.walk === 1 ? 1 : 0, l2 = P.walk === 3 ? 1 : 0, by = P.walk % 2 ? 0 : 1, back = v === 2 || v === 5, side = v === 1, diag = v === 4 || v === 5;
+    var cx = HCX + (side ? -1 : diag ? 0 : 0), hx = HCX + (side ? 1 : v === 4 ? 1 : 0);
+    function gearBack(){ /* gear that sits behind the body in this view */ }
+    /* --- gear behind --- */
+    if (cls === "lanc" && P.pose !== "guard" && (v === 0 || v === 4 || v === 1)) shieldAt(v === 1 ? cx - 8 : cx - 11, 22 + by, false);
+    if (back) gear();
+    /* --- boots, robe, sleeves --- */
+    hp(L, "stone", 0, 0, 0);
+    for (var x = cx - 5; x <= cx - 2; x++) for (var y = 33 - l1; y <= 35 - l1; y++) hp(L, "stone", x, y);
+    for (x = cx + 2; x <= cx + 5; x++) for (y = 33 - l2; y <= 35 - l2; y++) hp(L, "stone", x, y);
+    hpoly(L, "cloth", [[cx - 6, 20 + by], [cx + 6, 20 + by], [cx + 9, 34], [cx - 9, 34]]);
+    if (!side){ hel(L, "cloth", cx - 7, 23 + by, 3, 4.5); hel(L, "cloth", cx + 7, 23 + by, 3, 4.5); }
+    else hel(L, "cloth", cx + 1, 23 + by, 3, 4.5);
+    if (cls === "kiln") hel(L, "cloth", cx, 20 + by, 10, 4);   /* the mantle */
+    for (x = cx - 9; x <= cx + 9; x++) hp(L, "white", x, 34);                   /* white-hot hem */
+    for (x = cx - 7; x <= cx + 7; x++){ hp(L, "stone", x, 29 + by); hp(L, "stone", x, 30 + by); }   /* obsidian belt */
+    if (!back){ hp(L, "lava", cx + (side ? 4 : 0), 29 + by, 255); hp(L, "lava", cx + (side ? 4 : 0), 30 + by, 255); }
+    if (!back && !side){ hline(L, "white", cx - 4, 20 + by, cx, 25 + by, 1); hline(L, "white", cx + 4, 20 + by, cx, 25 + by, 1); }   /* V collar */
+    /* --- the hood --- */
+    var hy = 11 + by;
+    if (cls === "amend") hpoly(L, "cloth", [[hx, -1 + by], [hx + 7, 8 + by], [hx + 8, 18 + by], [hx - 8, 18 + by], [hx - 7, 8 + by]]);
+    if (cls === "ashc"){ var tx = side || v === 4 ? -1 : 1; if (!back || true) hpoly(L, "cloth", [[hx + tx * 6, 6 + by], [hx + tx * 11, 14 + by], [hx + tx * 11, 22 + by], [hx + tx * 8, 24 + by], [hx + tx * 7, 16 + by]]); }
+    hel(L, "cloth", hx, hy, 8.5, 8.5);
+    if (cls === "lanc"){ hpoly(L, "stone", [[hx - 7, hy - 4], [hx - 11, hy - 12], [hx - 9, hy - 13], [hx - 4, hy - 7]]); hpoly(L, "stone", [[hx + 7, hy - 4], [hx + 11, hy - 12], [hx + 9, hy - 13], [hx + 4, hy - 7]]); }
+    if (!back){
+      var vx = side ? hx + 4 : v === 4 ? hx + 2 : hx, vrx = side ? 2.6 : v === 4 ? 4.6 : 5.4;
+      harc(L, "white", hx, hy, 8.2, 8.2, Math.PI * (side ? 1.35 : 1.05), Math.PI * (side ? 2.15 : 1.95));   /* white-hot hood rim */
+      hel(L, "void", vx, hy + 1, vrx, 5.8);
+      if (side) hp(L, "hot", vx + 1, hy + 1); else { hp(L, "hot", vx - 2, hy + 1); hp(L, "hot", vx - 3, hy + 1); hp(L, "hot", vx + 2, hy + 1); hp(L, "hot", vx + 3, hy + 1); }
+    } else harc(L, "white", hx, hy, 8.2, 8.2, Math.PI * 1.1, Math.PI * 1.9);
+    /* --- gear in front --- */
+    if (!back) gear();
+    if (cls === "lanc" && P.pose === "guard" && !back) shieldAt(side ? cx + 7 : v === 4 ? cx + 3 : cx, 22, true);
+    return L;
+
+    function hand(x, y){ hel(L, "stone", x, y, 2.2, 2.2); }
+    function shieldAt(sx, sy, big){ var w = big ? 9 : 6.5, h = big ? 12 : 9.5;
+      hpoly(L, "stone", [[sx - w, sy - h + 2], [sx, sy - h], [sx + w, sy - h + 2], [sx + w - 1, sy + h - 5], [sx, sy + h], [sx - w + 1, sy + h - 5]]);
+      hpoly(L, "stone", [[sx - w + 1, sy - h + 3], [sx - w - 2, sy - h - 5], [sx - w + 3, sy - h + 1]]); hpoly(L, "stone", [[sx + w - 1, sy - h + 3], [sx + w + 2, sy - h - 5], [sx + w - 3, sy - h + 1]]);
+      hline(L, "lava", sx, sy - h + 2, sx, sy + h - 2, 1, 160); hline(L, "lava", sx - w + 2, sy - 2, sx + w - 2, sy - 2, 1, 160); hline(L, "lava", sx - w + 2, sy + 3, sx - 2, sy + h - 4, 1, 160);
+      hel(L, "lava", sx, sy - 2, 2, 2, 255); hp(L, "hot", sx, sy - 2); }
+    function gear(){
+      var rx = side ? cx + 4 : cx + 9, ry = 25 + by, a = P.pose === "atk" ? 1 : 0, c = P.pose === "cast" ? 1 : 0;
+      if (cls === "lanc"){   /* the lance: long and jagged, a neon edge */
+        var lx0 = rx - 3, ly0 = ry + 6, lx1 = side ? rx + 14 + a * 4 : rx + 6, ly1 = side ? ry - 4 : ry - 22 - a * 3;
+        if (side && a){ lx0 += 3; }
+        hline(L, "stone", lx0, ly0, lx1, ly1, 2);
+        for (var i = 1; i < 6; i++){ var u = 0.25 + i * 0.12, bx = lx0 + (lx1 - lx0) * u, bby = ly0 + (ly1 - ly0) * u; hpoly(L, "stone", [[bx, bby], [bx + 2.5, bby + 0.5], [bx + 0.5, bby - 2]]); }
+        hline(L, "lava", lx0 + (lx1 - lx0) * 0.35, ly0 + (ly1 - ly0) * 0.35 - 1, lx1, ly1 - 1, 1, 255); hp(L, "hot", lx1, ly1);
+        hand(rx, ry);
+      } else if (cls === "ashc" || cls === "amend"){   /* a staff: an orb, or a burning keyhole */
+        var sx2 = rx + (side && a ? 3 : 0), top = 7 - c * 3;
+        hline(L, "stone", sx2, ry + 9, sx2, top + 3, 1.6);
+        if (cls === "ashc"){ hel(L, "lava", sx2, top, 3.4, 3.4, 255); hel(L, "hot", sx2, top, 1.6, 1.6); hpoly(L, "stone", [[sx2 - 3, top + 2], [sx2, top + 4], [sx2 + 3, top + 2], [sx2 + 2, top + 4], [sx2 - 2, top + 4]]); }
+        else { hel(L, "lava", sx2, top, 3, 3, 255); hel(L, "hot", sx2, top, 1.3, 1.3); hpoly(L, "lava", [[sx2 - 1, top + 2], [sx2 + 1, top + 2], [sx2 + 2, top + 6], [sx2 - 2, top + 6]], 200); }
+        hand(sx2, ry - c * 4);
+      } else if (cls === "kiln"){   /* the censer swings on its chain */
+        var sw = Math.sin((P.walk || 0) * 1.6 + (a ? 1.5 : 0)) * 2, cxn = rx + 1 + sw, cyn = ry + 8;
+        hand(rx, ry); hline(L, "stone", rx, ry + 1, cxn, cyn - 2, 1);
+        hel(L, "lava", cxn, cyn, 2.8, 2.8, 230); hel(L, "hot", cxn, cyn, 1.2, 1.2); for (var k = -2; k <= 2; k++) hp(L, "stone", cxn + k, cyn - 3);
+      }
+      if (!side) hand(cx - 9, 25 + by);   /* the other hand */
+    }
+  }
+  var hcache = {};
+  function hsprite(v, cls, P, col){
+    var key = v + "|" + cls + "|" + P.walk + "|" + P.pose + "|" + col; if (hcache[key]) return hcache[key];
+    var L = buildHood(v, cls, P), c = document.createElement("canvas"); c.width = HW; c.height = HH; var g = c.getContext("2d"); if (!g) return null;
+    var hex = function(h){ return [parseInt(h.substr(1, 2), 16), parseInt(h.substr(3, 2), 16), parseInt(h.substr(5, 2), 16)]; };
+    var CL = NEON[col].map(hex), ST = BLK.map(hex), WT = WHT.map(hex), LV = LAVA[col].map(hex), VD = hex(VOIDC), O = hex(OUT), M = L.mat;
+    var im = g.createImageData(HW, HH), d = im.data, un = new Uint8Array(HW * HH);
+    for (var y = 0; y < HH; y++) for (var x = 0; x < HW; x++){
+      var i = y * HW + x, m = M[i], cl = null, same = function(dx, dy){ var xx = x + dx, yy = y + dy; return xx >= 0 && yy >= 0 && xx < HW && yy < HH && M[yy * HW + xx] === m; };
+      if (L.lava[i] && !m) cl = L.lava[i] > 200 ? LV[2] : LV[1];
+      if (m){ var pal = m === 1 ? ST : m === 2 ? CL : m === 3 ? WT : null;
+        if (m === 4) cl = VD;
+        else { var up = same(0, -1), lf = same(-1, 0); cl = pal[1]; if (!up || !lf) cl = (!up && !lf) ? pal[3] : pal[2]; else if (!same(0, 1) || !same(1, 0)) cl = pal[0];
+          if (m === 2 && (x * 5 + (y >> 2)) % 11 === 0 && up && same(0, 1)) cl = pal[0]; }   /* folds in the cloth */
+        if (L.lava[i] > 100) cl = L.lava[i] > 200 ? LV[2] : LV[1]; }
+      if (L.hot[i]) cl = LV[3];
+      if (cl){ d[i * 4] = cl[0]; d[i * 4 + 1] = cl[1]; d[i * 4 + 2] = cl[2]; d[i * 4 + 3] = 255; un[i] = 1; }
+    }
+    for (y = 0; y < HH; y++) for (x = 0; x < HW; x++){ var j = y * HW + x; if (un[j]) continue;
+      if ((x > 0 && un[j - 1]) || (x < HW - 1 && un[j + 1]) || (y > 0 && un[j - HW]) || (y < HH - 1 && un[j + HW])){ d[j * 4] = O[0]; d[j * 4 + 1] = O[1]; d[j * 4 + 2] = O[2]; d[j * 4 + 3] = 255; } }
+    g.putImageData(im, 0, 0); hcache[key] = c; return c;
+  }
+  function drawHood(g, X, Y, s, o){
+    var col = o.lava && LAVA[o.lava] ? o.lava : lava(), sc = Math.max(1, Math.round(s / 16)), f = o.f | 0, vm = VIEW[f] || VIEW[0];
+    var ph = o.ph, P = { walk: ph == null ? 0 : (Math.floor(ph * 2) % 4 + 4) % 4, pose: o.pose || "" };
+    var spr = hsprite(vm[0], o.cls, P, col); if (!spr) return; var now = o.now || 0, Lc = LAVA[col];
+    var cy = Y - s * 0.55, gr = s * (0.7 + 0.5 * (o.flare || 0));   /* a soft glow round the robe */
+    g.save(); g.globalCompositeOperation = "lighter"; var rg = g.createRadialGradient(X, cy, 0, X, cy, gr); rg.addColorStop(0, NEON[col][2]); rg.addColorStop(1, "rgba(0,0,0,0)");
+    g.globalAlpha = 0.16 + 0.3 * (o.flare || 0); g.fillStyle = rg; g.fillRect(X - gr, cy - gr, gr * 2, gr * 2); g.restore();
+    g.save(); g.imageSmoothingEnabled = false; var x0 = Math.round(X - HCX * sc), y0 = Math.round(Y - HFOOT * sc - (o.lift || 0));
+    if (vm[1]){ g.translate(Math.round(X) * 2, 0); g.scale(-1, 1); }
+    g.drawImage(spr, x0, y0, HW * sc, HH * sc); g.restore();
+    if (o.flare){ for (var k = 0; k < 4; k++){ var t = ((now / 600) + k / 4) % 1; g.globalAlpha = (1 - t) * 0.8; g.fillStyle = k % 2 ? Lc[2] : Lc[3]; g.fillRect(Math.round(X + Math.sin(k * 2.3 + now / 500) * s * 0.4), Math.round(Y - s * (0.6 + t)), sc, sc); } g.globalAlpha = 1; }
+  }
+  function hoodPortrait(c, cls, col){ var g = c.getContext("2d"); if (!g) return; g.clearRect(0, 0, c.width, c.height); drawHood(g, c.width / 2, c.height * 0.97, c.width / 2.4, { cls: cls, f: 4, lava: col }); }
+  var HOODED = { lanc: 1, ashc: 1, amend: 1, kiln: 1 };
+
+  /* the Kilncaller's companions: a slagling, the lava hound, the behemoth (small, simple sprites, left/right) */
+  function drawMob(g, X, Y, s, m, col, now){
+    var Lc = LAVA[col] || LAVA.blue, sc = Math.max(1, Math.round(s / 16)), dir = Math.cos(m.a || 0) < 0 ? -1 : 1, bob = Math.round(Math.sin(now / 120 + m.i) * sc);
+    var R = function(x, y, w, h, c){ g.fillStyle = c; g.fillRect(Math.round(X + (dir > 0 ? x : -x - w) * sc), Math.round(Y + y * sc + bob), w * sc, h * sc); };
+    g.save(); g.globalCompositeOperation = "lighter"; var rg = g.createRadialGradient(X, Y - s * 0.3, 0, X, Y - s * 0.3, s * (m.k === "behe" ? 1.4 : 0.6)); rg.addColorStop(0, Lc[2]); rg.addColorStop(1, "rgba(0,0,0,0)"); g.globalAlpha = 0.3; g.fillStyle = rg; g.fillRect(X - s * 1.5, Y - s * 2, s * 3, s * 3); g.restore();
+    if (m.k === "slag"){ R(-5, -8, 10, 7, "#08060e"); R(-4, -7, 8, 6, Lc[1]); R(-4, -9, 8, 3, "#16121e"); R(-3, -10, 6, 2, "#241f32"); R(-2, -5, 2, 2, Lc[3]); R(1, -5, 2, 2, Lc[3]); R(-4, -1, 2, 1, "#16121e"); R(2, -1, 2, 1, "#16121e"); }
+    else if (m.k === "hound"){ R(-8, -9, 15, 6, "#08060e"); R(-7, -8, 13, 4, "#241f32"); R(-7, -9, 13, 1, "#38324a"); for (var k = -5; k < 6; k += 3) R(k, -8, 1, 3, Lc[1]); R(4, -12, 6, 5, "#241f32"); R(5, -11, 5, 1, Lc[2]); R(8, -10, 1, 1, Lc[3]); R(9, -9, 2, 1, Lc[2]);
+      var st2 = Math.floor(now / 110) % 2; R(-6, -4, 2, 4 - st2, "#16121e"); R(-2, -4, 2, 3 + st2, "#16121e"); R(2, -4, 2, 4 - st2, "#16121e"); R(5, -4, 2, 3 + st2, "#16121e"); R(-10, -9, 3, 1, Lc[2]); }
+    else if (m.k === "behe"){ R(-14, -30, 28, 30, "rgba(0,0,0,0)"); R(-6, -24, 12, 14, Lc[1]); R(-5, -28, 10, 7, "#241f32"); R(-1, -33, 2, 5, Lc[2]); R(-3, -24, 2, 2, Lc[3]); R(1, -24, 2, 2, Lc[3]);
+      R(-15, -24, 7, 18, "#16121e"); R(-14, -23, 5, 16, "#241f32"); R(8, -24, 7, 18, "#16121e"); R(9, -23, 5, 16, "#241f32"); R(-12, -16, 2, 1, Lc[2]); R(11, -14, 2, 1, Lc[2]);
+      R(-5, -10, 4, 10, "#16121e"); R(1, -10, 4, 10, "#16121e"); R(-2, -18, 4, 3, Lc[2]); }
+  }
+
+
+  /* the Ashcaller's shots and flame wall */
+  function drawEbolt(g, X, Y, s, vx, vy, big, col, now){ var L = LAVA[col] || LAVA.blue, a = Math.atan2(vy, vx), len = s * (big ? 1.3 : 0.55), w = Math.max(2, s * (big ? 0.2 : 0.13));
+    g.save(); g.translate(X, Y); g.rotate(a); g.globalCompositeOperation = "lighter"; g.globalAlpha = 0.35; g.fillStyle = L[1]; g.fillRect(-len, -w * 1.6, len * 1.2, w * 3.2);
+    g.globalAlpha = 1; g.fillStyle = L[2]; g.fillRect(-len, -w / 2, len, w); g.fillStyle = L[3]; g.fillRect(-len * 0.3, -w / 4, len * 0.45, w / 2);
+    if (big){ g.fillStyle = "#f4f6ff"; g.beginPath(); g.moveTo(len * 0.25, 0); g.lineTo(-len * 0.1, -w); g.lineTo(-len * 0.1, w); g.fill(); }
+    g.restore(); }
+  function drawFwall(g, x0, y0, x1, y1, s, col, now){ var L = LAVA[col] || LAVA.blue, n = Math.max(3, Math.round(Math.hypot(x1 - x0, y1 - y0) / (s * 0.35))), px = Math.max(2, Math.round(s / 10));
+    g.save(); g.globalAlpha = 0.3; g.strokeStyle = L[1]; g.lineWidth = s * 0.5; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); g.globalAlpha = 1;
+    for (var i = 0; i <= n; i++){ var u = i / n, x = x0 + (x1 - x0) * u, y = y0 + (y1 - y0) * u, h = s * (0.5 + 0.35 * Math.sin(now / 90 + i * 1.7));
+      g.fillStyle = L[1]; g.fillRect(Math.round(x - px * 1.5), Math.round(y - h), px * 3, Math.round(h)); g.fillStyle = L[2]; g.fillRect(Math.round(x - px), Math.round(y - h * 0.8), px * 2, Math.round(h * 0.8)); g.fillStyle = L[3]; g.fillRect(Math.round(x - px / 2), Math.round(y - h * 0.45), px, Math.round(h * 0.45)); }
+    g.restore(); }
   /* a portrait for the hero picker: facing you, standing */
   function portrait(c, col){
     var g = c.getContext("2d"); if (!g) return; g.clearRect(0, 0, c.width, c.height);
@@ -188,6 +341,6 @@
   }
   /* whose lava: neon blue; the Elite legendary skin (skin 5) is purple; the picker's preview shows it on you only */
   function lavaOf(load, mine){ return (load && (load.sk | 0) === 4) || (mine && lava() === "purple") ? "purple" : "blue"; }
-  window.UNHOLY = { drawTort: drawTort, lavaOf: lavaOf, portrait: portrait, LAVA: LAVA, lava: lava,
+  window.UNHOLY = { drawTort: drawTort, drawHood: drawHood, hoodPortrait: hoodPortrait, drawMob: drawMob, drawEbolt: drawEbolt, drawFwall: drawFwall, HOODED: HOODED, NEON: NEON, lavaOf: lavaOf, portrait: portrait, LAVA: LAVA, lava: lava,
     setLava: function(v){ try { localStorage.setItem("uk_lava", v); } catch (e) {} } };
 })();

@@ -1688,6 +1688,14 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.582 — Four hooded Unholy heroes (in the pool)
+All four use one shared hooded sprite in 8 directions ("neon + white": the robe is the lava colour, white-hot trim, black gear, an empty black face with glowing eyes). Blue lava standard; the 5th skin ("Elite ★ legendary") or PREVIEW ELITE in the picker = purple. They're in the normal pool (bots and watch bots can pick them).
+- **Obsidian lancer (TANK, 560 HP):** Lance thrust (poke, poke, lunge) · Rock shield (hold Q: blocks the front like the Drum tech's drum, breaks if it takes too much) · Lance charge (E, aim) · **Impale** (super, aim: a line of lava spikes, stuns the first).
+- **Ashcaller (DAMAGE, 300 HP):** Ember bolt (tap) / hold to charge a Magma spear that pierces · Blink (Q, aim: a burst where you leave AND where you land) · Flame wall (E, aim: 4 s, burns) · Cataclysm (super, aim: meteor after a 1 s warning circle).
+- **Ashmender (HEALER, 330 HP):** Kindling tether (heals the teammate you point at, burns enemies) · Cauterize (Q, aim: heal over 3 s + clears slows; burns enemies) · Obsidian skin (E: 120 shield on the teammate nearest your aim, bursts and knocks back) · Blood of the mountain (super: 6 s, your team's hits heal them, red ring at their feet).
+- **Kilncaller (UTILITY, 320 HP):** Soul spark (marks who you hit: companions chase them) · Slaglings (Q: 2 lava blobs, up to 4, burst after a few bites or 8 s) · Lava hound (E: leaps, pins 0.6 s, keeps biting, 10 s) · Call the behemoth (super: 8 s, slams nearby enemies).
+- Known for now: companions can't be hit yet (they time out); the Lancer's shield uses the drum's numbers.
+
 ## v1.82.581 — Bigger amp circle, Pyro direct hits
 - Beat Battle: the amp's control circle is bigger (radius 2.5 tiles, was 2.1). Pushing, contesting and the last stand all use it.
 - Pyro tech Roman candle: a ball that hits an enemy dead on in flight (within ~0.6 tiles, after the first bit of the arc) stops there, lands on them and burns on that spot, no bounce. Misses still land, bounce and burn as before.
