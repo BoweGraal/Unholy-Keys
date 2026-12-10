@@ -85,23 +85,23 @@ body.tv-screen:not(.tv-embed) #couchJoin{display:block}#couchLayer.on~#couchJoin
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.588"></script>
-<script src="tune.js?v=1.82.588"></script>
-<script src="gfx.js?v=1.82.588"></script>
-<script src="chip.js?v=1.82.588"></script>
-<script src="assets.js?v=1.82.588"></script>
-<script src="art.js?v=1.82.588"></script>
-<script src="unholy.js?v=1.82.588"></script>
-<script src="hero.js?v=1.82.588"></script>
-<script src="supabase-config.js?v=1.82.588"></script>
-<script src="accounts.js?v=1.82.588"></script>
-<script src="slots-world.js?v=1.82.588"></script>
-<script src="chart2.js?v=1.82.588"></script>
-<script src="qr.js?v=1.82.588"></script>
-<script src="voice.js?v=1.82.588"></script>
-<script src="instruments.js?v=1.82.588"></script>
-<script src="kart.js?v=1.82.588"></script>
-<script src="explain.js?v=1.82.588"></script>
+<script src="px8.js?v=1.82.589"></script>
+<script src="tune.js?v=1.82.589"></script>
+<script src="gfx.js?v=1.82.589"></script>
+<script src="chip.js?v=1.82.589"></script>
+<script src="assets.js?v=1.82.589"></script>
+<script src="art.js?v=1.82.589"></script>
+<script src="unholy.js?v=1.82.589"></script>
+<script src="hero.js?v=1.82.589"></script>
+<script src="supabase-config.js?v=1.82.589"></script>
+<script src="accounts.js?v=1.82.589"></script>
+<script src="slots-world.js?v=1.82.589"></script>
+<script src="chart2.js?v=1.82.589"></script>
+<script src="qr.js?v=1.82.589"></script>
+<script src="voice.js?v=1.82.589"></script>
+<script src="instruments.js?v=1.82.589"></script>
+<script src="kart.js?v=1.82.589"></script>
+<script src="explain.js?v=1.82.589"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -13147,7 +13147,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a||document.body.classList.contains("watching"))return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill,start:start,get pos(){return a?a.currentTime:-1;}};
 })();window.ukMenuMusic=function(){return MENUMUSIC;};
-var PAGE_VERSION="1.82.588",SERVER_VERSION="";
+var PAGE_VERSION="1.82.589",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13287,7 +13287,7 @@ var PARTYHOST=(function(){
     else if(a==="mstop")e.match("stop");
     else if(a==="mlen")mLen=+i;
     else if(a==="mmusic")mMusic=!mMusic;
-    else if(a==="add"){panel.classList.remove("on");$("songReq").classList.add("on");}
+    else if(a==="add"){panel.classList.remove("on");$("songReq").classList.add("on");try{PLV.loadSongs();}catch(x){}}
     else if(a==="n")showN=+i;
     else if(a==="start"){e.unlock();if(!e.start(showN))toast("Add some songs to the playlist first");}   /* the tap unlocks the sound in the host engine */
     else if(a==="stop")e.stop();
@@ -13415,7 +13415,12 @@ var PLV=(function(){var st=null,songs=null;
     var b=document.getElementById("songReqBtn");if(b)b.innerHTML="&#127925; ADD SONG"+(st&&st.items.length?" ("+st.items.length+")":"");}
   setInterval(function(){if(TVSCREEN)render();},800);
   /* the game's own songs, to add with a tap */
-  function loadSongs(){if(songs)return;songs=[];fetch("songs/list.json",{cache:"no-cache"}).then(function(r){return r.json();}).then(function(n){if(Array.isArray(n))songs=n.filter(function(x){return /\.(mp3|ogg|m4a|wav|flac|aac|opus)$/i.test(x);});fill();}).catch(function(){});}
+  var loading=false;function loadSongs(){if(songs&&songs.length){fill();return;}if(loading)return;loading=true;
+    function use(n){loading=false;if(Array.isArray(n))songs=n.filter(function(x){return /\.(mp3|ogg|m4a|wav|flac|aac|opus)$/i.test(x);}).sort();fill();}
+    fetch("songs/list.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(use).catch(function(){   /* no list file: ask GitHub what's in the folder (as the host page does) */
+      var h=location.hostname.match(/^([^.]+)\.github\.io$/i),seg=location.pathname.split("/").filter(Boolean)[0],o=h&&seg&&!/\.html$/i.test(seg)?h[1]+"/"+seg:"BoweGraal/Unholy-Keys";
+      return fetch("https://api.github.com/repos/"+o+"/contents/songs").then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(it){use((it||[]).filter(function(x){return x.type==="file";}).map(function(x){return x.name;}));});
+    }).catch(function(){loading=false;songs=null;});}   /* every opening of the box; a failed load tries again next time */
   function fill(){var sel=document.getElementById("srTrack");if(!sel||!songs)return;sel.innerHTML='<option value="">Pick one of the game\'s songs…</option>'+songs.map(function(f){return '<option value="'+esc(f)+'">'+esc(f.replace(/\.[a-z0-9]+$/i,"").replace(/_+/g," "))+'</option>';}).join("");}
   return{set:set,loadSongs:loadSongs,get state(){return st;}};
 })();
@@ -14704,8 +14709,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.588"></script>
-<script src="keyquest.js?v=1.82.588"></script>
+<script src="lab.js?v=1.82.589"></script>
+<script src="keyquest.js?v=1.82.589"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and

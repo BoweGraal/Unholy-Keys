@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.589
+- Add a song (phone): "or one of the game's songs" was empty ("No Options"). There was no `songs/list.json`, and the phone box had no fallback; the host panel's Add song also never loaded the list. Added the GitHub folder lookup the host page uses (no list file to keep up), and the list loads on every opening.
+- Bots no longer type in chat (`BOT_CHAT=false` in server/bots.js). Render redeploy needed.
+
 ## v1.82.588
 - **Server crash in Dragon riders fixed.** The bots' Dragon riders brain used an undefined `boss` (since v1.82.86), so the first bot tick in a Dragon riders round threw and took the whole relay down. Every room dropped; a phone party host got "Room not found" and the join screen. Boss now = the song's last 90 s, same as the players see.
 - A bot error is now caught and logged (once a minute) instead of crashing the server.
