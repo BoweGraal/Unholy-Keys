@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.590
+- Chat on phones: the game's own keyboard (Sweep style) opens instead of the phone's. SEND sends in one tap. Capital to start, ⇧ toggles, hold ⌫ to keep deleting. EMOJI hands over to the phone keyboard. Computers keep the real keyboard.
+- Add a song: a random game song is already picked, so you can just tap Add.
+- Test (phone): tap the chat bar, type, SEND: message posts and the keyboard closes.
+
 ## v1.82.589
 - Add a song (phone): "or one of the game's songs" was empty ("No Options"). There was no `songs/list.json`, and the phone box had no fallback; the host panel's Add song also never loaded the list. Added the GitHub folder lookup the host page uses (no list file to keep up), and the list loads on every opening.
 - Bots no longer type in chat (`BOT_CHAT=false` in server/bots.js). Render redeploy needed.
