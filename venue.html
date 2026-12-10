@@ -85,23 +85,23 @@ body.tv-screen:not(.tv-embed) #couchJoin{display:block}#couchLayer.on~#couchJoin
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.585"></script>
-<script src="tune.js?v=1.82.585"></script>
-<script src="gfx.js?v=1.82.585"></script>
-<script src="chip.js?v=1.82.585"></script>
-<script src="assets.js?v=1.82.585"></script>
-<script src="art.js?v=1.82.585"></script>
-<script src="unholy.js?v=1.82.585"></script>
-<script src="hero.js?v=1.82.585"></script>
-<script src="supabase-config.js?v=1.82.585"></script>
-<script src="accounts.js?v=1.82.585"></script>
-<script src="slots-world.js?v=1.82.585"></script>
-<script src="chart2.js?v=1.82.585"></script>
-<script src="qr.js?v=1.82.585"></script>
-<script src="voice.js?v=1.82.585"></script>
-<script src="instruments.js?v=1.82.585"></script>
-<script src="kart.js?v=1.82.585"></script>
-<script src="explain.js?v=1.82.585"></script>
+<script src="px8.js?v=1.82.586"></script>
+<script src="tune.js?v=1.82.586"></script>
+<script src="gfx.js?v=1.82.586"></script>
+<script src="chip.js?v=1.82.586"></script>
+<script src="assets.js?v=1.82.586"></script>
+<script src="art.js?v=1.82.586"></script>
+<script src="unholy.js?v=1.82.586"></script>
+<script src="hero.js?v=1.82.586"></script>
+<script src="supabase-config.js?v=1.82.586"></script>
+<script src="accounts.js?v=1.82.586"></script>
+<script src="slots-world.js?v=1.82.586"></script>
+<script src="chart2.js?v=1.82.586"></script>
+<script src="qr.js?v=1.82.586"></script>
+<script src="voice.js?v=1.82.586"></script>
+<script src="instruments.js?v=1.82.586"></script>
+<script src="kart.js?v=1.82.586"></script>
+<script src="explain.js?v=1.82.586"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -2773,6 +2773,7 @@ var GMENU=(function(){var k=null,m=null,open=false;
     m.addEventListener("click",function(e){e.stopPropagation();var b=e.target.closest("[data-gm]");if(!b){if(e.target===m)toggle(false);return;}var a=b.getAttribute("data-gm"),gk=gzKey();
       if(a==="zi"||a==="zo"||a==="zr"){if(!gk)return;var z=window.ukGZ(gk);z=a==="zr"?gzDef(gk):Math.max(gk==="room"||gk==="free"?1:0.5,Math.min(2.5,Math.round((z+(a==="zi"?0.1:-0.1))*10)/10));if(Math.abs(z-gzDef(gk))<0.001)delete GZS[gk];else GZS[gk]=z;try{localStorage.setItem("uk_gz",JSON.stringify(GZS));}catch(x){}draw();return;}
       if(a==="fs"){var fb=document.getElementById("vFsBtn");if(fb)fb.click();return;}
+      if(a==="padsty"){var CYC=["","xbox","ps","sw"],cur=UKIN.style();UKIN.setStyle(CYC[(CYC.indexOf(cur)+1)%CYC.length]);draw();return;}   /* controller button names: Auto, Xbox, PlayStation, Nintendo */
       if(a==="rew"){page="rew";draw();return;}if(a==="back"){page="";draw();return;}if(a==="prew"){page="prew";draw();return;}
       if(a==="hrew"){toggle(false);if(window.ukHeroRewards)window.ukHeroRewards();return;}
       if(a==="leave"){toggle(false);if(GAME.mode){GAME.stop();if(ROUND.active())ROUND.sitOut();if(window.ukPracticeStop)window.ukPracticeStop();}return;}
@@ -2784,7 +2785,7 @@ var GMENU=(function(){var k=null,m=null,open=false;
       m.innerHTML='<div class="gm-box gm-wide"><b>BEAT BATTLE</b><div class="gm-lv">LEVEL '+L.L+'<span class="gm-lb"><i style="width:'+(L.next?Math.round(L.into/L.next*100):100)+'%"></i></span>'+(L.next?L.into.toLocaleString()+' / '+L.next.toLocaleString()+' XP':'MAX')+'</div><div class="gm-rl">'+rows+'</div><button data-gm="rew">&#8592; Back</button></div>';
       var nx=m.querySelector(".gm-rw:not(.got)");if(nx){var rl=m.querySelector(".gm-rl");rl.scrollTop=Math.max(0,nx.offsetTop-rl.offsetTop-60);}return;}
     m.innerHTML='<div class="gm-box"><b>MENU</b>'+(gk?'<div class="gm-lh">ZOOM · '+(GZNAME[gk]||gk)+'</div><div class="gm-z"><button data-gm="zo" aria-label="Zoom out">-</button><button data-gm="zr" class="gm-zv" title="Reset">'+z+'%</button><button data-gm="zi" aria-label="Zoom in">+</button></div>':'')+
-      '<button data-gm="x">&#9654; Resume</button><button data-gm="rew">&#127942; Rewards</button><button data-gm="fs">&#9974; Fullscreen</button>'+(GAME.mode?'<button data-gm="leave">&#10005; Leave this game</button>':'')+'<button data-gm="home" class="gm-home">&#8962; Main menu</button></div>';}
+      '<button data-gm="x">&#9654; Resume</button><button data-gm="rew">&#127942; Rewards</button><button data-gm="fs">&#9974; Fullscreen</button>'+(function(){var st0=UKIN.style(),NM={xbox:"Xbox",ps:"PlayStation",sw:"Nintendo"};return '<button data-gm="padsty">&#127918; Button names: '+(st0?NM[st0]:"Auto")+'<span>'+(st0?"tap to change":"detected: "+NM[UKIN.famAuto()]+" · tap to change")+'</span></button>';})()+(GAME.mode?'<button data-gm="leave">&#10005; Leave this game</button>':'')+'<button data-gm="home" class="gm-home">&#8962; Main menu</button></div>';}
   var page="";function toggle(v){if(!m)return;open=v===undefined?!open:!!v;page="";if(open&&!venueOn())open=false;m.classList.toggle("on",open);if(open)draw();if(typeof PAD!=="undefined"&&PAD.on&&PAD.focus)setTimeout(function(){if(!open)return;PAD.focus(m.querySelector('[data-gm="x"]')||m.querySelector("button"));},30);else if(!open&&typeof PAD!=="undefined"&&PAD.focus)PAD.focus(null);}
   setInterval(function(){if(!k&&document.body)build();if(k)k.classList.toggle("on",venueOn());if(open&&!venueOn())toggle(false);},400);
   return{toggle:toggle,isOpen:function(){return open;},venueOn:venueOn};})();
@@ -13143,7 +13144,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a||document.body.classList.contains("watching"))return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill,start:start,get pos(){return a?a.currentTime:-1;}};
 })();window.ukMenuMusic=function(){return MENUMUSIC;};
-var PAGE_VERSION="1.82.585",SERVER_VERSION="";
+var PAGE_VERSION="1.82.586",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13533,7 +13534,9 @@ var UKIN=(function(){var dev="kb",fam="xbox",lastPadSig="",FINE=matchMedia("(poi
   var NAMES={xbox:["A","B","X","Y","LB","RB","LT","RT","View","Menu","LS","RS","D-pad ↑","D-pad ↓","D-pad ←","D-pad →"],
     ps:["✕\uFE0E","○\uFE0E","□\uFE0E","△\uFE0E","L1","R1","L2","R2","Share","Options","L3","R3","D-pad ↑","D-pad ↓","D-pad ←","D-pad →"],
     sw:["B","A","Y","X","L","R","ZL","ZR","−","+","LS","RS","D-pad ↑","D-pad ↓","D-pad ←","D-pad →"]};
-  function famOf(id){id=String(id||"").toLowerCase();return /xbox|xinput|045e|microsoft/.test(id)?"xbox":/054c|playstation|dualshock|dualsense|ps[345]|^wireless controller/.test(id)?"ps":/057e|nintendo|switch|joy-con|pro controller/.test(id)?"sw":"xbox";}
+  var lastId="";function famAuto(id){id=String(id||"").toLowerCase();return /8bitdo|2dc8/.test(id)?"sw":/xbox|xinput|045e|microsoft/.test(id)?"xbox":/054c|playstation|dualshock|dualsense|ps[345]|^wireless controller/.test(id)?"ps":/057e|nintendo|switch|joy-con|pro controller/.test(id)?"sw":"xbox";}
+  /* the button names to show: what the controller says it is, unless you picked a style in the menu (some pads, like an 8BitDo in its Mac mode, pretend to be a PlayStation pad) */
+  function famOf(id){lastId=id||lastId;var o=null;try{o=localStorage.getItem("uk_padfam");}catch(e){}return o&&NAMES[o]?o:famAuto(id);}
   function glyph(b){return (NAMES[fam]||NAMES.xbox)[b]||"?";}
   function btnFor(code){if(code==="Escape")return 1;if(code==="Enter")return 9;var m=PAD.btnMap?PAD.btnMap():{};var best=-1;for(var b in m)if(m[b]===code&&(best<0||+b<best))best=+b;return best;}
   function key(code){var b=btnFor(code);return b>=0?glyph(b):code;}
@@ -13570,7 +13573,7 @@ var UKIN=(function(){var dev="kb",fam="xbox",lastPadSig="",FINE=matchMedia("(poi
   /* the menu strip: what A and B do */
   var ft=null;function foot(){if(!ft){ft=document.createElement("div");ft.id="padFoot";document.body.appendChild(ft);}var menu=dev==="pad"&&!(PAD.playing&&PAD.playing()),fl=menu&&PAD.onFloor&&PAD.onFloor();ft.classList.toggle("on",menu);if(!menu)return;var h=fl?'<span><b>L</b> Walk</span><span><b>'+glyph(0)+'</b> Dance</span><span><b>'+glyph(2)+'</b> <b>'+glyph(1)+'</b> <b>'+glyph(3)+'</b> Moves</span><span><b>D-pad</b> Buttons</span>':'<span><b>'+glyph(0)+'</b> Select</span><span><b>'+glyph(1)+'</b> Back</span><span><b>'+glyph(9)+'</b> Skip / start</span>';if(ft._h!==h){ft.innerHTML=h;ft._h=h;}}
   setInterval(foot,500);
-  return{get dev(){return dev;},get fam(){return fam;},glyph:glyph,key:key,tr:tr,retext:retext,ascii:ascii,famText:famText};})();window.UKIN=UKIN;
+  return{get dev(){return dev;},get fam(){return fam;},famAuto:function(){return famAuto(lastId);},setStyle:function(v){try{if(v&&NAMES[v])localStorage.setItem("uk_padfam",v);else localStorage.removeItem("uk_padfam");}catch(e){}var f=famOf(lastId),d=dev;fam="";set(d,f);},style:function(){try{return localStorage.getItem("uk_padfam")||"";}catch(e){return "";}},glyph:glyph,key:key,tr:tr,retext:retext,ascii:ascii,famText:famText};})();window.UKIN=UKIN;
 
 /* TV practice: practice for a big screen and a controller (the menu button below). The games that need a phone are greyed
    out in the practice menu, and a strip along the bottom shows what each button does in the game you're playing. */
@@ -14693,8 +14696,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.585"></script>
-<script src="keyquest.js?v=1.82.585"></script>
+<script src="lab.js?v=1.82.586"></script>
+<script src="keyquest.js?v=1.82.586"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and
