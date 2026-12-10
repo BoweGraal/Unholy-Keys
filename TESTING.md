@@ -1688,6 +1688,16 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.578 — New hero: Cinder tortoise (the Unholy) · quieter AoE circles
+- Beat Battle picker → TANK row → **Cinder tortoise** (620 HP, slow). Volcanic rock shell, neon lava cracks, a glowing core. Drawn 8 ways with its own walk, punch, stomp, shell and eruption poses.
+  - Fist (combo): punch, punch, two-fisted slam (knockback).
+  - Shell up (Q / spell 1): 2.5 s, takes 75% less, slow, can't punch. Tap again to come out early.
+  - Fissure (E / spell 2): aim, let go: a lava crack 6 tiles long (40 dmg, slows 40% for 2 s).
+  - Eruption (super): 3 blasts round him, 0.7 s apart (45 each, knockback), the first stuns.
+  - Bots can pick and play him too (watch bots will deal him).
+- **Lava colour test:** in the picker with the tortoise selected, LAVA (TEST): Neon blue / Purple. This device only.
+- **AoE circles:** the filled "where it reached" circle now shows only for your own skills, and it's much fainter and shorter.
+
 ## v1.82.577 — PC: only no-aim skills fire on press
 - Keyboard + mouse: Drum Roll (E), Pit Gong (E) and Shredder Feedback beam (E, held) go off the moment you press.
 - Everything with a range, target or landing spot is back to press, aim, click: Fill, Cab slam, Sub drop, Slide, throws, placements, lock-ons, aimed supers.
