@@ -333,7 +333,7 @@ function teamPickDone(code) { var r = rooms[code], tp = r && r.teamPick; if (!tp
 function matchStart(code, o) { var r = rooms[code]; if (!r || !PUSH) return; roundStop(r); if (r.round && r.round.push && r.round.push.timer) clearInterval(r.round.push.timer);
   var PS = partySplit(r); if (PS.hum.length >= 2 && PS.hum.length > PS.cap && !(o && o.humT)) { teamPickStart(code, "push", function(humT) { matchStart(code, Object.assign({}, o, { humT: humT })); }); return; }   /* more people than one team holds: pick teams first */
   var mtm = o && o.humT ? teamsFrom(PS.hum, PS.bot, o.humT) : matchTeams(r);
-  r.match = { g: 0, wins: [0, 0], ms: intIn(o && o.ms, 60000, 600000, MATCH_GAME_MS), teams: mtm };
+  r.match = { g: 0, wins: [0, 0], ms: intIn(o && o.ms, 60000, 600000, MATCH_GAME_MS), teams: mtm, unholy: !!(o && o.unholy) };
   broadcast(code, { type: "push-match", m: matchPublic(r.match), start: 1 }); setTimeout(function() { matchGame(code); }, 1500); }
 function matchGame(code) { var r = rooms[code], m = r && r.match; if (!m || m.over) return;
   m.g++; if (r.stage && Object.keys(r.stage).length) stageClear(code, "song"); roundStop(r); if (r.round && r.round.push && r.round.push.timer) clearInterval(r.round.push.timer);
@@ -342,7 +342,7 @@ function matchGame(code) { var r = rooms[code], m = r && r.match; if (!m || m.ov
     startAt: Date.now() + cd, ts0: null, playAt: 0, votes: new Map(), dancers: [], tick: null, timer: null, match: m };
   r.viewers.forEach(function(v) { v.roundScore = 0; v.roundBase = 0; v.danced = false; });
   var pmp = PUSH.mapFor ? PUSH.mapFor((m.g || 1) - 1) : PUSH.defaultMap(), pmi = PUSH.info(pmp), pids = []; r.viewers.forEach(function(v, id) { if (!(v.ws && v.ws.watch)) pids.push(id); });
-  var st = PUSH.newState(pmi, []); pids.forEach(function(id) { if (m.teams[id] === undefined) m.teams[id] = PUSH.teamOf({ teams: m.teams }, id); st.teams[id] = m.teams[id]; });   /* the same teams every game */
+  var st = PUSH.newState(pmi, []); st.unholy = !!m.unholy; pids.forEach(function(id) { if (m.teams[id] === undefined) m.teams[id] = PUSH.teamOf({ teams: m.teams }, id); st.teams[id] = m.teams[id]; });   /* the same teams every game */
   rd.push = { map: pmp, I: pmi, st: st, humans: {} }; pids.forEach(function(id) { var v = r.viewers.get(id); if (!(v.ws && v.ws.bot)) rd.push.humans[id] = 1; PUSH.pick(st, id, (m.cls && m.cls[id]) || "shred"); });
   rd.push.timer = setInterval(function() { pushTick(code); }, 100);
   broadcast(code, { type: "push-match", m: matchPublic(m) }); broadcast(code, roundPublic(r));
@@ -514,7 +514,8 @@ function roundMessage(ws, msg) {
     r.viewers.forEach(function(v) { if (msg.keep) v.roundBase = v.roundScore || 0; else { v.roundScore = 0; v.roundBase = 0; v.danced = false; } });
     var LINKS = ["skate", "ice", "fish", "ski", "boats"]; if (msg.link && LINKS.indexOf(msg.link) >= 0) rd.link = msg.link;
     if (mode === "push") { r.pushMapN = (r.pushMapN || 0) + 1; var pmp = PUSH.mapFor ? PUSH.mapFor(msg.pmap && PUSH.MAPKEYS.indexOf(msg.pmap) >= 0 ? msg.pmap : r.pushMapN - 1) : PUSH.defaultMap(), pmi = PUSH.info(pmp), pids = []; r.viewers.forEach(function(v, id) { if (!(v.ws && v.ws.watch)) pids.push(id); });
-      rd.push = { map: pmp, I: pmi, st: PUSH.newState(pmi, pids) }; pids.forEach(function(id) { PUSH.pick(rd.push.st, id, "shred"); }); rd.isBattle = false; rd.push.timer = setInterval(function() { pushTick(code); }, 100); }
+      rd.push = { map: pmp, I: pmi, st: PUSH.newState(pmi, pids) }; rd.push.st.unholy = !!msg.unholy;   /* the host turned the Unholy heroes on */
+      pids.forEach(function(id) { PUSH.pick(rd.push.st, id, "shred"); }); rd.isBattle = false; rd.push.timer = setInterval(function() { pushTick(code); }, 100); }
     if (mode === "ctf") { BOTS.ctfEven(code); var kf = !!msg.kflag, cm = CTF.clean(msg.ctf) || (kf ? CTF.kartDefault() : CTF.defaultMap()); if (kf) cm = CTF.kartMap(cm); var ks = !!msg.ksoc && !!CTF.socMap; if (ks) { kf = true; cm = CTF.socMap(); } var ci = CTF.info(cm); rd.ctf = { map: cm, I: ci, kart: kf, soc: ks, st: CTF.newState(ci, Array.from(r.viewers.keys()), kf) }; rd.isBattle = false;
       (function() { var CP2 = partySplit(r), ht = msg._humT; if (!ht && CP2.hum.length && CP2.hum.length <= CP2.cap) { var sd = Math.random() < 0.5 ? 0 : 1; ht = {}; CP2.hum.forEach(function(id) { ht[id] = sd; }); } if (ht) { var tt = teamsFrom(CP2.hum, CP2.bot, ht); for (var tid in tt) rd.ctf.st.teams[tid] = tt[tid]; } })();   /* the party together (or the teams they picked) */
       if (ks) { CTF.socInit(rd.ctf.st, ci, Date.now() + (rd.cdMs || 0)); var sc0 = rd.ctf; sc0.last = Date.now(); sc0.timer = setInterval(function() { var rr = rooms[code], rr2 = rr && rr.round; if (!rr2 || rr2.ctf !== sc0) { clearInterval(sc0.timer); return; } if (rr2.phase !== "play") { sc0.last = Date.now(); return; }
@@ -688,7 +689,7 @@ var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.586";
+var VERSION = "1.82.587";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);

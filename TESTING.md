@@ -1688,6 +1688,14 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.587 — The Unholy heroes are hidden unless turned on
+- Off by default: the Cinder tortoise, Obsidian lancer, Ashcaller, Ashmender and Kilncaller don't show in the hero picker and bots don't pick them. A saved pick of one of them falls back to the Shredder.
+- Turn them on (saved on the device):
+  - Practice: pick Beat Battle → tick **Unholy heroes (test)** next to the map choice.
+  - Watch bots: tick **Unholy heroes in Beat Battle (test)** in the setup.
+  - Hosting a room (the host page's game options): tick **Unholy heroes in Beat Battle (test)**. It applies to everyone in that game (rounds and best-of-3 matches).
+- Also: the Ashmender now sits in the HEALERS row of the picker, the Kilncaller in UTILITY.
+
 ## v1.82.586 — Controller button names: pick the style
 - Menu (blue key / Start) → **Button names: Auto / Xbox / PlayStation / Nintendo**. Auto shows what was detected. All on-screen hints (Beat Battle buttons, menus, tips) switch to the names you pick; saved on this device.
 - Why: some pads pretend to be another kind (an 8BitDo SN30 Pro in its Mac mode shows up as a PlayStation pad, so the game showed ✕ ○ □ △). Pick Nintendo for it.

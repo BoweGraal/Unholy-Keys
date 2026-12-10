@@ -85,23 +85,23 @@ body.tv-screen:not(.tv-embed) #couchJoin{display:block}#couchLayer.on~#couchJoin
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.586"></script>
-<script src="tune.js?v=1.82.586"></script>
-<script src="gfx.js?v=1.82.586"></script>
-<script src="chip.js?v=1.82.586"></script>
-<script src="assets.js?v=1.82.586"></script>
-<script src="art.js?v=1.82.586"></script>
-<script src="unholy.js?v=1.82.586"></script>
-<script src="hero.js?v=1.82.586"></script>
-<script src="supabase-config.js?v=1.82.586"></script>
-<script src="accounts.js?v=1.82.586"></script>
-<script src="slots-world.js?v=1.82.586"></script>
-<script src="chart2.js?v=1.82.586"></script>
-<script src="qr.js?v=1.82.586"></script>
-<script src="voice.js?v=1.82.586"></script>
-<script src="instruments.js?v=1.82.586"></script>
-<script src="kart.js?v=1.82.586"></script>
-<script src="explain.js?v=1.82.586"></script>
+<script src="px8.js?v=1.82.587"></script>
+<script src="tune.js?v=1.82.587"></script>
+<script src="gfx.js?v=1.82.587"></script>
+<script src="chip.js?v=1.82.587"></script>
+<script src="assets.js?v=1.82.587"></script>
+<script src="art.js?v=1.82.587"></script>
+<script src="unholy.js?v=1.82.587"></script>
+<script src="hero.js?v=1.82.587"></script>
+<script src="supabase-config.js?v=1.82.587"></script>
+<script src="accounts.js?v=1.82.587"></script>
+<script src="slots-world.js?v=1.82.587"></script>
+<script src="chart2.js?v=1.82.587"></script>
+<script src="qr.js?v=1.82.587"></script>
+<script src="voice.js?v=1.82.587"></script>
+<script src="instruments.js?v=1.82.587"></script>
+<script src="kart.js?v=1.82.587"></script>
+<script src="explain.js?v=1.82.587"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -1350,6 +1350,7 @@ select option,select optgroup{background:#1a1530;color:#fff}select option:checke
   <canvas id="pushCv"></canvas>
   <div id="pushUI"><div id="puTip"></div><div id="pushHud"></div><div id="pushBanner"></div><div id="pushHint"></div><div id="pushHp"><i></i><span></span></div>
     <div id="wtSet"><div class="bx"><h2>&#128065; WATCH BOTS</h2><div>Ten bots play on a loop while you watch, with the menu music on.</div>
+      <label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="wtUnholy" onchange="try{localStorage.setItem('uk_unholy',this.checked?'1':'0')}catch(e){}"> Unholy heroes in Beat Battle (test)</label>
       <label for="wtGame">Game</label><select id="wtGame"><option value="push" selected>Beat Battle 5v5 (new heroes every match)</option><option value="ksoc">Soccer Kart 5v5</option></select>
       <label for="wtLv">Bot difficulty</label><select id="wtLv"><option value="0">Easy</option><option value="1">Normal</option><option value="2" selected>Hard</option><option value="3">Expert</option></select>
       <label for="wtMin">Run for</label><select id="wtMin"><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="20" selected>20 minutes</option><option value="30">30 minutes</option><option value="60">1 hour</option><option value="120">2 hours</option><option value="0">Until I stop it</option></select>
@@ -1428,7 +1429,7 @@ select option,select optgroup{background:#1a1530;color:#fff}select option:checke
       <select id="prLevel"><option value="0.8">Easy</option><option value="1" selected>Normal</option><option value="1.2">Hard</option><option value="1.5">Expert</option></select>
       <label id="prVibeL" title="Beat Battle / Soccer Kart: the song drives the map (chorus, the drop, finale fireworks, lights)"><input type="checkbox" id="prVibe"> &#127878; Song effects</label>
       <select id="prBots"><option value="0">No other dancers</option><option value="1">1 practice dancer</option><option value="2">2 practice dancers</option><option value="3" selected>3 practice dancers</option><option value="4">4 practice dancers</option><option value="5">5 practice dancers</option><option value="6">6 practice dancers</option><option value="7">7 practice dancers</option><option value="8">8 practice dancers</option><option value="9">9 practice dancers</option></select>
-      <select id="prKind" hidden style="display:none!important" aria-hidden="true"><option value="" selected>Normal round</option></select><select id="prPmap" style="display:none" title="Which Beat Battle map"><option value="">Maps take turns</option><option value="quarry">Quarry Run</option><option value="shaft">Deep Shaft (mine)</option></select>
+      <select id="prKind" hidden style="display:none!important" aria-hidden="true"><option value="" selected>Normal round</option></select><select id="prPmap" style="display:none" title="Which Beat Battle map"><option value="">Maps take turns</option><option value="quarry">Quarry Run</option><option value="shaft">Deep Shaft (mine)</option></select><label id="prUnholyL" style="display:none;font-size:11px;align-items:center;gap:6px" title="Lets the Unholy heroes be picked (you and the bots). Off: they're hidden."><input type="checkbox" id="prUnholy"> Unholy heroes (test)</label>
       <button id="prGo" disabled>Start round</button>
       <button id="prChart" title="See the chart this song gets at each level (DDR Groove Radar), and copy it as a StepMania .sm file">&#128203; Chart</button>
       <div class="song" id="prSong">Pick a song from the list, or one from your computer.</div>
@@ -9007,7 +9008,7 @@ var PUSHG=(function(){
     for(var m in TMATE){if(st.dead[m]||st.hp[m]===undefined)continue;var mx=P.maxHp(st,m);if(st.hp[m]>mx*0.2)st.hp[m]=Math.max(mx*0.2,st.hp[m]-mx*0.025*tdt);}}   /* teammates bleed 2.5% a second down to 20%: heal them */   /* dummies come back fast */
   function start(round){try{var pc0=localStorage.getItem("uk_push_cls");if(P.CLASSES[pc0])picked=pc0;}catch(e){}on=true;goCnt=-1;won=-1;var rp=round&&round.push;
     map=rp&&rp.map&&rp.map.path?rp.map:localMap();I=P.info(map);
-    st=P.newState(I,Object.keys(viewers).filter(function(k){return viewers[k]!==PH;}));if(rp)P.mirror(st,rp,Date.now());
+    st=P.newState(I,Object.keys(viewers).filter(function(k){return viewers[k]!==PH;}));try{st.unholy=localStorage.getItem("uk_unholy")==="1";}catch(e){}if(rp)P.mirror(st,rp,Date.now());   /* practice / watch: the Unholy checkbox (online: the host's choice comes with the game) */
     TRAIN=!rp&&!!window.__pushTrain;if(TRAIN)trainSetup();if(!TRAIN&&!PLEVEL.unlocked(picked))picked=["bass","bard","shred"][Math.floor(Math.random()*3)];   /* a locked hero: start on a free one */
     team=P.teamOf(st,myId);P.pick(st,myId,picked);var sp=P.spawnOf(I,st,myId);me={x:sp[0],y:sp[1]};face=team?Math.PI:0;f8=ART.face8(Math.cos(face),Math.sin(face),0);kb=[0,0];armed=null;armA=null;bots={};anim={};fx=[];rbReset();FIN=[];BLK=null;cmb=0;swEnd=0;wallOn=wantWall=false;dead=false;ptsSent=0;
     spect=!!TVSCREEN;   /* a TV just watches: no fighter, the camera follows the amp */
@@ -9051,13 +9052,13 @@ var PUSHG=(function(){
     var h='<div class="pk-top"><button class="pk-go">'+(mid?"\u2713 BACK TO THE FIGHT":"\u2713 READY")+'</button><div class="pk-h">'+(mid?"SWITCH FIGHTER":"PICK YOUR FIGHTER")+'</div><div class="pk-t">'+tm+'</div>';
     var pml=PLEVEL.lv(),pnx=PLEVEL.next(),ptk=PLEVEL.tokens();h+='<div class="pk-lvl"><b>LEVEL '+pml.L+'</b><span class="pk-lb"><i style="width:'+(pml.next?Math.round(pml.into/pml.next*100):100)+'%"></i></span><em>'+(pml.next?pml.into.toLocaleString()+' / '+pml.next.toLocaleString()+' XP':'MAX')+'</em>'+(ptk?'<b class="pk-tok">&#128273; '+ptk+' HERO TOKEN'+(ptk>1?'S':'')+'</b>':pnx?'<em>next: '+pnx.n+' at level '+pnx.l+'</em>':'')+(TRAIN?'<em>· training: every hero open</em>':'')+'</div>';
     /* rows: tanks, healers, utility (the rest of the support side), damage */
-    var PKROW={bard:"heal",cond:"heal",sing:"heal",lute:"heal",dj:"util",road:"util",pyro:"util",light:"util"};
+    var PKROW={bard:"heal",cond:"heal",sing:"heal",lute:"heal",amend:"heal",dj:"util",road:"util",pyro:"util",light:"util",kiln:"util"};
     var rs=roleState(),wait=st&&st.swapReq&&st.swapReq[myId];
     var cp=P.roleCap(rs.n);h+='<div class="pk-rules">YOUR TEAM: TANK '+rs.tank+'/'+cp.tank+' · HEALER '+rs.heal+'/'+cp.heal+' · DPS '+Math.max(0,rs.n-rs.tank-rs.heal)+'/'+cp.dps+(wait?' · <b>SWAP REQUESTED</b>: you switch to '+P.CLASSES[wait.c].name.toUpperCase()+' when a teammate takes '+(wait.role==="heal"?"healer":"tank"):rs.only?' · you\'re the only '+rs.only+(rs.botFree?' (a bot takes over if you switch)':' (switching asks for a swap)'):'')+'</div>';
     var myBots=Object.keys(st.teams).filter(function(k){return k!==myId&&st.teams[k]===team&&isBotId(k);}).sort();if(pickFor&&myBots.indexOf(pickFor)<0)pickFor=null;var pf=pickFor||myId,pfc=pickFor?((st.botWant&&st.botWant[pickFor]&&st.botWant[pickFor].c)||st.cls[pickFor]):picked;
     if(myBots.length){h+='<div class="pk-tabs"><button class="pk-tab'+(pickFor?'':' on')+'" data-for="">YOU<i>'+(P.CLASSES[picked]||{}).name+'</i></button>';myBots.forEach(function(k){var wq=st.botWant&&st.botWant[k];h+='<button class="pk-tab'+(pickFor===k?' on':'')+'" data-for="'+k+'"><b class="bt">BOT</b> '+String(nameOf(k)).replace(/^\u{1F916}\s*/u,'')+'<i>'+((P.CLASSES[st.cls[k]]||{}).name||'auto')+(wq?' \u2192 '+P.CLASSES[wq.c].name:'')+'</i></button>';});h+='</div>'+(pickFor?'<div class="pk-rules">Picking for your bot'+(going()?': it switches next time it\'s down or back in your room':'')+'</div>':'');}
     h+='</div><div class="pk-split"><div class="pk-L">';
-    [["tank","TANK","#8a7dff"],["heal","HEALERS","#4CC38A"],["util","UTILITY","#3DB2FF"],["dps","DPS","#E8505B"]].forEach(function(gp){var ks=Object.keys(P.CLASSES).filter(function(k){var r=P.ROLE[k]||"dps";if(r==="heal")r=PKROW[k]||"util";return r===gp[0];});if(!ks.length)return;
+    [["tank","TANK","#8a7dff"],["heal","HEALERS","#4CC38A"],["util","UTILITY","#3DB2FF"],["dps","DPS","#E8505B"]].forEach(function(gp){var ks=Object.keys(P.CLASSES).filter(function(k){if(!P.allowed(st,k))return false;var r=P.ROLE[k]||"dps";if(r==="heal")r=PKROW[k]||"util";return r===gp[0];});if(!ks.length)return;
       h+='<div class="pk-g" style="color:'+gp[2]+'">'+gp[1]+'</div><div class="pk-row">';ks.forEach(function(k){var c=P.CLASSES[k],tkb=takenBy(k,pf),bsw=botTaker(tkb)&&pf===myId,tkn=bsw?null:tkb,full=!tkn&&rs.full&&rs.full[P.R2(k)]&&P.R2(st.cls[pf]||"shred")!==P.R2(k),lck=!pickFor&&!TRAIN&&!PLEVEL.unlocked(k);h+='<button class="pk-c'+(pfc===k?' on':'')+(full||tkn?' full':'')+(lck?' locked':'')+(tkn?' taken':'')+'" data-c="'+k+'"'+(tkn?' data-tk="'+String(nameOf(tkn)).replace(/"/g,"")+'"':'')+'>'+(lck?'<u class="lk">&#128274; '+(PLEVEL.tokens()?'1 TOKEN':'LOCKED')+'</u>':'')+(tkn?'<u>'+String(nameOf(tkn)).replace(/^\u{1F916}\s*/u,'').toUpperCase().slice(0,10)+'</u>':bsw?'<u class="bot">\u{1F916} '+String(nameOf(tkb)).replace(/^\u{1F916}\s*/u,'').toUpperCase().slice(0,8)+' \u00B7 SWAP</u>':full?'<u>FULL</u>':'')+'<canvas width="64" height="64"></canvas><b>'+c.name+'</b>'+(window.UKHERO&&UKHERO.CAST[k]?'<em>'+UKHERO.CAST[k].name+'</em>':'')+'<i>'+c.role+' · '+c.hp+' HP</i></button>';});h+='</div>';});
     var pv=pkPrev&&P.CLASSES[pkPrev]?pkPrev:(pfc||picked);pkPrev=pv;   /* the right panel: the hero you're on with the D-pad (or last tapped), else your pick */
     h+='</div><div class="pk-R">'+pickRight(pv,pfc)+'</div></div>';var fk=pkSwap(b,h);b.classList.add("split");wirePickRight(b,pfc);
@@ -12231,7 +12232,7 @@ var PRACTICE=(function(){
   })();
   window.ukYT={now:function(){return vYT?vYT.now():null;},ids:function(t){return YTS.ids(t);},list:function(){return YTL.map(function(t){return t.yt+":"+t.name;});},sel:function(){return ytSel&&ytSel.yt;}};
   var prCat=null;
-  function showGame(){var pmS=$("prPmap");if(pmS){pmS.style.display=$("prMode").value==="push"?"":"none";try{pmS.value=localStorage.getItem("uk_pmap")||"";}catch(e){}pmS.onchange=function(){try{localStorage.setItem("uk_pmap",pmS.value);}catch(e){}};}var qm=$("prMode").value==="quest";$("prGo").textContent=qm?"\uD83D\uDDDD Set up Key Quest":"Start round";if(qm)$("prGo").disabled=false;else $("prGo").disabled=!file&&!ytSel;var m=$("prMode").value,mb=document.querySelector('#prGames button[data-m="'+m+'"]');if(!prCat)prCat=mb?mb.getAttribute("data-c"):"rhythm";
+  function showGame(){var uhL=$("prUnholyL"),uhC=$("prUnholy");if(uhL){uhL.style.display=$("prMode").value==="push"?"flex":"none";try{uhC.checked=localStorage.getItem("uk_unholy")==="1";}catch(e){}uhC.onchange=function(){try{localStorage.setItem("uk_unholy",uhC.checked?"1":"0");}catch(e){}};}var pmS=$("prPmap");if(pmS){pmS.style.display=$("prMode").value==="push"?"":"none";try{pmS.value=localStorage.getItem("uk_pmap")||"";}catch(e){}pmS.onchange=function(){try{localStorage.setItem("uk_pmap",pmS.value);}catch(e){}};}var qm=$("prMode").value==="quest";$("prGo").textContent=qm?"\uD83D\uDDDD Set up Key Quest":"Start round";if(qm)$("prGo").disabled=false;else $("prGo").disabled=!file&&!ytSel;var m=$("prMode").value,mb=document.querySelector('#prGames button[data-m="'+m+'"]');if(!prCat)prCat=mb?mb.getAttribute("data-c"):"rhythm";
     Array.prototype.forEach.call(document.querySelectorAll("#prGames button"),function(b){b.classList.toggle("on",b.getAttribute("data-m")===m);b.classList.toggle("hid",b.getAttribute("data-c")!==prCat);});
     Array.prototype.forEach.call(document.querySelectorAll("#prCats button"),function(b){b.classList.toggle("on",b.getAttribute("data-cat")===prCat);});}
   /* the performer page's Backing Tracks, sent over when practice opens */
@@ -12580,7 +12581,7 @@ var PRACTICE=(function(){
     document.getElementById("wtSum").classList.add("on");}
   var WT_LAST=null;
   (function(){var $w=function(id){return document.getElementById(id);};
-    if($w("prWatch"))$w("prWatch").onclick=function(e){e.preventDefault();try{var sv=JSON.parse(localStorage.getItem("uk_watch")||"null");if(sv){if(sv.game)$w("wtGame").value=sv.game;$w("wtLv").value=String(sv.lv);$w("wtMin").value=String(sv.mins);$w("wtLen").value=String(sv.len);}}catch(x){}$w("wtSet").classList.add("on");$w("wtGo").focus();};
+    if($w("prWatch"))$w("prWatch").onclick=function(e){e.preventDefault();try{$w("wtUnholy").checked=localStorage.getItem("uk_unholy")==="1";}catch(x){}try{var sv=JSON.parse(localStorage.getItem("uk_watch")||"null");if(sv){if(sv.game)$w("wtGame").value=sv.game;$w("wtLv").value=String(sv.lv);$w("wtMin").value=String(sv.mins);$w("wtLen").value=String(sv.len);}}catch(x){}$w("wtSet").classList.add("on");$w("wtGo").focus();};
     if($w("wtX"))$w("wtX").onclick=function(){$w("wtSet").classList.remove("on");};
     if($w("wtGo"))$w("wtGo").onclick=function(){var o={game:$w("wtGame").value,lv:+$w("wtLv").value,mins:+$w("wtMin").value,len:+$w("wtLen").value};try{localStorage.setItem("uk_watch",JSON.stringify(o));}catch(x){}$w("wtSet").classList.remove("on");wtStart(o);};
     if($w("wtStop"))$w("wtStop").onclick=function(){wtEnd();};
@@ -13144,7 +13145,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a||document.body.classList.contains("watching"))return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill,start:start,get pos(){return a?a.currentTime:-1;}};
 })();window.ukMenuMusic=function(){return MENUMUSIC;};
-var PAGE_VERSION="1.82.586",SERVER_VERSION="";
+var PAGE_VERSION="1.82.587",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -14696,8 +14697,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.586"></script>
-<script src="keyquest.js?v=1.82.586"></script>
+<script src="lab.js?v=1.82.587"></script>
+<script src="keyquest.js?v=1.82.587"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and
