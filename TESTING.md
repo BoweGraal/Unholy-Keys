@@ -1688,6 +1688,17 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.595
+- Phone zone bar: after you let go it waits 0.5 s before going back to root, so you can move your finger to another zone without root sneaking in. Tunable: `MB_RELEASE`.
+
+## v1.82.594
+- Phone zone bar: a sliding finger only switches zone once it settles on one (~0.1 s), so zones crossed on the way never play. First touch still switches at once. Tunable: `MB_SETTLE` in index.html.
+
+## v1.82.593
+- Jump on stage (phone): no "Tap to start playing" screen. The instrument opens straight away and the sound wakes on your first touch.
+- Phone instrument zone bar: no ROOT button. A zone (SPACE, D, S+D, E, 3) only plays while you hold it; let go and it's back to root. It used to stay on between presses.
+- Test: jump on stage on a phone. Instrument shows at once; first note makes sound. Hold E and play, let go: root again.
+
 ## v1.82.592
 - Party Just play / Soccer Kart: the game starts with the song. Countdown (how-to card, 3-2-1) with the song paused at 0:00, then the song plays from the start with the game, which ends when the song does. Before, the song started first and the game joined a few seconds in (v1.82.591) or after the intro.
 

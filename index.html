@@ -29,16 +29,16 @@
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="chip.js?v=1.82.592"></script>
-<script src="gfx.js?v=1.82.592"></script>
-<script src="px8.js?v=1.82.592"></script>
-<script src="assets.js?v=1.82.592"></script>
-<script src="art.js?v=1.82.592"></script>
-<script src="slots-world.js?v=1.82.592"></script>
-<script src="qr.js?v=1.82.592"></script>
-<script src="voice.js?v=1.82.592"></script>
-<script src="instruments.js?v=1.82.592"></script>
-<script src="kart.js?v=1.82.592"></script>
+<script src="chip.js?v=1.82.595"></script>
+<script src="gfx.js?v=1.82.595"></script>
+<script src="px8.js?v=1.82.595"></script>
+<script src="assets.js?v=1.82.595"></script>
+<script src="art.js?v=1.82.595"></script>
+<script src="slots-world.js?v=1.82.595"></script>
+<script src="qr.js?v=1.82.595"></script>
+<script src="voice.js?v=1.82.595"></script>
+<script src="instruments.js?v=1.82.595"></script>
+<script src="kart.js?v=1.82.595"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -1998,8 +1998,12 @@ if(GUEST)(function(){var q=new URLSearchParams(location.search),rt=+q.get("root"
   var st=document.createElement("style");st.textContent="#gStart{position:fixed;inset:0;z-index:99999;background:#0b0818;display:flex;align-items:center;justify-content:center}#gStartBtn{padding:18px 26px;border:0;color:#fff;background:#c8407e;font:700 18px Silkscreen,ui-monospace,monospace;cursor:pointer;box-shadow:inset -4px -4px 0 #8d2a58,inset 4px 4px 0 #e46aa1}"+
     "html.guest #mb-note,html.guest #mb-fs,html.guest #mb-title{display:none!important}html.guest #mb-play{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr)!important}html.guest #mb-zones{grid-row:1!important;grid-column:1!important}html.guest #mb-padWrap{grid-row:2!important;grid-column:1!important;justify-content:center}@media (orientation:portrait){html.guest #mb-play{grid-template-columns:auto minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}html.guest #mb-zones{grid-row:1!important;grid-column:1!important}html.guest #mb-padWrap{grid-row:1!important;grid-column:2!important;align-items:center}}";
   document.head.appendChild(st);
-  function go(){document.body.appendChild(o);document.getElementById("gStartBtn").onclick=function(){o.remove();GUEST_FS=false;if(ins&&findInst(ins))try{selInst(ins);}catch(e){}enterMobile();key(rt,sc);};}
-  if(document.body)go();else document.addEventListener("DOMContentLoaded",go);})();
+  /* straight to the instrument (no "Tap to start playing"): a phone only lets sound on after a tap in here, so the first touch
+     anywhere (your first note) wakes it */
+  function wake(){try{Tone.start();}catch(e){}try{var c=Tone.getContext().rawContext;if(c&&c.state!=="running"&&c.resume)c.resume();}catch(e){}}
+  ["pointerdown","touchstart","keydown","mousedown"].forEach(function(n){document.addEventListener(n,wake,true);});
+  function go(){GUEST_FS=false;if(ins&&findInst(ins))try{selInst(ins);}catch(e){}try{enterMobile();}catch(e){}key(rt,sc);}
+  if(document.readyState!=="loading")setTimeout(go,0);else document.addEventListener("DOMContentLoaded",function(){setTimeout(go,0);});})();   /* once the whole page script has run */
 var GUEST_FS=true;
 /* opened from the venue's main menu (index.html?instrument): straight to the phone instrument. Sound and fullscreen need a tap
    first, so a big pixel START button covers the page until then; leaving goes back to the menu */
@@ -2330,16 +2334,21 @@ function mbFavs(open){
   var bw=document.createElement("button");bw.id="mb-browse";bw.style.cssText="grid-column:1/-1;padding:14px!important;font-size:13px!important";bw.textContent="Browse all instruments";bw.onclick=function(e){e.stopPropagation();mbFavs(false);pkOpen();};gd.appendChild(bw);
 }
 function mbOct(d){var o=S.oct+d;if(o<1||o>7)return;S.oct=o;if(typeof rememberOct==="function")rememberOct();rebuild();saveSession();if(mbP.dir){activeNoteKey=null;refreshNote();}mbPaint();}
+var MB_SETTLE=110;   /* ms a sliding finger has to rest on a zone before it switches */
+var MB_RELEASE=500;   /* ms after letting go before it falls back to root: time to move your finger to another zone */
 function initMobileSlider(){
   try{var rs=document.documentElement.style;rs.setProperty("--uiStick","url("+ART.UI.stick("#7F77DD")+")");rs.setProperty("--uiKnob","url("+ART.UI.knob("#E85AA8")+")");}catch(x){}
   var zc=document.getElementById("mb-zones"),sl=document.createElement("div");sl.id="mb-slide";zc.appendChild(sl);
-  ["none"].concat(MB_ZONES.map(function(z){return z.reg;})).forEach(function(r){var z=MB_ZONES.filter(function(q){return q.reg===r;})[0],d=document.createElement("div");d.className="mb-seg";d.setAttribute("data-reg",r);d.innerHTML="<b>"+(z?z.k:"ROOT")+"</b><span></span>";sl.appendChild(d);});
-  /* slide or tap along it to pick the level; it stays put when you let go */
+  MB_ZONES.map(function(z){return z.reg;}).forEach(function(r){   /* no ROOT button: root is what plays when you're not holding a zone */var z=MB_ZONES.filter(function(q){return q.reg===r;})[0],d=document.createElement("div");d.className="mb-seg";d.setAttribute("data-reg",r);d.innerHTML="<b>"+(z?z.k:"ROOT")+"</b><span></span>";sl.appendChild(d);});
+  /* hold a zone (slide along to change) while you play; let go and it's back to root (Brian, Dec 2026: it used to stay on) */
   function segAt(e){var segs=sl.querySelectorAll(".mb-seg"),best=null,bd=1e9,vert=sl.clientHeight>sl.clientWidth;for(var i=0;i<segs.length;i++){var r=segs[i].getBoundingClientRect(),dd=vert?Math.abs(e.clientY-(r.top+r.height/2)):Math.abs(e.clientX-(r.left+r.width/2));if(dd<bd){bd=dd;best=segs[i];}}return best?best.getAttribute("data-reg"):null;}
-  var slId=null;function slSet(e){var r=segAt(e);if(r&&r!==mbZ.reg){mbZ.reg=r;mbApplyMods();}}
-  sl.addEventListener("pointerdown",function(e){e.preventDefault();initAudio();slId=e.pointerId;try{sl.setPointerCapture(e.pointerId);}catch(x){}slSet(e);});
+  var slId=null,slT=null,slWant=null,slRel=null;
+  function slApply(r){clearTimeout(slT);slT=null;slWant=null;if(r&&r!==mbZ.reg){mbZ.reg=r;mbApplyMods();}}
+  /* first touch: right away. Sliding: only once the finger settles on a zone (~0.1 s), so the ones you cross on the way never play */
+  function slSet(e,now){var r=segAt(e);if(!r)return;if(now){slApply(r);return;}if(r===mbZ.reg){clearTimeout(slT);slT=null;slWant=null;return;}if(r===slWant)return;slWant=r;clearTimeout(slT);slT=setTimeout(function(){if(slId!==null)slApply(r);},MB_SETTLE);}
+  sl.addEventListener("pointerdown",function(e){e.preventDefault();initAudio();slId=e.pointerId;clearTimeout(slRel);slRel=null;try{sl.setPointerCapture(e.pointerId);}catch(x){}slSet(e,true);});
   sl.addEventListener("pointermove",function(e){if(e.pointerId===slId)slSet(e);});
-  ["pointerup","pointercancel","lostpointercapture"].forEach(function(ev){sl.addEventListener(ev,function(e){if(e.pointerId===slId)slId=null;});});
+  ["pointerup","pointercancel","lostpointercapture"].forEach(function(ev){sl.addEventListener(ev,function(e){if(e.pointerId===slId){slId=null;clearTimeout(slT);slT=null;slWant=null;clearTimeout(slRel);slRel=setTimeout(function(){slRel=null;if(slId===null&&mbZ.reg!=="none"){mbZ.reg="none";mbApplyMods();}},MB_RELEASE);}});});
   var pad=document.getElementById("mb-pad");
   pad.addEventListener("pointerdown",function(e){e.preventDefault();initAudio();var d=mbKeyAt(e);if(!d)return;try{pad.setPointerCapture(e.pointerId);}catch(x){}
     delete mbK[e.pointerId];mbOrd=mbOrd.filter(function(p){return p!=e.pointerId;});mbK[e.pointerId]=d;mbOrd.push(e.pointerId);mbKeys();});
@@ -5090,7 +5099,7 @@ document.getElementById("liveStop").onclick=function(){endLive();};
 /* your own playing, for the lights that follow it (Show tab), in your previews and stage view */
 /* the version label at the bottom of the sidebar: this page's version, a warning if a cached script is older,
    and the server's version once you're live (so you can tell Render has the new build) */
-var PAGE_VERSION="1.82.592",SERVER_VERSION="";
+var PAGE_VERSION="1.82.595",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
