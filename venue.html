@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Unholy Keys Play">
 <title>Unholy Keys — Live</title>
-<script src="dlg.js?v=1.82.610"></script>
+<script src="dlg.js?v=1.82.611"></script>
 <script>/* low detail mode: drawing at 1x instead of the screen's 2x is 4 times fewer pixels a frame, the biggest win on an
    older phone (pixel art barely changes). Turned on from the network readout, or by itself when a game keeps dropping frames */
 var UKLOW=false;try{UKLOW=localStorage.getItem("uk_low")==="1";}catch(e){}
@@ -86,25 +86,25 @@ body.tv-screen:not(.tv-embed) #couchJoin{display:block}#couchLayer.on~#couchJoin
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.610"></script>
-<script src="tune.js?v=1.82.610"></script>
-<script src="gfx.js?v=1.82.610"></script>
-<script src="chip.js?v=1.82.610"></script>
-<script src="assets.js?v=1.82.610"></script>
-<script src="art.js?v=1.82.610"></script>
-<script src="unholy.js?v=1.82.610"></script>
-<script src="osk.js?v=1.82.610"></script>
-<script src="kit.js?v=1.82.610"></script>
-<script src="hero.js?v=1.82.610"></script>
-<script src="supabase-config.js?v=1.82.610"></script>
-<script src="accounts.js?v=1.82.610"></script>
-<script src="slots-world.js?v=1.82.610"></script>
-<script src="chart2.js?v=1.82.610"></script>
-<script src="qr.js?v=1.82.610"></script>
-<script src="voice.js?v=1.82.610"></script>
-<script src="instruments.js?v=1.82.610"></script>
-<script src="kart.js?v=1.82.610"></script>
-<script src="explain.js?v=1.82.610"></script>
+<script src="px8.js?v=1.82.611"></script>
+<script src="tune.js?v=1.82.611"></script>
+<script src="gfx.js?v=1.82.611"></script>
+<script src="chip.js?v=1.82.611"></script>
+<script src="assets.js?v=1.82.611"></script>
+<script src="art.js?v=1.82.611"></script>
+<script src="unholy.js?v=1.82.611"></script>
+<script src="osk.js?v=1.82.611"></script>
+<script src="kit.js?v=1.82.611"></script>
+<script src="hero.js?v=1.82.611"></script>
+<script src="supabase-config.js?v=1.82.611"></script>
+<script src="accounts.js?v=1.82.611"></script>
+<script src="slots-world.js?v=1.82.611"></script>
+<script src="chart2.js?v=1.82.611"></script>
+<script src="qr.js?v=1.82.611"></script>
+<script src="voice.js?v=1.82.611"></script>
+<script src="instruments.js?v=1.82.611"></script>
+<script src="kart.js?v=1.82.611"></script>
+<script src="explain.js?v=1.82.611"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -3108,6 +3108,7 @@ var NETM=(function(){var rtt=0,lastGame=0,age=[],fr=0,fps=60,lowT=0,on=false,el=
   var t3=null;window.addEventListener("touchstart",function(e){if(e.touches&&e.touches.length===3){clearTimeout(t3);t3=setTimeout(function(){t3=null;toggle(false);},1500);}else if(t3&&e.touches.length>3){clearTimeout(t3);t3=null;}},{passive:true});
   ["touchend","touchcancel"].forEach(function(k){window.addEventListener(k,function(e){if(t3&&(!e.touches||e.touches.length<3)){clearTimeout(t3);t3=null;}},{passive:true});});
   return{pong:pong,seen:seen,rtt:function(){return rtt;},toggle:toggle};})();
+window.addEventListener("message",function(e){var d=e.data;if(d&&d.uk==="htoast"&&typeof d.t==="string")try{netToast(d.t.slice(0,120),"#ff8a8a");}catch(x){}});   /* the hidden host engine telling the host something went wrong */
 function netToast(t,c){var d=document.getElementById("netToast");if(!d){d=document.createElement("div");d.id="netToast";d.style.cssText="position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99999;padding:8px 14px;background:#120d1e;border:2px solid #F5C518;color:#fff;font:12px 'Press Start 2P',monospace;pointer-events:none;transition:opacity .4s";document.body.appendChild(d);}d.textContent=t;d.style.borderColor=c||"#F5C518";d.style.opacity="1";clearTimeout(d._t);d._t=setTimeout(function(){d.style.opacity="0";},5000);}
 function handleMsg(msg){
   NETM.seen(msg.type);if(msg.type==="pong"){NETM.pong(msg);return;}
@@ -11293,9 +11294,9 @@ var ROUND=(function(){
     show([mk("div","rb-title",rd.mode==="ski"?"⛷ DOWN THE MOUNTAIN!":rd.mode==="boats"?"🚤 THE FLOOR DROPS AWAY!":rd.mode==="swim"?"🐠 THE VENUE FLOODS!":NAMES[rd.mode]),mk("div","rb-big",left>0?String(left):"GO!"),mk("div","rb-sub","Part 2 · your points carry on")]);}
   function drawCountdown(){
     var left=Math.max(0,Math.ceil((endAt-performance.now())/1000));
-    try{EXPLAIN.tick(rd.mode,(endAt-performance.now())/1000,"r"+rd.n,{ice:ICE,battle:rd.isBattle,kflag:rd.kflag});}catch(e){}
+    try{EXPLAIN.tick(rd.mode,(endAt-performance.now())/1000,"r"+rd.n,{ice:ICE,battle:rd.isBattle,kflag:rd.kflag,ksoc:rd.ksoc});}catch(e){}
     show([head(),mk("div","rb-title",rd.title),mk("div","rb-big",left>0?String(left):"GO!"),
-      mk("div","rb-sub",rd.isBattle?"Everyone dances; then it's 1 v 1s on the stage, knockout style, with the final at the end of the song."+(rd.mode==="free"?" The room votes each match.":" Highest score in each match goes through."):rd.mode==="free"?"Dance however you like. Everyone votes when the song ends.":rd.mode==="kart"?"The performer takes off in a UFO and the dance floor becomes a space race track! The stick is your speed and direction. Push it when the 2 lights up for a rocket start. Tap DRIFT to hop, swing into the turn and hold it for a boost. Distance, laps, boosts and overtakes all score.":rd.mode==="skate"?"Skate the rink! Build speed, JUMP (Space), hold directions for tricks, let go before you land.":rd.mode==="keepy"?"Keep the balloon, the ball and the feather off the floor! Jump, double jump for height. The feather and double-jump hits score most.":rd.mode==="dungeon"?"The floor becomes a dungeon full of spiders. Swing your sword; hold it to charge a spin attack. Clear each room and the door opens to the next.":rd.mode==="pond"?"The floor opens into a pool. Cast, then hold REEL to keep your glow on the fish while the stick slides it. Fill the meter and net it. Biggest catches win.":rd.mode==="fish"?"Swoop to cast \u00B7 jerk on the \u2757 \u00B7 spin the reel to the \u2669. Biggest catches win.":rd.mode==="push"?"Two random teams, tug of war: the performer's amp starts in the middle of the track. Push it all the way into the other team's end, or have it on their side when the song ends. Pick your fighter, stand by the amp to move it, and knock the other team out of the way.":rd.mode==="dragon"?"Hell's gig! Ride your dragon through the burning sky. It breathes fire by itself: steer into the imps and skulls, dodge what hits back. Then the demon organist rises: everyone shoots the organ while the performer's notes fly out of its pipes.":rd.mode==="ball"?"The performer rolls a giant ball round the disk. Run! Get flattened and you sit out till the next of the 3 rounds. Points every second you're alive, a bonus for the last one standing.":rd.mode==="ctf"?(rd.kflag?"Grab their flag and drive it home. LAUNCH: hold, aim, let go. IMPACT knocks your flag home.":"Grab their flag and run it home. Tag their carrier; block everyone else with your body."):"Everyone gets the same steps. Highest score wins the round.")].concat(left>1&&(document.body.classList.contains("practice")||(myId&&roomCode&&roomCode!=="PRACTICE"&&!TVSCREEN))?[mk("button","rb-btn rb-skip",window.__skipPressed?(SKIPS&&SKIPS.n===rd.n&&SKIPS.stale?"\u26A0 Server needs updating":SKIPS&&SKIPS.need>1&&SKIPS.n===rd.n?"\u23E9 Waiting \u00B7 "+SKIPS.have+"/"+SKIPS.need+" ready":roomCode&&roomCode!=="PRACTICE"?"\u23E9 Waiting for host\u2026":"\u23E9 Starting\u2026"):"\u23E9 Skip timer"+(SKIPS&&SKIPS.have&&SKIPS.n===rd.n?" \u00B7 "+SKIPS.have+"/"+SKIPS.need:""))]:[]),"count");
+      mk("div","rb-sub",rd.isBattle?"Everyone dances; then it's 1 v 1s on the stage, knockout style, with the final at the end of the song."+(rd.mode==="free"?" The room votes each match.":" Highest score in each match goes through."):rd.mode==="free"?"Dance however you like. Everyone votes when the song ends.":rd.mode==="kart"?"The performer takes off in a UFO and the dance floor becomes a space race track! The stick is your speed and direction. Push it when the 2 lights up for a rocket start. Tap DRIFT to hop, swing into the turn and hold it for a boost. Distance, laps, boosts and overtakes all score.":rd.mode==="skate"?"Skate the rink! Build speed, JUMP (Space), hold directions for tricks, let go before you land.":rd.mode==="keepy"?"Keep the balloon, the ball and the feather off the floor! Jump, double jump for height. The feather and double-jump hits score most.":rd.mode==="dungeon"?"The floor becomes a dungeon full of spiders. Swing your sword; hold it to charge a spin attack. Clear each room and the door opens to the next.":rd.mode==="pond"?"The floor opens into a pool. Cast, then hold REEL to keep your glow on the fish while the stick slides it. Fill the meter and net it. Biggest catches win.":rd.mode==="fish"?"Swoop to cast \u00B7 jerk on the \u2757 \u00B7 spin the reel to the \u2669. Biggest catches win.":rd.mode==="push"?"Two random teams, tug of war: the performer's amp starts in the middle of the track. Push it all the way into the other team's end, or have it on their side when the song ends. Pick your fighter, stand by the amp to move it, and knock the other team out of the way.":rd.mode==="dragon"?"Hell's gig! Ride your dragon through the burning sky. It breathes fire by itself: steer into the imps and skulls, dodge what hits back. Then the demon organist rises: everyone shoots the organ while the performer's notes fly out of its pipes.":rd.mode==="ball"?"The performer rolls a giant ball round the disk. Run! Get flattened and you sit out till the next of the 3 rounds. Points every second you're alive, a bonus for the last one standing.":rd.mode==="ctf"?(rd.ksoc?"Knock the ball into their goal. JUMP, jump again in the air to FLIP, hold BOOST to fly at it.":rd.kflag?"Grab their flag and drive it home. LAUNCH: hold, aim, let go. IMPACT knocks your flag home.":"Grab their flag and run it home. Tag their carrier; block everyone else with your body."):"Everyone gets the same steps. Highest score wins the round.")].concat(left>1&&(document.body.classList.contains("practice")||(myId&&roomCode&&roomCode!=="PRACTICE"&&!TVSCREEN))?[mk("button","rb-btn rb-skip",window.__skipPressed?(SKIPS&&SKIPS.n===rd.n&&SKIPS.stale?"\u26A0 Server needs updating":SKIPS&&SKIPS.need>1&&SKIPS.n===rd.n?"\u23E9 Waiting \u00B7 "+SKIPS.have+"/"+SKIPS.need+" ready":roomCode&&roomCode!=="PRACTICE"?"\u23E9 Waiting for host\u2026":"\u23E9 Starting\u2026"):"\u23E9 Skip timer"+(SKIPS&&SKIPS.have&&SKIPS.n===rd.n?" \u00B7 "+SKIPS.have+"/"+SKIPS.need:""))]:[]),"count");
   }
   /* free dance spotlight: the plan, and who's on now */
   function setSpot(turns,ring){
@@ -11416,7 +11417,7 @@ var ROUND=(function(){
     else if(top&&top.top&&top.top.length){
       var t=top.top[0],mine=-1;for(var i=0;i<top.top.length;i++)if(top.top[i].id===myId)mine=i;
       line="Leading: "+t.name+" "+t.score.toLocaleString()+(mine>=0?"  ·  You: "+ord(mine+1):"")+"  ·  "+top.players+" dancing";
-    }else line="Hit the steps: highest score wins.";
+    }else line=rd.mode==="ctf"?(rd.ksoc?"Most goals wins.":"Most captures wins."):"Hit the steps: highest score wins.";
     var nodes=[mk("div","rb-head","Round "+rd.n+" · "+(rd.isBattle?"⚔ ":"")+rd.title+lvl()),mk("div","rb-sub",line)].concat(extra);
     if(sat){var j=mk("button","rb-btn","Join the round");j.onclick=function(){join();};nodes.push(j);}
     var quiet=!rd.isBattle&&rd.mode!=="free"&&!sat;   /* the live leaderboard line just fades away once the game starts */
@@ -13216,7 +13217,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a||document.body.classList.contains("watching"))return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill,start:start,get pos(){return a?a.currentTime:-1;}};
 })();window.ukMenuMusic=function(){return MENUMUSIC;};
-var PAGE_VERSION="1.82.610",SERVER_VERSION="";
+var PAGE_VERSION="1.82.611",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -14782,8 +14783,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.610"></script>
-<script src="keyquest.js?v=1.82.610"></script>
+<script src="lab.js?v=1.82.611"></script>
+<script src="keyquest.js?v=1.82.611"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and

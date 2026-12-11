@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Unholy Keys">
 <title>Unholy Keys</title>
-<script src="dlg.js?v=1.82.610"></script>
+<script src="dlg.js?v=1.82.611"></script>
 <script>/* opening the site lands on the main menu (venue.html), on a PC as well as a phone. The studio (this page) opens with ?studio,
    or ?host, ?instrument, ?guest etc. (the main menu's Studio button, hosting, the phone instrument) */
 (function(){try{var q=location.search;
@@ -53,18 +53,18 @@
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="chip.js?v=1.82.610"></script>
-<script src="gfx.js?v=1.82.610"></script>
-<script src="px8.js?v=1.82.610"></script>
-<script src="assets.js?v=1.82.610"></script>
-<script src="art.js?v=1.82.610"></script>
-<script src="osk.js?v=1.82.610"></script>
-<script src="kit.js?v=1.82.610"></script>
-<script src="slots-world.js?v=1.82.610"></script>
-<script src="qr.js?v=1.82.610"></script>
-<script src="voice.js?v=1.82.610"></script>
-<script src="instruments.js?v=1.82.610"></script>
-<script src="kart.js?v=1.82.610"></script>
+<script src="chip.js?v=1.82.611"></script>
+<script src="gfx.js?v=1.82.611"></script>
+<script src="px8.js?v=1.82.611"></script>
+<script src="assets.js?v=1.82.611"></script>
+<script src="art.js?v=1.82.611"></script>
+<script src="osk.js?v=1.82.611"></script>
+<script src="kit.js?v=1.82.611"></script>
+<script src="slots-world.js?v=1.82.611"></script>
+<script src="qr.js?v=1.82.611"></script>
+<script src="voice.js?v=1.82.611"></script>
+<script src="instruments.js?v=1.82.611"></script>
+<script src="kart.js?v=1.82.611"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -5146,7 +5146,7 @@ document.getElementById("liveStop").onclick=function(){endLive();};
 /* your own playing, for the lights that follow it (Show tab), in your previews and stage view */
 /* the version label at the bottom of the sidebar: this page's version, a warning if a cached script is older,
    and the server's version once you're live (so you can tell Render has the new build) */
-var PAGE_VERSION="1.82.610",SERVER_VERSION="";
+var PAGE_VERSION="1.82.611",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -5981,7 +5981,8 @@ var LSET=(function(){
     function toPick(it){
       if(it.kind==="yt")return Promise.resolve({key:it.key,kind:"yt",vid:it.vid,title:it.title});
       if(it.kind==="track")return Promise.resolve({key:it.key,kind:"track",title:it.title,f:{name:it.f.name,filename:it.f.filename,url:it.f.url,file:null}});
-      return idbGet(it.bid).then(function(v){if(!v)throw new Error("That song file isn't on this computer any more");var name=v.name||it.title,fl=new File([v.blob],name,{type:v.blob.type||"audio/mpeg"});BACKING.addFiles([fl]);
+      return idbGet(it.bid).then(function(v){if(!v)throw new Error("That song file isn't on this computer any more");var name=v.name||it.title;if(!/\.(mp3|wav|flac|ogg|m4a|aac|opus|mp4|m4v|webm|mov|mkv)$/i.test(name)){var ty=String(v.blob&&v.blob.type||"");name+=/wav/.test(ty)?".wav":/ogg/.test(ty)?".ogg":/flac/.test(ty)?".flac":/mp4|m4a|aac/.test(ty)?".m4a":/opus|webm/.test(ty)?".opus":".mp3";}   /* a song someone sent in was stored by its title, no file ending: the player only takes names that end like a song file, so it never loaded */
+      var fl=new File([v.blob],name,{type:v.blob.type||"audio/mpeg"});BACKING.addFiles([fl]);
         return new Promise(function(res,rej){var n=0,iv=setInterval(function(){var nf=BACKING.lib.filter(function(f){return f.filename===name;}).pop();if(nf){clearInterval(iv);res({key:"b:"+nf.url,kind:"track",video:!!nf.video,title:it.title,f:nf});}else if(++n>40){clearInterval(iv);rej(new Error("Couldn't load that song file"));}},100);});});}
     /* how long a song is (ms), 0 if it can't be told quickly (a YouTube video): it decides one game or a pair in the vote */
     function durOf(o){return new Promise(function(res){if(o&&o.vid){var yd=0;try{yd=YT.durOf(o.vid);}catch(e){}res(yd);return;}var u=o&&o.f&&o.f.url;if(!u){res(0);return;}var a=new Audio(),done=false,fin=function(v){if(!done){done=true;res(v);a.src="";}};
@@ -5992,9 +5993,17 @@ var LSET=(function(){
         showJamToast("NEXT: "+it.title,"#F5C518",2200);render2();
         if(cfg.voteGame&&liveOn){var gen0=showGen;durOf(o).then(function(D){if(gen0!==showGen)return;var pairs=D>=165000||!D;   /* 2:45 or longer plays two games; length not known yet (YouTube): offer pairs, a short song keeps just the first */ROUNDS.preVote(function(rank){if(gen0!==showGen)return;if(rank&&rank.length){games=rank[0].indexOf("+")>0?rank[0].split("+"):pairs?rank.slice(0,2):rank.slice(0,2);game=games[0];}else{games=["crowd"];game="crowd";}choose(o);start();},pairs,show.on&&show.i===0?25000:20000);});return;}   /* the crowd votes the games first: the top 2 (just 1 for a song under 3 min) */
         var gen1=showGen;choose(o);setTimeout(function(){if(gen1===showGen)start();},delay||0);})
-      .catch(function(e){showJamToast(e&&e.message?e.message:"Couldn't load that song","#ff8a8a",2500);var ix=queue.indexOf(it);if(ix>=0){queue.splice(ix,1);save();}render2();});}
+      .catch(function(e){songFail(it,e&&e.message?e.message:"Couldn't load that song");});}
+    /* a song that won't load or won't start: say so (on the host's own screen too), drop it, and keep the show going with the
+       next song, or end it when there are none left. Before, the show just sat on "song 1 of 2" forever */
+    var failN=0;function songFail(it,msg){showJamToast(msg,"#ff8a8a",2800);hostSay("\u26A0 "+msg+(it&&it.title?": "+it.title:""));var ix=queue.indexOf(it);if(ix>=0){queue.splice(ix,1);save();}if(pendingIt===it)pendingIt=null;render2();
+      if(!show.on&&!mWas)return;if(queue.length&&++failN<4){playItem(queue[0],800);return;}failN=0;if(mWas){musicStop();return;}hostSay("No songs left that will play: the game is over");showHalt();}
+    function hostSay(t){if(PARTY_ON)try{parent.postMessage({uk:"htoast",t:t},"*");}catch(e){}}
+    /* the watchdog: a song picked for the show must actually start within 25 s (a video that never loads, a stuck file) */
+    var wdIt=null,wdAt=0;setInterval(function(){if(!show.on||!pendingIt){wdIt=null;return;}if(pendingIt!==wdIt){wdIt=pendingIt;wdAt=Date.now();return;}if(cur&&cur.started){wdIt=null;return;}if(Date.now()-wdAt>25000){var it=pendingIt;wdIt=null;try{if(cur)end(false);}catch(e){}songFail(it,"That song wouldn't start");}},1000);
+    var wdCur=null,wdCurAt=0;setInterval(function(){if(!show.on||!cur||cur.started||cur.paused){wdCur=null;return;}if(cur!==wdCur){wdCur=cur;wdCurAt=Date.now();return;}if(Date.now()-wdCurAt>60000){var t=cur.title;wdCur=null;try{end(false);}catch(e){}hostSay("\u26A0 "+t+" never started (the video wouldn't load?): moving on");}},1000);   /* picked, but stuck before playing (a video that never loads) */
     /* a song from the queue started: it's in tonight's history */
-    function started(o){pendingIt=null;var ix=-1;queue.forEach(function(q,k){if(ix<0&&q.key===o.key)ix=k;});var it=ix>=0?queue[ix]:null;if(ix>=0)queue.splice(ix,1);
+    function started(o){pendingIt=null;failN=0;var ix=-1;queue.forEach(function(q,k){if(ix<0&&q.key===o.key)ix=k;});var it=ix>=0?queue[ix]:null;if(ix>=0)queue.splice(ix,1);
       var h=D.history.filter(function(x){return x.id===sess;})[0];if(!h){h={id:sess,at:Date.now(),name:qName,items:[]};D.history.unshift(h);}
       if(it)h.items.push(it);else fromPick(o).then(function(x){h.items.push(x);save();}).catch(function(){});h.name=qName;if(show.on){show.i++;show.now=o.title||(it&&it.title)||"";}save();render2();}
     /* the song ended: the crowd picks the next from the queue (and the game), or the next one just plays */
