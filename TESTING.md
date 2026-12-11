@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.601
+- Phone white keys (and the arrow pad / zone bar): no more iPhone touch extras. A long press used to select the key labels and pop up the copy/paste bar. Now: no text selection, callout, magnifier, tap flash, double-tap zoom, pinch zoom or scrolling on the play surfaces; the top bar's pickers still work.
+- Test (iPhone): 🎹 Keys, long-press a key and slide: it plays, no copy/paste bar.
+
 ## v1.82.600
 - **White keys mode** (Inputs → MIDI): only the white keys play, mapped to your key and scale (C = the key's root, then up the scale); black keys do nothing. Key and scale pickers there are the same as Play's. A scale with fewer than 7 notes carries on into the next octave. Each held key remembers its note, so changing key mid-chord never sticks a note.
 - **Phone white keys** (phone instrument and on stage: the new 🎹 Keys button): a big keyboard of 10 white keys in your key and scale, held sideways (an upright phone shows it turned sideways; Android also locks landscape where it can). Key, scale, octave and instrument in its top bar. Slide across for runs; one note at a time, like the arrow keys, so the room hears it the same way. Remembers you had it open.
