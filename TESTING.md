@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.603
+- Lighting tech: with nobody within 5.5 tiles to jump to, the bolt does the full 22 (`LBOLT.solo`); when it chains, 18 → 14 → 12 as before. Crits scale either way.
+- Render redeploy needed (art.js).
+
 ## v1.82.602
 - Lighting tech's gun: real chain lightning. A hit jumps straight to the nearest enemy it hasn't hit (within 5.5 tiles), then one more: up to 2 extra enemies, 80% each jump. It used to re-aim the shot as a slow projectile, which missed moving targets. Base damage 22 → 18. Checked in the sim: 18 / 14 / 12, and no jump when the next enemy is 9 tiles away.
 - The shot is drawn as a proper lightning bolt (sharp kinks, yellow with a white core and a glow, crackling), not a dash; the jump between enemies is a jagged arc.
