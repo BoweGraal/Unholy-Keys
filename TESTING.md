@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.595
+- Phone zone bar: after you let go it waits 0.5 s before going back to root, so you can move your finger to another zone without root sneaking in. Tunable: `MB_RELEASE`.
+
 ## v1.82.594
 - Phone zone bar: a sliding finger only switches zone once it settles on one (~0.1 s), so zones crossed on the way never play. First touch still switches at once. Tunable: `MB_SETTLE` in index.html.
 
