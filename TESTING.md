@@ -1688,6 +1688,15 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.604
+- Kart soccer bots play properly (new shared `CTF.socBotDrive` in art.js, used by the server's bots and practice):
+  - **Boost**: a meter like yours (drains 0.5/s, refills slowly and on the pads); they boost charging at a lined-up ball and getting back to their spot. Other screens show a boost flame behind any boosting kart now (it was only yours).
+  - **Aerials**: a ball up in the air ahead → jump, then boost up into it (LIFT); a high one gets the second jump too. Their height goes out with their position (`kz`), so the ball and everyone's screens see them in the air.
+  - **Second jumps**: front flip straight through the ball, diagonal flip when it's a bit off the nose, barrel roll when it's beside them.
+  - 55 s of a hard practice match: 21 jumps, 4 double jumps, 5 front flips, 2 diagonals, 2 barrel rolls, aerials up to full lift height, boosting throughout.
+- Kart soccer base tuning (Brian's): ball speed 0.9×, ball gravity 7.5 (was 1× and 10). Everything else already matched. Saved tuning on your device still overrides.
+- Render redeploy needed (art.js, server/bots.js).
+
 ## v1.82.603
 - Lighting tech: with nobody within 5.5 tiles to jump to, the bolt does the full 22 (`LBOLT.solo`); when it chains, 18 → 14 → 12 as before. Crits scale either way.
 - Render redeploy needed (art.js).
