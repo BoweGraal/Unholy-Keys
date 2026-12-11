@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.600
+- **White keys mode** (Inputs → MIDI): only the white keys play, mapped to your key and scale (C = the key's root, then up the scale); black keys do nothing. Key and scale pickers there are the same as Play's. A scale with fewer than 7 notes carries on into the next octave. Each held key remembers its note, so changing key mid-chord never sticks a note.
+- **Phone white keys** (phone instrument and on stage: the new 🎹 Keys button): a big keyboard of 10 white keys in your key and scale, held sideways (an upright phone shows it turned sideways; Android also locks landscape where it can). Key, scale, octave and instrument in its top bar. Slide across for runs; one note at a time, like the arrow keys, so the room hears it the same way. Remembers you had it open.
+- Test: MIDI keyboard, white keys mode on, G major: C D E F G A B play G A B C D E F#, C# and F# play nothing. Phone: 🎹 Keys, upright and sideways, tap and slide.
+
 ## v1.82.599
 - New **Inputs** section on the performer's page (PC, side menu under Show):
   - **MIDI keyboards** (Chrome / Edge / Firefox; Safari has no Web MIDI): chords on your current instrument, a voice per key, sustain pedal (CC64), all-notes-off. The room hears every note (note messages with `poly:1`; venue `POLYIN` keeps a voice per key).

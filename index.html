@@ -31,22 +31,33 @@
 #sec-inputs .pi-sub{font-size:12px;color:var(--tx2,#9a93b8);margin:8px 0;line-height:1.4}#sec-inputs .pi-last{font:700 14px ui-monospace,monospace;color:#F5C518;min-height:18px}
 #sec-inputs .pi-line{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}#sec-inputs select{background:var(--bg3);color:var(--tx);border:1px solid var(--bg4);border-radius:var(--r);padding:6px 8px;max-width:100%}
 #sec-inputs .pi-meter{height:8px;background:var(--bg3);border-radius:4px;overflow:hidden;margin:8px 0}#sec-inputs .pi-meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4CC38A,#F5C518,#e0302a);transition:width .05s}
-#sec-inputs .pi-ck{display:block;font-size:13px;margin:6px 0}
+#sec-inputs .pi-ck{display:block;font-size:13px;margin:6px 0}#sec-inputs .pi-wk{margin-top:10px;padding-top:10px;border-top:1px solid var(--bg4)}
+#mb-favs.on{z-index:9500!important}#ukPick.on{z-index:9600!important}   /* the instrument lists open over the white keys */
+#mbWk{display:none;position:fixed;inset:0;z-index:9000;background:#0b0818;touch-action:none;user-select:none;-webkit-user-select:none}#mbWk.on{display:block}
+#mbWk .wk-in{position:absolute;inset:0;display:flex;flex-direction:column}
+@media (orientation:portrait){#mbWk .wk-in{inset:auto;top:0;left:100vw;width:100vh;height:100vw;transform:rotate(90deg);transform-origin:0 0}}   /* upright phone: the keyboard turns sideways anyway */
+#mbWk .wk-top{display:flex;align-items:center;gap:6px;padding:6px 8px;padding-left:max(8px,env(safe-area-inset-left));background:#140f26;flex:none}
+#mbWk .wk-top button,#mbWk .wk-top select{font:700 13px Silkscreen,ui-monospace,monospace;color:#fff;background:#241c40;border:2px solid #7F77DD;padding:6px 10px;border-radius:0}
+#mbWk .wk-top span{font:700 12px Silkscreen,ui-monospace,monospace;color:#cfc8ff;min-width:52px;text-align:center}#mbWk #wkInst{margin-left:auto;max-width:34%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#mbWk .wk-keys{flex:1;display:flex;gap:4px;padding:6px 6px max(6px,env(safe-area-inset-bottom));padding-left:max(6px,env(safe-area-inset-left));padding-right:max(6px,env(safe-area-inset-right))}
+#mbWk .wk-k{flex:1;background:linear-gradient(#ffffff,#e9e4f5);border-radius:0 0 10px 10px;box-shadow:inset 0 -10px 0 #cfc6e6,0 3px 0 #07040f;display:flex;align-items:flex-end;justify-content:center;padding-bottom:18px}
+#mbWk .wk-k b{font:700 14px Silkscreen,ui-monospace,monospace;color:#5b4a8a}#mbWk .wk-k.root b{color:#D354A0}#mbWk .wk-k.root{box-shadow:inset 0 -10px 0 #f2b8d8,0 3px 0 #07040f}
+#mbWk .wk-k.dn{background:linear-gradient(#f6d8ff,#d8c4ff);box-shadow:inset 0 -4px 0 #b8a6e8;transform:translateY(3px)}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="chip.js?v=1.82.599"></script>
-<script src="gfx.js?v=1.82.599"></script>
-<script src="px8.js?v=1.82.599"></script>
-<script src="assets.js?v=1.82.599"></script>
-<script src="art.js?v=1.82.599"></script>
-<script src="osk.js?v=1.82.599"></script>
-<script src="kit.js?v=1.82.599"></script>
-<script src="slots-world.js?v=1.82.599"></script>
-<script src="qr.js?v=1.82.599"></script>
-<script src="voice.js?v=1.82.599"></script>
-<script src="instruments.js?v=1.82.599"></script>
-<script src="kart.js?v=1.82.599"></script>
+<script src="chip.js?v=1.82.600"></script>
+<script src="gfx.js?v=1.82.600"></script>
+<script src="px8.js?v=1.82.600"></script>
+<script src="assets.js?v=1.82.600"></script>
+<script src="art.js?v=1.82.600"></script>
+<script src="osk.js?v=1.82.600"></script>
+<script src="kit.js?v=1.82.600"></script>
+<script src="slots-world.js?v=1.82.600"></script>
+<script src="qr.js?v=1.82.600"></script>
+<script src="voice.js?v=1.82.600"></script>
+<script src="instruments.js?v=1.82.600"></script>
+<script src="kart.js?v=1.82.600"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -978,7 +989,7 @@ select option,select optgroup{background:#1a1530;color:#fff}select option:checke
   </div>
   <div class="app-section" id="sec-inputs">
   <div class="sl">MIDI keyboards &amp; drum kits</div>
-  <div class="pnl"><div id="piDevs"></div><div class="pi-sub">Keys play chords on your current instrument (sustain pedal works). Drums (channel 10, or set the device to Drums) play the game's drum kit. Everyone in your room hears both.</div><div id="piLast" class="pi-last"></div></div>
+  <div class="pnl"><div id="piDevs"></div><div class="pi-sub">Keys play chords on your current instrument (sustain pedal works). Drums (channel 10, or set the device to Drums) play the game's drum kit. Everyone in your room hears both.</div><div class="pi-wk"><label class="pi-ck"><input type="checkbox" id="piWhite"> <b>White keys mode</b>: play only the white keys and you're always in key (black keys do nothing)</label><div class="pi-line"><span>Key</span><select id="piRoot" aria-label="Key"></select><select id="piScale" aria-label="Scale"></select><span id="piWkHint" class="pi-sub" style="margin:0"></span></div></div><div id="piLast" class="pi-last"></div></div>
   <div class="sl">Guitar, bass or mic (audio interface)</div>
   <div class="pnl">
     <div class="pi-line"><select id="piAin" aria-label="Audio input"><option value="">Default input</option></select><button class="btn" id="piAinGo">&#9654; Start input</button></div>
@@ -1149,6 +1160,7 @@ select option,select optgroup{background:#1a1530;color:#fff}select option:checke
   <div id="mb-top"><div id="mb-title"><b>Unholy</b> Keys</div>
     <span id="mb-bank" title="Preset bank 1 / 2 / 3"><button data-b="0">1</button><button data-b="1">2</button><button data-b="2">3</button></span>
     <button id="mb-octDn" title="Down an octave">&#8722;</button><span id="mb-octLbl">Oct 4</span><button id="mb-octUp" title="Up an octave">Oct +</button>
+    <button id="mb-wkBtn" title="White keys: a big keyboard in your key, held sideways">&#127929; Keys</button>
     <button id="mb-instBtn" title="Your 9 hotkey favourites">&#127931; Violin</button>
     <button id="mb-fs" title="Fullscreen">&#9974;</button>
     <button id="mb-exit">&#10005;</button></div>
@@ -2462,7 +2474,7 @@ function mbStartCanvas(){mbSt.fit="";mbFitCanvas();if(mbAnim)cancelAnimationFram
     for(var i=mbSt.parts.length-1;i>=0;i--){var q=mbSt.parts[i];q.x+=q.vx;q.y+=q.vy;q.vy+=.05;q.life-=q.dec;if(q.life<=0){mbSt.parts.splice(i,1);continue;}g.globalAlpha=Math.min(1,q.life*1.4);g.fillStyle=q.c;g.fillRect(Math.round(q.x/P)*P,Math.round(q.y/P)*P,q.sz,q.sz);}
     g.globalAlpha=1;}
   loop();}
-function enterMobile(){initAudio();mobileOn=true;mbSt.look=null;document.getElementById("mobileMode").classList.add("on");mbInstLabel();mbUpdMode();setTimeout(function(){mbSize();mbStartCanvas();mbPaint();},50);if(!GUEST)toggleFullscreen(document.documentElement);var tip=document.getElementById("fsTip");if(tip)tip.classList.remove("on");}
+function enterMobile(){initAudio();mobileOn=true;setTimeout(function(){try{MBWK.auto();}catch(e){}},80);mbSt.look=null;document.getElementById("mobileMode").classList.add("on");mbInstLabel();mbUpdMode();setTimeout(function(){mbSize();mbStartCanvas();mbPaint();},50);if(!GUEST)toggleFullscreen(document.documentElement);var tip=document.getElementById("fsTip");if(tip)tip.classList.remove("on");}
 function exitMobile(){mobileOn=false;document.getElementById("mobileMode").classList.remove("on");mbFavs(false);if(mbAnim){cancelAnimationFrame(mbAnim);mbAnim=null;}arrowStack=[];mbZ.held=[];mbZ.reg="none";mbK={};mbOrd=[];mbP.id=null;mbP.dir=null;mods.space=false;mods.d=false;mods.e=false;mods.three=false;silenceNote();updModInd();try{if(document.fullscreenElement)document.exitFullscreen();else if(document.webkitFullscreenElement)document.webkitExitFullscreen();}catch(e){}}
 
 function syncJamVideo(){YT.toJam();}
@@ -5123,7 +5135,7 @@ document.getElementById("liveStop").onclick=function(){endLive();};
 /* your own playing, for the lights that follow it (Show tab), in your previews and stage view */
 /* the version label at the bottom of the sidebar: this page's version, a warning if a cached script is older,
    and the server's version once you're live (so you can tell Render has the new build) */
-var PAGE_VERSION="1.82.599",SERVER_VERSION="";
+var PAGE_VERSION="1.82.600",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -8063,10 +8075,16 @@ var PERFIN=(function(){
   /* --- a MIDI drum kit --- */
   function drum(m,vel){ready();try{if(!kit&&window.UKKIT)kit=UKKIT.make(masterVol);if(kit)kit.hit(m,vel);}catch(e){}PPLAY.n++;PPLAY.t0=Date.now();
     liveSend({type:"note",drum:1,midi:m,v:Math.round(vel*100)/100});show("🥁 "+kit.name(m));}
+  /* WHITE KEYS MODE: the 7 white keys of each octave play the 7 notes of your key and scale, C = the key's root (a scale with
+     fewer notes carries on into the next octave); black keys do nothing, so you can't play a wrong note. Off: every key plays
+     as it is. Each pressed key remembers what it played, so changing key while holding never leaves a note stuck */
+  var WK=[0,2,4,5,7,9,11],wmap={},whiteOn=false;try{whiteOn=localStorage.getItem("uk_midi_white")==="1";}catch(e){}
+  function white(a){if(!whiteOn)return a;var idx=WK.indexOf(a%12);if(idx<0)return -1;var sc=SCALES[S.scale]||SCALES.Major,oct=Math.floor(a/12)-1,base=12*(oct+1)+S.root-(S.root>6?12:0);
+    var m=base+sc[idx%sc.length]+12*Math.floor(idx/sc.length);return m>=0&&m<=127?m:-1;}
   function onMsg(id,e){var d=e.data;if(!d||d.length<2)return;var st=d[0]&0xf0,ch=d[0]&0x0f,a=d[1],b=d.length>2?d[2]:0,role=roles[id]||"auto",isDrum=role==="drums"||(role==="auto"&&ch===9);
     if(role==="off")return;act[id]=Date.now();var dot=document.querySelector('#piDevs [data-id="'+CSS.escape(id)+'"] .pi-dot');if(dot){dot.classList.add("on");clearTimeout(dot._t);dot._t=setTimeout(function(){dot.classList.remove("on");},120);}
-    if(st===0x90&&b>0){if(isDrum)drum(a,b/127);else keyOn(a,b/127);}
-    else if(st===0x80||(st===0x90&&b===0)){if(!isDrum)keyOff(a);}
+    if(st===0x90&&b>0){if(isDrum)drum(a,b/127);else{var w=white(a);if(w>=0){wmap[id+":"+a]=w;keyOn(w,b/127);}}}
+    else if(st===0x80||(st===0x90&&b===0)){if(!isDrum){var k=id+":"+a,w2=wmap[k];delete wmap[k];if(w2!==undefined)keyOff(w2);}}
     else if(st===0xB0){if(a===64&&!isDrum)pedal(b>=64);else if((a===123||a===120)&&!isDrum)allOff();}}
   function wireInputs(){if(!acc)return;acc.inputs.forEach(function(inp){inp.onmidimessage=function(e){onMsg(inp.id,e);};});render();}
   function connect(){if(!navigator.requestMIDIAccess){show("This browser has no MIDI: use Chrome or Edge on your PC.");render();return;}ready();
@@ -8101,12 +8119,54 @@ var PERFIN=(function(){
     sec.addEventListener("change",function(e){var t=e.target;if(t.getAttribute("data-pi")==="role"){var id=t.closest(".pi-row").getAttribute("data-id");roles[id]=t.value;try{localStorage.setItem("uk_midi_roles",JSON.stringify(roles));}catch(x){}allOff();}
       if(t.id==="piMon"||t.id==="piFx")route();if(t.id==="piAinGain"&&ain)ain.g.gain.value=+t.value;if(t.id==="piAin"&&ainOn)ainStart();});
     $("piAinGo").addEventListener("click",function(){if(ainOn)ainStop();else ainStart();});
+    /* white keys mode: the key and scale are the same ones as Play's (changing either changes both) */
+    var pr=$("piRoot"),ps=$("piScale"),mr=$("sR"),ms=$("sS");if(pr&&ps&&mr&&ms){pr.innerHTML=mr.innerHTML;ps.innerHTML=ms.innerHTML;
+      var syncK=function(){pr.value=String(S.root);ps.value=S.scale;var sc=SCALES[S.scale]||[],h=$("piWkHint");if(h)h.textContent=whiteOn?("C plays "+(ROOTS[S.root]||"")+(sc.length<7?" · "+sc.length+"-note scale: it carries on up past B":"")):"";};
+      pr.onchange=function(){mr.value=pr.value;mr.onchange&&mr.onchange();syncK();allOff();};ps.onchange=function(){ms.value=ps.value;ms.onchange&&ms.onchange();syncK();allOff();};
+      mr.addEventListener("change",syncK);ms.addEventListener("change",syncK);setInterval(syncK,1500);syncK();
+      var wc=$("piWhite");wc.checked=whiteOn;wc.onchange=function(){whiteOn=wc.checked;try{localStorage.setItem("uk_midi_white",whiteOn?"1":"0");}catch(x){}allOff();wmap={};syncK();};}
     listDevs();render();
     try{if(localStorage.getItem("uk_midi_on")==="1"&&navigator.requestMIDIAccess)navigator.permissions.query({name:"midi"}).then(function(p){if(p.state==="granted")connect();}).catch(function(){});}catch(e){}}   /* connected before: straight back on */
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",build);else setTimeout(build,0);
-  return{connect:connect,on:function(id,data){onMsg(id,{data:data});},state:function(){return{acc:!!acc,held:Object.keys(held).map(Number),sus:sus,ain:ainOn,last:lastTxt};}};
+  return{connect:connect,on:function(id,data){onMsg(id,{data:data});},white:function(v){whiteOn=!!v;},state:function(){return{acc:!!acc,held:Object.keys(held).map(Number),sus:sus,ain:ainOn,last:lastTxt};}};
 })();
 window.ukPerfIn=PERFIN;   /* tests */
+
+/* ===== PHONE WHITE KEYS: a big on-screen keyboard of white keys only, played sideways. The keys are your key and scale's notes
+   (key 1 = the root, like the MIDI white keys mode), so every note is in tune. Holding the phone upright turns the keyboard
+   sideways anyway (and asks the phone to lock landscape where it can). Slide across the keys for a run; the last key you
+   touch is the one that sounds, one at a time like the arrow keys, so the room and the stage hear it the same way. ===== */
+var MBWK=(function(){
+  var el=null,on=false,N=10,touch={},stack=[],NN=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+  function $(id){return document.getElementById(id);}
+  function midiOf(i){var sc=SCALES[S.scale]||SCALES.Major;return 12*(S.oct+1)+S.root+sc[i%sc.length]+12*Math.floor(i/sc.length);}
+  function label(i){var m=midiOf(i);return NN[m%12]+(Math.floor(m/12)-1);}
+  function build(){el=document.createElement("div");el.id="mbWk";
+    el.innerHTML='<div class="wk-in"><div class="wk-top"><button data-w="x" aria-label="Back to the arrow keys">&#10005;</button><select id="wkRoot" aria-label="Key"></select><select id="wkScale" aria-label="Scale"></select>'+
+      '<button data-w="dn" aria-label="Down an octave">&#8722;</button><span id="wkOct"></span><button data-w="up" aria-label="Up an octave">+</button><button data-w="inst" id="wkInst"></button></div><div class="wk-keys" id="wkKeys"></div></div>';
+    $("mobileMode").appendChild(el);
+    var r=$("wkRoot"),s=$("wkScale");ROOTS.forEach(function(x,i){var o=document.createElement("option");o.value=i;o.textContent=x;r.appendChild(o);});Object.keys(SCALES).forEach(function(x){var o=document.createElement("option");o.value=x;o.textContent=x;s.appendChild(o);});
+    r.onchange=function(){S.root=+r.value;try{rebuild();saveSession();}catch(e){}paint();};s.onchange=function(){S.scale=s.value;try{rebuild();saveSession();}catch(e){}paint();};
+    el.querySelector(".wk-top").addEventListener("click",function(e){var b=e.target.closest("[data-w]");if(!b)return;var a=b.getAttribute("data-w");
+      if(a==="x")show(false);else if(a==="dn")mbOct(-1);else if(a==="up")mbOct(1);else if(a==="inst")mbFavs();paint();});
+    var k=$("wkKeys");
+    k.addEventListener("pointerdown",function(e){e.preventDefault();initAudio();var i=keyAt(e);if(i<0)return;try{k.setPointerCapture(e.pointerId);}catch(x){}touch[e.pointerId]=i;stack.push(e.pointerId);sound();});
+    k.addEventListener("pointermove",function(e){if(touch[e.pointerId]===undefined)return;var i=keyAt(e);if(i>=0&&i!==touch[e.pointerId]){touch[e.pointerId]=i;stack=stack.filter(function(p){return p!==e.pointerId;});stack.push(e.pointerId);sound();}});
+    ["pointerup","pointercancel","lostpointercapture"].forEach(function(n){k.addEventListener(n,function(e){if(touch[e.pointerId]===undefined)return;delete touch[e.pointerId];stack=stack.filter(function(p){return p!==e.pointerId;});sound();});});
+    window.addEventListener("resize",paint);}
+  function keyAt(e){var t=document.elementFromPoint(e.clientX,e.clientY),b=t&&t.closest&&t.closest(".wk-k");return b?+b.getAttribute("data-i"):-1;}   /* works turned sideways too */
+  var playing=-1;
+  function sound(){var top=stack.length?touch[stack[stack.length-1]]:-1;Array.prototype.forEach.call(el.querySelectorAll(".wk-k"),function(b){var i=+b.getAttribute("data-i"),dn=false;for(var p in touch)if(touch[p]===i)dn=true;b.classList.toggle("dn",dn);});
+    if(top===playing)return;playing=top;if(top<0){silenceNote();return;}playNote("wk-"+top,midiOf(top));}
+  function paint(){if(!el)return;$("wkRoot").value=String(S.root);$("wkScale").value=S.scale;$("wkOct").textContent="Oct "+S.oct;var ins=findInst(S.eng);$("wkInst").innerHTML="&#127931; "+(ins?ins.l:"Instrument");
+    var k=$("wkKeys"),h="";for(var i=0;i<N;i++){var root=midiOf(i)%12===S.root;h+='<div class="wk-k'+(root?' root':'')+'" data-i="'+i+'"><b>'+label(i)+'</b></div>';}k.innerHTML=h;}
+  function show(v){on=!!v;try{localStorage.setItem("uk_mb_wk",on?"1":"0");}catch(e){}if(on&&!el)build();if(el)el.classList.toggle("on",on);if(!on){touch={};stack=[];playing=-1;try{silenceNote();}catch(e){}}
+    if(on){paint();try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock("landscape").catch(function(){});}catch(e){}}else{try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock();}catch(e){}}}
+  function wire(){var b=$("mb-wkBtn");if(b)b.onclick=function(e){e.stopPropagation();show(true);};}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",wire);else setTimeout(wire,0);
+  return{show:show,get on(){return on;},midiOf:midiOf,auto:function(){try{if(localStorage.getItem("uk_mb_wk")==="1")show(true);}catch(e){}}};
+})();
+window.ukMbWk=MBWK;   /* tests */
 
 }catch(e){console.error("BOOT ERROR:",e);document.body.innerHTML="<pre style='color:red;padding:20px'>"+e.stack+"</pre>";}
 })();
