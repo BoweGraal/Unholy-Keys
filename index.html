@@ -52,18 +52,18 @@
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="chip.js?v=1.82.606"></script>
-<script src="gfx.js?v=1.82.606"></script>
-<script src="px8.js?v=1.82.606"></script>
-<script src="assets.js?v=1.82.606"></script>
-<script src="art.js?v=1.82.606"></script>
-<script src="osk.js?v=1.82.606"></script>
-<script src="kit.js?v=1.82.606"></script>
-<script src="slots-world.js?v=1.82.606"></script>
-<script src="qr.js?v=1.82.606"></script>
-<script src="voice.js?v=1.82.606"></script>
-<script src="instruments.js?v=1.82.606"></script>
-<script src="kart.js?v=1.82.606"></script>
+<script src="chip.js?v=1.82.607"></script>
+<script src="gfx.js?v=1.82.607"></script>
+<script src="px8.js?v=1.82.607"></script>
+<script src="assets.js?v=1.82.607"></script>
+<script src="art.js?v=1.82.607"></script>
+<script src="osk.js?v=1.82.607"></script>
+<script src="kit.js?v=1.82.607"></script>
+<script src="slots-world.js?v=1.82.607"></script>
+<script src="qr.js?v=1.82.607"></script>
+<script src="voice.js?v=1.82.607"></script>
+<script src="instruments.js?v=1.82.607"></script>
+<script src="kart.js?v=1.82.607"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -5143,7 +5143,7 @@ document.getElementById("liveStop").onclick=function(){endLive();};
 /* your own playing, for the lights that follow it (Show tab), in your previews and stage view */
 /* the version label at the bottom of the sidebar: this page's version, a warning if a cached script is older,
    and the server's version once you're live (so you can tell Render has the new build) */
-var PAGE_VERSION="1.82.606",SERVER_VERSION="";
+var PAGE_VERSION="1.82.607",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -6851,20 +6851,39 @@ var CHART=(function(){
     if(nb<16)return{keys:[],sections:[]};
     function sumC(a,b,src){src=src||ch;var c=new Float64Array(12);for(var z=Math.max(0,a);z<Math.min(nb,b);z++)for(q=0;q<12;q++)c[q]+=src[z][q];return c;}
     var KC=ii.kch&&ii.kch.length===nb?ii.kch:ch;
-    /* key: the whole song's, then 8-bar windows a bar apart; a change only counts if the new key holds for
-       6 windows (bars) in a row and clearly beats the old one there */
-    var whole=keyOf(sumC(0,nb,KC)),votes={},vb=-1,vk=whole.k;
-    for(var w0=0;w0+32<=nb&&w0<=28;w0+=4){var k0=keyOf(sumC(w0,w0+32,KC)).k;votes[k0]=(votes[k0]||0)+1;if(votes[k0]>vb){vb=votes[k0];vk=k0;}}   /* the opening key: what the first bars agree on */
-    var keys=[[ms(0),vk%12,vk>=12?1:0]],curK=vk,run=0,runAt=0,cand={};
+    /* key: songs nearly always stay in one key, so the whole song's key wins unless a long stretch clearly isn't in it.
+       - the song starts in its overall key (the first bars only win if they clearly don't fit it)
+       - a relative major / minor (C major = A minor: the same notes) is never a change
+       - a change needs a 16-bar window that clearly fits another key, holding 12 bars in a row; a neighbour key (one sharp or
+         flat away: C to G or F) needs more, since a song in C leans that way all the time
+       - then every changed part is checked as a whole: it has to be 16 bars or more, and the song's own key must fit it
+         clearly worse; otherwise it's dropped and the song stays in its key (Brian, Dec 11: little changes that weren't real) */
     function fit(cw,K){var P=K<12?KMAJ:KMIN,rt=K%12,mp=0,mc=0,j,n=0,da=0,db=0;for(j=0;j<12;j++){mp+=P[j];mc+=cw[j];}mp/=12;mc/=12;
       for(j=0;j<12;j++){var a=cw[(j+rt)%12]-mc,b=P[j]-mp;n+=a*b;da+=a*a;db+=b*b;}return da&&db?n/Math.sqrt(da*db):0;}
-    for(var w=0;w+32<=nb;w+=4){
-      var cw=sumC(w,w+32,KC),kw=keyOf(cw),old=fit(cw,curK);
-      /* the current key clearly doesn't fit here any more: count it, and note what fits instead */
-      if(kw.k!==curK&&kw.score-old>0.08){if(!run)runAt=w+20;run++;cand[kw.k]=(cand[kw.k]||0)+kw.score;}else{run=0;cand={};}
-      if(run>=6){var bk=-1,bs=-1;for(var ck in cand)if(cand[ck]>bs){bs=cand[ck];bk=+ck;}
-        if(bk>=0&&bk!==curK){curK=bk;keys.push([ms(runAt),curK%12,curK>=12?1:0]);}run=0;cand={};}
+    function pset(K){return K<12?K:(K%12+3)%12;}   /* the notes a key uses, as its major: A minor → C */
+    function near(A,B){var d=((pset(A)-pset(B))%12+12)%12;return d===5||d===7;}
+    var whole=keyOf(sumC(0,nb,KC)),wk=whole.k,WIN=64;
+    /* a major key and its relative minor use the same notes, so the notes alone can't tell C major from A minor: the one whose
+       home chord is strongest where phrases start (every 4 bars) and at the very end is the key */
+    (function(){var rel=wk<12?12+(wk+9)%12:(wk%12+3)%12,cue=new Float64Array(12);for(var z=0;z<nb;z+=16)for(var q2=0;q2<12;q2++)cue[q2]+=KC[z][q2]+(z+1<nb?KC[z+1][q2]:0);
+      var tail=sumC(Math.max(0,nb-16),nb,KC);for(var q3=0;q3<12;q3++)cue[q3]+=tail[q3]*0.5;
+      function tri(K){var r0=K%12,m=K>=12;return cue[r0]+cue[(r0+(m?3:4))%12]+cue[(r0+7)%12];}
+      if(fit(sumC(0,nb,KC),rel)>whole.score-0.12&&tri(rel)>tri(wk)*1.08)wk=rel;})();
+    var openC=sumC(0,Math.min(nb,96),KC),openK=keyOf(openC),startK=wk;
+    if(pset(openK.k)!==pset(wk)&&openK.score-fit(openC,wk)>0.2)startK=openK.k;   /* the opening really is somewhere else */
+    var raw=[[0,startK]],curK=startK,run=0,runAt=0,cand={};
+    if(nb>=WIN+48)for(var w=0;w+WIN<=nb;w+=4){
+      var cw=sumC(w,w+WIN,KC),kw=keyOf(cw),old=fit(cw,curK),need=near(kw.k,curK)?0.24:0.16;
+      if(pset(kw.k)!==pset(curK)&&kw.score-old>need){if(!run)runAt=w+WIN/2;run++;cand[kw.k]=(cand[kw.k]||0)+kw.score;}else{run=0;cand={};}
+      if(run>=12){var bk=-1,bs=-1;for(var ck in cand)if(cand[ck]>bs){bs=cand[ck];bk=+ck;}
+        if(bk>=0&&pset(bk)!==pset(curK)){curK=bk;raw.push([runAt,curK]);}run=0;cand={};}
     }
+    /* check each changed part as a whole */
+    var segs=[];for(var r=0;r<raw.length;r++)segs.push({a:raw[r][0],b:r+1<raw.length?raw[r+1][0]:nb,k:raw[r][1]});
+    for(r=1;r<segs.length;r++){var sg=segs[r],sc2=sumC(sg.a,sg.b,KC),prevK=segs[r-1].k;
+      if(sg.b-sg.a<64||fit(sc2,sg.k)-Math.max(fit(sc2,prevK),fit(sc2,wk))<0.1)sg.k=fit(sc2,wk)>=fit(sc2,prevK)?wk:prevK;}
+    var keys=[];segs.forEach(function(sg){var last=keys.length?keys[keys.length-1]:null;if(last&&pset(last.k)===pset(sg.k))return;keys.push({a:sg.a,k:sg.k});});
+    keys=keys.map(function(x){return[ms(x.a),x.k%12,x.k>=12?1:0];});
     /* parts: 4-bar blocks by intensity and by whether they come back again later (choruses repeat) */
     var nB=Math.floor(nb/16),blk=[],bv=[];
     for(var B=0;B<nB;B++){var v=sumC(B*16,B*16+16),m=0;for(q=0;q<12;q++)m+=v[q]*v[q];m=Math.sqrt(m)||1;for(q=0;q<12;q++)v[q]/=m;bv.push(v);
@@ -6884,6 +6903,7 @@ var CHART=(function(){
   }
   return{analyse:analyse,features:features,fromFeatures:fromFeatures,structure:structure};
 })();
+window.ukChartStructure=CHART.structure;   /* tests */
 
 /* ── Show effects (performer side) ──
    Lights, fog, lasers, darkness, weather, sunset, a burning building and fireworks for the venue. Every change

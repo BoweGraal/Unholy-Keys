@@ -1688,6 +1688,15 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.607
+- Auto key: songs stay in one key unless they really change. It used to switch after 6 bars of a slightly better match in an 8-bar window, so borrowed chords, a bridge or a chorus leaning on the IV changed key mid-song. Now:
+  - the song starts in its overall key (the opening only wins if it clearly isn't in it);
+  - a relative major/minor (C major / A minor: the same notes) never counts as a change, and which of the two the song is in is decided by the home chord at phrase starts and the ending;
+  - a change needs a 16-bar window clearly in another key for 12 bars running (a neighbour key, C→G or C→F, needs more);
+  - every changed part is re-checked as a whole: under 16 bars, or the song's own key fits nearly as well, and it's dropped.
+- Checked on 9 made-up songs: borrowed chords, a relative-minor bridge and an F-ish stretch in C all stay C; A minor, E minor, G major, D minor with F choruses read right; a real C→D change and a G→G# lift near the end are kept.
+- Songs pick it up on their next load (the key is worked out each time).
+
 ## v1.82.606
 - **Computer keyboard as a piano** (PC, Inputs → Computer keyboard), by key position so it works on any keyboard language:
   - **In key**: Z = your key's root, Z X C V B N M , . / go up the scale (white keys only); Q W E R T Y U I O P the same an octave up.
