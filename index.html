@@ -52,18 +52,18 @@
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="chip.js?v=1.82.607"></script>
-<script src="gfx.js?v=1.82.607"></script>
-<script src="px8.js?v=1.82.607"></script>
-<script src="assets.js?v=1.82.607"></script>
-<script src="art.js?v=1.82.607"></script>
-<script src="osk.js?v=1.82.607"></script>
-<script src="kit.js?v=1.82.607"></script>
-<script src="slots-world.js?v=1.82.607"></script>
-<script src="qr.js?v=1.82.607"></script>
-<script src="voice.js?v=1.82.607"></script>
-<script src="instruments.js?v=1.82.607"></script>
-<script src="kart.js?v=1.82.607"></script>
+<script src="chip.js?v=1.82.609"></script>
+<script src="gfx.js?v=1.82.609"></script>
+<script src="px8.js?v=1.82.609"></script>
+<script src="assets.js?v=1.82.609"></script>
+<script src="art.js?v=1.82.609"></script>
+<script src="osk.js?v=1.82.609"></script>
+<script src="kit.js?v=1.82.609"></script>
+<script src="slots-world.js?v=1.82.609"></script>
+<script src="qr.js?v=1.82.609"></script>
+<script src="voice.js?v=1.82.609"></script>
+<script src="instruments.js?v=1.82.609"></script>
+<script src="kart.js?v=1.82.609"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -2036,7 +2036,8 @@ var GUEST=/[?&]guest\b/.test(location.search);
 if(GUEST)(function(){var q=new URLSearchParams(location.search),rt=+q.get("root"),sc=q.get("scale"),ins=q.get("inst");
   document.documentElement.classList.add("guest");
   function key(r,s){if(isFinite(r)&&r>=0&&r<12)S.root=r;if(s&&SCALES[s])S.scale=s;try{rebuild();}catch(e){}if(typeof mbPaint==="function")mbPaint();}
-  window.addEventListener("message",function(e){var m=e.data;if(!m||!m.uk)return;if(m.uk==="gkey")key(+m.root,m.scale);if(m.uk==="gend")try{exitMobile();silenceNote();}catch(x){}});
+  window.addEventListener("message",function(e){var m=e.data;if(!m||!m.uk)return;if(m.uk==="gkey")key(+m.root,m.scale);if(m.uk==="gkev"&&e.source===window.parent)try{(document.activeElement&&document.activeElement!==document.body?document.activeElement:document).dispatchEvent(new KeyboardEvent(m.t,{key:m.key,code:m.code,repeat:!!m.r,shiftKey:!!m.sh,bubbles:true,cancelable:true}));}catch(x){}   /* a key pressed in the venue around the stage */
+  if(m.uk==="gend")try{exitMobile();silenceNote();}catch(x){}});
   var o=document.createElement("div");o.id="gStart";o.innerHTML='<button id="gStartBtn">&#127929; Tap to start playing</button>';
   var st=document.createElement("style");st.textContent="#gStart{position:fixed;inset:0;z-index:99999;background:#0b0818;display:flex;align-items:center;justify-content:center}#gStartBtn{padding:18px 26px;border:0;color:#fff;background:#c8407e;font:700 18px Silkscreen,ui-monospace,monospace;cursor:pointer;box-shadow:inset -4px -4px 0 #8d2a58,inset 4px 4px 0 #e46aa1}"+
     "html.guest #mb-note,html.guest #mb-fs,html.guest #mb-title{display:none!important}html.guest #mb-play{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr)!important}html.guest #mb-zones{grid-row:1!important;grid-column:1!important}html.guest #mb-padWrap{grid-row:2!important;grid-column:1!important;justify-content:center}@media (orientation:portrait){html.guest #mb-play{grid-template-columns:auto minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}html.guest #mb-zones{grid-row:1!important;grid-column:1!important}html.guest #mb-padWrap{grid-row:1!important;grid-column:2!important;align-items:center}}";
@@ -5143,7 +5144,7 @@ document.getElementById("liveStop").onclick=function(){endLive();};
 /* your own playing, for the lights that follow it (Show tab), in your previews and stage view */
 /* the version label at the bottom of the sidebar: this page's version, a warning if a cached script is older,
    and the server's version once you're live (so you can tell Render has the new build) */
-var PAGE_VERSION="1.82.607",SERVER_VERSION="";
+var PAGE_VERSION="1.82.609",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or

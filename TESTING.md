@@ -1688,6 +1688,14 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.609
+- PC chat log: no more 200px band across the bottom. The bottom bar is always one line (Log, the box, Send). The log, open, is a see-through panel over the floor next to the action buttons; closed, new messages show there for ~6 s and fade. Phones unchanged.
+- Test (PC): open Log: a small panel, nothing pushed up. Close it, have someone chat: the line shows, then fades.
+
+## v1.82.608
+- On stage with a PC keyboard: the arrow / Space / D / E / 3 keys play again. Since v1.82.593 (no more "Tap to start playing", which used to put focus in the instrument) the instrument never had focus, so keys went to the venue. Now it's focused when it opens, and a key pressed while the venue has focus (after clicking a dance move or the stage) is passed into the instrument. Typing in chat, Enter (talk), Escape and Tab stay with the venue.
+- Test: host a room on PC, Jump on stage, click somewhere in the venue, play the arrows: notes. Click chat, type: text, no notes.
+
 ## v1.82.607
 - Auto key: songs stay in one key unless they really change. It used to switch after 6 bars of a slightly better match in an 8-bar window, so borrowed chords, a bridge or a chorus leaning on the IV changed key mid-song. Now:
   - the song starts in its overall key (the opening only wins if it clearly isn't in it);
