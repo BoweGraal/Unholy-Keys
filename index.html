@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Unholy Keys">
 <title>Unholy Keys</title>
-<script src="dlg.js?v=1.82.610"></script>
+<script src="dlg.js?v=1.82.614"></script>
 <script>/* opening the site lands on the main menu (venue.html), on a PC as well as a phone. The studio (this page) opens with ?studio,
    or ?host, ?instrument, ?guest etc. (the main menu's Studio button, hosting, the phone instrument) */
 (function(){try{var q=location.search;
@@ -45,26 +45,26 @@
 #mbWk .wk-top span{font:700 12px Silkscreen,ui-monospace,monospace;color:#cfc8ff;min-width:52px;text-align:center}#mbWk #wkInst{margin-left:auto;max-width:34%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 #mbWk .wk-keys{flex:1;display:flex;gap:4px;padding:6px 6px max(6px,env(safe-area-inset-bottom));padding-left:max(6px,env(safe-area-inset-left));padding-right:max(6px,env(safe-area-inset-right))}
 #mbWk .wk-k{flex:1;background:linear-gradient(#ffffff,#e9e4f5);border-radius:0 0 10px 10px;box-shadow:inset 0 -10px 0 #cfc6e6,0 3px 0 #07040f;display:flex;align-items:flex-end;justify-content:center;padding-bottom:18px}
-#mbWk .wk-k b{font:700 14px Silkscreen,ui-monospace,monospace;color:#5b4a8a}#mbWk .wk-k.root b{color:#D354A0}#mbWk .wk-k.root{box-shadow:inset 0 -10px 0 #f2b8d8,0 3px 0 #07040f}
+#mbWk .wk-k b{font:700 var(--wkf,14px) Silkscreen,ui-monospace,monospace;color:#5b4a8a}#mbWk .wk-k.root b{color:#D354A0}#mbWk .wk-k.root{box-shadow:inset 0 -10px 0 #f2b8d8,0 3px 0 #07040f}
 #mbWk .wk-k.dn{background:linear-gradient(#f6d8ff,#d8c4ff);box-shadow:inset 0 -4px 0 #b8a6e8;transform:translateY(3px)}
-#mbWk .wk-keys.piano{position:relative;--bw:calc((100% - 12px) / 10 * 0.62)}   /* piano mode: black keys over the white ones, two-thirds of the way down */
-#mbWk .wk-k.wk-b{position:absolute;top:6px;height:58%;width:var(--bw);background:linear-gradient(#3a3456,#15111f);border-radius:0 0 6px 6px;box-shadow:inset 0 -6px 0 #000,0 3px 0 #07040f;padding-bottom:10px;z-index:2}
-#mbWk .wk-k.wk-b b{color:#cfc8ff;font-size:10px}#mbWk .wk-k.wk-b.dn{background:linear-gradient(#7F77DD,#4a3f9a);transform:translateY(2px)}
+#mbWk .wk-keys.piano{position:relative}   /* piano mode: black keys over the white ones, two-thirds of the way down */
+#mbWk .wk-k.wk-b{position:absolute;top:6px;height:58%;background:linear-gradient(#3a3456,#15111f);border-radius:0 0 6px 6px;box-shadow:inset 0 -6px 0 #000,0 3px 0 #07040f;padding-bottom:10px;z-index:2}
+#mbWk .wk-k.wk-b b{color:#cfc8ff;font-size:calc(var(--wkf,14px) * 0.75)}#mbWk .wk-k.wk-b.dn{background:linear-gradient(#7F77DD,#4a3f9a);transform:translateY(2px)}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="chip.js?v=1.82.610"></script>
-<script src="gfx.js?v=1.82.610"></script>
-<script src="px8.js?v=1.82.610"></script>
-<script src="assets.js?v=1.82.610"></script>
-<script src="art.js?v=1.82.610"></script>
-<script src="osk.js?v=1.82.610"></script>
-<script src="kit.js?v=1.82.610"></script>
-<script src="slots-world.js?v=1.82.610"></script>
-<script src="qr.js?v=1.82.610"></script>
-<script src="voice.js?v=1.82.610"></script>
-<script src="instruments.js?v=1.82.610"></script>
-<script src="kart.js?v=1.82.610"></script>
+<script src="chip.js?v=1.82.614"></script>
+<script src="gfx.js?v=1.82.614"></script>
+<script src="px8.js?v=1.82.614"></script>
+<script src="assets.js?v=1.82.614"></script>
+<script src="art.js?v=1.82.614"></script>
+<script src="osk.js?v=1.82.614"></script>
+<script src="kit.js?v=1.82.614"></script>
+<script src="slots-world.js?v=1.82.614"></script>
+<script src="qr.js?v=1.82.614"></script>
+<script src="voice.js?v=1.82.614"></script>
+<script src="instruments.js?v=1.82.614"></script>
+<script src="kart.js?v=1.82.614"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -2034,6 +2034,7 @@ document.getElementById("mb-exit").onclick=function(){exitMobile();if(GUEST){try
    on a PC: the arrows and D / Space / E / 3 work as on the jam screen). Just the play pad; each note goes up to the venue, which
    sends it to the room. The key follows the performer's */
 var GUEST=/[?&]guest\b/.test(location.search);
+if(GUEST)document.addEventListener("keydown",function(e){if(e.key==="Escape"&&e.isTrusted&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||""))try{parent.postMessage({uk:"gesc"},"*");}catch(x){}},true);   /* Escape on the stage instrument: the venue's menu */
 if(GUEST)(function(){var q=new URLSearchParams(location.search),rt=+q.get("root"),sc=q.get("scale"),ins=q.get("inst");
   document.documentElement.classList.add("guest");
   function key(r,s){if(isFinite(r)&&r>=0&&r<12)S.root=r;if(s&&SCALES[s])S.scale=s;try{rebuild();}catch(e){}if(typeof mbPaint==="function")mbPaint();}
@@ -5146,7 +5147,7 @@ document.getElementById("liveStop").onclick=function(){endLive();};
 /* your own playing, for the lights that follow it (Show tab), in your previews and stage view */
 /* the version label at the bottom of the sidebar: this page's version, a warning if a cached script is older,
    and the server's version once you're live (so you can tell Render has the new build) */
-var PAGE_VERSION="1.82.610",SERVER_VERSION="";
+var PAGE_VERSION="1.82.614",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -5981,7 +5982,8 @@ var LSET=(function(){
     function toPick(it){
       if(it.kind==="yt")return Promise.resolve({key:it.key,kind:"yt",vid:it.vid,title:it.title});
       if(it.kind==="track")return Promise.resolve({key:it.key,kind:"track",title:it.title,f:{name:it.f.name,filename:it.f.filename,url:it.f.url,file:null}});
-      return idbGet(it.bid).then(function(v){if(!v)throw new Error("That song file isn't on this computer any more");var name=v.name||it.title,fl=new File([v.blob],name,{type:v.blob.type||"audio/mpeg"});BACKING.addFiles([fl]);
+      return idbGet(it.bid).then(function(v){if(!v)throw new Error("That song file isn't on this computer any more");var name=v.name||it.title;if(!/\.(mp3|wav|flac|ogg|m4a|aac|opus|mp4|m4v|webm|mov|mkv)$/i.test(name)){var ty=String(v.blob&&v.blob.type||"");name+=/wav/.test(ty)?".wav":/ogg/.test(ty)?".ogg":/flac/.test(ty)?".flac":/mp4|m4a|aac/.test(ty)?".m4a":/opus|webm/.test(ty)?".opus":".mp3";}   /* a song someone sent in was stored by its title, no file ending: the player only takes names that end like a song file, so it never loaded */
+      var fl=new File([v.blob],name,{type:v.blob.type||"audio/mpeg"});BACKING.addFiles([fl]);
         return new Promise(function(res,rej){var n=0,iv=setInterval(function(){var nf=BACKING.lib.filter(function(f){return f.filename===name;}).pop();if(nf){clearInterval(iv);res({key:"b:"+nf.url,kind:"track",video:!!nf.video,title:it.title,f:nf});}else if(++n>40){clearInterval(iv);rej(new Error("Couldn't load that song file"));}},100);});});}
     /* how long a song is (ms), 0 if it can't be told quickly (a YouTube video): it decides one game or a pair in the vote */
     function durOf(o){return new Promise(function(res){if(o&&o.vid){var yd=0;try{yd=YT.durOf(o.vid);}catch(e){}res(yd);return;}var u=o&&o.f&&o.f.url;if(!u){res(0);return;}var a=new Audio(),done=false,fin=function(v){if(!done){done=true;res(v);a.src="";}};
@@ -5992,9 +5994,17 @@ var LSET=(function(){
         showJamToast("NEXT: "+it.title,"#F5C518",2200);render2();
         if(cfg.voteGame&&liveOn){var gen0=showGen;durOf(o).then(function(D){if(gen0!==showGen)return;var pairs=D>=165000||!D;   /* 2:45 or longer plays two games; length not known yet (YouTube): offer pairs, a short song keeps just the first */ROUNDS.preVote(function(rank){if(gen0!==showGen)return;if(rank&&rank.length){games=rank[0].indexOf("+")>0?rank[0].split("+"):pairs?rank.slice(0,2):rank.slice(0,2);game=games[0];}else{games=["crowd"];game="crowd";}choose(o);start();},pairs,show.on&&show.i===0?25000:20000);});return;}   /* the crowd votes the games first: the top 2 (just 1 for a song under 3 min) */
         var gen1=showGen;choose(o);setTimeout(function(){if(gen1===showGen)start();},delay||0);})
-      .catch(function(e){showJamToast(e&&e.message?e.message:"Couldn't load that song","#ff8a8a",2500);var ix=queue.indexOf(it);if(ix>=0){queue.splice(ix,1);save();}render2();});}
+      .catch(function(e){songFail(it,e&&e.message?e.message:"Couldn't load that song");});}
+    /* a song that won't load or won't start: say so (on the host's own screen too), drop it, and keep the show going with the
+       next song, or end it when there are none left. Before, the show just sat on "song 1 of 2" forever */
+    var failN=0;function songFail(it,msg){showJamToast(msg,"#ff8a8a",2800);hostSay("\u26A0 "+msg+(it&&it.title?": "+it.title:""));var ix=queue.indexOf(it);if(ix>=0){queue.splice(ix,1);save();}if(pendingIt===it)pendingIt=null;render2();
+      if(!show.on&&!mWas)return;if(queue.length&&++failN<4){playItem(queue[0],800);return;}failN=0;if(mWas){musicStop();return;}hostSay("No songs left that will play: the game is over");showHalt();}
+    function hostSay(t){if(PARTY_ON)try{parent.postMessage({uk:"htoast",t:t},"*");}catch(e){}}
+    /* the watchdog: a song picked for the show must actually start within 25 s (a video that never loads, a stuck file) */
+    var wdIt=null,wdAt=0;setInterval(function(){if(!show.on||!pendingIt){wdIt=null;return;}if(pendingIt!==wdIt){wdIt=pendingIt;wdAt=Date.now();return;}if(cur&&cur.started){wdIt=null;return;}if(Date.now()-wdAt>25000){var it=pendingIt;wdIt=null;try{if(cur)end(false);}catch(e){}songFail(it,"That song wouldn't start");}},1000);
+    var wdCur=null,wdCurAt=0;setInterval(function(){if(!show.on||!cur||cur.started||cur.paused){wdCur=null;return;}if(cur!==wdCur){wdCur=cur;wdCurAt=Date.now();return;}if(Date.now()-wdCurAt>60000){var t=cur.title;wdCur=null;try{end(false);}catch(e){}hostSay("\u26A0 "+t+" never started (the video wouldn't load?): moving on");}},1000);   /* picked, but stuck before playing (a video that never loads) */
     /* a song from the queue started: it's in tonight's history */
-    function started(o){pendingIt=null;var ix=-1;queue.forEach(function(q,k){if(ix<0&&q.key===o.key)ix=k;});var it=ix>=0?queue[ix]:null;if(ix>=0)queue.splice(ix,1);
+    function started(o){pendingIt=null;failN=0;var ix=-1;queue.forEach(function(q,k){if(ix<0&&q.key===o.key)ix=k;});var it=ix>=0?queue[ix]:null;if(ix>=0)queue.splice(ix,1);
       var h=D.history.filter(function(x){return x.id===sess;})[0];if(!h){h={id:sess,at:Date.now(),name:qName,items:[]};D.history.unshift(h);}
       if(it)h.items.push(it);else fromPick(o).then(function(x){h.items.push(x);save();}).catch(function(){});h.name=qName;if(show.on){show.i++;show.now=o.title||(it&&it.title)||"";}save();render2();}
     /* the song ended: the crowd picks the next from the queue (and the game), or the next one just plays */
@@ -8197,12 +8207,12 @@ var MBWK=(function(){
   function label(i){var m=midiOf(i);return NN[m%12]+(Math.floor(m/12)-1);}
   function build(){el=document.createElement("div");el.id="mbWk";
     el.innerHTML='<div class="wk-in"><div class="wk-top"><button data-w="x" aria-label="Back to the arrow keys">&#10005;</button><select id="wkRoot" aria-label="Key"></select><select id="wkScale" aria-label="Scale"></select>'+
-      '<button data-w="mode" id="wkMode"></button><button data-w="dn" aria-label="Down an octave">&#8722;</button><span id="wkOct"></span><button data-w="up" aria-label="Up an octave">+</button><button data-w="inst" id="wkInst"></button></div><div class="wk-keys" id="wkKeys"></div></div>';
+      '<button data-w="mode" id="wkMode"></button><button data-w="dn" aria-label="Down an octave">&#8722;</button><span id="wkOct"></span><button data-w="up" aria-label="Up an octave">+</button><button data-w="zo" aria-label="Fewer, bigger keys">&#128269;&#8722;</button><span id="wkN"></span><button data-w="zi" aria-label="More, smaller keys">&#128269;+</button><button data-w="inst" id="wkInst"></button></div><div class="wk-keys" id="wkKeys"></div></div>';
     $("mobileMode").appendChild(el);
     var r=$("wkRoot"),s=$("wkScale");ROOTS.forEach(function(x,i){var o=document.createElement("option");o.value=i;o.textContent=x;r.appendChild(o);});Object.keys(SCALES).forEach(function(x){var o=document.createElement("option");o.value=x;o.textContent=x;s.appendChild(o);});
     r.onchange=function(){S.root=+r.value;try{rebuild();saveSession();}catch(e){}paint();};s.onchange=function(){S.scale=s.value;try{rebuild();saveSession();}catch(e){}paint();};
     el.querySelector(".wk-top").addEventListener("click",function(e){var b=e.target.closest("[data-w]");if(!b)return;var a=b.getAttribute("data-w");
-      if(a==="x")show(false);else if(a==="mode"){piano=!piano;try{localStorage.setItem("uk_mb_piano",piano?"1":"0");}catch(x){}touch={};stack=[];playing=-1;try{silenceNote();}catch(x){}}else if(a==="dn")mbOct(-1);else if(a==="up")mbOct(1);else if(a==="inst")mbFavs();paint();});
+      if(a==="x")show(false);else if(a==="mode"){piano=!piano;try{localStorage.setItem("uk_mb_piano",piano?"1":"0");}catch(x){}touch={};stack=[];playing=-1;try{silenceNote();}catch(x){}}else if(a==="dn")mbOct(-1);else if(a==="up")mbOct(1);else if(a==="zi"||a==="zo"){N=Math.max(5,Math.min(28,N+(a==="zi"?1:-1)));try{localStorage.setItem("uk_mb_wkn",String(N));}catch(x){}touch={};stack=[];playing=-1;try{silenceNote();}catch(x){}}else if(a==="inst")mbFavs();paint();});
     var k=$("wkKeys");
     /* a long press must never become a text selection (the copy/paste bar), a callout, a zoom or a scroll */
     ["touchstart","touchmove","touchend","touchcancel"].forEach(function(n){k.addEventListener(n,function(e){if(e.cancelable)e.preventDefault();},{passive:false});});
@@ -8210,7 +8220,7 @@ var MBWK=(function(){
     k.addEventListener("pointerdown",function(e){e.preventDefault();try{var sl=window.getSelection();if(sl&&sl.rangeCount)sl.removeAllRanges();}catch(x){}initAudio();var i=keyAt(e);if(i===-1)return;try{k.setPointerCapture(e.pointerId);}catch(x){}touch[e.pointerId]=i;stack.push(e.pointerId);sound();});
     k.addEventListener("pointermove",function(e){if(touch[e.pointerId]===undefined)return;var i=keyAt(e);if(i!==-1&&i!==touch[e.pointerId]){touch[e.pointerId]=i;stack=stack.filter(function(p){return p!==e.pointerId;});stack.push(e.pointerId);sound();}});
     ["pointerup","pointercancel","lostpointercapture"].forEach(function(n){k.addEventListener(n,function(e){if(touch[e.pointerId]===undefined)return;delete touch[e.pointerId];stack=stack.filter(function(p){return p!==e.pointerId;});sound();});});
-    window.addEventListener("resize",paint);}
+    window.addEventListener("resize",paint);try{var sn=+localStorage.getItem("uk_mb_wkn");if(sn>=5&&sn<=28)N=sn;}catch(e){}}
   function keyAt(e){var t=document.elementFromPoint(e.clientX,e.clientY),b=t&&t.closest&&t.closest(".wk-k");if(!b)return -1;var di=b.getAttribute("data-i");return piano?di:+di;}   /* works turned sideways too */
   var playing=-1;
   function sound(){var top=stack.length?touch[stack[stack.length-1]]:-1;Array.prototype.forEach.call(el.querySelectorAll(".wk-k"),function(b){var i=piano?b.getAttribute("data-i"):+b.getAttribute("data-i"),dn=false;for(var p in touch)if(touch[p]===i)dn=true;b.classList.toggle("dn",dn);});
@@ -8220,8 +8230,11 @@ var MBWK=(function(){
     var k=$("wkKeys"),h="";k.classList.toggle("piano",piano);
     if(!piano){for(var i=0;i<N;i++){var root=midiOf(i)%12===S.root;h+='<div class="wk-k'+(root?' root':'')+'" data-i="'+i+'"><b>'+label(i)+'</b></div>';}}
     else{for(var w=0;w<N;w++){var mw=pMidi("w"+w);h+='<div class="wk-k'+(mw%12===0?' root':'')+'" data-i="w'+w+'"><b>'+NN[mw%12]+(Math.floor(mw/12)-1)+'</b></div>';}
-      for(var o=0;o*7<N;o++)PB.forEach(function(pb){var wi=o*7+pb[1];if(wi>=N-1)return;var mb=12*(S.oct+1)+12*o+pb[0];h+='<div class="wk-k wk-b" data-i="b'+(12*o+pb[0])+'" style="left:calc('+((wi+1)/N*100)+'% - var(--bw)/2)"><b>'+NN[mb%12]+'</b></div>';});}   /* black keys sit over the gap after their white key */
-    k.innerHTML=h;}
+      for(var o=0;o*7<N;o++)PB.forEach(function(pb){var wi=o*7+pb[1];if(wi>=N-1)return;var mb=12*(S.oct+1)+12*o+pb[0];h+='<div class="wk-k wk-b" data-i="b'+(12*o+pb[0])+'" data-w="'+wi+'"><b>'+NN[mb%12]+'</b></div>';});}   /* black keys sit over the gap after their white key */
+    k.innerHTML=h;$("wkN").textContent=N+" keys";k.style.setProperty("--wkf",Math.max(8,Math.min(14,Math.round(140/N)))+"px");placeBlack();}
+  /* the black keys, placed by where the white keys really are (centred on the gap after their white key), in pixels */
+  function placeBlack(){var k=$("wkKeys");if(!k||!piano)return;var ws=k.querySelectorAll(".wk-k:not(.wk-b)");if(!ws.length)return;var ww=ws[0].offsetWidth,bw=Math.round(ww*0.62);
+    Array.prototype.forEach.call(k.querySelectorAll(".wk-b"),function(b){var w=ws[+b.getAttribute("data-w")];if(!w)return;var x=w.offsetLeft+w.offsetWidth+(ws[1]?(ws[1].offsetLeft-ws[0].offsetLeft-ww)/2:2);b.style.width=bw+"px";b.style.left=Math.round(x-bw/2)+"px";});}
   function show(v){on=!!v;try{localStorage.setItem("uk_mb_wk",on?"1":"0");}catch(e){}if(on&&!el)build();if(el)el.classList.toggle("on",on);if(!on){touch={};stack=[];playing=-1;try{silenceNote();}catch(e){}}
     if(on){paint();try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock("landscape").catch(function(){});}catch(e){}}else{try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock();}catch(e){}}}
   function wire(){var b=$("mb-wkBtn");if(b)b.onclick=function(e){e.stopPropagation();show(true);};

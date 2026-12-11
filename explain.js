@@ -74,6 +74,9 @@ var EXPLAIN=(function(){
     kflag:{n:"Kart flag",i:"🏎",goal:"Capture the flag in karts.",
       how:[["Steer with the stick (gas is auto)","Point or WASD to steer (gas is auto)"],["LAUNCH: hold, aim, let go","LAUNCH: hold left click, aim, let go"],["IMPACT: blast round you","IMPACT: right click or Space"]],
       rules:["IMPACT the carrier: flag home","Capture = +500"]},
+    ksoc:{n:"Kart soccer",i:"⚽",goal:"Knock the ball into their goal.",
+      how:[["Steer with the stick (gas is auto)","Point or WASD to steer (gas is auto)"],"JUMP · jump again in the air = FLIP",["Hold BOOST to fly at the ball","Hold boost to fly at the ball"]],
+      rules:["Goal = +1 for your team","Most goals wins"]},
     swim:{n:"Coin dive",i:"🐠",goal:"Swim to the beat, grab the coins.",
       how:[["Left stick swims","Arrows swim"],["Tap DASH on the beat = PERFECT","Click to dash · on the beat = PERFECT"]],
       rules:["Fresh coins score most","On the beat = double"]},
@@ -364,7 +367,14 @@ var EXPLAIN=(function(){
     R("rgba(255,255,255,.08)",120,110,16,16);g.fillStyle=["#FF4D6D","#F5C518","#4CC38A","#3DF2FF","#D354A0"][Math.floor(t*4)%5];g.fillRect(122,112,12,12);TX("?",128,113,1,"#fff","center");
     if(u<0.25)pop("LAUNCH: hold, aim…",150,40,0.2,"#3DF2FF",1);else if(u<0.45)pop("…let go!",120,40,0.2,COL.yel,1);else if(u>=0.6&&u<0.75)pop("IMPACT! FLAG HOME",110,30,(u-0.6)/0.15*0.6,COL.red,1);
     TX("RED",90,6,2,COL.red,"center");TX("0",128,6,2,"#fff","center");TX("BLUE",166,6,2,COL.blu,"center");}
-  var DEMOS={step:d_step,aim:d_aim,keys:d_keys,keys4:d_keys4,free:d_free,mosh:d_mosh,skate:function(t){d_skate(t,false);},ice:d_ice,keepy:d_keepy,kart:d_kart,walk:d_walk,pipe:d_pipe,ski:d_ski,ctf:d_ctf,kflag:d_kflag,fish:d_fish,pond:d_pond,sweep:d_sweep,dungeon:d_dungeon,boats:d_boats,swim:d_swim,ball:d_ball,dragon:d_dragon};
+  function d_ksoc(t){R("#0d2a1a",0,0,W,H);for(var x=0;x<W;x+=32)R("#103320",x,0,16,H);R("#ffffff55",W/2-1,4,2,H-8);g.strokeStyle="#ffffff55";g.lineWidth=2;g.beginPath();g.arc(W/2,H/2,18,0,7);g.stroke();
+    R("rgba(255,77,109,.45)",0,H/2-20,8,40);R("rgba(95,180,240,.45)",W-8,H/2-20,8,40);
+    function kart(x,y,c,hop){y-=hop;R("#0006",x-8,y+6+hop,16,3);R("#000",x-9,y-6,18,12);R(c,-8+x,y-5,16,10);R("#fff8",x-8,y-5,16,2);R("#f1c27d",x-2,y-3,5,5);}
+    var u=(t%4)/4,bx=W/2+(u<0.5?0:(u-0.5)*2*(W/2-14)),hop=u>0.3&&u<0.5?Math.sin((u-0.3)/0.2*Math.PI)*14:0,ky=H/2,kx=40+Math.min(1,u/0.45)*(W/2-52);
+    kart(kx,ky,"#ff4d6d",hop);if(u>0.3&&u<0.5){R("#ffb347",kx-14,ky-hop-2,5,4);}   /* boost flame */
+    R("#000",bx-6,H/2-6-(u>0.5?Math.sin((u-0.5)*2*Math.PI)*10:0),12,12);R("#fff",bx-5,H/2-5-(u>0.5?Math.sin((u-0.5)*2*Math.PI)*10:0),10,10);
+    kart(W-50,H/2+30,"#5fb4f0",0);}
+  var DEMOS={step:d_step,aim:d_aim,keys:d_keys,keys4:d_keys4,free:d_free,mosh:d_mosh,skate:function(t){d_skate(t,false);},ice:d_ice,keepy:d_keepy,kart:d_kart,walk:d_walk,pipe:d_pipe,ski:d_ski,ctf:d_ctf,kflag:d_kflag,ksoc:d_ksoc,fish:d_fish,pond:d_pond,sweep:d_sweep,dungeon:d_dungeon,boats:d_boats,swim:d_swim,ball:d_ball,dragon:d_dragon};
 
   /* ---------- the card ---------- */
   var CSS="#explain{display:none;position:fixed;left:0;right:0;bottom:0;top:0;z-index:60;background:none;pointer-events:none;align-items:flex-start;justify-content:center;padding:4px 10px 10px;box-sizing:border-box;-webkit-tap-highlight-color:transparent}"+
@@ -403,7 +413,7 @@ var EXPLAIN=(function(){
   }
   function show(mode,key,opts){
     build();opts=opts||{};
-    var m=mode==="skate"&&opts.ice?"ice":mode==="ctf"&&opts.kflag?"kflag":mode,inf=INFO[m]||INFO.step;
+    var m=mode==="skate"&&opts.ice?"ice":mode==="ctf"&&opts.ksoc?"ksoc":mode==="ctf"&&opts.kflag?"kflag":mode,inf=INFO[m]||INFO.step;
     if(!on||curMode!==m||curKey!==key){
       curMode=m;curKey=key;t0=performance.now();
       root.querySelector(".xt").textContent=inf.i+" "+inf.n;
