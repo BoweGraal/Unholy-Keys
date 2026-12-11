@@ -134,6 +134,7 @@ module.exports = function(api) {
       if (now > rn.hurt && Math.random() < rdt * (1 - rn.skill) * 1.6) { rn.hurt = now + 420; rn.lag = Math.min(10, rn.lag + 1.4); } else if (now > rn.hurt) rn.lag = Math.max(0, rn.lag - rdt * 0.09);
       if (now > rn.jump + 460 && Math.random() < rdt * 0.5) rn.jump = now; }
     if (playing && rd.mode === "dragon") { dragon(b, now); }
+    if (playing && rd.mode === "sweep") { sweep(b, now, rd); }
     if (playing && rd.mode === "mosh") { mosh(b, now, rd); }
     if (playing && rd.mode === "ctf") { ctf(b, now, rd); }
     if (playing && rd.mode === "push") { push(b, now, rd); }
@@ -170,7 +171,7 @@ module.exports = function(api) {
   /* in a round: dance along, report a score (bots are decent, rarely great), vote in battles, push in the mosh */
   function round(b, now) {
     var rd = b.rd, pos = now - rd.playAt, ch = rd.chart, bpm = ch && ch.bpm || 120;
-    var style = rd.mode === "free" || rd.mode === "mosh" || rd.mode === "skate" || rd.mode === "keepy" || rd.mode === "kart" || rd.mode === "walk" || rd.mode === "pipe" || rd.mode === "ski" || rd.mode === "ctf" || rd.mode === "push" || rd.mode === "fish" || rd.mode === "boats" || rd.mode === "swim" || rd.mode === "run" || rd.battle ? 4 : 5;
+    var style = rd.mode === "free" || rd.mode === "mosh" || rd.mode === "skate" || rd.mode === "keepy" || rd.mode === "kart" || rd.mode === "walk" || rd.mode === "pipe" || rd.mode === "ski" || rd.mode === "ctf" || rd.mode === "push" || rd.mode === "fish" || rd.mode === "boats" || rd.mode === "swim" || rd.mode === "run" || rd.mode === "sweep" || rd.battle ? 4 : 5;
     if (!b.dancing || b.style !== style) { b.dancing = true; b.style = style; b.act({ type: "dance", style: style }); }
     pose(b, now, bpm);
     var slot = -1, bs = rd.b && rd.b.slots, be = rd.b && rd.b.entrants;
@@ -179,7 +180,7 @@ module.exports = function(api) {
       if ((s.a >= 0 && be[s.a] && be[s.a].id === b.viewerId) || (s.b >= 0 && be[s.b] && be[s.b].id === b.viewerId)) slot = k;
       else if (rd.mode === "free" && !b.bvoted[k] && pos > s.start + rnd(3000, (s.end - s.start) * 0.8)) { b.bvoted[k] = 1; b.act({ type: "bvote", side: Math.random() < 0.5 ? 0 : 1 }); }
     }
-    if (rd.mode !== "free" && rd.mode !== "walk" && rd.mode !== "ski" && rd.mode !== "pipe" && rd.mode !== "mosh" && rd.mode !== "ctf" && rd.mode !== "push" && now > b.scoreAt) {
+    if (rd.mode !== "free" && rd.mode !== "walk" && rd.mode !== "ski" && rd.mode !== "pipe" && rd.mode !== "mosh" && rd.mode !== "ctf" && rd.mode !== "push" && rd.mode !== "sweep" && now > b.scoreAt) {   /* the sweep scores its own banked carts */
       /* a score that grows through the song at this bot's skill */
       if (b.rs0n !== rd.n) { b.rs0n = rd.n; b.rs0 = pos; b.score = 0; }   /* a game can start part way into the song (two games per song) */
       var arrows = ch && ch.arrows || 200, dur = ch && ch.dur || 180000, frac = Math.max(0, Math.min(1, (pos - b.rs0) / Math.max(60000, Math.min(150000, dur - b.rs0))));
@@ -230,6 +231,34 @@ module.exports = function(api) {
     if (now - o.posAt > 150) { o.posAt = now; if (o.out) { b.x = +(0.08 + 0.84 * ((b.viewerId.charCodeAt(0) * 37) % 100) / 100).toFixed(3); b.y = 0.95; } else { b.x = +(0.5 + o.u * 0.4).toFixed(4); b.y = +(0.62 + o.v * 0.22).toFixed(4); } b.act({ type: "pos", x: b.x, y: b.y }); }
   }
   /* Dragon riders: weave about the left of the sky; in the boss fight, now and then a volley lands on the organ */
+  /* The Big Sweep: wait at the checkouts through the scrambles (they don't know the words: the people get those), then push a
+     cart round the store: along the front aisle, up an aisle to a shelf, grab, again, and bank a full cart at the checkouts.
+     Same store map as venue.html's SWEEP (all 0-1 of the screen). Everyone stops with the song */
+  var SW = { AISLE: [0.115, 0.3, 0.5, 0.69, 0.87], FRONT: 0.765, CAP: 24, CK: [0.38, 0.62], CKY: 0.79 };
+  function sweepQuizMs(L) {   /* how long the scrambles can run (as venue.html's quizPlan / fits, every word at its full 10 s) */
+    var B = Math.min(90000, Math.max(30000, L - 8000)), n = 0;
+    while (n < 5 && n * 12600 + 12600 + B + 10000 + 3000 + 1500 <= L) n++;
+    return n ? n * 12600 + 3000 : 0;
+  }
+  function sweep(b, now, rd) {
+    var L = rd.chart && rd.chart.dur > 0 ? rd.chart.dur : 180000, el = now - rd.playAt;
+    if (!b.sw || b.sw.n0 !== rd.n) b.sw = { n0: rd.n, x: 0.32 + Math.random() * 0.36, y: SW.CKY, face: 2, fill: 0, val: 0, tot: 0, path: [], grab: 0, posAt: 0, scoreAt: 0, wait: 0 };
+    var o = b.sw, go = el > sweepQuizMs(L) + rnd(300, 2500) && el < L - 1500, dt = 0.2;
+    if (go && now > o.wait) {
+      if (!o.path.length) {
+        if (o.fill >= SW.CAP - 3) { var cx = SW.CK[0] + Math.random() * (SW.CK[1] - SW.CK[0]); o.path = [[o.x, SW.FRONT], [cx, SW.FRONT], [cx, SW.CKY]]; o.bank = 1; }
+        else { var ax = SW.AISLE[Math.floor(Math.random() * SW.AISLE.length)], ty = 0.53 + Math.random() * 0.19; o.path = [[o.x, SW.FRONT], [ax, SW.FRONT], [ax, ty]]; o.bank = 0; if (Math.abs(o.x - ax) < 0.02 && o.y < SW.FRONT - 0.01) o.path = [[ax, ty]]; }
+      }
+      var t = o.path[0], dx = t[0] - o.x, dy = (t[1] - o.y) * 0.75, d = Math.hypot(dx, dy), st = 0.2 * dt * (0.85 + Math.random() * 0.3);
+      if (d <= st) { o.x = t[0]; o.y = t[1]; o.path.shift();
+        if (!o.path.length) {
+          if (o.bank) { o.tot += o.val; o.fill = 0; o.val = 0; o.wait = now + 700; b.act({ type: "score", s: o.tot }); }
+          else { var s = [1, 1, 2, 2, 3, 4][Math.floor(Math.random() * 6)]; o.fill = Math.min(SW.CAP, o.fill + s); o.val += s * rnd(4, 9) | 0; o.grab = now + 800; o.wait = now + rnd(800, 1600); }
+        }
+      } else { o.x += dx / d * st; o.y += dy / d * st / 0.75; o.face = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 1 : 3) : (dy > 0 ? 0 : 2); }
+    }
+    if (now - o.posAt > 180) { o.posAt = now; b.x = +o.x.toFixed(3); b.y = +o.y.toFixed(3); b.act({ type: "pos", x: b.x, y: b.y }); }
+  }
   function dragon(b, now) {
     var rd = b.rd, gm = rd.chart && rd.chart.gameMs > 20000 ? rd.chart.gameMs : 90000, ph = (now - rd.playAt) / gm, boss = now - rd.playAt > Math.max(gm * 0.3, gm - 90000);   /* the boss: the song's last 90 s (as the players see it) */
     if (!b.dg || b.dg.n0 !== rd.n) b.dg = { n0: rd.n, posAt: 0, hitAt: 0, w: Math.random() * 6, hp: 5, down: false, dmgAt: now };
@@ -471,6 +500,7 @@ module.exports = function(api) {
     if (b.rd && b.rd.mode === "free") { if (!b.fds || Math.random() < 0.01) { b.fds = Math.random() < 0.35 ? 9 : 1 + Math.floor(Math.random() * 15); b.fdm = Math.floor(Math.random() * 4); } pm.fd = { s: b.fds, m: b.fdm, c: [0, 0, 0, 0] }; }
     if (b.rd && b.rd.mode === "kart") { pm.sk = { h: b.kh || 0, f: b.kf ? 1 : 0, t: 0 }; pm.a = [210, -210, 25, -25]; }
     else if (b.rd && b.rd.mode === "fish" && b.fi) { pm.sk = { h: Math.min(60, b.fi.n), f: b.fi.s === 7 ? 1 : 0, t: b.fi.s }; pm.a = b.fi.s === 6 ? [290, -290, 20, -20] : [-55, 55, 0, 0]; }
+    else if (b.rd && b.rd.mode === "sweep" && b.sw) { pm.sk = { h: b.sw.fill, t: now < b.sw.grab ? 3 : 0, d: b.sw.face }; pm.a = [20, -20, 0, 0]; }   /* the cart's load, grabbing or pushing, which way */
     else if (b.rd && b.rd.mode === "dragon") { var dg = b.dg || {}; pm.sk = { h: dg.hp || 0, f: 0, t: dg.down ? 2 : 0 }; pm.a = dg.down ? [40, -40, 0, 0] : [95, -95, 50, -50]; }
     else if (b.rd && b.rd.mode === "run" && b.rn) { var ju = (now - b.rn.jump) / 460, jy = ju > 0 && ju < 1 ? 4 * 1.75 * ju * (1 - ju) : 0; pm.sk = { h: 0, f: 0, t: now < b.rn.hurt ? 3 : jy > 0.02 ? 1 : 0, cx: Math.round(b.rn.lag * 100), cy: Math.round(jy * 100) }; }
     else if (b.rd && b.rd.mode === "ball" && b.bl) { pm.sk = { h: 0, f: 0, t: b.bl.out ? 1 : 0 }; pm.a = b.bl.out ? [20, -20, 0, 0] : [140, -140, 30, -30]; }

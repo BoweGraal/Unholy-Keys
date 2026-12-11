@@ -1688,6 +1688,17 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.598
+- Target dance (and any game without a `gaming-…` class) now also hides the room overlays: the "game on" rule keys off `data-game` too.
+- Play-through, local server, party host (phone) + a joined player (PC) + 2 server bots, every hostable game (Just play list): kart, mosh, skate, ice, ski, pipe, keepy, walk, run, ball, step, aim, keys, keys4, fish, pond, boats, swim, dungeon, sweep, dragon, ctf, kflag. All 23 start on both screens, bots active, no page or server errors. Not in this run: Kart soccer and Beat Battle (tested earlier).
+
+## v1.82.597
+- A game on = just the game and the menu key (top left). Room code, viewers, Add song, Your party, Fullscreen and the party host's START GAME button hide during games. The host panel closes when a game starts.
+- The menu holds what those did: a ROOM / WATCHING line, Add a song, Your party, Host controls (party host: the game, songs, END IT), Fullscreen.
+- The Big Sweep with server bots: they used to stand where they spawned (no sweep brain on the server). Now they wait at the checkouts through the scrambles, then push carts up the aisles, grab, and bank full carts for points (server/bots.js `sweep`).
+- Practice bots only solve a scramble with 2 s or less left. Server bots never solve them.
+- Test: hosted room with bots → The Big Sweep. Bots wait, then sweep and score; nothing over the board but the menu key. Render redeploy needed.
+
 ## v1.82.596
 - Instruments feel instant: the audio library scheduled every note 0.1 s ahead by default; now 0.02 s (index.html and venue.html `initAudio`).
 - Game keyboard everywhere it fits on a phone (new shared `osk.js`): chat (SEND, EMOJI), your name, room codes (capitals only, GO), the instrument search (stage and phone instrument), stage name. Paste fields (YouTube links) and email keep the phone keyboard.

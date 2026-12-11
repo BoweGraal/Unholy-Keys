@@ -85,24 +85,24 @@ body.tv-screen:not(.tv-embed) #couchJoin{display:block}#couchLayer.on~#couchJoin
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.596"></script>
-<script src="tune.js?v=1.82.596"></script>
-<script src="gfx.js?v=1.82.596"></script>
-<script src="chip.js?v=1.82.596"></script>
-<script src="assets.js?v=1.82.596"></script>
-<script src="art.js?v=1.82.596"></script>
-<script src="unholy.js?v=1.82.596"></script>
-<script src="osk.js?v=1.82.596"></script>
-<script src="hero.js?v=1.82.596"></script>
-<script src="supabase-config.js?v=1.82.596"></script>
-<script src="accounts.js?v=1.82.596"></script>
-<script src="slots-world.js?v=1.82.596"></script>
-<script src="chart2.js?v=1.82.596"></script>
-<script src="qr.js?v=1.82.596"></script>
-<script src="voice.js?v=1.82.596"></script>
-<script src="instruments.js?v=1.82.596"></script>
-<script src="kart.js?v=1.82.596"></script>
-<script src="explain.js?v=1.82.596"></script>
+<script src="px8.js?v=1.82.598"></script>
+<script src="tune.js?v=1.82.598"></script>
+<script src="gfx.js?v=1.82.598"></script>
+<script src="chip.js?v=1.82.598"></script>
+<script src="assets.js?v=1.82.598"></script>
+<script src="art.js?v=1.82.598"></script>
+<script src="unholy.js?v=1.82.598"></script>
+<script src="osk.js?v=1.82.598"></script>
+<script src="hero.js?v=1.82.598"></script>
+<script src="supabase-config.js?v=1.82.598"></script>
+<script src="accounts.js?v=1.82.598"></script>
+<script src="slots-world.js?v=1.82.598"></script>
+<script src="chart2.js?v=1.82.598"></script>
+<script src="qr.js?v=1.82.598"></script>
+<script src="voice.js?v=1.82.598"></script>
+<script src="instruments.js?v=1.82.598"></script>
+<script src="kart.js?v=1.82.598"></script>
+<script src="explain.js?v=1.82.598"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -180,7 +180,11 @@ body.gaming-push #pmChip{display:none}
 #partyEngine{position:fixed;left:0;bottom:0;width:480px;height:360px;opacity:0.01;pointer-events:none;border:0;z-index:-1}   /* big enough that YouTube will play in it (and run its ads), but unseen behind everything */
 #partyWait{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(8,5,18,.92);color:#fff;font:700 16px 'Silkscreen',ui-monospace,monospace}#partyWait small{font:12px system-ui;opacity:.75}
 .party-toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:260;background:#16112a;border:2px solid #F5C518;color:#fff;padding:8px 14px;font:700 13px system-ui;max-width:90vw;text-align:center}
-body:has(#joinScreen:not(.hidden)) :is(#partyBtn,#partyPanel,#drgFire){display:none!important}   /* back on the join screen: no leftover game / host buttons over the menu */
+body:has(#joinScreen:not(.hidden)) :is(#partyBtn,#partyPanel,#drgFire){display:none!important}
+/* a game on: just the game and the menu key (top left). Room code, viewers, add song, party, fullscreen, the host button all wait
+   in the menu (Host controls, Fullscreen) until the game's over */
+body:is([class*="gaming-"],[data-game]) :is(#hudTL,#hudTR,#songReqBtn,#inviteBtn,#vFsBtn,#partyBtn){display:none!important}
+
 #partyBtn{display:none;position:fixed;right:10px;top:calc(env(safe-area-inset-top) + 120px);z-index:70;padding:8px 12px;font:700 13px 'Silkscreen',ui-monospace,monospace;background:#b8407a;color:#fff;border:2px solid #ffd1e6}body.party-host #venue.on~#partyBtn,body.party-host #partyBtn{display:block}
 body.party-tvmode #partyTv{display:block}#partyTv{display:none;position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;border:0;z-index:65;background:#0E0B1A}
 body.party-tvmode #partyBtn{top:calc(env(safe-area-inset-top) + 6px);right:6px;padding:4px 8px;font-size:11px;opacity:.55}
@@ -2791,6 +2795,8 @@ var GMENU=(function(){var k=null,m=null,open=false;
     m.addEventListener("click",function(e){e.stopPropagation();var b=e.target.closest("[data-gm]");if(!b){if(e.target===m)toggle(false);return;}var a=b.getAttribute("data-gm"),gk=gzKey();
       if(a==="zi"||a==="zo"||a==="zr"){if(!gk)return;var z=window.ukGZ(gk);z=a==="zr"?gzDef(gk):Math.max(gk==="room"||gk==="free"?1:0.5,Math.min(2.5,Math.round((z+(a==="zi"?0.1:-0.1))*10)/10));if(Math.abs(z-gzDef(gk))<0.001)delete GZS[gk];else GZS[gk]=z;try{localStorage.setItem("uk_gz",JSON.stringify(GZS));}catch(x){}draw();return;}
       if(a==="fs"){var fb=document.getElementById("vFsBtn");if(fb)fb.click();return;}
+      if(a==="host"){toggle(false);try{PARTYHOST.panel(true);}catch(x){}return;}
+      if(a==="song"||a==="party"){toggle(false);var ob=document.getElementById(a==="song"?"songReqBtn":"inviteBtn");if(ob)ob.click();return;}   /* the corner buttons, which hide while a game is on */
       if(a==="padsty"){var CYC=["","xbox","ps","sw"],cur=UKIN.style();UKIN.setStyle(CYC[(CYC.indexOf(cur)+1)%CYC.length]);draw();return;}   /* controller button names: Auto, Xbox, PlayStation, Nintendo */
       if(a==="rew"){page="rew";draw();return;}if(a==="back"){page="";draw();return;}if(a==="prew"){page="prew";draw();return;}
       if(a==="hrew"){toggle(false);if(window.ukHeroRewards)window.ukHeroRewards();return;}
@@ -2803,7 +2809,7 @@ var GMENU=(function(){var k=null,m=null,open=false;
       m.innerHTML='<div class="gm-box gm-wide"><b>BEAT BATTLE</b><div class="gm-lv">LEVEL '+L.L+'<span class="gm-lb"><i style="width:'+(L.next?Math.round(L.into/L.next*100):100)+'%"></i></span>'+(L.next?L.into.toLocaleString()+' / '+L.next.toLocaleString()+' XP':'MAX')+'</div><div class="gm-rl">'+rows+'</div><button data-gm="rew">&#8592; Back</button></div>';
       var nx=m.querySelector(".gm-rw:not(.got)");if(nx){var rl=m.querySelector(".gm-rl");rl.scrollTop=Math.max(0,nx.offsetTop-rl.offsetTop-60);}return;}
     m.innerHTML='<div class="gm-box"><b>MENU</b>'+(gk?'<div class="gm-lh">ZOOM · '+(GZNAME[gk]||gk)+'</div><div class="gm-z"><button data-gm="zo" aria-label="Zoom out">-</button><button data-gm="zr" class="gm-zv" title="Reset">'+z+'%</button><button data-gm="zi" aria-label="Zoom in">+</button></div>':'')+
-      '<button data-gm="x">&#9654; Resume</button><button data-gm="rew">&#127942; Rewards</button><button data-gm="fs">&#9974; Fullscreen</button>'+(function(){var st0=UKIN.style(),NM={xbox:"Xbox",ps:"PlayStation",sw:"Nintendo"};return '<button data-gm="padsty">&#127918; Button names: '+(st0?NM[st0]:"Auto")+'<span>'+(st0?"tap to change":"detected: "+NM[UKIN.famAuto()]+" · tap to change")+'</span></button>';})()+(GAME.mode?'<button data-gm="leave">&#10005; Leave this game</button>':'')+'<button data-gm="home" class="gm-home">&#8962; Main menu</button></div>';}
+      (function(){var rc=document.getElementById("hudRoom"),vc=document.getElementById("hudCount"),r=rc&&rc.textContent.trim();return r&&r!=="---"?'<div class="gm-lh">ROOM '+r+' &middot; '+(vc?vc.textContent:'0')+' WATCHING</div>':'';})()+'<button data-gm="x">&#9654; Resume</button>'+(!document.body.classList.contains("practice")&&/^[A-Z0-9]{4}$/i.test(((document.getElementById("hudRoom")||{}).textContent||"").trim())?'<button data-gm="song">&#127925; Add a song<span>to the playlist</span></button>':'')+(function(){var ib=document.getElementById("inviteBtn");return ib&&ib.textContent.trim()?'<button data-gm="party">&#128101; Your party<span>who\'s here, invite friends</span></button>':'';})()+(document.body.classList.contains("party-host")?'<button data-gm="host">&#127899; Host controls<span>the game, songs, end it</span></button>':'')+'<button data-gm="rew">&#127942; Rewards</button><button data-gm="fs">&#9974; Fullscreen</button>'+(function(){var st0=UKIN.style(),NM={xbox:"Xbox",ps:"PlayStation",sw:"Nintendo"};return '<button data-gm="padsty">&#127918; Button names: '+(st0?NM[st0]:"Auto")+'<span>'+(st0?"tap to change":"detected: "+NM[UKIN.famAuto()]+" · tap to change")+'</span></button>';})()+(GAME.mode?'<button data-gm="leave">&#10005; Leave this game</button>':'')+'<button data-gm="home" class="gm-home">&#8962; Main menu</button></div>';}
   var page="";function toggle(v){if(!m)return;open=v===undefined?!open:!!v;page="";if(open&&!venueOn())open=false;m.classList.toggle("on",open);if(open)draw();if(typeof PAD!=="undefined"&&PAD.on&&PAD.focus)setTimeout(function(){if(!open)return;PAD.focus(m.querySelector('[data-gm="x"]')||m.querySelector("button"));},30);else if(!open&&typeof PAD!=="undefined"&&PAD.focus)PAD.focus(null);}
   setInterval(function(){if(!k&&document.body)build();if(k)k.classList.toggle("on",venueOn());if(open&&!venueOn())toggle(false);},400);
   return{toggle:toggle,isOpen:function(){return open;},venueOn:venueOn};})();
@@ -2992,7 +2998,7 @@ var GVOTE=(function(){
   return{on:on};
 })();
 /* Key Quest (keyquest.js, outside this script) reaches the room through this */
-window.ukRoundIn=function(m){ROUND.onMsg(m);};window.ukViewersIn=function(o){Object.keys(o).forEach(function(k){viewers[k]=o[k];});};   /* tests */
+window.ukRoundIn=function(m){ROUND.onMsg(m);};window.ukViewersIn=function(o){Object.keys(o).forEach(function(k){viewers[k]=o[k];});};window.ukViewers=function(){return viewers;};   /* tests */
 window.ukKQBridge={send:function(o){wsSend(o);},viewers:function(){return viewers;},me:function(){return myId;},room:function(){return typeof roomCode!=="undefined"?roomCode:"";},url:function(){return LIVE_URL;},
   practice:function(){PRACTICE.enter();},menu:function(v){MENU.view(v);}};
 function wsSend(obj){
@@ -6873,7 +6879,7 @@ var SWEEP=(function(){
     /* other players' solves arrive with their pose */
     Object.keys(viewers).forEach(function(id){var v=viewers[id];if(!v||id===myId||!v.sk||(v.sk.t|0)!==8)return;var cy=v.sk.cy|0,q2=cy>>2;if(cy&1){var ss=quiz.solves[q2]=quiz.solves[q2]||{};if(ss[id]===undefined)ss[id]=(v.sk.cx|0)*25;}});
     /* practice dancers have a go */
-    Object.keys(viewers).forEach(function(id){if(id.indexOf("bot")!==0)return;var key=qi+"|"+id,bp=quiz.bots[key];if(!bp){bp=quiz.bots[key]={t:Math.random()<0.5?2500+Math.random()*(QA-3000):1e9};}if(ph.tin>=bp.t&&sv[id]===undefined)sv[id]=Math.round(bp.t);});
+    Object.keys(viewers).forEach(function(id){if(id.indexOf("bot")!==0)return;var key=qi+"|"+id,bp=quiz.bots[key];if(!bp){bp=quiz.bots[key]={t:Math.random()<0.5?QA-2000+Math.random()*1700:1e9};   /* a bot only ever gets it with 2 s or less on the clock: the people get first go */}if(ph.tin>=bp.t&&sv[id]===undefined)sv[id]=Math.round(bp.t);});
     quizUI(ph);}
   function submit(){if(!quiz)return;var ph=phase();if(!ph.quiz||ph.rev)return;var sv=quiz.solves[ph.qi]=quiz.solves[ph.qi]||{};if(sv[myId]!==undefined)return;var w=quiz.words[ph.qi];
     if(typed.replace(/ /g,"")===w.w.replace(/ /g,"")){sv[myId]=Math.round(ph.tin);solveSk={t:8,cx:Math.min(1000,Math.round(ph.tin/25)),cy:ph.qi*4+1};if(GAME.poseNow)GAME.poseNow();quizUI(ph);}
@@ -13170,7 +13176,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a||document.body.classList.contains("watching"))return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill,start:start,get pos(){return a?a.currentTime:-1;}};
 })();window.ukMenuMusic=function(){return MENUMUSIC;};
-var PAGE_VERSION="1.82.596",SERVER_VERSION="";
+var PAGE_VERSION="1.82.598",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13380,6 +13386,8 @@ var PARTYHOST=(function(){
   function rejoin(){var e=eng(),c=e&&e.code&&e.code();if(on&&c){try{document.getElementById("hostBack").remove();}catch(x){}stopReconnect=false;RESTARTING=0;join(c);return true;}
     var r=hostRec();if(!on&&r){var nI=$("inName");if(nI&&!nI.value.trim()){try{nI.value=localStorage.getItem("uk_name")||"";}catch(x){}}if(nI&&!nI.value.trim()){MENU.view("menu");nI.placeholder="Type your name first";return true;}start(Object.assign({},r.opt||{},{resume:{room:r.room,key:r.key}}));return true;}
     return false;}
+  /* a game starting: the host panel and its button get out of the way (they're in the menu, top left, until the game's over) */
+  var wasG=false;setInterval(function(){var g=/(^| )gaming-/.test(document.body.className)||document.body.hasAttribute("data-game");if(g&&!wasG&&panel&&panel.classList.contains("on")){panel.classList.remove("on");}wasG=g;},300);
   function showPanel(v){if(!panel)return;panel.classList.toggle("on",!!v);lastHtml="";render(true);}
   return{start:start,rejoin:rejoin,panel:showPanel,hostClear:hostClear,get on(){return on;},get tv(){return tvOn;},tvMode:tvMode,eng:eng,unlock:function(){var e=eng();if(e)e.unlock();},get room(){return typeof roomCode!=="undefined"?roomCode:"";}};
 })();window.PARTYHOST=PARTYHOST;
@@ -14734,8 +14742,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.596"></script>
-<script src="keyquest.js?v=1.82.596"></script>
+<script src="lab.js?v=1.82.598"></script>
+<script src="keyquest.js?v=1.82.598"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and
