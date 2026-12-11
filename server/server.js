@@ -689,7 +689,7 @@ var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.614";
+var VERSION = "1.82.615";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);
@@ -1086,11 +1086,12 @@ function onMessage(ws, raw, isBinary) {
     }
     if (msg.type === "stage-leave") { var sr4 = rooms[ws.room]; if (sr4.stage && sr4.stage[ws.viewerId]) { delete sr4.stage[ws.viewerId]; stageSend(ws.room, ""); } return; }
     if (msg.type === "gnote") {   /* a note from someone on stage, for everyone (the performer too) */
-      var sr5 = rooms[ws.room]; if (!sr5.stage || !sr5.stage[ws.viewerId] || !allow(ws, "gnote", 40, 25)) return;
+      var sr5 = rooms[ws.room]; if (!sr5.stage || !sr5.stage[ws.viewerId] || !allow(ws, "gnote", 80, 50)) return;
       var gm = +msg.midi, gi = str(msg.inst, 40) || "";
       if (msg.on && !(gm >= 0 && gm <= 127)) return;
       if (gi) sr5.stage[ws.viewerId].inst = gi;
-      broadcast(ws.room, { type: "gnote", id: ws.viewerId, on: msg.on ? 1 : 0, midi: msg.on ? gm : 0, inst: gi, mode: str(msg.mode, 10) || "sustain" }, ws);
+      if (msg.poly && !(gm >= 0 && gm <= 127)) return;
+      broadcast(ws.room, { type: "gnote", id: ws.viewerId, on: msg.on ? 1 : 0, midi: msg.on || msg.poly ? gm : 0, inst: gi, mode: str(msg.mode, 10) || "sustain", poly: msg.poly ? 1 : undefined }, ws);   /* poly: chords, each key on and off by its note */
       return;
     }
     if (msg.type === "chat") {

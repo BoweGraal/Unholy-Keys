@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Unholy Keys">
 <title>Unholy Keys</title>
-<script src="dlg.js?v=1.82.614"></script>
+<script src="dlg.js?v=1.82.615"></script>
 <script>/* opening the site lands on the main menu (venue.html), on a PC as well as a phone. The studio (this page) opens with ?studio,
    or ?host, ?instrument, ?guest etc. (the main menu's Studio button, hosting, the phone instrument) */
 (function(){try{var q=location.search;
@@ -53,18 +53,18 @@
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="chip.js?v=1.82.614"></script>
-<script src="gfx.js?v=1.82.614"></script>
-<script src="px8.js?v=1.82.614"></script>
-<script src="assets.js?v=1.82.614"></script>
-<script src="art.js?v=1.82.614"></script>
-<script src="osk.js?v=1.82.614"></script>
-<script src="kit.js?v=1.82.614"></script>
-<script src="slots-world.js?v=1.82.614"></script>
-<script src="qr.js?v=1.82.614"></script>
-<script src="voice.js?v=1.82.614"></script>
-<script src="instruments.js?v=1.82.614"></script>
-<script src="kart.js?v=1.82.614"></script>
+<script src="chip.js?v=1.82.615"></script>
+<script src="gfx.js?v=1.82.615"></script>
+<script src="px8.js?v=1.82.615"></script>
+<script src="assets.js?v=1.82.615"></script>
+<script src="art.js?v=1.82.615"></script>
+<script src="osk.js?v=1.82.615"></script>
+<script src="kit.js?v=1.82.615"></script>
+<script src="slots-world.js?v=1.82.615"></script>
+<script src="qr.js?v=1.82.615"></script>
+<script src="voice.js?v=1.82.615"></script>
+<script src="instruments.js?v=1.82.615"></script>
+<script src="kart.js?v=1.82.615"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -5147,7 +5147,7 @@ document.getElementById("liveStop").onclick=function(){endLive();};
 /* your own playing, for the lights that follow it (Show tab), in your previews and stage view */
 /* the version label at the bottom of the sidebar: this page's version, a warning if a cached script is older,
    and the server's version once you're live (so you can tell Render has the new build) */
-var PAGE_VERSION="1.82.614",SERVER_VERSION="";
+var PAGE_VERSION="1.82.615",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -8108,9 +8108,9 @@ var PERFIN=(function(){
   function keyOn(m,vel){ready();if(held[m]&&held[m].rel){try{held[m].rel();}catch(e){}var o=held[m];setTimeout(function(){try{o.kill();}catch(e){}},500);}
     var v=null;try{masterVol.volume.value=Tone.gainToDb(S.vol*getPowerVol());v=mkVoice(nn(m));if(v)v.atk();}catch(e){v=null;}held[m]=v||{};delete susHeld[m];   /* the room still gets the note if this page's sound fails */
     PFOLLOW.note(m,true);PPLAY.midi=m;PPLAY.on=true;PPLAY.t0=Date.now();PPLAY.n++;
-    liveSend({type:"note",poly:1,midi:m,on:true,inst:S.eng,mode:"sustain",v:Math.round(vel*100)/100});show("♪ "+nn(m));}
+    liveSend({type:"note",poly:1,midi:m,on:true,inst:S.eng,mode:"sustain",v:Math.round(vel*100)/100});show("♪ "+nn(m));if(GUEST)try{parent.postMessage({uk:"gnote",poly:1,on:1,midi:m,inst:S.eng,mode:"sustain"},"*");}catch(e){}}
   function keyOff(m){if(!held[m])return;if(sus){susHeld[m]=1;return;}var v=held[m];delete held[m];if(v.rel){try{v.rel();}catch(e){}setTimeout(function(){try{v.kill();}catch(e){}},600);}
-    liveSend({type:"note",poly:1,midi:m,on:false});if(!Object.keys(held).length){PFOLLOW.note(0,false);PPLAY.on=false;PPLAY.off=Date.now();}}
+    liveSend({type:"note",poly:1,midi:m,on:false});if(GUEST)try{parent.postMessage({uk:"gnote",poly:1,on:0,midi:m},"*");}catch(e){}if(!Object.keys(held).length){PFOLLOW.note(0,false);PPLAY.on=false;PPLAY.off=Date.now();}}
   function pedal(on){sus=on;if(!on)Object.keys(susHeld).forEach(function(m){delete susHeld[m];keyOff(+m);});}
   function allOff(){sus=false;susHeld={};Object.keys(held).forEach(function(m){keyOff(+m);});}
   /* --- a MIDI drum kit --- */
@@ -8188,7 +8188,7 @@ var PERFIN=(function(){
     listDevs();render();
     try{if(localStorage.getItem("uk_midi_on")==="1"&&navigator.requestMIDIAccess)navigator.permissions.query({name:"midi"}).then(function(p){if(p.state==="granted")connect();}).catch(function(){});}catch(e){}}   /* connected before: straight back on */
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",build);else setTimeout(build,0);
-  return{connect:connect,on:function(id,data){onMsg(id,{data:data});},white:function(v){whiteOn=!!v;},kb:function(v){kbSet(v);},kbNote:function(c){return kbNote(c);},state:function(){return{acc:!!acc,held:Object.keys(held).map(Number),sus:sus,ain:ainOn,last:lastTxt};}};
+  return{keyOn:keyOn,keyOff:keyOff,connect:connect,on:function(id,data){onMsg(id,{data:data});},white:function(v){whiteOn=!!v;},kb:function(v){kbSet(v);},kbNote:function(c){return kbNote(c);},state:function(){return{acc:!!acc,held:Object.keys(held).map(Number),sus:sus,ain:ainOn,last:lastTxt};}};
 })();
 window.ukPerfIn=PERFIN;   /* tests */
 
@@ -8212,7 +8212,7 @@ var MBWK=(function(){
     var r=$("wkRoot"),s=$("wkScale");ROOTS.forEach(function(x,i){var o=document.createElement("option");o.value=i;o.textContent=x;r.appendChild(o);});Object.keys(SCALES).forEach(function(x){var o=document.createElement("option");o.value=x;o.textContent=x;s.appendChild(o);});
     r.onchange=function(){S.root=+r.value;try{rebuild();saveSession();}catch(e){}paint();};s.onchange=function(){S.scale=s.value;try{rebuild();saveSession();}catch(e){}paint();};
     el.querySelector(".wk-top").addEventListener("click",function(e){var b=e.target.closest("[data-w]");if(!b)return;var a=b.getAttribute("data-w");
-      if(a==="x")show(false);else if(a==="mode"){piano=!piano;try{localStorage.setItem("uk_mb_piano",piano?"1":"0");}catch(x){}touch={};stack=[];playing=-1;try{silenceNote();}catch(x){}}else if(a==="dn")mbOct(-1);else if(a==="up")mbOct(1);else if(a==="zi"||a==="zo"){N=Math.max(5,Math.min(28,N+(a==="zi"?1:-1)));try{localStorage.setItem("uk_mb_wkn",String(N));}catch(x){}touch={};stack=[];playing=-1;try{silenceNote();}catch(x){}}else if(a==="inst")mbFavs();paint();});
+      if(a==="x")show(false);else if(a==="mode"){piano=!piano;try{localStorage.setItem("uk_mb_piano",piano?"1":"0");}catch(x){}touch={};stack=[];playing=-1;allOff();}else if(a==="dn")mbOct(-1);else if(a==="up")mbOct(1);else if(a==="zi"||a==="zo"){N=Math.max(5,Math.min(28,N+(a==="zi"?1:-1)));try{localStorage.setItem("uk_mb_wkn",String(N));}catch(x){}touch={};stack=[];playing=-1;allOff();}else if(a==="inst")mbFavs();paint();});
     var k=$("wkKeys");
     /* a long press must never become a text selection (the copy/paste bar), a callout, a zoom or a scroll */
     ["touchstart","touchmove","touchend","touchcancel"].forEach(function(n){k.addEventListener(n,function(e){if(e.cancelable)e.preventDefault();},{passive:false});});
@@ -8224,7 +8224,12 @@ var MBWK=(function(){
   function keyAt(e){var t=document.elementFromPoint(e.clientX,e.clientY),b=t&&t.closest&&t.closest(".wk-k");if(!b)return -1;var di=b.getAttribute("data-i");return piano?di:+di;}   /* works turned sideways too */
   var playing=-1;
   function sound(){var top=stack.length?touch[stack[stack.length-1]]:-1;Array.prototype.forEach.call(el.querySelectorAll(".wk-k"),function(b){var i=piano?b.getAttribute("data-i"):+b.getAttribute("data-i"),dn=false;for(var p in touch)if(touch[p]===i)dn=true;b.classList.toggle("dn",dn);});
-    if(top===playing)return;playing=top;if(top===-1||top===undefined){silenceNote();return;}playNote("wk-"+top,midiOf(top));}
+    /* every finger down is its own note: chords (the MIDI keyboard's voices, one per key, the room hears each) */
+    var want={};for(var p in touch){var m=midiOf(touch[p]);if(m>0)want[m]=1;}
+    for(var m0 in sounding)if(!want[m0]){delete sounding[m0];try{PERFIN.keyOff(+m0);}catch(e){}}
+    for(var m1 in want)if(!sounding[m1]){sounding[m1]=1;try{PERFIN.keyOn(+m1,0.85);}catch(e){}}
+    playing=top;}
+  var sounding={};function allOff(){for(var m in sounding){try{PERFIN.keyOff(+m);}catch(e){}}sounding={};}
   function paint(){if(!el)return;$("wkRoot").value=String(S.root);$("wkScale").value=S.scale;$("wkOct").textContent="Oct "+S.oct;var ins=findInst(S.eng);$("wkInst").innerHTML="&#127931; "+(ins?ins.l:"Instrument");
     $("wkMode").innerHTML=piano?"&#127929; Piano":"&#9835; In key";$("wkRoot").style.display=$("wkScale").style.display=piano?"none":"";
     var k=$("wkKeys"),h="";k.classList.toggle("piano",piano);
@@ -8235,7 +8240,7 @@ var MBWK=(function(){
   /* the black keys, placed by where the white keys really are (centred on the gap after their white key), in pixels */
   function placeBlack(){var k=$("wkKeys");if(!k||!piano)return;var ws=k.querySelectorAll(".wk-k:not(.wk-b)");if(!ws.length)return;var ww=ws[0].offsetWidth,bw=Math.round(ww*0.62);
     Array.prototype.forEach.call(k.querySelectorAll(".wk-b"),function(b){var w=ws[+b.getAttribute("data-w")];if(!w)return;var x=w.offsetLeft+w.offsetWidth+(ws[1]?(ws[1].offsetLeft-ws[0].offsetLeft-ww)/2:2);b.style.width=bw+"px";b.style.left=Math.round(x-bw/2)+"px";});}
-  function show(v){on=!!v;try{localStorage.setItem("uk_mb_wk",on?"1":"0");}catch(e){}if(on&&!el)build();if(el)el.classList.toggle("on",on);if(!on){touch={};stack=[];playing=-1;try{silenceNote();}catch(e){}}
+  function show(v){on=!!v;try{localStorage.setItem("uk_mb_wk",on?"1":"0");}catch(e){}if(on&&!el)build();if(el)el.classList.toggle("on",on);if(!on){touch={};stack=[];playing=-1;allOff();}
     if(on){paint();try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock("landscape").catch(function(){});}catch(e){}}else{try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock();}catch(e){}}}
   function wire(){var b=$("mb-wkBtn");if(b)b.onclick=function(e){e.stopPropagation();show(true);};
     ["mb-pad","mb-zones"].forEach(function(id){var z=$(id);if(!z)return;   /* the arrow pad and zone bar too: no copy/paste bar or zoom on a long press */

@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.615 (server change: redeploy Render)
+- **New 8-way hair art wired in.** Hairs 1-30 (all but 13 Curly) now use the PNG strips in Assets/ and Assets/Hair, one drawing per facing, tinted to your hair colour. Check Character → Hair and turn around in the room. (Files can move into Assets/Hair later; re-run tools/hair_strip.py.) Note: this replaces earlier pixel edits to those hairs.
+- **Chords on the phone keyboard.** Every finger plays its own note, in Piano and In key modes. On stage, the room hears the chord too.
+
 ## v1.82.614
 - **Phone keyboard: black keys in the right place.** On iPhone the black keys were drawn shifted left (C# over C). They're now placed from where the white keys actually are.
 - **Zoom the keyboard:** 🔍− / 🔍+ next to the octave set how many white keys show (5 to 28), in both Piano and In key modes. Your choice is remembered. Labels shrink as keys get narrower.
