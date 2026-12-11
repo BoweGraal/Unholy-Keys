@@ -273,7 +273,7 @@ var KQ=(function(){
       :'<div class="kq-sub">The host starts the game when everyone\'s ready.</div>')+
       '<div class="kq-row"><button class="kq-b alt" id="kqLeave">Leave</button></div>';
     $("kqPick").onclick=function(){var sr=document.getElementById("songReq");if(sr){sr.classList.add("on");sr.style.zIndex="9700";}};
-    $("kqLeave").onclick=function(){if(confirm("Leave this Key Quest?"))location.href=location.pathname;};
+    $("kqLeave").onclick=function(){UKDLG.ask("Leave this Key Quest?",function(){location.href=location.pathname;});};
     if(host){Array.prototype.forEach.call(el.querySelectorAll(".kq-opt[data-full]"),function(b){b.onclick=function(){LIVE.full=b.getAttribute("data-full")==="1";lobbyDraw();push(true);};});
       $("kqBots").onclick=function(){LIVE.bots=LIVE.bots?0:4;var e=PARTYHOST.eng();if(e)e.bots(LIVE.bots);lobbyDraw();push(true);};
       var go=$("kqLGo");if(go)go.onclick=function(){try{PARTYHOST.unlock();}catch(e){}liveBegin();};}
@@ -318,7 +318,7 @@ var KQ=(function(){
       if(m==="prac"){close();try{B().practice();document.body.classList.remove("pr-open");}catch(e){}setTimeout(open,150);return;}
       if(!nameOk())return;
       if(m==="pub"||m==="priv"){close();PARTYHOST.start({tv:false,kq:true,pub:m==="pub"});return;}
-      if(m==="code"){var c=(prompt("Room code")||"").trim().toUpperCase();if(c){close();joinRoom(c);}return;}
+      if(m==="code"){UKDLG.prompt("Room code","",function(c){c=(c||"").trim().toUpperCase();if(c){close();joinRoom(c);}});return;}
       if(m==="find")find();};});}
   function joinRoom(c){var r=document.getElementById("inRoom");if(r)r.value=c;var b=document.getElementById("enterBtn");if(b)b.click();}
   function find(){var box=$("kqFind");box.innerHTML='<div class="kq-sub">Looking for games…</div>';var sk;

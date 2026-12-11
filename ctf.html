@@ -4,10 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>Capture the flag &amp; Kart flag designer · Unholy Keys</title>
-<script src="px8.js?v=1.82.609"></script>
-<script src="assets.js?v=1.82.609"></script>
-<script src="art.js?v=1.82.609"></script>
-<script src="slots-world.js?v=1.82.609"></script>
+<script src="dlg.js?v=1.82.610"></script>
+<script src="px8.js?v=1.82.610"></script>
+<script src="assets.js?v=1.82.610"></script>
+<script src="art.js?v=1.82.610"></script>
+<script src="slots-world.js?v=1.82.610"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#07041a;color:#e8e4f4;font-family:system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
@@ -100,7 +101,7 @@ button.on{background:#7F77DD;border-color:#b9b2ff}
   function blank(w,h){var t="";for(var y=0;y<h;y++)for(var x=0;x<w;x++){var edge=x===0||y===0||x===w-1||y===h-1,mid=Math.floor(h/2);
       t+=edge?"#":(x>=2&&x<=4&&y>=mid-2&&y<=mid+1)?"R":(x>=w-5&&x<=w-3&&y>=mid-2&&y<=mid+1)?"B":(x===2&&(y===2||y===h-3))?"r":(x===w-3&&(y===2||y===h-3))?"b":".";}
     return{name:map&&map.name||"My arena",w:w,h:h,t:t};}
-  $("size").onchange=function(){var p=this.value.split("x");if(!confirm("Start a fresh arena at this size? (Undo brings the old one back.)")){this.value=map.w+"x"+map.h;return;}push();map=blank(+p[0],+p[1]);save();draw();};
+  $("size").onchange=function(){var p=this.value.split("x");var sel=this;sel.value=map.w+"x"+map.h;UKDLG.ask("Start a fresh arena at this size? (Undo brings the old one back.)",function(){push();map=blank(+p[0],+p[1]);sel.value=map.w+"x"+map.h;save();draw();});};
   $("reset").onclick=function(){push();map=dflt();$("name").value=map.name;$("size").value=map.w+"x"+map.h;save();draw();};
   $("clear").onclick=function(){push();map=blank(map.w,map.h);save();draw();};
   $("name").value=map.name;$("name").oninput=function(){map.name=this.value.slice(0,40)||"My arena";save();};

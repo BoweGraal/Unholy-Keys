@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Unholy Keys Play">
 <title>Unholy Keys — Live</title>
+<script src="dlg.js?v=1.82.610"></script>
 <script>/* low detail mode: drawing at 1x instead of the screen's 2x is 4 times fewer pixels a frame, the biggest win on an
    older phone (pixel art barely changes). Turned on from the network readout, or by itself when a game keeps dropping frames */
 var UKLOW=false;try{UKLOW=localStorage.getItem("uk_low")==="1";}catch(e){}
@@ -85,25 +86,25 @@ body.tv-screen:not(.tv-embed) #couchJoin{display:block}#couchLayer.on~#couchJoin
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.609"></script>
-<script src="tune.js?v=1.82.609"></script>
-<script src="gfx.js?v=1.82.609"></script>
-<script src="chip.js?v=1.82.609"></script>
-<script src="assets.js?v=1.82.609"></script>
-<script src="art.js?v=1.82.609"></script>
-<script src="unholy.js?v=1.82.609"></script>
-<script src="osk.js?v=1.82.609"></script>
-<script src="kit.js?v=1.82.609"></script>
-<script src="hero.js?v=1.82.609"></script>
-<script src="supabase-config.js?v=1.82.609"></script>
-<script src="accounts.js?v=1.82.609"></script>
-<script src="slots-world.js?v=1.82.609"></script>
-<script src="chart2.js?v=1.82.609"></script>
-<script src="qr.js?v=1.82.609"></script>
-<script src="voice.js?v=1.82.609"></script>
-<script src="instruments.js?v=1.82.609"></script>
-<script src="kart.js?v=1.82.609"></script>
-<script src="explain.js?v=1.82.609"></script>
+<script src="px8.js?v=1.82.610"></script>
+<script src="tune.js?v=1.82.610"></script>
+<script src="gfx.js?v=1.82.610"></script>
+<script src="chip.js?v=1.82.610"></script>
+<script src="assets.js?v=1.82.610"></script>
+<script src="art.js?v=1.82.610"></script>
+<script src="unholy.js?v=1.82.610"></script>
+<script src="osk.js?v=1.82.610"></script>
+<script src="kit.js?v=1.82.610"></script>
+<script src="hero.js?v=1.82.610"></script>
+<script src="supabase-config.js?v=1.82.610"></script>
+<script src="accounts.js?v=1.82.610"></script>
+<script src="slots-world.js?v=1.82.610"></script>
+<script src="chart2.js?v=1.82.610"></script>
+<script src="qr.js?v=1.82.610"></script>
+<script src="voice.js?v=1.82.610"></script>
+<script src="instruments.js?v=1.82.610"></script>
+<script src="kart.js?v=1.82.610"></script>
+<script src="explain.js?v=1.82.610"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -2382,7 +2383,7 @@ function mkCommit(){var L=MAKER.get();savedLook=JSON.parse(JSON.stringify(L));my
 (function(){var b=document.getElementById("inviteBtn");if(!b)return;var ukInvite=window.ukInvite=function(){var cd=roomCode||((document.getElementById("roomLbl")||{}).textContent||"").replace(/.*:\s*/,"").trim();if(!/^[A-Z0-9]{4}$/i.test(cd))return;cd=cd.toUpperCase();
   var wq=location.search.match(/[?&](ws=[^&]+)/),url=location.origin+location.pathname+"?room="+cd+(wq?"&"+wq[1]:""),txt="Come play Unholy Keys with me! Room "+cd+": "+url;
   if(navigator.share){navigator.share({title:"Unholy Keys",text:"Come play Unholy Keys with me! Room "+cd,url:url}).catch(function(){});return;}
-  var done=function(){var pi=document.querySelector("#partyMenu .pm-inv");if(pi){pi.innerHTML="&#10003; LINK COPIED";setTimeout(function(){pi.innerHTML="&#128233; INVITE FRIENDS";},1800);}},fb=function(){var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(x){prompt("Copy this invite:",txt);}ta.remove();};
+  var done=function(){var pi=document.querySelector("#partyMenu .pm-inv");if(pi){pi.innerHTML="&#10003; LINK COPIED";setTimeout(function(){pi.innerHTML="&#128233; INVITE FRIENDS";},1800);}},fb=function(){var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(x){UKDLG.copy("Copy this invite:",txt);}ta.remove();};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,fb);else fb();};
   /* the party menu: top right, who's in your room + invite */
   var m=document.createElement("div");m.id="partyMenu";document.body.appendChild(m);
@@ -2564,7 +2565,7 @@ else if(/[?&]practice\b/.test(location.search))setTimeout(function(){PRACTICE.en
 document.getElementById("enterBtn").addEventListener("click",function(){
   var name=document.getElementById("inName").value.trim();
   var room=document.getElementById("inRoom").value.trim();
-  if(room&&room.toUpperCase()===myHosting()&&window.__partyJoin!==room.toUpperCase()){if(confirm("You're hosting room "+room.toUpperCase()+". Go back to hosting it?")){if(!(window.PARTYHOST&&PARTYHOST.rejoin()))location.href="index.html?host";}return;}   /* you can't be in your own room twice */
+  if(room&&room.toUpperCase()===myHosting()&&window.__partyJoin!==room.toUpperCase()){UKDLG.ask("You're hosting room "+room.toUpperCase()+". Go back to hosting it?",function(){if(!(window.PARTYHOST&&PARTYHOST.rejoin()))location.href="index.html?host";},{ok:"Back to hosting"});return;}   /* you can't be in your own room twice */
   if(!name){MENU.view("menu");var nI=document.getElementById("inName");nI.placeholder="Type your name first";try{nI.focus();}catch(e){}return;}
   if(!room){showJoinErr("Please enter a room code");return;}
   myName=name;
@@ -2823,7 +2824,11 @@ var GMENU=(function(){var k=null,m=null,open=false;
       if(a==="rew"){page="rew";draw();return;}if(a==="back"){page="";draw();return;}if(a==="prew"){page="prew";draw();return;}
       if(a==="hrew"){toggle(false);if(window.ukHeroRewards)window.ukHeroRewards();return;}
       if(a==="leave"){toggle(false);if(GAME.mode){GAME.stop();if(ROUND.active())ROUND.sitOut();if(window.ukPracticeStop)window.ukPracticeStop();}return;}
-      if(a==="home"){if(confirm(document.body.classList.contains("party-host")?"Leave and end your party? (Everyone in room "+(typeof roomCode!=="undefined"?roomCode:"")+" is sent home.)":"Leave the room and go back to the main menu?")){try{PARTYHOST.hostClear();}catch(x){}location.href=location.pathname+(location.search.match(/[?&]ws=[^&]+/)?"?"+location.search.match(/[?&](ws=[^&]+)/)[1]:"");}return;}
+      if(a==="home"){toggle(false);var isHost=document.body.classList.contains("party-host");
+        UKDLG.ask(isHost?"End your party and leave?\nEveryone in room "+(typeof roomCode!=="undefined"?roomCode:"")+" goes home.":"Leave the room and go back to the main menu?",function(){
+          var home=location.pathname+(location.search.match(/[?&]ws=[^&]+/)?"?"+location.search.match(/[?&](ws=[^&]+)/)[1]:"");
+          if(isHost){try{var en=PARTYHOST.eng();if(en&&en.endRoom)en.endRoom();}catch(x){}try{PARTYHOST.hostClear();}catch(x){}try{localStorage.removeItem("uk_hosting");}catch(x){}setTimeout(function(){location.href=home;},350);}   /* the room closes for everyone first, then home */
+          else location.href=home;},{ok:isHost?"End party":"Leave",danger:isHost});return;}
       toggle(false);});}
   function draw(){if(!m)return;var gk=gzKey(),z=gk?Math.round(window.ukGZ(gk)*100):100;
     if(page==="rew"){m.innerHTML='<div class="gm-box"><b>REWARDS</b><button data-gm="hrew">&#127942; Hero rewards<span>each hero\'s track: skins, hats, weapons, skills</span></button><button data-gm="prew">&#9876; Beat Battle rewards<span>your main level: stage effects, weapon &amp; skill skins</span></button><button data-gm="back">&#8592; Back</button></div>';return;}
@@ -8733,7 +8738,7 @@ var CTFG=(function(){
     h+='<button class="lay-go st-lay">MOVE &amp; RESIZE BUTTONS</button><div class="st-r"><button class="st-x">Reset all</button><button class="st-cp">Copy values</button><button class="st-c">Close</button></div>';p2.innerHTML=h;p2.querySelector(".st-lay").onclick=function(){b.classList.remove("open");tuneUI();if(window.UKLAYOUT)UKLAYOUT.edit();};
     Array.prototype.forEach.call(p2.querySelectorAll("input"),function(el){el.oninput=function(){var T2=tuneGet(),k=el.getAttribute("data-k"),q=TSL.filter(function(z){return z[0]===k;})[0];T2[k]=+el.value;if(Math.abs(T2[k]-q[5])<1e-6)delete T2[k];try{localStorage.setItem(TUNE_K,JSON.stringify(T2));}catch(e){}tuneApply();el.nextSibling.textContent=q[6]==="%"?Math.round(el.value*100)+"%":(Math.round(el.value*100)/100)+q[6];};});
     p2.querySelector(".st-x").onclick=function(){try{localStorage.removeItem(TUNE_K);}catch(e){}tuneApply();tuneUI();};p2.querySelector(".st-c").onclick=function(){b.classList.remove("open");tuneUI();};
-    p2.querySelector(".st-cp").onclick=function(){var T3=tuneGet(),tx="Kart soccer tuning: "+(Object.keys(T3).length?Object.keys(T3).map(function(k){var q=TSL.filter(function(z){return z[0]===k;})[0];return (q?q[1]:k)+" "+T3[k]+(q?" (default "+q[5]+")":"");}).join(", "):"all defaults");var bt=this;try{navigator.clipboard.writeText(tx).then(function(){bt.textContent="Copied!";setTimeout(function(){bt.textContent="Copy values";},1500);});}catch(e){prompt("Copy:",tx);}};}   /* send the numbers to make them the new defaults */
+    p2.querySelector(".st-cp").onclick=function(){var T3=tuneGet(),tx="Kart soccer tuning: "+(Object.keys(T3).length?Object.keys(T3).map(function(k){var q=TSL.filter(function(z){return z[0]===k;})[0];return (q?q[1]:k)+" "+T3[k]+(q?" (default "+q[5]+")":"");}).join(", "):"all defaults");var bt=this;try{navigator.clipboard.writeText(tx).then(function(){bt.textContent="Copied!";setTimeout(function(){bt.textContent="Copy values";},1500);});}catch(e){UKDLG.copy("Copy:",tx);}};}   /* send the numbers to make them the new defaults */
   /* the hop: a tap is a little hop; hold the button and you go the full height. Letting go while still rising off the ground
      cuts the climb (like a platformer jump), so the height is how long you hold it */
   var SHORT_HOP=0.45;
@@ -9120,7 +9125,7 @@ var PUSHG=(function(){
     Array.prototype.forEach.call(b.querySelectorAll(".pk-tab"),function(el){el.onclick=function(){pickFor=el.getAttribute("data-for")||null;pkPrev=null;openPick();};});
     Array.prototype.forEach.call(b.querySelectorAll(".pk-c[data-c]"),function(el){var cc=el.querySelector("canvas");if(cc)portrait(cc,el.getAttribute("data-c"));el.addEventListener("focus",function(){pkPreview(b,el.getAttribute("data-c"),function(k){return pickRight(k,pfc);},function(){wirePickRight(b,pfc);});});el.onclick=function(){var nc=el.getAttribute("data-c");pkPrev=nc;
           if(el.classList.contains("locked")){if(PLEVEL.tokens()<1){var ntk=PLEVEL.REW.filter(function(r){return r.k==="tok"&&r.l>PLEVEL.lv().L;})[0];banner(ntk?"LOCKED · NEXT HERO TOKEN AT LEVEL "+ntk.l:"LOCKED","#c9c3e6");return;}
-            if(!confirm("Unlock "+P.CLASSES[nc].name+" for a hero token? (You have "+PLEVEL.tokens()+")"))return;PLEVEL.unlock(nc);banner(P.CLASSES[nc].name.toUpperCase()+" UNLOCKED!","#4CC38A");el.classList.remove("locked");}
+            UKDLG.ask("Unlock "+P.CLASSES[nc].name+" for a hero token? (You have "+PLEVEL.tokens()+")",function(){PLEVEL.unlock(nc);banner(P.CLASSES[nc].name.toUpperCase()+" UNLOCKED!","#4CC38A");el.classList.remove("locked");},{ok:"Unlock"});return;}
           if(el.classList.contains("taken")){banner(String(el.getAttribute("data-tk")).toUpperCase()+" IS PLAYING "+P.CLASSES[nc].name.toUpperCase(),"#E8505B");return;}if(pickFor){botPickUI(pickFor,nc);return;}if(going()&&!gated()&&!P.canSwap(I,st,myId,Date.now())){banner("GO TO YOUR SWAP PAD","#F5C518");return;}var was=st.cls[myId];picked=nc;if(going()&&was!==nc){armed=null;armA=null;beamOn=false;wallOn=wantWall=false;keyCh=0;healMode=false;atkHeld=false;banner("NOW: "+P.CLASSES[nc].name.toUpperCase(),"#4CC38A");}if(local()){var pev=P.tryPick?P.tryPick(st,myId,nc,function(k){return k.indexOf("bot")===0;},Date.now()):(P.pick(st,myId,nc),[{k:"pickok",id:myId,c:nc}]);pev.forEach(pickEv);if(!pev.some(function(e){return e.k==="pickok"&&e.id===myId;}))picked=was||picked;}else{pickAt=Date.now();wsSend({type:"push-pick",c:nc,load:myLoad(nc)});}
           if(local()&&st.cls[myId]===nc)P.setLoad(st,myId,myLoad(nc));try{localStorage.setItem("uk_push_cls",nc);}catch(e){}openPick();relabel();};});
     b.querySelector(".pk-go").onclick=function(){closePick();};pkRefocus(b,fk,'.pk-c[data-c="'+pv+'"]');}
@@ -10288,7 +10293,7 @@ var PUSHG=(function(){
     $("labSave").onclick=function(){var q=LAB.slot==="idle"?0:Math.min(1,LAB.q),cur={},ex=tw.filter(function(x){return Math.abs(x.q-Math.round(q*100)/100)<0.001;})[0]||{};P.MOVE_FIELDS.forEach(function(f){cur[f]=(ex[f]||0)+(LAB.nud[f]||0);});P.MTWEAK.set(LAB.cls,LAB.slot,q,cur);LAB.nud=labZero();labUI();};
     $("labZero").onclick=function(){LAB.nud=labZero();labUI();};
     $("labRm").onclick=function(){P.MTWEAK.set(LAB.cls,LAB.slot,LAB.slot==="idle"?0:Math.min(1,LAB.q),{});labUI();};
-    $("labClr").onclick=function(){if(confirm("Clear every saved frame on this move?")){P.MTWEAK.clear(LAB.cls,LAB.slot);labUI();}};
+    $("labClr").onclick=function(){UKDLG.ask("Clear every saved frame on this move?",function(){P.MTWEAK.clear(LAB.cls,LAB.slot);labUI();},{ok:"Clear",danger:1});};
     $("labCopy").onclick=function(){var ta=$("labTx");ta.select();try{document.execCommand("copy");}catch(e){}if(navigator.clipboard)navigator.clipboard.writeText(ta.value).catch(function(){});this.textContent="Copied ✓";};
     $("labApply").onclick=function(){var m2=/MOVES-JSON:\s*(\{[^\n]*\})/.exec($("labTx").value);if(m2){try{P.MTWEAK.load(JSON.parse(m2[1]));}catch(e){}}labUI();};}
   /* pull boxes on the fighter (hands, feet, body, weapon) and a frame timeline along the bottom */
@@ -12014,7 +12019,7 @@ window.ukChart=CHART;   /* for tests and tools */
    ============================================================ */
 /* Heroes page > TRY IN TRAINING: open the training area as that hero (practice > Team > Training). Out of practice it reloads into it */
 window.ukTrain=function(cls){try{if(cls)localStorage.setItem("uk_push_cls",cls);}catch(e){}
-  if(!(PRACTICE&&PRACTICE.on)){var inRoom=typeof roomCode!=="undefined"&&roomCode;if(inRoom&&!confirm("Leave the room and open the training area?"))return;location.href=location.pathname+"?practice&train=1";return;}
+  if(!(PRACTICE&&PRACTICE.on)){var inRoom=typeof roomCode!=="undefined"&&roomCode;var goT=function(){location.href=location.pathname+"?practice&train=1";};if(inRoom)UKDLG.ask("Leave the room and open the training area?",goT,{ok:"Leave"});else goT();return;}
   try{var pp=document.getElementById("pushPick");if(pp)pp.classList.remove("on");}catch(e){}PRACTICE.train();};
 var PRACTICE=(function(){
   var chartJob=0,on=false,file=null,title="",buf=null,src=null,gain=null,n=0,bots=[],totals={},job=0;
@@ -13211,7 +13216,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a||document.body.classList.contains("watching"))return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill,start:start,get pos(){return a?a.currentTime:-1;}};
 })();window.ukMenuMusic=function(){return MENUMUSIC;};
-var PAGE_VERSION="1.82.609",SERVER_VERSION="";
+var PAGE_VERSION="1.82.610",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13333,7 +13338,7 @@ var PARTYHOST=(function(){
     ["pointerdown","keydown","keyup"].forEach(function(n){panel.addEventListener(n,function(e){e.stopPropagation();});});
     setInterval(function(){render(false);},700);}
   function act(a,i){var e=eng();if(!e)return;
-    if(a==="pick"){if(i==="kq"){if(confirm("Key Quest runs in its own room. Close this room and start a Key Quest room? (Friends join again with the new code.)")){try{e.stop();}catch(x){}location.href=location.pathname+"?kqhost=1";}return;}try{e.vibe(0);}catch(x){}setGame(i);render(true);return;}   /* each game starts with song effects off */
+    if(a==="pick"){if(i==="kq"){UKDLG.ask("Key Quest runs in its own room. Close this room and start a Key Quest room? (Friends join again with the new code.)",function(){try{e.endRoom?e.endRoom():e.stop();}catch(x){}setTimeout(function(){location.href=location.pathname+"?kqhost=1";},350);},{ok:"Start Key Quest"});return;}try{e.vibe(0);}catch(x){}setGame(i);render(true);return;}   /* each game starts with song effects off */
     if(a==="games"){var bz=(e.matchState()&&!e.matchState().over)||(e.state().show||{}).on;if(bz){toast("End the current game first");return;}setGame(null);render(true);return;}
     if(a==="ksn"){ksN=+i;render(true);return;}
     if(a==="qp"){var bz2=(e.matchState()&&!e.matchState().over)||(e.state().show||{}).on;if(bz2){toast("End the current game first");return;}if(QP.indexOf(i)<0)return;e.unlock();try{e.vibe(0);}catch(x){}
@@ -13342,7 +13347,7 @@ var PARTYHOST=(function(){
       if(!e.play(i,1,true))toast("Couldn't start that game");else panel.classList.remove("on");lastHtml="";render(true);return;}
     if(a==="invite"){var cd=e.state().code,wq=location.search.match(/[?&](ws=[^&]+)/),url=location.origin+location.pathname+"?room="+cd+(wq?"&"+wq[1]:""),txt="Come play Unholy Keys with me! Room "+cd+": "+url;   /* texting it: the phone's share sheet when there is one, else copy */
       if(navigator.share){navigator.share({title:"Unholy Keys",text:"Come play Unholy Keys with me! Room "+cd,url:url}).catch(function(){});return;}
-      var done=function(){toast("&#128233; Invite link copied: paste it in a text");},fb=function(){var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(x){prompt("Copy this invite:",txt);}ta.remove();};
+      var done=function(){toast("&#128233; Invite link copied: paste it in a text");},fb=function(){var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(x){UKDLG.copy("Copy this invite:",txt);}ta.remove();};
       if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,fb);else fb();return;}
     if(a==="vibe"){e.vibe(+i===1);render(true);return;}
     if(a==="ksgo"){e.unlock();if(!e.play("ksoc",ksN,true))toast("Add some songs first: each song is one Soccer Kart match");else panel.classList.remove("on");render(true);return;}
@@ -13360,7 +13365,7 @@ var PARTYHOST=(function(){
     else if(a==="up")e.move(+i,-1);
     else if(a==="bots"){e.bots(+i);lastHtml="";}
     else if(a==="tvmode"){e.unlock();tvMode(!tvOn);if(tvOn)panel.classList.remove("on");}
-    else if(a==="tvcopy"){var u=e.state().tvUrl;try{navigator.clipboard.writeText(u);toast("TV link copied");}catch(x){prompt("TV link",u);}}
+    else if(a==="tvcopy"){var u=e.state().tvUrl;try{navigator.clipboard.writeText(u);toast("TV link copied");}catch(x){UKDLG.copy("TV link",u);}}
     else if(a==="tvopen"){e.unlock();cast(e.state().tvUrl);}
     render(true);}
   function render(force){if(!panel||(!panel.classList.contains("on")&&!force))return;var e=eng();if(!e)return;var s=e.state(),sh=s.show||{};
@@ -14777,8 +14782,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.609"></script>
-<script src="keyquest.js?v=1.82.609"></script>
+<script src="lab.js?v=1.82.610"></script>
+<script src="keyquest.js?v=1.82.610"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and

@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>Note editor · Unholy Keys</title>
-<script src="px8.js?v=1.82.609"></script>
+<script src="dlg.js?v=1.82.610"></script>
+<script src="px8.js?v=1.82.610"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#07041a;color:#e8e4f4;font-family:system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
@@ -167,8 +168,8 @@ button:disabled{opacity:.4;cursor:default}
   $("view").onchange=function(){view=+this.value;draw();};
   $("snap").onchange=draw;
   $("undo").onclick=function(){if(!hist.length)return;steps=JSON.parse(hist.pop());autosave();draw();};
-  $("auto").onclick=function(){if(!auto||!confirm("Start again from the worked-out steps? (Undo brings yours back.)"))return;push();steps=LADDER.thumb(auto).steps.map(function(s){return s.slice();});autosave();draw();};
-  $("clear").onclick=function(){if(!ready||!confirm("Clear every note? (Undo brings them back.)"))return;push();steps=[];autosave();draw();};
+  $("auto").onclick=function(){if(!auto)return;UKDLG.ask("Start again from the worked-out steps? (Undo brings yours back.)",function(){push();steps=LADDER.thumb(auto).steps.map(function(s){return s.slice();});autosave();draw();});};
+  $("clear").onclick=function(){if(!ready)return;UKDLG.ask("Clear every note? (Undo brings them back.)",function(){push();steps=[];autosave();draw();});};
   document.addEventListener("keydown",function(e){if(e.target.tagName==="TEXTAREA")return;
     if(e.code==="Space"){e.preventDefault();$("play").onclick();return;}
     if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){e.preventDefault();$("undo").onclick();return;}

@@ -46,12 +46,13 @@
 <div id="cut"><div class="bar"><b style="font:12px Silkscreen,monospace;color:#FFE83D">CUT TILES FROM A SHEET</b><label><input type="file" id="cutFile" accept="image/png,image/*"> </label>
   Tile <input type="number" id="cW" value="16" min="1"> × <input type="number" id="cH" value="16" min="1"> · offset <input type="number" id="cOX" value="0" min="0"> <input type="number" id="cOY" value="0" min="0"> · gap <input type="number" id="cG" value="0" min="0"> · zoom <input type="number" id="cZ" value="3" min="1" max="8"><span style="flex:1"></span><button id="cutClose">Done</button></div>
   <div class="main"><div class="sheet" id="cutSheet"><canvas id="cutCv"></canvas></div><div class="side" id="cutSide"></div></div></div>
-<script src="px8.js?v=1.82.609"></script>
-<script src="assets.js?v=1.82.609"></script>
-<script src="art.js?v=1.82.609"></script>
-<script src="hero.js?v=1.82.609"></script>
-<script src="slots-world.js?v=1.82.609"></script>
-<script src="slots-town.js?v=1.82.609"></script>
+<script src="dlg.js?v=1.82.610"></script>
+<script src="px8.js?v=1.82.610"></script>
+<script src="assets.js?v=1.82.610"></script>
+<script src="art.js?v=1.82.610"></script>
+<script src="hero.js?v=1.82.610"></script>
+<script src="slots-world.js?v=1.82.610"></script>
+<script src="slots-town.js?v=1.82.610"></script>
 <script>
 /* ==== WORLD MOCKUP ====
    A walkable look at the story world: grandpa's storm-wrecked cabin on the lake, Game Central (the city: the arcade, the race
@@ -247,7 +248,7 @@ function edPanel(){var b=$("ed");if(!ED.on){b.style.display="none";return;}b.sty
   var io=document.createElement("div");io.innerHTML='<h3>THIS SCENE</h3><div class="row"><button id="eUndo">Undo</button><button id="eExp">Export JSON</button><button id="eImp">Import JSON</button><button id="eReset">Reset scene</button></div><p>Edits save on this device as you go. Export sends a scene to someone (or into the game).</p>';b.appendChild(io);
   $("eUndo").onclick=edUndo;$("eExp").onclick=function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([snapScene(S)],{type:"application/json"}));a.download="scene-"+cur+".json";a.click();};
   $("eImp").onclick=function(){var i=document.createElement("input");i.type="file";i.accept=".json,application/json";i.onchange=function(){var f=i.files[0];if(!f)return;f.text().then(function(t){try{edPush();applyScene(S,t);edSave();edPanel();toast("Scene imported");}catch(x){toast("That isn't a scene file");}});};i.click();};
-  $("eReset").onclick=function(){if(!confirm("Put "+S.name+" back the way it was? Your edits to it are lost."))return;edPush();applyScene(S,DEF[cur]);try{localStorage.removeItem("uk_town_"+cur);}catch(x){}ED.sel=null;edPanel();};}
+  $("eReset").onclick=function(){UKDLG.ask("Put "+S.name+" back the way it was? Your edits to it are lost.",function(){edPush();applyScene(S,DEF[cur]);try{localStorage.removeItem("uk_town_"+cur);}catch(x){}ED.sel=null;edPanel();});};}
 function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 $("edBtn").onclick=function(){ED.on=!ED.on;this.classList.toggle("on",ED.on);ED.sel=null;closeSay();edPanel();$("hint").textContent=ED.on?"EDITING · WASD pans · 1 ground · 2 dock · 3 can't walk · 4 props · + / − zoom · Ctrl+Z undo":"WASD / arrows / left stick: walk · E / Space / A: look, talk, go in · drop PNGs named like a slot to try them";this.blur();};
 
