@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.605
+- Phone keyboard (🎹 Keys): a **Piano** mode next to **In key**. The button in its top bar switches. Piano is a real keyboard: 10 white keys from your octave's C to the E above, with the black keys over them. Every note is as it is (C# is C#). In key stays as before: white keys only, your key and scale. Remembers which you used. Sideways, slides and the no-copy-bar touch handling as before.
+- Test: 🎹 Keys → tap In key to switch to Piano; C, C#, E, F#, E5 play those notes (checked upright and sideways).
+
 ## v1.82.604
 - Kart soccer bots play properly (new shared `CTF.socBotDrive` in art.js, used by the server's bots and practice):
   - **Boost**: a meter like yours (drains 0.5/s, refills slowly and on the pads); they boost charging at a lined-up ball and getting back to their spot. Other screens show a boost flame behind any boosting kart now (it was only yours).
