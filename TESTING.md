@@ -1688,6 +1688,14 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.599
+- New **Inputs** section on the performer's page (PC, side menu under Show):
+  - **MIDI keyboards** (Chrome / Edge / Firefox; Safari has no Web MIDI): chords on your current instrument, a voice per key, sustain pedal (CC64), all-notes-off. The room hears every note (note messages with `poly:1`; venue `POLYIN` keeps a voice per key).
+  - **MIDI drum kits**: channel 10 (or set the device to Drums) plays the new shared synth kit `kit.js` (General MIDI map: kick, snare, clap, hats, toms, crash, ride, bell). The room hears the same kit (`drum:1`), and the performer is drawn at the drum kit while drumming.
+  - Each device: Auto / Keys / Drums / Off, a light that flashes on input, remembered. Reconnects by itself next time once allowed.
+  - **Guitar / bass / mic** through an audio interface: pick the input, level, hear it (headphones), through your Presets & FX or straight. The room hears the real sound when you stream (Show → Stream). **Send as notes** follows the pitch (one note at a time) and plays it as your instrument for everyone, no stream needed.
+- Test: plug in a MIDI keyboard, Inputs → Connect MIDI, play chords with the pedal; set a drum kit (or channel 10) and hit pads; a viewer hears both. Guitar: Start input, play; tick Send as notes and a viewer hears your instrument follow. (The guitar path wasn't testable here: no audio device.)
+
 ## v1.82.598
 - Target dance (and any game without a `gaming-…` class) now also hides the room overlays: the "game on" rule keys off `data-game` too.
 - Play-through, local server, party host (phone) + a joined player (PC) + 2 server bots, every hostable game (Just play list): kart, mosh, skate, ice, ski, pipe, keepy, walk, run, ball, step, aim, keys, keys4, fish, pond, boats, swim, dungeon, sweep, dragon, ctf, kflag. All 23 start on both screens, bots active, no page or server errors. Not in this run: Kart soccer and Beat Battle (tested earlier).

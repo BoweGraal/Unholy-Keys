@@ -85,24 +85,25 @@ body.tv-screen:not(.tv-embed) #couchJoin{display:block}#couchLayer.on~#couchJoin
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.598"></script>
-<script src="tune.js?v=1.82.598"></script>
-<script src="gfx.js?v=1.82.598"></script>
-<script src="chip.js?v=1.82.598"></script>
-<script src="assets.js?v=1.82.598"></script>
-<script src="art.js?v=1.82.598"></script>
-<script src="unholy.js?v=1.82.598"></script>
-<script src="osk.js?v=1.82.598"></script>
-<script src="hero.js?v=1.82.598"></script>
-<script src="supabase-config.js?v=1.82.598"></script>
-<script src="accounts.js?v=1.82.598"></script>
-<script src="slots-world.js?v=1.82.598"></script>
-<script src="chart2.js?v=1.82.598"></script>
-<script src="qr.js?v=1.82.598"></script>
-<script src="voice.js?v=1.82.598"></script>
-<script src="instruments.js?v=1.82.598"></script>
-<script src="kart.js?v=1.82.598"></script>
-<script src="explain.js?v=1.82.598"></script>
+<script src="px8.js?v=1.82.599"></script>
+<script src="tune.js?v=1.82.599"></script>
+<script src="gfx.js?v=1.82.599"></script>
+<script src="chip.js?v=1.82.599"></script>
+<script src="assets.js?v=1.82.599"></script>
+<script src="art.js?v=1.82.599"></script>
+<script src="unholy.js?v=1.82.599"></script>
+<script src="osk.js?v=1.82.599"></script>
+<script src="kit.js?v=1.82.599"></script>
+<script src="hero.js?v=1.82.599"></script>
+<script src="supabase-config.js?v=1.82.599"></script>
+<script src="accounts.js?v=1.82.599"></script>
+<script src="slots-world.js?v=1.82.599"></script>
+<script src="chart2.js?v=1.82.599"></script>
+<script src="qr.js?v=1.82.599"></script>
+<script src="voice.js?v=1.82.599"></script>
+<script src="instruments.js?v=1.82.599"></script>
+<script src="kart.js?v=1.82.599"></script>
+<script src="explain.js?v=1.82.599"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -2279,6 +2280,17 @@ function silenceNote(){
   }
 }
 
+/* the performer's MIDI gear: a keyboard's chords (a voice per key) and a drum kit (the shared synth kit, kit.js) */
+var POLYIN=(function(){var V={},kit=null,rx={keys:0,offs:0,drums:0};
+  function vis(m){var _m=+m;if(!isFinite(_m))return;lastNoteMidi=_m;lastNoteTime=Date.now();isPerformerPlaying=true;PERF.n++;JN.push({m:_m,t0:Date.now(),t1:0,h:((_m%12)+12)%12*30});if(JN.length>80)JN.shift();try{NOTESNOW.note(_m);}catch(e){}}
+  function msg(m){var mi=+m.midi;if(!(mi>=0&&mi<=127))return;rx[m.drum?"drums":m.on?"keys":"offs"]++;
+    if(m.drum){PERF.drumAt=Date.now();vis(36+(mi%24));if(!audioReady||SP.soundLive())return;if(!kit&&window.UKKIT)kit=UKKIT.make(lim);if(kit)kit.hit(mi,isFinite(+m.v)?+m.v:0.8);return;}
+    if(m.on){vis(mi);if(m.inst&&m.inst!==activeInst){activeInst=m.inst;var ins=findInst(m.inst);if(ins&&ins.t==="samp")loadSamp(m.inst);}
+      if(!audioReady||SP.soundLive())return;off(mi);var v=mkVoice(Tone.Frequency(mi,"midi").toNote(),activeInst);if(v){v.atk();V[mi]=v;}}
+    else{off(mi);if(!Object.keys(V).length){JN.forEach(function(n){if(!n.t1)n.t1=Date.now();});PERF.off=Date.now();isPerformerPlaying=false;}}}
+  function off(mi){var v=V[mi];if(!v)return;delete V[mi];try{v.rel();}catch(e){}setTimeout(function(){try{v.kill&&v.kill();}catch(e){}},600);}
+  return{msg:msg,count:function(){return Object.keys(V).length;},rx:function(){return rx;}};})();
+window.ukPolyIn=POLYIN;   /* tests */
 function playNoteFromEvent(midi,instId,mode){
   if(!audioReady)return;
   midi=+midi;if(!isFinite(midi)||midi<0||midi>127)return;
@@ -3203,6 +3215,7 @@ function handleMsg(msg){
   else if(t==="stage"){STAGEUP.onList(msg);}else if(t==="stage-no"){STAGEUP.no(msg.why);}else if(t==="gnote"){STAGEUP.note(msg);}else if(t==="time"){CLOCK.got(msg);}else if(t==="tvpos"){TVSYNC.set(msg);}else if(t==="av"){TVSYNC.av(msg.ms);}else if(t==="cal"){CALUI.show(msg.on);}else if(t==="band"){if(msg.m)ART.BAND.set(msg.m,msg.p);else if(msg.p)ART.BAND.set(ART.BAND.members,msg.p);if(msg.e)ART.BAND.ev(msg.e,msg.i,msg.ms);}
   else if(t==="voice-songs"){window.__voiceSongs=!!msg.on;}
   else if(typeof t==="string"&&t.indexOf("voice-")===0){VOICE.onMsg(msg);}
+  else if(t==="note"&&(msg.poly||msg.drum)){POLYIN.msg(msg);}   /* the performer's MIDI keyboard (chords) and MIDI drum kit */
   else if(t==="note"){
     if(msg.on){
       var _m=+msg.midi;if(isFinite(_m)&&_m>=0&&_m<=128){lastNoteMidi=_m;lastNoteTime=Date.now();isPerformerPlaying=true;PERF.n++;JN.push({m:_m,t0:Date.now(),t1:0,h:((_m%12)+12)%12*30});if(JN.length>80)JN.shift();}
@@ -13046,7 +13059,8 @@ var STAGEUP=(function(){
 setInterval(function(){var r=(typeof ROUND!=="undefined"&&ROUND.active())||document.body.classList.contains("pr-busy");document.body.classList.toggle("fd-round",!!r);},300);
 window.ukStage=function(){return{me:STAGEUP.me,list:STAGEUP.list,frame:(document.getElementById("gFrame")||{}).src||""};};
 var PERF={kind:"synth",id:null,off:0,n:0};
-function perfKind(){if(PERF.id!==activeInst){var ins=findInst(activeInst);PERF.id=activeInst;PERF.kind=ART.INST.kindOf(activeInst,ins&&ins.l);PERF.band=ART.INST.section(activeInst,ins&&ins.l);}return PERF.kind;}
+function perfKind(){if(PERF.drumAt&&Date.now()-PERF.drumAt<5000)return "drumkit";   /* playing a MIDI drum kit: the performer sits at the kit */
+  if(PERF.id!==activeInst){var ins=findInst(activeInst);PERF.id=activeInst;PERF.kind=ART.INST.kindOf(activeInst,ins&&ins.l);PERF.band=ART.INST.section(activeInst,ins&&ins.l);}return PERF.kind;}
 var PERF_S=3;
 var NOPERF=false;   /* the host turned the performer off: no one on the stage, no performer walking the floor */
 function drawPerformer(x,y){
@@ -13176,7 +13190,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a||document.body.classList.contains("watching"))return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill,start:start,get pos(){return a?a.currentTime:-1;}};
 })();window.ukMenuMusic=function(){return MENUMUSIC;};
-var PAGE_VERSION="1.82.598",SERVER_VERSION="";
+var PAGE_VERSION="1.82.599",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -14742,8 +14756,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.598"></script>
-<script src="keyquest.js?v=1.82.598"></script>
+<script src="lab.js?v=1.82.599"></script>
+<script src="keyquest.js?v=1.82.599"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and
