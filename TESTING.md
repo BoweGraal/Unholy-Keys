@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.614
+- **Phone keyboard: black keys in the right place.** On iPhone the black keys were drawn shifted left (C# over C). They're now placed from where the white keys actually are.
+- **Zoom the keyboard:** 🔍− / 🔍+ next to the octave set how many white keys show (5 to 28), in both Piano and In key modes. Your choice is remembered. Labels shrink as keys get narrower.
+
 ## v1.82.613
 - **Escape opens the menu on PC**, anywhere in the room (not only during a game). Press again to close it. With a panel up (Add a song, host panel, party list) Escape closes that panel first. Works while playing on stage too.
 
