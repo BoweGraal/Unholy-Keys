@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.598
+- Target dance (and any game without a `gaming-…` class) now also hides the room overlays: the "game on" rule keys off `data-game` too.
+- Play-through, local server, party host (phone) + a joined player (PC) + 2 server bots, every hostable game (Just play list): kart, mosh, skate, ice, ski, pipe, keepy, walk, run, ball, step, aim, keys, keys4, fish, pond, boats, swim, dungeon, sweep, dragon, ctf, kflag. All 23 start on both screens, bots active, no page or server errors. Not in this run: Kart soccer and Beat Battle (tested earlier).
+
 ## v1.82.597
 - A game on = just the game and the menu key (top left). Room code, viewers, Add song, Your party, Fullscreen and the party host's START GAME button hide during games. The host panel closes when a game starts.
 - The menu holds what those did: a ROOM / WATCHING line, Add a song, Your party, Host controls (party host: the game, songs, END IT), Fullscreen.
