@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.610
+- **No more browser pop-ups.** Every alert / confirm / prompt is now the game's own pixel dialog (new `dlg.js`, loaded on every page). Try: Main menu → Leave as host, delete a setlist in Studio, Clear on the ski editor. Enter = OK, Escape = Cancel.
+- **Leaving as host really ends the party.** "End party" closes the room for everyone first; the room code then says "Room not found" and the main menu no longer offers "Back to hosting".
+- Copy fallbacks (invite link, TV link, tuning values) show the text in a dialog with a Copy button.
+
 ## v1.82.609
 - PC chat log: no more 200px band across the bottom. The bottom bar is always one line (Log, the box, Send). The log, open, is a see-through panel over the floor next to the action buttons; closed, new messages show there for ~6 s and fade. Phones unchanged.
 - Test (PC): open Log: a small panel, nothing pushed up. Close it, have someone chat: the line shows, then fades.

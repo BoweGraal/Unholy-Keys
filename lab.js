@@ -88,7 +88,7 @@
       if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(ta.value).then(function(){cp.textContent="Copied ✓";setTimeout(function(){cp.textContent="Copy settings";},1500);},function(){if(ok){cp.textContent="Copied ✓";setTimeout(function(){cp.textContent="Copy settings";},1500);}});
       else if(ok){cp.textContent="Copied ✓";setTimeout(function(){cp.textContent="Copy settings";},1500);}};
     ap.onclick=function(){var n=TUNE.importText(ta.value);ap.textContent="Loaded "+n;setTimeout(function(){ap.textContent="Apply pasted";},1500);render();};
-    ra.onclick=function(){if(confirm("Put every value back to its default?")){TUNE.resetAll();render();}};
+    ra.onclick=function(){UKDLG.ask("Put every value back to its default?",function(){TUNE.resetAll();render();});};
     tx.id="labTxt";tx.onclick=function(){f.classList.toggle("open");};r.appendChild(cp);r.appendChild(tx);r.appendChild(ap);r.appendChild(ra);f.appendChild(r);box.appendChild(f);
     render();
   }

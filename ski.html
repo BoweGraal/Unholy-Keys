@@ -4,10 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>Ski designer · Unholy Keys</title>
-<script src="px8.js?v=1.82.609"></script>
-<script src="assets.js?v=1.82.609"></script>
-<script src="art.js?v=1.82.609"></script>
-<script src="slots-world.js?v=1.82.609"></script>
+<script src="dlg.js?v=1.82.610"></script>
+<script src="px8.js?v=1.82.610"></script>
+<script src="assets.js?v=1.82.610"></script>
+<script src="art.js?v=1.82.610"></script>
+<script src="slots-world.js?v=1.82.610"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#07041a;color:#e8e4f4;font-family:system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
@@ -112,8 +113,8 @@ button.go,.btn.go{background:linear-gradient(135deg,#D354A0,#7F77DD);border:0}
   $("lenM").onclick=function(){push();course.len=Math.max(1000,course.len-500);course.objs=course.objs.filter(function(o){return o[2]<course.len;});save();draw();};
   $("lenP").onclick=function(){push();course.len=Math.min(20000,course.len+500);save();draw();};
   $("name").oninput=function(){course.name=this.value.slice(0,40)||"My mountain";try{localStorage.setItem("uk_ski",JSON.stringify(course));}catch(e){}};
-  $("reset").onclick=function(){if(!confirm("Go back to the starting mountain? (Undo can bring yours back.)"))return;push();course=SK.defaultCourse();save();draw();};
-  $("clear").onclick=function(){if(!confirm("Clear everything off the slope?"))return;push();course.objs=[];save();draw();};
+  $("reset").onclick=function(){UKDLG.ask("Go back to the starting mountain? (Undo can bring yours back.)",function(){push();course=SK.defaultCourse();save();draw();});};
+  $("clear").onclick=function(){UKDLG.ask("Clear everything off the slope?",function(){push();course.objs=[];save();draw();});};
   $("shareB").onclick=function(){$("shareT").value="SKI-JSON: "+JSON.stringify(course);$("share").classList.add("on");};
   $("closeB").onclick=function(){$("share").classList.remove("on");};
   $("copyB").onclick=function(){$("shareT").select();try{navigator.clipboard.writeText($("shareT").value);}catch(e){document.execCommand("copy");}};

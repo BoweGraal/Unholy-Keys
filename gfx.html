@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Unholy Keys · Graphics lab</title>
-<script src="px8.js?v=1.82.609"></script>
+<script src="dlg.js?v=1.82.610"></script>
+<script src="px8.js?v=1.82.610"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:#0d0a1c;color:#e8e4f8;font:13px system-ui,sans-serif}
@@ -104,11 +105,11 @@ button.pe{background:#1f5f6e;box-shadow:inset -3px -3px 0 #0f3640,inset 3px 3px 
    <div class="r"><button class="go" id="bCopy">Copy changes</button><button id="bTxt">✎ Text</button><button id="bApply">Apply pasted</button><button id="bReset">Reset everything</button></div></div>
  </div>
 </div>
-<script src="gfx.js?v=1.82.609"></script>
-<script src="assets.js?v=1.82.609"></script>
-<script src="art.js?v=1.82.609"></script>
-<script src="slots-world.js?v=1.82.609"></script>
-<script src="instruments.js?v=1.82.609"></script>
+<script src="gfx.js?v=1.82.610"></script>
+<script src="assets.js?v=1.82.610"></script>
+<script src="art.js?v=1.82.610"></script>
+<script src="slots-world.js?v=1.82.610"></script>
+<script src="instruments.js?v=1.82.610"></script>
 <script>
 (function(){
 /* pixel look: no emoji in any label (the lab writes a lot of its own text, so strip them as they appear) */
@@ -359,7 +360,7 @@ function layersFlat(){if(!PX.layers||PX.layers.length<2)return PX.map;PX.layers[
 function layersSave(){if(!PX.spec||!PX.layers)return;PX.layers[PX.lact]=PX.map;try{if(PX.layers.length<2)localStorage.removeItem("uk_pxl:"+PX.spec.key);else localStorage.setItem("uk_pxl:"+PX.spec.key,JSON.stringify({l:PX.layers,v:PX.lvis,a:PX.lact}));}catch(e){}}
 function layerGo(i){PX.layers[PX.lact]=PX.map;PX.lact=i;PX.map=PX.layers[i];PX.undo=[];PX.redo=[];PX.lvis[i]=true;pxCommit();layerUI();pxSwatches();}
 function layerAdd(){if(PX.layers.length>=5)return;PX.layers[PX.lact]=PX.map;PX.layers.push({});PX.lvis.push(true);layerGo(PX.layers.length-1);}
-function layerDel(){if(PX.layers.length<2)return;if(Object.keys(PX.map).length&&!confirm("Delete layer "+(PX.lact+1)+" and what's painted on it?"))return;PX.layers.splice(PX.lact,1);PX.lvis.splice(PX.lact,1);PX.lact=Math.max(0,PX.lact-1);PX.map=PX.layers[PX.lact];PX.undo=[];PX.redo=[];pxCommit();layerUI();}
+function layerDel(){if(PX.layers.length<2)return;var go=function(){PX.layers.splice(PX.lact,1);PX.lvis.splice(PX.lact,1);PX.lact=Math.max(0,PX.lact-1);PX.map=PX.layers[PX.lact];PX.undo=[];PX.redo=[];pxCommit();layerUI();};if(Object.keys(PX.map).length)UKDLG.ask("Delete layer "+(PX.lact+1)+" and what's painted on it?",go,{ok:"Delete",danger:1});else go();}
 function layerVis(i){PX.lvis[i]=!PX.lvis[i];pxCommit();layerUI();}
 function layerUI(){Array.prototype.forEach.call(document.querySelectorAll(".lyr"),function(box){box.textContent="";box.appendChild(mk("span","d","Layers"));
   (PX.layers||[]).forEach(function(m,i){var b=mk("button",i===PX.lact?"on":"",String(i+1));b.title="Paint on layer "+(i+1)+(i===PX.layers.length-1?" (top)":"");b.onclick=function(){layerGo(i);};box.appendChild(b);
@@ -782,7 +783,7 @@ $("bApply").onclick=function(){
   var mj=/MOVES-JSON:\s*(\{[^\n]*\})/.exec(t);if(mj){try{ART.PUSH.MTWEAK.load(JSON.parse(mj[1]));}catch(e){}}
   var pj=/PIXELS-JSON:\s*(\{[^\n]*\})/.exec(t);if(pj){try{ART.paint.load(JSON.parse(pj[1]));}catch(e){}}
   $("bApply").textContent="Loaded";setTimeout(function(){$("bApply").textContent="Apply pasted";},1500);build();};
-$("bReset").onclick=function(){if(confirm("Put every graphics value, dance tweak and asset look back to its default?")){GFX.resetAll();ART.DTWEAK.clear();ART.PUSH.MTWEAK.clear();ART.paint.clear();ASSETADJ={};saveAdj();build();}};
+$("bReset").onclick=function(){UKDLG.ask("Put every graphics value, dance tweak and asset look back to its default?",function(){GFX.resetAll();ART.DTWEAK.clear();ART.PUSH.MTWEAK.clear();ART.paint.clear();ASSETADJ={};saveAdj();build();});};
 GFX.onChange(share);window.addEventListener("resize",size);
 window.ukGfxLab=function(){return{dn:DN,dnFull:dnFull,mode:mode,tab:tab,as:AS,fx:FX,changed:GFX.changed(),dtweaks:ART.DTWEAK.count(),px:PX,pxSpec:function(){return PX.spec;},pxSelect:pxSelect};};
 bindPixel();bindDance();size();fxRow();build();requestAnimationFrame(frame);

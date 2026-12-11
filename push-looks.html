@@ -26,10 +26,11 @@ button{font:13px Silkscreen,monospace;background:#4a1240;color:#fff;border:1px s
 <div class="tm">Team colour: <button data-t="#E8505B" class="on">Red</button><button data-t="#4A9BE8">Blue</button></div>
 <div id="out"></div>
 <div class="bar"><span id="sum"></span><button id="copy">Copy picks</button></div>
-<script src="px8.js?v=1.82.609"></script>
-<script src="assets.js?v=1.82.609"></script>
-<script src="art.js?v=1.82.609"></script>
-<script src="hero.js?v=1.82.609"></script>
+<script src="dlg.js?v=1.82.610"></script>
+<script src="px8.js?v=1.82.610"></script>
+<script src="assets.js?v=1.82.610"></script>
+<script src="art.js?v=1.82.610"></script>
+<script src="hero.js?v=1.82.610"></script>
 <script>
 (function(){
   var S1="#f2cfa8",S2="#e8b48a",S3="#c88a5a",S4="#8a5a3a",S5="#5e3a26";
@@ -105,7 +106,7 @@ button{font:13px Silkscreen,monospace;background:#4a1240;color:#fff;border:1px s
         el.onclick=function(){picks[cl[0]]=picks[cl[0]]===L[i]?undefined:L[i];try{localStorage.setItem("uk_push_heroes",JSON.stringify(picks));}catch(e){}draw();};row.appendChild(el);});});
     var n=C.filter(function(c){return picks[c[0]];}).length;document.getElementById("sum").innerHTML="<b>"+n+" of "+C.length+"</b> picked · "+C.map(function(c){var k=picks[c[0]];return c[1]+" "+(k?k:"–");}).join(" · ");}
   document.getElementById("copy").onclick=function(){var t="Push heroes: "+C.map(function(c){var k=picks[c[0]];return c[1]+" "+(k?k+" ("+c[3][L.indexOf(k)].name+")":"none");}).join(", "),b=this;
-    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy picks";},1500);}).catch(function(){prompt("Copy this:",t);});};
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy picks";},1500);}).catch(function(){UKDLG.copy("Copy this:",t);});};
   document.querySelectorAll(".tm button").forEach(function(b){b.onclick=function(){TEAM=b.dataset.t;document.querySelectorAll(".tm button").forEach(function(x){x.classList.toggle("on",x===b);});draw();};});
   draw();
 })();

@@ -4,11 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>Track builder · Unholy Keys</title>
-<script src="px8.js?v=1.82.609"></script>
-<script src="assets.js?v=1.82.609"></script>
-<script src="art.js?v=1.82.609"></script>
-<script src="slots-world.js?v=1.82.609"></script>
-<script src="kart.js?v=1.82.609"></script>
+<script src="dlg.js?v=1.82.610"></script>
+<script src="px8.js?v=1.82.610"></script>
+<script src="assets.js?v=1.82.610"></script>
+<script src="art.js?v=1.82.610"></script>
+<script src="slots-world.js?v=1.82.610"></script>
+<script src="kart.js?v=1.82.610"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#07041a;color:#e8e4f4;font-family:system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
@@ -180,7 +181,7 @@ $("startHere").onclick=function(){if(sel<=0)return;push();var w=padsWorld();def.
 $("rev").onclick=function(){push();var w=padsWorld();def.pts=[def.pts[0]].concat(def.pts.slice(1).reverse());padsFrom(w);select(-1);changed();};
 $("wMinus").onclick=function(){push();def.hw=Math.max(30,def.hw-4);changed();};$("wPlus").onclick=function(){push();def.hw=Math.min(80,def.hw+4);changed();};
 $("name").oninput=function(){def.name=this.value||"Custom track";save();};
-$("tmpl").onclick=function(){if(!confirm("Reset to the original Dance Floor Snake track? (Undo brings yours back.)"))return;push();def=JSON.parse(JSON.stringify(G.TEMPLATE));select(-1);setMode("pts");fitted=false;size();changed();};
+$("tmpl").onclick=function(){UKDLG.ask("Reset to the original Dance Floor Snake track? (Undo brings yours back.)",function(){push();def=JSON.parse(JSON.stringify(G.TEMPLATE));select(-1);setMode("pts");fitted=false;size();changed();});};
 $("test").onclick=function(){save();};
 $("fitBtn").onclick=function(){fit();draw();};
 $("shareBtn").onclick=function(){$("ta").value="Mars Rally track: "+def.name+" ("+def.pts.length+" dots, "+def.pads.length+" boost pads)\nTRACK-JSON: "+JSON.stringify(def);$("share").classList.add("on");};
