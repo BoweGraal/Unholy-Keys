@@ -441,15 +441,11 @@ module.exports = function(api) {
     var going = wkBeat(rd, now - rd.playAt) >= 8 && !(k.hold && now < k.hold);
     if (st.soc && C.socBot) {   /* Kart soccer: the shared brain (get behind the ball, drive through it, hop and flip when lined up) */
       if (k.ka === undefined) { k.ka = t ? Math.PI : 0; k.kv = 0; k.hopAt = 0; k.flipDue = 0; k.flipEnd = 0; }
-      if (st.soc.ko > Date.now()) { var ks = C.spawnOf(I, st, id); k.x = ks[0]; k.y = ks[1]; k.ka = t ? Math.PI : 0; k.kv = 0; k.vx = k.vy = 0; k.flipDue = 0; k.flipEnd = 0; }   /* kick-off (the start, or after a goal): parked on its spot */
-      else if (going) { var o = C.socBot(st, I, id, k, Date.now(), b.skill || 0.7), md = Math.hypot(o.x, o.y), ta = Math.atan2(o.y, o.x);
-        if (md > 0.05) { var da = Math.atan2(Math.sin(ta - k.ka), Math.cos(ta - k.ka)); k.ka += Math.max(-dt * 6, Math.min(dt * 6, da)); }
-        var tv = C.K_SPEED * (o.sp || 0) * (0.85 + 0.15 * (b.skill || 0.7)) * (md > 0.05 ? Math.max(0.3, Math.cos(Math.min(1.5, Math.abs(Math.atan2(Math.sin(ta - k.ka), Math.cos(ta - k.ka)))))) : 0);
-        if (now < k.flipEnd) { k.ka = k.flipA; tv = C.K_SPEED * 1.25; } k.kv += (tv - k.kv) * Math.min(1, dt * 2.5);
-        var ox = k.x, oy = k.y; C.move(I, k, Math.cos(k.ka) * k.kv * dt, Math.sin(k.ka) * k.kv * dt); k.vx = dt > 0 ? (k.x - ox) / dt : 0; k.vy = dt > 0 ? (k.y - oy) / dt : 0;
-        if (o.act === "hop" && now > k.hopAt + 900) { k.hopAt = now; b.act({ type: "ctf-act", a: "hop" }); k.flipDue = now + 150 + Math.random() * 120; k.flipA = o.flipA; }
-        if (k.flipDue && now >= k.flipDue) { k.flipDue = 0; k.flipEnd = now + C.SOC.FLIP_MS; b.act({ type: "ctf-act", a: "flip", ang: +k.flipA.toFixed(3) }); } }
-      if (now - k.posAt > 70) { k.posAt = now; b.x = +(k.x / I.w).toFixed(4); b.y = +(k.y / I.h).toFixed(4); b.act({ type: "pos", x: b.x, y: b.y, vx: +(k.vx || 0).toFixed(2), vy: +(k.vy || 0).toFixed(2) }); }
+      if (st.soc.ko > Date.now()) { var ks = C.spawnOf(I, st, id); k.x = ks[0]; k.y = ks[1]; k.ka = t ? Math.PI : 0; k.kv = 0; k.vx = k.vy = 0; k.flipDue = 0; k.flipEnd = 0; k.z = 0; k.vz = 0; k.lift = 0; k.dhopAt = 0; k.boost = 1; }   /* kick-off (the start, or after a goal): parked on its spot */
+      else if (going) { var dr = C.socBotDrive(st, I, id, k, Date.now(), dt, b.skill || 0.7);   /* the shared soccer car: boost, real jumps, aerials, flips and rolls (art.js) */
+        dr.acts.forEach(function(ac) { var m = { type: "ctf-act", a: ac[0] }; if (ac[1].a !== undefined) m.ang = +ac[1].a.toFixed(3); if (ac[1].k) m.k = ac[1].k; if (ac[1].sd) m.sd = ac[1].sd; b.act(m); }); }
+      else { k.z = 0; k.vz = 0; }
+      if (now - k.posAt > 70) { k.posAt = now; b.x = +(k.x / I.w).toFixed(4); b.y = +(k.y / I.h).toFixed(4); b.act({ type: "pos", x: b.x, y: b.y, vx: +(k.vx || 0).toFixed(2), vy: +(k.vy || 0).toFixed(2), kz: +(k.z || 0).toFixed(2) }); }   /* kz: its height, for the ball and for everyone's screens */
       return; }
     if (going) {
       var goal = C.botGoal(st, I, id, k.x, k.y, k.role, k.sp.e);

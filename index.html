@@ -33,6 +33,9 @@
 #sec-inputs .pi-meter{height:8px;background:var(--bg3);border-radius:4px;overflow:hidden;margin:8px 0}#sec-inputs .pi-meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4CC38A,#F5C518,#e0302a);transition:width .05s}
 #sec-inputs .pi-ck{display:block;font-size:13px;margin:6px 0}#sec-inputs .pi-wk{margin-top:10px;padding-top:10px;border-top:1px solid var(--bg4)}
 #mb-favs.on{z-index:9500!important}#ukPick.on{z-index:9600!important}   /* the instrument lists open over the white keys */
+/* no phone touch extras on the play screens: no copy/paste bar, magnifier, text selection, callout, tap flash, zoom or scroll */
+#mbWk,#mbWk *,#mobileMode #mb-play,#mobileMode #mb-play *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;-webkit-tap-highlight-color:transparent}
+#mbWk .wk-keys,#mbWk .wk-k,#mobileMode #mb-pad,#mobileMode #mb-zones{touch-action:none}
 #mbWk{display:none;position:fixed;inset:0;z-index:9000;background:#0b0818;touch-action:none;user-select:none;-webkit-user-select:none}#mbWk.on{display:block}
 #mbWk .wk-in{position:absolute;inset:0;display:flex;flex-direction:column}
 @media (orientation:portrait){#mbWk .wk-in{inset:auto;top:0;left:100vw;width:100vh;height:100vw;transform:rotate(90deg);transform-origin:0 0}}   /* upright phone: the keyboard turns sideways anyway */
@@ -46,18 +49,18 @@
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="chip.js?v=1.82.600"></script>
-<script src="gfx.js?v=1.82.600"></script>
-<script src="px8.js?v=1.82.600"></script>
-<script src="assets.js?v=1.82.600"></script>
-<script src="art.js?v=1.82.600"></script>
-<script src="osk.js?v=1.82.600"></script>
-<script src="kit.js?v=1.82.600"></script>
-<script src="slots-world.js?v=1.82.600"></script>
-<script src="qr.js?v=1.82.600"></script>
-<script src="voice.js?v=1.82.600"></script>
-<script src="instruments.js?v=1.82.600"></script>
-<script src="kart.js?v=1.82.600"></script>
+<script src="chip.js?v=1.82.604"></script>
+<script src="gfx.js?v=1.82.604"></script>
+<script src="px8.js?v=1.82.604"></script>
+<script src="assets.js?v=1.82.604"></script>
+<script src="art.js?v=1.82.604"></script>
+<script src="osk.js?v=1.82.604"></script>
+<script src="kit.js?v=1.82.604"></script>
+<script src="slots-world.js?v=1.82.604"></script>
+<script src="qr.js?v=1.82.604"></script>
+<script src="voice.js?v=1.82.604"></script>
+<script src="instruments.js?v=1.82.604"></script>
+<script src="kart.js?v=1.82.604"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -5135,7 +5138,7 @@ document.getElementById("liveStop").onclick=function(){endLive();};
 /* your own playing, for the lights that follow it (Show tab), in your previews and stage view */
 /* the version label at the bottom of the sidebar: this page's version, a warning if a cached script is older,
    and the server's version once you're live (so you can tell Render has the new build) */
-var PAGE_VERSION="1.82.600",SERVER_VERSION="";
+var PAGE_VERSION="1.82.604",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -8150,7 +8153,10 @@ var MBWK=(function(){
     el.querySelector(".wk-top").addEventListener("click",function(e){var b=e.target.closest("[data-w]");if(!b)return;var a=b.getAttribute("data-w");
       if(a==="x")show(false);else if(a==="dn")mbOct(-1);else if(a==="up")mbOct(1);else if(a==="inst")mbFavs();paint();});
     var k=$("wkKeys");
-    k.addEventListener("pointerdown",function(e){e.preventDefault();initAudio();var i=keyAt(e);if(i<0)return;try{k.setPointerCapture(e.pointerId);}catch(x){}touch[e.pointerId]=i;stack.push(e.pointerId);sound();});
+    /* a long press must never become a text selection (the copy/paste bar), a callout, a zoom or a scroll */
+    ["touchstart","touchmove","touchend","touchcancel"].forEach(function(n){k.addEventListener(n,function(e){if(e.cancelable)e.preventDefault();},{passive:false});});
+    ["contextmenu","selectstart","dblclick","gesturestart","gesturechange"].forEach(function(n){el.addEventListener(n,function(e){if(!e.target.closest("select"))e.preventDefault();},{passive:false});});
+    k.addEventListener("pointerdown",function(e){e.preventDefault();try{var sl=window.getSelection();if(sl&&sl.rangeCount)sl.removeAllRanges();}catch(x){}initAudio();var i=keyAt(e);if(i<0)return;try{k.setPointerCapture(e.pointerId);}catch(x){}touch[e.pointerId]=i;stack.push(e.pointerId);sound();});
     k.addEventListener("pointermove",function(e){if(touch[e.pointerId]===undefined)return;var i=keyAt(e);if(i>=0&&i!==touch[e.pointerId]){touch[e.pointerId]=i;stack=stack.filter(function(p){return p!==e.pointerId;});stack.push(e.pointerId);sound();}});
     ["pointerup","pointercancel","lostpointercapture"].forEach(function(n){k.addEventListener(n,function(e){if(touch[e.pointerId]===undefined)return;delete touch[e.pointerId];stack=stack.filter(function(p){return p!==e.pointerId;});sound();});});
     window.addEventListener("resize",paint);}
@@ -8162,7 +8168,10 @@ var MBWK=(function(){
     var k=$("wkKeys"),h="";for(var i=0;i<N;i++){var root=midiOf(i)%12===S.root;h+='<div class="wk-k'+(root?' root':'')+'" data-i="'+i+'"><b>'+label(i)+'</b></div>';}k.innerHTML=h;}
   function show(v){on=!!v;try{localStorage.setItem("uk_mb_wk",on?"1":"0");}catch(e){}if(on&&!el)build();if(el)el.classList.toggle("on",on);if(!on){touch={};stack=[];playing=-1;try{silenceNote();}catch(e){}}
     if(on){paint();try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock("landscape").catch(function(){});}catch(e){}}else{try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock();}catch(e){}}}
-  function wire(){var b=$("mb-wkBtn");if(b)b.onclick=function(e){e.stopPropagation();show(true);};}
+  function wire(){var b=$("mb-wkBtn");if(b)b.onclick=function(e){e.stopPropagation();show(true);};
+    ["mb-pad","mb-zones"].forEach(function(id){var z=$(id);if(!z)return;   /* the arrow pad and zone bar too: no copy/paste bar or zoom on a long press */
+      ["touchstart","touchmove","touchend"].forEach(function(n){z.addEventListener(n,function(e){if(e.cancelable)e.preventDefault();},{passive:false});});
+      z.addEventListener("contextmenu",function(e){e.preventDefault();});});}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",wire);else setTimeout(wire,0);
   return{show:show,get on(){return on;},midiOf:midiOf,auto:function(){try{if(localStorage.getItem("uk_mb_wk")==="1")show(true);}catch(e){}}};
 })();

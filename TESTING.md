@@ -1688,6 +1688,29 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.604
+- Kart soccer bots play properly (new shared `CTF.socBotDrive` in art.js, used by the server's bots and practice):
+  - **Boost**: a meter like yours (drains 0.5/s, refills slowly and on the pads); they boost charging at a lined-up ball and getting back to their spot. Other screens show a boost flame behind any boosting kart now (it was only yours).
+  - **Aerials**: a ball up in the air ahead → jump, then boost up into it (LIFT); a high one gets the second jump too. Their height goes out with their position (`kz`), so the ball and everyone's screens see them in the air.
+  - **Second jumps**: front flip straight through the ball, diagonal flip when it's a bit off the nose, barrel roll when it's beside them.
+  - 55 s of a hard practice match: 21 jumps, 4 double jumps, 5 front flips, 2 diagonals, 2 barrel rolls, aerials up to full lift height, boosting throughout.
+- Kart soccer base tuning (Brian's): ball speed 0.9×, ball gravity 7.5 (was 1× and 10). Everything else already matched. Saved tuning on your device still overrides.
+- Render redeploy needed (art.js, server/bots.js).
+
+## v1.82.603
+- Lighting tech: with nobody within 5.5 tiles to jump to, the bolt does the full 22 (`LBOLT.solo`); when it chains, 18 → 14 → 12 as before. Crits scale either way.
+- Render redeploy needed (art.js).
+
+## v1.82.602
+- Lighting tech's gun: real chain lightning. A hit jumps straight to the nearest enemy it hasn't hit (within 5.5 tiles), then one more: up to 2 extra enemies, 80% each jump. It used to re-aim the shot as a slow projectile, which missed moving targets. Base damage 22 → 18. Checked in the sim: 18 / 14 / 12, and no jump when the next enemy is 9 tiles away.
+- The shot is drawn as a proper lightning bolt (sharp kinks, yellow with a white core and a glow, crackling), not a dash; the jump between enemies is a jagged arc.
+- Melee swipes alternate sides: every swing comes from the other side to the last, slow taps or a combo (the third hit's slam stays a slam).
+- Render redeploy needed (art.js).
+
+## v1.82.601
+- Phone white keys (and the arrow pad / zone bar): no more iPhone touch extras. A long press used to select the key labels and pop up the copy/paste bar. Now: no text selection, callout, magnifier, tap flash, double-tap zoom, pinch zoom or scrolling on the play surfaces; the top bar's pickers still work.
+- Test (iPhone): 🎹 Keys, long-press a key and slide: it plays, no copy/paste bar.
+
 ## v1.82.600
 - **White keys mode** (Inputs → MIDI): only the white keys play, mapped to your key and scale (C = the key's root, then up the scale); black keys do nothing. Key and scale pickers there are the same as Play's. A scale with fewer than 7 notes carries on into the next octave. Each held key remembers its note, so changing key mid-chord never sticks a note.
 - **Phone white keys** (phone instrument and on stage: the new 🎹 Keys button): a big keyboard of 10 white keys in your key and scale, held sideways (an upright phone shows it turned sideways; Android also locks landscape where it can). Key, scale, octave and instrument in its top bar. Slide across for runs; one note at a time, like the arrow keys, so the room hears it the same way. Remembers you had it open.
