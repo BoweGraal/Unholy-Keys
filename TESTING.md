@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.612
+- **No more tiny dancer.** In free dance on WIDE, your character is the same size as everyone else in the room (it was a fixed small size, so on a big PC screen you were tiny). NEAR is still a bit bigger than the room.
+
 ## v1.82.611
 - **Local song files now play in hosted games.** A song file sent through "Add a song" was stored without its file ending, so it never loaded and the match sat on "song 1 of 2". Try: host, Add a song → pick a file from your computer, start Soccer Kart.
 - **The show never sits stuck.** A song that won't load (or a video that never starts) is skipped with a red note on the host's screen; with nothing left the game ends.
