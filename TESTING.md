@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.592
+- Party Just play / Soccer Kart: the game starts with the song. Countdown (how-to card, 3-2-1) with the song paused at 0:00, then the song plays from the start with the game, which ends when the song does. Before, the song started first and the game joined a few seconds in (v1.82.591) or after the intro.
+
 ## v1.82.591
 - Party host → Soccer Kart: the match kicks off a few seconds into the song (like Just play) instead of waiting through the intro (up to about a minute). The wait looked like the host wasn't in the game: the countdown only showed on the hidden host engine.
 - Add song from the host panel: the box's button reads "← Back to host" and reopens the host panel.
