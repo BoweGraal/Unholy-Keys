@@ -15,10 +15,10 @@ GUIDE={(0xEB,0xC6,0xA5),(0xCF,0xA5,0x84),(0x0E,0x0A,0x17),(0x16,0x0F,0x21)}   # 
 def tok(c):
   r,g,b,a=c
   if not a or (r,g,b) in GUIDE:return None
-  if (r,g,b) in((0,0,0),(18,13,30)):return "#120d1e"
+  if (r,g,b) in((0,0,0),(18,13,30)) or max(r,g,b)<=12:return "#120d1e"   # near-black from soft brushes is outline too
   mx,mn=max(r,g,b)/255,min(r,g,b)/255;l=(mx+mn)/2
-  if r==b and g<r:   # a shade of magenta: the hair colour, lighter or darker
-    v=round((l-0.5)*2,2);return "@h0" if abs(v)<0.005 else "@h%g"%v
+  if abs(r-b)<=80 and g<min(r,b)-40 or (abs(r-b)<=12 and g<r):   # a shade of magenta (near-magenta from the brush counts): the hair colour   # a shade of magenta: the hair colour, lighter or darker
+    v=round((l-0.5)*2,1);return "@h0" if abs(v)<0.05 else "@h%g"%v
   return "#%02x%02x%02x"%(r,g,b)
 def panel(im,ox):
   m={};p=im.load()
