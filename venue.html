@@ -85,25 +85,25 @@ body.tv-screen:not(.tv-embed) #couchJoin{display:block}#couchLayer.on~#couchJoin
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.601"></script>
-<script src="tune.js?v=1.82.601"></script>
-<script src="gfx.js?v=1.82.601"></script>
-<script src="chip.js?v=1.82.601"></script>
-<script src="assets.js?v=1.82.601"></script>
-<script src="art.js?v=1.82.601"></script>
-<script src="unholy.js?v=1.82.601"></script>
-<script src="osk.js?v=1.82.601"></script>
-<script src="kit.js?v=1.82.601"></script>
-<script src="hero.js?v=1.82.601"></script>
-<script src="supabase-config.js?v=1.82.601"></script>
-<script src="accounts.js?v=1.82.601"></script>
-<script src="slots-world.js?v=1.82.601"></script>
-<script src="chart2.js?v=1.82.601"></script>
-<script src="qr.js?v=1.82.601"></script>
-<script src="voice.js?v=1.82.601"></script>
-<script src="instruments.js?v=1.82.601"></script>
-<script src="kart.js?v=1.82.601"></script>
-<script src="explain.js?v=1.82.601"></script>
+<script src="px8.js?v=1.82.602"></script>
+<script src="tune.js?v=1.82.602"></script>
+<script src="gfx.js?v=1.82.602"></script>
+<script src="chip.js?v=1.82.602"></script>
+<script src="assets.js?v=1.82.602"></script>
+<script src="art.js?v=1.82.602"></script>
+<script src="unholy.js?v=1.82.602"></script>
+<script src="osk.js?v=1.82.602"></script>
+<script src="kit.js?v=1.82.602"></script>
+<script src="hero.js?v=1.82.602"></script>
+<script src="supabase-config.js?v=1.82.602"></script>
+<script src="accounts.js?v=1.82.602"></script>
+<script src="slots-world.js?v=1.82.602"></script>
+<script src="chart2.js?v=1.82.602"></script>
+<script src="qr.js?v=1.82.602"></script>
+<script src="voice.js?v=1.82.602"></script>
+<script src="instruments.js?v=1.82.602"></script>
+<script src="kart.js?v=1.82.602"></script>
+<script src="explain.js?v=1.82.602"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -9332,7 +9332,7 @@ var PUSHG=(function(){
     bnc:[["PUNCH","Punch: jab, jab, then a haymaker that knocks back"],["GRAB","Pick up: tap, walk into an enemy, then aim and let go to throw. Into a wall = stun"],["GUARD","Bodyguard: tap, aim at a teammate (green), let go: you take half their damage"],["BRAWL","Brawl: punches, the first one stuns · keep aiming to steer"]],
     lute:[["AXE","Axe swing (alt fire: lute swing heals) · the 3rd hit depends on the first two"],["WHIRLWIND","Whirlwind: spin for 3 s hitting everyone round you, and enemies near you have to come at you"],["LULLABY","Lullaby: tap, aim, let go: puts them to sleep"],["VERSE","Last verse: your team can't drop below 1, then a big heal"]],
     pyro:[["CANDLE","Roman candle: lob it where you aim · it bounces, then burns 3 s"],["CANNON","Pyro cannon: tap, aim, let go"],["JET","Flame jet: aim at a wall, let go"],["FINALE","Finale: tap, aim, let go: fireworks rain there"]],
-    light:[["BOLT","Light bolt"],["SPOT","Spotlight: tap, aim, let go: blinds"],["STROBE","Strobe: tap, aim, let go: slows enemies inside"],["BLACKOUT","Blackout: every enemy goes blind"]],
+    light:[["BOLT","Light bolt: chains to up to 2 more enemies"],["SPOT","Spotlight: tap, aim, let go: blinds"],["STROBE","Strobe: tap, aim, let go: slows enemies inside"],["BLACKOUT","Blackout: every enemy goes blind"]],
     lanc:[["THRUST","Lance thrust: poke, poke, lunge"],["SHIELD","Rock shield: hold up, blocks the front"],["CHARGE","Lance charge: tap, aim, let go"],["IMPALE","Impale: a line of lava spikes, stuns the first"]],
     ashc:[["EMBER","Ember bolt: tap · hold to charge a Magma spear"],["BLINK","Blink: tap, aim, let go · burst at both ends"],["FLAME WALL","Flame wall: tap, aim, let go"],["CATACLYSM","Cataclysm: a meteor where you aim"]],
     amend:[["TETHER","Kindling tether: heals teammates, burns enemies"],["CAUTERIZE","Cauterize: tap, aim, let go · heal over time"],["SKIN","Obsidian skin: a shell on the teammate nearest your aim"],["BLOOD","Blood of the mountain: your team's hits heal them"]],
@@ -9513,7 +9513,7 @@ var PUSHG=(function(){
       if(LP.length>1&&!LPEV&&e){var c0=curLP();LP.forEach(function(lp){if(lp===c0||!evRefs(e,lp.id))return;asLP(lp,function(){var f0=fx;fx=[];LPEV=true;try{evOne(e);}catch(x){}finally{fx=f0;LPEV=false;}});});}});hud();   /* other local players this is about: their own reaction (knockback, dash, banner), without the effects twice */
   function hringP(e,o){if(e&&e.id===myId)fx.push(o);}   /* the area circle (where it reached): only for your own skills, and faint (Brian, Dec 10) */
   function evOne(e){if(!RPL&&!LPEV)rbEvent(e);
-    if(e.k==="swing"){if((e.id!==myId||local())&&!(anim[e.id]&&now-(anim[e.id].p2p||0)<500)){var ae=anim[e.id]=anim[e.id]||{},pw=ae.sw;ae.sw={n:e.n,at:now,a:e.a,crit:e.crit,ch:!!(pw&&e.n>1&&now-pw.at<1200)};}if(e.n===3&&st.cls[e.id]==="bass"&&(e.id!==myId||local())&&!(anim[e.id]&&now-(anim[e.id].p2p||0)<500))slamFx(e.id,e.a);var swM=st.cls[e.id]==="bnc"?P.SHOVE[Math.max(0,Math.min(2,(e.n||1)-1))]:st.cls[e.id]==="drum"?P.MALLET:st.cls[e.id]==="road"?P.WRENCH:st.cls[e.id]==="tech"?P.CYM:st.cls[e.id]==="bass"?P.MAUL[Math.max(0,Math.min(2,(e.n||1)-1))]:st.cls[e.id]==="blade"&&P.BLADE?P.BLADE[Math.max(0,Math.min(P.BLADE.length-1,(e.n||1)-1))]:null,rq=st.pos[e.id];if(swM&&rq){var sdir=(e.n||1)%2?1:-1,sarc=Math.min(Math.PI*0.95,(swM.arc||0.8)*1.15);fx.push({k:"arcT",x:rq[0],y:rq[1],a0:e.a-sdir*sarc,a1:e.a+sdir*sarc,r:swM.r,t:now,ms:280,col:e.crit?"#F5C518":st.cls[e.id]==="tech"?"#fff3b0":"#ffffff"});}}   /* the swing trail, like the Bard's: it sweeps exactly the area the hit covers (no cone) */   /* the wrench's reach */
+    if(e.k==="swing"){if((e.id!==myId||local())&&!(anim[e.id]&&now-(anim[e.id].p2p||0)<500)){var ae=anim[e.id]=anim[e.id]||{},pw=ae.sw;ae.swN=(ae.swN|0)+1;ae.sw={n:e.n,at:now,a:e.a,crit:e.crit,ch:!!(pw&&e.n>1&&now-pw.at<1200),side:ae.swN%2};}if(e.n===3&&st.cls[e.id]==="bass"&&(e.id!==myId||local())&&!(anim[e.id]&&now-(anim[e.id].p2p||0)<500))slamFx(e.id,e.a);var swM=st.cls[e.id]==="bnc"?P.SHOVE[Math.max(0,Math.min(2,(e.n||1)-1))]:st.cls[e.id]==="drum"?P.MALLET:st.cls[e.id]==="road"?P.WRENCH:st.cls[e.id]==="tech"?P.CYM:st.cls[e.id]==="bass"?P.MAUL[Math.max(0,Math.min(2,(e.n||1)-1))]:st.cls[e.id]==="blade"&&P.BLADE?P.BLADE[Math.max(0,Math.min(P.BLADE.length-1,(e.n||1)-1))]:null,rq=st.pos[e.id];if(swM&&rq){var sdir=(e.n||1)%2?1:-1,sarc=Math.min(Math.PI*0.95,(swM.arc||0.8)*1.15);fx.push({k:"arcT",x:rq[0],y:rq[1],a0:e.a-sdir*sarc,a1:e.a+sdir*sarc,r:swM.r,t:now,ms:280,col:e.crit?"#F5C518":st.cls[e.id]==="tech"?"#fff3b0":"#ffffff"});}}   /* the swing trail, like the Bard's: it sweeps exactly the area the hit covers (no cone) */   /* the wrench's reach */
     else if(e.k==="vibe"){var VB={chorus:["&#128293; CHORUS · THE AMP ROLLS FASTER","#FF3DA8"],breakdown:["&#127761; BREAKDOWN · THE DROP IS COMING","#7f77dd"],finale:["&#127878; FINALE · FIREWORKS!","#F5C518"],solo:["&#127928; SOLO","#3DF2FF"]}[e.p];if(VB)banner(VB[0].replace(/&#\d+;\s*/,""),VB[1]);VIBEFX.at=now;}
     else if(e.k==="drop"){fx.push({k:"ring",x:e.x,y:e.y,r:e.r,t:now,col:"#ffffff"});fx.push({k:"ring",x:e.x,y:e.y,r:e.r*0.6,t:now+90,col:"#FF3DA8"});fx.push({k:"quake",x:e.x,y:e.y,r:e.r,t:now});shakeAt=now;VIBEFX.drop=now;banner("THE DROP!","#ffffff");}
     else if(e.k==="bang"){fx.push({k:"ring",x:e.x,y:e.y,r:e.r,t:now,col:"#F5C518"});fx.push({k:"dust",x:e.x,y:e.y,t:now});VIBEFX.bangs.push({x:e.x,y:e.y,t:now});if(Math.hypot(e.x-me.x,e.y-me.y)<4)shakeAt=now;}
@@ -9620,6 +9620,7 @@ var PUSHG=(function(){
       else if(e.k==="eburst"){fx.push({k:"ring",x:e.x,y:e.y,r:e.r,t:now,col:ul[2]});fx.push({k:"ring",x:e.x,y:e.y,r:e.r*0.55,t:now+60,col:ul[3]});hringP(e,{k:"hring",x:e.x,y:e.y,r:e.r,t:now,col:ul[2]});}
       else if(e.k==="meteor0"){fx.push({k:"mwarn",x:e.x,y:e.y,r:e.r,t:now,ms:e.ms,col:ul});}
       else if(e.k==="meteor"){fx.push({k:"ring",x:e.x,y:e.y,r:e.r,t:now,col:ul[2]});fx.push({k:"ring",x:e.x,y:e.y,r:e.r*0.6,t:now+70,col:ul[3]});fx.push({k:"quake",x:e.x,y:e.y,r:e.r,t:now});hringP(e,{k:"hring",x:e.x,y:e.y,r:e.r,t:now,col:ul[2]});}
+      else if(e.k==="chain"){fx.push({k:"beam2",x0:e.x,y0:e.y,x1:e.x2,y1:e.y2,t:now,col:"#F5C518",w:3,jag:1});}   /* the lighting tech's bolt jumping to the next enemy */
       else if(e.k==="teth"||e.k==="kspark"){var tto=e.to&&st.pos[e.to];if(uq)fx.push({k:"beam2",x0:uq[0],y0:uq[1],x1:tto?tto[0]:uq[0]+Math.cos(e.a||0)*3,y1:tto?tto[1]:uq[1]+Math.sin(e.a||0)*3,t:now,col:e.h?"#7CFFB0":ul[2],w:e.k==="kspark"?1:2});}
       else if(e.k==="caut"){fx.push({k:"ring",x:e.x,y:e.y,r:e.r,t:now,col:ul[2]});fx.push({k:"ring",x:e.x,y:e.y,r:e.r*0.5,t:now+80,col:"#7CFFB0"});hringP(e,{k:"hring",x:e.x,y:e.y,r:e.r,t:now,col:ul[2]});}
       else if(e.k==="oskin"){var oq0=st.pos[e.to];if(oq0)fx.push({k:"ring",x:oq0[0],y:oq0[1],r:0.9,t:now,col:"#c8c0e0"});if(e.to===myId)banner("OBSIDIAN SKIN","#c8c0e0");}
@@ -9736,7 +9737,8 @@ var PUSHG=(function(){
   function bassRest(f){var MV={3:1};if(MV[f]!==undefined)return Math.PI-bassRest(MV[f]);var BK={6:-58,2:-75,5:-100};if(BK[f]!==undefined)return BK[f]*Math.PI/180;   /* the back views, spread so turning left → up-left → up → up-right → right steps the neck round evenly (up-left and up were nearly the same) */var fa=F8A[f]||0,fx=Math.cos(fa),fy=Math.sin(fa),rx=-fy,ry=fx,dx=0.7*rx-0.65*fx,dy=0.7*ry-0.65*fy;return Math.atan2(dy*0.5-0.9,dx);}   /* left-facing views are the right-facing sprites flipped, so the hold flips with them */   /* the Bassist's resting hold, locked to his 8 facings: the bass in his right hand, its head up and back over his right side, the same hold on his body seen from each of the 8 ways round (so a turn walks it naturally round him) */
   function maulOf(id,f,ang,now,col){var a=anim[id],sw=a&&a.sw,sg=Math.cos(ang)>=0.05?1:Math.cos(ang)<=-0.05?-1:(f===2?-1:1),sh=false,rest=bassRest(f),back=-sg;   /* facing away: carried low by the neck in his hand, the heavy end out by his leg (it used to point up over his shoulder from a hand down at his hip, so it floated by his head) */   /* facing away: resting up over his shoulder, not pointing at his feet */
     if(sw){var D=SWDUR[sw.n]||260,k=(now-sw.at)/D,A=sw.a,s2=Math.cos(A)>=0.05?1:Math.cos(A)<=-0.05?-1:sg;
-      var a1=sw.n===2?A+0.6*s2:sw.n===3?A-Math.PI/2*s2:A+Math.PI-0.1*s2,sp=sw.n===2?-(Math.PI/2+0.6)*s2:sw.n===3?(Math.PI/2+0.15)*s2:(Math.PI+0.7)*s2;
+      var wn=sw.n===3?3:sw.side===undefined?sw.n:(sw.side?1:2);   /* each swipe comes from the other side to the last (left, right, left...), slow or in a combo; the third hit's slam stays a slam */
+      var a1=wn===2?A+0.6*s2:wn===3?A-Math.PI/2*s2:A+Math.PI-0.1*s2,sp=wn===2?-(Math.PI/2+0.6)*s2:wn===3?(Math.PI/2+0.15)*s2:(Math.PI+0.7)*s2;
       if(k<1){var e=sw.n===3?k*k:1-Math.pow(1-k,2);return{a:a1+sp*e,len:sw.n===3?27:24,glow:!!sw.crit,tail:0,dir:sp<0?-1:1,spin:false,bass:true,col:col,cv:1,cr:{a1:a1,a2:a1+sp*e,al:1,fl:0.62,rf:1}};}
       if(k<1.9)return{a:a1+sp,len:24,glow:false,tail:0,dir:1,spin:false,bass:true,col:col,cv:1,cr:k<1.6?{a1:a1,a2:a1+sp,al:1-(k-1)/0.6,fl:0.62,rf:1}:null};}
     if(st.guard[id])return{a:Math.PI/2+back*0.5,len:22,glow:false,tail:0,dir:1,spin:false,bass:true,col:col,rest:true};
@@ -10128,7 +10130,7 @@ var PUSHG=(function(){
         for(var ni=0;ni<N;ni++){var na=ni/N*Math.PI*2+a*0.8+(ni%2?0.1:0);P.drawNote(g,nx+Math.cos(na)*nr,ny+Math.sin(na)*nr*0.85,V.s*0.9,e.mix===1||(e.mix===2&&ni%2)?"heal":"dmg",now+ni*90,false);}g.globalAlpha=1;return true;}
       if(e.k==="mwarn"){if(a<0)return true;var wx=V.X(e.x),wy=V.Y(e.y),wr=e.r*V.s,wf=Math.min(1,(now-e.t)/e.ms);g.save();g.globalAlpha=0.25+0.35*wf;g.strokeStyle=e.col[2];g.lineWidth=Math.max(2,V.s/12);g.beginPath();g.ellipse(wx,wy,wr,wr*0.62,0,0,Math.PI*2);g.stroke();g.globalAlpha=0.18*wf;g.fillStyle=e.col[1];g.beginPath();g.ellipse(wx,wy,wr*wf,wr*0.62*wf,0,0,Math.PI*2);g.fill();
         var my2=wy-V.s*8*(1-wf);g.globalAlpha=1;g.fillStyle=e.col[3];g.fillRect(Math.round(wx-V.s*0.25),Math.round(my2-V.s*0.25),Math.round(V.s*0.5),Math.round(V.s*0.5));g.fillStyle=e.col[2];g.fillRect(Math.round(wx-V.s*0.12),Math.round(my2-V.s*1.2),Math.round(V.s*0.24),Math.round(V.s*0.9));g.restore();return true;}   /* the meteor coming down */
-      if(e.k==="beam2"){if(a<0)return true;g.save();g.globalAlpha=1-a;g.strokeStyle=e.col;g.lineWidth=Math.max(1,V.s/(e.w>1?10:16))*e.w;g.beginPath();g.moveTo(V.X(e.x0),V.Y(e.y0)-V.s*0.6);g.lineTo(V.X(e.x1),V.Y(e.y1)-V.s*0.5);g.stroke();g.globalAlpha=(1-a)*0.5;g.strokeStyle="#fff";g.lineWidth=Math.max(1,V.s/30);g.stroke();g.restore();return true;}
+      if(e.k==="beam2"){if(a<0)return true;g.save();g.globalAlpha=1-a;g.strokeStyle=e.col;g.lineWidth=Math.max(1,V.s/(e.w>1?10:16))*e.w;g.beginPath();var bx0=V.X(e.x0),by0=V.Y(e.y0)-V.s*0.6,bx1=V.X(e.x1),by1=V.Y(e.y1)-V.s*0.5;g.moveTo(bx0,by0);if(e.jag){var bl=Math.hypot(bx1-bx0,by1-by0)||1,bnx=-(by1-by0)/bl,bny=(bx1-bx0)/bl,bseed=Math.floor(now/60);for(var bk=1;bk<7;bk++){var bu=bk/7,bo=(((bseed*31+bk*17)%7)-3)*V.s*0.09;g.lineTo(bx0+(bx1-bx0)*bu+bnx*bo,by0+(by1-by0)*bu+bny*bo);}}g.lineTo(bx1,by1);g.stroke();g.globalAlpha=(1-a)*0.5;g.strokeStyle="#fff";g.lineWidth=Math.max(1,V.s/30);g.stroke();g.restore();return true;}
       if(e.k==="fiss"){if(a<0)return true;var fl=Math.min(1,a/0.22),fx0=V.X(e.x0),fy0=V.Y(e.y0),fx1=V.X(e.x1),fy1=V.Y(e.y1),fdx=fx1-fx0,fdy=fy1-fy0,fln=Math.hypot(fdx,fdy)||1,fnx=-fdy/fln,fny=fdx/fln,N=Math.max(4,Math.round(fln/(V.s*0.35))),pts=[];
         for(var fi=0;fi<=N*fl;fi++){var fu=fi/N,jit=fi===0||fi===N?0:Math.sin(fi*12.9898+e.t)*V.s*0.22;pts.push([fx0+fdx*fu+fnx*jit,fy0+fdy*fu+fny*jit]);}
         var fade=a<0.6?1:1-(a-0.6)/0.4;g.save();g.lineJoin="miter";g.globalAlpha=0.3*fade;g.strokeStyle=e.col[1];g.lineWidth=V.s*0.5;g.beginPath();pts.forEach(function(q,qi){if(qi)g.lineTo(q[0],q[1]);else g.moveTo(q[0],q[1]);});g.stroke();
@@ -13190,7 +13192,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a||document.body.classList.contains("watching"))return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill,start:start,get pos(){return a?a.currentTime:-1;}};
 })();window.ukMenuMusic=function(){return MENUMUSIC;};
-var PAGE_VERSION="1.82.601",SERVER_VERSION="";
+var PAGE_VERSION="1.82.602",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -14756,8 +14758,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.601"></script>
-<script src="keyquest.js?v=1.82.601"></script>
+<script src="lab.js?v=1.82.602"></script>
+<script src="keyquest.js?v=1.82.602"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and

@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.602
+- Lighting tech's gun: real chain lightning. A hit jumps straight to the nearest enemy it hasn't hit (within 5.5 tiles), then one more: up to 2 extra enemies, 80% each jump. It used to re-aim the shot as a slow projectile, which missed moving targets. Base damage 22 → 18. Checked in the sim: 18 / 14 / 12, and no jump when the next enemy is 9 tiles away.
+- The shot is drawn as a proper lightning bolt (sharp kinks, yellow with a white core and a glow, crackling), not a dash; the jump between enemies is a jagged arc.
+- Melee swipes alternate sides: every swing comes from the other side to the last, slow taps or a combo (the third hit's slam stays a slam).
+- Render redeploy needed (art.js).
+
 ## v1.82.601
 - Phone white keys (and the arrow pad / zone bar): no more iPhone touch extras. A long press used to select the key labels and pop up the copy/paste bar. Now: no text selection, callout, magnifier, tap flash, double-tap zoom, pinch zoom or scrolling on the play surfaces; the top bar's pickers still work.
 - Test (iPhone): 🎹 Keys, long-press a key and slide: it plays, no copy/paste bar.
