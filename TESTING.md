@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.606
+- **Computer keyboard as a piano** (PC, Inputs → Computer keyboard), by key position so it works on any keyboard language:
+  - **In key**: Z = your key's root, Z X C V B N M , . / go up the scale (white keys only); Q W E R T Y U I O P the same an octave up.
+  - **Piano**: Z = C, those two rows are the white keys, black keys on the row above each: S D, G H J, L ; and 2 3, 5 6 7, 9 0.
+  - - and = change octave. Chords work; the room hears every note (same path as a MIDI keyboard). Off = the game's own keys. Ignored while typing in a box; nothing sticks when you switch windows. Remembered.
+- Test: Inputs → Computer keyboard → In key, G major: hold Z C B → G B D. Piano: Z S X D C → C C# D D# E.
+
 ## v1.82.605
 - Phone keyboard (🎹 Keys): a **Piano** mode next to **In key**. The button in its top bar switches. Piano is a real keyboard: 10 white keys from your octave's C to the E above, with the black keys over them. Every note is as it is (C# is C#). In key stays as before: white keys only, your key and scale. Remembers which you used. Sideways, slides and the no-copy-bar touch handling as before.
 - Test: 🎹 Keys → tap In key to switch to Piano; C, C#, E, F#, E5 play those notes (checked upright and sideways).

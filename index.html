@@ -52,18 +52,18 @@
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="chip.js?v=1.82.605"></script>
-<script src="gfx.js?v=1.82.605"></script>
-<script src="px8.js?v=1.82.605"></script>
-<script src="assets.js?v=1.82.605"></script>
-<script src="art.js?v=1.82.605"></script>
-<script src="osk.js?v=1.82.605"></script>
-<script src="kit.js?v=1.82.605"></script>
-<script src="slots-world.js?v=1.82.605"></script>
-<script src="qr.js?v=1.82.605"></script>
-<script src="voice.js?v=1.82.605"></script>
-<script src="instruments.js?v=1.82.605"></script>
-<script src="kart.js?v=1.82.605"></script>
+<script src="chip.js?v=1.82.606"></script>
+<script src="gfx.js?v=1.82.606"></script>
+<script src="px8.js?v=1.82.606"></script>
+<script src="assets.js?v=1.82.606"></script>
+<script src="art.js?v=1.82.606"></script>
+<script src="osk.js?v=1.82.606"></script>
+<script src="kit.js?v=1.82.606"></script>
+<script src="slots-world.js?v=1.82.606"></script>
+<script src="qr.js?v=1.82.606"></script>
+<script src="voice.js?v=1.82.606"></script>
+<script src="instruments.js?v=1.82.606"></script>
+<script src="kart.js?v=1.82.606"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -996,6 +996,8 @@ select option,select optgroup{background:#1a1530;color:#fff}select option:checke
   <div class="app-section" id="sec-inputs">
   <div class="sl">MIDI keyboards &amp; drum kits</div>
   <div class="pnl"><div id="piDevs"></div><div class="pi-sub">Keys play chords on your current instrument (sustain pedal works). Drums (channel 10, or set the device to Drums) play the game's drum kit. Everyone in your room hears both.</div><div class="pi-wk"><label class="pi-ck"><input type="checkbox" id="piWhite"> <b>White keys mode</b>: play only the white keys and you're always in key (black keys do nothing)</label><div class="pi-line"><span>Key</span><select id="piRoot" aria-label="Key"></select><select id="piScale" aria-label="Scale"></select><span id="piWkHint" class="pi-sub" style="margin:0"></span></div></div><div id="piLast" class="pi-last"></div></div>
+  <div class="sl">Computer keyboard as a piano</div>
+  <div class="pnl"><div class="pi-line"><select id="piKb" aria-label="Computer keyboard"><option value="off">Off: the game's keys</option><option value="key">In key: white keys only, your key and scale</option><option value="piano">Piano: white and black keys</option></select><span class="pi-sub" style="margin:0">- and = change octave</span></div><div class="pi-sub" id="piKbHint"></div></div>
   <div class="sl">Guitar, bass or mic (audio interface)</div>
   <div class="pnl">
     <div class="pi-line"><select id="piAin" aria-label="Audio input"><option value="">Default input</option></select><button class="btn" id="piAinGo">&#9654; Start input</button></div>
@@ -5141,7 +5143,7 @@ document.getElementById("liveStop").onclick=function(){endLive();};
 /* your own playing, for the lights that follow it (Show tab), in your previews and stage view */
 /* the version label at the bottom of the sidebar: this page's version, a warning if a cached script is older,
    and the server's version once you're live (so you can tell Render has the new build) */
-var PAGE_VERSION="1.82.605",SERVER_VERSION="";
+var PAGE_VERSION="1.82.606",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -8087,6 +8089,24 @@ var PERFIN=(function(){
   var WK=[0,2,4,5,7,9,11],wmap={},whiteOn=false;try{whiteOn=localStorage.getItem("uk_midi_white")==="1";}catch(e){}
   function white(a){if(!whiteOn)return a;var idx=WK.indexOf(a%12);if(idx<0)return -1;var sc=SCALES[S.scale]||SCALES.Major,oct=Math.floor(a/12)-1,base=12*(oct+1)+S.root-(S.root>6?12:0);
     var m=base+sc[idx%sc.length]+12*Math.floor(idx/sc.length);return m>=0&&m<=127?m:-1;}
+  /* THE COMPUTER KEYBOARD AS A PIANO (Inputs → Computer keyboard). By where the key sits, whatever the keyboard's language:
+     In key: Z = your key's root, then up the scale along Z X C V B N M , . / ; Q W E R T Y U I O P the same an octave up.
+     Piano: Z = C, the same two rows are the white keys, the black keys on the row above each (S D  G H J  L ; and 2 3  5 6 7  9 0).
+     - and = move the octave. Off: the keys do what the game normally does. Chords work and the room hears every note */
+  var KB_LO=["KeyZ","KeyX","KeyC","KeyV","KeyB","KeyN","KeyM","Comma","Period","Slash"],KB_HI=["KeyQ","KeyW","KeyE","KeyR","KeyT","KeyY","KeyU","KeyI","KeyO","KeyP"],
+    KB_BLO={KeyS:1,KeyD:3,KeyG:6,KeyH:8,KeyJ:10,KeyL:13,Semicolon:15},KB_BHI={Digit2:1,Digit3:3,Digit5:6,Digit6:8,Digit7:10,Digit9:13,Digit0:15},
+    kbMode="off",kbDown={};try{kbMode=localStorage.getItem("uk_kb_mode")||"off";}catch(e){}
+  function kbNote(code){var lo=KB_LO.indexOf(code),hi=KB_HI.indexOf(code),oc=12*(S.oct+1);
+    if(kbMode==="key"){var i=lo>=0?lo:hi>=0?hi:-1;if(i<0)return -1;var sc=SCALES[S.scale]||SCALES.Major,base=oc+S.root-(S.root>6?12:0);if(hi>=0)i=hi;return base+sc[i%sc.length]+12*Math.floor(i/sc.length)+(hi>=0?12:0);}
+    if(kbMode==="piano"){var W=[0,2,4,5,7,9,11];if(lo>=0)return oc+W[lo%7]+12*Math.floor(lo/7);if(hi>=0)return oc+12+W[hi%7]+12*Math.floor(hi/7);if(KB_BLO[code]!==undefined)return oc+KB_BLO[code];if(KB_BHI[code]!==undefined)return oc+12+KB_BHI[code];}
+    return -1;}
+  function kbTyping(e){var t=e.target,tg=t&&t.tagName;return tg==="INPUT"||tg==="TEXTAREA"||tg==="SELECT"||(t&&t.isContentEditable);}
+  document.addEventListener("keydown",function(e){if(kbMode==="off"||kbTyping(e)||e.ctrlKey||e.metaKey||e.altKey)return;
+    if(e.code==="Minus"||e.code==="Equal"){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)try{mbOct(e.code==="Equal"?1:-1);}catch(x){}return;}
+    var m=kbNote(e.code);if(m<0||m>127)return;e.preventDefault();e.stopImmediatePropagation();if(e.repeat||kbDown[e.code]!==undefined)return;kbDown[e.code]=m;keyOn(m,0.8);},true);   /* first, before the game's own keys */
+  document.addEventListener("keyup",function(e){var m=kbDown[e.code];if(m===undefined)return;delete kbDown[e.code];e.preventDefault();e.stopImmediatePropagation();keyOff(m);},true);
+  window.addEventListener("blur",function(){Object.keys(kbDown).forEach(function(c){keyOff(kbDown[c]);});kbDown={};});   /* switching window: nothing stuck on */
+  function kbSet(v){Object.keys(kbDown).forEach(function(c){keyOff(kbDown[c]);});kbDown={};kbMode=v;try{localStorage.setItem("uk_kb_mode",v);}catch(e){}var h=$("piKbHint");if(h)h.innerHTML=v==="key"?"Z is your key's root; Z X C V B N M , . / go up the scale, Q to P the same an octave up. Black keys do nothing.":v==="piano"?"Z is C. White keys: Z to / and Q to P (an octave up). Black keys: S D, G H J, L ; and 2 3, 5 6 7, 9 0.":"The keys do what the game normally does.";}
   function onMsg(id,e){var d=e.data;if(!d||d.length<2)return;var st=d[0]&0xf0,ch=d[0]&0x0f,a=d[1],b=d.length>2?d[2]:0,role=roles[id]||"auto",isDrum=role==="drums"||(role==="auto"&&ch===9);
     if(role==="off")return;act[id]=Date.now();var dot=document.querySelector('#piDevs [data-id="'+CSS.escape(id)+'"] .pi-dot');if(dot){dot.classList.add("on");clearTimeout(dot._t);dot._t=setTimeout(function(){dot.classList.remove("on");},120);}
     if(st===0x90&&b>0){if(isDrum)drum(a,b/127);else{var w=white(a);if(w>=0){wmap[id+":"+a]=w;keyOn(w,b/127);}}}
@@ -8125,6 +8145,7 @@ var PERFIN=(function(){
     sec.addEventListener("change",function(e){var t=e.target;if(t.getAttribute("data-pi")==="role"){var id=t.closest(".pi-row").getAttribute("data-id");roles[id]=t.value;try{localStorage.setItem("uk_midi_roles",JSON.stringify(roles));}catch(x){}allOff();}
       if(t.id==="piMon"||t.id==="piFx")route();if(t.id==="piAinGain"&&ain)ain.g.gain.value=+t.value;if(t.id==="piAin"&&ainOn)ainStart();});
     $("piAinGo").addEventListener("click",function(){if(ainOn)ainStop();else ainStart();});
+    var kbs=$("piKb");if(kbs){kbs.value=kbMode;kbSet(kbMode);kbs.onchange=function(){kbSet(kbs.value);kbs.blur();};}
     /* white keys mode: the key and scale are the same ones as Play's (changing either changes both) */
     var pr=$("piRoot"),ps=$("piScale"),mr=$("sR"),ms=$("sS");if(pr&&ps&&mr&&ms){pr.innerHTML=mr.innerHTML;ps.innerHTML=ms.innerHTML;
       var syncK=function(){pr.value=String(S.root);ps.value=S.scale;var sc=SCALES[S.scale]||[],h=$("piWkHint");if(h)h.textContent=whiteOn?("C plays "+(ROOTS[S.root]||"")+(sc.length<7?" · "+sc.length+"-note scale: it carries on up past B":"")):"";};
@@ -8134,7 +8155,7 @@ var PERFIN=(function(){
     listDevs();render();
     try{if(localStorage.getItem("uk_midi_on")==="1"&&navigator.requestMIDIAccess)navigator.permissions.query({name:"midi"}).then(function(p){if(p.state==="granted")connect();}).catch(function(){});}catch(e){}}   /* connected before: straight back on */
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",build);else setTimeout(build,0);
-  return{connect:connect,on:function(id,data){onMsg(id,{data:data});},white:function(v){whiteOn=!!v;},state:function(){return{acc:!!acc,held:Object.keys(held).map(Number),sus:sus,ain:ainOn,last:lastTxt};}};
+  return{connect:connect,on:function(id,data){onMsg(id,{data:data});},white:function(v){whiteOn=!!v;},kb:function(v){kbSet(v);},kbNote:function(c){return kbNote(c);},state:function(){return{acc:!!acc,held:Object.keys(held).map(Number),sus:sus,ain:ainOn,last:lastTxt};}};
 })();
 window.ukPerfIn=PERFIN;   /* tests */
 
