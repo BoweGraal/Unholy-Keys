@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.596
+- Instruments feel instant: the audio library scheduled every note 0.1 s ahead by default; now 0.02 s (index.html and venue.html `initAudio`).
+- Game keyboard everywhere it fits on a phone (new shared `osk.js`): chat (SEND, EMOJI), your name, room codes (capitals only, GO), the instrument search (stage and phone instrument), stage name. Paste fields (YouTube links) and email keep the phone keyboard.
+- On stage: opening the instrument menu grows the instrument panel so only the performer shows at the top; closing shrinks it back.
+- Free dance on a phone (upright): Stop is red at the top of the left list (it was under the counter badge). Dance lists start below the stage and stop above the pads; the hand sticks sit beside the pads; the style tabs sit above the chat bar.
+- Test: jump on stage, open the instrument list, search with the game keyboard. Dance on a phone: nothing overlaps.
+
 ## v1.82.595
 - Phone zone bar: after you let go it waits 0.5 s before going back to root, so you can move your finger to another zone without root sneaking in. Tunable: `MB_RELEASE`.
 

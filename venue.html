@@ -85,23 +85,24 @@ body.tv-screen:not(.tv-embed) #couchJoin{display:block}#couchLayer.on~#couchJoin
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.595"></script>
-<script src="tune.js?v=1.82.595"></script>
-<script src="gfx.js?v=1.82.595"></script>
-<script src="chip.js?v=1.82.595"></script>
-<script src="assets.js?v=1.82.595"></script>
-<script src="art.js?v=1.82.595"></script>
-<script src="unholy.js?v=1.82.595"></script>
-<script src="hero.js?v=1.82.595"></script>
-<script src="supabase-config.js?v=1.82.595"></script>
-<script src="accounts.js?v=1.82.595"></script>
-<script src="slots-world.js?v=1.82.595"></script>
-<script src="chart2.js?v=1.82.595"></script>
-<script src="qr.js?v=1.82.595"></script>
-<script src="voice.js?v=1.82.595"></script>
-<script src="instruments.js?v=1.82.595"></script>
-<script src="kart.js?v=1.82.595"></script>
-<script src="explain.js?v=1.82.595"></script>
+<script src="px8.js?v=1.82.596"></script>
+<script src="tune.js?v=1.82.596"></script>
+<script src="gfx.js?v=1.82.596"></script>
+<script src="chip.js?v=1.82.596"></script>
+<script src="assets.js?v=1.82.596"></script>
+<script src="art.js?v=1.82.596"></script>
+<script src="unholy.js?v=1.82.596"></script>
+<script src="osk.js?v=1.82.596"></script>
+<script src="hero.js?v=1.82.596"></script>
+<script src="supabase-config.js?v=1.82.596"></script>
+<script src="accounts.js?v=1.82.596"></script>
+<script src="slots-world.js?v=1.82.596"></script>
+<script src="chart2.js?v=1.82.596"></script>
+<script src="qr.js?v=1.82.596"></script>
+<script src="voice.js?v=1.82.596"></script>
+<script src="instruments.js?v=1.82.596"></script>
+<script src="kart.js?v=1.82.596"></script>
+<script src="explain.js?v=1.82.596"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -306,6 +307,7 @@ body.practice #stageBtn,body.gaming #stageBtn{display:none!important}body.gaming
 #pushPick.jam{position:fixed;z-index:900}#pushPick .rw-train{background:linear-gradient(135deg,#d3549f,#7f77dd);border:2px solid #ffb3e0;color:#fff;font:700 12px 'Silkscreen',monospace;padding:8px 12px;cursor:pointer;min-height:40px;margin-left:8px}#pushPick .rw-back{background:#241c44;border:2px solid #5a4b98;color:#fff;font:700 12px 'Silkscreen',monospace;padding:8px 12px;cursor:pointer;min-height:40px}#pushPick .rw-hd{display:flex;gap:14px;align-items:center;margin:10px 0 6px}#pushPick .rw-hd canvas{width:96px;height:96px;image-rendering:pixelated;background:#1a1430;border:2px solid #3a2f63}#pushPick .pk-c.taken{opacity:.4;filter:grayscale(.7);cursor:not-allowed}#pushPick .pk-c.taken u{color:#3DF2FF}#pushPick .pk-tab b.bt{background:#F5C518;color:#000;padding:0 3px;font-size:9px}#pushPick .pk-c u.bot{color:#000;background:#F5C518;padding:1px 4px;font-size:9px;text-decoration:none}#pushPick .pk-c sup{position:absolute;top:4px;right:6px;color:#F5C518;font-size:10px}#pushPick .pk-c{position:relative}
 #gStage{display:none;position:fixed;left:0;right:0;bottom:0;height:52vh;z-index:60;background:#0b0818;border-top:3px solid #ff8ac8;box-shadow:0 -4px 0 #07040f;flex-direction:column}
 #gStage.on{display:flex}
+@media (max-width:899px){#gStage.big{height:calc(100% - 210px)}}   /* the instrument menu open on stage: room for it, just the performer showing at the top */
 #gStage .gs-hd{display:flex;align-items:center;gap:10px;padding:5px 10px;background:#140f26;font:700 11px 'Silkscreen',ui-monospace,monospace;color:#fff}#gStage .gs-hd b{color:#F5C518}#gStage .gs-hd span{flex:1;color:#9a93d8;font-size:9px}
 #gStage .gs-hd button{font:700 10px 'Silkscreen',ui-monospace,monospace;color:#fff;background:#241c40;border:2px solid #7F77DD;padding:4px 8px;cursor:pointer;box-shadow:2px 2px 0 #07040f}
 #gFrame{flex:1;width:100%;border:0;background:#0b0818}
@@ -956,6 +958,19 @@ body.gaming-free #dpad{display:none}
   #fdUI .fd-ring{width:104px;height:104px}#fdUI .fd-pads{gap:18px;bottom:60px}
   #fdUI .fd-subs{left:6px;right:6px}#fdUI .fd-subs button{padding:6px 8px;font-size:11px}#fdUI .fd-help{bottom:232px;font-size:11px;max-width:calc(100% - 150px)}
 }
+/* free dance on a phone held upright: the dance lists start below the stage (the performer stays clear) and end above the
+   pads; the hand sticks sit beside the pads instead of above them; the style tabs sit above the chat bar, not on it */
+@media (max-width:520px) and (orientation:portrait){
+  #fdUI .fd-col{top:clamp(150px,30vh,246px);bottom:218px;transform:none;gap:4px;justify-content:flex-start}#fdUI .fd-col button{height:auto;flex:1 1 0;min-height:22px;max-height:34px}
+  #fdUI .fd-pads{bottom:104px}
+  #fdUI .fd-hand{bottom:auto;margin:0}
+  #fdUI .fd-hand[data-h="0"]{left:-70px;top:44px}
+  #fdUI .fd-hand[data-h="1"]{right:-70px;top:0}
+  #fdUI .fd-subs{bottom:64px;right:66px}
+  #fdUI .fd-help{bottom:252px}
+}
+/* Stop dancing: red, top of the left list */
+#fdUI .fd-col button.fd-stop{background:#8f2433;border-color:#ff6b7d;color:#fff}#fdUI .fd-col button.fd-stop:active{background:#b8323c}
 body.gaming-free #moveCtl{display:none}
 #fdUI .fd-act{flex-direction:row;font-size:11px;padding:5px 2px}
 body.gaming-free #hudBR{display:none}
@@ -2147,6 +2162,7 @@ function initAudio(){
   if(started)return;
   started=true;
   try{if(navigator.audioSession)navigator.audioSession.type="playback";}catch(e){}   /* iPhone: don't let the silent switch mute the show */
+  try{Tone.context.lookAhead=0.02;}catch(e){}   /* notes on time: Tone's default 0.1 s look-ahead is a delay you feel */
   Tone.start();
   lim=new Tone.Limiter(-1).toDestination();
   masterVol=new Tone.Volume(-6).connect(lim);
@@ -3599,48 +3615,12 @@ var chatInp=document.getElementById("chatText");
 chatInp.addEventListener("focus",function(){document.getElementById("talkBtn").classList.add("on");held={up:false,down:false,left:false,right:false};joyEnd();});
 chatInp.addEventListener("blur",function(){document.getElementById("talkBtn").classList.remove("on");});
 chatInp.addEventListener("keydown",function(e){if(e.key==="Escape"){chatInp.blur();}});
-/* ---- chat on a phone: the game's own keyboard (the Sweep's look) instead of the phone's. SEND sends straight away.
-   The EMOJI key hands over to the phone's keyboard for emoji / other languages. A computer keeps its real keyboard. ---- */
-var CHATOSK=(function(){
-  var touch=window.matchMedia&&matchMedia("(hover:none) and (pointer:coarse)").matches,el=null,up=true,nat=false,rep=null;
-  if(!touch)return{h:function(){return 0;}};
-  function lock(on){if(on){chatInp.setAttribute("readonly","");chatInp.setAttribute("inputmode","none");}else{chatInp.removeAttribute("readonly");chatInp.removeAttribute("inputmode");}}
-  lock(true);
-  var css=document.createElement("style");css.textContent=
-    "#chatOsk{position:fixed;left:0;right:0;bottom:0;z-index:301;display:none;padding:6px 4px calc(env(safe-area-inset-bottom,0px) + 8px);background:rgba(21,18,31,.97);border-top:2px solid #5b2d8e;touch-action:manipulation;user-select:none;-webkit-user-select:none}"+
-    "#chatOsk.on{display:block}#chatOsk .kr{display:flex;justify-content:center;gap:4px;margin:4px 0}"+
-    "#chatOsk button{flex:1 1 0;max-width:44px;height:46px;border:0;border-radius:6px;background:#3a3550;color:#fff;font:900 17px 'Silkscreen',ui-monospace,monospace;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}"+
-    "#chatOsk button:active,#chatOsk button.dn{background:#5b2d8e}#chatOsk button.kw{max-width:66px;flex-grow:1.5;background:#5a4a6a;font-size:13px}"+
-    "#chatOsk button.sp{max-width:none;flex-grow:4}#chatOsk button.go{max-width:96px;flex-grow:2.2;background:#D354A0;font-size:14px}#chatOsk button.sh.on{background:#F5C518;color:#2a1a00}"+
-    "body.chat-osk #chatSend{display:none}";
-  document.head.appendChild(css);
-  function rows(){var L=["1234567890","QWERTYUIOP","ASDFGHJKL","ZXCVBNM"];return up?L:L.map(function(r){return r.toLowerCase();});}
-  function draw(){var R=rows();
-    el.innerHTML=R.map(function(r,i){return '<div class="kr">'+(i===3?'<button class="kw sh'+(up?' on':'')+'" data-a="sh">&#8679;</button>':'')+r.split("").map(function(c){return '<button data-k="'+c+'">'+c+'</button>';}).join("")+(i===3?'<button class="kw" data-a="bs">&#9003;</button>':'')+'</div>';}).join("")+
-      '<div class="kr"><button class="kw" data-a="nat" style="font-size:10px" title="Your phone keyboard (emoji, other languages)">EMOJI</button><button data-k="?">?</button><button data-k="!">!</button><button class="sp" data-k=" ">SPACE</button><button data-k=",">,</button><button data-k=".">.</button><button class="go" data-a="go">SEND</button></div>';}
-  function fire(){try{chatInp.dispatchEvent(new Event("input",{bubbles:true}));}catch(e){}}
-  function key(k,a){
-    if(a==="go"){close();sendChat();return;}
-    if(a==="bs"){chatInp.value=chatInp.value.slice(0,-1);if(!chatInp.value)setUp(true);fire();return;}
-    if(a==="sh"){setUp(!up);return;}
-    if(a==="nat"){nat=true;close(true);lock(false);setTimeout(function(){chatInp.focus();},30);return;}
-    if(chatInp.value.length>=300)return;chatInp.value+=k;fire();
-    if(up&&/[A-Za-z]/.test(k))setUp(false);   /* like a phone: a capital to start, then small letters */
-    if(/[.!?]/.test(k))setUp(true);}
-  function setUp(v){if(up===v)return;up=v;draw();}
-  function stopRep(){if(rep){clearTimeout(rep);clearInterval(rep);rep=null;}}
-  function open(){if(nat)return;if(!el){el=document.createElement("div");el.id="chatOsk";el.className="noin";document.body.appendChild(el);
-      el.addEventListener("pointerdown",function(e){e.preventDefault();e.stopPropagation();var b=e.target.closest("button");if(!b)return;b.classList.add("dn");var a=b.getAttribute("data-a");key(b.getAttribute("data-k"),a);
-        if(a==="bs"){stopRep();rep=setTimeout(function(){rep=setInterval(function(){key(null,"bs");},70);},420);}});   /* hold ⌫ to keep deleting */
-      ["pointerup","pointercancel","pointerleave"].forEach(function(n){el.addEventListener(n,function(){stopRep();Array.prototype.forEach.call(el.querySelectorAll(".dn"),function(b){b.classList.remove("dn");});});});
-      ["touchstart","touchend","click","mousedown"].forEach(function(n){el.addEventListener(n,function(e){e.preventDefault();e.stopPropagation();},{passive:false});});}
-    up=!chatInp.value||/[.!?]\s*$/.test(chatInp.value);draw();el.classList.add("on");document.body.classList.add("chat-osk");
-    try{CHATKB.place();}catch(e){}}
-  function close(keepFocus){stopRep();if(el)el.classList.remove("on");document.body.classList.remove("chat-osk");if(!keepFocus)try{chatInp.blur();}catch(e){}try{CHATKB.place();}catch(e){}}
-  chatInp.addEventListener("focus",function(){if(!nat)open();});
-  chatInp.addEventListener("blur",function(){if(nat){nat=false;lock(true);return;}close(true);});
-  return{h:function(){return el&&el.classList.contains("on")?el.offsetHeight:0;},open:open,close:close,get on(){return !!(el&&el.classList.contains("on"));}};
-})();window.CHATOSK=CHATOSK;
+/* ---- the game's own keyboard (osk.js) on a phone: chat (SEND sends at once, EMOJI hands over to the phone keyboard) ---- */
+var CHATOSK={h:function(){return window.UKOSK&&UKOSK.target===chatInp?UKOSK.h():0;}};window.CHATOSK=CHATOSK;
+if(window.UKOSK)UKOSK.attach(chatInp,{go:"SEND",emoji:true,onGo:function(){sendChat();},onShow:function(){try{CHATKB.place();}catch(e){}},onHide:function(){try{CHATKB.place();}catch(e){}}});
+/* the menu's boxes: your name, room codes */
+if(window.UKOSK){[["inName",{go:"DONE"}],["inRoom",{go:"GO",caps:true}],["hpCode",{go:"GO",caps:true}]].forEach(function(x){var e=document.getElementById(x[0]);if(e)UKOSK.attach(e,x[1]);});}
+
 var KEYDIR={ArrowUp:"up",KeyW:"up",ArrowDown:"down",KeyS:"down",ArrowLeft:"left",KeyA:"left",ArrowRight:"right",KeyD:"right"};
 document.addEventListener("keydown",function(e){
   if(!document.getElementById("venue").classList.contains("on"))return;
@@ -4747,7 +4727,7 @@ var GAME=(function(){
     var ui=document.getElementById("fdUI"),L=ui.querySelector(".fd-l"),R=ui.querySelector(".fd-r");
     function act(label,fn,title){var b=document.createElement("button");b.className="fd-act";b.innerHTML=label;b.title=title;b.onclick=function(e){e.stopPropagation();b.blur();fn();};return b;}
     function pxi(n,k){var sz=ART.UI.iconSize(n);return '<i class="pxi" style="width:'+sz[0]*k+'px;height:'+sz[1]*k+'px;background-image:url('+ART.UI.icon(n,"#ffffff")+')"></i>';}
-    R.appendChild(act(pxi("cross",2)+"Stop",function(){stop();},"Stop dancing (Esc)"));
+    var stB=act(pxi("cross",2)+"Stop",function(){stop();},"Stop dancing (Esc)");stB.classList.add("fd-stop");L.insertBefore(stB,L.firstChild);   /* left side, red: clear of the counter badge top right */
     Array.prototype.forEach.call(ui.querySelectorAll(".fd-mini button[data-r]"),function(mb){mb.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();mb.blur();react(mb.getAttribute("data-r"));});});
     Array.prototype.forEach.call(ui.querySelectorAll(".fd-turn"),function(tb){tb.addEventListener("pointerdown",function(e){e.preventDefault();e.stopPropagation();tb.blur();turnTap(+tb.getAttribute("data-turn"));tb.classList.add("pop");setTimeout(function(){tb.classList.remove("pop");},140);});});
     var placeTurns=function(){var pads=ui.querySelector(".fd-pads");if(!pads)return;var r=pads.getBoundingClientRect();if(!r.width)return;
@@ -13030,14 +13010,15 @@ var STAGEUP=(function(){
     b.innerHTML=me?"&#9660; Leave stage":song?"&#127908; Stage closed (song on)":full?"&#127908; Stage full (3/3)":"&#127908; Jump on stage"+(list.length?" ("+list.length+"/3)":"");}
   function open(){var f=el("gFrame"),w=el("gStage");if(!f||w.classList.contains("on"))return;
     f.src="index.html?guest&root="+root+"&scale="+encodeURIComponent(perfScale||"Major")+"&v="+encodeURIComponent(PAGE_VERSION);w.classList.add("on");document.body.classList.add("on-stage");}
-  function close(){var f=el("gFrame"),w=el("gStage");if(!w||!w.classList.contains("on"))return;try{f.contentWindow.postMessage({uk:"gend"},"*");}catch(e){}w.classList.remove("on");document.body.classList.remove("on-stage");setTimeout(function(){if(!w.classList.contains("on"))f.src="about:blank";},300);delete P[myId];}
+  function close(){var f=el("gFrame"),w=el("gStage");if(!w||!w.classList.contains("on"))return;try{f.contentWindow.postMessage({uk:"gend"},"*");}catch(e){}w.classList.remove("on","big");document.body.classList.remove("on-stage");setTimeout(function(){if(!w.classList.contains("on"))f.src="about:blank";},300);delete P[myId];}
   function off(id){var v=V[id];if(v){delete V[id];try{v.rel();}catch(e){}setTimeout(function(){try{v.kill();}catch(e){}},500);}var p=P[id];if(p&&p.on){p.on=false;p.off=Date.now();}}
   function vis(id,m){var p=P[id]||(P[id]={midi:60,on:false,t0:0,off:0,n:0,inst:""});if(m.inst)p.inst=m.inst;if(m.on){p.midi=+m.midi;p.on=true;p.t0=Date.now();p.n++;}else if(p.on){p.on=false;p.off=Date.now();}}
   function play(m){off(m.id);vis(m.id,m);if(!m.on||!audioReady)return;var mi=+m.midi;if(!(mi>=0&&mi<=127))return;var ins=findInst(m.inst||"piano");if(!ins)return;if(ins.t==="samp"&&!samplers[ins.id]){loadSamp(ins.id);return;}
     var v=mkVoice(Tone.Frequency(mi,"midi").toNote(),ins.id);if(!v)return;if(m.mode==="impact")v.ar("32n");else if(m.mode==="staccato")v.ar("16n");else v.atk();V[m.id]=v;}
   window.addEventListener("message",function(e){var m=e.data,f=el("gFrame");if(!m||!m.uk||!f||e.source!==f.contentWindow)return;
     if(m.uk==="gnote"){if(!me)return;vis(myId,m);wsSend({type:"gnote",on:m.on?1:0,midi:m.midi,inst:m.inst,mode:m.mode});}
-    if(m.uk==="gleave"){wsSend({type:"stage-leave"});close();}});
+    if(m.uk==="gleave"){wsSend({type:"stage-leave"});close();}
+    if(m.uk==="gbig"){var w=el("gStage");if(w)w.classList.toggle("big",!!m.on);}});
   function wire(){var b=el("stageBtn");if(b)b.onclick=function(e){e.preventDefault();b.blur();if(me){wsSend({type:"stage-leave"});close();}else wsSend({type:"stage-join"});};
     var lv=el("gsLeave");if(lv)lv.onclick=function(){wsSend({type:"stage-leave"});close();};btn();}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",wire);else setTimeout(wire,0);
@@ -13189,7 +13170,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a||document.body.classList.contains("watching"))return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill,start:start,get pos(){return a?a.currentTime:-1;}};
 })();window.ukMenuMusic=function(){return MENUMUSIC;};
-var PAGE_VERSION="1.82.595",SERVER_VERSION="";
+var PAGE_VERSION="1.82.596",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -14753,8 +14734,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.595"></script>
-<script src="keyquest.js?v=1.82.595"></script>
+<script src="lab.js?v=1.82.596"></script>
+<script src="keyquest.js?v=1.82.596"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and
