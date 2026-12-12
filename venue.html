@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Unholy Keys Play">
 <title>Unholy Keys — Live</title>
-<script src="dlg.js?v=1.82.630"></script>
+<script src="dlg.js?v=1.82.631"></script>
 <script>/* low detail mode: drawing at 1x instead of the screen's 2x is 4 times fewer pixels a frame, the biggest win on an
    older phone (pixel art barely changes). Turned on from the network readout, or by itself when a game keeps dropping frames */
 var UKLOW=false;try{UKLOW=localStorage.getItem("uk_low")==="1";}catch(e){}
@@ -89,25 +89,25 @@ body.tv-screen:not(.tv-embed) #couchJoin{display:block}#couchLayer.on~#couchJoin
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.630"></script>
-<script src="tune.js?v=1.82.630"></script>
-<script src="gfx.js?v=1.82.630"></script>
-<script src="chip.js?v=1.82.630"></script>
-<script src="assets.js?v=1.82.630"></script>
-<script src="art.js?v=1.82.630"></script>
-<script src="unholy.js?v=1.82.630"></script>
-<script src="osk.js?v=1.82.630"></script>
-<script src="kit.js?v=1.82.630"></script>
-<script src="hero.js?v=1.82.630"></script>
-<script src="supabase-config.js?v=1.82.630"></script>
-<script src="accounts.js?v=1.82.630"></script>
-<script src="slots-world.js?v=1.82.630"></script>
-<script src="chart2.js?v=1.82.630"></script>
-<script src="qr.js?v=1.82.630"></script>
-<script src="voice.js?v=1.82.630"></script>
-<script src="instruments.js?v=1.82.630"></script>
-<script src="kart.js?v=1.82.630"></script>
-<script src="explain.js?v=1.82.630"></script>
+<script src="px8.js?v=1.82.631"></script>
+<script src="tune.js?v=1.82.631"></script>
+<script src="gfx.js?v=1.82.631"></script>
+<script src="chip.js?v=1.82.631"></script>
+<script src="assets.js?v=1.82.631"></script>
+<script src="art.js?v=1.82.631"></script>
+<script src="unholy.js?v=1.82.631"></script>
+<script src="osk.js?v=1.82.631"></script>
+<script src="kit.js?v=1.82.631"></script>
+<script src="hero.js?v=1.82.631"></script>
+<script src="supabase-config.js?v=1.82.631"></script>
+<script src="accounts.js?v=1.82.631"></script>
+<script src="slots-world.js?v=1.82.631"></script>
+<script src="chart2.js?v=1.82.631"></script>
+<script src="qr.js?v=1.82.631"></script>
+<script src="voice.js?v=1.82.631"></script>
+<script src="instruments.js?v=1.82.631"></script>
+<script src="kart.js?v=1.82.631"></script>
+<script src="explain.js?v=1.82.631"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -3191,9 +3191,11 @@ function handleMsg(msg){
   }
   if(t==="vibe"){VIBE_ON=!!msg.on;return;}
   if(t==="noperf"){NOPERF=!!msg.v;return;}
+  if(t==="solo"){SOLOFX.on(!!msg.on);return;}
+  if(t==="pluck"){SOLOFX.pluck(+msg.m,+msg.v);return;}
   if(t==="stage-snd"){try{STAGEUP.snd(msg);}catch(e){}return;}
   if(t==="room-state"){if(msg.vibe!==undefined)VIBE_ON=!!msg.vibe;if(msg.av!==undefined)TVSYNC.av(msg.av);if(msg.tvp)TVSYNC.set(msg.tvp);if(msg.band)ART.BAND.set(msg.band.m,msg.band.p);if(msg.stage)setTimeout(function(){STAGEUP.onList(msg.stage);},0);SRV.reported(msg.host,msg.hostName);if(msg.round&&msg.round.tug)setTimeout(function(){MOSH.onTug({s:msg.round.tug});},0);if(msg.version){SERVER_VERSION=String(msg.version).slice(0,20);showVersion();}
-    myId=msg.yourId||msg.myId;NOPERF=!!msg.noPerf;setTimeout(function(){try{LAN.hi();}catch(e){}},300);if(RESTARTING){RESTARTING=0;netToast("Back in!","#4CC38A");}
+    myId=msg.yourId||msg.myId;NOPERF=!!msg.noPerf;try{SOLOFX.on(!!msg.solo);}catch(e){}setTimeout(function(){try{LAN.hi();}catch(e){}},300);if(RESTARTING){RESTARTING=0;netToast("Back in!","#4CC38A");}
     viewers={}; /* fresh list: after a reconnect the old one still held everyone, including a stale copy of you */
     if(Array.isArray(msg.viewers)){
       msg.viewers.forEach(function(v){
@@ -13170,6 +13172,31 @@ function perfKind(){if(PERF.drumAt&&Date.now()-PERF.drumAt<5000)return "drumkit"
   if(PERF.id!==activeInst){var ins=findInst(activeInst);PERF.id=activeInst;PERF.kind=ART.INST.kindOf(activeInst,ins&&ins.l);PERF.band=ART.INST.section(activeInst,ins&&ins.l);}return PERF.kind;}
 var PERF_S=3;
 var NOPERF=false;   /* the host turned the performer off: no one on the stage, no performer walking the floor */
+/* ---- GUITAR SOLO: the performer hits Solo and their playing takes over the room. A spotlight and a glow on them, and
+   every string they pick fires something right away: a bolt of light from the guitar up into the room, across by pitch
+   (low notes left, high notes right, higher = further up), coloured by the note, with sparks where it lands. Plucks come
+   from the performer page (audio in onsets, or MIDI keys) as {type:"pluck",m,v} ---- */
+var SOLOFX=(function(){var on=false,t0=0,bolts=[],sparks=[],last=0,lastM=60;
+  function col(m,a){var h=((((m%12)+12)%12)*30+330)%360;return "hsla("+h+",95%,62%,"+(a===undefined?1:a)+")";}
+  function setOn(v){if(v===on)return;on=v;t0=Date.now();if(v)try{netToast("\uD83C\uDFB8 GUITAR SOLO!","#FF4FD8");}catch(e){}}
+  function pluck(m,v){if(!(m>=20&&m<=110))m=lastM;lastM=m;v=Math.max(0.15,Math.min(1,v||0.5));var now=Date.now();if(!on&&now-last>4000)return;last=now;
+    var px=(window.__perfAt&&window.__perfAt[0])||W/2,py=(window.__perfAt&&window.__perfAt[1])||H*0.3,u=Math.max(0,Math.min(1,(m-40)/48));
+    var tx=W*(0.08+0.84*u)+(Math.random()-0.5)*W*0.06,ty=Math.max(20,H*(0.62-0.5*u)-Math.random()*H*0.08);
+    bolts.push({x0:px+6,y0:py-10,x1:tx,y1:ty,m:m,v:v,t:now,seed:Math.random()*1000});if(bolts.length>24)bolts.shift();
+    var n=6+Math.round(v*10);for(var i=0;i<n;i++){var a=Math.random()*Math.PI*2,sp=1.5+Math.random()*4*v;sparks.push({x:tx,y:ty,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-1.2,t:now,m:m,life:500+Math.random()*500});}
+    if(sparks.length>400)sparks.splice(0,sparks.length-400);}
+  function under(g,px,py){var now=Date.now();if(!on&&!bolts.length&&!sparks.length)return;
+    if(on){var k=Math.min(1,(now-t0)/400),pulse=0.75+0.25*Math.sin(now/120);g.save();g.globalAlpha=0.22*k*pulse;var grd=g.createRadialGradient(px,py-20,4,px,py-20,140);grd.addColorStop(0,col(lastM,1));grd.addColorStop(1,col(lastM,0));g.fillStyle=grd;g.fillRect(px-150,py-170,300,300);
+      g.globalAlpha=0.12*k;g.fillStyle="#fff";g.beginPath();g.moveTo(px-14,0);g.lineTo(px+14,0);g.lineTo(px+70,py+30);g.lineTo(px-70,py+30);g.closePath();g.fill();g.restore();}}   /* the spotlight and their glow */
+  function over(g){var now=Date.now();if(!bolts.length&&!sparks.length)return;g.save();g.imageSmoothingEnabled=false;
+    bolts=bolts.filter(function(b){var a=1-(now-b.t)/380;if(a<=0)return false;var segs=7,dx=(b.x1-b.x0)/segs,dy=(b.y1-b.y0)/segs,x=b.x0,y=b.y0;
+      g.globalAlpha=a;g.strokeStyle=col(b.m);g.lineWidth=2+b.v*4;g.beginPath();g.moveTo(x,y);for(var i=1;i<=segs;i++){var j=i<segs?Math.sin(b.seed+i*2.3)*10*b.v:0;g.lineTo(b.x0+dx*i+j,b.y0+dy*i+j*0.4);}g.stroke();
+      g.strokeStyle="rgba(255,255,255,"+(a*0.8)+")";g.lineWidth=1+b.v;g.stroke();
+      if(now-b.t<120){g.globalAlpha=a*0.6;g.fillStyle=col(b.m);var r=10+b.v*18;g.beginPath();g.arc(b.x1,b.y1,r,0,7);g.fill();}return true;});
+    sparks=sparks.filter(function(p){var age=now-p.t;if(age>p.life)return false;var f=age/16;p.x+=p.vx;p.y+=p.vy;p.vy+=0.12;g.globalAlpha=1-age/p.life;g.fillStyle=age<120?"#fff":col(p.m);var sz=age<200?4:3;g.fillRect(Math.round(p.x),Math.round(p.y),sz,sz);return true;});
+    g.restore();}
+  return{on:setOn,pluck:pluck,under:under,over:over,get active(){return on;},get n(){return bolts.length+"/"+sparks.length;}};})();
+window.ukSolo=SOLOFX;
 function drawPerformer(x,y){
   if(NOPERF)return;
   if(typeof DRAGON!=="undefined"&&DRAGON.on){DRAGON.perfPos(x,y);if(DRAGON.hidePerf())return;}   /* dragon riders: gone demonic, down in the organ */
@@ -13297,7 +13324,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a||document.body.classList.contains("watching"))return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill,start:start,get pos(){return a?a.currentTime:-1;}};
 })();window.ukMenuMusic=function(){return MENUMUSIC;};
-var PAGE_VERSION="1.82.630",SERVER_VERSION="";
+var PAGE_VERSION="1.82.631",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -14688,7 +14715,7 @@ function renderLoop(){
     var pfc=document.getElementById("perfFront"),mainCtx=ctx,useFront=pfc&&JT.k>0.02;
     if(pfc){var pfg=pfc.getContext("2d");pfg.clearRect(0,0,pfc.width,pfc.height);if(useFront){pfg.imageSmoothingEnabled=false;pfg.globalAlpha=ctx.globalAlpha;ctx=pfg;}}
     try{
-    window.__perfAt=[perfPx,perfPy];drawPerformer(perfPx,perfPy);STAGEUP.draw(perfPx,perfPy);
+    window.__perfAt=[perfPx,perfPy];try{SOLOFX.under(ctx,perfPx,perfPy);}catch(e){}drawPerformer(perfPx,perfPy);STAGEUP.draw(perfPx,perfPy);try{SOLOFX.over(ctx,perfPx,perfPy);}catch(e){}
     ART.envFx(ctx,LAYV,H,perfPx,perfPy,3,Date.now(),2);
     var pcAge=crowdAge();if(pcAge<ART.CROWD_MS&&CROWD.kind!=="lasers"&&CROWD.kind!=="float")ART.crowdFx(ctx,CROWD.kind,perfPx,perfPy,3,pcAge,3,null,null);
     }finally{if(ctx!==mainCtx){ctx.globalAlpha=1;ctx=mainCtx;}}
@@ -14873,8 +14900,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.630"></script>
-<script src="keyquest.js?v=1.82.630"></script>
+<script src="lab.js?v=1.82.631"></script>
+<script src="keyquest.js?v=1.82.631"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and
