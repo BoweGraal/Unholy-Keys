@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.626 (server change: redeploy Render)
+- **No stand-in "PERFORMER" after a server restart.** When the server restarts (a Render deploy) your hosted room comes back under the same code, but it came back with a default performer called "Performer" and forgot Performer ON/OFF. The host's page now sends its name, look and "no performer" when it reclaims the room, and everyone's venue updates. Check: host, redeploy Render, wait for "Back in!": no rando on stage.
+
 ## v1.82.625
 - **Zone badge follows the keyboard.** On stage from a computer, holding Space / Space+D / Space+E / Space+3 now shows on the ROOT badge and lights the matching zone (it only followed the touch zone bar, so it sat on ROOT).
 

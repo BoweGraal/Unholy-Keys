@@ -689,7 +689,7 @@ var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.625";
+var VERSION = "1.82.626";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);
@@ -810,6 +810,7 @@ function onMessage(ws, raw, isBinary) {
     if (rr.performer && rr.performer !== ws) { var old = rr.performer; old.role = null; old.room = null; try { old.terminate(); } catch (e) {} }   /* a stale socket that hadn't noticed it was dead */
     if (rr.goneT) { clearTimeout(rr.goneT); rr.goneT = null; }
     rr.performer = ws; ws.room = rc; ws.role = "performer";
+    if (msg.name) rr.performerName = str(msg.name, 24) || rr.performerName; if (msg.look) rr.performerLook = look(msg.look); if (msg.noPerf !== undefined) rr.noPerf = !!msg.noPerf; broadcast(rc, { type: "noperf", v: rr.noPerf ? 1 : 0 });   /* back from a restart (or a reconnect): the performer's name, look and "no performer" come back too, not a stand-in called Performer */
     send(ws, { type: "room-resumed", room: rc, key: rr.key, version: VERSION, host: HOSTED, hostName: HOST_NAME });
     rr.viewers.forEach(function(v, vid) { send(ws, { type: "viewer-join", id: vid, name: v.name, x: v.x, y: v.y, color: v.color, look: v.look }); });
     send(ws, { type: "viewer-count", count: rr.viewers.size });
