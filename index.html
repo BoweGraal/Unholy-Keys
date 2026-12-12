@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Unholy Keys">
 <title>Unholy Keys</title>
-<script src="dlg.js?v=1.82.624"></script>
+<script src="dlg.js?v=1.82.625"></script>
 <script>/* opening the site lands on the main menu (venue.html), on a PC as well as a phone. The studio (this page) opens with ?studio,
    or ?host, ?instrument, ?guest etc. (the main menu's Studio button, hosting, the phone instrument) */
 (function(){try{var q=location.search;
@@ -53,18 +53,18 @@
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="chip.js?v=1.82.624"></script>
-<script src="gfx.js?v=1.82.624"></script>
-<script src="px8.js?v=1.82.624"></script>
-<script src="assets.js?v=1.82.624"></script>
-<script src="art.js?v=1.82.624"></script>
-<script src="osk.js?v=1.82.624"></script>
-<script src="kit.js?v=1.82.624"></script>
-<script src="slots-world.js?v=1.82.624"></script>
-<script src="qr.js?v=1.82.624"></script>
-<script src="voice.js?v=1.82.624"></script>
-<script src="instruments.js?v=1.82.624"></script>
-<script src="kart.js?v=1.82.624"></script>
+<script src="chip.js?v=1.82.625"></script>
+<script src="gfx.js?v=1.82.625"></script>
+<script src="px8.js?v=1.82.625"></script>
+<script src="assets.js?v=1.82.625"></script>
+<script src="art.js?v=1.82.625"></script>
+<script src="osk.js?v=1.82.625"></script>
+<script src="kit.js?v=1.82.625"></script>
+<script src="slots-world.js?v=1.82.625"></script>
+<script src="qr.js?v=1.82.625"></script>
+<script src="voice.js?v=1.82.625"></script>
+<script src="instruments.js?v=1.82.625"></script>
+<script src="kart.js?v=1.82.625"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -2124,7 +2124,7 @@ function selInst(id){var ins=findInst(id);if(!ins)return;if(ins.t==="samp"&&!sam
   renderInst();updBdg();updJInfo();renderHkGrid();if(typeof pkCard==="function")pkCard();
   if(jamOn){renderJamHkStrip();var jSel=document.getElementById("jInstSel");if(jSel)jSel.value=id;showJamToast(ins.l,"#EF9F27");}mbInstLabel();saveSession();}
 function updBdg(){var b=document.getElementById("iBdg"),ins=findInst(S.eng);if(!ins||!b)return;if(ins.t==="samp"){if(loading[ins.id]){b.style.cssText="background:#F5C51833;color:#F5C518";b.textContent="Loading "+ins.l+"...";}else if(samplers[ins.id]){b.style.cssText="background:#1D9E7533;color:#1D9E75";b.textContent=ins.l+" (VST)";}else{b.style.cssText="background:#F5C51833;color:#F5C518";b.textContent=ins.l;}}else{b.style.cssText="background:"+ins.catC+"33;color:"+ins.catC;b.textContent=ins.l;}}
-function updModInd(){var el=document.getElementById("modInd"),mod=getMod();if(!el)return;el.textContent=RLBL[mod];el.style.cssText="background:"+RCLR[mod]+"22;color:"+RCLR[mod];updJamHud();}
+function updModInd(){try{if(mobileOn)mbPaint();}catch(e){}var el=document.getElementById("modInd"),mod=getMod();if(!el)return;el.textContent=RLBL[mod];el.style.cssText="background:"+RCLR[mod]+"22;color:"+RCLR[mod];updJamHud();}
 function rebuild(){layout=buildLayout();renderGrid();buildJMini();renderRelKeys();}
 /* ── Hotkey pop-ups ──
    Every hotkey shows what it just did in big letters, in jam mode and the normal view, so an
@@ -2355,7 +2355,7 @@ function mbSortSlide(){var sl=document.getElementById("mb-slide");if(!sl)return;
   var srt=segs.slice().sort(function(a,b){return k(a)-k(b);});if(srt.some(function(z,i){return z!==segs[i];}))srt.forEach(function(z){sl.appendChild(z);});}
 function mbNoteName(reg,dir){var m=layout[reg+"-"+dir];return m===undefined?"":m2n(m);}
 function mbPaint(){
-  if(!mobileOn)return;var reg=mbReg(),clr=RCLR[reg]||"#7F77DD";
+  if(!mobileOn)return;var reg=mbReg();if(reg==="none")try{reg=getMod()||"none";}catch(e){}var clr=RCLR[reg]||"#7F77DD";   /* a zone held on the keyboard (Space, D, E, 3: a computer on stage) shows too */
   Array.prototype.forEach.call(document.querySelectorAll("#mb-slide .mb-seg"),function(z){var zr=z.getAttribute("data-reg");z.classList.toggle("on",zr===reg);z.style.setProperty("--sc",RCLR[zr]||"#7F77DD");
     z.querySelector("span").textContent=["up","left","down","right"].map(function(d){return mbNoteName(zr,d);}).join(" ");});
   mbSortSlide();
@@ -5153,7 +5153,7 @@ document.getElementById("liveStop").onclick=function(){endLive();};
 /* your own playing, for the lights that follow it (Show tab), in your previews and stage view */
 /* the version label at the bottom of the sidebar: this page's version, a warning if a cached script is older,
    and the server's version once you're live (so you can tell Render has the new build) */
-var PAGE_VERSION="1.82.624",SERVER_VERSION="";
+var PAGE_VERSION="1.82.625",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
