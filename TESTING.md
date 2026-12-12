@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.622
+- **Jam: play a song while hanging out, no game.** Host → Host controls (start game screen) → JAM · JUST HANG WITH MUSIC: ▶ next to any song plays it now for the room; it carries on down the playlist. Next song / Stop the music while it plays. Stage stays open, everyone can dance and jump up. Starting a game stops the jam music first.
+
 ## v1.82.621
 - **Zone bar: a new key press goes straight to root.** After you let go of the zone bar, the 0.5 s grace (to move your finger to another zone) now ends the moment you press a note key, so that note plays at root instead of the old zone. Still holding a zone works as before.
 
