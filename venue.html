@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Unholy Keys Play">
 <title>Unholy Keys — Live</title>
-<script src="dlg.js?v=1.82.635"></script>
+<script src="dlg.js?v=1.82.636"></script>
 <script>/* low detail mode: drawing at 1x instead of the screen's 2x is 4 times fewer pixels a frame, the biggest win on an
    older phone (pixel art barely changes). Turned on from the network readout, or by itself when a game keeps dropping frames */
 var UKLOW=false;try{UKLOW=localStorage.getItem("uk_low")==="1";}catch(e){}
@@ -89,25 +89,25 @@ body.tv-screen:not(.tv-embed) #couchJoin{display:block}#couchLayer.on~#couchJoin
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.635"></script>
-<script src="tune.js?v=1.82.635"></script>
-<script src="gfx.js?v=1.82.635"></script>
-<script src="chip.js?v=1.82.635"></script>
-<script src="assets.js?v=1.82.635"></script>
-<script src="art.js?v=1.82.635"></script>
-<script src="unholy.js?v=1.82.635"></script>
-<script src="osk.js?v=1.82.635"></script>
-<script src="kit.js?v=1.82.635"></script>
-<script src="hero.js?v=1.82.635"></script>
-<script src="supabase-config.js?v=1.82.635"></script>
-<script src="accounts.js?v=1.82.635"></script>
-<script src="slots-world.js?v=1.82.635"></script>
-<script src="chart2.js?v=1.82.635"></script>
-<script src="qr.js?v=1.82.635"></script>
-<script src="voice.js?v=1.82.635"></script>
-<script src="instruments.js?v=1.82.635"></script>
-<script src="kart.js?v=1.82.635"></script>
-<script src="explain.js?v=1.82.635"></script>
+<script src="px8.js?v=1.82.636"></script>
+<script src="tune.js?v=1.82.636"></script>
+<script src="gfx.js?v=1.82.636"></script>
+<script src="chip.js?v=1.82.636"></script>
+<script src="assets.js?v=1.82.636"></script>
+<script src="art.js?v=1.82.636"></script>
+<script src="unholy.js?v=1.82.636"></script>
+<script src="osk.js?v=1.82.636"></script>
+<script src="kit.js?v=1.82.636"></script>
+<script src="hero.js?v=1.82.636"></script>
+<script src="supabase-config.js?v=1.82.636"></script>
+<script src="accounts.js?v=1.82.636"></script>
+<script src="slots-world.js?v=1.82.636"></script>
+<script src="chart2.js?v=1.82.636"></script>
+<script src="qr.js?v=1.82.636"></script>
+<script src="voice.js?v=1.82.636"></script>
+<script src="instruments.js?v=1.82.636"></script>
+<script src="kart.js?v=1.82.636"></script>
+<script src="explain.js?v=1.82.636"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -2863,6 +2863,7 @@ var GMENU=(function(){var k=null,m=null,open=false;
     m=document.createElement("div");m.id="gameMenu";document.body.appendChild(m);
     m.addEventListener("click",function(e){e.stopPropagation();var b=e.target.closest("[data-gm]");if(!b){if(e.target===m)toggle(false);return;}var a=b.getAttribute("data-gm"),gk=gzKey();
       if(a==="zi"||a==="zo"||a==="zr"){if(!gk)return;var z=window.ukGZ(gk);z=a==="zr"?gzDef(gk):Math.max(gk==="room"||gk==="free"?1:0.5,Math.min(2.5,Math.round((z+(a==="zi"?0.1:-0.1))*10)/10));if(Math.abs(z-gzDef(gk))<0.001)delete GZS[gk];else GZS[gk]=z;try{localStorage.setItem("uk_gz",JSON.stringify(GZS));}catch(x){}draw();return;}
+      if(a==="vmode"){if(window.ukVoiceMode)ukVoiceMode(ukVoiceMode()==="ptt"?"always":"ptt");toggle(false);toggle(true);return;}
       if(a==="fs"){var fb=document.getElementById("vFsBtn");if(fb)fb.click();return;}
       if(a==="host"){toggle(false);try{PARTYHOST.panel(true);}catch(x){}return;}
       if(a==="song"||a==="party"){toggle(false);var ob=document.getElementById(a==="song"?"songReqBtn":"inviteBtn");if(ob)ob.click();return;}   /* the corner buttons, which hide while a game is on */
@@ -2882,7 +2883,7 @@ var GMENU=(function(){var k=null,m=null,open=false;
       m.innerHTML='<div class="gm-box gm-wide"><b>BEAT BATTLE</b><div class="gm-lv">LEVEL '+L.L+'<span class="gm-lb"><i style="width:'+(L.next?Math.round(L.into/L.next*100):100)+'%"></i></span>'+(L.next?L.into.toLocaleString()+' / '+L.next.toLocaleString()+' XP':'MAX')+'</div><div class="gm-rl">'+rows+'</div><button data-gm="rew">&#8592; Back</button></div>';
       var nx=m.querySelector(".gm-rw:not(.got)");if(nx){var rl=m.querySelector(".gm-rl");rl.scrollTop=Math.max(0,nx.offsetTop-rl.offsetTop-60);}return;}
     m.innerHTML='<div class="gm-box"><b>MENU</b>'+(gk?'<div class="gm-lh">ZOOM · '+(GZNAME[gk]||gk)+'</div><div class="gm-z"><button data-gm="zo" aria-label="Zoom out">-</button><button data-gm="zr" class="gm-zv" title="Reset">'+z+'%</button><button data-gm="zi" aria-label="Zoom in">+</button></div>':'')+
-      (function(){var rc=document.getElementById("hudRoom"),vc=document.getElementById("hudCount"),r=rc&&rc.textContent.trim();return r&&r!=="---"?'<div class="gm-lh">ROOM '+r+' &middot; '+(vc?vc.textContent:'0')+' WATCHING</div>':'';})()+'<button data-gm="x">&#9654; Resume</button>'+(!document.body.classList.contains("practice")&&/^[A-Z0-9]{4}$/i.test(((document.getElementById("hudRoom")||{}).textContent||"").trim())?'<button data-gm="song">&#127925; Add a song<span>to the playlist</span></button>':'')+(function(){var ib=document.getElementById("inviteBtn");return ib&&ib.textContent.trim()?'<button data-gm="party">&#128101; Your party<span>who\'s here, invite friends</span></button>':'';})()+(document.body.classList.contains("party-host")?'<button data-gm="host">&#127899; Host controls<span>the game, songs, end it</span></button>':'')+'<button data-gm="rew">&#127942; Rewards</button><button data-gm="fs">&#9974; Fullscreen</button>'+(function(){var st0=UKIN.style(),NM={xbox:"Xbox",ps:"PlayStation",sw:"Nintendo"};return '<button data-gm="padsty">&#127918; Button names: '+(st0?NM[st0]:"Auto")+'<span>'+(st0?"tap to change":"detected: "+NM[UKIN.famAuto()]+" · tap to change")+'</span></button>';})()+(GAME.mode?'<button data-gm="leave">&#10005; Leave this game</button>':'')+'<button data-gm="home" class="gm-home">&#8962; Main menu</button></div>';}
+      (function(){var rc=document.getElementById("hudRoom"),vc=document.getElementById("hudCount"),r=rc&&rc.textContent.trim();return r&&r!=="---"?'<div class="gm-lh">ROOM '+r+' &middot; '+(vc?vc.textContent:'0')+' WATCHING</div>':'';})()+'<button data-gm="x">&#9654; Resume</button>'+(!document.body.classList.contains("practice")&&/^[A-Z0-9]{4}$/i.test(((document.getElementById("hudRoom")||{}).textContent||"").trim())?'<button data-gm="song">&#127925; Add a song<span>to the playlist</span></button>':'')+(function(){var ib=document.getElementById("inviteBtn");return ib&&ib.textContent.trim()?'<button data-gm="party">&#128101; Your party<span>who\'s here, invite friends</span></button>':'';})()+(document.body.classList.contains("party-host")?'<button data-gm="host">&#127899; Host controls<span>the game, songs, end it</span></button>':'')+'<button data-gm="rew">&#127942; Rewards</button><button data-gm="fs">&#9974; Fullscreen</button>'+'<button data-gm="vmode">&#127897; Voice: '+(window.ukVoiceMode&&ukVoiceMode()==="ptt"?'<b>tap to talk</b><span>tap the mic up top to talk · tap to change</span>':'<b>always on</b><span>your mic is open in voice chat · tap to change</span>')+'</button>'+(function(){var st0=UKIN.style(),NM={xbox:"Xbox",ps:"PlayStation",sw:"Nintendo"};return '<button data-gm="padsty">&#127918; Button names: '+(st0?NM[st0]:"Auto")+'<span>'+(st0?"tap to change":"detected: "+NM[UKIN.famAuto()]+" · tap to change")+'</span></button>';})()+(GAME.mode?'<button data-gm="leave">&#10005; Leave this game</button>':'')+'<button data-gm="home" class="gm-home">&#8962; Main menu</button></div>';}
   var page="";function toggle(v){if(!m)return;open=v===undefined?!open:!!v;page="";if(open&&!venueOn())open=false;m.classList.toggle("on",open);if(open)draw();if(typeof PAD!=="undefined"&&PAD.on&&PAD.focus)setTimeout(function(){if(!open)return;PAD.focus(m.querySelector('[data-gm="x"]')||m.querySelector("button"));},30);else if(!open&&typeof PAD!=="undefined"&&PAD.focus)PAD.focus(null);}
   setInterval(function(){if(!k&&document.body)build();if(k)k.classList.toggle("on",venueOn());if(open&&!venueOn())toggle(false);},400);
   return{toggle:toggle,isOpen:function(){return open;},venueOn:venueOn};})();
@@ -3699,7 +3700,14 @@ document.getElementById("talkBtn").addEventListener("click",function(e){e.preven
   function show(st){var lb={off:"\uD83C\uDF99 Voice",listen:"\uD83C\uDF99 Voice",on:"\uD83C\uDF99 Mic on",song:"\uD83D\uDD07 Song on",full:"Voice full (8)",denied:"No mic access"}[st]||"\uD83C\uDF99 Voice";vb.textContent=lb;vb.classList.toggle("on",st==="on");vb.classList.toggle("song",st==="song");vtUI();}
   /* the big button: once voice is open (someone turned their mic on), everyone is listening; this turns your own mic on and off */
   var vt=document.createElement("button");vt.id="vTalk";vt.type="button";document.body.appendChild(vt);
-  vt.addEventListener("click",function(e){e.preventDefault();vt.blur();if(!myId)return;VOICE.toggle();});
+  /* Voice mode (menu): ALWAYS ON (default): in a room your mic is open in voice chat; the mic button up top mutes / unmutes.
+     TAP TO TALK: your mic is off until you tap the mic button, tap again to stop */
+  var VMODE=(function(){try{return localStorage.getItem("uk_vmode")||"always";}catch(e){return "always";}})(),userMuted=false,autoTried="";
+  window.ukVoiceMode=function(m){if(m){VMODE=m==="ptt"?"ptt":"always";try{localStorage.setItem("uk_vmode",VMODE);}catch(e){}userMuted=false;autoTried="";
+      if(VMODE==="ptt"&&VOICE.state==="on")VOICE.toggle();try{netToast(VMODE==="ptt"?"\uD83C\uDF99 Voice: tap the mic to talk":"\uD83C\uDF99 Voice: always on","#7F77DD");}catch(e){}}return VMODE;};
+  setInterval(function(){if(VMODE!=="always"||userMuted||!myId||VOICE.noMic||document.body.classList.contains("practice"))return;var st=VOICE.state;
+    if((st==="off"||st==="listen")&&autoTried!==myId){autoTried=myId;try{VOICE.toggle();}catch(e){}}},1500);   /* always on: open your mic once you're in a room (once per room; muting sticks) */
+  vt.addEventListener("click",function(e){e.preventDefault();vt.blur();if(!myId)return;userMuted=VOICE.state==="on";VOICE.toggle();});
   function vtUI(){if(!vt)return;var st=VOICE.state,g=document.body.getAttribute("data-game")||"",inGame=!!(g&&g!=="free"),show=(inGame?!!window.__voiceSongs:VOICE.open)&&!document.body.classList.contains("practice");
     vt.classList.toggle("on",show);if(!show)return;
     /* a small mic up top: you're in voice chat. Green = your mic is on; crossed out = you're listening (mic off, or no mic) */
@@ -3707,7 +3715,7 @@ document.getElementById("talkBtn").addEventListener("click",function(e){e.preven
     vt.title=st==="on"?"In voice chat · mic on: tap to mute":VOICE.noMic?"In voice chat · listening (no mic found)":st==="song"?"In voice chat · mic off while the song plays":st==="full"?"Voice chat is full: listening":"In voice chat · mic off: tap to talk";return;
     vt.textContent=st==="on"?"\uD83C\uDF99 MIC ON \u00B7 TAP TO MUTE":st==="song"?"\uD83D\uDD07 MIC OFF FOR THE SONG":st==="full"?"VOICE FULL \u00B7 LISTENING":VOICE.noMic?"\uD83C\uDFA7 LISTENING (NO MIC FOUND)":"\uD83C\uDF99 TAP TO TALK";}
   VOICE.init({send:wsSend,myId:function(){return myId;},songOn:songOn,onChange:show});
-  vb.addEventListener("click",function(e){e.preventDefault();vb.blur();if(!myId)return;VOICE.toggle();});
+  vb.addEventListener("click",function(e){e.preventDefault();vb.blur();if(!myId)return;userMuted=VOICE.state==="on";VOICE.toggle();});
   setInterval(function(){VOICE.tick();vb.classList.toggle("talk",VOICE.state==="on"&&VOICE.talking(myId));vtUI();vt.classList.toggle("talk",VOICE.state==="on"&&VOICE.talking(myId));},200);
 })();
 var chatInp=document.getElementById("chatText");
@@ -13327,7 +13335,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a||document.body.classList.contains("watching"))return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill,start:start,get pos(){return a?a.currentTime:-1;}};
 })();window.ukMenuMusic=function(){return MENUMUSIC;};
-var PAGE_VERSION="1.82.635",SERVER_VERSION="";
+var PAGE_VERSION="1.82.636",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -14903,8 +14911,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.635"></script>
-<script src="keyquest.js?v=1.82.635"></script>
+<script src="lab.js?v=1.82.636"></script>
+<script src="keyquest.js?v=1.82.636"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and

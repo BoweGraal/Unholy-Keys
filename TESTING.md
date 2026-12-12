@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.636
+- **Voice: Always on (default) or Tap to talk**, in the room menu (Esc / the key button). Always on: when you're in a room your mic opens in voice chat by itself (the phone asks once for the mic); the mic button up top mutes, and a mute sticks for that room. Tap to talk: the mic stays off until you tap the mic button, tap again to stop. Saved on the device.
+
 ## v1.82.635
 - **Voice chat: a small mic, not a banner.** The big "LISTENING (NO MIC FOUND)" box at the top is gone. In voice chat you get a small 🎙 button up top: green = your mic is on, crossed out in red = listening only (mic off, no mic, or muted for the song). Tap it to talk / mute; hover/hold shows why. The side button just says Voice.
 
