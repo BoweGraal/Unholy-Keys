@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Unholy Keys Play">
 <title>Unholy Keys — Live</title>
-<script src="dlg.js?v=1.82.628"></script>
+<script src="dlg.js?v=1.82.629"></script>
 <script>/* low detail mode: drawing at 1x instead of the screen's 2x is 4 times fewer pixels a frame, the biggest win on an
    older phone (pixel art barely changes). Turned on from the network readout, or by itself when a game keeps dropping frames */
 var UKLOW=false;try{UKLOW=localStorage.getItem("uk_low")==="1";}catch(e){}
@@ -89,25 +89,25 @@ body.tv-screen:not(.tv-embed) #couchJoin{display:block}#couchLayer.on~#couchJoin
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.628"></script>
-<script src="tune.js?v=1.82.628"></script>
-<script src="gfx.js?v=1.82.628"></script>
-<script src="chip.js?v=1.82.628"></script>
-<script src="assets.js?v=1.82.628"></script>
-<script src="art.js?v=1.82.628"></script>
-<script src="unholy.js?v=1.82.628"></script>
-<script src="osk.js?v=1.82.628"></script>
-<script src="kit.js?v=1.82.628"></script>
-<script src="hero.js?v=1.82.628"></script>
-<script src="supabase-config.js?v=1.82.628"></script>
-<script src="accounts.js?v=1.82.628"></script>
-<script src="slots-world.js?v=1.82.628"></script>
-<script src="chart2.js?v=1.82.628"></script>
-<script src="qr.js?v=1.82.628"></script>
-<script src="voice.js?v=1.82.628"></script>
-<script src="instruments.js?v=1.82.628"></script>
-<script src="kart.js?v=1.82.628"></script>
-<script src="explain.js?v=1.82.628"></script>
+<script src="px8.js?v=1.82.629"></script>
+<script src="tune.js?v=1.82.629"></script>
+<script src="gfx.js?v=1.82.629"></script>
+<script src="chip.js?v=1.82.629"></script>
+<script src="assets.js?v=1.82.629"></script>
+<script src="art.js?v=1.82.629"></script>
+<script src="unholy.js?v=1.82.629"></script>
+<script src="osk.js?v=1.82.629"></script>
+<script src="kit.js?v=1.82.629"></script>
+<script src="hero.js?v=1.82.629"></script>
+<script src="supabase-config.js?v=1.82.629"></script>
+<script src="accounts.js?v=1.82.629"></script>
+<script src="slots-world.js?v=1.82.629"></script>
+<script src="chart2.js?v=1.82.629"></script>
+<script src="qr.js?v=1.82.629"></script>
+<script src="voice.js?v=1.82.629"></script>
+<script src="instruments.js?v=1.82.629"></script>
+<script src="kart.js?v=1.82.629"></script>
+<script src="explain.js?v=1.82.629"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -13295,7 +13295,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a||document.body.classList.contains("watching"))return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill,start:start,get pos(){return a?a.currentTime:-1;}};
 })();window.ukMenuMusic=function(){return MENUMUSIC;};
-var PAGE_VERSION="1.82.628",SERVER_VERSION="";
+var PAGE_VERSION="1.82.629",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -14475,9 +14475,10 @@ function drawScene(){
   ART.scene(ctx,W,H,lay,{
     now:Date.now(),phase:BEAT.phase(performance.now()),level:BEAT.level(),playing:isPerformerPlaying||(typeof PRACTICE!=="undefined"&&PRACTICE.on),
     hue:(((lastNoteMidi%12)+12)%12)*30,hueA:isPerformerPlaying&&nAge<1500?0.1*(1-nAge/1500):0,
-    lights:fx.lights,fog:fx.fog,spotX:performer.x*W+perfShift,follow:fx.follow?followState():null});
+    lights:fx.lights,fog:fx.fog,spotX:performer.x*W+perfShift,follow:fx.follow?followState():null,sign:JT.k>0.3?false:undefined});   /* the big screen is down (and shows the logo): no wall sign peeking out behind it */
   ART.setForce(rinkOn()?{disco:1}:(typeof BOATS!=="undefined"&&BOATS.boatsOn())?{neon:1,neonPool:1,lasers:1}:(typeof SWIM!=="undefined"&&SWIM.swimOn())?{water:1,waterFast:1}:null);   /* bumper boats is always neon night */   /* the rink brings its own mirror ball (and snow on the ice) */
-  ART.fxBack(ctx,W,H,lay,SHOWFX,{now:Date.now(),jumbo:JT.k>0.5});
+  var fxB=SHOWFX;if(JT.k>0.5&&fxB&&fxB.banner&&String(fxB.bannerText||"UNHOLY KEYS").trim().toUpperCase()==="UNHOLY KEYS")fxB=Object.assign({},fxB,{banner:0});   /* the screen already says UNHOLY KEYS: a banner saying it too only shows when it says something else */
+  ART.fxBack(ctx,W,H,lay,fxB,{now:Date.now(),jumbo:JT.k>0.5});
   /* the performer's key panel on the back wall, top left (not in practice: there's no performer) */
   if(!(typeof PRACTICE!=="undefined"&&PRACTICE.on)){var kp=ART.keyPadSpot(W,H,lay,JT.k>0.3&&JT.rect?JT.rect:null,KPAD_AVOID());if(kp)ART.keyPad(ctx,kp.x,kp.y,kp.p,KPAD.st());}
 }
@@ -14870,8 +14871,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.628"></script>
-<script src="keyquest.js?v=1.82.628"></script>
+<script src="lab.js?v=1.82.629"></script>
+<script src="keyquest.js?v=1.82.629"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and
