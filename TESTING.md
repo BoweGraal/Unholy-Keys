@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.620
+- **Art studio hair editor: SHIFT.** Pick a frame (or All 8) and nudge the drawing 1 px left / right / up / down to sit it exactly on the head guide. The picked frame gets a yellow box; Undo takes a nudge back.
+
 ## v1.82.619 (server + art.js change: redeploy Render)
 - **Hair back to the original drawn hairs** until the corrected 8-way files come in (the 8-way set is switched off in art.js: HAIR8_ON).
 - **Art studio: hair cards show the 8 frames exactly as the files are, on the game's head**, plus a **touch-up pixel editor** (outline / 4 hair shades / eraser, undo, guide on-off, start over, download, submit). Open art-studio.html → Character creator → Hair → any hair.

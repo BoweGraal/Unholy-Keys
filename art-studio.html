@@ -22,9 +22,10 @@ button.on{border-color:var(--yel);color:var(--yel)}button.go{background:var(--pi
 canvas{image-rendering:pixelated}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .pe-bar{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.pe-sw{display:flex;align-items:center;gap:6px;font:11px Silkscreen,monospace;padding:6px 8px}.pe-sw i{width:14px;height:14px;display:inline-block;border:1px solid #fff4}.pe-sw.on{outline:2px solid #FFE83D}
+.pe-shift{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0}.pe-shift button{min-width:40px;font-size:16px;padding:6px 10px}.pe-shift select{font:12px ui-monospace,monospace;padding:6px;background:#1b1630;color:#fff;border:1px solid #fff3}
 .pe-wrap{overflow:auto;max-width:100%;border:1px solid #fff2;background:#1b1630;-webkit-overflow-scrolling:touch}.pe-cv{display:block;image-rendering:pixelated;cursor:crosshair}.pe-prev canvas{max-width:100%;image-rendering:pixelated}
 </style>
-<script src="dlg.js?v=1.82.619"></script>
+<script src="dlg.js?v=1.82.620"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="supabase-config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -154,12 +155,17 @@ ITEMS.forEach(o=>{const m=/^char-hair-(\d+)$/.exec(o.k);if(!m)return;const n=+m[
 /* the touch-up editor: paint pixels on the 160x22 over the head guide, then download or submit it */
 function pixelEd(el,o){const n=o.hair8,W=160,H=22,Z=Math.max(4,Math.min(8,Math.floor((Math.min(innerWidth,900)-40)/W*2)/2|0)||6);
   const PAL=[["#000000","Outline"],["#ff82ff","Light"],["#ff00ff","Hair"],["#b300b3","Shade"],["#600060","Dark"],[null,"Eraser"]];
-  el.innerHTML='<div class="pe-bar"></div><div class="pe-wrap"><canvas class="pe-cv"></canvas></div><div class="btns pe-act"><button data-a="undo">Undo</button><button data-a="guide">Guide: on</button><button data-a="reset">Start over from the file</button><button data-a="dl">Download PNG</button>'+(canWrite?'<button data-a="sub" class="ok">Submit this</button>':'')+'</div><div class="spec">Tap or drag to paint. The face guide is only a guide: it isn\'t saved.</div><h3>YOUR EDIT ON THE HEAD</h3><div class="pe-prev"></div>';
+  el.innerHTML='<div class="pe-bar"></div><div class="pe-shift"><span class="spec">SHIFT</span><select class="pe-fr"><option value="-1">All 8 frames</option>'+["Front","Front-right","Right","Back-right","Back","Back-left","Left","Front-left"].map((t,i)=>'<option value="'+i+'">'+(i+1)+' · '+t+'</option>').join("")+'</select><button data-s="l" title="Left 1 px">&#8592;</button><button data-s="r" title="Right 1 px">&#8594;</button><button data-s="u" title="Up 1 px">&#8593;</button><button data-s="d" title="Down 1 px">&#8595;</button></div><div class="pe-wrap"><canvas class="pe-cv"></canvas></div><div class="btns pe-act"><button data-a="undo">Undo</button><button data-a="guide">Guide: on</button><button data-a="reset">Start over from the file</button><button data-a="dl">Download PNG</button>'+(canWrite?'<button data-a="sub" class="ok">Submit this</button>':'')+'</div><div class="spec">Tap or drag to paint. The face guide is only a guide: it isn\'t saved.</div><h3>YOUR EDIT ON THE HEAD</h3><div class="pe-prev"></div>';
   const [dc,dg]=cvs(W,H),cv=el.querySelector(".pe-cv"),cg=cv.getContext("2d");cv.width=W*Z;cv.height=H*Z;cv.style.width=W*Z+"px";cv.style.touchAction="none";
   let col=PAL[2][0],guide=true,hist=[],down=false;
   function load(){dg.clearRect(0,0,W,H);const im=hairImg(n);if(im.naturalWidth)dg.drawImage(im,0,0);hist=[];draw();}
   function draw(){cg.imageSmoothingEnabled=false;cg.fillStyle="#2a2244";cg.fillRect(0,0,cv.width,cv.height);if(guide&&GUIDE.naturalWidth)cg.drawImage(GUIDE,0,0,W*Z,H*Z);cg.drawImage(dc,0,0,W*Z,H*Z);
-    cg.fillStyle="rgba(255,255,255,.07)";for(let x=1;x<W;x++)cg.fillRect(x*Z,0,1,cv.height);for(let y=1;y<H;y++)cg.fillRect(0,y*Z,cv.width,1);cg.fillStyle="rgba(255,255,255,.45)";for(let i=1;i<8;i++)cg.fillRect(i*20*Z-1,0,2,cv.height);prev();}
+    cg.fillStyle="rgba(255,255,255,.07)";for(let x=1;x<W;x++)cg.fillRect(x*Z,0,1,cv.height);for(let y=1;y<H;y++)cg.fillRect(0,y*Z,cv.width,1);cg.fillStyle="rgba(255,255,255,.45)";for(let i=1;i<8;i++)cg.fillRect(i*20*Z-1,0,2,cv.height);const sf=+(el.querySelector(".pe-fr")||{value:-1}).value;if(sf>=0){cg.strokeStyle="#FFE83D";cg.lineWidth=2;cg.strokeRect(sf*20*Z+1,1,20*Z-2,H*Z-2);}prev();}
+  /* move the drawing one pixel at a time: one frame (it stays inside its own 20 x 22) or all eight together */
+  function shift(dx,dy){const f=+el.querySelector(".pe-fr").value;hist.push(dg.getImageData(0,0,W,H));if(hist.length>60)hist.shift();
+    const fr=f<0?[0,1,2,3,4,5,6,7]:[f];fr.forEach(i=>{const x0=i*20,d=dg.getImageData(x0,0,20,H);dg.clearRect(x0,0,20,H);const [tc,tg]=cvs(20,H);tg.putImageData(d,0,0);dg.save();dg.beginPath();dg.rect(x0,0,20,H);dg.clip();dg.drawImage(tc,x0+dx,dy);dg.restore();});draw();}
+  el.querySelector(".pe-shift").onclick=e=>{const k=e.target.dataset&&e.target.dataset.s;if(!k)return;shift(k==="l"?-1:k==="r"?1:0,k==="u"?-1:k==="d"?1:0);};
+  el.querySelector(".pe-fr").onchange=()=>draw();
   function prev(){const pv=el.querySelector(".pe-prev");pv.innerHTML="";pv.appendChild(hairRef(n,3,dc,false));}
   function at(e){const r=cv.getBoundingClientRect();return [Math.floor((e.clientX-r.left)/r.width*W),Math.floor((e.clientY-r.top)/r.height*H)];}
   function put(e){const [x,y]=at(e);if(x<0||y<0||x>=W||y>=H)return;if(col){dg.fillStyle=col;dg.fillRect(x,y,1,1);}else dg.clearRect(x,y,1,1);draw();}
