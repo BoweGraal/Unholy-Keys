@@ -689,7 +689,7 @@ var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.627";
+var VERSION = "1.82.628";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);
@@ -1093,6 +1093,12 @@ function onMessage(ws, raw, isBinary) {
     if (msg.type === "stage-fx") {   /* the host, up on stage, running the room's effects from the instrument (Stage FX) */
       var fr2 = rooms[ws.room]; if (!fr2 || !ws.viewerId || (fr2.hostVid !== ws.viewerId && fr2.perfHostId !== ws.viewerId) || !(fr2.stage && fr2.stage[ws.viewerId])) return;
       var sfx = showFx(msg.fx); if (!sfx) return; fr2.fx = sfx; broadcast(ws.room, { type: "show-fx", fx: sfx }); return;
+    }
+    if (msg.type === "stage-snd") {   /* a stage player's sound preset (reverb, chorus, distortion amounts): the room plays their notes through it */
+      var sr6 = rooms[ws.room]; if (!sr6 || !ws.viewerId || !(sr6.stage && sr6.stage[ws.viewerId]) || !msg.fx || typeof msg.fx !== "object") return;
+      var fx6 = {}, num = function(v, lo, hi) { v = +v; return isFinite(v) ? Math.max(lo, Math.min(hi, v)) : 0; };
+      ["rw", "rd", "cw", "cf", "ct", "cd", "dw", "dd"].forEach(function(k) { fx6[k] = num(msg.fx[k], 0, k === "rd" ? 12 : k === "cf" ? 10 : k === "ct" ? 20 : 1); });
+      sr6.stage[ws.viewerId].fx = fx6; broadcast(ws.room, { type: "stage-snd", id: ws.viewerId, fx: fx6 }, ws); return;
     }
     if (msg.type === "stage-join") {
       var sr3 = rooms[ws.room]; if (!sr3.stage) sr3.stage = {};

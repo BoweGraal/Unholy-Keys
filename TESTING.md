@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.628 (server change: redeploy Render)
+- **Sound presets on stage**: a picker in the instrument's top bar with the presets that suit your instrument (Studio = dry, then e.g. Concert Hall, Warm Section, Cinematic Swell… for strings). It changes your sound, and **the room hears it too**: your notes play through your own reverb / chorus / distortion on everyone's venue (sampled instruments included).
+
 ## v1.82.627 (server change: redeploy Render)
 - **On stage on PC, Controls = just the top bar**: presets, octave, Keys, instrument, **key pickers** and (for the host) **Stage FX**. The play pad and zone bar are gone there (you play on the keyboard).
 - **Change key that works**: two pickers, root and scale. Picking one locks your key; root "Song" goes back to following the song's key. On phones too (top bar).
