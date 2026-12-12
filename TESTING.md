@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.633
+- **iPhone: taps landing below your finger.** The page could get zoomed in (iPhone zooms when a text box gets focus, e.g. typing your name or chat), so every button was hit off from where it showed. The venue and instrument pages now don't allow that zoom, and if the page is ever found zoomed it snaps back to 100%.
+
 ## v1.82.632
 - **Phone: no blip when sliding both thumbs.** Going from one zone+key to another (Space+Right → D+Up) the two fingers never land together, so the note in between used to sound. A key change while a note sounds now waits up to 70 ms (longer while a zone is settling) and the zone and key change land as one note. Tested: either thumb up to ~60 ms ahead of the other → only the target note plays.
 
