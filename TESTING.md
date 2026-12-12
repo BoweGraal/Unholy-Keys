@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.618 (art.js change: redeploy Render)
+- **Back-view fill taken out**: hair shows exactly as drawn in the files again; the art gets fixed in the files instead.
+- **Head guide for drawing hair**: Assets/Hair/_head-guide-8dir-1x.png is the game's own head in all 8 facings, at the exact position, in the guide colours the converter skips. Draw each hair on a copy of it (leaving the guide in is fine).
+
 ## v1.82.617 (art.js change: redeploy Render)
 - **Back views no longer look like a face with no eyes.** In 13 of the new hairs the three back panels only cover the top of the head (same height as the front), so turned away you saw a big patch of bare skin under the hair. tools/hair_strip.py now fills the back of the head down to the nape with the hair's shadow shade (mohawk keeps its bare sides). Check the main-menu dancer with Spiky, Short, Quiff, Flame spikes, Swept mop as it turns away.
 
