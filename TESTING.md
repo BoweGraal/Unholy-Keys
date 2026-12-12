@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.630
+- **Volume and power on stage.** Insert / Page Up (volume) and Delete / Page Down (power) work on stage and show "Vol 40%" / "Power 70%" on the venue screen. Both are sliders in the instrument bar too (PC Controls and the phone top bar). The PC Controls bar wraps to a second line to fit everything (Vol, Power, Sound preset).
+
+## v1.82.629
+- **One UNHOLY KEYS, not three.** With the big screen down (it shows the logo), the neon wall sign behind it is off (it peeked out as "KEYS"), and the Stage FX banner only drops when it says something other than UNHOLY KEYS. Screen up: the wall sign is back.
+
 ## v1.82.628 (server change: redeploy Render)
 - **Sound presets on stage**: a picker in the instrument's top bar with the presets that suit your instrument (Studio = dry, then e.g. Concert Hall, Warm Section, Cinematic Swell… for strings). It changes your sound, and **the room hears it too**: your notes play through your own reverb / chorus / distortion on everyone's venue (sampled instruments included).
 
