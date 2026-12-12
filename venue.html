@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Unholy Keys Play">
 <title>Unholy Keys — Live</title>
-<script src="dlg.js?v=1.82.625"></script>
+<script src="dlg.js?v=1.82.628"></script>
 <script>/* low detail mode: drawing at 1x instead of the screen's 2x is 4 times fewer pixels a frame, the biggest win on an
    older phone (pixel art barely changes). Turned on from the network readout, or by itself when a game keeps dropping frames */
 var UKLOW=false;try{UKLOW=localStorage.getItem("uk_low")==="1";}catch(e){}
@@ -89,25 +89,25 @@ body.tv-screen:not(.tv-embed) #couchJoin{display:block}#couchLayer.on~#couchJoin
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.625"></script>
-<script src="tune.js?v=1.82.625"></script>
-<script src="gfx.js?v=1.82.625"></script>
-<script src="chip.js?v=1.82.625"></script>
-<script src="assets.js?v=1.82.625"></script>
-<script src="art.js?v=1.82.625"></script>
-<script src="unholy.js?v=1.82.625"></script>
-<script src="osk.js?v=1.82.625"></script>
-<script src="kit.js?v=1.82.625"></script>
-<script src="hero.js?v=1.82.625"></script>
-<script src="supabase-config.js?v=1.82.625"></script>
-<script src="accounts.js?v=1.82.625"></script>
-<script src="slots-world.js?v=1.82.625"></script>
-<script src="chart2.js?v=1.82.625"></script>
-<script src="qr.js?v=1.82.625"></script>
-<script src="voice.js?v=1.82.625"></script>
-<script src="instruments.js?v=1.82.625"></script>
-<script src="kart.js?v=1.82.625"></script>
-<script src="explain.js?v=1.82.625"></script>
+<script src="px8.js?v=1.82.628"></script>
+<script src="tune.js?v=1.82.628"></script>
+<script src="gfx.js?v=1.82.628"></script>
+<script src="chip.js?v=1.82.628"></script>
+<script src="assets.js?v=1.82.628"></script>
+<script src="art.js?v=1.82.628"></script>
+<script src="unholy.js?v=1.82.628"></script>
+<script src="osk.js?v=1.82.628"></script>
+<script src="kit.js?v=1.82.628"></script>
+<script src="hero.js?v=1.82.628"></script>
+<script src="supabase-config.js?v=1.82.628"></script>
+<script src="accounts.js?v=1.82.628"></script>
+<script src="slots-world.js?v=1.82.628"></script>
+<script src="chart2.js?v=1.82.628"></script>
+<script src="qr.js?v=1.82.628"></script>
+<script src="voice.js?v=1.82.628"></script>
+<script src="instruments.js?v=1.82.628"></script>
+<script src="kart.js?v=1.82.628"></script>
+<script src="explain.js?v=1.82.628"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -318,7 +318,7 @@ body.practice #stageBtn,body.gaming #stageBtn{display:none!important}body.gaming
 #gStage.on{display:flex}
 #gStage .gs-pc{display:none}#gStage .gs-hd span i{font-style:normal;color:#F5C518}
 /* a computer: you play on the keyboard, so on stage it's just a slim bar (Controls opens the on-screen instrument for sounds and settings) */
-@media (hover:hover) and (pointer:fine){#gStage .gs-pc{display:inline}#gStage:not(.pcx){height:auto!important;bottom:58px;border-bottom:3px solid #ff8ac8}#gStage:not(.pcx) #gFrame{position:absolute;left:-9999px;width:860px;height:400px;opacity:0;pointer-events:none}}
+@media (hover:hover) and (pointer:fine){#gStage .gs-pc{display:inline}#gStage.pcx{height:auto!important;bottom:58px;border-bottom:3px solid #ff8ac8}#gStage.pcx #gFrame{height:54px;flex:none}#gStage.pcx.big #gFrame{height:min(70vh,560px)}#gStage:not(.pcx){height:auto!important;bottom:58px;border-bottom:3px solid #ff8ac8}#gStage:not(.pcx) #gFrame{position:absolute;left:-9999px;width:860px;height:400px;opacity:0;pointer-events:none}}
 @media (max-width:899px){#gStage.big{height:calc(100% - 210px)}}   /* the instrument menu open on stage: room for it, just the performer showing at the top */
 #gStage .gs-hd{display:flex;align-items:center;gap:10px;padding:5px 10px;background:#140f26;font:700 11px 'Silkscreen',ui-monospace,monospace;color:#fff}#gStage .gs-hd b{color:#F5C518}#gStage .gs-hd span{flex:1;color:#9a93d8;font-size:9px}
 #gStage .gs-hd button{font:700 10px 'Silkscreen',ui-monospace,monospace;color:#fff;background:#241c40;border:2px solid #7F77DD;padding:4px 8px;cursor:pointer;box-shadow:2px 2px 0 #07040f}
@@ -2258,14 +2258,17 @@ function loadSamp(id){
   setTimeout(function(){if(loading[id])delete loading[id];},15000);
 }
 
-function mkVoice(noteName,instId){
+function sampFor(sp,id,dest){var c=dest.__samp||(dest.__samp={});if(c[id])return c[id];try{var urls={},m=sp._buffers&&sp._buffers._buffers;if(!m||!m.forEach)return null;m.forEach(function(b,k){urls[k]=b;});
+  var n=new Tone.Sampler({urls:urls,release:sp.release!==undefined?sp.release:1}).connect(dest);try{n.volume.value=sp.volume.value;}catch(e){}c[id]=n;return n;}catch(e){return null;}}
+function mkVoice(noteName,instId,dest){var out=dest||dist;   /* dest: a stage player's own effects (their Studio / Hall / ... preset) */
   if(!audioReady)return null;
-  var cid=instId||activeInst;if(window.CHIP&&typeof cid==="string"&&cid.indexOf("chip8-")===0){var cd=CHIP.LIST.filter(function(d){return d.id===cid;})[0];if(cd)return CHIP.voice(cd,noteName,dist);}   /* the performer's chiptune instruments */
+  var cid=instId||activeInst;if(window.CHIP&&typeof cid==="string"&&cid.indexOf("chip8-")===0){var cd=CHIP.LIST.filter(function(d){return d.id===cid;})[0];if(cd)return CHIP.voice(cd,noteName,out);}   /* the performer's chiptune instruments */
   var ins=findInst(cid)||findInst("piano");
   if(!ins)return null;
   if(ins.t==="samp"){
     var sp=samplers[ins.id];
     if(!sp)return null;
+    if(dest)sp=sampFor(sp,ins.id,dest)||sp;   /* through a stage player's effects: a copy of the sampler on the same sounds, wired into them */
     return{
       atk:function(){sp.triggerAttack(noteName);},
       rel:function(){try{sp.triggerRelease(noteName);}catch(e){}},
@@ -2275,7 +2278,7 @@ function mkVoice(noteName,instId){
     };
   }
   var s=ins.mk();
-  if(s._x&&s._x.length>0){s._x[s._x.length-1].connect(dist);}else{s.connect(dist);}
+  if(s._x&&s._x.length>0){s._x[s._x.length-1].connect(out);}else{s.connect(out);}
   var isPluck=(ins.id==="edm-pluck");
   return{
     atk:function(){s.triggerAttack(noteName);},
@@ -3187,6 +3190,8 @@ function handleMsg(msg){
     return;
   }
   if(t==="vibe"){VIBE_ON=!!msg.on;return;}
+  if(t==="noperf"){NOPERF=!!msg.v;return;}
+  if(t==="stage-snd"){try{STAGEUP.snd(msg);}catch(e){}return;}
   if(t==="room-state"){if(msg.vibe!==undefined)VIBE_ON=!!msg.vibe;if(msg.av!==undefined)TVSYNC.av(msg.av);if(msg.tvp)TVSYNC.set(msg.tvp);if(msg.band)ART.BAND.set(msg.band.m,msg.band.p);if(msg.stage)setTimeout(function(){STAGEUP.onList(msg.stage);},0);SRV.reported(msg.host,msg.hostName);if(msg.round&&msg.round.tug)setTimeout(function(){MOSH.onTug({s:msg.round.tug});},0);if(msg.version){SERVER_VERSION=String(msg.version).slice(0,20);showVersion();}
     myId=msg.yourId||msg.myId;NOPERF=!!msg.noPerf;setTimeout(function(){try{LAN.hi();}catch(e){}},300);if(RESTARTING){RESTARTING=0;netToast("Back in!","#4CC38A");}
     viewers={}; /* fresh list: after a reconnect the old one still held everyone, including a stale copy of you */
@@ -13103,7 +13108,9 @@ var STAGEUP=(function(){
   setInterval(btn,1000);
   function open(){var f=el("gFrame"),w=el("gStage");if(!f||w.classList.contains("on"))return;
     f.onload=function(){try{f.contentWindow.focus();}catch(e){}};   /* keys go straight to the instrument */
-    f.src="index.html?guest&root="+root+"&scale="+encodeURIComponent(perfScale||"Major")+"&v="+encodeURIComponent(PAGE_VERSION);w.classList.add("on");document.body.classList.add("on-stage");}
+    f.onload=function(){try{f.contentWindow.focus();}catch(e){}compact();};
+    var pc=matchMedia("(hover:hover) and (pointer:fine)").matches;
+    f.src="index.html?guest&root="+root+"&scale="+encodeURIComponent(perfScale||"Major")+(window.PARTYHOST&&PARTYHOST.on?"&fx=1":"")+(pc?"&pc=1":"")+"&v="+encodeURIComponent(PAGE_VERSION);w.classList.add("on");document.body.classList.add("on-stage");}
   /* on stage with a keyboard: a key pressed while the venue has focus (you clicked a dance move, the stage, anything) still
      plays the instrument: it's passed in. Typing in chat, Enter (to talk) and Escape (menus) stay with the venue */
   ["keydown","keyup"].forEach(function(n){document.addEventListener(n,function(e){var w=el("gStage"),f=el("gFrame");if(!w||!w.classList.contains("on")||!f||!f.contentWindow)return;
@@ -13115,15 +13122,28 @@ var STAGEUP=(function(){
   function vis(id,m){var p=P[id]||(P[id]={midi:60,on:false,t0:0,off:0,n:0,inst:""});if(m.inst)p.inst=m.inst;if(m.on){p.midi=+m.midi;p.on=true;p.t0=Date.now();p.n++;}else if(p.on){p.on=false;p.off=Date.now();}}
   function offK(k){var v=V[k];if(v){delete V[k];try{v.rel();}catch(e){}setTimeout(function(){try{v.kill();}catch(e){}},500);}}
   /* chords from the phone keyboard (and a MIDI keyboard) on stage: a voice per key, keyed id:midi */
-  function playPoly(m){var mi=+m.midi;if(!(mi>=0&&mi<=127))return;var k=m.id+":"+mi;offK(k);vis(m.id,m);if(!m.on||!audioReady)return;var ins=findInst(m.inst||"piano");if(!ins)return;if(ins.t==="samp"&&!samplers[ins.id]){loadSamp(ins.id);return;}var v=mkVoice(Tone.Frequency(mi,"midi").toNote(),ins.id);if(v){v.atk();V[k]=v;}}
+  /* a stage player's sound preset (Studio, Hall, ...): their notes go through their own distortion, chorus and reverb */
+  var FXC={};function fxOf(id){return FXC[id]&&FXC[id].in;}
+  function setFx(id,f){var old=FXC[id];delete FXC[id];if(old)setTimeout(function(){var sm=old.in&&old.in.__samp;if(sm)for(var k in sm)try{sm[k].dispose();}catch(e){}old.nodes.forEach(function(n){try{n.dispose();}catch(e){}});},3000);
+    if(!f||!audioReady||!(f.rw>0.01||f.cw>0.01||f.dw>0.01))return;try{var nodes=[];
+      if(f.dw>0.01)nodes.push(new Tone.Distortion({distortion:Math.min(1,f.dd||0.3),wet:Math.min(1,f.dw)}));
+      if(f.cw>0.01){var ch=new Tone.Chorus({frequency:f.cf||1.5,delayTime:f.ct||3.5,depth:Math.min(1,f.cd||0.5),wet:Math.min(1,f.cw)});try{ch.start();}catch(e){}nodes.push(ch);}
+      if(f.rw>0.01)nodes.push(new Tone.Reverb({decay:Math.max(0.2,Math.min(12,f.rd||2)),wet:Math.min(1,f.rw)}));
+      for(var i=0;i<nodes.length-1;i++)nodes[i].connect(nodes[i+1]);nodes[nodes.length-1].connect(dist);FXC[id]={in:nodes[0],nodes:nodes};}catch(e){}}
+  function playPoly(m){var mi=+m.midi;if(!(mi>=0&&mi<=127))return;var k=m.id+":"+mi;offK(k);vis(m.id,m);if(!m.on||!audioReady)return;var ins=findInst(m.inst||"piano");if(!ins)return;if(ins.t==="samp"&&!samplers[ins.id]){loadSamp(ins.id);return;}var v=mkVoice(Tone.Frequency(mi,"midi").toNote(),ins.id,fxOf(m.id));if(v){v.atk();V[k]=v;}}
   function play(m){if(m.poly){playPoly(m);return;}off(m.id);vis(m.id,m);if(!m.on||!audioReady)return;var mi=+m.midi;if(!(mi>=0&&mi<=127))return;var ins=findInst(m.inst||"piano");if(!ins)return;if(ins.t==="samp"&&!samplers[ins.id]){loadSamp(ins.id);return;}
-    var v=mkVoice(Tone.Frequency(mi,"midi").toNote(),ins.id);if(!v)return;if(m.mode==="impact")v.ar("32n");else if(m.mode==="staccato")v.ar("16n");else v.atk();V[m.id]=v;}
+    var v=mkVoice(Tone.Frequency(mi,"midi").toNote(),ins.id,fxOf(m.id));if(!v)return;if(m.mode==="impact")v.ar("32n");else if(m.mode==="staccato")v.ar("16n");else v.atk();V[m.id]=v;}
   window.addEventListener("message",function(e){var m=e.data,f=el("gFrame");if(!m||!m.uk||!f||e.source!==f.contentWindow)return;
     if(m.uk==="gnote"){if(!me)return;vis(myId,m);wsSend({type:"gnote",on:m.on?1:0,midi:m.midi,inst:m.inst,mode:m.mode,poly:m.poly?1:undefined});}
     if(m.uk==="gleave"){wsSend({type:"stage-leave"});close();}
-    if(m.uk==="gbig"){var w=el("gStage");if(w)w.classList.toggle("big",!!m.on);}});
+    if(m.uk==="gbig"){var w=el("gStage");if(w)w.classList.toggle("big",!!m.on);}
+    if(m.uk==="gsnd"&&m.fx&&typeof m.fx==="object"){if(!me)return;wsSend({type:"stage-snd",fx:m.fx});}
+    if(m.uk==="gkeyauto")try{f.contentWindow.postMessage({uk:"gkey",root:root,scale:perfScale},"*");}catch(x){}   /* back to following the song: here is its key */
+    if(m.uk==="gfx"&&m.fx&&typeof m.fx==="object"){wsSend({type:"stage-fx",fx:m.fx});}});   /* the host's Stage FX from the instrument: lights, fog, weather, moments for the whole room */
+  /* a computer: Controls shows just the instrument's top bar (sounds, octave, keys, key, stage FX), not the play pad you don't need */
+  function compact(){var f=el("gFrame"),w=el("gStage");try{f.contentWindow.postMessage({uk:"gcompact",on:!!(w&&w.classList.contains("pcx"))},"*");}catch(e){}}
   function wire(){var b=el("stageBtn");if(b)b.onclick=function(e){e.preventDefault();b.blur();if(me){wsSend({type:"stage-leave"});close();}else wsSend({type:"stage-join"});};
-    var lv=el("gsLeave");if(lv)lv.onclick=function(){wsSend({type:"stage-leave"});close();};var gc=el("gsCtl");if(gc)gc.onclick=function(){var on=el("gStage").classList.toggle("pcx");gc.innerHTML=on?"&#9660; Hide controls":"&#9650; Controls";};btn();}
+    var lv=el("gsLeave");if(lv)lv.onclick=function(){wsSend({type:"stage-leave"});close();};var gc=el("gsCtl");if(gc)gc.onclick=function(){var on=el("gStage").classList.toggle("pcx");gc.innerHTML=on?"&#9660; Hide controls":"&#9650; Controls";compact();};btn();}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",wire);else setTimeout(wire,0);
   /* drawn on stage beside the performer, holding what they play */
   function draw(px,py){if(!list.length)return;var s=Math.max(2,PERF_S-1),now=Date.now(),slots=[-1,1,-2];
@@ -13136,6 +13156,7 @@ var STAGEUP=(function(){
       if(me&&!was)open();if(!me&&was){close();if(m&&(m.why==="song"||m.why==="game"))toast("A game's starting: back to the floor!");}if(me&&!was&&phId===myId&&gameNow())toast("You're the performer: play along while they play!");btn();},
     no:function(why){toast(why==="full"?"The stage is full (3 at a time)":"Not during a game: jump up between games");btn();},
     note:function(m){if(m&&m.id&&onStage(m.id))play(m);},
+    snd:function(m){if(m&&m.id&&m.id!==myId)setFx(m.id,m.fx);},
     key:function(){var f=el("gFrame");if(me&&f&&f.contentWindow)try{f.contentWindow.postMessage({uk:"gkey",root:root,scale:perfScale},"*");}catch(e){}},
     set root(r){if(isFinite(r))root=r;},get root(){return root;},
     on:onStage,draw:draw,get me(){return me;},get list(){return list;}};
@@ -13274,7 +13295,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a||document.body.classList.contains("watching"))return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill,start:start,get pos(){return a?a.currentTime:-1;}};
 })();window.ukMenuMusic=function(){return MENUMUSIC;};
-var PAGE_VERSION="1.82.625",SERVER_VERSION="";
+var PAGE_VERSION="1.82.628",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13364,7 +13385,7 @@ var PARTYHOST=(function(){
   function hostSave(){if(!on||!fr)return;var e=eng(),c=e&&e.code&&e.code(),k=e&&e.key&&e.key();if(c&&k)try{localStorage.setItem(HKEY,JSON.stringify({room:c,key:k,opt:lastOpt,at:Date.now()}));}catch(x){}}
   function hostClear(){try{localStorage.removeItem(HKEY);}catch(e){}}
   var lastOpt={};setInterval(hostSave,4000);
-  var phSent="";setInterval(function(){if(!on||!window.__perfHost||!myId)return;var e=eng();if(!e||!e.perfHost||!(e.code&&e.code()))return;if(phSent===myId)return;try{if(e.perfHost(myId))phSent=myId;}catch(x){}},1500);
+  var phSent="";setInterval(function(){if(!on||!myId)return;var e=eng();if(!e||!e.perfHost||!(e.code&&e.code()))return;if(phSent===myId)return;try{if(e.perfHost(myId,!!window.__perfHost))phSent=myId;}catch(x){}},1500);
   function start(opt){lastOpt=Object.assign({},opt||{});delete lastOpt.resume;pushMode=!!(opt&&opt.push);gamePref=(opt&&opt.game)||"";withTv=!(opt&&opt.tv===false);kqMode=!!(opt&&opt.kq);kqPub=!!(opt&&opt.pub);if(kqMode)withTv=false;var nm=$("inName").value.trim();if(!nm){MENU.view("menu");var nI=$("inName");nI.placeholder="Type your name first";try{nI.focus();}catch(e){}return;}
     if(on)return;on=true;window.__perfHost=!!(opt&&opt.perf===true&&opt.tv!==true&&!kqMode);   /* Performer ON from a phone: YOU are the performer (no DJ stand-in): in games you're on stage playing, not in the game */
     var q=location.search.match(/[?&]ws=([^&]+)/);fr=document.createElement("iframe");fr.id="partyEngine";fr.setAttribute("allow","autoplay; fullscreen");fr.setAttribute("aria-hidden","true");
@@ -14849,8 +14870,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.625"></script>
-<script src="keyquest.js?v=1.82.625"></script>
+<script src="lab.js?v=1.82.628"></script>
+<script src="keyquest.js?v=1.82.628"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and

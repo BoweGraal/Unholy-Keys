@@ -689,7 +689,7 @@ var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.625";
+var VERSION = "1.82.628";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);
@@ -810,6 +810,7 @@ function onMessage(ws, raw, isBinary) {
     if (rr.performer && rr.performer !== ws) { var old = rr.performer; old.role = null; old.room = null; try { old.terminate(); } catch (e) {} }   /* a stale socket that hadn't noticed it was dead */
     if (rr.goneT) { clearTimeout(rr.goneT); rr.goneT = null; }
     rr.performer = ws; ws.room = rc; ws.role = "performer";
+    if (msg.name) rr.performerName = str(msg.name, 24) || rr.performerName; if (msg.look) rr.performerLook = look(msg.look); if (msg.noPerf !== undefined) rr.noPerf = !!msg.noPerf; broadcast(rc, { type: "noperf", v: rr.noPerf ? 1 : 0 });   /* back from a restart (or a reconnect): the performer's name, look and "no performer" come back too, not a stand-in called Performer */
     send(ws, { type: "room-resumed", room: rc, key: rr.key, version: VERSION, host: HOSTED, hostName: HOST_NAME });
     rr.viewers.forEach(function(v, vid) { send(ws, { type: "viewer-join", id: vid, name: v.name, x: v.x, y: v.y, color: v.color, look: v.look }); });
     send(ws, { type: "viewer-count", count: rr.viewers.size });
@@ -990,7 +991,7 @@ function onMessage(ws, raw, isBinary) {
     if (msg.type === "perf-host") {   /* the phone host's own page (engine) naming the host's player: Performer ON, they perform during games */
       var phr = rooms[ws.room]; if (!phr || phr.performer !== ws) return; var old = phr.perfHostId && phr.viewers.get(phr.perfHostId);
       if (old && old.ws) old.ws.watch = false;
-      var vid = str(msg.vid, 40), pv = vid && phr.viewers.get(vid); phr.perfHostId = msg.on && pv ? vid : null;
+      var vid = str(msg.vid, 40), pv = vid && phr.viewers.get(vid); if (pv) phr.hostVid = vid; phr.perfHostId = msg.on && pv ? vid : null;   /* hostVid: the host's own player, Performer on or off */
       if (pv && pv.ws) pv.ws.watch = !!phr.perfHostId;   /* sits out of the games (teams, matches): they're the music */
       if (phr.perfHostId && gameOn(phr)) stageForGame(ws.room); else stageSend(ws.room, ""); return;
     }
@@ -1089,6 +1090,16 @@ function onMessage(ws, raw, isBinary) {
   /* ── Viewer messages: chat, position, dancing, dance poses, round scores and votes only ── */
   if (ws.role === "viewer" && ws.room && rooms[ws.room]) {
     if (msg.type === "cal-tap") { var cr = rooms[ws.room]; if (!allow(ws, "caltap", 30, 6)) return; var cs = +msg.s; if (cr.performer && isFinite(cs)) send(cr.performer, { type: "cal-tap", id: ws.viewerId, s: Math.round(cs) }); return; }
+    if (msg.type === "stage-fx") {   /* the host, up on stage, running the room's effects from the instrument (Stage FX) */
+      var fr2 = rooms[ws.room]; if (!fr2 || !ws.viewerId || (fr2.hostVid !== ws.viewerId && fr2.perfHostId !== ws.viewerId) || !(fr2.stage && fr2.stage[ws.viewerId])) return;
+      var sfx = showFx(msg.fx); if (!sfx) return; fr2.fx = sfx; broadcast(ws.room, { type: "show-fx", fx: sfx }); return;
+    }
+    if (msg.type === "stage-snd") {   /* a stage player's sound preset (reverb, chorus, distortion amounts): the room plays their notes through it */
+      var sr6 = rooms[ws.room]; if (!sr6 || !ws.viewerId || !(sr6.stage && sr6.stage[ws.viewerId]) || !msg.fx || typeof msg.fx !== "object") return;
+      var fx6 = {}, num = function(v, lo, hi) { v = +v; return isFinite(v) ? Math.max(lo, Math.min(hi, v)) : 0; };
+      ["rw", "rd", "cw", "cf", "ct", "cd", "dw", "dd"].forEach(function(k) { fx6[k] = num(msg.fx[k], 0, k === "rd" ? 12 : k === "cf" ? 10 : k === "ct" ? 20 : 1); });
+      sr6.stage[ws.viewerId].fx = fx6; broadcast(ws.room, { type: "stage-snd", id: ws.viewerId, fx: fx6 }, ws); return;
+    }
     if (msg.type === "stage-join") {
       var sr3 = rooms[ws.room]; if (!sr3.stage) sr3.stage = {};
       if (!allow(ws, "stage", 4, 0.5)) return;
