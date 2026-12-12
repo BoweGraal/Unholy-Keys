@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Unholy Keys Play">
 <title>Unholy Keys — Live</title>
-<script src="dlg.js?v=1.82.623"></script>
+<script src="dlg.js?v=1.82.624"></script>
 <script>/* low detail mode: drawing at 1x instead of the screen's 2x is 4 times fewer pixels a frame, the biggest win on an
    older phone (pixel art barely changes). Turned on from the network readout, or by itself when a game keeps dropping frames */
 var UKLOW=false;try{UKLOW=localStorage.getItem("uk_low")==="1";}catch(e){}
@@ -89,25 +89,25 @@ body.tv-screen:not(.tv-embed) #couchJoin{display:block}#couchLayer.on~#couchJoin
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.623"></script>
-<script src="tune.js?v=1.82.623"></script>
-<script src="gfx.js?v=1.82.623"></script>
-<script src="chip.js?v=1.82.623"></script>
-<script src="assets.js?v=1.82.623"></script>
-<script src="art.js?v=1.82.623"></script>
-<script src="unholy.js?v=1.82.623"></script>
-<script src="osk.js?v=1.82.623"></script>
-<script src="kit.js?v=1.82.623"></script>
-<script src="hero.js?v=1.82.623"></script>
-<script src="supabase-config.js?v=1.82.623"></script>
-<script src="accounts.js?v=1.82.623"></script>
-<script src="slots-world.js?v=1.82.623"></script>
-<script src="chart2.js?v=1.82.623"></script>
-<script src="qr.js?v=1.82.623"></script>
-<script src="voice.js?v=1.82.623"></script>
-<script src="instruments.js?v=1.82.623"></script>
-<script src="kart.js?v=1.82.623"></script>
-<script src="explain.js?v=1.82.623"></script>
+<script src="px8.js?v=1.82.624"></script>
+<script src="tune.js?v=1.82.624"></script>
+<script src="gfx.js?v=1.82.624"></script>
+<script src="chip.js?v=1.82.624"></script>
+<script src="assets.js?v=1.82.624"></script>
+<script src="art.js?v=1.82.624"></script>
+<script src="unholy.js?v=1.82.624"></script>
+<script src="osk.js?v=1.82.624"></script>
+<script src="kit.js?v=1.82.624"></script>
+<script src="hero.js?v=1.82.624"></script>
+<script src="supabase-config.js?v=1.82.624"></script>
+<script src="accounts.js?v=1.82.624"></script>
+<script src="slots-world.js?v=1.82.624"></script>
+<script src="chart2.js?v=1.82.624"></script>
+<script src="qr.js?v=1.82.624"></script>
+<script src="voice.js?v=1.82.624"></script>
+<script src="instruments.js?v=1.82.624"></script>
+<script src="kart.js?v=1.82.624"></script>
+<script src="explain.js?v=1.82.624"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -316,6 +316,9 @@ body.practice #stageBtn,body.gaming #stageBtn{display:none!important}body.gaming
 #pushPick.jam{position:fixed;z-index:900}#pushPick .rw-train{background:linear-gradient(135deg,#d3549f,#7f77dd);border:2px solid #ffb3e0;color:#fff;font:700 12px 'Silkscreen',monospace;padding:8px 12px;cursor:pointer;min-height:40px;margin-left:8px}#pushPick .rw-back{background:#241c44;border:2px solid #5a4b98;color:#fff;font:700 12px 'Silkscreen',monospace;padding:8px 12px;cursor:pointer;min-height:40px}#pushPick .rw-hd{display:flex;gap:14px;align-items:center;margin:10px 0 6px}#pushPick .rw-hd canvas{width:96px;height:96px;image-rendering:pixelated;background:#1a1430;border:2px solid #3a2f63}#pushPick .pk-c.taken{opacity:.4;filter:grayscale(.7);cursor:not-allowed}#pushPick .pk-c.taken u{color:#3DF2FF}#pushPick .pk-tab b.bt{background:#F5C518;color:#000;padding:0 3px;font-size:9px}#pushPick .pk-c u.bot{color:#000;background:#F5C518;padding:1px 4px;font-size:9px;text-decoration:none}#pushPick .pk-c sup{position:absolute;top:4px;right:6px;color:#F5C518;font-size:10px}#pushPick .pk-c{position:relative}
 #gStage{display:none;position:fixed;left:0;right:0;bottom:0;height:52vh;z-index:60;background:#0b0818;border-top:3px solid #ff8ac8;box-shadow:0 -4px 0 #07040f;flex-direction:column}
 #gStage.on{display:flex}
+#gStage .gs-pc{display:none}#gStage .gs-hd span i{font-style:normal;color:#F5C518}
+/* a computer: you play on the keyboard, so on stage it's just a slim bar (Controls opens the on-screen instrument for sounds and settings) */
+@media (hover:hover) and (pointer:fine){#gStage .gs-pc{display:inline}#gStage:not(.pcx){height:auto!important;bottom:58px;border-bottom:3px solid #ff8ac8}#gStage:not(.pcx) #gFrame{position:absolute;left:-9999px;width:860px;height:400px;opacity:0;pointer-events:none}}
 @media (max-width:899px){#gStage.big{height:calc(100% - 210px)}}   /* the instrument menu open on stage: room for it, just the performer showing at the top */
 #gStage .gs-hd{display:flex;align-items:center;gap:10px;padding:5px 10px;background:#140f26;font:700 11px 'Silkscreen',ui-monospace,monospace;color:#fff}#gStage .gs-hd b{color:#F5C518}#gStage .gs-hd span{flex:1;color:#9a93d8;font-size:9px}
 #gStage .gs-hd button{font:700 10px 'Silkscreen',ui-monospace,monospace;color:#fff;background:#241c40;border:2px solid #7F77DD;padding:4px 8px;cursor:pointer;box-shadow:2px 2px 0 #07040f}
@@ -1368,7 +1371,7 @@ select option,select optgroup{background:#1a1530;color:#fff}select option:checke
     </div>
   </div>
   <div id="verTag" title="The version of Unholy Keys this page is running"></div>
-  <div id="gStage"><div class="gs-hd"><b>&#127908; ON STAGE</b><span>everyone hears you</span><button id="gsLeave">&#9660; Leave stage</button></div><iframe id="gFrame" title="Your instrument" allow="autoplay"></iframe></div>
+  <div id="gStage"><div class="gs-hd"><b>&#127908; ON STAGE</b><span>everyone hears you<i class="gs-pc"> · play on your keyboard</i></span><button id="gsCtl" class="gs-pc" title="Show the on-screen instrument (sounds, octave, keys mode)">&#9650; Controls</button><button id="gsLeave">&#9660; Leave stage</button></div><iframe id="gFrame" title="Your instrument" allow="autoplay"></iframe></div>
   <div id="emoteW"><div id="emoteRing" aria-label="Emotes"><div id="emoteName"></div></div><button id="emoteBtn" title="Emotes (E)" aria-label="Emotes"><canvas width="28" height="28"></canvas></button></div>
   <div id="reactBar" aria-label="Reactions">
   </div>
@@ -13120,7 +13123,7 @@ var STAGEUP=(function(){
     if(m.uk==="gleave"){wsSend({type:"stage-leave"});close();}
     if(m.uk==="gbig"){var w=el("gStage");if(w)w.classList.toggle("big",!!m.on);}});
   function wire(){var b=el("stageBtn");if(b)b.onclick=function(e){e.preventDefault();b.blur();if(me){wsSend({type:"stage-leave"});close();}else wsSend({type:"stage-join"});};
-    var lv=el("gsLeave");if(lv)lv.onclick=function(){wsSend({type:"stage-leave"});close();};btn();}
+    var lv=el("gsLeave");if(lv)lv.onclick=function(){wsSend({type:"stage-leave"});close();};var gc=el("gsCtl");if(gc)gc.onclick=function(){var on=el("gStage").classList.toggle("pcx");gc.innerHTML=on?"&#9660; Hide controls":"&#9650; Controls";};btn();}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",wire);else setTimeout(wire,0);
   /* drawn on stage beside the performer, holding what they play */
   function draw(px,py){if(!list.length)return;var s=Math.max(2,PERF_S-1),now=Date.now(),slots=[-1,1,-2];
@@ -13271,7 +13274,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a||document.body.classList.contains("watching"))return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill,start:start,get pos(){return a?a.currentTime:-1;}};
 })();window.ukMenuMusic=function(){return MENUMUSIC;};
-var PAGE_VERSION="1.82.623",SERVER_VERSION="";
+var PAGE_VERSION="1.82.624",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -14846,8 +14849,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.623"></script>
-<script src="keyquest.js?v=1.82.623"></script>
+<script src="lab.js?v=1.82.624"></script>
+<script src="keyquest.js?v=1.82.624"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and

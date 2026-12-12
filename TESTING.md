@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.624
+- **On stage on PC: just a slim bar.** You play on the keyboard, so the big on-screen instrument is hidden: a bar above the chat says ON STAGE · play on your keyboard, with ▲ Controls (opens the instrument for sounds / octave / keys mode) and Leave stage. Phones unchanged.
+
 ## v1.82.623
 - **Google Drive folders in Add a song.** Paste a link to a Drive folder shared as "Anyone with the link" → Open. Its songs (and subfolders, 3 deep) list with a search box; tap one and it comes straight from Google, then goes to the host like a file from your phone (15 MB limit). The folder is remembered on this device as a one-tap button (✕ forgets it). Not shared → a message saying how to share it. Uses the Drive API key restricted to bowegraal.github.io.
 
