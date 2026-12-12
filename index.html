@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Unholy Keys">
 <title>Unholy Keys</title>
-<script src="dlg.js?v=1.82.621"></script>
+<script src="dlg.js?v=1.82.622"></script>
 <script>/* opening the site lands on the main menu (venue.html), on a PC as well as a phone. The studio (this page) opens with ?studio,
    or ?host, ?instrument, ?guest etc. (the main menu's Studio button, hosting, the phone instrument) */
 (function(){try{var q=location.search;
@@ -53,18 +53,18 @@
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="chip.js?v=1.82.621"></script>
-<script src="gfx.js?v=1.82.621"></script>
-<script src="px8.js?v=1.82.621"></script>
-<script src="assets.js?v=1.82.621"></script>
-<script src="art.js?v=1.82.621"></script>
-<script src="osk.js?v=1.82.621"></script>
-<script src="kit.js?v=1.82.621"></script>
-<script src="slots-world.js?v=1.82.621"></script>
-<script src="qr.js?v=1.82.621"></script>
-<script src="voice.js?v=1.82.621"></script>
-<script src="instruments.js?v=1.82.621"></script>
-<script src="kart.js?v=1.82.621"></script>
+<script src="chip.js?v=1.82.622"></script>
+<script src="gfx.js?v=1.82.622"></script>
+<script src="px8.js?v=1.82.622"></script>
+<script src="assets.js?v=1.82.622"></script>
+<script src="art.js?v=1.82.622"></script>
+<script src="osk.js?v=1.82.622"></script>
+<script src="kit.js?v=1.82.622"></script>
+<script src="slots-world.js?v=1.82.622"></script>
+<script src="qr.js?v=1.82.622"></script>
+<script src="voice.js?v=1.82.622"></script>
+<script src="instruments.js?v=1.82.622"></script>
+<script src="kart.js?v=1.82.622"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -5028,6 +5028,8 @@ vibe:function(on){if(on!==undefined){VIBE_ON=on?1:0;liveSend({type:"vibe",on:VIB
   kqDbg:function(){var c=ROUNDS.current;return{ph:c&&c.phase,mode:c&&c.mode,kqA:c&&c.kqA,kqB:c&&c.kqB,pos:ROUNDS.pos(),ba:backingAudio?{t:backingAudio.currentTime,p:backingAudio.paused,rs:backingAudio.readyState,v:backingAudio.volume}:null};},   /* tests */
   kqStop:function(){try{if(ROUNDS.current)ROUNDS.end();LSET.end(false);}catch(e){}},
   state:function(){var st=window.__ukPL.party.state();return{code:this.code(),items:st.items,show:st.show,playing:typeof LSET!=="undefined"&&!!LSET.playing,tvUrl:this.code()?CAST.url(this.code()):""};},
+  jamPlay:function(i){return window.__ukPL.music.play(i);},jamStop:function(){window.__ukPL.music.stop();},jamOn:function(){return window.__ukPL.music.on;},jamNow:function(){return window.__ukPL.music.now();},
+  jamSkip:function(){var M=window.__ukPL.music;if(M.on&&window.__ukPL.party.state().items.length)return M.play(0);return false;},
   start:function(n){return window.__ukPL.party.start(n);},play:function(mode,n,quick){return window.__ukPL.party.fixed(mode,n,quick);},stop:function(){window.__ukPL.party.stop();},remove:function(i){window.__ukPL.party.remove(i);},move:function(i,d){window.__ukPL.party.move(i,d);},add:function(file){window.__ukPL.party.push(file);},
   skipBreak:function(){try{ROUNDS.skipCount();}catch(e){}},
   /* PUSH IT: start / stop a best-of-3 match (the server runs it); the playlist, if any, plays as background music */
@@ -5151,7 +5153,7 @@ document.getElementById("liveStop").onclick=function(){endLive();};
 /* your own playing, for the lights that follow it (Show tab), in your previews and stage view */
 /* the version label at the bottom of the sidebar: this page's version, a warning if a cached script is older,
    and the server's version once you're live (so you can tell Render has the new build) */
-var PAGE_VERSION="1.82.621",SERVER_VERSION="";
+var PAGE_VERSION="1.82.622",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -6073,7 +6075,12 @@ var LSET=(function(){
     window.ukPL=function(){return{queue:queue.map(function(x){return x.title;}),reqs:reqs.map(function(r){return{title:r.title,from:r.name,got:r.got,n:r.n};}),lists:D.lists.map(function(L){return L.name+":"+L.items.length;}),history:D.history.map(function(h){return h.items.length;}),favs:Object.keys(D.favs).length,cfg:cfg};};
     window.ukPLadd=function(it){queue.push(it);save();render2();};
     window.ukPLapprove=function(){reqs.slice().forEach(approve);};window.ukPLend=function(){return ended(true);};
-    return{music:{start:musicStart,stop:musicStop,get on(){return !!mWas;}},party:{start:showStart,fixed:fixedStart,stop:showHalt,state:function(){return{items:queue.map(function(x){return{t:x.title,by:x.by||""};}),show:show};},remove:function(i){if(queue[i]){queue.splice(i,1);save();render2();}},move:function(i,d){var j=i+d;if(queue[i]&&queue[j]){var t=queue[i];queue[i]=queue[j];queue[j]=t;save();render2();}},push:function(file){queue.push({key:"t:"+file,kind:"track",title:clean(file),f:{name:clean(file),filename:file,url:"songs/"+encodeURIComponent(file)},by:"host"});save();render2();}},
+    /* jam: play a song from the playlist right now, no game (hanging out). Plays on down the playlist after it; stop any time */
+    function jamPlay(i){if(show.on)return false;var it=queue[i];if(!it)return false;
+      if(!mWas){mWas={auto:cfg.auto,vote:cfg.vote,voteGame:cfg.voteGame,game:game,games:games.slice(),jam:1};cfg.auto=true;cfg.vote=false;cfg.voteGame=false;game="off";games=[];}
+      else{try{if(cur)end(false);}catch(e){}}
+      queue.splice(i,1);queue.unshift(it);save();render2();playItem(it,300);return true;}
+    return{music:{start:musicStart,stop:musicStop,play:jamPlay,now:function(){return cur?(cur.title||""):(pendingIt?(pendingIt.title||""):"");},get on(){return !!mWas;}},party:{start:showStart,fixed:fixedStart,stop:showHalt,state:function(){return{items:queue.map(function(x){return{t:x.title,by:x.by||""};}),show:show};},remove:function(i){if(queue[i]){queue.splice(i,1);save();render2();}},move:function(i,d){var j=i+d;if(queue[i]&&queue[j]){var t=queue[i];queue[i]=queue[j];queue[j]=t;save();render2();}},push:function(file){queue.push({key:"t:"+file,kind:"track",title:clean(file),f:{name:clean(file),filename:file,url:"songs/"+encodeURIComponent(file)},by:"host"});save();render2();}},
       pick:toPick,hasLists:function(){return D.lists.length>0;},render:renderP,req:req,started:started,ended:ended,voted:voted,get queue(){return queue;},approveAll:function(){reqs.slice().forEach(approve);}};
   })();window.__ukPL=PL;
   window.ukLsetAdd=function(files){BACKING.addFiles(files);setTimeout(render,100);};   /* for testing: add song files as if picked */
