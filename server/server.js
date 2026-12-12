@@ -336,7 +336,7 @@ function matchStart(code, o) { var r = rooms[code]; if (!r || !PUSH) return; rou
   r.match = { g: 0, wins: [0, 0], ms: intIn(o && o.ms, 60000, 600000, MATCH_GAME_MS), teams: mtm, unholy: !!(o && o.unholy) };
   broadcast(code, { type: "push-match", m: matchPublic(r.match), start: 1 }); setTimeout(function() { matchGame(code); }, 1500); }
 function matchGame(code) { var r = rooms[code], m = r && r.match; if (!m || m.over) return;
-  m.g++; if (r.stage && Object.keys(r.stage).length) stageClear(code, "song"); roundStop(r); if (r.round && r.round.push && r.round.push.timer) clearInterval(r.round.push.timer);
+  m.g++; setImmediate(function() { stageForGame(code); }); roundStop(r); if (r.round && r.round.push && r.round.push.timer) clearInterval(r.round.push.timer);
   r.roundN = (r.roundN || 0) + 1; var cd = PUSH.PICK_MS || 20000, beats = []; for (var b = 0; b < m.ms; b += 500) beats.push(b);   /* no song needed: a 120 bpm beat for the on-the-beat crits */
   var rd = r.round = { n: r.roundN, mode: "push", isBattle: false, tug: { s: [0, 0], done: false }, title: "BEAT BATTLE · Game " + m.g, phase: "countdown", chart: { bpm: 120, dur: m.ms, gameMs: m.ms, beats: beats, steps: [], arrows: 0, peaks: [], drop: 0, keys: [], sections: [], hand: 0 },
     startAt: Date.now() + cd, ts0: null, playAt: 0, votes: new Map(), dancers: [], tick: null, timer: null, match: m };
@@ -503,7 +503,7 @@ function roundMessage(ws, msg) {
   var code = ws.room, r = rooms[code], rd = r.round;
   if (msg.type === "round-start") {
     if (msg.mode === "ctf" && !msg._humT && r) { var CPS = partySplit(r); if (CPS.hum.length >= 2 && CPS.hum.length > CPS.cap) { teamPickStart(code, "ctf", function(humT) { msg._humT = humT; if (rooms[code]) roundMessage(ws, msg); }); return; } }   /* team games: more people than one team holds, pick teams first */
-    if (r && r.stage && Object.keys(r.stage).length) stageClear(ws.room, "song");
+    if (r) { var sgc = ws.room; setImmediate(function() { stageForGame(sgc); }); }   /* the game takes the stage (the performing host stays up) */
     var mode = msg.mode === "aim" || msg.mode === "free" || msg.mode === "keys" || msg.mode === "keys4" || msg.mode === "mosh" || msg.mode === "skate" || msg.mode === "keepy" || msg.mode === "kart" || msg.mode === "walk" || msg.mode === "pipe" || msg.mode === "ski" || msg.mode === "fish" || msg.mode === "boats" || msg.mode === "swim" || msg.mode === "run" || msg.mode === "ball" || msg.mode === "dragon" || msg.mode === "pond" || msg.mode === "dungeon" || msg.mode === "sweep" || (msg.mode === "ctf" && CTF) || (msg.mode === "push" && PUSH) ? msg.mode : "step";
     roundStop(r);
     r.roundN = (r.roundN || 0) + 1;
@@ -516,7 +516,7 @@ function roundMessage(ws, msg) {
     if (mode === "push") { r.pushMapN = (r.pushMapN || 0) + 1; var pmp = PUSH.mapFor ? PUSH.mapFor(msg.pmap && PUSH.MAPKEYS.indexOf(msg.pmap) >= 0 ? msg.pmap : r.pushMapN - 1) : PUSH.defaultMap(), pmi = PUSH.info(pmp), pids = []; r.viewers.forEach(function(v, id) { if (!(v.ws && v.ws.watch)) pids.push(id); });
       rd.push = { map: pmp, I: pmi, st: PUSH.newState(pmi, pids) }; rd.push.st.unholy = !!msg.unholy;   /* the host turned the Unholy heroes on */
       pids.forEach(function(id) { PUSH.pick(rd.push.st, id, "shred"); }); rd.isBattle = false; rd.push.timer = setInterval(function() { pushTick(code); }, 100); }
-    if (mode === "ctf") { BOTS.ctfEven(code); var kf = !!msg.kflag, cm = CTF.clean(msg.ctf) || (kf ? CTF.kartDefault() : CTF.defaultMap()); if (kf) cm = CTF.kartMap(cm); var ks = !!msg.ksoc && !!CTF.socMap; if (ks) { kf = true; cm = CTF.socMap(); } var ci = CTF.info(cm); rd.ctf = { map: cm, I: ci, kart: kf, soc: ks, st: CTF.newState(ci, Array.from(r.viewers.keys()), kf) }; rd.isBattle = false;
+    if (mode === "ctf") { BOTS.ctfEven(code); var kf = !!msg.kflag, cm = CTF.clean(msg.ctf) || (kf ? CTF.kartDefault() : CTF.defaultMap()); if (kf) cm = CTF.kartMap(cm); var ks = !!msg.ksoc && !!CTF.socMap; if (ks) { kf = true; cm = CTF.socMap(); } var ci = CTF.info(cm); rd.ctf = { map: cm, I: ci, kart: kf, soc: ks, st: CTF.newState(ci, Array.from(r.viewers.keys()).filter(function(id) { var v = r.viewers.get(id); return !(v && v.ws && v.ws.watch); }), kf) }; rd.isBattle = false;
       (function() { var CP2 = partySplit(r), ht = msg._humT; if (!ht && CP2.hum.length && CP2.hum.length <= CP2.cap) { var sd = Math.random() < 0.5 ? 0 : 1; ht = {}; CP2.hum.forEach(function(id) { ht[id] = sd; }); } if (ht) { var tt = teamsFrom(CP2.hum, CP2.bot, ht); for (var tid in tt) rd.ctf.st.teams[tid] = tt[tid]; } })();   /* the party together (or the teams they picked) */
       if (ks) { CTF.socInit(rd.ctf.st, ci, Date.now() + (rd.cdMs || 0)); var sc0 = rd.ctf; sc0.last = Date.now(); sc0.timer = setInterval(function() { var rr = rooms[code], rr2 = rr && rr.round; if (!rr2 || rr2.ctf !== sc0) { clearInterval(sc0.timer); return; } if (rr2.phase !== "play") { sc0.last = Date.now(); return; }
         var nw = Date.now(), ev = CTF.socTick(sc0.st, sc0.I, nw, (nw - sc0.last) / 1000); sc0.last = nw; for (var gsid in sc0.st.score) { var gsv = rr.viewers.get(gsid); if (gsv) { gsv.roundScore = sc0.st.score[gsid]; gsv.danced = true; } }
@@ -689,7 +689,7 @@ var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.618";
+var VERSION = "1.82.619";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);
@@ -726,7 +726,12 @@ function viewerList(room) {
    Starting a song (or a game) sends everyone back to the floor, and nobody can jump up while a song is on. */
 var STAGE_MAX = 3;
 function stageList(r) { return Object.keys(r.stage || {}).map(function(k) { return { id: k, inst: r.stage[k].inst || "" }; }); }
-function stageSend(code, why) { var r = rooms[code]; if (!r) return; broadcast(code, { type: "stage", list: stageList(r), song: r.songOn ? 1 : 0, why: why || "" }); }
+function gameOn(r) { var rd = r.round, ph = rd && rd.phase; return !!((ph && ph !== "off" && ph !== "result") || (r.match && !r.match.over)); }   /* a game is being played (jam = no game) */
+function stageSend(code, why) { var r = rooms[code]; if (!r) return; broadcast(code, { type: "stage", list: stageList(r), song: gameOn(r) ? 1 : 0, game: gameOn(r) ? 1 : 0, ph: r.perfHostId || "", why: why || "" }); }
+/* a game starting: the stage is the performer's. Performer ON from a phone: the host goes up and plays (out of the game);
+   anyone else on stage goes back to the floor to play. Jam (no game): the stage is open to everyone, songs or not */
+function stageForGame(code) { var r = rooms[code]; if (!r) return; var ph = r.perfHostId, keep = ph && r.viewers.has(ph); var had = Object.keys(r.stage || {}).filter(function(k) { return k !== ph; }).length;
+  var st = {}; if (keep) st[ph] = (r.stage && r.stage[ph]) || { inst: "" }; r.stage = st; if (had || keep) stageSend(code, had ? "game" : ""); }
 function stageClear(code, why) { var r = rooms[code]; if (!r) return; var had = r.stage && Object.keys(r.stage).length; r.stage = {}; if (had || why) stageSend(code, why); }
 function allow(ws, key, burst, perSec) {
   var now = Date.now(), b = ws._rate || (ws._rate = {}), s = b[key] || (b[key] = { n: burst, t: now });
@@ -982,6 +987,13 @@ function onMessage(ws, raw, isBinary) {
     if (msg.type === "vibe") { rooms[ws.room].vibe = msg.on ? 1 : 0; broadcast(ws.room, { type: "vibe", on: rooms[ws.room].vibe }); var vrd = rooms[ws.room].round; if (!rooms[ws.room].vibe && vrd && vrd.push && PUSH && PUSH.setPart) PUSH.setPart(vrd.push.st, vrd.push.I, "", Date.now()); return; }
     if (msg.type === "push-match") { if (msg.op === "start") matchStart(ws.room, msg); else if (msg.op === "stop") matchStop(ws.room); return; }   /* PUSH IT: best of 3 */
     if (msg.type === "kq-open") { var kr = rooms[ws.room]; if (kr.kq) kr.kq.open = !!msg.open; return; }   /* Key Quest: the game started (closed to new players) or back to the lobby */
+    if (msg.type === "perf-host") {   /* the phone host's own page (engine) naming the host's player: Performer ON, they perform during games */
+      var phr = rooms[ws.room]; if (!phr || phr.performer !== ws) return; var old = phr.perfHostId && phr.viewers.get(phr.perfHostId);
+      if (old && old.ws) old.ws.watch = false;
+      var vid = str(msg.vid, 40), pv = vid && phr.viewers.get(vid); phr.perfHostId = msg.on && pv ? vid : null;
+      if (pv && pv.ws) pv.ws.watch = !!phr.perfHostId;   /* sits out of the games (teams, matches): they're the music */
+      if (phr.perfHostId && gameOn(phr)) stageForGame(ws.room); else stageSend(ws.room, ""); return;
+    }
     if (msg.type === "pbot") { var pr = rooms[ws.room]; if (pr) { pr.pbotOn = !!msg.on; BOTS.perfBot(ws.room, pr.pbotOn && !pr.pPlayer); } return; }
     if (msg.type === "gvote-open") { gvoteOpen(ws.room, msg); return; }
     if (msg.type === "svote-open") { svoteOpen(ws.room, msg); return; }
@@ -1019,7 +1031,7 @@ function onMessage(ws, raw, isBinary) {
       if (["k", "s", "h", "b"].indexOf(msg.e) >= 0) { bo.e = msg.e; bo.i = (msg.i | 0) % 100000; bo.ms = Math.max(150, Math.min(2000, msg.ms | 0)); }
       broadcast(ws.room, bo, ws); return;
     }
-    if (msg.type === "song-on") { var so = rooms[ws.room]; so.songOn = !!msg.on; if (so.songOn) stageClear(ws.room, "song"); else stageSend(ws.room, ""); return; }   /* a song starts: everyone off the stage */
+    if (msg.type === "song-on") { var so = rooms[ws.room]; so.songOn = !!msg.on; stageSend(ws.room, ""); return; }   /* songs no longer clear the stage: in jam anyone can play along */   /* a song starts: everyone off the stage */
     if (msg.type === "state") rooms[ws.room].state = msg;
     if (msg.type === "video") { if (msg.action === "stop") rooms[ws.room].video = null; else { rooms[ws.room].video = msg; rooms[ws.room].videoAt = Date.now(); } }
     if (msg.type === "stream") rooms[ws.room].stream = msg.active ? msg : null;
@@ -1080,8 +1092,9 @@ function onMessage(ws, raw, isBinary) {
     if (msg.type === "stage-join") {
       var sr3 = rooms[ws.room]; if (!sr3.stage) sr3.stage = {};
       if (!allow(ws, "stage", 4, 0.5)) return;
-      if (sr3.songOn || (sr3.round && (sr3.round.phase === "countdown" || sr3.round.phase === "play"))) { send(ws, { type: "stage-no", why: "song" }); return; }
-      if (!sr3.stage[ws.viewerId] && Object.keys(sr3.stage).length >= STAGE_MAX) { send(ws, { type: "stage-no", why: "full" }); return; }
+      var isPH = sr3.perfHostId && sr3.perfHostId === ws.viewerId;   /* the performing host: always allowed, never counts toward the 3 */
+      if (!isPH && gameOn(sr3)) { send(ws, { type: "stage-no", why: "game" }); return; }
+      if (!isPH && !sr3.stage[ws.viewerId] && Object.keys(sr3.stage).filter(function(k) { return k !== sr3.perfHostId; }).length >= STAGE_MAX) { send(ws, { type: "stage-no", why: "full" }); return; }
       sr3.stage[ws.viewerId] = { inst: str(msg.inst, 40) || "" }; stageSend(ws.room, ""); return;
     }
     if (msg.type === "stage-leave") { var sr4 = rooms[ws.room]; if (sr4.stage && sr4.stage[ws.viewerId]) { delete sr4.stage[ws.viewerId]; stageSend(ws.room, ""); } return; }

@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.619 (server + art.js change: redeploy Render)
+- **Hair back to the original drawn hairs** until the corrected 8-way files come in (the 8-way set is switched off in art.js: HAIR8_ON).
+- **Art studio: hair cards show the 8 frames exactly as the files are, on the game's head**, plus a **touch-up pixel editor** (outline / 4 hair shades / eraser, undo, guide on-off, start over, download, submit). Open art-studio.html → Character creator → Hair → any hair.
+- **Performer ON (hosting from a phone) = you're the performer.** No DJ stand-in. In jam you're a normal player; when a game starts you go up on stage with your instrument and sit the game out (no kart / team). Others are sent back to the floor for the game.
+- **Stage open in jam for everyone**, songs playing or not (it only closes while a game is on). Up to 3, the performing host doesn't count.
+
 ## v1.82.618 (art.js change: redeploy Render)
 - **Back-view fill taken out**: hair shows exactly as drawn in the files again; the art gets fixed in the files instead.
 - **Head guide for drawing hair**: Assets/Hair/_head-guide-8dir-1x.png is the game's own head in all 8 facings, at the exact position, in the guide colours the converter skips. Draw each hair on a copy of it (leaving the guide in is fine).
