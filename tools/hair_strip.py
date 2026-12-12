@@ -20,16 +20,27 @@ def tok(c):
   if abs(r-b)<=80 and g<min(r,b)-40 or (abs(r-b)<=12 and g<r):   # a shade of magenta (near-magenta from the brush counts): the hair colour   # a shade of magenta: the hair colour, lighter or darker
     v=round((l-0.5)*2,1);return "@h0" if abs(v)<0.05 else "@h%g"%v
   return "#%02x%02x%02x"%(r,g,b)
-def panel(im,ox):
+# The back views (back-right, back, back-left) must hide the whole back of the head: a hair drawn only on top leaves a big patch of
+# skin, which reads as a face with no eyes. Those panels are filled down to the nape with the hair's shadow shade, inside the head
+# outline. Hairs where the bare back is the look (mohawk) skip it.
+BACKS={3:(5,16),4:(4,15),5:(3,14)};NAPE=15;NOFILL={4}
+def panel(im,ox,i=None,n=0):
   m={};p=im.load()
   for y in range(22):
     for x in range(20):
       t=tok(p[ox+x,y])
       if t:m["%d,%d"%(x-10,y-23)]=t
+  if i in BACKS and n not in NOFILL:
+    a,b=BACKS[i]
+    for x in range(a+1,b):
+      ys=[y for y in range(22) if "%d,%d"%(x-10,y-23) in m]
+      if not ys:continue
+      for y in range(max(ys)+1,NAPE+1):m["%d,%d"%(x-10,y-23)]="@h-0.3"
+      if max(ys)<NAPE:m["%d,%d"%(x-10,NAPE+1-23)]="#120d1e"   # an outline under the filled hair
   m["!"]=1;return m
 im=Image.open(sys.argv[1]).convert("RGBA");n=int(sys.argv[2]);out={}
 if im.size==(160,22):
-  for i,d in enumerate(DIRS):out["hair:%d|d%d"%(n,d)]=panel(im,i*20)
+  for i,d in enumerate(DIRS):out["hair:%d|d%d"%(n,d)]=panel(im,i*20,i,n)
   out["hair:%d"%n]=out["hair:%d|d0"%n]
 elif im.size==(20,22):out["hair:%d"%n]=panel(im,0)
 else:sys.exit("expected 20x22 or 160x22, got %dx%d"%im.size)
