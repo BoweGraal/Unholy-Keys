@@ -1688,6 +1688,18 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.636
+- **Voice: Always on (default) or Tap to talk**, in the room menu (Esc / the key button). Always on: when you're in a room your mic opens in voice chat by itself (the phone asks once for the mic); the mic button up top mutes, and a mute sticks for that room. Tap to talk: the mic stays off until you tap the mic button, tap again to stop. Saved on the device.
+
+## v1.82.635
+- **Voice chat: a small mic, not a banner.** The big "LISTENING (NO MIC FOUND)" box at the top is gone. In voice chat you get a small 🎙 button up top: green = your mic is on, crossed out in red = listening only (mic off, no mic, or muted for the song). Tap it to talk / mute; hover/hold shows why. The side button just says Voice.
+
+## v1.82.634
+- **Game keyboard SEND on iPhone.** After SEND (or GO) closes the game keyboard, iPhone's follow-up tap could land on the chat box under your finger and reopen it / grab the text area again. The keyboard now swallows that stray tap for half a second. Check: Talk → type → SEND: the message goes out and the box stays closed and empty.
+
+## v1.82.633
+- **iPhone: taps landing below your finger.** The page could get zoomed in (iPhone zooms when a text box gets focus, e.g. typing your name or chat), so every button was hit off from where it showed. The venue and instrument pages now don't allow that zoom, and if the page is ever found zoomed it snaps back to 100%.
+
 ## v1.82.632
 - **Phone: no blip when sliding both thumbs.** Going from one zone+key to another (Space+Right → D+Up) the two fingers never land together, so the note in between used to sound. A key change while a note sounds now waits up to 70 ms (longer while a zone is settling) and the zone and key change land as one note. Tested: either thumb up to ~60 ms ahead of the other → only the target note plays.
 

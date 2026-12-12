@@ -40,11 +40,15 @@
     if(!opt.caps){if(up&&/[A-Za-z]/.test(k))setUp(false);if(/[.!?]/.test(k))setUp(true);}}   /* like a phone: a capital to start a sentence */
   function stopRep(){if(rep){clearTimeout(rep);clearInterval(rep);rep=null;}}
   function build(){el=document.createElement("div");el.id="ukOsk";el.className="noin";document.body.appendChild(el);
-    el.addEventListener("pointerdown",function(e){e.preventDefault();e.stopPropagation();var b=e.target.closest("button");if(!b)return;b.classList.add("dn");var a=b.getAttribute("data-a");key(b.getAttribute("data-k"),a);
+    el.addEventListener("pointerdown",function(e){e.preventDefault();e.stopPropagation();ghost=Date.now()+450;var b=e.target.closest("button");if(!b)return;b.classList.add("dn");var a=b.getAttribute("data-a");key(b.getAttribute("data-k"),a);
       if(a==="bs"){stopRep();rep=setTimeout(function(){rep=setInterval(function(){key(null,"bs");},70);},420);}});   /* hold ⌫ to keep deleting */
     ["pointerup","pointercancel","pointerleave"].forEach(function(n){el.addEventListener(n,function(){stopRep();Array.prototype.forEach.call(el.querySelectorAll(".dn"),function(b){b.classList.remove("dn");});});});
     ["touchstart","touchend","click","mousedown"].forEach(function(n){el.addEventListener(n,function(e){e.preventDefault();e.stopPropagation();},{passive:false});});}
   function open(i){if(!el)build();var same=tgt===i;tgt=i;opt=i._osk||{};if(!same)up=!i.value||/[.!?]\s*$/.test(i.value);draw();var was=el.classList.contains("on");el.classList.add("on");document.body.classList.add("osk-on");
     if(!was&&opt.onShow)try{opt.onShow();}catch(e){}try{i.scrollIntoView({block:"nearest"});}catch(e){}}
+  /* iPhone sends a "click" after the tap: when the keyboard has just closed (SEND, GO), it would land on whatever is now under
+     your finger (the chat box: reopening it, or the Send button). Swallow it */
+  var ghost=0;document.addEventListener("click",function(e){if(Date.now()<ghost&&!(el&&el.contains(e.target))){e.preventDefault();e.stopPropagation();}},true);
+  document.addEventListener("focusin",function(e){if(Date.now()<ghost&&!(el&&el.contains(e.target))&&e.target!==tgt&&e.target&&e.target._osk&&!el.classList.contains("on")){try{e.target.blur();}catch(x){}}},true);
   function close(keepFocus){stopRep();var o=opt,t=tgt;if(el)el.classList.remove("on");document.body.classList.remove("osk-on");tgt=null;if(!keepFocus&&t)try{t.blur();}catch(e){}if(o.onHide)try{o.onHide();}catch(e){}}
 })();
