@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Unholy Keys Play">
 <title>Unholy Keys — Live</title>
-<script src="dlg.js?v=1.82.638"></script>
+<script src="dlg.js?v=1.82.639"></script>
 <script>/* low detail mode: drawing at 1x instead of the screen's 2x is 4 times fewer pixels a frame, the biggest win on an
    older phone (pixel art barely changes). Turned on from the network readout, or by itself when a game keeps dropping frames */
 var UKLOW=false;try{UKLOW=localStorage.getItem("uk_low")==="1";}catch(e){}
@@ -89,25 +89,25 @@ body.tv-screen:not(.tv-embed) #couchJoin{display:block}#couchLayer.on~#couchJoin
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.638"></script>
-<script src="tune.js?v=1.82.638"></script>
-<script src="gfx.js?v=1.82.638"></script>
-<script src="chip.js?v=1.82.638"></script>
-<script src="assets.js?v=1.82.638"></script>
-<script src="art.js?v=1.82.638"></script>
-<script src="unholy.js?v=1.82.638"></script>
-<script src="osk.js?v=1.82.638"></script>
-<script src="kit.js?v=1.82.638"></script>
-<script src="hero.js?v=1.82.638"></script>
-<script src="supabase-config.js?v=1.82.638"></script>
-<script src="accounts.js?v=1.82.638"></script>
-<script src="slots-world.js?v=1.82.638"></script>
-<script src="chart2.js?v=1.82.638"></script>
-<script src="qr.js?v=1.82.638"></script>
-<script src="voice.js?v=1.82.638"></script>
-<script src="instruments.js?v=1.82.638"></script>
-<script src="kart.js?v=1.82.638"></script>
-<script src="explain.js?v=1.82.638"></script>
+<script src="px8.js?v=1.82.639"></script>
+<script src="tune.js?v=1.82.639"></script>
+<script src="gfx.js?v=1.82.639"></script>
+<script src="chip.js?v=1.82.639"></script>
+<script src="assets.js?v=1.82.639"></script>
+<script src="art.js?v=1.82.639"></script>
+<script src="unholy.js?v=1.82.639"></script>
+<script src="osk.js?v=1.82.639"></script>
+<script src="kit.js?v=1.82.639"></script>
+<script src="hero.js?v=1.82.639"></script>
+<script src="supabase-config.js?v=1.82.639"></script>
+<script src="accounts.js?v=1.82.639"></script>
+<script src="slots-world.js?v=1.82.639"></script>
+<script src="chart2.js?v=1.82.639"></script>
+<script src="qr.js?v=1.82.639"></script>
+<script src="voice.js?v=1.82.639"></script>
+<script src="instruments.js?v=1.82.639"></script>
+<script src="kart.js?v=1.82.639"></script>
+<script src="explain.js?v=1.82.639"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -964,6 +964,8 @@ body.fd-plan #fdUI .fd-pads,body.fd-plan #fdUI .fd-col,body.fd-plan #fdUI .fd-su
 #fdUI .fd-mini [data-wide]{display:flex;gap:0;padding:0}
 #fdUI .fd-mini [data-wide] span{padding:8px 9px;color:rgba(245,208,60,.55)}
 #fdUI .fd-mini [data-wide] span.on{background:#F5D03C;color:#111}
+body.fd-ring #fdUI .fd-mini [data-wide]{display:none}body.fd-ring #fdUI .fd-mini:not(:has(button:not([data-wide]))){display:none}
+body.practice #fdUI .fd-mini{left:calc(max(8px,env(safe-area-inset-left)) + 142px)}   /* practice: the EXIT button sits top left, so WIDE / NEAR goes just right of it */
 #fdUI .fd-mini button:active{transform:scale(1.1);background:rgba(245,208,60,.35)}
 #fdUI .fd-jump small{font:700 9px 'Silkscreen',ui-monospace,monospace;color:#fff;letter-spacing:.5px}
 #fdUI .fd-jump:active,#fdUI .fd-jump.pop{transform:scale(1.12);background:rgba(245,208,60,.35)}
@@ -2918,7 +2920,8 @@ function vzCalc(){
   var f=null;try{f=GAME.mode==="free"&&typeof ROUND!=="undefined"?ROUND.featured():null;}catch(e){}
   var noPipe=!(typeof PIPE!=="undefined"&&PIPE.on),ring=GAME.mode==="free"&&RING_C&&noPipe;
   var pl=document.body.classList.contains("fd-plan")?document.getElementById("fdPlan"):null;VZ_VB=pl?Math.max(H*0.3,Math.min(H,pl.getBoundingClientRect().top)):H;   /* how much of the screen the planner leaves */
-  var wide=FD_WIDE&&GAME.mode==="free",want=(!wide&&((f&&f.id===myId&&VZ_ME&&noPipe)||ring))||(pl&&ring)?1:0;   /* planning: the circle is always shown in the space above the planner, even zoomed out */
+  var wide=FD_WIDE&&GAME.mode==="free",want=ring||(!wide&&f&&f.id===myId&&VZ_ME&&noPipe)?1:0;   /* the circle: always its own framing, whatever WIDE / NEAR says (the toggle hides while it runs) */
+  document.body.classList.toggle("fd-ring",!!ring);   /* planning: the circle is always shown in the space above the planner, even zoomed out */
   vzTz+=(want-vzTz)*Math.min(1,dt*3);if(vzTz<0.01)vzTz=0;
   var base=vzActive()&&!wide,gz=wide?1:window.ukGZ(gzKey());if(gzKey()==="fish"&&typeof FISH!=="undefined")gz=1+(gz-1)*FISH.boatK();var Z0=(base?vzEff():1)*gz;if(Math.abs(gz-1)>0.001)base=true;
   document.body.classList.toggle("vz-turn",vzTz>0.3);
@@ -2930,7 +2933,7 @@ function vzCalc(){
   var tz=vzTz,fx=VZ_ME?VZ_ME[0]:W/2,fy=VZ_ME?VZ_ME[1]-VZ_H*0.16:H*VZ_AY,Zt=Math.max(Z0,Math.min(6,Math.min(TUNE.v("fd.turnH")*H,Math.max(120,(W-192)*1.08))/VZ_H));   /* zoom so your whole body, arms out, fits in the gap between the two columns of buttons */
   var ayT=H*0.47;
   /* the circle: whoever's in the middle (you or anyone) is shown as big as your own turn, in the part of the screen the planner leaves free */
-  if(ring){var mine=f&&f.id===myId;fx=RING_C[0];fy=RING_C[1]-VZ_H*0.16;var avail=Math.min(TUNE.v("fd.turnH")*H,VZ_VB*(mine?0.62:VZ_VB<H*0.9?0.62:0.5));   /* watching: a touch smaller and higher, clear of your own dance controls */Zt=Math.max(Z0,Math.min(6,Math.min(avail,Math.max(120,(W-192)*1.08))/VZ_H));ayT=VZ_VB*(VZ_VB<H*0.9?0.52:mine?0.47:0.4);}
+  if(ring){var mine=f&&f.id===myId;fx=RING_C[0];fy=RING_C[1]-VZ_H*0.16;var avail=Math.min(TUNE.v("fd.turnH")*H,VZ_VB*(mine?0.62:VZ_VB<H*0.9?0.62:0.5));   /* watching: a touch smaller and higher, clear of your own dance controls */Zt=Math.max(1,Math.min(mine?2.6:2,Math.min(avail,Math.max(120,(W-192)*1.08))/VZ_H));ayT=VZ_VB*(VZ_VB<H*0.9?0.52:mine?0.47:0.4);}
   VZS.Z=Z0+(Zt-Z0)*tz;VZS.cx=bx+(fx-bx)*tz;VZS.cy=by+(fy-by)*tz;VZS.ay=H*VZ_AY+(ayT-H*VZ_AY)*tz;VZS.on=true;
 }
 function floorPt(e){var r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(VZS.on){x=VZS.cx+(x-W/2)/VZS.Z;y=VZS.cy+(y-VZS.ay)/VZS.Z;}return [x,y];}
@@ -13342,7 +13345,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a||document.body.classList.contains("watching"))return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill,start:start,get pos(){return a?a.currentTime:-1;}};
 })();window.ukMenuMusic=function(){return MENUMUSIC;};
-var PAGE_VERSION="1.82.638",SERVER_VERSION="";
+var PAGE_VERSION="1.82.639",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -14918,8 +14921,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.638"></script>
-<script src="keyquest.js?v=1.82.638"></script>
+<script src="lab.js?v=1.82.639"></script>
+<script src="keyquest.js?v=1.82.639"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and

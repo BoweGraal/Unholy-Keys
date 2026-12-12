@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.639
+- **Dance circle zoom locked.** While the dance circle (spotlight turns) runs, the camera frames the circle at a fixed, sane zoom (watching: up to 2×, your turn: up to 2.6×) whatever WIDE / NEAR says, and the WIDE / NEAR toggle hides. It went up to 6× before, so you saw a wall of giant pixels.
+- **Practice: WIDE / NEAR not under EXIT.** In practice the toggle sits just right of the EXIT button.
+
 ## v1.82.638
 - **Mosh pit wall: mash button heads-up.** While everyone lines up (pick a side → count → charge) a "GET READY · to button mash: tap here!" card shows up top (PC: "press X, any key or click"), pulsing, without blocking the joystick. When the push starts it becomes the PUSH! button. The PUSH! button is smaller (phone 26% of the screen, was 38%; PC narrower).
 
