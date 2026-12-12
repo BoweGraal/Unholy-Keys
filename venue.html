@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Unholy Keys Play">
 <title>Unholy Keys — Live</title>
-<script src="dlg.js?v=1.82.616"></script>
+<script src="dlg.js?v=1.82.620"></script>
 <script>/* low detail mode: drawing at 1x instead of the screen's 2x is 4 times fewer pixels a frame, the biggest win on an
    older phone (pixel art barely changes). Turned on from the network readout, or by itself when a game keeps dropping frames */
 var UKLOW=false;try{UKLOW=localStorage.getItem("uk_low")==="1";}catch(e){}
@@ -86,25 +86,25 @@ body.tv-screen:not(.tv-embed) #couchJoin{display:block}#couchLayer.on~#couchJoin
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.616"></script>
-<script src="tune.js?v=1.82.616"></script>
-<script src="gfx.js?v=1.82.616"></script>
-<script src="chip.js?v=1.82.616"></script>
-<script src="assets.js?v=1.82.616"></script>
-<script src="art.js?v=1.82.616"></script>
-<script src="unholy.js?v=1.82.616"></script>
-<script src="osk.js?v=1.82.616"></script>
-<script src="kit.js?v=1.82.616"></script>
-<script src="hero.js?v=1.82.616"></script>
-<script src="supabase-config.js?v=1.82.616"></script>
-<script src="accounts.js?v=1.82.616"></script>
-<script src="slots-world.js?v=1.82.616"></script>
-<script src="chart2.js?v=1.82.616"></script>
-<script src="qr.js?v=1.82.616"></script>
-<script src="voice.js?v=1.82.616"></script>
-<script src="instruments.js?v=1.82.616"></script>
-<script src="kart.js?v=1.82.616"></script>
-<script src="explain.js?v=1.82.616"></script>
+<script src="px8.js?v=1.82.620"></script>
+<script src="tune.js?v=1.82.620"></script>
+<script src="gfx.js?v=1.82.620"></script>
+<script src="chip.js?v=1.82.620"></script>
+<script src="assets.js?v=1.82.620"></script>
+<script src="art.js?v=1.82.620"></script>
+<script src="unholy.js?v=1.82.620"></script>
+<script src="osk.js?v=1.82.620"></script>
+<script src="kit.js?v=1.82.620"></script>
+<script src="hero.js?v=1.82.620"></script>
+<script src="supabase-config.js?v=1.82.620"></script>
+<script src="accounts.js?v=1.82.620"></script>
+<script src="slots-world.js?v=1.82.620"></script>
+<script src="chart2.js?v=1.82.620"></script>
+<script src="qr.js?v=1.82.620"></script>
+<script src="voice.js?v=1.82.620"></script>
+<script src="instruments.js?v=1.82.620"></script>
+<script src="kart.js?v=1.82.620"></script>
+<script src="explain.js?v=1.82.620"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -2462,7 +2462,7 @@ var MENU=(function(){
   if(document.getElementById("mmHostAny"))document.getElementById("mmHostAny").onclick=function(){saveName();var nm=document.getElementById("inName").value.trim();if(!nm){var nI=document.getElementById("inName");nI.placeholder="Type your name first";try{nI.focus();}catch(e){}return;}
     var d=document.createElement("div");d.id="hostPick";
     var perfOn=false;try{perfOn=localStorage.getItem("uk_host_perf")==="1";}catch(e){}
-    var perfLbl=function(){return '&#127908; Performer: <i>'+(perfOn?'ON':'OFF')+'</i><span>'+(perfOn?'a performer is on the stage running the show (the DJ, or you live from a computer)':'no performer: you\'re just a player with your friends, the music plays by itself')+'</span>';};
+    var perfLbl=function(){return '&#127908; Performer: <i>'+(perfOn?'ON':'OFF')+'</i><span>'+(perfOn?'you\'re the performer: during games you\'re up on stage playing your instrument while everyone else plays':'no performer: you play the games with your friends, the music plays by itself')+'</span>';};
     d.innerHTML='<div class="hp-box"><b>&#127908; Host a room</b><small>Everyone joins with the room code on their phone. You play too.</small>'+
       '<button data-h="perf" class="hp-perf'+(perfOn?' on':'')+'">'+perfLbl()+'</button>'+
       '<button data-h="phones">&#128241; Just phones<span>no TV · your phone plays the music (use a speaker) · videos show on everyone\'s phone</span></button>'+
@@ -13055,8 +13055,11 @@ var STAGEUP=(function(){
   function toast(msg){var d=el("gsToast");if(!d){d=document.createElement("div");d.id="gsToast";d.style.cssText="position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:9999;padding:8px 14px;font:700 12px 'Silkscreen',ui-monospace,monospace;color:#fff;background:#140f26;border:3px solid #ff8ac8;box-shadow:3px 3px 0 #07040f;pointer-events:none;transition:opacity .4s";document.body.appendChild(d);}
     d.textContent=msg;d.style.opacity="1";clearTimeout(d._t);d._t=setTimeout(function(){d.style.opacity="0";},2600);}
   function onStage(id){for(var i=0;i<list.length;i++)if(list[i].id===id)return true;return false;}
-  function btn(){var b=el("stageBtn");if(!b)return;var full=list.length>=3&&!me;b.classList.toggle("on",me);b.disabled=!me&&(song||full);
-    b.innerHTML=me?"&#9660; Leave stage":song?"&#127908; Stage closed (song on)":full?"&#127908; Stage full (3/3)":"&#127908; Jump on stage"+(list.length?" ("+list.length+"/3)":"");}
+  var phId="";function others(){return list.filter(function(g){return g.id!==phId;}).length;}
+  function gameNow(){var b=document.body;return b.hasAttribute("data-game")||/(^| )gaming-/.test(b.className);}   /* jam = no game: the stage is open, songs or not */
+  function btn(){var b=el("stageBtn");if(!b)return;var ph=!!window.__perfHost&&phId===myId,g=gameNow()&&!ph,full=others()>=3&&!me&&!ph;b.classList.toggle("on",me);b.disabled=!me&&(g||full);
+    b.innerHTML=me?"&#9660; Leave stage":g?"&#127908; Stage closed (game on)":full?"&#127908; Stage full (3/3)":"&#127908; Jump on stage"+(others()?" ("+others()+"/3)":"");}
+  setInterval(btn,1000);
   function open(){var f=el("gFrame"),w=el("gStage");if(!f||w.classList.contains("on"))return;
     f.onload=function(){try{f.contentWindow.focus();}catch(e){}};   /* keys go straight to the instrument */
     f.src="index.html?guest&root="+root+"&scale="+encodeURIComponent(perfScale||"Major")+"&v="+encodeURIComponent(PAGE_VERSION);w.classList.add("on");document.body.classList.add("on-stage");}
@@ -13087,10 +13090,10 @@ var STAGEUP=(function(){
       x=Math.max(30,Math.min(W-30,x));var kind=ART.INST.kindOf(ins?ins.id:"piano",ins&&ins.l);
       ART.INST.draw(ctx,x,py+s*4,s,v.look||lookOf(null,v.color,v.name),kind,{midi:p.midi,on:p.on,t0:p.t0,off:p.off,now:now,n:p.n});
       ctx.font="bold 13px 'Silkscreen',ui-monospace,monospace";ctx.textAlign="center";ctx.textBaseline="top";var ny=py+s*4+12*s+3+6*s;ctx.lineWidth=3;ctx.strokeStyle="rgba(0,0,0,.75)";ctx.strokeText(v.name,x,ny);ctx.fillStyle="#F5C518";ctx.fillText(v.name,x,ny);ctx.textBaseline="alphabetic";});}
-  return{onList:function(m){var was=me;list=(m&&m.list)||[];song=!!(m&&m.song);me=onStage(myId);
+  return{onList:function(m){var was=me;list=(m&&m.list)||[];song=!!(m&&m.song);phId=(m&&m.ph)||"";me=onStage(myId);
       Object.keys(V).forEach(function(id){if(!onStage(id))off(id);});
-      if(me&&!was)open();if(!me&&was){close();if(m&&m.why==="song")toast("A song's starting: back to the floor!");}btn();},
-    no:function(why){toast(why==="full"?"The stage is full (3 at a time)":"Not while a song's playing");btn();},
+      if(me&&!was)open();if(!me&&was){close();if(m&&(m.why==="song"||m.why==="game"))toast("A game's starting: back to the floor!");}if(me&&!was&&phId===myId&&gameNow())toast("You're the performer: play along while they play!");btn();},
+    no:function(why){toast(why==="full"?"The stage is full (3 at a time)":"Not during a game: jump up between games");btn();},
     note:function(m){if(m&&m.id&&onStage(m.id))play(m);},
     key:function(){var f=el("gFrame");if(me&&f&&f.contentWindow)try{f.contentWindow.postMessage({uk:"gkey",root:root,scale:perfScale},"*");}catch(e){}},
     set root(r){if(isFinite(r))root=r;},get root(){return root;},
@@ -13230,7 +13233,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a||document.body.classList.contains("watching"))return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill,start:start,get pos(){return a?a.currentTime:-1;}};
 })();window.ukMenuMusic=function(){return MENUMUSIC;};
-var PAGE_VERSION="1.82.616",SERVER_VERSION="";
+var PAGE_VERSION="1.82.620",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13320,10 +13323,11 @@ var PARTYHOST=(function(){
   function hostSave(){if(!on||!fr)return;var e=eng(),c=e&&e.code&&e.code(),k=e&&e.key&&e.key();if(c&&k)try{localStorage.setItem(HKEY,JSON.stringify({room:c,key:k,opt:lastOpt,at:Date.now()}));}catch(x){}}
   function hostClear(){try{localStorage.removeItem(HKEY);}catch(e){}}
   var lastOpt={};setInterval(hostSave,4000);
+  var phSent="";setInterval(function(){if(!on||!window.__perfHost||!myId)return;var e=eng();if(!e||!e.perfHost||!(e.code&&e.code()))return;if(phSent===myId)return;try{if(e.perfHost(myId))phSent=myId;}catch(x){}},1500);
   function start(opt){lastOpt=Object.assign({},opt||{});delete lastOpt.resume;pushMode=!!(opt&&opt.push);gamePref=(opt&&opt.game)||"";withTv=!(opt&&opt.tv===false);kqMode=!!(opt&&opt.kq);kqPub=!!(opt&&opt.pub);if(kqMode)withTv=false;var nm=$("inName").value.trim();if(!nm){MENU.view("menu");var nI=$("inName");nI.placeholder="Type your name first";try{nI.focus();}catch(e){}return;}
-    if(on)return;on=true;
+    if(on)return;on=true;window.__perfHost=!!(opt&&opt.perf===true&&opt.tv!==true&&!kqMode);   /* Performer ON from a phone: YOU are the performer (no DJ stand-in): in games you're on stage playing, not in the game */
     var q=location.search.match(/[?&]ws=([^&]+)/);fr=document.createElement("iframe");fr.id="partyEngine";fr.setAttribute("allow","autoplay; fullscreen");fr.setAttribute("aria-hidden","true");
-    fr.src="index.html?host&party=1&pn="+encodeURIComponent(nm.slice(0,16))+(withTv?"":"&tv=0")+(opt&&opt.perf===false?"&noperf=1":"")+(opt&&opt.size?"&psize="+opt.size:"")+(kqMode?"&kq=1"+(kqPub?"&pub=1":""):"")+(opt&&opt.resume?"&resume="+encodeURIComponent(opt.resume.room)+"&rk="+encodeURIComponent(opt.resume.key):"")+(q?"&ws="+q[1]:"");document.body.appendChild(fr);
+    fr.src="index.html?host&party=1&pn="+encodeURIComponent(nm.slice(0,16))+(withTv?"":"&tv=0")+(opt&&(opt.perf===false||(opt.perf===true&&opt.tv!==true))?"&noperf=1":"")+(opt&&opt.size?"&psize="+opt.size:"")+(kqMode?"&kq=1"+(kqPub?"&pub=1":""):"")+(opt&&opt.resume?"&resume="+encodeURIComponent(opt.resume.room)+"&rk="+encodeURIComponent(opt.resume.key):"")+(q?"&ws="+q[1]:"");document.body.appendChild(fr);
     wait=document.createElement("div");wait.id="partyWait";wait.innerHTML=opt&&opt.resume?"<b>&#128225; Getting your room back…</b><small>Room "+esc(opt.resume.room)+"</small>":"<b>&#127881; Setting up your party…</b><small>Making your room</small>";document.body.appendChild(wait);
     var t0=Date.now(),iv=setInterval(function(){var e=eng(),c=e&&e.code&&e.code();
       if(c){clearInterval(iv);join(c);}
@@ -14796,8 +14800,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.616"></script>
-<script src="keyquest.js?v=1.82.616"></script>
+<script src="lab.js?v=1.82.620"></script>
+<script src="keyquest.js?v=1.82.620"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and

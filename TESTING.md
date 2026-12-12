@@ -1688,6 +1688,22 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.620
+- **Art studio hair editor: SHIFT.** Pick a frame (or All 8) and nudge the drawing 1 px left / right / up / down to sit it exactly on the head guide. The picked frame gets a yellow box; Undo takes a nudge back.
+
+## v1.82.619 (server + art.js change: redeploy Render)
+- **Hair back to the original drawn hairs** until the corrected 8-way files come in (the 8-way set is switched off in art.js: HAIR8_ON).
+- **Art studio: hair cards show the 8 frames exactly as the files are, on the game's head**, plus a **touch-up pixel editor** (outline / 4 hair shades / eraser, undo, guide on-off, start over, download, submit). Open art-studio.html → Character creator → Hair → any hair.
+- **Performer ON (hosting from a phone) = you're the performer.** No DJ stand-in. In jam you're a normal player; when a game starts you go up on stage with your instrument and sit the game out (no kart / team). Others are sent back to the floor for the game.
+- **Stage open in jam for everyone**, songs playing or not (it only closes while a game is on). Up to 3, the performing host doesn't count.
+
+## v1.82.618 (art.js change: redeploy Render)
+- **Back-view fill taken out**: hair shows exactly as drawn in the files again; the art gets fixed in the files instead.
+- **Head guide for drawing hair**: Assets/Hair/_head-guide-8dir-1x.png is the game's own head in all 8 facings, at the exact position, in the guide colours the converter skips. Draw each hair on a copy of it (leaving the guide in is fine).
+
+## v1.82.617 (art.js change: redeploy Render)
+- **Back views no longer look like a face with no eyes.** In 13 of the new hairs the three back panels only cover the top of the head (same height as the front), so turned away you saw a big patch of bare skin under the hair. tools/hair_strip.py now fills the back of the head down to the nape with the hair's shadow shade (mohawk keeps its bare sides). Check the main-menu dancer with Spiky, Short, Quiff, Flame spikes, Swept mop as it turns away.
+
 ## v1.82.616 (art.js change: redeploy Render)
 - **8-way hair lines up with the head in the 3/4 views.** The game slid hair one pixel toward the turn in front-right/front-left (meant for the old one-view hair), but the new strips are drawn against the already-turned head, so they ended up a pixel off. Per-turn art (hair and hats) no longer gets that slide. Check front-right and front-left: the hair edge sits on the head outline.
 
