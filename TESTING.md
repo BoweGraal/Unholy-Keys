@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.627 (server change: redeploy Render)
+- **On stage on PC, Controls = just the top bar**: presets, octave, Keys, instrument, **key pickers** and (for the host) **Stage FX**. The play pad and zone bar are gone there (you play on the keyboard).
+- **Change key that works**: two pickers, root and scale. Picking one locks your key; root "Song" goes back to following the song's key. On phones too (top bar).
+- **Stage FX** (host only, on stage): opens the full show-effects panel (lights, weather, fog, darkness, moments, crowd, scenes, fireworks) and runs it for the whole room.
+
 ## v1.82.626 (server change: redeploy Render)
 - **No stand-in "PERFORMER" after a server restart.** When the server restarts (a Render deploy) your hosted room comes back under the same code, but it came back with a default performer called "Performer" and forgot Performer ON/OFF. The host's page now sends its name, look and "no performer" when it reclaims the room, and everyone's venue updates. Check: host, redeploy Render, wait for "Back in!": no rando on stage.
 
