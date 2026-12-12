@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.634
+- **Game keyboard SEND on iPhone.** After SEND (or GO) closes the game keyboard, iPhone's follow-up tap could land on the chat box under your finger and reopen it / grab the text area again. The keyboard now swallows that stray tap for half a second. Check: Talk → type → SEND: the message goes out and the box stays closed and empty.
+
 ## v1.82.633
 - **iPhone: taps landing below your finger.** The page could get zoomed in (iPhone zooms when a text box gets focus, e.g. typing your name or chat), so every button was hit off from where it showed. The venue and instrument pages now don't allow that zoom, and if the page is ever found zoomed it snaps back to 100%.
 
