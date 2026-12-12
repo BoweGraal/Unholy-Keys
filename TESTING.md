@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.621
+- **Zone bar: a new key press goes straight to root.** After you let go of the zone bar, the 0.5 s grace (to move your finger to another zone) now ends the moment you press a note key, so that note plays at root instead of the old zone. Still holding a zone works as before.
+
 ## v1.82.620
 - **Art studio hair editor: SHIFT.** Pick a frame (or All 8) and nudge the drawing 1 px left / right / up / down to sit it exactly on the head guide. The picked frame gets a yellow box; Undo takes a nudge back.
 
