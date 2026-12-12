@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.638
+- **Mosh pit wall: mash button heads-up.** While everyone lines up (pick a side → count → charge) a "GET READY · to button mash: tap here!" card shows up top (PC: "press X, any key or click"), pulsing, without blocking the joystick. When the push starts it becomes the PUSH! button. The PUSH! button is smaller (phone 26% of the screen, was 38%; PC narrower).
+
 ## v1.82.637
 - **Headbang panel: big and in the middle on phones.** The HEADBANG tap panel sits in the middle of the screen, about twice the size (taller lane, bigger BANG / combo text), instead of a small box in the corner. Sideways phones get a wider, centred version. PC unchanged.
 
