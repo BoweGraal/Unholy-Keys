@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.635
+- **Voice chat: a small mic, not a banner.** The big "LISTENING (NO MIC FOUND)" box at the top is gone. In voice chat you get a small 🎙 button up top: green = your mic is on, crossed out in red = listening only (mic off, no mic, or muted for the song). Tap it to talk / mute; hover/hold shows why. The side button just says Voice.
+
 ## v1.82.634
 - **Game keyboard SEND on iPhone.** After SEND (or GO) closes the game keyboard, iPhone's follow-up tap could land on the chat box under your finger and reopen it / grab the text area again. The keyboard now swallows that stray tap for half a second. Check: Talk → type → SEND: the message goes out and the box stays closed and empty.
 
