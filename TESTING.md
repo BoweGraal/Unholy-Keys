@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.616 (art.js change: redeploy Render)
+- **8-way hair lines up with the head in the 3/4 views.** The game slid hair one pixel toward the turn in front-right/front-left (meant for the old one-view hair), but the new strips are drawn against the already-turned head, so they ended up a pixel off. Per-turn art (hair and hats) no longer gets that slide. Check front-right and front-left: the hair edge sits on the head outline.
+
 ## v1.82.615 (server change: redeploy Render)
 - **New 8-way hair art wired in.** Hairs 1-30 (all but 13 Curly) now use the PNG strips in Assets/ and Assets/Hair, one drawing per facing, tinted to your hair colour. Check Character → Hair and turn around in the room. (Files can move into Assets/Hair later; re-run tools/hair_strip.py.) Note: this replaces earlier pixel edits to those hairs.
 - **Chords on the phone keyboard.** Every finger plays its own note, in Piano and In key modes. On stage, the room hears the chord too.
