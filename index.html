@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Unholy Keys">
 <title>Unholy Keys</title>
-<script src="dlg.js?v=1.82.631"></script>
+<script src="dlg.js?v=1.82.632"></script>
 <script>/* opening the site lands on the main menu (venue.html), on a PC as well as a phone. The studio (this page) opens with ?studio,
    or ?host, ?instrument, ?guest etc. (the main menu's Studio button, hosting, the phone instrument) */
 (function(){try{var q=location.search;
@@ -53,18 +53,18 @@
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="chip.js?v=1.82.631"></script>
-<script src="gfx.js?v=1.82.631"></script>
-<script src="px8.js?v=1.82.631"></script>
-<script src="assets.js?v=1.82.631"></script>
-<script src="art.js?v=1.82.631"></script>
-<script src="osk.js?v=1.82.631"></script>
-<script src="kit.js?v=1.82.631"></script>
-<script src="slots-world.js?v=1.82.631"></script>
-<script src="qr.js?v=1.82.631"></script>
-<script src="voice.js?v=1.82.631"></script>
-<script src="instruments.js?v=1.82.631"></script>
-<script src="kart.js?v=1.82.631"></script>
+<script src="chip.js?v=1.82.632"></script>
+<script src="gfx.js?v=1.82.632"></script>
+<script src="px8.js?v=1.82.632"></script>
+<script src="assets.js?v=1.82.632"></script>
+<script src="art.js?v=1.82.632"></script>
+<script src="osk.js?v=1.82.632"></script>
+<script src="kit.js?v=1.82.632"></script>
+<script src="slots-world.js?v=1.82.632"></script>
+<script src="qr.js?v=1.82.632"></script>
+<script src="voice.js?v=1.82.632"></script>
+<script src="instruments.js?v=1.82.632"></script>
+<script src="kart.js?v=1.82.632"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -2402,7 +2402,13 @@ var mbK={},mbOrd=[];
 var mbPrevN=0;
 function mbKeys(){var st=mbOrd.filter(function(p){return mbK[p];}).map(function(p){return mbK[p];});if(st.length>mbPrevN&&window.__mbZoneFlush)window.__mbZoneFlush();mbPrevN=st.length;   /* a new key press after letting go of the zone bar: root now, no waiting out the delay */
   mbOrd=mbOrd.filter(function(p){return mbK[p];});var d=st.length?st[st.length-1]:null;mbP.id=st.length?1:null;
+  /* sliding from one key to another while a note sounds (often with the zone thumb moving too): the two fingers never land at
+     exactly the same moment, so wait a beat (or until the zone settles) and play only where both end up, not the note in between */
+  if(d!==mbP.dir&&mbP.dir&&d){clearTimeout(mbKT);var st2=st.slice();mbKP=function(){mbKT=null;mbKP=null;mbP.dir=d;arrowStack=st2;};
+    var t0k=Date.now();(function wait(ms){mbKT=setTimeout(function(){if(!mbKP)return;if(window.__mbZonePending&&window.__mbZonePending()&&Date.now()-t0k<220){wait(20);return;}mbKP();refreshNote();mbPaint();},ms);})(70);mbPaint();return;}
+  clearTimeout(mbKT);mbKT=null;mbKP=null;
   if(d!==mbP.dir){mbP.dir=d;arrowStack=st.slice();refreshNote();}else arrowStack=st.slice();mbPaint();}
+var mbKT=null,mbKP=null;window.__mbKeyPend=function(){if(mbKP){clearTimeout(mbKT);mbKP();return true;}return false;};
 function mbPlayDir(d){if(d)return;mbK={};mbOrd=[];mbKeys();}   /* only used to let go of everything */
 function mbFavs(open){
   var f=document.getElementById("mb-favs");if(open===undefined)open=!f.classList.contains("on");f.classList.toggle("on",open);if(!open)return;
@@ -2422,7 +2428,8 @@ function initMobileSlider(){
   function segAt(e){var segs=sl.querySelectorAll(".mb-seg"),best=null,bd=1e9,vert=sl.clientHeight>sl.clientWidth;for(var i=0;i<segs.length;i++){var r=segs[i].getBoundingClientRect(),dd=vert?Math.abs(e.clientY-(r.top+r.height/2)):Math.abs(e.clientX-(r.left+r.width/2));if(dd<bd){bd=dd;best=segs[i];}}return best?best.getAttribute("data-reg"):null;}
   var slId=null,slT=null,slWant=null,slRel=null;
   window.__mbZoneFlush=function(){if(slRel&&slId===null){clearTimeout(slRel);slRel=null;if(mbZ.reg!=="none"){mbZ.reg="none";mbApplyMods();}}};
-  function slApply(r){clearTimeout(slT);slT=null;slWant=null;if(r&&r!==mbZ.reg){mbZ.reg=r;mbApplyMods();}}
+  window.__mbZonePending=function(){return !!slWant;};
+  function slApply(r){clearTimeout(slT);slT=null;slWant=null;if(r&&r!==mbZ.reg){mbZ.reg=r;if(window.__mbKeyPend)window.__mbKeyPend();mbApplyMods();}}   /* a key move waiting on this zone lands with it: one note change, not two */
   /* first touch: right away. Sliding: only once the finger settles on a zone (~0.1 s), so the ones you cross on the way never play */
   function slSet(e,now){var r=segAt(e);if(!r)return;if(now){slApply(r);return;}if(r===mbZ.reg){clearTimeout(slT);slT=null;slWant=null;return;}if(r===slWant)return;slWant=r;clearTimeout(slT);slT=setTimeout(function(){if(slId!==null)slApply(r);},MB_SETTLE);}
   sl.addEventListener("pointerdown",function(e){e.preventDefault();initAudio();slId=e.pointerId;clearTimeout(slRel);slRel=null;try{sl.setPointerCapture(e.pointerId);}catch(x){}slSet(e,true);});
@@ -5191,7 +5198,7 @@ document.getElementById("liveStop").onclick=function(){endLive();};
 /* your own playing, for the lights that follow it (Show tab), in your previews and stage view */
 /* the version label at the bottom of the sidebar: this page's version, a warning if a cached script is older,
    and the server's version once you're live (so you can tell Render has the new build) */
-var PAGE_VERSION="1.82.631",SERVER_VERSION="";
+var PAGE_VERSION="1.82.632",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
