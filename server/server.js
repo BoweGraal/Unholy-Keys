@@ -116,7 +116,7 @@ function liveVideo(r) {
     v.time = v.time + ((Date.now() - r.videoAt) / 1000) * (typeof v.rate === "number" && v.rate > 0 ? v.rate : 1);
   return v;
 }
-var PERFORMER_TYPES = { tvpos: 1, av: 1, cal: 1, band: 1, "song-on": 1, note: 1, inst: 1, state: 1, info: 1, video: 1, stream: 1, "perf-name": 1, "show-fx": 1, "perf-pos": 1, "perf-chat": 1, "song-part": 1, "pl-state": 1 };
+var PERFORMER_TYPES = { tvpos: 1, av: 1, cal: 1, band: 1, "song-on": 1, note: 1, inst: 1, state: 1, info: 1, video: 1, stream: 1, "perf-name": 1, "show-fx": 1, "perf-pos": 1, "perf-chat": 1, "song-part": 1, "pl-state": 1, solo: 1, pluck: 1 };
 
 /* ── Live sound/visual stream ──
    The performer sends binary packets: byte 0 is the kind (1 = audio, 2 = visuals), the rest is
@@ -689,7 +689,7 @@ var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.630";
+var VERSION = "1.82.631";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);
@@ -861,7 +861,7 @@ function onMessage(ws, raw, isBinary) {
 
     // Send room state to new viewer
     send(ws, {
-      type: "room-state", version: VERSION, host: HOSTED, hostName: HOST_NAME, noPerf: r.noPerf ? 1 : 0,
+      type: "room-state", version: VERSION, host: HOSTED, hostName: HOST_NAME, noPerf: r.noPerf ? 1 : 0, solo: r.solo ? 1 : 0,
       yourId: id,
       viewers: viewerList(roomCode),
       performerState: r.state,
@@ -1062,6 +1062,9 @@ function onMessage(ws, raw, isBinary) {
       return;
     }
     /* the performer talking: everyone sees it in the chat and over the performer's head */
+    if (msg.type === "solo") { var so2 = rooms[ws.room]; so2.solo = !!msg.on; broadcast(ws.room, { type: "solo", on: so2.solo ? 1 : 0 }, ws); return; }   /* GUITAR SOLO on/off */
+    if (msg.type === "pluck") { var pr2 = rooms[ws.room], nw2 = Date.now(); if (pr2.pluckT && nw2 - pr2.pluckT < 35) return; pr2.pluckT = nw2;   /* each string picked: up to ~28 a second */
+      var pm = Math.round(+msg.m), pvv = +msg.v; broadcast(ws.room, { type: "pluck", m: isFinite(pm) ? Math.max(0, Math.min(127, pm)) : 60, v: isFinite(pvv) ? Math.max(0, Math.min(1, Math.round(pvv * 100) / 100)) : 0.5 }, ws); return; }
     if (msg.type === "song-part") {
       /* which part of the song is playing (verse, chorus, solo, finale...), or "" when it ends: for the audience's banner */
       var part = msg.k === "" ? "" : SECTION_NAMES.indexOf(msg.k) >= 0 ? msg.k : /^\uD83D\uDCFA Ad break/.test(String(msg.k || "")) ? str(msg.k, 60) : null;   /* or the ad-break notice */

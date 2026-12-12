@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.631 (server change: redeploy Render)
+- **SOLO (any instrument).** Performer page: the 🎸 Solo button (jam view, next to Hang out, and in the Live panel) or the \ key. Everyone sees "GUITAR SOLO!", a spotlight and glow on the performer, and every note played fires a bolt of light from the guitar into the room, across by pitch (low left, high right, higher = further up), coloured by the note, with sparks where it lands. Works with arrow keys, the computer keyboard, MIDI keys, and a guitar on audio in (each pick fires on its own, even repeated on one note, before the pitch settles). Latecomers join mid-solo.
+- **Solo in Dragon riders**: each note also sends a monster wave, picked by pitch (same as the arrows).
+
 ## v1.82.630
 - **Volume and power on stage.** Insert / Page Up (volume) and Delete / Page Down (power) work on stage and show "Vol 40%" / "Power 70%" on the venue screen. Both are sliders in the instrument bar too (PC Controls and the phone top bar). The PC Controls bar wraps to a second line to fit everything (Vol, Power, Sound preset).
 
