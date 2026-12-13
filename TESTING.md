@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.675
+- Playing a machine from the event center: just the game. No jam-mode buttons (Talk, Dance, Jump on stage, Heroes, Performer, Shop, Start game). The how-to card shows for 7 s then the song starts (Skip timer still there). Exit reads "Back to the arcade / raceway / VR room" and takes you back to that room.
+
 ## v1.82.674
 - Event center: you play at the machines now. Arcade: a cabinet for every game, in rows under their group's sign. Raceway: a parked kart per kart game ("Pick a kart"). VR: pods (top two Beat Battle, bottom two Training). Walk up: its name shows, Use/A/E opens how it plays and Play (60 s).
 - The host is tracking only: each group ticked or not, the games in it (a tick on ones you've played).

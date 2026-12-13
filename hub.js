@@ -98,7 +98,7 @@ var HUB=(function(){
     /* a machine (or kart, or pod): one game, how it plays, and Play */
     function openGame(mc){var z=ZB[mc.zone],gm=mc.game,done=ST.games&&ST.games[gm.m];
       W.panel('<h2 style="color:'+mc.col+'">'+gm.l+'</h2><p class="sub">'+mc.cardL+(done?' · <span style="color:#4CC38A">&#10003; played</span>':'')+'</p><p style="margin:0 0 14px">'+gm.how+'</p>'+
-        '<a class="btn" style="background:#F5C518;font-size:14px;padding:14px 18px" href="venue.html?v=1.82.674&practice&try='+gm.m+'&zone='+z.id+'&card='+mc.card+'&game='+gm.m+'">&#9654; Play (60 s)</a>');}
+        '<a class="btn" style="background:#F5C518;font-size:14px;padding:14px 18px" href="venue.html?v=1.82.675&practice&try='+gm.m+'&zone='+z.id+'&card='+mc.card+'&game='+gm.m+'">&#9654; Play (60 s)</a>');}
     function checkZone(z){if(!zoneDone(z)||ST.done[z.id])return false;ST.done[z.id]=1;save();hudPaint();
       var left=ZONES.filter(function(q){return !ST.done[q.id];});
       p(left.length?(left.length===2?"One down! ":"Two down! ")+"Next: the "+left.map(function(q){return q.l;}).join(" and ")+". Back through the lobby.":"That's all of them! Come here a sec, I want to ask you something.",4600);
