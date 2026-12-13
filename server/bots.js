@@ -276,7 +276,11 @@ module.exports = function(api) {
     var o = b.bb, dt = 0.2, gm = b.rd.chart && b.rd.chart.gameMs > 20000 ? b.rd.chart.gameMs : 90000, R = Math.max(0.4, 1 - 0.6 * (now - o.t0) / gm);
     if (!o.out) {
       var r = Math.hypot(o.u, o.v), tu = r > R * 0.6 ? -o.u : (Math.random() - 0.5), tv = r > R * 0.6 ? -o.v : (Math.random() - 0.5), tm = Math.hypot(tu, tv) || 1;
-      o.vu += tu / tm * 0.9 * dt; o.vv += tv / tm * 0.9 * dt; var dr = Math.exp(-1.1 * dt); o.vu *= dr; o.vv *= dr; o.u += o.vu * dt; o.v += o.vv * dt; o.hd = Math.atan2(o.vv, o.vu);
+      o.vu += tu / tm * 0.9 * dt; o.vv += tv / tm * 0.9 * dt; var dr = Math.exp(-1.1 * dt); o.vu *= dr; o.vv *= dr;
+      /* bots bump each other (0.24 = two boats' width): they used to stack up on the same spot */
+      var rr = rooms[b.room]; if (rr) rr.viewers.forEach(function(vw) { var w2 = vw.ws; if (!w2 || w2 === b || !w2.bot || !w2.bb || w2.bb.out || w2.bb.n0 !== o.n0) return; var o2 = w2.bb, ex = o.u - o2.u, ey = o.v - o2.v, ed = Math.hypot(ex, ey);
+        if (ed < 0.24 && ed > 1e-4) { var nx = ex / ed, ny = ey / ed, rv = (o.vu - o2.vu) * nx + (o.vv - o2.vv) * ny; if (rv < 0) { var j = (-rv * 0.95 + 0.25) * 0.5; o.vu += nx * j; o.vv += ny * j; o2.vu -= nx * j; o2.vv -= ny * j; } var pen = (0.24 - ed) * 0.5; o.u += nx * pen; o.v += ny * pen; o2.u -= nx * pen; o2.v -= ny * pen; } });
+      o.u += o.vu * dt; o.v += o.vv * dt; o.hd = Math.atan2(o.vv, o.vu);
       if (Math.random() < 0.0025 * (1.4 - b.skill) * (1 + (now - o.t0) / 40000)) o.out = true;   /* knocked off */
       if (Math.hypot(o.u, o.v) > R * 1.03) o.out = true;
     }

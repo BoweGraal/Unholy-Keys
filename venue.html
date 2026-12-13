@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Unholy Keys Play">
 <title>Unholy Keys — Live</title>
-<script src="dlg.js?v=1.82.652"></script>
+<script src="dlg.js?v=1.82.653"></script>
 <script>/* low detail mode: drawing at 1x instead of the screen's 2x is 4 times fewer pixels a frame, the biggest win on an
    older phone (pixel art barely changes). Turned on from the network readout, or by itself when a game keeps dropping frames */
 var UKLOW=false;try{UKLOW=localStorage.getItem("uk_low")==="1";}catch(e){}
@@ -89,25 +89,25 @@ body.tv-screen:not(.tv-embed) #couchJoin{display:block}#couchLayer.on~#couchJoin
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.652"></script>
-<script src="tune.js?v=1.82.652"></script>
-<script src="gfx.js?v=1.82.652"></script>
-<script src="chip.js?v=1.82.652"></script>
-<script src="assets.js?v=1.82.652"></script>
-<script src="art.js?v=1.82.652"></script>
-<script src="unholy.js?v=1.82.652"></script>
-<script src="osk.js?v=1.82.652"></script>
-<script src="kit.js?v=1.82.652"></script>
-<script src="hero.js?v=1.82.652"></script>
-<script src="supabase-config.js?v=1.82.652"></script>
-<script src="accounts.js?v=1.82.652"></script>
-<script src="slots-world.js?v=1.82.652"></script>
-<script src="chart2.js?v=1.82.652"></script>
-<script src="qr.js?v=1.82.652"></script>
-<script src="voice.js?v=1.82.652"></script>
-<script src="instruments.js?v=1.82.652"></script>
-<script src="kart.js?v=1.82.652"></script>
-<script src="explain.js?v=1.82.652"></script>
+<script src="px8.js?v=1.82.653"></script>
+<script src="tune.js?v=1.82.653"></script>
+<script src="gfx.js?v=1.82.653"></script>
+<script src="chip.js?v=1.82.653"></script>
+<script src="assets.js?v=1.82.653"></script>
+<script src="art.js?v=1.82.653"></script>
+<script src="unholy.js?v=1.82.653"></script>
+<script src="osk.js?v=1.82.653"></script>
+<script src="kit.js?v=1.82.653"></script>
+<script src="hero.js?v=1.82.653"></script>
+<script src="supabase-config.js?v=1.82.653"></script>
+<script src="accounts.js?v=1.82.653"></script>
+<script src="slots-world.js?v=1.82.653"></script>
+<script src="chart2.js?v=1.82.653"></script>
+<script src="qr.js?v=1.82.653"></script>
+<script src="voice.js?v=1.82.653"></script>
+<script src="instruments.js?v=1.82.653"></script>
+<script src="kart.js?v=1.82.653"></script>
+<script src="explain.js?v=1.82.653"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -7508,6 +7508,9 @@ var BOATS=(function(){
       var dx=b.tg.u-b.u,dy=b.tg.v-b.v,d=Math.hypot(dx,dy)||1;b.vu+=dx/d*1.0*dt;b.vv+=dy/d*1.0*dt;var dr=Math.exp(-1.1*dt);b.vu*=dr;b.vv*=dr;
       if(br>R*0.78&&br<=R){var lp=1.2*(br-R*0.78)/(R*0.22);b.vu-=b.u/br*lp*dt;b.vv-=b.v/br*lp*dt;}
       var mdx=b.u-u,mdy=b.v-v,md=Math.hypot(mdx,mdy);if(!out&&md<BR*2&&md>1e-4){var nx=mdx/md,ny=mdy/md,rv=(b.vu-vu)*nx+(b.vv-vv)*ny;if(rv<0){b.vu+=nx*(-rv*0.95+0.25);b.vv+=ny*(-rv*0.95+0.25);}}
+      /* bots bump each other too, the same as they bump you (they used to sail through each other) */
+      Object.keys(botB).forEach(function(k2){if(k2===id)return;var o2=botB[k2];if(!o2||o2.out)return;var ex=b.u-o2.u,ey=b.v-o2.v,ed=Math.hypot(ex,ey);if(ed<BR*2&&ed>1e-4){var nx2=ex/ed,ny2=ey/ed,rv2=(b.vu-o2.vu)*nx2+(b.vv-o2.vv)*ny2;
+        if(rv2<0){var j=-rv2*0.95+0.25;b.vu+=nx2*j*0.5;b.vv+=ny2*j*0.5;o2.vu-=nx2*j*0.5;o2.vv-=ny2*j*0.5;}var pen=(BR*2-ed)*0.5;b.u+=nx2*pen;b.v+=ny2*pen;o2.u-=nx2*pen;o2.v-=ny2*pen;}});
       b.u+=b.vu*dt;b.v+=b.vv*dt;
       var alive=(out?0:1)+Object.keys(botB).filter(function(k){return !botB[k].out;}).length;
       var rb2=Math.hypot(b.u,b.v)||1e-6;b.tip=b.tip||0;
@@ -7586,7 +7589,7 @@ var BOATS=(function(){
     pops=pops.filter(function(p){var a3=(now-p.t)/1300;if(a3>1)return false;var me=viewers[myId];var px=me?me.x*W:W/2,py=me?me.y*H-s*34:H/2;g.globalAlpha=1-a3*a3;g.font="900 "+Math.max(14,s*6)+"px 'Silkscreen',ui-monospace,monospace";g.textAlign="center";g.lineWidth=3;PXEMO.draw(g,p.txt,px,py-a3*30,Math.max(14,s*6),"center",p.col,"rgba(0,0,0,.75)",3);return true;});
     g.globalAlpha=1;
   }
-  window.ukBoats=function(){return{on:on,out:out,score:score,tip:+tip.toFixed(2),saves:saves,rnd:rndAt(performance.now()),nr:nRounds(),R:+rad().toFixed(3),u:+u.toFixed(3),v:+v.toFixed(3),vu:+vu.toFixed(3),vv:+vv.toFixed(3),rivals:rivals,bots:Object.keys(botB).map(function(k){return[k,botB[k].out];})};};
+  window.ukBoats=function(){return{on:on,out:out,score:score,tip:+tip.toFixed(2),saves:saves,rnd:rndAt(performance.now()),nr:nRounds(),R:+rad().toFixed(3),u:+u.toFixed(3),v:+v.toFixed(3),vu:+vu.toFixed(3),vv:+vv.toFixed(3),rivals:rivals,bots:Object.keys(botB).map(function(k){return[k,botB[k].out,+botB[k].u.toFixed(3),+botB[k].v.toFixed(3)];})};};
   window.ukBoatsAt=function(a,b,c,d){u=a;v=b;vu=c||0;vv=d||0;};
   window.ukBoatsRam=function(){var ids=Object.keys(botB);if(!ids.length)return null;var b=botB[ids[0]],R=rad();b.u=R*0.8;b.v=0;b.vu=0;b.vv=0;b.tg={u:R*2,v:0};b.at=performance.now()+5000;u=R*0.8-BR*2.2;v=0;vu=1.6;vv=0;return ids[0];};window.ukBoatsSet=function(o){if(o.saves!==undefined)saves=o.saves;if(o.grace!==undefined)graceTo=performance.now()+o.grace;if(o.t0!==undefined)t0=performance.now()-o.t0;if(o.tip!==undefined)tip=o.tip;if(o.botsOut)Object.keys(botB).forEach(function(k){botB[k].out=true;});};
   return{start:start,stop:stop,tick:tick,boost:boost,under:under,draw:draw,wire:wire,looks:looks,facing:facing,isOut:isOut,boatsOn:boatsOn,reset:function(){dropAt=0;},get on(){return on;},get out(){return out;}};
@@ -13404,7 +13407,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a||document.body.classList.contains("watching"))return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill,start:start,get pos(){return a?a.currentTime:-1;}};
 })();window.ukMenuMusic=function(){return MENUMUSIC;};
-var PAGE_VERSION="1.82.652",SERVER_VERSION="";
+var PAGE_VERSION="1.82.653",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -14980,8 +14983,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.652"></script>
-<script src="keyquest.js?v=1.82.652"></script>
+<script src="lab.js?v=1.82.653"></script>
+<script src="keyquest.js?v=1.82.653"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and

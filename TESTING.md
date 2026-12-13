@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.653
+- **Bumper boats: bots bump each other.** Bots used to sail through each other and stack up on one spot (they only bounced off you). Now they bounce off each other too, in practice (venue.html) and in rooms (server/bots.js: redeploy Render). Test: 9 practice bots never got closer than two boats' width.
+
 ## v1.82.652
 - **Hair drawn in brown.** The hair key is now four reserved browns that look like real hair: light #c68e5a, hair #8e5b32, shade #6a4021, dark #452813 (nothing else in the game uses them). The studio palette paints them, hair cards and both editors show magenta files in these browns, and tools/hair_strip.py turns either the browns or magenta shades into the player's hair colour. Magenta files still work.
 
