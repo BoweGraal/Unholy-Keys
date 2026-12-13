@@ -1688,6 +1688,15 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.666
+**Story opening: subway, event center, lounge gig** (story.html: make both characters, Start)
+- Subway: the two of you seated, sharing earbuds, notes floating. The train brakes, the music cuts, your partner grabs you, out the doors, up the platform stairs.
+- Event center plaza: Beat Battle VR left, Arcade ahead, Raceway right. Then you walk it (arrows/WASD/stick, tap to walk, E/A to talk). Your partner follows.
+- Each zone's host (yellow !) opens its games with how to play. "Got it" on every card finishes the zone (HUD top left). "Try it" opens that game in practice; "Back to the event center" returns (story.html?hub).
+- After all three: your partner got you a 5-minute spot at the lounge. Let's do it → lounge → pick instrument (bassoon/trumpet/guitar) → playing style (sustain/legato/staccato/impact) → venue practice, on stage, 5:00 timer, "Finish my set" → the cabin talk. Not for me → "Are you sure?" → "any time you want to play a set, just let me know" → the cabin talk.
+- Then the train, the storm, the boat, the cabin as before.
+- A new story player gets a fresh performer track (no grandfathering).
+
 ## v1.82.665
 **Instrument picker groups versions**
 - Lists show one tile per instrument (e.g. "Cello · 6 versions · MK Cello") instead of every GM/MK/FB/Tron copy.
