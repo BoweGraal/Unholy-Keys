@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.683
+**Event center tours (autopilot)**
+- Each zone has one start: talk to the host, tap "Start the tour" (or "Continue (n left)"). It plays through the zone's games back to back: a 30 s how-to page, then 60 s of play, then straight into the next, and back to the host when they're all done.
+- Arcade tour: Step dance, Free dance, Roller rink, Coin dive, The Big Sweep. Raceway: Mars Rally, Kart flag, Kart soccer. VR: Beat Battle.
+- The zone's box, the host's list and the lobby counts track the tour games. Any machine still plays on its own (counts if it's on the tour).
+
 ## v1.82.682
 **Clip recording** (instrument)
 - ⏺ Clip button: in the phone instrument's top bar, and top right of the jam stage on a computer. Tap to record, tap ■ Stop (or it stops at 60 s).

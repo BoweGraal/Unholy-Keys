@@ -23,10 +23,16 @@ var HUB=(function(){
      hi:"Step into a pod for Beat Battle: two teams of heroes battle to push the amp across the middle.",
      cards:[{id:"push",l:"Beat Battle",games:[G("push","Beat Battle","Pick a hero, use your skills and push the amp into their side. Hold the middle to win."),G("train","Training","Learn the heroes against practice bots.")]}]}];
   var ZB={};ZONES.forEach(function(z){ZB[z.id]=z;});
+  /* each zone's tutorial run: start it once at the host and it plays through these on autopilot (a 30 s how-to page, then
+     a 60 s game, then the next) and brings you back when it's done. Arcade: one game from five of its groups. */
+  var RUNS={arcade:["step","free","skate","swim","sweep"],race:["kart","kflag","ksoc"],vr:["push"]};
+  function gameOf(m){for(var i=0;i<ZONES.length;i++)for(var j=0;j<ZONES[i].cards.length;j++){var cd=ZONES[i].cards[j];for(var k=0;k<cd.games.length;k++)if(cd.games[k].m===m)return{z:ZONES[i],cd:cd,gm:cd.games[k]};}return null;}
+  function runOf(z){return (RUNS[z.id]||[]).map(function(m){var f=gameOf(m);return{m:m,l:f.gm.l,card:f.cd.id,cardL:f.cd.l};});}
+  function runLeft(z){return runOf(z).filter(function(r){return !ST.games[r.m];});}
   var ST={done:{},seen:{},cards:{},games:{}};
   function load(){try{var d=JSON.parse(localStorage.getItem("uk_story_hub")||"null");if(d){ST.done=d.done||{};ST.seen=d.seen||{};ST.cards=d.cards||{};ST.games=d.games||{};}}catch(e){}}
   function save(){try{localStorage.setItem("uk_story_hub",JSON.stringify(ST));}catch(e){}}
-  function zoneDone(z){return z.cards.every(function(cd){return ST.cards[z.id+":"+cd.id];});}
+  function zoneDone(z){return runLeft(z).length===0;}
   function allDone(){return ZONES.every(function(z){return ST.done[z.id];});}
   function B(x,y,w,h){return[x,y,w,h];}function inB(b,x,y){return x>=b[0]&&y>=b[1]&&x<b[0]+b[2]&&y<b[1]+b[3];}
 
@@ -86,27 +92,28 @@ var HUB=(function(){
     var names=o.names||{you:"You",partner:"Riley"},looks=o.looks||{},W=null,cur=null,ended=false;
     var hostLook={};ZONES.forEach(function(z,i){try{hostLook[z.id]=ART.looks.random(i*13+5);}catch(e){}});
     /* the objective box: in the lobby every zone with its count; in a zone its groups as chips that fill in as you play them */
-    function cnt(z){return z.cards.filter(function(cd){return ST.cards[z.id+":"+cd.id];}).length;}
+    function cnt(z){var r=runOf(z);return r.length-runLeft(z).length;}
     function chipH(t,col,ok){return '<span style="display:inline-block;margin:3px 4px 0 0;padding:2px 6px;border:2px solid '+(ok?"#4CC38A":col)+';background:'+(ok?"#4CC38A":"transparent")+';color:'+(ok?"#0b0814":col)+'">'+(ok?"&#10003; ":"")+t+'</span>';}
     function hudPaint(){if(!W)return;var z=ROOMS[cur]&&ROOMS[cur].zone?ZB[ROOMS[cur].zone]:null;
-      if(!z){W.hud("<b>Tutorial: try every zone</b><br>"+ZONES.map(function(q){var n=cnt(q);return chipH(q.l+" "+n+"/"+q.cards.length,q.c,ST.done[q.id]);}).join(""));return;}
+      if(!z){W.hud("<b>Tutorial: try every zone</b><br>"+ZONES.map(function(q){var n=cnt(q);return chipH(q.l+" "+n+"/"+runOf(q).length,q.c,ST.done[q.id]);}).join(""));return;}
       var n=cnt(z),COL={rhythm:"#3DF2FF",dance:"#FF3DA8",ride:"#B6FF3D",water:"#3DB2FF",party:"#FF8A3D",team:"#B98CFF"};
-      W.hud("<b>"+z.l+": "+n+"/"+z.cards.length+(ST.done[z.id]?" &#10003; done":"")+'</b><div style="height:5px;background:#2a2244;margin:4px 0 2px"><div style="height:5px;width:'+Math.round(n/z.cards.length*100)+'%;background:#4CC38A"></div></div>'+
-        z.cards.map(function(cd){return chipH(cd.l,COL[cd.id]||z.c,ST.cards[z.id+":"+cd.id]);}).join(""));}
+      var R=runOf(z);W.hud("<b>"+z.l+": "+n+"/"+R.length+(ST.done[z.id]?" &#10003; done":"")+'</b><div style="height:5px;background:#2a2244;margin:4px 0 2px"><div style="height:5px;width:'+Math.round(n/R.length*100)+'%;background:#4CC38A"></div></div>'+
+        R.map(function(r){return chipH(r.l,COL[r.card]||z.c,ST.games[r.m]);}).join(""));}
     function p(text,ms){if(W)W.line(names.partner,text,ms);}
     /* the host: where you're at in this zone (playing happens at the machines) */
-    function openZone(z){var where={arcade:"Walk up to any machine to play it.",race:"Walk up to a kart to race it.",vr:"Step up to a pod to play."}[z.id];
-      var h='<h2 style="color:'+z.c+'">'+z.l+'</h2><p class="sub"><b style="color:#fff">'+z.host+':</b> '+z.hi+' '+where+(z.cards.length>1?" Play one from each group to finish here: each is a quick 60 seconds.":" A quick 60-second go finishes it.")+'</p>';
-      z.cards.forEach(function(cd){var ok=ST.cards[z.id+":"+cd.id];h+='<div style="display:flex;gap:10px;align-items:baseline;padding:8px 10px;margin:0 0 6px;background:#110c20;border:2px solid '+(ok?"#4CC38A":"#2a2244")+'"><b style="font:13px Silkscreen,monospace;color:'+(ok?"#4CC38A":"#fff")+';min-width:96px">'+(ok?"&#10003; ":"&#9744; ")+cd.l+'</b><span style="color:#bdb3e6">'+cd.games.map(function(gm){return (ST.games&&ST.games[gm.m]?"&#10003;":"")+gm.l;}).join(" &middot; ")+'</span></div>';});
-      W.panel(h,{onClose:function(){checkZone(z);}});}
+    function openZone(z){var R=runOf(z),left=runLeft(z);
+      var h='<h2 style="color:'+z.c+'">'+z.l+'</h2><p class="sub"><b style="color:#fff">'+z.host+':</b> '+z.hi+(left.length?" Start the tour and I'll take you through "+(R.length>1?"these "+R.length+" games":"it")+": a 30-second how-to, then 60 seconds of play"+(R.length>1?", then the next":"")+".":" You've done the tour! Every machine here is free to play any time.")+'</p>';
+      R.forEach(function(r,i){var ok=ST.games[r.m];h+='<div style="display:flex;gap:10px;align-items:baseline;padding:8px 10px;margin:0 0 6px;background:#110c20;border:2px solid '+(ok?"#4CC38A":"#2a2244")+'"><b style="font:13px Silkscreen,monospace;color:'+(ok?"#4CC38A":"#fff")+'">'+(ok?"&#10003; ":(i+1)+". ")+r.l+'</b><span style="color:#bdb3e6">'+r.cardL+'</span></div>';});
+      if(left.length)h+='<button data-a="run" style="background:#F5C518;font-size:14px;padding:14px 18px;margin-top:6px">&#9654; '+(left.length<R.length?"Continue ("+left.length+" left)":"Start the tour")+'</button>';
+      W.panel(h,{onClick:function(a){if(a!=="run")return;hide();window.ukTryGame({zone:z.id,run:left.map(function(r){return{game:r.m,card:r.card};})});},onClose:function(){checkZone(z);}});}
     /* a machine (or kart, or pod): one game, how it plays, and Play */
     function openGame(mc){var z=ZB[mc.zone],gm=mc.game,done=ST.games&&ST.games[gm.m];
       W.panel('<h2 style="color:'+mc.col+'">'+gm.l+'</h2><p class="sub">'+mc.cardL+(done?' · <span style="color:#4CC38A">&#10003; played</span>':'')+'</p><p style="margin:0 0 14px">'+gm.how+'</p>'+
-        (window.ukTryGame?'<button data-a="play" style="background:#F5C518;font-size:14px;padding:14px 18px">&#9654; Play (60 s)</button>':'<a class="btn" style="background:#F5C518;font-size:14px;padding:14px 18px" href="venue.html?v=1.82.682&practice&hub=1&at='+z.id+'">&#9654; Play (60 s)</a>'),
-        {onClick:function(a){if(a!=="play")return;var o={game:gm.m,zone:z.id,card:mc.card};hide();window.ukTryGame(o);}});}   /* the game starts on this page, inside the tap, so its music plays straight away */
+        (window.ukTryGame?'<button data-a="play" style="background:#F5C518;font-size:14px;padding:14px 18px">&#9654; Play (60 s)</button>':'<a class="btn" style="background:#F5C518;font-size:14px;padding:14px 18px" href="venue.html?v=1.82.683&practice&hub=1&at='+z.id+'">&#9654; Play (60 s)</a>'),
+        {onClick:function(a){if(a!=="play")return;hide();window.ukTryGame({zone:z.id,run:[{game:gm.m,card:mc.card}]});}});}   /* the game starts on this page, inside the tap, so its music plays straight away */
     /* the event center steps aside while a game plays, and comes back at that room after */
     function hide(){if(W){W.destroy();W=null;}}
-    window.ukHubShow=function(zone){load();enter(ROOMS[zone]?zone:"lobby",null,true);var z=ZB[zone];if(z&&!checkZone(z)){var left=z.cards.filter(function(cd){return !ST.cards[z.id+":"+cd.id];}).length;setTimeout(function(){if(W)W.line(z.host,left?"Nice one! "+left+" more group"+(left===1?"":"s")+" to go here.":"Welcome back!",3400,z.c);},400);}};
+    window.ukHubShow=function(zone){load();enter(ROOMS[zone]?zone:"lobby",null,true);var z=ZB[zone];if(z&&!checkZone(z)){var left=runLeft(z).length;setTimeout(function(){if(W)W.line(z.host,left?"Nice! "+left+" more on the tour: talk to me to carry on.":"Welcome back!",3400,z.c);},400);}};
     function checkZone(z){if(!zoneDone(z)||ST.done[z.id])return false;ST.done[z.id]=1;save();hudPaint();
       var left=ZONES.filter(function(q){return !ST.done[q.id];});
       p(left.length?(left.length===2?"One down! ":"Two down! ")+"Next: the "+left.map(function(q){return q.l;}).join(" and ")+". Back through the lobby.":"That's all of them! Come here a sec, I want to ask you something.",4600);
@@ -140,7 +147,7 @@ var HUB=(function(){
       window.ukHub={room:function(){return cur;},me:W.me,go:W.go,near:function(){var s=W.near();return s&&s.zone&&s.zone.id;},open:function(zid){openZone(ZB[zid]);},close:W.closePanel,state:function(){return JSON.parse(JSON.stringify(ST));},enter:function(r){enter(r,cur);},finish:finish};}
     /* back from a game: in that zone's room, by its host */
     var at=o.at||(new URLSearchParams(location.search)).get("at");
-    if(at&&ROOMS[at]&&ZB[at]){enter(at,null,true);var z=ZB[at];if(!checkZone(z)){var left=z.cards.filter(function(cd){return !ST.cards[z.id+":"+cd.id];}).length;setTimeout(function(){if(W)W.line(z.host,left?"Nice one! "+left+" more group"+(left===1?"":"s")+" to go here.":"Welcome back!",3400,z.c);},400);}}
+    if(at&&ROOMS[at]&&ZB[at]){enter(at,null,true);var z=ZB[at];if(!checkZone(z)){var left=runLeft(z).length;setTimeout(function(){if(W)W.line(z.host,left?"Nice! "+left+" more on the tour: talk to me to carry on.":"Welcome back!",3400,z.c);},400);}}
     else enter("lobby");
     if(allDone())setTimeout(finish,400);
   }
