@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.680
+- Beat Battle VR: each pod is labelled underneath (BEAT BATTLE top two, TRAINING bottom two; the label turns green once played), pods spaced out so the labels fit.
+- A gold star bobs over every machine, kart and pod you've played (arcade, raceway and VR).
+
 ## v1.82.679
 - No more "Tap to start": the event center now runs on the venue page (venue.html?practice&hub=1), so tapping Play on a machine starts the game right there, inside that tap, and the music plays straight away. When the 60 s are up (or you tap "Back to the arcade") the event center comes back at that room, no page loads.
 - (Why there was a tap: phones only let a page start sound from a tap on that same page. The old Play opened a new page, so the tap didn't count.)

@@ -34,13 +34,17 @@ var HUB=(function(){
   function chk(R,x0,y0,w,h,a,b,t){t=t||16;for(var y=y0;y<y0+h;y+=t)for(var x=x0;x<x0+w;x+=t)R(x,y,Math.min(t,x0+w-x),Math.min(t,y0+h-y),(((x-x0)/t+(y-y0)/t)|0)%2?a:b);}
   function wallTop(R,w,c1,c2){R(0,0,w,40,c1);for(var x=0;x<w;x+=12)R(x,0,1,40,c2);R(0,38,w,2,"#000");}
   function label(g,R,t,x,y,c){try{var lw=t.length*6+8;R(x-lw/2,y,lw,12,"#0b0814");R(x-lw/2,y,lw,1,c);ART.pixText(g,t,x,y+3,1,c,"center");}catch(e){}}
+  /* the gold star on anything you've played */
+  function star(R,x,y,now){var b=Math.round(Math.sin(now/300)),c="#FFE83D";y+=b;R(x-1,y-4,2,2,c);R(x-4,y-2,8,2,c);R(x-3,y,6,2,c);R(x-3,y+2,2,2,c);R(x+1,y+2,2,2,c);R(x-1,y-2,2,2,"#fff");}
   function drawMachine(g,R,mc,now,hot){var played=ST.games&&ST.games[mc.game.m],c=mc.col,x=mc.x,y=mc.y;
     if(mc.kind==="cab"){R(x-13,y-34,26,36,"#000");R(x-12,y-33,24,34,"#2a2440");R(x-12,y-33,24,3,c);R(x-9,y-28,18,13,hot?c:"#0b0814");R(x-8,y-27,16,11,"#0b0814");
       for(var q=0;q<4;q++)R(x-6+q*4,y-19-((q*3+Math.floor(now/250)+x)%5),2,2,c);R(x-8,y-11,16,4,"#3a3458");R(x-5,y-10,2,2,"#E8505B");R(x+2,y-10,2,2,"#3DF2FF");R(x-9,y-4,18,3,"#1a1430");
       R(x+8,y-31,3,3,played?"#4CC38A":"#3a3458");}
     else if(mc.kind==="kart"){R(x-10,y-5,20,10,c);R(x-6,y-9,12,4,"#ffffff");R(x-12,y-7,4,4,"#14102a");R(x+8,y-7,4,4,"#14102a");R(x-12,y+3,4,4,"#14102a");R(x+8,y+3,4,4,"#14102a");if(hot){R(x-14,y+9,28,1,"#F5C518");}
-      if(played){R(x-3,y-16,6,6,"#4CC38A");}}
-    else if(mc.kind==="pod"){var glow=hot||Math.sin(now/400+x)>0;if(played)R(mc.x+16,mc.y-30,5,5,"#4CC38A");R(mc.x-6,mc.y-16,12,10,glow?"#B98CFF":"#6a3ad0");}
+}
+    else if(mc.kind==="pod"){var glow=hot||Math.sin(now/400+x)>0;R(mc.x-6,mc.y-16,12,10,glow?"#B98CFF":"#6a3ad0");
+      var lt=mc.game.m==="train"?"TRAINING":"BEAT BATTLE";label(g,R,lt,x,y+8,played?"#4CC38A":"#B98CFF");}
+    if(played)star(R,mc.kind==="pod"?x:x+10,mc.kind==="cab"?y-42:mc.kind==="pod"?y-32:y-20,now);
     if(hot&&mc.kind!=="pod"){g.globalAlpha=0.25+0.15*Math.sin(now/150);R(x-15,y-36,30,40,"#F5C518");g.globalAlpha=1;}}
   var ROOMS={
     lobby:{w:340,h:250,title:"The Event Center",
@@ -71,11 +75,11 @@ var HUB=(function(){
         R(326,20,50,30,"#2a2440");R(326,20,50,5,"#F5C518");R(334,30,34,20,"#14102a");label(g,R,"GARAGE",351,6,"#F5C518");
         R(0,108,8,48,"#05030a");R(6,108,2,48,"#F5C518");label(g,R,"< LOBBY",30,158,"#bdb3e6");}},
     vr:{w:280,h:220,title:"Beat Battle VR",zone:"vr",
-      start:{x:250,y:124,dir:3},host:{x:210,y:100},
-      solids:[B(18,44,44,30),B(88,44,44,30),B(18,144,44,30),B(88,144,44,30)],
+      start:{x:250,y:124,dir:3},host:{x:232,y:100},
+      solids:[B(28,44,44,30),B(128,44,44,30),B(28,144,44,30),B(128,144,44,30)],
       doors:[{x:270,y:110,w:10,h:44,to:"lobby"}],
       floor:function(g,now,R){R(0,0,280,220,"#140e26");for(var y=0;y<220;y+=12)R(0,y,280,1,"#2a1a50");for(var x=0;x<280;x+=12)R(x,0,1,220,"#2a1a50");
-        [[40,70],[110,70],[40,170],[110,170]].forEach(function(pp,i){var glow=Math.sin(now/400+i)>0;for(var yy=0;yy<22;yy++){var hw=Math.round(Math.sqrt(Math.max(0,484-(22-yy)*(22-yy))));R(pp[0]-hw,pp[1]-26+yy,hw*2,1,yy%4===0?"#8E5CF0":"#5a2ab0");}R(pp[0]-22,pp[1]-4,44,8,"#3a1a7a");R(pp[0]-6,pp[1]-16,12,10,glow?"#B98CFF":"#6a3ad0");});
+        [[50,70],[150,70],[50,170],[150,170]].forEach(function(pp,i){var glow=Math.sin(now/400+i)>0;for(var yy=0;yy<22;yy++){var hw=Math.round(Math.sqrt(Math.max(0,484-(22-yy)*(22-yy))));R(pp[0]-hw,pp[1]-26+yy,hw*2,1,yy%4===0?"#8E5CF0":"#5a2ab0");}R(pp[0]-22,pp[1]-4,44,8,"#3a1a7a");R(pp[0]-6,pp[1]-16,12,10,glow?"#B98CFF":"#6a3ad0");});
         R(272,108,8,48,"#05030a");R(272,108,2,48,"#B98CFF");label(g,R,"LOBBY >",250,158,"#bdb3e6");}}};
 
   function start(o){o=o||{};load();
@@ -98,7 +102,7 @@ var HUB=(function(){
     /* a machine (or kart, or pod): one game, how it plays, and Play */
     function openGame(mc){var z=ZB[mc.zone],gm=mc.game,done=ST.games&&ST.games[gm.m];
       W.panel('<h2 style="color:'+mc.col+'">'+gm.l+'</h2><p class="sub">'+mc.cardL+(done?' · <span style="color:#4CC38A">&#10003; played</span>':'')+'</p><p style="margin:0 0 14px">'+gm.how+'</p>'+
-        (window.ukTryGame?'<button data-a="play" style="background:#F5C518;font-size:14px;padding:14px 18px">&#9654; Play (60 s)</button>':'<a class="btn" style="background:#F5C518;font-size:14px;padding:14px 18px" href="venue.html?v=1.82.679&practice&hub=1&at='+z.id+'">&#9654; Play (60 s)</a>'),
+        (window.ukTryGame?'<button data-a="play" style="background:#F5C518;font-size:14px;padding:14px 18px">&#9654; Play (60 s)</button>':'<a class="btn" style="background:#F5C518;font-size:14px;padding:14px 18px" href="venue.html?v=1.82.680&practice&hub=1&at='+z.id+'">&#9654; Play (60 s)</a>'),
         {onClick:function(a){if(a!=="play")return;var o={game:gm.m,zone:z.id,card:mc.card};hide();window.ukTryGame(o);}});}   /* the game starts on this page, inside the tap, so its music plays straight away */
     /* the event center steps aside while a game plays, and comes back at that room after */
     function hide(){if(W){W.destroy();W=null;}}
@@ -114,7 +118,7 @@ var HUB=(function(){
         rows.forEach(function(rw,ri){var x=24,y=114+ri*84;rw.forEach(function(cid){var cd=z.cards.filter(function(c){return c.id===cid;})[0];cd.games.forEach(function(gm){out.push({kind:"cab",x:x+13,y:y,zone:id,card:cid,cardL:cd.l,game:gm,col:COL[cid],sign:null});x+=32;});
           out.push({kind:"sign",x:x-cd.games.length*32/2-3,y:y-50,text:cd.l.toUpperCase(),col:COL[cid],card:cid});x+=22;});});}
       else if(id==="race"){z.cards.forEach(function(cd,i){out.push({kind:"kart",x:190+i*60,y:226,zone:id,card:cd.id,cardL:cd.l,game:cd.games[0],col:["#E8505B","#3DB2FF","#4CC38A"][i]});});}
-      else if(id==="vr"){var P=[[40,70],[110,70],[40,170],[110,170]];P.forEach(function(pp,i){var cd=z.cards[0],gm=cd.games[i<2?0:1];out.push({kind:"pod",x:pp[0],y:pp[1],zone:id,card:cd.id,cardL:i<2?"Pod":"Training pod",game:gm,col:"#B98CFF"});});}
+      else if(id==="vr"){var P=[[50,70],[150,70],[50,170],[150,170]];P.forEach(function(pp,i){var cd=z.cards[0],gm=cd.games[i<2?0:1];out.push({kind:"pod",x:pp[0],y:pp[1],zone:id,card:cd.id,cardL:i<2?"Pod":"Training pod",game:gm,col:"#B98CFF"});});}
       return out;}
     var LOBBY_AT={arcade:{x:170,y:58,dir:2},vr:{x:24,y:120,dir:1},race:{x:316,y:120,dir:3}};
     function enter(id,from,byHost){var rm=ROOMS[id];cur=id;if(W)W.destroy();
