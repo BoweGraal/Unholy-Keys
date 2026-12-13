@@ -710,7 +710,7 @@ var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.662";
+var VERSION = "1.82.663";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);
@@ -747,6 +747,8 @@ function viewerList(room) {
    Starting a song (or a game) sends everyone back to the floor, and nobody can jump up while a song is on. */
 var STAGE_MAX = 3;
 function stageList(r) { return Object.keys(r.stage || {}).map(function(k) { return { id: k, inst: r.stage[k].inst || "", lv: r.stage[k].lv || 0 }; }); }   /* lv: their performer level (the room XP boost) */
+/* someone is performing in this room: the host (Performer ON) or a guest who claimed it, still in the room */
+function livePerf(r) { return !!(r.perfHostId && r.viewers.has(r.perfHostId)); }
 function gameOn(r) { var rd = r.round, ph = rd && rd.phase; return !!((ph && ph !== "off" && ph !== "result") || (r.match && !r.match.over)); }   /* a game is being played (jam = no game) */
 function stageSend(code, why) { var r = rooms[code]; if (!r) return; broadcast(code, { type: "stage", list: stageList(r), song: gameOn(r) ? 1 : 0, game: gameOn(r) ? 1 : 0, ph: r.perfHostId || "", why: why || "" }); }
 /* a game starting: the stage is the performer's. Performer ON from a phone: the host goes up and plays (out of the game);
@@ -804,6 +806,18 @@ function onMessage(ws, raw, isBinary) {
         near.push({ room: code, name: rm.performerName || "Host", n: n });
       } });
     send(ws, { type: "nearby", rooms: near.slice(0, 8) });
+    return;
+  }
+  /* ── Rooms that need a performer, for "Perform in a room" on the join screen: live rooms with players in them and nobody
+     performing (the host isn't, and no guest has claimed it). The host can switch the listing off (perf-listed). ── */
+  if (msg.type === "perf-list") {
+    if (!allow(ws, "pfl", 10, 1)) return;
+    var pl = [];
+    Object.keys(rooms).forEach(function(code) { var rm = rooms[code]; if (!rm.performer || rm.perfUnlisted || rm.kq || livePerf(rm)) return;
+      var n = 0, b = 0; rm.viewers.forEach(function(v) { if (v.ws.bot) b++; else n++; }); if (n + b < 1) return;
+      var rd = rm.round, mode = rd && rd.phase && rd.phase !== "off" ? (rd.mode || "") : ""; pl.push({ room: code, name: rm.performerName || "Host", n: n, bots: b, game: mode, song: rm.songOn ? 1 : 0 }); });
+    pl.sort(function(a, c) { return (c.n + c.bots) - (a.n + a.bots); });
+    send(ws, { type: "perf-list", rooms: pl.slice(0, 30) });
     return;
   }
   /* ── Key Quest rooms waiting for players, for "Find a game" (public ones only) ── */
@@ -1010,12 +1024,16 @@ function onMessage(ws, raw, isBinary) {
     if (msg.type === "push-match") { if (msg.op === "start") matchStart(ws.room, msg); else if (msg.op === "stop") matchStop(ws.room); return; }   /* PUSH IT: best of 3 */
     if (msg.type === "kq-open") { var kr = rooms[ws.room]; if (kr.kq) kr.kq.open = !!msg.open; return; }   /* Key Quest: the game started (closed to new players) or back to the lobby */
     if (msg.type === "perf-host") {   /* the phone host's own page (engine) naming the host's player: Performer ON, they perform during games */
-      var phr = rooms[ws.room]; if (!phr || phr.performer !== ws) return; var old = phr.perfHostId && phr.viewers.get(phr.perfHostId);
+      var phr = rooms[ws.room]; if (!phr || phr.performer !== ws) return;
+      if (!msg.on && phr.perfGuest && phr.perfGuest === phr.perfHostId && phr.viewers.has(phr.perfGuest)) { var hv = str(msg.vid, 40); if (hv && phr.viewers.has(hv)) phr.hostVid = hv; return; }   /* a guest is performing: the host with Performer off leaves them be */
+      if (msg.on) phr.perfGuest = null;   /* the host takes the stage back */
+      var old = phr.perfHostId && phr.viewers.get(phr.perfHostId);
       if (old && old.ws) old.ws.watch = false;
       var vid = str(msg.vid, 40), pv = vid && phr.viewers.get(vid); if (pv) phr.hostVid = vid; phr.perfHostId = msg.on && pv ? vid : null;   /* hostVid: the host's own player, Performer on or off */
       if (pv && pv.ws) pv.ws.watch = !!phr.perfHostId;   /* sits out of the games (teams, matches): they're the music */
       if (phr.perfHostId && gameOn(phr)) stageForGame(ws.room); else stageSend(ws.room, ""); return;
     }
+    if (msg.type === "perf-listed") { var plr = rooms[ws.room]; if (plr && plr.performer === ws) plr.perfUnlisted = !msg.on; return; }   /* the host: list the room for performers, or not */
     if (msg.type === "pbot") { var pr = rooms[ws.room]; if (pr) { pr.pbotOn = !!msg.on; BOTS.perfBot(ws.room, pr.pbotOn && !pr.pPlayer); } return; }
     if (msg.type === "gvote-open") { gvoteOpen(ws.room, msg); return; }
     if (msg.type === "svote-open") { svoteOpen(ws.room, msg); return; }
@@ -1132,6 +1150,14 @@ function onMessage(ws, raw, isBinary) {
       if (!isPH && !sr3.stage[ws.viewerId] && Object.keys(sr3.stage).filter(function(k) { return k !== sr3.perfHostId; }).length >= STAGE_MAX) { send(ws, { type: "stage-no", why: "full" }); return; }
       sr3.stage[ws.viewerId] = { inst: str(msg.inst, 40) || "", lv: Math.max(0, Math.min(30, msg.lv | 0)) }; stageSend(ws.room, ""); return;
     }
+    /* a player who came to perform (picked from "Perform in a room"): if nobody is performing, they're the performer: on the
+       stage through the games, out of the teams, the same as a host with Performer ON */
+    if (msg.type === "perf-claim") { var pc = rooms[ws.room]; if (!pc || ws.bot) return;
+      if (livePerf(pc) && pc.perfHostId !== ws.viewerId) { send(ws, { type: "perf-no", why: "taken" }); return; }
+      pc.perfHostId = ws.viewerId; pc.perfGuest = ws.viewerId; ws.watch = true; pc.stage = pc.stage || {}; pc.stage[ws.viewerId] = pc.stage[ws.viewerId] || { inst: "", lv: Math.max(0, Math.min(30, msg.lv | 0)) };
+      send(ws, { type: "perf-ok" }); broadcast(ws.room, { type: "chat", id: "performer", viewerId: "performer", perf: 1, name: "Stage", color: "#F5C518", text: "\uD83C\uDFA4 " + ws.viewerName + " is performing" });
+      if (gameOn(pc)) stageForGame(ws.room); else stageSend(ws.room, ""); return; }
+    if (msg.type === "perf-drop") { var pd = rooms[ws.room]; if (pd && pd.perfGuest === ws.viewerId) { pd.perfGuest = null; if (pd.perfHostId === ws.viewerId) pd.perfHostId = null; ws.watch = false; if (pd.stage) delete pd.stage[ws.viewerId]; stageSend(ws.room, ""); } return; }
     if (msg.type === "stage-leave") { var sr4 = rooms[ws.room]; if (sr4.stage && sr4.stage[ws.viewerId]) { delete sr4.stage[ws.viewerId]; stageSend(ws.room, ""); } return; }
     if (msg.type === "gnote") {   /* a note from someone on stage, for everyone (the performer too) */
       var sr5 = rooms[ws.room]; if (!sr5.stage || !sr5.stage[ws.viewerId] || !allow(ws, "gnote", 80, 50)) return;
@@ -1400,6 +1426,7 @@ function onClose(ws) {
   }
   if (ws.role === "viewer" && rooms[ws.room]) {
     rooms[ws.room].viewers.delete(ws.viewerId);
+    if (rooms[ws.room].perfGuest === ws.viewerId) { rooms[ws.room].perfGuest = null; if (rooms[ws.room].perfHostId === ws.viewerId) rooms[ws.room].perfHostId = null; }   /* the guest performer left */
     broadcast(ws.room, { type: "viewer-leave", id: ws.viewerId });
     if (rooms[ws.room].stage && rooms[ws.room].stage[ws.viewerId]) { delete rooms[ws.room].stage[ws.viewerId]; stageSend(ws.room, ""); }
     var r = rooms[ws.room];

@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.663
+- **Perform in a room.** The join screen lists live rooms with nobody performing ("Needs a performer": host, players + bots, what's on, the code). Tap one: you join that room as its performer, straight onto the stage, and stay there through the games (no kart, dancer or team), the same as a host with Performer ON. Leaving the stage frees the room for another performer; a host turning Performer ON takes it back. Tested: the room listed, the guest claimed it, stayed on stage through a Step dance round, and the room dropped off the list. Server: perf-list, perf-claim, perf-drop, perf-listed (host can unlist; no switch in the hub yet). Redeploy Render.
+- **The Jumbotron with a performer.** While someone is performing, the Jumbotron is always down, and the note roll shows on it even with no video. In a game whose own picture covers it (Dungeon, Beat Battle, ...), it moves to the top-right corner over the game. Tested: Dungeon and Beat Battle in the corner, Step dance in place.
+
 ## v1.82.662
 - **Performer track, part 3: the Performer screen and the room boost.** A 🎤 Performer button next to Heroes: your level and XP bar, the 30 levels (unlocked ones lit, "coming soon" on the designed-but-not-built ones), career stats and your best song. Testing tools at the bottom: switch the locks on (a player from before the track has everything open), set your level, reset the track.
 - **Room XP boost:** someone performing on stage (a note in the last 20 s) gives everyone else +10% Beat Battle hero XP, +1% for every 3 of their performer levels (+20% at most). A "🎤 Live performer +N% XP" tag shows in games while it's on. The stage list carries each performer's level (server change: redeploy Render).

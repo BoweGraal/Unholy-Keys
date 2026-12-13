@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Unholy Keys Play">
 <title>Unholy Keys — Live</title>
-<script src="dlg.js?v=1.82.662"></script>
-<script src="perf.js?v=1.82.662"></script>
+<script src="dlg.js?v=1.82.663"></script>
+<script src="perf.js?v=1.82.663"></script>
 <script>/* low detail mode: drawing at 1x instead of the screen's 2x is 4 times fewer pixels a frame, the biggest win on an
    older phone (pixel art barely changes). Turned on from the network readout, or by itself when a game keeps dropping frames */
 var UKLOW=false;try{UKLOW=localStorage.getItem("uk_low")==="1";}catch(e){}
@@ -30,7 +30,7 @@ body.vz-turn #fdUI .fd-help{display:none}   /* your turn: the camera is on your 
 body.gaming-ski #skiSpeed{top:128px!important}   /* below the little top-3 board */
 @media (hover:none) and (pointer:coarse){#mmTvp{display:none!important}}
 /* TV mode menu (a TV / computer with a controller): just Jam session, Practice, Character */
-body.mm-tv .mm-btns #mmPrac,body.mm-tv .mm-btns #mmStory,body.mm-tv .mm-btns #mmStudio,body.mm-tv .mm-btns #mmInst,body.mm-tv .mm-btns #nearRooms{display:none!important}
+body.mm-tv .mm-btns #mmPrac,body.mm-tv .mm-btns #mmStory,body.mm-tv .mm-btns #mmStudio,body.mm-tv .mm-btns #mmInst,body.mm-tv .mm-btns #nearRooms,body.mm-tv .mm-btns #perfRooms{display:none!important}
 body.mm-tv .mm-btns #mmTvp{display:flex!important}body.mm-tv .mm-btns .mm-btn{min-height:110px;font-size:24px!important}body.mm-tv .mm-btns .mm-btn small{font-size:12px!important}
 body.mm-tv .mm-btns .mm-btn:focus,body.mm-tv .mm-btns .mm-btn.pad-hl{outline:4px solid #7DF3FF;outline-offset:3px}
 #mmTvToggle{grid-column:span 2;justify-self:center;background:none;border:0;color:#9a93c0;font:700 11px 'Silkscreen',ui-monospace,monospace;letter-spacing:1px;cursor:pointer;padding:6px}
@@ -108,28 +108,30 @@ body.tv-screen:not(.tv-embed) #couchJoin{display:block}#couchLayer.on~#couchJoin
 #perfOv .pf-tile b{display:block;font:700 10px 'Silkscreen',ui-monospace,monospace;margin:3px 0}#perfOv .pf-tile small{display:block;font:700 8px 'Silkscreen',ui-monospace,monospace;color:#9a8fc0}#perfOv .pf-tile em{display:block;font:700 8px 'Silkscreen',ui-monospace,monospace;font-style:normal;color:#6f6699;margin-top:3px}
 #perfOv .pf-test{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:700 10px 'Silkscreen',ui-monospace,monospace}#perfOv .pf-test button,#perfOv .pf-test select{font:700 10px 'Silkscreen',ui-monospace,monospace;background:#2a2244;color:#fff;border:2px solid #7F77DD;padding:6px 8px}
 #boostTag{display:none;position:fixed;right:10px;top:54px;z-index:70;padding:4px 8px;font:700 10px 'Silkscreen',ui-monospace,monospace;color:#000;background:#F5C518;border:2px solid #000;box-shadow:2px 2px 0 #000;pointer-events:none}
+#bigScreen.jt-mini{position:fixed!important;z-index:26!important;left:auto!important;right:10px!important;top:58px!important;width:min(240px,42vw)!important;height:auto!important;aspect-ratio:16/9;border-width:3px;border-bottom-width:7px;transform:none!important;visibility:visible!important;box-shadow:0 0 0 2px #2a2440,0 4px 18px rgba(0,0,0,.6)}#bigScreen.jt-mini::before,#bigScreen.jt-mini::after{display:none}
+@media (max-width:700px){#bigScreen.jt-mini{top:96px!important;width:min(170px,44vw)!important}}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.662"></script>
-<script src="tune.js?v=1.82.662"></script>
-<script src="gfx.js?v=1.82.662"></script>
-<script src="chip.js?v=1.82.662"></script>
-<script src="assets.js?v=1.82.662"></script>
-<script src="art.js?v=1.82.662"></script>
-<script src="unholy.js?v=1.82.662"></script>
-<script src="osk.js?v=1.82.662"></script>
-<script src="kit.js?v=1.82.662"></script>
-<script src="hero.js?v=1.82.662"></script>
-<script src="supabase-config.js?v=1.82.662"></script>
-<script src="accounts.js?v=1.82.662"></script>
-<script src="slots-world.js?v=1.82.662"></script>
-<script src="chart2.js?v=1.82.662"></script>
-<script src="qr.js?v=1.82.662"></script>
-<script src="voice.js?v=1.82.662"></script>
-<script src="instruments.js?v=1.82.662"></script>
-<script src="kart.js?v=1.82.662"></script>
-<script src="explain.js?v=1.82.662"></script>
+<script src="px8.js?v=1.82.663"></script>
+<script src="tune.js?v=1.82.663"></script>
+<script src="gfx.js?v=1.82.663"></script>
+<script src="chip.js?v=1.82.663"></script>
+<script src="assets.js?v=1.82.663"></script>
+<script src="art.js?v=1.82.663"></script>
+<script src="unholy.js?v=1.82.663"></script>
+<script src="osk.js?v=1.82.663"></script>
+<script src="kit.js?v=1.82.663"></script>
+<script src="hero.js?v=1.82.663"></script>
+<script src="supabase-config.js?v=1.82.663"></script>
+<script src="accounts.js?v=1.82.663"></script>
+<script src="slots-world.js?v=1.82.663"></script>
+<script src="chart2.js?v=1.82.663"></script>
+<script src="qr.js?v=1.82.663"></script>
+<script src="voice.js?v=1.82.663"></script>
+<script src="instruments.js?v=1.82.663"></script>
+<script src="kart.js?v=1.82.663"></script>
+<script src="explain.js?v=1.82.663"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -192,7 +194,7 @@ body.sr-ok #songReqBtn{display:block}
   #joinScreen[data-view=menu] .mm-btns{grid-area:btns;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-self:center}
   #joinScreen[data-view=menu] .mm-btns .mm-btn{min-height:72px;justify-content:center}
   #joinScreen[data-view=menu] .mm-btns .mm-join{grid-column:span 2}
-  #joinScreen[data-view=menu] .mm-btns #nearRooms{grid-column:span 2}
+  #joinScreen[data-view=menu] .mm-btns #nearRooms,#joinScreen[data-view=menu] .mm-btns #perfRooms{grid-column:span 2}
   .mm-studio{display:flex!important}#joinScreen[data-view=menu] .mm-inst{display:none!important}
   #joinScreen .join-logo{font-size:58px}}
 .mm-push{background:#4a1220!important;border-color:#E8505B!important;box-shadow:0 0 12px rgba(232,80,91,.45)}
@@ -1191,7 +1193,8 @@ body.practice:not(.pr-busy) #roundBox{top:180px}
 body.tv-screen button,body.tv-screen input,body.tv-screen select,body.tv-screen #moveCtl,body.tv-screen #chatBar,body.tv-screen #chatBox,body.tv-screen [id$="Hint"],body.tv-screen #fiTuneW,body.tv-screen #fiTen,body.tv-screen #fiReel,body.tv-screen #fgRing,body.tv-screen #fiTut,body.tv-screen #joinScreen{display:none!important}
 body.host-play #songReqBtn{display:none!important}
 body.tv-screen{cursor:none;--chatH:0px!important}body.tv-screen #hudRoom,body.tv-screen .hud-room,body.tv-screen #hudTL{display:none}
-#nearRooms{display:none;margin-bottom:10px}#nearRooms.on{display:block}
+#nearRooms,#perfRooms{display:none;margin-bottom:10px}#nearRooms.on,#perfRooms.on{display:block}
+#perfRooms label{display:block;font:700 11px 'Silkscreen',ui-monospace,monospace;color:#F5C518}#perfRooms .near-btn{display:block;width:100%;margin:6px 0;padding:10px 12px;background:#3a1438;border:2px solid #FF4FD8;border-radius:8px;color:#fff;font:700 14px 'Silkscreen',ui-monospace,monospace;text-align:left;cursor:pointer}#perfRooms .near-btn small{display:block;font:11px system-ui;opacity:.75;margin-top:2px}
 #nearRooms .near-btn{display:block;width:100%;margin:6px 0;padding:10px 12px;background:#2a1f4d;border:2px solid #9cff4a;border-radius:8px;color:#fff;font:700 14px 'Silkscreen',ui-monospace,monospace;text-align:left;cursor:pointer}
 #nearRooms .near-btn.mine{border-color:#F5C518;background:#4a3410}
 #nearRooms .near-btn small{display:block;font:11px system-ui;opacity:.75;margin-top:2px}
@@ -1336,6 +1339,7 @@ select option,select optgroup{background:#1a1530;color:#fff}select option:checke
     <input type="text" id="inName" placeholder="Your name" maxlength="24" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" aria-label="Your name">
     <div class="mm-btns">
       <div id="nearRooms"></div>
+      <div id="perfRooms"></div>
       <button class="mm-btn mm-join" id="mmJoin"><i class="pxi" data-pxi="play"></i> Jam session<small>play with friends · join or start a room</small></button>
       <button class="mm-btn mm-char" id="mmChar"><i class="pxi" data-pxi="palette"></i> Character<small>change your look</small></button>
       <button class="mm-btn mm-prac" id="mmPrac"><i class="pxi" data-pxi="dance"></i> Practice<small>the practice zone, no show needed</small></button>
@@ -2698,6 +2702,18 @@ var NEAR=(function(){var sk=null,tm=null,box=document.getElementById("nearRooms"
     if(sk.readyState===1)try{sk.send(JSON.stringify({type:"nearby"}));}catch(e){}}
   tm=setInterval(ask,4000);setTimeout(ask,600);
   window.ukNear=function(){return box?box.textContent:"";};return{render:render};})();
+/* ---- rooms that need a performer: live rooms where nobody is performing. Tap one to join it as the performer: you go
+   straight on stage and stay there through the games (the server's perf-claim) ---- */
+var PERFROOMS=(function(){var sk=null,box=document.getElementById("perfRooms"),lastJ="",MODE={step:"Step dance",aim:"Target dance",keys:"Note highway",mosh:"Mosh pit",skate:"Roller rink",keepy:"Keepy uppy",kart:"Mars Rally",walk:"Dance walk",pipe:"Half pipe",ski:"Ski",ctf:"Kart games",fish:"Fishing",pond:"Pool fishing",dungeon:"Dungeon",sweep:"Supermarket sweep",boats:"Bumper boats",swim:"Coin dive",run:"Music run",ball:"Ball run",dragon:"Dragon riders",push:"Beat Battle",free:"Free dance"};
+  function on(){var j=document.getElementById("joinScreen");return !!j&&!j.classList.contains("hidden")&&!TVSCREEN&&!(typeof PRACTICE!=="undefined"&&PRACTICE&&PRACTICE.on);}
+  function esc(t){return String(t).replace(/[<>&"]/g,"");}
+  function render(list){if(!box)return;var j=JSON.stringify(list||[]);if(j===lastJ)return;lastJ=j;if(!list||!list.length){box.innerHTML="";box.classList.remove("on");return;}box.classList.add("on");
+    box.innerHTML='<label>Needs a performer</label>'+list.map(function(r){var who=r.n+(r.n===1?" player":" players")+(r.bots?" + "+r.bots+" bots":""),what=r.game?(MODE[r.game]||"a game")+" on":r.song?"a song on":"jamming";return '<button class="near-btn perf" data-room="'+esc(r.room)+'">&#127908; Perform in '+esc(r.name)+'\'s room<small>'+who+' \u00B7 '+what+' \u00B7 '+esc(r.room)+'</small></button>';}).join("");
+    Array.prototype.forEach.call(box.querySelectorAll(".near-btn"),function(b){b.addEventListener("click",function(){window.__wantPerf=1;document.getElementById("inRoom").value=b.getAttribute("data-room");document.getElementById("enterBtn").click();});});}
+  function ask(){if(!on()){if(sk){try{sk.close();}catch(e){}sk=null;}return;}
+    if(!sk||sk.readyState>1){try{sk=new WebSocket(LIVE_URL);sk.onopen=function(){try{sk.send(JSON.stringify({type:"perf-list"}));}catch(e){}};sk.onmessage=function(e){try{var m=JSON.parse(e.data);if(m.type==="perf-list")render(m.rooms);}catch(x){}};sk.onclose=function(){sk=null;};}catch(e){sk=null;}return;}
+    if(sk.readyState===1)try{sk.send(JSON.stringify({type:"perf-list"}));}catch(e){}}
+  setInterval(ask,5000);setTimeout(ask,900);window.ukPerfRooms=function(){return box?box.textContent:"";};return{render:render};})();
 /* ---- the TV screen: straight into the room, everything you'd tap hidden, no sound, the screen kept awake, and a corner card
    so people in the room can join on their phones ---- */
 if(HOSTPLAY)setTimeout(function(){
@@ -3237,13 +3253,15 @@ function handleMsg(msg){
     backToJoin(safeText(msg.msg,80)||"Could not join that room");
     return;
   }
+  if(t==="perf-ok"){netToast("\uD83C\uDFA4 You're the performer: you stay on stage through the games","#F5C518");return;}
+  if(t==="perf-no"){netToast("Someone is already performing here","#E8505B");return;}
   if(t==="vibe"){VIBE_ON=!!msg.on;return;}
   if(t==="noperf"){NOPERF=!!msg.v;return;}
   if(t==="solo"){SOLOFX.on(!!msg.on);return;}
   if(t==="pluck"){SOLOFX.pluck(+msg.m,+msg.v);return;}
   if(t==="stage-snd"){try{STAGEUP.snd(msg);}catch(e){}return;}
   if(t==="room-state"){if(msg.vibe!==undefined)VIBE_ON=!!msg.vibe;if(msg.av!==undefined)TVSYNC.av(msg.av);if(msg.tvp)TVSYNC.set(msg.tvp);if(msg.band)ART.BAND.set(msg.band.m,msg.band.p);if(msg.stage)setTimeout(function(){STAGEUP.onList(msg.stage);},0);SRV.reported(msg.host,msg.hostName);if(msg.round&&msg.round.tug)setTimeout(function(){MOSH.onTug({s:msg.round.tug});},0);if(msg.version){SERVER_VERSION=String(msg.version).slice(0,20);showVersion();}
-    myId=msg.yourId||msg.myId;NOPERF=!!msg.noPerf;try{SOLOFX.on(!!msg.solo);}catch(e){}setTimeout(function(){try{LAN.hi();}catch(e){}},300);if(RESTARTING){RESTARTING=0;netToast("Back in!","#4CC38A");}
+    myId=msg.yourId||msg.myId;NOPERF=!!msg.noPerf;if(window.__wantPerf){window.__wantPerf=0;setTimeout(function(){wsSend({type:"perf-claim",lv:window.UKPERF?UKPERF.level():0});},400);}try{SOLOFX.on(!!msg.solo);}catch(e){}setTimeout(function(){try{LAN.hi();}catch(e){}},300);if(RESTARTING){RESTARTING=0;netToast("Back in!","#4CC38A");}
     viewers={}; /* fresh list: after a reconnect the old one still held everyone, including a stale copy of you */
     if(Array.isArray(msg.viewers)){
       msg.viewers.forEach(function(v){
@@ -13421,7 +13439,7 @@ var STAGEUP=(function(){
   /* practice: no room to ask, so the stage is yours: up you go, on your own */
   function solo(){return document.body.classList.contains("practice");}
   function join(){if(solo()){STAGEUP.onList({list:[{id:myId,inst:"piano"}],song:false});return;}wsSend({type:"stage-join",lv:window.UKPERF?UKPERF.level():0});}
-  function leave(){if(solo()){STAGEUP.onList({list:[]});return;}wsSend({type:"stage-leave"});close();}
+  function leave(){if(solo()){STAGEUP.onList({list:[]});return;}if(phId&&phId===myId&&!(window.PARTYHOST&&PARTYHOST.on))wsSend({type:"perf-drop"});wsSend({type:"stage-leave"});close();}   /* a guest performer stepping down frees the room for another */
   function wire(){var b=el("stageBtn");if(b)b.onclick=function(e){e.preventDefault();b.blur();if(me)leave();else join();};
     var lv=el("gsLeave");if(lv)lv.onclick=leave;var gc=el("gsCtl");if(gc)gc.onclick=function(){var on=el("gStage").classList.toggle("pcx");gc.innerHTML=on?"&#9660; Hide controls":"&#9650; Controls";compact();};btn();}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",wire);else setTimeout(wire,0);
@@ -13432,6 +13450,8 @@ var STAGEUP=(function(){
       ART.INST.draw(ctx,x,py+s*4,s,v.look||lookOf(null,v.color,v.name),kind,{midi:p.midi,on:p.on,t0:p.t0,off:p.off,now:now,n:p.n});
       ctx.font="bold 13px 'Silkscreen',ui-monospace,monospace";ctx.textAlign="center";ctx.textBaseline="top";var ny=py+s*4+12*s+3+6*s;ctx.lineWidth=3;ctx.strokeStyle="rgba(0,0,0,.75)";ctx.strokeText(v.name,x,ny);ctx.fillStyle="#F5C518";ctx.fillText(v.name,x,ny);ctx.textBaseline="alphabetic";});}
   window.ukPerfMe=function(){return me&&!!phId&&phId===myId;};   /* tests */
+  /* someone is performing: on the stage and played in the last 20 s (or the room's performer is up there) */
+  window.ukPerfLive=function(){var n=Date.now();return list.length>0&&(!!phId&&list.some(function(g){return g.id===phId;})||me||list.some(function(g){return CLAPACT[g.id]&&n-CLAPACT[g.id]<20000;}));};
   /* the room XP boost: someone else performing on stage right now gives +10%, +1% for every 3 of their performer levels (+20% at most) */
   window.ukRoomBoost=function(){var best=-1;list.forEach(function(g){if(g.id===myId)return;var a=CLAPACT[g.id];if(!a||Date.now()-a>20000)return;best=Math.max(best,g.lv|0);});return best<0?0:Math.min(0.2,0.1+Math.floor(best/3)*0.01);};
   return{perfMe:function(){return me&&!!phId&&phId===myId;},onList:function(m){var was=me;list=(m&&m.list)||[];song=!!(m&&m.song);phId=(m&&m.ph)||"";me=onStage(myId);
@@ -13603,7 +13623,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a||document.body.classList.contains("watching"))return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill,start:start,get pos(){return a?a.currentTime:-1;}};
 })();window.ukMenuMusic=function(){return MENUMUSIC;};
-var PAGE_VERSION="1.82.662",SERVER_VERSION="";
+var PAGE_VERSION="1.82.663",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -14723,7 +14743,7 @@ window.ukJT=function(){return JT;};   /* test hook */
 var JN=[];
 setInterval(function(){
   var cv=document.getElementById("jtNotes");if(!cv)return;
-  var show=JT.video&&!JT.visuals&&!(vYT&&vYT.ad);cv.style.display=show?"block":"none";if(!show)return;
+  var pl=window.ukPerfLive&&ukPerfLive(),show=(JT.video||pl)&&!JT.visuals&&!(vYT&&vYT.ad);cv.style.display=show?"block":"none";if(!show)return;   /* with a performer the note roll shows even with no video */
   var g=cv.getContext("2d"),w=cv.width,h=cv.height,now=Date.now(),WIN=3500,nowX=w*0.86,list=JN.filter(function(n){return (n.t1||now)>now-WIN;}),lo=1e9,hi=-1e9;
   g.clearRect(0,0,w,h);g.fillStyle="rgba(0,0,0,.28)";g.fillRect(0,0,w,h);
   list.forEach(function(n){lo=Math.min(lo,n.m);hi=Math.max(hi,n.m);});if(!list.length){lo=55;hi=72;}if(hi-lo<12){var mid=(hi+lo)/2;lo=mid-6;hi=mid+6;}lo-=1;hi+=1;
@@ -14736,7 +14756,11 @@ setInterval(function(){
 function jumboTick(){
   var el=document.getElementById("bigScreen");if(!el)return;
   /* a YouTube video always plays on the Jumbotron, in view (YouTube's embed rules: the player can't be hidden or covered) */
-  var fx=SHOWFX||{},want=JT.video||fx.jumbo==="down"||(fx.jumbo!=="up"&&JT.visuals);
+  var pl=!!(window.ukPerfLive&&ukPerfLive()),fx=SHOWFX||{},want=JT.video||pl||fx.jumbo==="down"||(fx.jumbo!=="up"&&JT.visuals);   /* a performer on stage: the Jumbotron's always down (their video, notes or visuals) */
+  document.body.classList.toggle("perf-live",pl);
+  /* in a game whose own picture covers it, the Jumbotron moves to a corner, over the game */
+  var gm=/(^| )gaming-/.test(document.body.className),mini=false;if(pl&&want&&gm&&!el.classList.contains("ctfg")){if(el.classList.contains("jt-mini"))mini=true;else{var rb=el.getBoundingClientRect(),hit=rb.width>4?document.elementFromPoint(rb.left+rb.width/2,rb.top+rb.height/2):null;mini=!hit||!(hit===el||el.contains(hit));}}
+  if(!(pl&&want&&gm))mini=false;el.classList.toggle("jt-mini",mini);
   if(want!==el.classList.contains("on"))el.classList.toggle("on",want);
   document.getElementById("jtLogo").style.display=want&&!JT.video&&!JT.visuals?"flex":"none";
   document.body.classList.toggle("jt-top",want||!!fx.banner);
@@ -15179,8 +15203,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.662"></script>
-<script src="keyquest.js?v=1.82.662"></script>
+<script src="lab.js?v=1.82.663"></script>
+<script src="keyquest.js?v=1.82.663"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and
