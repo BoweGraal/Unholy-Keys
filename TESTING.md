@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.677
+- Event center games: a safety net. If the round hasn't ended 100 s after starting (60 s game + countdown + margin), it counts as played and takes you back to the room anyway. (The stall you saw was the silent-audio problem: with the sound blocked the song clock never ran, so the 60 s never passed. Tap to start in 676 fixes the cause.)
+
 ## v1.82.676
 - Playing a machine from the event center on a phone: a big "Tap to start" first (phones only start sound from a tap; the round was starting silently). On a computer where sound is already allowed it still starts straight away.
 
