@@ -1688,6 +1688,35 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.648
+- **Jump on stage in practice.** The 🎤 Jump on stage button now shows in practice too: up you go on your own (no room to ask), play, and Leave stage brings you down. Starting a practice game sends you back to the floor.
+- **On stage: Vol / Power no longer start at 0%.** A volume or power left at 0 in the saved session (from Delete / Page Down on another page) now comes back to 50% / 60% when you go on stage.
+
+## v1.82.647
+- **Art studio: full-screen hair editor.** "Full screen" in a hair card's touch-up opens all 8 frames as big panels (4 × 2, or 2 × 4 on a phone held upright), each over a see-through copy of the game's head. A slider sets how see-through the head is; Head on/off, Undo and the palette are at the top. It paints the same drawing as the small editor (Done goes back, and the edit, preview, Download and Submit all have it). A fast drag draws a solid line.
+
+## v1.82.646
+- **Art studio: the head guide always shows under the hair.** It is built into the page now, so it no longer depends on loading Assets/Hair/_head-guide-8dir-1x.png (which could fail or arrive late and leave the hair floating with no head). If it does arrive late, the open hair card redraws.
+
+## v1.82.645
+- **Phone stick works again in Pool fishing, Fishing, Dungeon, Supermarket sweep and Boats.** Since v1.82.478 their full-screen game layer sat on top of the stick and swallowed the touches. The layer lets touches through again; its own buttons (CAST/REEL etc.) still work.
+
+## v1.82.644
+- **Travelling Camel spin.** A fifth spin (order: Sit, Biellmann, Camel, Pancake, Travelling Camel). A pink ring drifts round the rink; keep circling it with your finger (phone) or the mouse (PC) the way its arrow spins. Stray too far from the ring and it stops counting. With a pad, the left stick works as in a normal spin.
+
+## v1.82.643
+- **Ice rink spins: a direction.** Each spin is clockwise or counter-clockwise (random per spin, the same on every screen). A spinning arrow over the prompt shows which way; circling the wrong way doesn't wind you up.
+- **Two new two-stick spins.** Spins now take turns: Sit, Biellmann, Camel, Pancake. Biellmann and Pancake need BOTH sticks circling at once, opposite ways (Biellmann: left clockwise, right counter; Pancake: the other way round). Pad: both sticks. PC: WASD + arrows. Phone: a thumb on each side of the screen. Two dashed rings with spinning arrows show the way; a ring lights up while that side is going. Keep both going to the end for a bonus.
+
+## v1.82.642
+- **Ice rink: even, varied parts.** Between the intro, the build + axel and the finale, the routine is cut into near-equal parts of about 16 beats (~8 s) that take turns: glide, free dance, glide, spin... No more 4-second parts. Each glide gets exactly one big move (on its loudest entrance, or in the middle), so no more big jumps back to back.
+
+## v1.82.641
+- **Target dance: no 1.0× button.** Targets don't scroll, so the speed button is hidden in Target dance. Step dance and Note highway still have it.
+
+## v1.82.640
+- **Difficulty locked once the round starts.** The Easy / Normal / Hard switch is gone from the dance game bar (step, target, note highway); the level picked at the start stays for the round. The scroll speed (1.0×) stays.
+
 ## v1.82.639
 - **Dance circle zoom locked.** While the dance circle (spotlight turns) runs, the camera frames the circle at a fixed, sane zoom (watching: up to 2×, your turn: up to 2.6×) whatever WIDE / NEAR says, and the WIDE / NEAR toggle hides. It went up to 6× before, so you saw a wall of giant pixels.
 - **Practice: WIDE / NEAR not under EXIT.** In practice the toggle sits just right of the EXIT button.

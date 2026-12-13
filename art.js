@@ -3054,19 +3054,22 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
     if(!(D>i1+B(18)&&D<fin-B(6))){D=0;var pk=(chart.peaks||[]).filter(function(p){return p[0]>i1+B(18)&&p[0]<fin-B(6);});pk.sort(function(a,b){return (b[1]-b[0])-(a[1]-a[0]);});if(pk.length)D=pk[0][0];}
     if(!D&&fin-i1>B(30))D=i1+(fin-i1)*0.62;
     var ax=0;if(D){D=snap(D);var b0=Math.max(i1+B(2),D-B(16));if(D-b0>=B(6)){put("build",b0,D);put("axel",D,Math.min(fin,D+B(4)),{at:D});ax=D;}}
-    /* long spins in the calm parts; a free dance section in a chorus or a solo */
-    function fill(names,k,minB,maxB,count,fallback){var got=0;
-      secs.forEach(function(x){if(got>=count||names.indexOf(x.n)<0)return;var a=snap(x.s),b=Math.min(x.e,a+B(maxB));b=a+Math.floor((b-a)/per)*per;if(b-a<B(minB))return;if(free2(a,b)){put(k,a,b);got++;}});
-      fallback.forEach(function(f){if(got>=count)return;var a=snap(i1+(fin-i1)*f),b=a+B(minB+2);if(free2(a,b)){put(k,a,b);got++;}});return got;}
-    fill(["breakdown","bridge"],"spin",6,12,2,[0.3,0.82]);
-    fill(["chorus","solo"],"free",8,32,2,[0.45,0.2]);
-    /* everything else is the glide round the path */
+    /* the time left round the axel is cut into near-equal parts of about 16 beats, and the parts take turns:
+       glide, free dance, glide, spin, glide, free dance... so no part is a few seconds long and the kinds keep changing */
+    var regs=ax?[[i1,segs.filter(function(x){return x.k==="build";})[0].t0],[Math.min(fin,ax+B(4)),fin]]:[[i1,fin]],ORD=["glide","free","glide","spin"],oi=0,out=[];
     segs.sort(function(a,b){return a.t0-b.t0;});
-    var out=[],t=0;segs.forEach(function(sg){if(sg.t0>t+50)out.push({k:"glide",t0:Math.round(t),t1:sg.t0});out.push(sg);t=sg.t1;});if(t<dur-50)out.push({k:"glide",t0:Math.round(t),t1:Math.round(dur)});
-    /* big moments: where the song comes in loud during a glide */
-    var mo=[],lastM=-1e9;(chart.peaks||[]).forEach(function(p){var m=snap(p[0]);if(m-lastM<B(8))return;for(var q=0;q<out.length;q++)if(out[q].k==="glide"&&m>=out[q].t0+B(1)&&m<out[q].t1-B(2)){mo.push(m);lastM=m;break;}});
-    /* a long glide with no loud entrance still gets a big move every 24 beats or so */
-    out.forEach(function(g){if(g.k!=="glide")return;for(var m=snap(g.t0+B(12));m<g.t1-B(4);m=snap(m+B(24))){if(mo.every(function(x){return Math.abs(x-m)>=B(10);}))mo.push(m);}});
+    var head=segs.filter(function(x){return x.k==="intro";}),mid=segs.filter(function(x){return x.k==="build"||x.k==="axel";}),tail=segs.filter(function(x){return x.k==="finale";});
+    function cut(r){var L=r[1]-r[0];if(L<B(2))return[];var n=Math.max(1,Math.round(L/B(16))),ps=[],a=r[0];
+      for(var j=0;j<n;j++){var e=j===n-1?r[1]:snap(r[0]+L*(j+1)/n);if(e<=a)continue;var k=ORD[oi%ORD.length];if(n===1&&L<B(10))k="glide";else oi++;ps.push({k:k,t0:Math.round(a),t1:Math.round(e)});a=e;}
+      return ps;}
+    out=out.concat(head,cut(regs[0]),mid,regs[1]?cut(regs[1]):[],tail);
+    /* glue a gap (rounding) to the part before it */
+    for(i=1;i<out.length;i++)if(out[i].t0>out[i-1].t1)out[i-1].t1=out[i].t0;
+    if(out.length&&out[out.length-1].t1<dur)out[out.length-1].t1=Math.round(dur);
+    /* one big move per glide: on its loudest entrance, or in the middle if it has none */
+    var mo=[];out.forEach(function(g){if(g.k!=="glide"||g.t1-g.t0<B(8))return;var best=null;
+      (chart.peaks||[]).forEach(function(p){var m=snap(p[0]);if(m>=g.t0+B(3)&&m<=g.t1-B(4)&&(!best||(p[1]-p[0])>(best[1]-best[0])))best=[p[0],p[1],m];});
+      mo.push(best?best[2]:snap((g.t0+g.t1)/2));});
     mo.sort(function(a,b){return a-b;});
     return{per:per,dur:dur,segs:out,moments:mo,axel:ax,beats:bt};
   };
@@ -5105,6 +5108,6 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
 
   return{slice:kqSlice,windows:function(c,dur,per,lens){return kqWindows(c,dur,per,lens);}};
   })();
-  return{KQ:KQ,neonKey:neonKey,NEON_KEYS:["#3DF2FF","#FF3DA8","#B6FF3D","#FFE83D","#B98CFF","#FF8A3D"],elbows:elbows,BALLSIM:BALLSIM,neonOf:function(L){return NEON?neonCol(L):null;},SWIM:SWIMX,RUN:RUNX,BAND:BANDX,emoteIcon:emoteIcon,EMOTES:["hearts","bigheart","clap","exclaim","confused","happy","excited","wow","omg","surprised"],UI:UI,PX:PX,MOSH:MOSHX,FIG:FIG,CTF:CTF,PUSH:PUSH,face8:face8,get neon(){return !!NEON;},setForce:function(f){FORCE=f||null;},get forcing(){return !!FORCE;},SKI:SK,PIPE:PP,KEEPY:{TYPES:KTYPES,make:keepyMake,advance:keepyAdvance,hit:keepyHit,draw:function(g,objs,P,sc,now){objs.forEach(function(o){withAdj("prop:"+o.type,g,function(){keepyDraw(g,[o],P,sc,now);});});}},rink:function(g,G0,now,k,ice){return withAdj(ice?"prop:ice":"prop:rink",g,function(){return rink(g,G0,now,k,ice);});},rinkGeom:rinkGeom,walkStep:walkStep,walkPose:walkPose,footShadow:footShadow,keyPad:keyPad,keyPadSpot:keyPadSpot,VERSION:"1.82.639",REACTS:REACTS,REACT_MS:REACT_MS,reactPose:reactPose,reactFx:reactFx,envPose:envPose,envFx:envFx,waterY:waterY,crowdPose:crowdPose,follower:follower,primeFx:primeFx,jumboFrame:jumboFrame,crowdFx:crowdFx,crowdLift:crowdLift,CROWD_MS:CROWD_MS,CROWD_KINDS:CROWD_KINDS,fxBack:fxBack,fxFront:fxFront,FX_DEFAULT:FX_DEFAULT,DANCES:DANCES,dance:dance,danceMove:danceMove,base:danceBase,DTWEAK:DTWEAK,maker:maker,drawChar:drawChar,wormPose:function(ph){return wPose(ph,0,0);},joints:joints,LIMB:LIMB,pixText:pixText,nameTag:nameTag,botIcon:botIcon,scene:scene,sceneP:sceneP,keyboard:function(g,x,y,p,l,c){return withAdj("prop:keyboard",g,function(){var r=PAINT.holes("keyboard",g,x,y,p,function(gg){return keyboard(PAINT.replaced("keyboard")?PAINT.dummy():gg,x,y,p,l,c);});PAINT.at(g,"keyboard",x,y,p);return r;});},micStand:function(g,x,y,p){return withAdj("prop:mic",g,function(){var r=PAINT.holes("mic",g,x,y,p,function(gg){return micStand(PAINT.replaced("mic")?PAINT.dummy():gg,x,y,p);});PAINT.at(g,"mic",x,y,p);return r;});},reloadAdj:adjLoad,paint:PAINT,isolate:function(p){ISO=p||null;},hideChars:function(b){HIDECHAR=!!b;},noAdj:function(b){NOADJ=!!b;},withAdj:withAdj,
+  return{KQ:KQ,neonKey:neonKey,NEON_KEYS:["#3DF2FF","#FF3DA8","#B6FF3D","#FFE83D","#B98CFF","#FF8A3D"],elbows:elbows,BALLSIM:BALLSIM,neonOf:function(L){return NEON?neonCol(L):null;},SWIM:SWIMX,RUN:RUNX,BAND:BANDX,emoteIcon:emoteIcon,EMOTES:["hearts","bigheart","clap","exclaim","confused","happy","excited","wow","omg","surprised"],UI:UI,PX:PX,MOSH:MOSHX,FIG:FIG,CTF:CTF,PUSH:PUSH,face8:face8,get neon(){return !!NEON;},setForce:function(f){FORCE=f||null;},get forcing(){return !!FORCE;},SKI:SK,PIPE:PP,KEEPY:{TYPES:KTYPES,make:keepyMake,advance:keepyAdvance,hit:keepyHit,draw:function(g,objs,P,sc,now){objs.forEach(function(o){withAdj("prop:"+o.type,g,function(){keepyDraw(g,[o],P,sc,now);});});}},rink:function(g,G0,now,k,ice){return withAdj(ice?"prop:ice":"prop:rink",g,function(){return rink(g,G0,now,k,ice);});},rinkGeom:rinkGeom,walkStep:walkStep,walkPose:walkPose,footShadow:footShadow,keyPad:keyPad,keyPadSpot:keyPadSpot,VERSION:"1.82.648",REACTS:REACTS,REACT_MS:REACT_MS,reactPose:reactPose,reactFx:reactFx,envPose:envPose,envFx:envFx,waterY:waterY,crowdPose:crowdPose,follower:follower,primeFx:primeFx,jumboFrame:jumboFrame,crowdFx:crowdFx,crowdLift:crowdLift,CROWD_MS:CROWD_MS,CROWD_KINDS:CROWD_KINDS,fxBack:fxBack,fxFront:fxFront,FX_DEFAULT:FX_DEFAULT,DANCES:DANCES,dance:dance,danceMove:danceMove,base:danceBase,DTWEAK:DTWEAK,maker:maker,drawChar:drawChar,wormPose:function(ph){return wPose(ph,0,0);},joints:joints,LIMB:LIMB,pixText:pixText,nameTag:nameTag,botIcon:botIcon,scene:scene,sceneP:sceneP,keyboard:function(g,x,y,p,l,c){return withAdj("prop:keyboard",g,function(){var r=PAINT.holes("keyboard",g,x,y,p,function(gg){return keyboard(PAINT.replaced("keyboard")?PAINT.dummy():gg,x,y,p,l,c);});PAINT.at(g,"keyboard",x,y,p);return r;});},micStand:function(g,x,y,p){return withAdj("prop:mic",g,function(){var r=PAINT.holes("mic",g,x,y,p,function(gg){return micStand(PAINT.replaced("mic")?PAINT.dummy():gg,x,y,p);});PAINT.at(g,"mic",x,y,p);return r;});},reloadAdj:adjLoad,paint:PAINT,isolate:function(p){ISO=p||null;},hideChars:function(b){HIDECHAR=!!b;},noAdj:function(b){NOADJ=!!b;},withAdj:withAdj,
     looks:{OPTS:OPTS,KEYS:KEYS,count:count,pack:pack,unpack:unpack,random:random,fromColor:fromColor,topColor:topColor,colOf:colOf,SKIN:SKIN,HAIRCOL:HAIRCOL,CLOTH:CLOTH},shade:shade};
 })();

@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Unholy Keys">
 <title>Unholy Keys</title>
-<script src="dlg.js?v=1.82.639"></script>
+<script src="dlg.js?v=1.82.648"></script>
 <script>/* opening the site lands on the main menu (venue.html), on a PC as well as a phone. The studio (this page) opens with ?studio,
    or ?host, ?instrument, ?guest etc. (the main menu's Studio button, hosting, the phone instrument) */
 (function(){try{var q=location.search;
@@ -53,18 +53,18 @@
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="chip.js?v=1.82.639"></script>
-<script src="gfx.js?v=1.82.639"></script>
-<script src="px8.js?v=1.82.639"></script>
-<script src="assets.js?v=1.82.639"></script>
-<script src="art.js?v=1.82.639"></script>
-<script src="osk.js?v=1.82.639"></script>
-<script src="kit.js?v=1.82.639"></script>
-<script src="slots-world.js?v=1.82.639"></script>
-<script src="qr.js?v=1.82.639"></script>
-<script src="voice.js?v=1.82.639"></script>
-<script src="instruments.js?v=1.82.639"></script>
-<script src="kart.js?v=1.82.639"></script>
+<script src="chip.js?v=1.82.648"></script>
+<script src="gfx.js?v=1.82.648"></script>
+<script src="px8.js?v=1.82.648"></script>
+<script src="assets.js?v=1.82.648"></script>
+<script src="art.js?v=1.82.648"></script>
+<script src="osk.js?v=1.82.648"></script>
+<script src="kit.js?v=1.82.648"></script>
+<script src="slots-world.js?v=1.82.648"></script>
+<script src="qr.js?v=1.82.648"></script>
+<script src="voice.js?v=1.82.648"></script>
+<script src="instruments.js?v=1.82.648"></script>
+<script src="kart.js?v=1.82.648"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -2077,7 +2077,9 @@ if(GUEST)(function(){var q=new URLSearchParams(location.search),rt=+q.get("root"
     if(document.documentElement.classList.contains("gcompact")){var th=document.getElementById("mb-top");if(th&&th.offsetHeight!==window.__gth){window.__gth=th.offsetHeight;try{parent.postMessage({uk:"gh",h:th.offsetHeight},"*");}catch(e){}}}else window.__gth=0;
     var cur=activePerfPreset<0?0:activePerfPreset;if(cur!==lastP){lastP=cur;if(fp.querySelector('option[value="'+cur+'"]'))fp.value=String(cur);sndSend();}},700);
   window.addEventListener("message",function(e){var m=e.data;if(!m||e.source!==window.parent)return;if(m.uk==="gcompact")document.documentElement.classList.toggle("gcompact",!!m.on);});
-  function go(){GUEST_FS=false;if(ins&&findInst(ins))try{selInst(ins);}catch(e){}try{enterMobile();}catch(e){}key(rt,sc);topBtns();}
+  /* on stage you start audible: a volume or power left at 0 from another page (Delete / Page Down, the saved session) comes back to the defaults */
+  function audible(){var ch=false;if(!(S.vol>=0.05)){S.vol=0.5;ch=true;var sv=document.getElementById("sV");if(sv)sv.value=S.vol;}if(!(S.power>=0.05)){S.power=0.6;ch=true;}if(ch){try{updPowerUI();}catch(e){}try{updJamVol();}catch(e){}}}
+  function go(){audible();GUEST_FS=false;if(ins&&findInst(ins))try{selInst(ins);}catch(e){}try{enterMobile();}catch(e){}key(rt,sc);topBtns();}
   if(document.readyState!=="loading")setTimeout(go,0);else document.addEventListener("DOMContentLoaded",function(){setTimeout(go,0);});})();   /* once the whole page script has run */
 var GUEST_FS=true;
 document.addEventListener("DOMContentLoaded",function(){if(window.UKOSK){var sn=document.getElementById("stageName");if(sn)UKOSK.attach(sn,{go:"DONE"});}});
@@ -5198,7 +5200,7 @@ document.getElementById("liveStop").onclick=function(){endLive();};
 /* your own playing, for the lights that follow it (Show tab), in your previews and stage view */
 /* the version label at the bottom of the sidebar: this page's version, a warning if a cached script is older,
    and the server's version once you're live (so you can tell Render has the new build) */
-var PAGE_VERSION="1.82.639",SERVER_VERSION="";
+var PAGE_VERSION="1.82.648",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
