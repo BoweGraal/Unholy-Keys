@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Unholy Keys">
 <title>Unholy Keys</title>
-<script src="dlg.js?v=1.82.649"></script>
+<script src="dlg.js?v=1.82.650"></script>
 <script>/* opening the site lands on the main menu (venue.html), on a PC as well as a phone. The studio (this page) opens with ?studio,
    or ?host, ?instrument, ?guest etc. (the main menu's Studio button, hosting, the phone instrument) */
 (function(){try{var q=location.search;
@@ -53,18 +53,18 @@
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="chip.js?v=1.82.649"></script>
-<script src="gfx.js?v=1.82.649"></script>
-<script src="px8.js?v=1.82.649"></script>
-<script src="assets.js?v=1.82.649"></script>
-<script src="art.js?v=1.82.649"></script>
-<script src="osk.js?v=1.82.649"></script>
-<script src="kit.js?v=1.82.649"></script>
-<script src="slots-world.js?v=1.82.649"></script>
-<script src="qr.js?v=1.82.649"></script>
-<script src="voice.js?v=1.82.649"></script>
-<script src="instruments.js?v=1.82.649"></script>
-<script src="kart.js?v=1.82.649"></script>
+<script src="chip.js?v=1.82.650"></script>
+<script src="gfx.js?v=1.82.650"></script>
+<script src="px8.js?v=1.82.650"></script>
+<script src="assets.js?v=1.82.650"></script>
+<script src="art.js?v=1.82.650"></script>
+<script src="osk.js?v=1.82.650"></script>
+<script src="kit.js?v=1.82.650"></script>
+<script src="slots-world.js?v=1.82.650"></script>
+<script src="qr.js?v=1.82.650"></script>
+<script src="voice.js?v=1.82.650"></script>
+<script src="instruments.js?v=1.82.650"></script>
+<script src="kart.js?v=1.82.650"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -1869,8 +1869,10 @@ function dbg(){}
 function modKey(nk){return nk.substring(0,nk.lastIndexOf("-"));}
 function getMod(){if(mods.space&&mods.three)return"space+3";if(mods.space&&mods.e)return"space+e";if(mods.space&&mods.d)return"space+d";if(mods.space)return"space";if(mods.d)return"d";return"none";}
 function getPowerVol(){return 0.15+S.power*0.85;}
-function updPowerUI(){var track=document.getElementById("pwrTrack");if(!track)return;var fill=document.getElementById("pwrFill"),thumb=document.getElementById("pwrThumb"),lbl=document.getElementById("pwrLbl");var pct=S.power,pctS=Math.round(pct*100)+"%";fill.style.width=pctS;thumb.style.left=pctS;if(pct<0.25)lbl.textContent="Soft";else if(pct<0.45)lbl.textContent="Gentle";else if(pct<0.6)lbl.textContent="Normal";else if(pct<0.8)lbl.textContent="Strong";else lbl.textContent="Hard";var h=Math.round(270-pct*90);thumb.style.background="hsl("+h+",80%,70%)";fill.style.background="linear-gradient(90deg,hsl("+(h+30)+",60%,50%),hsl("+h+",80%,60%))";var jp=document.getElementById("jPowLbl");if(jp)jp.textContent=Math.round(pct*100)+"%";}
-function updJamVol(){var jv=document.getElementById("jVolLbl");if(jv)jv.textContent=Math.round(S.vol*100)+"%";}
+function updPowerUI(){volNow();var track=document.getElementById("pwrTrack");if(!track)return;var fill=document.getElementById("pwrFill"),thumb=document.getElementById("pwrThumb"),lbl=document.getElementById("pwrLbl");var pct=S.power,pctS=Math.round(pct*100)+"%";fill.style.width=pctS;thumb.style.left=pctS;if(pct<0.25)lbl.textContent="Soft";else if(pct<0.45)lbl.textContent="Gentle";else if(pct<0.6)lbl.textContent="Normal";else if(pct<0.8)lbl.textContent="Strong";else lbl.textContent="Hard";var h=Math.round(270-pct*90);thumb.style.background="hsl("+h+",80%,70%)";fill.style.background="linear-gradient(90deg,hsl("+(h+30)+",60%,50%),hsl("+h+",80%,60%))";var jp=document.getElementById("jPowLbl");if(jp)jp.textContent=Math.round(pct*100)+"%";}
+function updJamVol(){var jv=document.getElementById("jVolLbl");if(jv)jv.textContent=Math.round(S.vol*100)+"%";volNow();}
+/* volume or power changed: you hear it straight away, even on a note you are holding (before, only the next note got it) */
+function volNow(){try{if(audioReady&&masterVol)masterVol.volume.rampTo(Tone.gainToDb(Math.max(0.0001,S.vol*getPowerVol())),0.05);}catch(e){}}
 function applyPowerEnv(voice){var p=S.power;voice.setEnv({attack:0.02-p*0.015,decay:0.01,sustain:1,release:0.4});}
 
 function initPowerSlider(){var track=document.getElementById("pwrTrack"),fill=document.getElementById("pwrFill"),thumb=document.getElementById("pwrThumb"),lbl=document.getElementById("pwrLbl"),dragging=false;function setVal(px){var r=track.getBoundingClientRect();var pct=Math.max(0,Math.min(1,(px-r.left)/r.width));S.power=pct;var pctS=Math.round(pct*100)+"%";fill.style.width=pctS;thumb.style.left=pctS;if(pct<0.25)lbl.textContent="Soft";else if(pct<0.45)lbl.textContent="Gentle";else if(pct<0.6)lbl.textContent="Normal";else if(pct<0.8)lbl.textContent="Strong";else lbl.textContent="Hard";var h=Math.round(270-pct*90);thumb.style.background="hsl("+h+",80%,70%)";fill.style.background="linear-gradient(90deg,hsl("+(h+30)+",60%,50%),hsl("+h+",80%,60%))";}track.addEventListener("mousedown",function(e){dragging=true;setVal(e.clientX);e.preventDefault();});document.addEventListener("mousemove",function(e){if(dragging)setVal(e.clientX);});document.addEventListener("mouseup",function(){if(dragging){saveSession();showJamToast("Power "+Math.round(S.power*100)+"%","#7F77DD");}dragging=false;});track.addEventListener("touchstart",function(e){dragging=true;setVal(e.touches[0].clientX);e.preventDefault();},{passive:false});document.addEventListener("touchmove",function(e){if(dragging)setVal(e.touches[0].clientX);},{passive:true});document.addEventListener("touchend",function(){if(dragging)saveSession();dragging=false;});setVal(track.getBoundingClientRect().left+track.getBoundingClientRect().width*0.6);}
@@ -5204,7 +5206,7 @@ document.getElementById("liveStop").onclick=function(){endLive();};
 /* your own playing, for the lights that follow it (Show tab), in your previews and stage view */
 /* the version label at the bottom of the sidebar: this page's version, a warning if a cached script is older,
    and the server's version once you're live (so you can tell Render has the new build) */
-var PAGE_VERSION="1.82.649",SERVER_VERSION="";
+var PAGE_VERSION="1.82.650",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or

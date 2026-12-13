@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.650
+- **Volume / Power act straight away.** Moving Vol or Power (the on-stage bar, the jam sliders, Insert / Delete / Page Up / Page Down) now changes the loudness at once, even on a note you're holding. Before, only the next note picked it up, so dragging the slider seemed to do nothing.
+
 ## v1.82.649
 - **On stage: Studio is really dry.** Reverb / echo / pedal effects saved from another page used to carry over while the sound picker said Studio (and picking Studio again did nothing, as it was already "picked"). Going on stage now sets the sound to what the picker shows. The first option is now labelled "Studio (dry)".
 
