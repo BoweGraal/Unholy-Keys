@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.644
+- **Travelling Camel spin.** A fifth spin (order: Sit, Biellmann, Camel, Pancake, Travelling Camel). A pink ring drifts round the rink; keep circling it with your finger (phone) or the mouse (PC) the way its arrow spins. Stray too far from the ring and it stops counting. With a pad, the left stick works as in a normal spin.
+
 ## v1.82.643
 - **Ice rink spins: a direction.** Each spin is clockwise or counter-clockwise (random per spin, the same on every screen). A spinning arrow over the prompt shows which way; circling the wrong way doesn't wind you up.
 - **Two new two-stick spins.** Spins now take turns: Sit, Biellmann, Camel, Pancake. Biellmann and Pancake need BOTH sticks circling at once, opposite ways (Biellmann: left clockwise, right counter; Pancake: the other way round). Pad: both sticks. PC: WASD + arrows. Phone: a thumb on each side of the screen. Two dashed rings with spinning arrows show the way; a ring lights up while that side is going. Keep both going to the end for a bonus.
