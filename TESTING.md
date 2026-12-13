@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.659
+- **Host on stage: you hear your instrument once, as you set it.** The show's engine (the hidden host page) played every stage note it got, including the host's own: so the host heard a second, plain copy of each note (no preset, its own volume, its own mode) on top of their stage instrument. That's why it sounded different and why Vol / Power on the stage bar seemed not to work. The engine now skips the host's own notes; their stage frame plays them, with their sound and volume.
+
 ## v1.82.658
 - **Performer ON: the host is the performer in every game.** With Performer ON, the host's own page no longer starts the game for them (no kart, no dancer, no hero, no team): they stay on the stage playing. Tested all 24 game modes (step, aim, keys, mosh, skate, ice, keepy, kart, walk, pipe, ski, ctf, kflag, ksoc, fish, pond, dungeon, sweep, boats, swim, run, ball, dragon, push): performer stays on stage, no game started.
 - **Ball run / Dragon riders as the performer from the stage.** The direction of each note you play on stage (arrow keys or the pad) now goes to the show's engine as an arrow key: it steers the ball and sends the dragon waves. (Before, only arrows pressed on the engine page itself counted.) Tested: 3 left notes rolled the ball to the left; 3 notes sent 3 dragon waves.
