@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.648
+- **Jump on stage in practice.** The 🎤 Jump on stage button now shows in practice too: up you go on your own (no room to ask), play, and Leave stage brings you down. Starting a practice game sends you back to the floor.
+- **On stage: Vol / Power no longer start at 0%.** A volume or power left at 0 in the saved session (from Delete / Page Down on another page) now comes back to 50% / 60% when you go on stage.
+
 ## v1.82.647
 - **Art studio: full-screen hair editor.** "Full screen" in a hair card's touch-up opens all 8 frames as big panels (4 × 2, or 2 × 4 on a phone held upright), each over a see-through copy of the game's head. A slider sets how see-through the head is; Head on/off, Undo and the palette are at the top. It paints the same drawing as the small editor (Done goes back, and the edit, preview, Download and Submit all have it). A fast drag draws a solid line.
 
