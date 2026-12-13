@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.640
+- **Difficulty locked once the round starts.** The Easy / Normal / Hard switch is gone from the dance game bar (step, target, note highway); the level picked at the start stays for the round. The scroll speed (1.0×) stays.
+
 ## v1.82.639
 - **Dance circle zoom locked.** While the dance circle (spotlight turns) runs, the camera frames the circle at a fixed, sane zoom (watching: up to 2×, your turn: up to 2.6×) whatever WIDE / NEAR says, and the WIDE / NEAR toggle hides. It went up to 6× before, so you saw a wall of giant pixels.
 - **Practice: WIDE / NEAR not under EXIT.** In practice the toggle sits just right of the EXIT button.
