@@ -21,11 +21,11 @@ var HUB=(function(){
             {id:"team",l:"Team",games:[G("dungeon","Dungeon","Pick a class and fight through the dungeon together."),G("ctf","Capture the flag","Grab their flag and bring it home.")]}]},
     {id:"vr",l:"Beat Battle VR",c:"#B98CFF",host:"VR guide",
      hi:"Step into a pod for Beat Battle: two teams of heroes battle to push the amp across the middle.",
-     cards:[{id:"push",l:"Beat Battle",games:[G("push","Beat Battle","Pick a hero, use your skills and push the amp into their side. Hold the middle to win."),G("train","Training","Learn the heroes against practice bots.")]}]}];
+     cards:[{id:"push",l:"Beat Battle",games:[G("bbtut","Tutorial","Learn the Bassist step by step: moving, the hammer combo, both skills, the super, and pushing the amp."),G("push","Beat Battle","Pick a hero, use your skills and push the amp into their side. Hold the middle to win."),G("train","Training","Try every hero against practice dummies.")]}]}];
   var ZB={};ZONES.forEach(function(z){ZB[z.id]=z;});
   /* each zone's tutorial run: start it once at the host and it plays through these on autopilot (a 30 s how-to page, then
      a 60 s game, then the next) and brings you back when it's done. Arcade: one game from five of its groups. */
-  var RUNS={arcade:["step","free","skate","swim","sweep"],race:["kart","kflag","ksoc"],vr:["push"]};
+  var RUNS={arcade:["step","free","skate","swim","sweep"],race:["kart","kflag","ksoc"],vr:["bbtut"]};
   function gameOf(m){for(var i=0;i<ZONES.length;i++)for(var j=0;j<ZONES[i].cards.length;j++){var cd=ZONES[i].cards[j];for(var k=0;k<cd.games.length;k++)if(cd.games[k].m===m)return{z:ZONES[i],cd:cd,gm:cd.games[k]};}return null;}
   function runOf(z){return (RUNS[z.id]||[]).map(function(m){var f=gameOf(m);return{m:m,l:f.gm.l,card:f.cd.id,cardL:f.cd.l};});}
   function runLeft(z){return runOf(z).filter(function(r){return !ST.games[r.m];});}
@@ -49,7 +49,7 @@ var HUB=(function(){
     else if(mc.kind==="kart"){R(x-10,y-5,20,10,c);R(x-6,y-9,12,4,"#ffffff");R(x-12,y-7,4,4,"#14102a");R(x+8,y-7,4,4,"#14102a");R(x-12,y+3,4,4,"#14102a");R(x+8,y+3,4,4,"#14102a");if(hot){R(x-14,y+9,28,1,"#F5C518");}
 }
     else if(mc.kind==="pod"){var glow=hot||Math.sin(now/400+x)>0;R(mc.x-6,mc.y-16,12,10,glow?"#B98CFF":"#6a3ad0");
-      var lt=mc.game.m==="train"?"TRAINING":"BEAT BATTLE";label(g,R,lt,x,y+8,played?"#4CC38A":"#B98CFF");}
+      var lt=mc.game.m==="train"?"TRAINING":mc.game.m==="bbtut"?"TUTORIAL":"BEAT BATTLE";label(g,R,lt,x,y+8,played?"#4CC38A":"#B98CFF");}
     if(played)star(R,mc.kind==="pod"?x:x+10,mc.kind==="cab"?y-42:mc.kind==="pod"?y-32:y-20,now);
     if(hot&&mc.kind!=="pod"){g.globalAlpha=0.25+0.15*Math.sin(now/150);R(x-15,y-36,30,40,"#F5C518");g.globalAlpha=1;}}
   var ROOMS={
@@ -102,14 +102,14 @@ var HUB=(function(){
     function p(text,ms){if(W)W.line(names.partner,text,ms);}
     /* the host: where you're at in this zone (playing happens at the machines) */
     function openZone(z){var R=runOf(z),left=runLeft(z);
-      var h='<h2 style="color:'+z.c+'">'+z.l+'</h2><p class="sub"><b style="color:#fff">'+z.host+':</b> '+z.hi+(left.length?" Start the tour and I'll take you through "+(R.length>1?"these "+R.length+" games":"it")+": a 30-second how-to, then 60 seconds of play"+(R.length>1?", then the next":"")+".":" You've done the tour! Every machine here is free to play any time.")+'</p>';
+      var h='<h2 style="color:'+z.c+'">'+z.l+'</h2><p class="sub"><b style="color:#fff">'+z.host+':</b> '+z.hi+(left.length&&z.id==="vr"?" Start the tutorial and I'll walk you through a hero step by step, with the bots standing in as dummies.":left.length?" Start the tour and I'll take you through "+(R.length>1?"these "+R.length+" games":"it")+": a 30-second how-to, then 60 seconds of play"+(R.length>1?", then the next":"")+".":" You've done the tour! Every machine here is free to play any time.")+'</p>';
       R.forEach(function(r,i){var ok=ST.games[r.m];h+='<div style="display:flex;gap:10px;align-items:baseline;padding:8px 10px;margin:0 0 6px;background:#110c20;border:2px solid '+(ok?"#4CC38A":"#2a2244")+'"><b style="font:13px Silkscreen,monospace;color:'+(ok?"#4CC38A":"#fff")+'">'+(ok?"&#10003; ":(i+1)+". ")+r.l+'</b><span style="color:#bdb3e6">'+r.cardL+'</span></div>';});
-      if(left.length)h+='<button data-a="run" style="background:#F5C518;font-size:14px;padding:14px 18px;margin-top:6px">&#9654; '+(left.length<R.length?"Continue ("+left.length+" left)":"Start the tour")+'</button>';
+      if(left.length)h+='<button data-a="run" style="background:#F5C518;font-size:14px;padding:14px 18px;margin-top:6px">&#9654; '+(left.length<R.length?"Continue ("+left.length+" left)":z.id==="vr"?"Start the tutorial":"Start the tour")+'</button>';
       W.panel(h,{onClick:function(a){if(a!=="run")return;hide();window.ukTryGame({zone:z.id,run:left.map(function(r){return{game:r.m,card:r.card};})});},onClose:function(){checkZone(z);}});}
     /* a machine (or kart, or pod): one game, how it plays, and Play */
     function openGame(mc){var z=ZB[mc.zone],gm=mc.game,done=ST.games&&ST.games[gm.m];
       W.panel('<h2 style="color:'+mc.col+'">'+gm.l+'</h2><p class="sub">'+mc.cardL+(done?' · <span style="color:#4CC38A">&#10003; played</span>':'')+'</p><p style="margin:0 0 14px">'+gm.how+'</p>'+
-        (window.ukTryGame?'<button data-a="play" style="background:#F5C518;font-size:14px;padding:14px 18px">&#9654; Play (60 s)</button>':'<a class="btn" style="background:#F5C518;font-size:14px;padding:14px 18px" href="venue.html?v=1.82.683&practice&hub=1&at='+z.id+'">&#9654; Play (60 s)</a>'),
+        (window.ukTryGame?'<button data-a="play" style="background:#F5C518;font-size:14px;padding:14px 18px">&#9654; Play (60 s)</button>':'<a class="btn" style="background:#F5C518;font-size:14px;padding:14px 18px" href="venue.html?v=1.82.684&practice&hub=1&at='+z.id+'">&#9654; Play (60 s)</a>'),
         {onClick:function(a){if(a!=="play")return;hide();window.ukTryGame({zone:z.id,run:[{game:gm.m,card:mc.card}]});}});}   /* the game starts on this page, inside the tap, so its music plays straight away */
     /* the event center steps aside while a game plays, and comes back at that room after */
     function hide(){if(W){W.destroy();W=null;}}
@@ -125,7 +125,7 @@ var HUB=(function(){
         rows.forEach(function(rw,ri){var x=24,y=114+ri*84;rw.forEach(function(cid){var cd=z.cards.filter(function(c){return c.id===cid;})[0];cd.games.forEach(function(gm){out.push({kind:"cab",x:x+13,y:y,zone:id,card:cid,cardL:cd.l,game:gm,col:COL[cid],sign:null});x+=32;});
           out.push({kind:"sign",x:x-cd.games.length*32/2-3,y:y-50,text:cd.l.toUpperCase(),col:COL[cid],card:cid});x+=22;});});}
       else if(id==="race"){z.cards.forEach(function(cd,i){out.push({kind:"kart",x:190+i*60,y:226,zone:id,card:cd.id,cardL:cd.l,game:cd.games[0],col:["#E8505B","#3DB2FF","#4CC38A"][i]});});}
-      else if(id==="vr"){var P=[[50,70],[150,70],[50,170],[150,170]];P.forEach(function(pp,i){var cd=z.cards[0],gm=cd.games[i<2?0:1];out.push({kind:"pod",x:pp[0],y:pp[1],zone:id,card:cd.id,cardL:i<2?"Pod":"Training pod",game:gm,col:"#B98CFF"});});}
+      else if(id==="vr"){var P=[[50,70],[150,70],[50,170],[150,170]];P.forEach(function(pp,i){var cd=z.cards[0],gm=cd.games[i===0?0:i===1?1:2];out.push({kind:"pod",x:pp[0],y:pp[1],zone:id,card:cd.id,cardL:["Tutorial pod","Battle pod","Training pod","Training pod"][i],game:gm,col:"#B98CFF"});});}
       return out;}
     var LOBBY_AT={arcade:{x:170,y:58,dir:2},vr:{x:24,y:120,dir:1},race:{x:316,y:120,dir:3}};
     function enter(id,from,byHost){var rm=ROOMS[id];cur=id;if(W)W.destroy();

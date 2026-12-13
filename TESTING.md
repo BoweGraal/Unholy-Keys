@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.684
+**Beat Battle tutorial** (event center → Beat Battle VR → the guide's tour, or the TUTORIAL pod)
+- Runs in the training area with the bots standing about as dummies. You're the Bassist (no hero picker, no swap pads). A box at the top walks you through 6 steps, each ticking off when you do it:
+  1. Move (stick / WASD)  2. Bass hammer: 3 hits (J / click / attack button)  3. Cab slam: Q then J (touch: hold, aim, let go)  4. Sub drop: E then J  5. The Drop: super charged for you, R  6. Push the amp: the dummies wander off, stand by the amp and push it 4 steps their way.
+- Then "Tutorial complete!" and back to the VR room after 5 s (counts the VR zone). No 60 s clock and no time limit on the tutorial.
+- VR pods: TUTORIAL (top left), BEAT BATTLE (top right), TRAINING (bottom two).
+
 ## v1.82.683
 **Event center tours (autopilot)**
 - Each zone has one start: talk to the host, tap "Start the tour" (or "Continue (n left)"). It plays through the zone's games back to back: a 30 s how-to page, then 60 s of play, then straight into the next, and back to the host when they're all done.
