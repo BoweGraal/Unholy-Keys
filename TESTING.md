@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.668
+- Event center (story.html?hub): now drawn like the venue: sharp pixels at the screen's own resolution and the right shape on a phone (was a stretched 320x180 picture). On phones: the venue's stick bottom left and a Talk button bottom right (lights up next to a host).
+
+## v1.82.667
+- New game: the "press X / Enter when done" line is now a big yellow DONE button (tap it, or X / Enter). Once ready it turns green: "READY, tap to change".
+
 ## v1.82.666
 **Story opening: subway, event center, lounge gig** (story.html: make both characters, Start)
 - Subway: the two of you seated, sharing earbuds, notes floating. The train brakes, the music cuts, your partner grabs you, out the doors, up the platform stairs.
