@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.674
+- Event center: you play at the machines now. Arcade: a cabinet for every game, in rows under their group's sign. Raceway: a parked kart per kart game ("Pick a kart"). VR: pods (top two Beat Battle, bottom two Training). Walk up: its name shows, Use/A/E opens how it plays and Play (60 s).
+- The host is tracking only: each group ticked or not, the games in it (a tick on ones you've played).
+- Tracking on screen: in a zone the objective box shows "Arcade 2/6", a progress bar and a chip per group that turns green; the group signs over the machines go green with a ticked box; each machine's light goes green once played. In the lobby: a chip per zone with its count.
+
 ## v1.82.673
 **world.js: one foundation for every walkable place** (event center and shop now; the city, towns and cabin later)
 - Same everywhere: sharp pixels sized to the screen, arrows/WASD, controller stick/D-pad (A use, B back), the stick + a big Use/Talk/Look button on touch screens, tap to walk (tap a thing to walk up and use it), the same top bar (title, info chip, Back), speech box, toasts and panels.
