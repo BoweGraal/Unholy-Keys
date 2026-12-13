@@ -9,7 +9,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Unholy Keys">
 <title>Unholy Keys</title>
-<script src="dlg.js?v=1.82.659"></script>
+<script src="dlg.js?v=1.82.660"></script>
+<script src="perf.js?v=1.82.660"></script>
 <script>/* opening the site lands on the main menu (venue.html), on a PC as well as a phone. The studio (this page) opens with ?studio,
    or ?host, ?instrument, ?guest etc. (the main menu's Studio button, hosting, the phone instrument) */
 (function(){try{var q=location.search;
@@ -50,21 +51,23 @@
 #mbWk .wk-keys.piano{position:relative}   /* piano mode: black keys over the white ones, two-thirds of the way down */
 #mbWk .wk-k.wk-b{position:absolute;top:6px;height:58%;background:linear-gradient(#3a3456,#15111f);border-radius:0 0 6px 6px;box-shadow:inset 0 -6px 0 #000,0 3px 0 #07040f;padding-bottom:10px;z-index:2}
 #mbWk .wk-k.wk-b b{color:#cfc8ff;font-size:calc(var(--wkf,14px) * 0.75)}#mbWk .wk-k.wk-b.dn{background:linear-gradient(#7F77DD,#4a3f9a);transform:translateY(2px)}
+.pkTile.pkLock{opacity:.55;filter:grayscale(.6)}.pkTile .pkLv{display:block;color:#F5C518!important;font-weight:700}
+#showPnl .fxLock{opacity:.45;position:relative}#showPnl button.fxLock::after{content:"\1F512 " attr(data-lv);font-size:9px;margin-left:4px;color:#F5C518}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="chip.js?v=1.82.659"></script>
-<script src="gfx.js?v=1.82.659"></script>
-<script src="px8.js?v=1.82.659"></script>
-<script src="assets.js?v=1.82.659"></script>
-<script src="art.js?v=1.82.659"></script>
-<script src="osk.js?v=1.82.659"></script>
-<script src="kit.js?v=1.82.659"></script>
-<script src="slots-world.js?v=1.82.659"></script>
-<script src="qr.js?v=1.82.659"></script>
-<script src="voice.js?v=1.82.659"></script>
-<script src="instruments.js?v=1.82.659"></script>
-<script src="kart.js?v=1.82.659"></script>
+<script src="chip.js?v=1.82.660"></script>
+<script src="gfx.js?v=1.82.660"></script>
+<script src="px8.js?v=1.82.660"></script>
+<script src="assets.js?v=1.82.660"></script>
+<script src="art.js?v=1.82.660"></script>
+<script src="osk.js?v=1.82.660"></script>
+<script src="kit.js?v=1.82.660"></script>
+<script src="slots-world.js?v=1.82.660"></script>
+<script src="qr.js?v=1.82.660"></script>
+<script src="voice.js?v=1.82.660"></script>
+<script src="instruments.js?v=1.82.660"></script>
+<script src="kart.js?v=1.82.660"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -2159,7 +2162,8 @@ function applyNatOct(id){
 /* plucked strings (guitars, banjo, shamisen) start in Impact mode; going back to another instrument puts back the mode you had */
 var autoImpactPrev=null;
 function isPlucked(ins){var t=(ins.id+" "+ins.l+" "+(ins.sbase||"")).toLowerCase();return /guitar|banjo|shamisen/.test(t)&&!/bass/.test(t);}
-function selInst(id){var ins=findInst(id);if(!ins)return;if(ins.t==="samp"&&!samplers[id]){initAudio();loadSamp(id);}S.eng=id;applyNatOct(id);
+function selInst(id){var ins=findInst(id);if(!ins)return;if(window.UKPERF&&!selInst.force&&!UKPERF.instOpen(id,ins.cat)){showJamToast("\uD83D\uDD12 "+ins.l+" unlocks at performer level "+UKPERF.instLevel(id,ins.cat),"#F5C518",2400);return;}   /* the performer track: a locked instrument isn't picked */
+  if(ins.t==="samp"&&!samplers[id]){initAudio();loadSamp(id);}S.eng=id;applyNatOct(id);
   if(isPlucked(ins)){if(S.mode!=="impact"){autoImpactPrev=S.mode;S.mode="impact";renderModes();mbUpdMode();}}else if(autoImpactPrev&&S.mode==="impact"){S.mode=autoImpactPrev;autoImpactPrev=null;renderModes();mbUpdMode();}else autoImpactPrev=null;
   var matched=false;for(var _i=0;_i<9;_i++){if(hkSlots[_i]===id){activeSlot=_i;matched=true;break;}}if(!matched)activeSlot=-1;
   renderInst();updBdg();updJInfo();renderHkGrid();if(typeof pkCard==="function")pkCard();
@@ -4653,9 +4657,12 @@ function pkListView(root,body){
     var fav=hkSlots.indexOf(ins.id)>=0,cur=S.eng===ins.id;
     var b=pkEl("button","pkTile"+(cur?" on":""),"<b>"+(fav?"&#9733; ":"")+pkEsc(ins.l)+"</b><small>"+pkEsc(PK_KL[pkKind(ins)]||"")+(ins.t==="samp"&&samplers[ins.id]?" &middot; ready":"")+"</small>");
     b.setAttribute("data-id",ins.id);b.style.borderTop="6px solid "+(ins.catC||"#888");b.style.paddingTop="8px";
-    b.onclick=function(){initAudio();selInst(ins.id);PK.id=ins.id;PK.view="inst";pkRender();pkDemo();};g.appendChild(b);});
+    var lk=window.UKPERF&&!UKPERF.instOpen(ins.id,ins.cat);if(lk){b.classList.add("pkLock");b.insertAdjacentHTML("beforeend","<small class='pkLv'>&#128274; Level "+UKPERF.instLevel(ins.id,ins.cat)+"</small>");}
+    b.onclick=function(){initAudio();if(lk){pkPreview(ins);return;}selInst(ins.id);PK.id=ins.id;PK.view="inst";pkRender();pkDemo();};g.appendChild(b);});
   body.appendChild(g);
 }
+/* a locked instrument: a 3 s taste of it, then back to yours */
+var pkPrevT=null;function pkPreview(ins){var was=S.eng;showJamToast("\uD83D\uDD12 "+ins.l+": unlocks at performer level "+UKPERF.instLevel(ins.id,ins.cat)+" (a taste)","#F5C518",2600);try{selInst.force=1;selInst(ins.id);}finally{selInst.force=0;}try{pkDemo();}catch(e){}clearTimeout(pkPrevT);pkPrevT=setTimeout(function(){try{pkStop();silenceNote();}catch(e){}try{selInst.force=1;selInst(was);}finally{selInst.force=0;}},3200);}
 function pkInstView(body){
   var ins=findInst(PK.id);if(!ins){PK.view="list";pkRender();return;}
   var list=pkList(),ix=-1;for(var i=0;i<list.length;i++)if(list[i].id===ins.id){ix=i;break;}
@@ -5040,7 +5047,7 @@ var LIVERC={room:null,key:null,until:0,n:0,t:0};   /* reconnecting after a blip 
 window.ukSoloTest=function(on,m){SOLO.set(on);if(m!==undefined)liveSend({type:"note",midi:m,on:true,inst:S.eng,mode:"sustain"});};
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#soloBtn,#soloBtn2");if(b){e.preventDefault();SOLO.set(!SOLO.on);b.blur();}});
 var SOLO={on:false,dt:0,
-  set:function(v){v=!!v;if(v===SOLO.on)return;SOLO.on=v;liveSend({type:"solo",on:v?1:0});showJamToast(v?"\uD83C\uDFB8 SOLO ON: everything you play fires on screen":"Solo off",v?"#FF4FD8":"#888",2200);["soloBtn","soloBtn2"].forEach(function(id){var b=document.getElementById(id);if(b)b.classList.toggle("on",v);});},
+  set:function(v){v=!!v;if(v===SOLO.on)return;if(v&&window.UKPERF&&!UKPERF.powerOpen("solo")){showJamToast("\uD83D\uDD12 The Solo button unlocks at performer level "+UKPERF.powerLevel("solo"),"#F5C518",2600);return;}SOLO.on=v;liveSend({type:"solo",on:v?1:0});showJamToast(v?"\uD83C\uDFB8 SOLO ON: everything you play fires on screen":"Solo off",v?"#FF4FD8":"#888",2200);["soloBtn","soloBtn2"].forEach(function(id){var b=document.getElementById(id);if(b)b.classList.toggle("on",v);});},
   pluck:function(m,v){if(!SOLO.on||!(m>=0))return;liveSend({type:"pluck",m:m,v:v===undefined?0.7:v});
     var r=typeof ROUNDS!=="undefined"?ROUNDS.current:null,now=performance.now();if(r&&r.mode==="dragon"&&r.phase==="play"&&now-SOLO.dt>110){SOLO.dt=now;liveSend({type:"drg",k:((m%4)+4)%4});}}};
 function liveSend(msg){if(msg&&msg.type==="note")pvNoteT=Date.now();if(msg&&msg.type==="note"&&msg.on&&SOLO.on&&msg.midi>=0&&msg.nk!=="ain")SOLO.pluck(+msg.midi,msg.v);if(msg&&msg.type==="video")pvVideo=msg.action!=="stop";if(msg&&msg.type==="song-part")pvPart=!!msg.k;if(liveOn&&liveWs&&liveWs.readyState===1)try{liveWs.send(JSON.stringify(msg));}catch(e){}}
@@ -5210,7 +5217,7 @@ document.getElementById("liveStop").onclick=function(){endLive();};
 /* your own playing, for the lights that follow it (Show tab), in your previews and stage view */
 /* the version label at the bottom of the sidebar: this page's version, a warning if a cached script is older,
    and the server's version once you're live (so you can tell Render has the new build) */
-var PAGE_VERSION="1.82.659",SERVER_VERSION="";
+var PAGE_VERSION="1.82.660",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -5273,6 +5280,20 @@ window.ukFx=function(){return{preset:activePerfPreset,trim:fxTrim?fxTrim.volume.
 window.ukPerfKind=function(){return{id:S.eng,kind:perfKind(),band:PKIND.band,playing:PPLAY.on,midi:PPLAY.midi};};
 window.ukInstKinds=function(){var by={},ids={};allInst.forEach(function(i){var k=ART.INST.kindOf(i.id,i.l);(by[k]=by[k]||[]).push(i.l);if(!ids[k])ids[k]=i.id;});return{n:allInst.length,by:by,ids:ids};};      /* for testing: which art each instrument gets */
 window.ukSelInst=function(id){selInst(id);return S.eng;};
+/* the performer track in the Stage FX panel: a locked effect shows a padlock and its level, and a press says when it unlocks.
+   Keys: lights:<v>, weather:<v>, a toggle's data-k (disco, banner, follow, a scene), m:<moment>, c:<crowd effect>, fog */
+(function(){function keyOf(b){if(!b||!b.getAttribute)return null;var p=b.parentNode;
+    if(b.getAttribute("data-m"))return"m:"+b.getAttribute("data-m");if(b.getAttribute("data-c"))return"c:"+b.getAttribute("data-c");
+    if(p&&p.classList&&p.classList.contains("sx-btns")&&p.getAttribute("data-k")&&b.getAttribute("data-v"))return p.getAttribute("data-k")+":"+b.getAttribute("data-v");
+    if(b.tagName==="BUTTON"&&b.getAttribute("data-k"))return b.getAttribute("data-k");if(b.tagName==="INPUT"&&b.getAttribute("data-k")==="fog")return"fog";if(/launch/i.test(b.id||"")||/Launch fireworks/.test(b.textContent||""))return"launch";return null;}
+  function paint(){var P=document.getElementById("showPnl");if(!P||!window.UKPERF)return;Array.prototype.forEach.call(P.querySelectorAll("button,input[data-k=fog]"),function(b){var k=keyOf(b);if(!k)return;var lv=UKPERF.fxLevel(k),lk=lv>0&&!UKPERF.fxOpen(k);b.classList.toggle("fxLock",lk);if(lk)b.setAttribute("data-lv",lv);else b.removeAttribute("data-lv");});}
+  function stop(e){var b=e.target&&e.target.closest?e.target.closest("button,input"):null,k=keyOf(b);if(!k||!window.UKPERF||UKPERF.fxOpen(k))return;e.preventDefault();e.stopImmediatePropagation();if(b.tagName==="INPUT"){b.value=0;}showJamToast("🔒 That effect unlocks at performer level "+UKPERF.fxLevel(k),"#F5C518",2200);}
+  function wire(){var P=document.getElementById("showPnl");if(!P)return;["click","input","change","pointerdown"].forEach(function(t){P.addEventListener(t,function(e){if(t==="pointerdown"){var b=e.target.closest&&e.target.closest("input[data-k=fog]");if(!b)return;}stop(e);},true);});paint();}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",wire);else setTimeout(wire,0);window.addEventListener("ukperf",paint);setInterval(paint,3000);
+  /* the saved instrument is locked (the track switched on, or a new device): back to a starter one */
+  setTimeout(function(){try{var ins=findInst(S.eng);if(ins&&window.UKPERF&&!UKPERF.instOpen(ins.id,ins.cat)){selInst.force=1;selInst("trumpet");}}catch(e){}finally{selInst.force=0;}},400);
+  window.addEventListener("ukperf",function(){try{var ins=findInst(S.eng);if(ins&&!UKPERF.instOpen(ins.id,ins.cat)){selInst.force=1;selInst("trumpet");}}catch(e){}finally{selInst.force=0;}});
+})();
 /* viewers who jumped on stage: you hear what they play (each has their own voice, on their own instrument) */
 var GUESTS=(function(){var V={},on={};
   function off(id){var v=V[id];if(v){delete V[id];try{v.rel();}catch(e){}setTimeout(function(){try{v.kill();}catch(e){}},500);}}

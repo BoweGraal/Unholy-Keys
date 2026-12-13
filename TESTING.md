@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.660
+- **Performer track, part 1: levels and locks.** New perf.js (the track: 30 levels, XP saved on the device as uk_perf). A new performer starts with Bassoon, Trumpet and the clean electric guitar, and Auto / Warm / Cool lights and Confetti. Locked instruments show greyed with "Level N" in the picker (a tap plays a 3 s taste); locked Stage FX buttons show a padlock and their level and say when they unlock; the Solo button unlocks at level 4. A player who was here before keeps everything unlocked (they can switch the locks on to test, in the Performer screen, coming next).
+
 ## v1.82.659
 - **Host on stage: you hear your instrument once, as you set it.** The show's engine (the hidden host page) played every stage note it got, including the host's own: so the host heard a second, plain copy of each note (no preset, its own volume, its own mode) on top of their stage instrument. That's why it sounded different and why Vol / Power on the stage bar seemed not to work. The engine now skips the host's own notes; their stage frame plays them, with their sound and volume.
 
