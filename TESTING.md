@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.649
+- **On stage: Studio is really dry.** Reverb / echo / pedal effects saved from another page used to carry over while the sound picker said Studio (and picking Studio again did nothing, as it was already "picked"). Going on stage now sets the sound to what the picker shows. The first option is now labelled "Studio (dry)".
+
 ## v1.82.648
 - **Jump on stage in practice.** The 🎤 Jump on stage button now shows in practice too: up you go on your own (no room to ask), play, and Leave stage brings you down. Starting a practice game sends you back to the floor.
 - **On stage: Vol / Power no longer start at 0%.** A volume or power left at 0 in the saved session (from Delete / Page Down on another page) now comes back to 50% / 60% when you go on stage.
