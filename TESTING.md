@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.671
+- Links to the new game, the event center and the shop carry the version, so a phone can't open an old cached copy (the event center was showing the old stretched screen).
+- Event center and shop: touch screens are detected more ways (any touch support), so the stick always shows on a phone.
+
 ## v1.82.670
 - Your name: also kept in a year-long cookie and restored from it if storage was cleared. The instrument's stage name and the new game's "You" start from your menu name.
 

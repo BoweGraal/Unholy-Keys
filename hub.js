@@ -58,7 +58,7 @@ var HUB=(function(){
     var hud=document.createElement("div");hud.id="hubHud";var say=document.createElement("div");say.id="hubSay";var pan=document.createElement("div");pan.id="hubPanel";
     var joyEl=document.createElement("div");joyEl.id="hubJoy";joyEl.innerHTML="<i></i>";var actB=document.createElement("button");actB.id="hubAct";actB.innerHTML="&#128172; Talk";
     [cv,hud,say,pan,joyEl,actB].forEach(function(e){document.body.appendChild(e);});
-    if(matchMedia&&matchMedia("(pointer:coarse)").matches)document.body.classList.add("touch");
+    if((window.matchMedia&&matchMedia("(pointer:coarse)").matches)||navigator.maxTouchPoints>0||"ontouchstart" in window)document.body.classList.add("touch");
     /* the stick, the same as the venue's: drag from the middle */
     var joy={id:null,x:0,y:0};function joyAt(e){var r=joyEl.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,R=r.width/2-10,d=Math.hypot(dx,dy);if(d>R){dx*=R/d;dy*=R/d;}joy.x=dx/R;joy.y=dy/R;joyEl.firstChild.style.transform="translate("+dx+"px,"+dy+"px)";}
     joyEl.addEventListener("pointerdown",function(e){e.preventDefault();e.stopPropagation();joy.id=e.pointerId;try{joyEl.setPointerCapture(e.pointerId);}catch(x){}joyEl.classList.add("held");tgt=null;joyAt(e);});
@@ -75,7 +75,7 @@ var HUB=(function(){
     /* ---- the zone panel: the games and how to play them ---- */
     function openZone(z){talkTo=z;keys={};tgt=null;
       var h='<div class="in"><button class="x" data-a="close">Close</button><h2 style="color:'+z.c+'">'+z.l+'</h2><p class="hi"><b>'+z.host+':</b> '+z.hi+'</p>';
-      z.cards.forEach(function(cd){var ok=ST.cards[z.id+":"+cd.id];h+='<div class="card'+(ok?" ok":"")+'"><h3>'+cd.l+'</h3>'+cd.games.map(function(gm){return '<div class="g"><div><b>'+gm.l+'</b><br>'+gm.how+'</div><a href="venue.html?practice&try='+gm.m+'">Try it &#9654;</a></div>';}).join("")+
+      z.cards.forEach(function(cd){var ok=ST.cards[z.id+":"+cd.id];h+='<div class="card'+(ok?" ok":"")+'"><h3>'+cd.l+'</h3>'+cd.games.map(function(gm){return '<div class="g"><div><b>'+gm.l+'</b><br>'+gm.how+'</div><a href="venue.html?v=1.82.671&practice&try='+gm.m+'">Try it &#9654;</a></div>';}).join("")+
         '<button class="got" data-c="'+cd.id+'">'+(ok?"&#10003; Got it":"Got it")+'</button></div>';});
       pan.innerHTML=h+'</div>';pan.classList.add("on");}
     function closeZone(){var z=talkTo;pan.classList.remove("on");talkTo=null;if(!z)return;
