@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Unholy Keys Play">
 <title>Unholy Keys — Live</title>
-<script src="dlg.js?v=1.82.669"></script>
-<script src="perf.js?v=1.82.669"></script>
+<script src="dlg.js?v=1.82.670"></script>
+<script src="perf.js?v=1.82.670"></script>
 <script>/* low detail mode: drawing at 1x instead of the screen's 2x is 4 times fewer pixels a frame, the biggest win on an
    older phone (pixel art barely changes). Turned on from the network readout, or by itself when a game keeps dropping frames */
 var UKLOW=false;try{UKLOW=localStorage.getItem("uk_low")==="1";}catch(e){}
@@ -113,25 +113,25 @@ body.tv-screen:not(.tv-embed) #couchJoin{display:block}#couchLayer.on~#couchJoin
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.669"></script>
-<script src="tune.js?v=1.82.669"></script>
-<script src="gfx.js?v=1.82.669"></script>
-<script src="chip.js?v=1.82.669"></script>
-<script src="assets.js?v=1.82.669"></script>
-<script src="art.js?v=1.82.669"></script>
-<script src="unholy.js?v=1.82.669"></script>
-<script src="osk.js?v=1.82.669"></script>
-<script src="kit.js?v=1.82.669"></script>
-<script src="hero.js?v=1.82.669"></script>
-<script src="supabase-config.js?v=1.82.669"></script>
-<script src="accounts.js?v=1.82.669"></script>
-<script src="slots-world.js?v=1.82.669"></script>
-<script src="chart2.js?v=1.82.669"></script>
-<script src="qr.js?v=1.82.669"></script>
-<script src="voice.js?v=1.82.669"></script>
-<script src="instruments.js?v=1.82.669"></script>
-<script src="kart.js?v=1.82.669"></script>
-<script src="explain.js?v=1.82.669"></script>
+<script src="px8.js?v=1.82.670"></script>
+<script src="tune.js?v=1.82.670"></script>
+<script src="gfx.js?v=1.82.670"></script>
+<script src="chip.js?v=1.82.670"></script>
+<script src="assets.js?v=1.82.670"></script>
+<script src="art.js?v=1.82.670"></script>
+<script src="unholy.js?v=1.82.670"></script>
+<script src="osk.js?v=1.82.670"></script>
+<script src="kit.js?v=1.82.670"></script>
+<script src="hero.js?v=1.82.670"></script>
+<script src="supabase-config.js?v=1.82.670"></script>
+<script src="accounts.js?v=1.82.670"></script>
+<script src="slots-world.js?v=1.82.670"></script>
+<script src="chart2.js?v=1.82.670"></script>
+<script src="qr.js?v=1.82.670"></script>
+<script src="voice.js?v=1.82.670"></script>
+<script src="instruments.js?v=1.82.670"></script>
+<script src="kart.js?v=1.82.670"></script>
+<script src="explain.js?v=1.82.670"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -2471,7 +2471,8 @@ var MKFAV=(function(){var K="uk_favs",box=document.getElementById("mkFavs");if(!
 var MENU=(function(){
   var js=document.getElementById("joinScreen"),cv=document.getElementById("menuChar"),g=cv.getContext("2d"),raf=0;
   function view(v){js.setAttribute("data-view",v);if(v==="join"){var r=document.getElementById("inRoom");if(r&&!r.value)setTimeout(function(){try{r.focus();}catch(e){}},50);}if(v==="menu")loop();}
-  function saveName(){try{localStorage.setItem("uk_name",document.getElementById("inName").value.trim());}catch(e){}}
+  /* your name is kept in storage and in a year-long cookie as a backup, so it comes back even if the browser drops its storage */
+  function saveName(){var v=document.getElementById("inName").value.trim();try{localStorage.setItem("uk_name",v);}catch(e){}if(v)try{document.cookie="uk_name="+encodeURIComponent(v)+";max-age=31536000;path=/;SameSite=Lax";}catch(e){}}
   function frame(){raf=0;if(js.classList.contains("hidden")||js.getAttribute("data-view")!=="menu")return;
     var W=cv.width,H=cv.height,now=performance.now(),b=now/500,ph=b*Math.PI;g.imageSmoothingEnabled=false;g.clearRect(0,0,W,H);
     /* a little stage with a spotlight */
@@ -2488,7 +2489,7 @@ var MENU=(function(){
     orb.forEach(function(o){if(o.f)ART.neonKey(g,o.x,o.y,3,o.c,o.sp,1.2);});
     raf=requestAnimationFrame(frame);}
   function loop(){if(!raf)raf=requestAnimationFrame(frame);}
-  try{var nm=localStorage.getItem("uk_name");if(nm)document.getElementById("inName").value=nm;}catch(e){}
+  try{var nm=localStorage.getItem("uk_name");if(!nm){var ck=/(?:^|; )uk_name=([^;]*)/.exec(document.cookie);if(ck){nm=decodeURIComponent(ck[1]);localStorage.setItem("uk_name",nm);}}if(nm)document.getElementById("inName").value=nm;}catch(e){}
   document.getElementById("inName").addEventListener("input",saveName);document.getElementById("inName").addEventListener("change",saveName);
   /* Jam session: one way in to playing with friends. Type a code to join, or start a room (then START GAME in the room picks Music Show, Beat Battle, Soccer Kart or Key Quest) */
   document.getElementById("mmJoin").onclick=function(){saveName();var nm=document.getElementById("inName").value.trim();if(!nm){var nI=document.getElementById("inName");nI.placeholder="Type your name first";try{nI.focus();}catch(e){}return;}
@@ -13636,7 +13637,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a||document.body.classList.contains("watching"))return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill,start:start,get pos(){return a?a.currentTime:-1;}};
 })();window.ukMenuMusic=function(){return MENUMUSIC;};
-var PAGE_VERSION="1.82.669",SERVER_VERSION="";
+var PAGE_VERSION="1.82.670",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -15216,8 +15217,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.669"></script>
-<script src="keyquest.js?v=1.82.669"></script>
+<script src="lab.js?v=1.82.670"></script>
+<script src="keyquest.js?v=1.82.670"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and

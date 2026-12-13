@@ -60,14 +60,14 @@ a{color:var(--dim)}
   </div>
   <div class="panel p2" id="pB"></div>
 </div>
-<script src="dlg.js?v=1.82.669"></script>
-<script src="px8.js?v=1.82.669"></script>
-<script src="assets.js?v=1.82.669"></script>
-<script src="art.js?v=1.82.669"></script>
-<script src="slots-world.js?v=1.82.669"></script>
-<script src="cutscene.js?v=1.82.669"></script>
-<script src="story-opening.js?v=1.82.669"></script>
-<script src="hub.js?v=1.82.669"></script>
+<script src="dlg.js?v=1.82.670"></script>
+<script src="px8.js?v=1.82.670"></script>
+<script src="assets.js?v=1.82.670"></script>
+<script src="art.js?v=1.82.670"></script>
+<script src="slots-world.js?v=1.82.670"></script>
+<script src="cutscene.js?v=1.82.670"></script>
+<script src="story-opening.js?v=1.82.670"></script>
+<script src="hub.js?v=1.82.670"></script>
 <script>
 (function(){
   var LK=ART.looks,O=LK.OPTS;
@@ -88,7 +88,7 @@ a{color:var(--dim)}
   function fresh(seed,nm){var lk=LK.random(seed);lk.held=0;return{look:lk,name:nm,gen:0,knack:KK[seed%KK.length],bonus:"str",ready:false};}
   var save=null;try{save=JSON.parse(ls("uk_story_new")||"null");}catch(e){}
   var you=null;try{you=LK.unpack(ls("uk_look"));}catch(e){}
-  var C=save&&save.c?save.c:[fresh(11,ls("uk_name")||""),fresh(Math.floor(Math.random()*1e6),"Riley")];if(you&&!(save&&save.c))C[0].look=you;C.forEach(function(c){c.ready=false;c.look.held=0;if(c.gen===undefined)c.gen=c.pron===1?1:c.pron===0&&c.pron!==undefined?2:0;delete c.pron;});
+  var C=save&&save.c?save.c:[fresh(11,ls("uk_name")||""),fresh(Math.floor(Math.random()*1e6),"Riley")];if(you&&!(save&&save.c))C[0].look=you;if(!C[0].name)C[0].name=ls("uk_name")||"";C.forEach(function(c){c.ready=false;c.look.held=0;if(c.gen===undefined)c.gen=c.pron===1?1:c.pron===0&&c.pron!==undefined?2:0;delete c.pron;});
   var MODE=1;   /* one player makes both; a second player joins whenever they pick up a controller (or tap Join) */
   /* cursors: one per player. 1 player: one cursor that can hop between the two panels; 2 players: each has their own panel */
   var CUR=[{p:0,r:0},{p:1,r:0}],joined2=MODE===2;
