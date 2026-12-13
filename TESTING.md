@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.676
+- Playing a machine from the event center on a phone: a big "Tap to start" first (phones only start sound from a tap; the round was starting silently). On a computer where sound is already allowed it still starts straight away.
+
 ## v1.82.675
 - Playing a machine from the event center: just the game. No jam-mode buttons (Talk, Dance, Jump on stage, Heroes, Performer, Shop, Start game). The how-to card shows for 7 s then the song starts (Skip timer still there). Exit reads "Back to the arcade / raceway / VR room" and takes you back to that room.
 
