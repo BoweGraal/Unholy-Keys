@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.682
+**Clip recording** (instrument)
+- ⏺ Clip button: in the phone instrument's top bar, and top right of the jam stage on a computer. Tap to record, tap ■ Stop (or it stops at 60 s).
+- The video is vertical 720x1280: UNHOLY KEYS at the top, your character playing on stage, the instrument's name, the note you're on, and the game's address at the bottom. Sound is the instrument straight from the game (no microphone).
+- When it stops: "Clip ready · Share / Save" opens the phone's share sheet (Save Video, Instagram, TikTok...); on a computer it downloads (.mp4 where the browser can, otherwise .webm).
+
 ## v1.82.681
 - Event center games show a 60-second clock at the top centre, from when the song starts: green, yellow under 20 s, red under 10 s.
 
