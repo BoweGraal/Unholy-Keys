@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.681
+- Event center games show a 60-second clock at the top centre, from when the song starts: green, yellow under 20 s, red under 10 s.
+
 ## v1.82.680
 - Beat Battle VR: each pod is labelled underneath (BEAT BATTLE top two, TRAINING bottom two; the label turns green once played), pods spaced out so the labels fit.
 - A gold star bobs over every machine, kart and pod you've played (arcade, raceway and VR).
