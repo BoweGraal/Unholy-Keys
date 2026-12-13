@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.654
+- **Coin dive is a collecting game.** No beat timing: a steady swim (no surge on the beat), DASH is the same burst any time (no PERFECT / OFF BEAT, short cooldown), and notes are worth the same whenever you grab them (no ON BEAT double). The hint says "DASH for a burst · grab the notes!".
+
 ## v1.82.653
 - **Bumper boats: bots bump each other.** Bots used to sail through each other and stack up on one spot (they only bounced off you). Now they bounce off each other too, in practice (venue.html) and in rooms (server/bots.js: redeploy Render). Test: 9 practice bots never got closer than two boats' width.
 
