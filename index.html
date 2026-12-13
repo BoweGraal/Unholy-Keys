@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Unholy Keys">
 <title>Unholy Keys</title>
-<script src="dlg.js?v=1.82.664"></script>
-<script src="perf.js?v=1.82.664"></script>
+<script src="dlg.js?v=1.82.665"></script>
+<script src="perf.js?v=1.82.665"></script>
 <script>/* opening the site lands on the main menu (venue.html), on a PC as well as a phone. The studio (this page) opens with ?studio,
    or ?host, ?instrument, ?guest etc. (the main menu's Studio button, hosting, the phone instrument) */
 (function(){try{var q=location.search;
@@ -56,19 +56,19 @@
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="chip.js?v=1.82.664"></script>
-<script src="gfx.js?v=1.82.664"></script>
-<script src="px8.js?v=1.82.664"></script>
-<script src="assets.js?v=1.82.664"></script>
-<script src="art.js?v=1.82.664"></script>
-<script src="osk.js?v=1.82.664"></script>
-<script src="kit.js?v=1.82.664"></script>
-<script src="slots-world.js?v=1.82.664"></script>
-<script src="qr.js?v=1.82.664"></script>
-<script src="voice.js?v=1.82.664"></script>
-<script src="instruments.js?v=1.82.664"></script>
-<script src="shop.js?v=1.82.664"></script>
-<script src="kart.js?v=1.82.664"></script>
+<script src="chip.js?v=1.82.665"></script>
+<script src="gfx.js?v=1.82.665"></script>
+<script src="px8.js?v=1.82.665"></script>
+<script src="assets.js?v=1.82.665"></script>
+<script src="art.js?v=1.82.665"></script>
+<script src="osk.js?v=1.82.665"></script>
+<script src="kit.js?v=1.82.665"></script>
+<script src="slots-world.js?v=1.82.665"></script>
+<script src="qr.js?v=1.82.665"></script>
+<script src="voice.js?v=1.82.665"></script>
+<script src="instruments.js?v=1.82.665"></script>
+<script src="shop.js?v=1.82.665"></script>
+<script src="kart.js?v=1.82.665"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -4602,6 +4602,16 @@ function pkList(){
     if(q&&(ins.l+" "+PK_KL[pkKind(ins)]+" "+pkFamOf(ins).l+(ins.chip?" chiptune chip 8-bit "+ins.chip.d:"")).toLowerCase().indexOf(q)<0)return false;
     return true;});
 }
+/* versions: every instrument groups with its other versions (GM, MK, FB, Tron...). One tile per instrument in the list;
+   its page lists the versions, and you can star the one you like best (that's the one the tile plays) */
+var PKVER={};try{PKVER=JSON.parse(localStorage.getItem("uk_pkver")||"{}")||{};}catch(e){}
+function pkBase(ins){try{if(window.UKPERF)return UKPERF.baseOf(ins.id,ins.l);}catch(e){}return String(ins.l).toLowerCase();}
+function pkTitle(b){return String(b).replace(/(^| )\w/g,function(c){return c.toUpperCase();});}
+function pkVers(base){return allInst.filter(function(i){return pkBase(i)===base;});}
+function pkGroups(list){var m={},o=[];list.forEach(function(i){var b=pkBase(i);if(!m[b]){m[b]=[];o.push(b);}m[b].push(i);});return o.map(function(b){return{base:b,vars:m[b]};});}
+function pkRep(base,vars){vars=vars||pkVers(base);var f=PKVER[base],i;for(i=0;i<vars.length;i++)if(vars[i].id===f)return vars[i];for(i=0;i<vars.length;i++)if(vars[i].id===S.eng)return vars[i];
+  for(i=0;i<vars.length;i++)if(!/^(gm|mk|fb|vc|mel|cham|chip8)-/.test(vars[i].id))return vars[i];return vars[0];}
+function pkColL(id){for(var i=0;i<COLS.length;i++)if(COLS[i].id===id)return COLS[i].l;return "";}
 function pkEl(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;}
 function pkEsc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
 function pkStop(){PK.timers.forEach(clearTimeout);PK.timers=[];}
@@ -4670,9 +4680,9 @@ function pkListView(root,body){
   var list=pkList();
   if(!list.length){body.appendChild(pkEl("div","pkSub","Nothing matches. Clear a filter or search for something else."));return;}
   var g=pkEl("div","pkGrid sm");
-  list.forEach(function(ins){
-    var fav=hkSlots.indexOf(ins.id)>=0,cur=S.eng===ins.id;
-    var b=pkEl("button","pkTile"+(cur?" on":""),"<b>"+(fav?"&#9733; ":"")+pkEsc(ins.l)+"</b><small>"+pkEsc(PK_KL[pkKind(ins)]||"")+(ins.t==="samp"&&samplers[ins.id]?" &middot; ready":"")+"</small>");
+  pkGroups(list).forEach(function(gr){var ins=pkRep(gr.base,gr.vars),all=pkVers(gr.base),nv=all.length;
+    var fav=all.some(function(v){return hkSlots.indexOf(v.id)>=0;}),cur=all.some(function(v){return v.id===S.eng;});
+    var b=pkEl("button","pkTile"+(cur?" on":""),"<b>"+(fav?"&#9733; ":"")+pkEsc(nv>1?pkTitle(gr.base):ins.l)+"</b><small>"+(nv>1?nv+" versions &middot; "+pkEsc(ins.l):pkEsc(PK_KL[pkKind(ins)]||""))+(ins.t==="samp"&&samplers[ins.id]?" &middot; ready":"")+"</small>");
     b.setAttribute("data-id",ins.id);b.style.borderTop="6px solid "+(ins.catC||"#888");b.style.paddingTop="8px";
     var lk=window.UKPERF&&!UKPERF.instOpen(ins.id,ins.l);if(lk){b.classList.add("pkLock");b.insertAdjacentHTML("beforeend","<small class='pkLv'>&#128274; Shop \u00B7 1 golden note</small>");}
     b.onclick=function(){initAudio();if(lk){pkPreview(ins);return;}selInst(ins.id);PK.id=ins.id;PK.view="inst";pkRender();pkDemo();};g.appendChild(b);});
@@ -4682,7 +4692,7 @@ function pkListView(root,body){
 var pkPrevT=null;function pkPreview(ins){var was=S.eng;showJamToast("\uD83D\uDD12 "+ins.l+": a taste. Buy it in the instrument shop (1 golden note)","#F5C518",2600);try{selInst.force=1;selInst(ins.id);}finally{selInst.force=0;}try{pkDemo();}catch(e){}clearTimeout(pkPrevT);pkPrevT=setTimeout(function(){try{pkStop();silenceNote();}catch(e){}try{selInst.force=1;selInst(was);}finally{selInst.force=0;}},3200);}
 function pkInstView(body){
   var ins=findInst(PK.id);if(!ins){PK.view="list";pkRender();return;}
-  var list=pkList(),ix=-1;for(var i=0;i<list.length;i++)if(list[i].id===ins.id){ix=i;break;}
+  var base=pkBase(ins),vers=pkVers(base),list=pkGroups(pkList()).map(function(gr){return pkRep(gr.base,gr.vars);}),ix=-1;for(var i=0;i<list.length;i++)if(pkBase(list[i])===base){ix=i;break;}
   body.appendChild(pkEl("div","pkBig",pkEsc(ins.l)));
   body.appendChild(pkEl("div","pkSub",pkEsc((PK_KL[pkKind(ins)]||"")+" - "+pkFamOf(ins).l)));
   var nav=pkEl("div","pkRow");
@@ -4691,6 +4701,15 @@ function pkInstView(body){
   pv.onclick=function(){go(-1);};nx.onclick=function(){go(1);};pl.onclick=function(){pkDemo();};
   if(list.length>1)nav.appendChild(pv);nav.appendChild(pl);if(list.length>1)nav.appendChild(nx);body.appendChild(nav);
   var nt=pkEl("div","pkNote");nt.id="pkNote";body.appendChild(nt);
+  if(vers.length>1){var isF=PKVER[base]===ins.id;
+    body.appendChild(pkEl("div","pkH",vers.length+" VERSIONS OF "+pkEsc(pkTitle(base).toUpperCase())+": TAP ONE TO HEAR IT, STAR YOUR FAVOURITE"));
+    var fb=pkEl("button",isF?"on":"",isF?"&#9733; Your favourite "+pkEsc(pkTitle(base)):"&#9734; Make this my favourite "+pkEsc(pkTitle(base)));fb.id="pkVerFav";fb.style.margin="0 0 8px";
+    fb.onclick=function(){if(PKVER[base]===ins.id)delete PKVER[base];else PKVER[base]=ins.id;try{localStorage.setItem("uk_pkver",JSON.stringify(PKVER));}catch(e){}showJamToast(PKVER[base]?"\u2605 "+ins.l+" is your "+pkTitle(base):"Favourite cleared","#EF9F27");pkRender();};body.appendChild(fb);
+    var vr=pkEl("div","pkGrid sm");vr.id="pkVers";
+    vers.forEach(function(v){var lk=window.UKPERF&&!UKPERF.instOpen(v.id,v.l),b=pkEl("button","pkTile"+(v.id===ins.id?" on":"")+(lk?" pkLock":""),"<b>"+(PKVER[base]===v.id?"&#9733; ":"")+pkEsc(v.l)+"</b><small>"+pkEsc(pkColL(v.col)||PK_KL[pkKind(v)]||"")+"</small>");
+      b.setAttribute("data-id",v.id);b.style.borderTop="6px solid "+(v.catC||"#888");b.style.paddingTop="8px";b.style.minHeight="60px";
+      b.onclick=function(){initAudio();if(lk){pkPreview(v);return;}selInst(v.id);PK.id=v.id;pkRender();pkDemo();};vr.appendChild(b);});
+    body.appendChild(vr);}
   body.appendChild(pkEl("div","pkH","SOUNDS FOR THIS INSTRUMENT: TAP ONE TO HEAR IT"));
   var g=pkEl("div","pkGrid"),cur=activePerfPreset;
   pkPresetIdx(ins).forEach(function(pr){var b=pkEl("button","pkFx"+(cur===pr.i?" on":""),"<b>"+pkEsc(pr.n)+"</b><small>"+pkEsc(pr.d)+"</small>");b.setAttribute("data-fx",pr.i);b.style.borderLeft="6px solid "+pr.c;
@@ -5234,7 +5253,7 @@ document.getElementById("liveStop").onclick=function(){endLive();};
 /* your own playing, for the lights that follow it (Show tab), in your previews and stage view */
 /* the version label at the bottom of the sidebar: this page's version, a warning if a cached script is older,
    and the server's version once you're live (so you can tell Render has the new build) */
-var PAGE_VERSION="1.82.664",SERVER_VERSION="";
+var PAGE_VERSION="1.82.665",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or

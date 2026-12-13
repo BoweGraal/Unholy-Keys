@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.665
+**Instrument picker groups versions**
+- Lists show one tile per instrument (e.g. "Cello · 6 versions · MK Cello") instead of every GM/MK/FB/Tron copy.
+- Open one: a VERSIONS row lists every version with its collection. Tap to hear and switch. "Make this my favourite Cello" stars it; the tile then plays that version. Prev/Next step between instruments, not versions.
+- Search and collection filters still work (a group shows if any version matches).
+
 ## v1.82.664
 **Golden notes and the instrument shop**
 - Every track level gives a golden note (the old instrument rows are now "Extra golden note"). Performer screen shows how many you have and an **Instrument shop** button; there's also a **Shop** button in the venue's action buttons.
