@@ -66,10 +66,10 @@ var WORLD=(function(){
     function act(){if(locked)return;if(pan.classList.contains("on"))return;if(near&&o.onAct)o.onAct(near);}
     /* ---- input ---- */
     var KM={ArrowUp:"u",KeyW:"u",ArrowDown:"d",KeyS:"d",ArrowLeft:"l",KeyA:"l",ArrowRight:"r",KeyD:"r"};
-    function kd(e){if(dead)return;var t=e.target;if(t&&/INPUT|TEXTAREA|SELECT/.test(t.tagName))return;
+    function kd(e){if(dead)return;var t=e.target;if(t&&/INPUT|TEXTAREA|SELECT/.test(t.tagName))return;e.stopImmediatePropagation();   /* the place has the keys: nothing underneath (the venue) acts on them */
       if(e.code==="Escape"){goBack();e.preventDefault();return;}if(pan.classList.contains("on")||locked)return;
       if(KM[e.code]){keys[KM[e.code]]=1;tgt=null;e.preventDefault();}if(!e.repeat&&(e.code==="KeyE"||e.code==="Enter"||e.code==="Space")){act();e.preventDefault();}}
-    function ku(e){if(KM[e.code])keys[KM[e.code]]=0;}
+    function ku(e){if(dead)return;e.stopImmediatePropagation();if(KM[e.code])keys[KM[e.code]]=0;}
     addEventListener("keydown",kd,true);addEventListener("keyup",ku,true);
     var joy={id:null,x:0,y:0};
     function joyAt(e){var r=joyEl.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,R=r.width/2-10,d=Math.hypot(dx,dy);if(d>R){dx*=R/d;dy*=R/d;}joy.x=dx/R;joy.y=dy/R;joyEl.firstChild.style.transform="translate("+dx+"px,"+dy+"px)";}

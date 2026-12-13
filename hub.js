@@ -98,7 +98,11 @@ var HUB=(function(){
     /* a machine (or kart, or pod): one game, how it plays, and Play */
     function openGame(mc){var z=ZB[mc.zone],gm=mc.game,done=ST.games&&ST.games[gm.m];
       W.panel('<h2 style="color:'+mc.col+'">'+gm.l+'</h2><p class="sub">'+mc.cardL+(done?' · <span style="color:#4CC38A">&#10003; played</span>':'')+'</p><p style="margin:0 0 14px">'+gm.how+'</p>'+
-        '<a class="btn" style="background:#F5C518;font-size:14px;padding:14px 18px" href="venue.html?v=1.82.678&practice&try='+gm.m+'&zone='+z.id+'&card='+mc.card+'&game='+gm.m+'">&#9654; Play (60 s)</a>');}
+        (window.ukTryGame?'<button data-a="play" style="background:#F5C518;font-size:14px;padding:14px 18px">&#9654; Play (60 s)</button>':'<a class="btn" style="background:#F5C518;font-size:14px;padding:14px 18px" href="venue.html?v=1.82.679&practice&hub=1&at='+z.id+'">&#9654; Play (60 s)</a>'),
+        {onClick:function(a){if(a!=="play")return;var o={game:gm.m,zone:z.id,card:mc.card};hide();window.ukTryGame(o);}});}   /* the game starts on this page, inside the tap, so its music plays straight away */
+    /* the event center steps aside while a game plays, and comes back at that room after */
+    function hide(){if(W){W.destroy();W=null;}}
+    window.ukHubShow=function(zone){load();enter(ROOMS[zone]?zone:"lobby",null,true);var z=ZB[zone];if(z&&!checkZone(z)){var left=z.cards.filter(function(cd){return !ST.cards[z.id+":"+cd.id];}).length;setTimeout(function(){if(W)W.line(z.host,left?"Nice one! "+left+" more group"+(left===1?"":"s")+" to go here.":"Welcome back!",3400,z.c);},400);}};
     function checkZone(z){if(!zoneDone(z)||ST.done[z.id])return false;ST.done[z.id]=1;save();hudPaint();
       var left=ZONES.filter(function(q){return !ST.done[q.id];});
       p(left.length?(left.length===2?"One down! ":"Two down! ")+"Next: the "+left.map(function(q){return q.l;}).join(" and ")+". Back through the lobby.":"That's all of them! Come here a sec, I want to ask you something.",4600);
@@ -131,7 +135,7 @@ var HUB=(function(){
       if(id==="lobby"&&!ST.seen.start){ST.seen.start=1;save();setTimeout(function(){p("Three doors: Beat Battle VR on the left, the arcade ahead, the raceway on the right. Let's do them all!",5200);},500);}
       window.ukHub={room:function(){return cur;},me:W.me,go:W.go,near:function(){var s=W.near();return s&&s.zone&&s.zone.id;},open:function(zid){openZone(ZB[zid]);},close:W.closePanel,state:function(){return JSON.parse(JSON.stringify(ST));},enter:function(r){enter(r,cur);},finish:finish};}
     /* back from a game: in that zone's room, by its host */
-    var at=(new URLSearchParams(location.search)).get("at");try{if(at)history.replaceState(null,"",location.pathname+"?hub");}catch(e){}
+    var at=o.at||(new URLSearchParams(location.search)).get("at");
     if(at&&ROOMS[at]&&ZB[at]){enter(at,null,true);var z=ZB[at];if(!checkZone(z)){var left=z.cards.filter(function(cd){return !ST.cards[z.id+":"+cd.id];}).length;setTimeout(function(){if(W)W.line(z.host,left?"Nice one! "+left+" more group"+(left===1?"":"s")+" to go here.":"Welcome back!",3400,z.c);},400);}}
     else enter("lobby");
     if(allDone())setTimeout(finish,400);

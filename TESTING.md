@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.679
+- No more "Tap to start": the event center now runs on the venue page (venue.html?practice&hub=1), so tapping Play on a machine starts the game right there, inside that tap, and the music plays straight away. When the 60 s are up (or you tap "Back to the arcade") the event center comes back at that room, no page loads.
+- (Why there was a tap: phones only let a page start sound from a tap on that same page. The old Play opened a new page, so the tap didn't count.)
+- New game → after the subway the story goes to the venue's event center; when every zone is done it comes back for the lounge gig (story.html?gig). Old story.html?hub links forward to the new place.
+
 ## v1.82.678
 - Event center games are a hard 60 s: the show cut could stretch a window to the song's real ending (up to ~90 s, with a quiet tail where nothing happens). Now the song, notes and round all stop at 60 s.
 
