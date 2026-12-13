@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Unholy Keys Play">
 <title>Unholy Keys — Live</title>
-<script src="dlg.js?v=1.82.661"></script>
-<script src="perf.js?v=1.82.661"></script>
+<script src="dlg.js?v=1.82.662"></script>
+<script src="perf.js?v=1.82.662"></script>
 <script>/* low detail mode: drawing at 1x instead of the screen's 2x is 4 times fewer pixels a frame, the biggest win on an
    older phone (pixel art barely changes). Turned on from the network readout, or by itself when a game keeps dropping frames */
 var UKLOW=false;try{UKLOW=localStorage.getItem("uk_low")==="1";}catch(e){}
@@ -97,28 +97,39 @@ body.tv-screen:not(.tv-embed) #couchJoin{display:block}#couchLayer.on~#couchJoin
 #clapCard .cc-t{font:900 16px 'Silkscreen',ui-monospace,monospace;color:#FF4FD8;margin-bottom:8px}#clapCard .cc-r{display:flex;justify-content:space-between;font:700 12px 'Silkscreen',ui-monospace,monospace;padding:3px 0}#clapCard .cc-r b{color:#9cff4a}#clapCard .cc-r.tot{border-top:2px solid #3a2f5e;margin-top:4px;padding-top:6px;font-size:14px}
 #clapCard .cc-lv{margin-top:8px;font:700 11px 'Silkscreen',ui-monospace,monospace;color:#bdb3e6}#clapCard .cc-bar{height:10px;background:#2a2244;border:2px solid #000;margin-top:4px}#clapCard .cc-bar i{display:block;height:100%;background:#F5C518}
 #clapCard .cc-up{margin-top:8px;font:900 13px 'Silkscreen',ui-monospace,monospace;color:#FFE83D}#clapCard .cc-x{margin-top:10px;width:100%;padding:8px;font:900 12px 'Silkscreen',ui-monospace,monospace;background:#FF4FD8;color:#000;border:3px solid #000}
+#perfOv{display:none;position:fixed;inset:0;z-index:9500;background:rgba(8,5,16,.85);align-items:center;justify-content:center;padding:10px}#perfOv.on{display:flex}
+#perfOv .pf-in{width:min(900px,100%);max-height:100%;overflow:auto;background:#140f26;border:3px solid #FF4FD8;box-shadow:6px 6px 0 #000;font-family:'Silkscreen',ui-monospace,monospace;color:#fff}
+#perfOv .pf-top{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#1d1538;font:900 16px 'Silkscreen',ui-monospace,monospace;color:#FF4FD8}#perfOv .pf-x{background:#E8505B;color:#fff;border:3px solid #000;padding:4px 10px}
+#perfOv .pf-body{padding:12px}#perfOv .pf-lv{font:900 26px 'Silkscreen',ui-monospace,monospace;color:#F5C518;text-shadow:3px 3px 0 #000}#perfOv .pf-xp{font:700 11px 'Silkscreen',ui-monospace,monospace;color:#bdb3e6;margin:4px 0}
+#perfOv .pf-bar{height:12px;background:#2a2244;border:2px solid #000}#perfOv .pf-bar i{display:block;height:100%;background:#F5C518}#perfOv .pf-note{margin-top:8px;font:700 10px 'Silkscreen',ui-monospace,monospace;color:#9cff4a}
+#perfOv .pf-st{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0;font:700 10px 'Silkscreen',ui-monospace,monospace;color:#bdb3e6}#perfOv .pf-st b{color:#fff}
+#perfOv .pf-h{margin:14px 0 6px;font:900 12px 'Silkscreen',ui-monospace,monospace;color:#3DF2FF}#perfOv .pf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+#perfOv .pf-tile{position:relative;padding:8px;background:#1a1430;border:2px solid #3a2f5e;opacity:.6}#perfOv .pf-tile.got{opacity:1;border-color:#F5C518}#perfOv .pf-tile i{font:900 14px 'Silkscreen',ui-monospace,monospace;font-style:normal;color:#F5C518}
+#perfOv .pf-tile b{display:block;font:700 10px 'Silkscreen',ui-monospace,monospace;margin:3px 0}#perfOv .pf-tile small{display:block;font:700 8px 'Silkscreen',ui-monospace,monospace;color:#9a8fc0}#perfOv .pf-tile em{display:block;font:700 8px 'Silkscreen',ui-monospace,monospace;font-style:normal;color:#6f6699;margin-top:3px}
+#perfOv .pf-test{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:700 10px 'Silkscreen',ui-monospace,monospace}#perfOv .pf-test button,#perfOv .pf-test select{font:700 10px 'Silkscreen',ui-monospace,monospace;background:#2a2244;color:#fff;border:2px solid #7F77DD;padding:6px 8px}
+#boostTag{display:none;position:fixed;right:10px;top:54px;z-index:70;padding:4px 8px;font:700 10px 'Silkscreen',ui-monospace,monospace;color:#000;background:#F5C518;border:2px solid #000;box-shadow:2px 2px 0 #000;pointer-events:none}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.661"></script>
-<script src="tune.js?v=1.82.661"></script>
-<script src="gfx.js?v=1.82.661"></script>
-<script src="chip.js?v=1.82.661"></script>
-<script src="assets.js?v=1.82.661"></script>
-<script src="art.js?v=1.82.661"></script>
-<script src="unholy.js?v=1.82.661"></script>
-<script src="osk.js?v=1.82.661"></script>
-<script src="kit.js?v=1.82.661"></script>
-<script src="hero.js?v=1.82.661"></script>
-<script src="supabase-config.js?v=1.82.661"></script>
-<script src="accounts.js?v=1.82.661"></script>
-<script src="slots-world.js?v=1.82.661"></script>
-<script src="chart2.js?v=1.82.661"></script>
-<script src="qr.js?v=1.82.661"></script>
-<script src="voice.js?v=1.82.661"></script>
-<script src="instruments.js?v=1.82.661"></script>
-<script src="kart.js?v=1.82.661"></script>
-<script src="explain.js?v=1.82.661"></script>
+<script src="px8.js?v=1.82.662"></script>
+<script src="tune.js?v=1.82.662"></script>
+<script src="gfx.js?v=1.82.662"></script>
+<script src="chip.js?v=1.82.662"></script>
+<script src="assets.js?v=1.82.662"></script>
+<script src="art.js?v=1.82.662"></script>
+<script src="unholy.js?v=1.82.662"></script>
+<script src="osk.js?v=1.82.662"></script>
+<script src="kit.js?v=1.82.662"></script>
+<script src="hero.js?v=1.82.662"></script>
+<script src="supabase-config.js?v=1.82.662"></script>
+<script src="accounts.js?v=1.82.662"></script>
+<script src="slots-world.js?v=1.82.662"></script>
+<script src="chart2.js?v=1.82.662"></script>
+<script src="qr.js?v=1.82.662"></script>
+<script src="voice.js?v=1.82.662"></script>
+<script src="instruments.js?v=1.82.662"></script>
+<script src="kart.js?v=1.82.662"></script>
+<script src="explain.js?v=1.82.662"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -323,7 +334,7 @@ body.tvplay #prGames button.tv-no{opacity:.35;filter:grayscale(1)}body.tvplay #p
 #actBtns button{font:700 18px/1 'Silkscreen',ui-monospace,monospace;color:#fff;background:rgba(20,18,32,.78);border:1px solid rgba(127,119,221,.45);border-radius:12px;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 /* jump on stage: your instrument fills the bottom half of the screen (a panel on a computer) */
 #stageBtn.on{background:#c8407e!important;border-color:#ff8ac8!important}#stageBtn:disabled{opacity:.45;cursor:default}
-body.gaming #stageBtn{display:none!important}body.gaming #heroBtn,body[class*="gaming"] #heroBtn{display:none!important}
+body.gaming #stageBtn{display:none!important}body.gaming #heroBtn,body[class*="gaming"] #heroBtn,body[class*="gaming"] #perfBtn{display:none!important}body.watching #perfBtn{display:none!important}
 #pushPick.jam{position:fixed;z-index:900}#pushPick .rw-train{background:linear-gradient(135deg,#d3549f,#7f77dd);border:2px solid #ffb3e0;color:#fff;font:700 12px 'Silkscreen',monospace;padding:8px 12px;cursor:pointer;min-height:40px;margin-left:8px}#pushPick .rw-back{background:#241c44;border:2px solid #5a4b98;color:#fff;font:700 12px 'Silkscreen',monospace;padding:8px 12px;cursor:pointer;min-height:40px}#pushPick .rw-hd{display:flex;gap:14px;align-items:center;margin:10px 0 6px}#pushPick .rw-hd canvas{width:96px;height:96px;image-rendering:pixelated;background:#1a1430;border:2px solid #3a2f63}#pushPick .pk-c.taken{opacity:.4;filter:grayscale(.7);cursor:not-allowed}#pushPick .pk-c.taken u{color:#3DF2FF}#pushPick .pk-tab b.bt{background:#F5C518;color:#000;padding:0 3px;font-size:9px}#pushPick .pk-c u.bot{color:#000;background:#F5C518;padding:1px 4px;font-size:9px;text-decoration:none}#pushPick .pk-c sup{position:absolute;top:4px;right:6px;color:#F5C518;font-size:10px}#pushPick .pk-c{position:relative}
 #gStage{display:none;position:fixed;left:0;right:0;bottom:0;height:52vh;z-index:60;background:#0b0818;border-top:3px solid #ff8ac8;box-shadow:0 -4px 0 #07040f;flex-direction:column}
 #gStage.on{display:flex}
@@ -1388,6 +1399,7 @@ select option,select optgroup{background:#1a1530;color:#fff}select option:checke
       <button id="danceBtn" title="Dance (Space)">&#128131; Dance</button>
       <button id="stageBtn" title="Jump on stage and play an instrument between songs (up to 3 at a time; a song starting sends you back to the floor)">&#127908; Jump on stage</button>
       <button id="heroBtn" title="Your heroes: rewards tracks, and pick the skin, weapon, skill and kit each one uses in Beat Battle">&#127942; Heroes</button>
+      <button id="perfBtn" title="Your performer track: level, unlocks, stats">&#127908; Performer</button>
       <button id="prStart" title="Pick a mini game and a song">&#127918; Start game</button>
       <button id="prWatch" title="Watch bots play Beat Battle 5v5 on a loop: pick the difficulty and how long, new heroes every match">&#128065; Watch bots</button>
       <button id="prSkip" title="Skip the countdown">&#9193; Skip timer</button>
@@ -9394,7 +9406,7 @@ var PUSHG=(function(){
   var xpLog=null;   /* this game: seconds on each hero and score when you took it */
   function xpTrack(now){if(!st||!myId||spect)return;var c=st.cls[myId];if(!c)return;xpLog=xpLog||{t:{},at:now,c:c,s0:st.score[myId]||0};var L=xpLog;L.t[L.c]=(L.t[L.c]||0)+(now-L.at)/1000;L.at=now;if(c!==L.c){L.c=c;}}
   function xpEnd(win){var now=performance.now();xpTrack(now);if(!xpLog)return null;var L=xpLog,c=st.cls[myId],tot=0;xpLog=null;for(var k in L.t)tot+=L.t[k];if(tot<20)return null;
-    var gain=Math.round((st.score[myId]||0)/6)+(win?150:60),res=[];for(var k2 in L.t){var share=Math.round(L.t[k2]*1.2)+(k2===c?gain:0);if(share>0)res.push(giveXp(k2,share));}var sum=0;res.forEach(function(x){sum+=x.n;});mainXp=sum?PLEVEL.add(sum):null;return res;}
+    var gain=Math.round((st.score[myId]||0)/6)+(win?150:60),res=[];for(var k2 in L.t){var share=Math.round((Math.round(L.t[k2]*1.2)+(k2===c?gain:0))*(1+(window.ukRoomBoost?ukRoomBoost():0)));   /* a live performer on stage: the room XP boost */if(share>0)res.push(giveXp(k2,share));}var sum=0;res.forEach(function(x){sum+=x.n;});mainXp=sum?PLEVEL.add(sum):null;return res;}
   var mainXp=null;
   var TICO={skin:"\u{1F3A8}",skill:"\u26A1",weapon:"\u{1F52B}",up:"\u2B06",variant:"\u{1F49A}",trail:"\u2728"};
   function rewardsHtml(c){var xp=xpOf(c),t=P.tierOf(xp),nx=t<10?P.XPAT(t+1):P.XPAT(10),pv=P.XPAT(t),f=t>=10?1:(xp-pv)/(nx-pv),L=myLoad(c),A=P.ALTW[c],V=P.VARIANT[c],h='<div class="pk-rw"><div class="rw-h">REWARDS TRACK · LEVEL '+t+'/10<span>'+(t<10?xp+' / '+nx+' XP':'MAXED')+'</span></div><div class="rw-bar"><i style="width:'+Math.round(f*100)+'%"></i></div><div class="rw-track">';
@@ -9440,6 +9452,22 @@ var PUSHG=(function(){
   function closeRewards(){var b=$("pushPick");if(!b)return;b.classList.remove("on","jam","split");b.innerHTML="";pkPrev=null;if(typeof PAD!=="undefined"&&PAD.focus)PAD.focus(null);if(rwHome&&b.parentNode!==rwHome)rwHome.appendChild(b);}
   window.ukHeroes=openRewards;
   (function(){var hb=document.getElementById("heroBtn");if(hb)hb.onclick=function(e){e.preventDefault();hb.blur();openRewards();};})();
+  /* ===== the PERFORMER screen (perf.js): your level, the 30-level track, career stats, best song. Testing: switch the locks on
+     (a player from before the track has everything open) and set your level ===== */
+  (function(){var pb=document.getElementById("perfBtn");if(!pb)return;
+    function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+    function paint(o){var st=UKPERF.state(),k=st.next?Math.max(0,Math.min(1,(st.xp-st.prev)/(st.next-st.prev))):1,N=UKPERF.CLAP,S=st.stats||{};
+      var tiles=UKPERF.TRACK.map(function(r,i){var l=i+1,got=st.level>=l,soon=r[2].every(function(x){return x.indexOf("soon:")===0;});return '<div class="pf-tile'+(got?' got':'')+(soon?' soon':'')+'"><i>'+l+'</i><b>'+esc(r[0])+'</b><small>'+esc(r[1])+(soon?' · coming soon':'')+'</small><em>'+UKPERF.XPT[i].toLocaleString()+' XP</em></div>';}).join("");
+      var fav="";if(S.inst){var bk=null,bn=0;for(var q in S.inst)if(S.inst[q]>bn){bn=S.inst[q];bk=q;}if(bk)fav=bk;}
+      o.querySelector(".pf-body").innerHTML='<div class="pf-head"><div class="pf-lv">LEVEL '+st.level+'</div><div class="pf-xp">'+st.xp.toLocaleString()+' XP'+(st.next?' · next level at '+st.next.toLocaleString():' · MAX')+'</div><div class="pf-bar"><i style="width:'+Math.round(k*100)+'%"></i></div>'+(st.free?'<div class="pf-note">You played before the track came in, so everything is unlocked. Switch the locks on below to try it as a new performer.</div>':'')+'</div>'+
+        '<div class="pf-st"><span>Songs performed <b>'+(st.songs||0)+'</b></span><span>Ovations <b>'+(S.ovations||0)+'</b></span><span>Encores <b>'+(S.encores||0)+'</b></span><span>Crowd reactions <b>'+(S.reacts||0)+'</b></span><span>Notes <b>'+(S.notes||0).toLocaleString()+'</b></span>'+(st.best?'<span>Best song <b>'+esc(st.best.title||"untitled")+' · '+N[st.best.clap].n+' · '+st.best.xp+' XP</b></span>':'')+'</div>'+
+        '<div class="pf-h">THE TRACK</div><div class="pf-grid">'+tiles+'</div>'+
+        '<div class="pf-h">TESTING</div><div class="pf-test">'+(st.grand?'<button data-a="test">'+(st.test?'🔒 Locks ON (as a new performer): turn off':'🔓 Locks off: turn on to test')+'</button>':'')+'<label>Set level <select data-a="lv">'+[0].concat(UKPERF.XPT.map(function(x,i){return i+1;})).map(function(l){return '<option value="'+l+'"'+(l===st.level?' selected':'')+'>'+l+'</option>';}).join("")+'</select></label><button data-a="reset">Reset the track</button></div>';}
+    function openP(){var o=document.getElementById("perfOv");if(!o){o=document.createElement("div");o.id="perfOv";o.innerHTML='<div class="pf-in"><div class="pf-top"><span>🎤 PERFORMER</span><button class="pf-x">CLOSE</button></div><div class="pf-body"></div></div>';document.body.appendChild(o);
+        o.querySelector(".pf-x").onclick=function(){o.classList.remove("on");};o.addEventListener("click",function(e){var a=e.target.getAttribute&&e.target.getAttribute("data-a");if(a==="test"){var st=UKPERF.state();UKPERF.setTest(!st.test);paint(o);}if(a==="reset"){UKDLG.ask("Reset your performer track to level 0?").then(function(y){if(y){UKPERF.reset();paint(o);}});}});
+        o.addEventListener("change",function(e){if(e.target.getAttribute("data-a")==="lv"){var l=+e.target.value;UKPERF.setXp(l?UKPERF.XPT[l-1]:0);paint(o);}});}
+      paint(o);o.classList.add("on");}
+    pb.onclick=function(e){e.preventDefault();pb.blur();openP();};window.ukPerfScreen=openP;})();
   window.ukHeroRewards=function(){openRewards();};
   window.addEventListener("keydown",function(e){if(e.key==="Escape"){var b=$("pushPick");if(b&&b.classList.contains("jam"))closeRewards();}});
   function closePick(){pickOpen=false;pickFor=null;pkPrev=null;if(typeof PAD!=="undefined"&&PAD.focus&&!NPRIM)PAD.focus(null);var cl=curLP();if(cl)cl.ch=null;if(NPRIM)return;document.body.classList.remove("pu-picking");var b=$("pushPick");if(b)b.classList.remove("on");}
@@ -13333,6 +13361,10 @@ var CLAP=(function(){
     react:function(id){if(typeof STAGEUP!=="undefined"&&STAGEUP.perfMe&&document.body.classList.contains("on-stage"))reacts++;},
     fx:function(){fx++;},localStart:localStart,localEnd:localEnd,tap:tap,get on(){return on;}};
 })();
+var CLAPACT={};
+/* the room XP boost on screen while a game's on: "Live performer +12% XP" */
+setInterval(function(){var b=document.getElementById("boostTag"),k=window.ukRoomBoost?ukRoomBoost():0,g=/(^| )gaming/.test(document.body.className);if(!b){b=document.createElement("div");b.id="boostTag";document.body.appendChild(b);}
+  b.style.display=k>0&&g?"block":"none";if(k>0)b.textContent="\uD83C\uDFA4 Live performer +"+Math.round(k*100)+"% XP";},1000);   /* when each stage player last played a note (a live performer = played in the last 20 s) */
 var STAGEUP=(function(){
   var list=[],song=false,me=false,root=0,V={},P={},el=function(id){return document.getElementById(id);};
   function toast(msg){var d=el("gsToast");if(!d){d=document.createElement("div");d.id="gsToast";d.style.cssText="position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:9999;padding:8px 14px;font:700 12px 'Silkscreen',ui-monospace,monospace;color:#fff;background:#140f26;border:3px solid #ff8ac8;box-shadow:3px 3px 0 #07040f;pointer-events:none;transition:opacity .4s";document.body.appendChild(d);}
@@ -13388,7 +13420,7 @@ var STAGEUP=(function(){
   function compact(){var f=el("gFrame"),w=el("gStage");try{f.contentWindow.postMessage({uk:"gcompact",on:!!(w&&w.classList.contains("pcx"))},"*");}catch(e){}}
   /* practice: no room to ask, so the stage is yours: up you go, on your own */
   function solo(){return document.body.classList.contains("practice");}
-  function join(){if(solo()){STAGEUP.onList({list:[{id:myId,inst:"piano"}],song:false});return;}wsSend({type:"stage-join"});}
+  function join(){if(solo()){STAGEUP.onList({list:[{id:myId,inst:"piano"}],song:false});return;}wsSend({type:"stage-join",lv:window.UKPERF?UKPERF.level():0});}
   function leave(){if(solo()){STAGEUP.onList({list:[]});return;}wsSend({type:"stage-leave"});close();}
   function wire(){var b=el("stageBtn");if(b)b.onclick=function(e){e.preventDefault();b.blur();if(me)leave();else join();};
     var lv=el("gsLeave");if(lv)lv.onclick=leave;var gc=el("gsCtl");if(gc)gc.onclick=function(){var on=el("gStage").classList.toggle("pcx");gc.innerHTML=on?"&#9660; Hide controls":"&#9650; Controls";compact();};btn();}
@@ -13400,11 +13432,13 @@ var STAGEUP=(function(){
       ART.INST.draw(ctx,x,py+s*4,s,v.look||lookOf(null,v.color,v.name),kind,{midi:p.midi,on:p.on,t0:p.t0,off:p.off,now:now,n:p.n});
       ctx.font="bold 13px 'Silkscreen',ui-monospace,monospace";ctx.textAlign="center";ctx.textBaseline="top";var ny=py+s*4+12*s+3+6*s;ctx.lineWidth=3;ctx.strokeStyle="rgba(0,0,0,.75)";ctx.strokeText(v.name,x,ny);ctx.fillStyle="#F5C518";ctx.fillText(v.name,x,ny);ctx.textBaseline="alphabetic";});}
   window.ukPerfMe=function(){return me&&!!phId&&phId===myId;};   /* tests */
+  /* the room XP boost: someone else performing on stage right now gives +10%, +1% for every 3 of their performer levels (+20% at most) */
+  window.ukRoomBoost=function(){var best=-1;list.forEach(function(g){if(g.id===myId)return;var a=CLAPACT[g.id];if(!a||Date.now()-a>20000)return;best=Math.max(best,g.lv|0);});return best<0?0:Math.min(0.2,0.1+Math.floor(best/3)*0.01);};
   return{perfMe:function(){return me&&!!phId&&phId===myId;},onList:function(m){var was=me;list=(m&&m.list)||[];song=!!(m&&m.song);phId=(m&&m.ph)||"";me=onStage(myId);
       Object.keys(V).forEach(function(id){if(!onStage(id))off(id);});
       if(me&&!was)open();if(!me&&was){close();if(m&&(m.why==="song"||m.why==="game"))toast("A game's starting: back to the floor!");}if(me&&!was&&phId===myId&&gameNow())toast("You're the performer: play along while they play!");btn();},
     no:function(why){toast(why==="full"?"The stage is full (3 at a time)":"Not during a game: jump up between games");btn();},
-    note:function(m){if(m&&m.id&&onStage(m.id))play(m);},
+    note:function(m){if(m&&m.id&&onStage(m.id)){play(m);if(m.on)CLAPACT[m.id]=Date.now();}},
     snd:function(m){if(m&&m.id&&m.id!==myId)setFx(m.id,m.fx);},
     key:function(){var f=el("gFrame");if(me&&f&&f.contentWindow)try{f.contentWindow.postMessage({uk:"gkey",root:root,scale:perfScale},"*");}catch(e){}},
     set root(r){if(isFinite(r))root=r;},get root(){return root;},
@@ -13569,7 +13603,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a||document.body.classList.contains("watching"))return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill,start:start,get pos(){return a?a.currentTime:-1;}};
 })();window.ukMenuMusic=function(){return MENUMUSIC;};
-var PAGE_VERSION="1.82.661",SERVER_VERSION="";
+var PAGE_VERSION="1.82.662",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -15145,8 +15179,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.661"></script>
-<script src="keyquest.js?v=1.82.661"></script>
+<script src="lab.js?v=1.82.662"></script>
+<script src="keyquest.js?v=1.82.662"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and

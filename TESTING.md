@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.662
+- **Performer track, part 3: the Performer screen and the room boost.** A 🎤 Performer button next to Heroes: your level and XP bar, the 30 levels (unlocked ones lit, "coming soon" on the designed-but-not-built ones), career stats and your best song. Testing tools at the bottom: switch the locks on (a player from before the track has everything open), set your level, reset the track.
+- **Room XP boost:** someone performing on stage (a note in the last 20 s) gives everyone else +10% Beat Battle hero XP, +1% for every 3 of their performer levels (+20% at most). A "🎤 Live performer +N% XP" tag shows in games while it's on. The stage list carries each performer's level (server change: redeploy Render).
+
 ## v1.82.661
 - **Performer track, part 2: the Applause-o-meter.** When a song ends (played to the end or skipped after 45 s) and someone performed it (on stage, playing in at least half of its 10-second windows, 3 at least), everyone gets 6 s to applaud: a meter over the stage and a big APPLAUD button (Space / Enter on PC). Each person's taps fill their share; the meter is the average of the real people; bots clap by how much the performer played (Loud at most). The performer gets "YOUR SET": the applause level, its XP (Polite 100, Warm 200, Loud 350, Roaring 500, Standing ovation 700, ENCORE 1,000), crowd reactions (+2 each, 100 max), the level bar and any level-ups with what they unlock. Practice: on stage when a practice song ends, the practice dancers clap (Loud at most). Server: song-on now carries nat; the server runs the window (redeploy Render).
 

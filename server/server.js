@@ -710,7 +710,7 @@ var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.661";
+var VERSION = "1.82.662";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);
@@ -746,7 +746,7 @@ function viewerList(room) {
 /* JUMP ON STAGE: up to 3 viewers can play an instrument on stage between songs. Their notes go to the whole room.
    Starting a song (or a game) sends everyone back to the floor, and nobody can jump up while a song is on. */
 var STAGE_MAX = 3;
-function stageList(r) { return Object.keys(r.stage || {}).map(function(k) { return { id: k, inst: r.stage[k].inst || "" }; }); }
+function stageList(r) { return Object.keys(r.stage || {}).map(function(k) { return { id: k, inst: r.stage[k].inst || "", lv: r.stage[k].lv || 0 }; }); }   /* lv: their performer level (the room XP boost) */
 function gameOn(r) { var rd = r.round, ph = rd && rd.phase; return !!((ph && ph !== "off" && ph !== "result") || (r.match && !r.match.over)); }   /* a game is being played (jam = no game) */
 function stageSend(code, why) { var r = rooms[code]; if (!r) return; broadcast(code, { type: "stage", list: stageList(r), song: gameOn(r) ? 1 : 0, game: gameOn(r) ? 1 : 0, ph: r.perfHostId || "", why: why || "" }); }
 /* a game starting: the stage is the performer's. Performer ON from a phone: the host goes up and plays (out of the game);
@@ -1130,7 +1130,7 @@ function onMessage(ws, raw, isBinary) {
       var isPH = sr3.perfHostId && sr3.perfHostId === ws.viewerId;   /* the performing host: always allowed, never counts toward the 3 */
       if (!isPH && gameOn(sr3)) { send(ws, { type: "stage-no", why: "game" }); return; }
       if (!isPH && !sr3.stage[ws.viewerId] && Object.keys(sr3.stage).filter(function(k) { return k !== sr3.perfHostId; }).length >= STAGE_MAX) { send(ws, { type: "stage-no", why: "full" }); return; }
-      sr3.stage[ws.viewerId] = { inst: str(msg.inst, 40) || "" }; stageSend(ws.room, ""); return;
+      sr3.stage[ws.viewerId] = { inst: str(msg.inst, 40) || "", lv: Math.max(0, Math.min(30, msg.lv | 0)) }; stageSend(ws.room, ""); return;
     }
     if (msg.type === "stage-leave") { var sr4 = rooms[ws.room]; if (sr4.stage && sr4.stage[ws.viewerId]) { delete sr4.stage[ws.viewerId]; stageSend(ws.room, ""); } return; }
     if (msg.type === "gnote") {   /* a note from someone on stage, for everyone (the performer too) */
