@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.658
+- **Performer ON: the host is the performer in every game.** With Performer ON, the host's own page no longer starts the game for them (no kart, no dancer, no hero, no team): they stay on the stage playing. Tested all 24 game modes (step, aim, keys, mosh, skate, ice, keepy, kart, walk, pipe, ski, ctf, kflag, ksoc, fish, pond, dungeon, sweep, boats, swim, run, ball, dragon, push): performer stays on stage, no game started.
+- **Ball run / Dragon riders as the performer from the stage.** The direction of each note you play on stage (arrow keys or the pad) now goes to the show's engine as an arrow key: it steers the ball and sends the dragon waves. (Before, only arrows pressed on the engine page itself counted.) Tested: 3 left notes rolled the ball to the left; 3 notes sent 3 dragon waves.
+- **On stage: play mode picker.** The stage bar has a Sustain / Impact / Staccato / Legato picker (as on the instrument page).
+
 ## v1.82.657
 - **Beat Battle overtime reworked.** When time runs out and the team behind is on the amp, overtime runs for as long as they stay on it (up to 2 min). Under OVERTIME, a 4 s bar in the leading team's colour shows how long until they win if nobody from the team behind is on the amp; it shows full and cyan ("CONTESTED · KEEP IT") while they are. If they all die or step off and the bar runs out, the team ahead wins. If they push it over the middle, they win straight away. (Was: 0.7 s grace, 45 s max, and crossing the middle just flipped who had to get on.) Server waits up to 2 min for the result.
 
