@@ -9,12 +9,12 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Unholy Keys">
 <title>Unholy Keys</title>
-<script src="dlg.js?v=1.82.663"></script>
-<script src="perf.js?v=1.82.663"></script>
+<script src="dlg.js?v=1.82.664"></script>
+<script src="perf.js?v=1.82.664"></script>
 <script>/* opening the site lands on the main menu (venue.html), on a PC as well as a phone. The studio (this page) opens with ?studio,
    or ?host, ?instrument, ?guest etc. (the main menu's Studio button, hosting, the phone instrument) */
 (function(){try{var q=location.search;
-  if(!/[?&](studio|host|instrument|guest|embed|tv|lab|test|party|kq)\b/.test(q)&&window===window.top)location.replace("venue.html"+(q||""));}catch(e){}})();
+  if(!/[?&](studio|host|instrument|guest|embed|tv|lab|test|party|kq|shop)\b/.test(q)&&window===window.top)location.replace("venue.html"+(q||""));}catch(e){}})();
 </script>
 <script>/* iPhones can't make a web page fullscreen (and the Home Screen app already is), so the fullscreen buttons are hidden there */
 (function(){try{var d=document.documentElement,ios=/iPhone|iPod/.test(navigator.userAgent),api=!!(d.requestFullscreen||d.webkitRequestFullscreen),app=window.navigator.standalone||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);if(ios||!api||app)d.classList.add("no-fs");}catch(e){}})();</script>
@@ -56,18 +56,19 @@
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="chip.js?v=1.82.663"></script>
-<script src="gfx.js?v=1.82.663"></script>
-<script src="px8.js?v=1.82.663"></script>
-<script src="assets.js?v=1.82.663"></script>
-<script src="art.js?v=1.82.663"></script>
-<script src="osk.js?v=1.82.663"></script>
-<script src="kit.js?v=1.82.663"></script>
-<script src="slots-world.js?v=1.82.663"></script>
-<script src="qr.js?v=1.82.663"></script>
-<script src="voice.js?v=1.82.663"></script>
-<script src="instruments.js?v=1.82.663"></script>
-<script src="kart.js?v=1.82.663"></script>
+<script src="chip.js?v=1.82.664"></script>
+<script src="gfx.js?v=1.82.664"></script>
+<script src="px8.js?v=1.82.664"></script>
+<script src="assets.js?v=1.82.664"></script>
+<script src="art.js?v=1.82.664"></script>
+<script src="osk.js?v=1.82.664"></script>
+<script src="kit.js?v=1.82.664"></script>
+<script src="slots-world.js?v=1.82.664"></script>
+<script src="qr.js?v=1.82.664"></script>
+<script src="voice.js?v=1.82.664"></script>
+<script src="instruments.js?v=1.82.664"></script>
+<script src="shop.js?v=1.82.664"></script>
+<script src="kart.js?v=1.82.664"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -1986,6 +1987,22 @@ function refreshNote(){if(arrowStack.length===0){silenceNote();return;}var dir=a
 function handleKeyDown(code,key){initAudio();if(key==="F11"){jamFullscreen();showJamToast("Fullscreen","#888");return;}if(key==="F12"){LOCAL.restart();BACKING.restart();showJamToast("↺ Restart","#D354A0");return;}if(key==="Escape"&&jamOn){exitJam();return;}if(code==="KeyT"&&jamOn){if(ytJamOn()){showJamToast("YouTube videos stay on the Jumbotron","#888");return;}toggleSplit();showJamToast(document.getElementById("jmF").style.opacity==="0"?"Video hidden":"Video shown","#888");return;}if(code==="KeyL"&&jamOn){toggleJamLoop();showJamToast(document.getElementById("jloop").style.display==="flex"?"Loop panel open":"Loop panel closed","#888");return;}if(code==="KeyQ"&&jamOn){var _jp=document.getElementById("jamPicker");if(_jp&&_jp.style.display==="flex"){closeJamPicker();}else{openJamPicker();}return;}if(code==="KeyF"&&!jamOn){enterJam();return;}if(code==="KeyF"&&jamOn){jamFullscreen();return;}if(code==="KeyN"&&jamOn){if(typeof SHOW!=="undefined"&&SHOW.playing){SHOW.advance(1);return;}if(SETLIST.isActive()){SETLIST.next();syncJamVideo();}else if(LOCAL.hasPlaylist()){LOCAL.next();}else if(BACKING.hasPlaylist()){BACKING.next();}else if(YT.list.length){YT.next();syncJamVideo();}showJamToast("▶▶ Next","#1D9E75");return;}if(code==="KeyP"&&jamOn){if(typeof SHOW!=="undefined"&&SHOW.playing){SHOW.advance(-1);return;}if(SETLIST.isActive()){SETLIST.prev();syncJamVideo();}else if(LOCAL.hasPlaylist()){LOCAL.prev();}else if(BACKING.hasPlaylist()){BACKING.prev();}else if(YT.list.length){YT.prev();syncJamVideo();}showJamToast("◄◄ Prev","#1D9E75");return;}if(code==="Backslash"){SOLO.set(!SOLO.on);return;}if(code==="Backquote"){VIZFX.random();if(!jamOn)showJamToast("\u2728 "+VIZFX.getName(),"#7F77DD");return;}if(code==="F4"&&jamOn){openVizStampPicker();return;}if(code==="F5"&&jamOn){VIZFX.cycle();return;}if(code==="NumpadAdd"||code==="Numpad0"){if(S.oct<7){S.oct++;rememberOct();rebuild();showOctFlash();saveSession();}return;}if(code==="NumpadSubtract"){if(S.oct>1){S.oct--;rememberOct();rebuild();showOctFlash();saveSession();}return;}if(code==="Delete"){S.power=Math.max(0,Math.round((S.power-0.1)*10)/10);updPowerUI();showJamToast("Power "+Math.round(S.power*100)+"%","#7F77DD");return;}if(code==="PageDown"){S.power=Math.min(1,Math.round((S.power+0.1)*10)/10);updPowerUI();showJamToast("Power "+Math.round(S.power*100)+"%","#7F77DD");return;}if(code==="Insert"||code==="Minus"){S.vol=Math.max(0,Math.round((S.vol-0.1)*10)/10);document.getElementById("sV").value=S.vol;updJamVol();showJamToast("Vol "+Math.round(S.vol*100)+"%","#EF9F27");return;}if(code==="PageUp"||code==="Equal"){S.vol=Math.min(1,Math.round((S.vol+0.1)*10)/10);document.getElementById("sV").value=S.vol;updJamVol();showJamToast("Vol "+Math.round(S.vol*100)+"%","#EF9F27");return;}if(code==="Numpad1"){handleNumpad(1);return;}if(code==="Numpad2"){handleNumpad(2);return;}if(code==="Numpad3"){handleNumpad(3);return;}if(code==="Numpad4"){handleNumpad(4);return;}if(code==="Numpad5"){handleNumpad(5);return;}if(code==="Numpad6"){handleNumpad(6);return;}if(code==="Numpad7"){handleNumpad(7);return;}if(code==="Numpad8"){handleNumpad(8);return;}if(code==="Numpad9"){handleNumpad(9);return;}if(key===" "){if(!mods.space){mods.space=true;updModInd();if(spaceGraceTimer)clearTimeout(spaceGraceTimer);spaceGraceTimer=setTimeout(function(){spaceGraceTimer=null;refreshNote();},spaceGraceMs);}return;}if(code==="KeyD"){if(!mods.d){mods.d=true;updModInd();if(spaceGraceTimer){clearTimeout(spaceGraceTimer);spaceGraceTimer=null;}refreshNote();}return;}if(code==="KeyE"){if(!mods.e){mods.e=true;updModInd();refreshNote();}return;}if(code==="Digit3"){if(!mods.three){mods.three=true;updModInd();refreshNote();}return;}if(key==="Tab"){return;}if(code==="KeyX"||code==="KeyZ"||code==="KeyV"){return;}   /* no articulation hotkeys: change it in the menu (too easy to knock out of sustain) */if(key==="Shift"){swapScale();return;}if(key==="Control"){return;}if(keyMap[key]){selInst(keyMap[key]);return;}var dir=null;if(key==="ArrowUp")dir="up";else if(key==="ArrowLeft")dir="left";else if(key==="ArrowDown")dir="down";else if(key==="ArrowRight")dir="right";if(!dir)return;if(arrowStack.indexOf(dir)===-1)arrowStack.push(dir);dbg("stack=["+arrowStack.join(",")+"] mod="+getMod());refreshNote();}
 function handleKeyUp(code,key){if(key===" "){if(spaceGraceTimer){clearTimeout(spaceGraceTimer);spaceGraceTimer=null;/* released before grace expired — don't play Space-only pip */}mods.space=false;}if(code==="KeyD")mods.d=false;if(code==="KeyE"){mods.e=false;updModInd();refreshNote();}if(code==="Digit3"){mods.three=false;updModInd();refreshNote();}var dir=null;if(key==="ArrowUp")dir="up";else if(key==="ArrowLeft")dir="left";else if(key==="ArrowDown")dir="down";else if(key==="ArrowRight")dir="right";if(dir){var idx=arrowStack.indexOf(dir);if(idx!==-1)arrowStack.splice(idx,1);}updModInd();refreshNote();}
 
+/* controller: play the instrument with a gamepad. Right stick and the face buttons are the arrow keys
+   (Y up, A down, X left, B right), the left stick or D-pad held is Space, L1 is D, L2 is E. Held = key held. */
+(function(){if(!navigator.getGamepads)return;
+  var MAP=[["Space"," "],["KeyD","d"],["KeyE","e"],["ArrowUp","ArrowUp"],["ArrowDown","ArrowDown"],["ArrowLeft","ArrowLeft"],["ArrowRight","ArrowRight"]],held={},DZ=0.5;
+  function bt(p,i){var b=p.buttons[i];return !!b&&(b.pressed||b.value>0.5);}
+  function want(p){var ax=p.axes||[],lx=ax[0]||0,ly=ax[1]||0,rx=ax[2]||0,ry=ax[3]||0,w={};
+    w.Space=Math.abs(lx)>DZ||Math.abs(ly)>DZ||bt(p,12)||bt(p,13)||bt(p,14)||bt(p,15);
+    w.KeyD=bt(p,4);w.KeyE=bt(p,6);
+    w.ArrowUp=bt(p,3)||ry<-DZ;w.ArrowDown=bt(p,0)||ry>DZ;w.ArrowLeft=bt(p,2)||rx<-DZ;w.ArrowRight=bt(p,1)||rx>DZ;return w;}
+  function busy(){var a=document.activeElement;if(a&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA"||a.tagName==="SELECT"||a.isContentEditable))return true;var sh=document.getElementById("shopUI");return !!(sh&&sh.style.display!=="none"&&sh.offsetParent!==null);}
+  function tick(){requestAnimationFrame(tick);if(document.hidden)return;var ps=navigator.getGamepads(),p=null;for(var i=0;ps&&i<ps.length;i++)if(ps[i]&&ps[i].connected){p=ps[i];break;}
+    var w=p&&!busy()?want(p):{};
+    MAP.forEach(function(m){var on=!!w[m[0]];if(on===!!held[m[0]])return;held[m[0]]=on;try{if(on)handleKeyDown(m[0],m[1]);else handleKeyUp(m[0],m[1]);}catch(e){}});}
+  window.addEventListener("gamepadconnected",function(){try{showJamToast("\uD83C\uDFAE Controller: stick/buttons = arrows, left stick = Space, L1 = D, L2 = E","#3DF2FF",3200);}catch(e){}});
+  window.ukPadKeys=function(){return held;};requestAnimationFrame(tick);})();
+
 var cap=document.getElementById("cap");
 /* The document-level capture listener below already calls handleKeyDown for every key, including keys typed
    in this box. Calling it here as well made every key fire twice (Tab/CapsLock toggled back, octave jumped by 2). */
@@ -2162,7 +2179,7 @@ function applyNatOct(id){
 /* plucked strings (guitars, banjo, shamisen) start in Impact mode; going back to another instrument puts back the mode you had */
 var autoImpactPrev=null;
 function isPlucked(ins){var t=(ins.id+" "+ins.l+" "+(ins.sbase||"")).toLowerCase();return /guitar|banjo|shamisen/.test(t)&&!/bass/.test(t);}
-function selInst(id){var ins=findInst(id);if(!ins)return;if(window.UKPERF&&!selInst.force&&!UKPERF.instOpen(id,ins.cat)){showJamToast("\uD83D\uDD12 "+ins.l+" unlocks at performer level "+UKPERF.instLevel(id,ins.cat),"#F5C518",2400);return;}   /* the performer track: a locked instrument isn't picked */
+function selInst(id){var ins=findInst(id);if(!ins)return;if(window.UKPERF&&!selInst.force&&!UKPERF.instOpen(id,ins.l)){showJamToast("\uD83D\uDD12 "+ins.l+": buy it in the instrument shop (1 golden note)","#F5C518",2400);return;}   /* the performer track: a locked instrument isn't picked */
   if(ins.t==="samp"&&!samplers[id]){initAudio();loadSamp(id);}S.eng=id;applyNatOct(id);
   if(isPlucked(ins)){if(S.mode!=="impact"){autoImpactPrev=S.mode;S.mode="impact";renderModes();mbUpdMode();}}else if(autoImpactPrev&&S.mode==="impact"){S.mode=autoImpactPrev;autoImpactPrev=null;renderModes();mbUpdMode();}else autoImpactPrev=null;
   var matched=false;for(var _i=0;_i<9;_i++){if(hkSlots[_i]===id){activeSlot=_i;matched=true;break;}}if(!matched)activeSlot=-1;
@@ -4657,12 +4674,12 @@ function pkListView(root,body){
     var fav=hkSlots.indexOf(ins.id)>=0,cur=S.eng===ins.id;
     var b=pkEl("button","pkTile"+(cur?" on":""),"<b>"+(fav?"&#9733; ":"")+pkEsc(ins.l)+"</b><small>"+pkEsc(PK_KL[pkKind(ins)]||"")+(ins.t==="samp"&&samplers[ins.id]?" &middot; ready":"")+"</small>");
     b.setAttribute("data-id",ins.id);b.style.borderTop="6px solid "+(ins.catC||"#888");b.style.paddingTop="8px";
-    var lk=window.UKPERF&&!UKPERF.instOpen(ins.id,ins.cat);if(lk){b.classList.add("pkLock");b.insertAdjacentHTML("beforeend","<small class='pkLv'>&#128274; Level "+UKPERF.instLevel(ins.id,ins.cat)+"</small>");}
+    var lk=window.UKPERF&&!UKPERF.instOpen(ins.id,ins.l);if(lk){b.classList.add("pkLock");b.insertAdjacentHTML("beforeend","<small class='pkLv'>&#128274; Shop \u00B7 1 golden note</small>");}
     b.onclick=function(){initAudio();if(lk){pkPreview(ins);return;}selInst(ins.id);PK.id=ins.id;PK.view="inst";pkRender();pkDemo();};g.appendChild(b);});
   body.appendChild(g);
 }
 /* a locked instrument: a 3 s taste of it, then back to yours */
-var pkPrevT=null;function pkPreview(ins){var was=S.eng;showJamToast("\uD83D\uDD12 "+ins.l+": unlocks at performer level "+UKPERF.instLevel(ins.id,ins.cat)+" (a taste)","#F5C518",2600);try{selInst.force=1;selInst(ins.id);}finally{selInst.force=0;}try{pkDemo();}catch(e){}clearTimeout(pkPrevT);pkPrevT=setTimeout(function(){try{pkStop();silenceNote();}catch(e){}try{selInst.force=1;selInst(was);}finally{selInst.force=0;}},3200);}
+var pkPrevT=null;function pkPreview(ins){var was=S.eng;showJamToast("\uD83D\uDD12 "+ins.l+": a taste. Buy it in the instrument shop (1 golden note)","#F5C518",2600);try{selInst.force=1;selInst(ins.id);}finally{selInst.force=0;}try{pkDemo();}catch(e){}clearTimeout(pkPrevT);pkPrevT=setTimeout(function(){try{pkStop();silenceNote();}catch(e){}try{selInst.force=1;selInst(was);}finally{selInst.force=0;}},3200);}
 function pkInstView(body){
   var ins=findInst(PK.id);if(!ins){PK.view="list";pkRender();return;}
   var list=pkList(),ix=-1;for(var i=0;i<list.length;i++)if(list[i].id===ins.id){ix=i;break;}
@@ -5217,7 +5234,7 @@ document.getElementById("liveStop").onclick=function(){endLive();};
 /* your own playing, for the lights that follow it (Show tab), in your previews and stage view */
 /* the version label at the bottom of the sidebar: this page's version, a warning if a cached script is older,
    and the server's version once you're live (so you can tell Render has the new build) */
-var PAGE_VERSION="1.82.663",SERVER_VERSION="";
+var PAGE_VERSION="1.82.664",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -5280,6 +5297,15 @@ window.ukFx=function(){return{preset:activePerfPreset,trim:fxTrim?fxTrim.volume.
 window.ukPerfKind=function(){return{id:S.eng,kind:perfKind(),band:PKIND.band,playing:PPLAY.on,midi:PPLAY.midi};};
 window.ukInstKinds=function(){var by={},ids={};allInst.forEach(function(i){var k=ART.INST.kindOf(i.id,i.l);(by[k]=by[k]||[]).push(i.l);if(!ids[k])ids[k]=i.id;});return{n:allInst.length,by:by,ids:ids};};      /* for testing: which art each instrument gets */
 window.ukSelInst=function(id){selInst(id);return S.eng;};
+/* what the instrument shop (shop.js) uses of this page */
+window.ukShopAPI={cats:function(){return CATS;},find:function(id){return findInst(id);},sel:function(id,force){if(force)selInst.force=1;try{selInst(id);}finally{selInst.force=0;}},init:function(){try{initAudio();}catch(e){}},demo:function(){try{pkDemo();}catch(e){}},stop:function(){try{pkStop();silenceNote();}catch(e){}},save:function(){try{saveSession();}catch(e){}},eng:function(){return S.eng;}};
+/* the instrument shop (shop.html) runs this page hidden for its sound: it asks for the catalogue, plays a taste of an
+   instrument, and sets the one you pick to play */
+window.addEventListener("message",function(e){var m=e.data;if(!m||!m.uk||e.source!==window.parent)return;
+  if(m.uk==="shop-cat"){var L=[];CATS.forEach(function(c){(c.items||[]).forEach(function(it){L.push({id:it.id,l:it.l,cat:c.id,catL:c.l,catC:c.c});});});try{parent.postMessage({uk:"shop-cat",list:L},"*");}catch(x){}}
+  if(m.uk==="shop-hear"){var ins=findInst(m.id);if(!ins)return;try{initAudio();}catch(x){}var was=S.eng;try{selInst.force=1;selInst(ins.id);}finally{selInst.force=0;}try{pkDemo();}catch(x){}clearTimeout(window.__shopT);window.__shopT=setTimeout(function(){try{pkStop();silenceNote();}catch(x){}try{selInst.force=1;selInst(was);}finally{selInst.force=0;}},3600);}
+  if(m.uk==="shop-use"){try{selInst(m.id);saveSession();}catch(x){}}
+});
 /* the performer track in the Stage FX panel: a locked effect shows a padlock and its level, and a press says when it unlocks.
    Keys: lights:<v>, weather:<v>, a toggle's data-k (disco, banner, follow, a scene), m:<moment>, c:<crowd effect>, fog */
 (function(){function keyOf(b){if(!b||!b.getAttribute)return null;var p=b.parentNode;
@@ -5291,8 +5317,8 @@ window.ukSelInst=function(id){selInst(id);return S.eng;};
   function wire(){var P=document.getElementById("showPnl");if(!P)return;["click","input","change","pointerdown"].forEach(function(t){P.addEventListener(t,function(e){if(t==="pointerdown"){var b=e.target.closest&&e.target.closest("input[data-k=fog]");if(!b)return;}stop(e);},true);});paint();}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",wire);else setTimeout(wire,0);window.addEventListener("ukperf",paint);setInterval(paint,3000);
   /* the saved instrument is locked (the track switched on, or a new device): back to a starter one */
-  setTimeout(function(){try{var ins=findInst(S.eng);if(ins&&window.UKPERF&&!UKPERF.instOpen(ins.id,ins.cat)){selInst.force=1;selInst("trumpet");}}catch(e){}finally{selInst.force=0;}},400);
-  window.addEventListener("ukperf",function(){try{var ins=findInst(S.eng);if(ins&&!UKPERF.instOpen(ins.id,ins.cat)){selInst.force=1;selInst("trumpet");}}catch(e){}finally{selInst.force=0;}});
+  setTimeout(function(){try{var ins=findInst(S.eng);if(ins&&window.UKPERF&&!UKPERF.instOpen(ins.id,ins.l)){selInst.force=1;selInst("trumpet");}}catch(e){}finally{selInst.force=0;}},400);
+  window.addEventListener("ukperf",function(){try{var ins=findInst(S.eng);if(ins&&!UKPERF.instOpen(ins.id,ins.l)){selInst.force=1;selInst("trumpet");}}catch(e){}finally{selInst.force=0;}});
 })();
 /* viewers who jumped on stage: you hear what they play (each has their own voice, on their own instrument) */
 var GUESTS=(function(){var V={},on={};

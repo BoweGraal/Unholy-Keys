@@ -1688,6 +1688,17 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.664
+**Golden notes and the instrument shop**
+- Every track level gives a golden note (the old instrument rows are now "Extra golden note"). Performer screen shows how many you have and an **Instrument shop** button; there's also a **Shop** button in the venue's action buttons.
+- Shop (index.html?shop): walk the aisles (8 sections, 48 stands). Near a stand: Hear it / Buy · 1 note / Play it.
+- **One note buys every version**: buy Cello and GM Cello, MK Cello, Tron Cello, Chamberlin Cello all unlock. Bassoon includes Rage Bassoon. Starters: bassoon, trumpet, electric guitar (all versions).
+- Locked instruments in the picker say "Shop · 1 golden note". Level-ups on the YOUR SET card show "+1 golden note".
+- To test: Performer > Testing > turn locks on, set a level, open the shop, buy, check the picker.
+
+**Controller for the instrument**
+- Right stick and face buttons = arrows (Y up, A down, X left, B right). Left stick or D-pad held = Space. L1 = D. L2 = E. The modifier label should read Space+D etc. while held.
+
 ## v1.82.663
 - **Perform in a room.** The join screen lists live rooms with nobody performing ("Needs a performer": host, players + bots, what's on, the code). Tap one: you join that room as its performer, straight onto the stage, and stay there through the games (no kart, dancer or team), the same as a host with Performer ON. Leaving the stage frees the room for another performer; a host turning Performer ON takes it back. Tested: the room listed, the guest claimed it, stayed on stage through a Step dance round, and the room dropped off the list. Server: perf-list, perf-claim, perf-drop, perf-listed (host can unlist; no switch in the hub yet). Redeploy Render.
 - **The Jumbotron with a performer.** While someone is performing, the Jumbotron is always down, and the note roll shows on it even with no video. In a game whose own picture covers it (Dungeon, Beat Battle, ...), it moves to the top-right corner over the game. Tested: Dungeon and Beat Battle in the corner, Step dance in place.

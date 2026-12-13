@@ -1,10 +1,11 @@
 /* ============================================================
    THE PERFORMER REWARDS TRACK (shared by index.html and venue.html; design: the "Performer rewards track" doc)
    Performer XP comes from the crowd: the Applause-o-meter at the end of each song you perform (100 to 1,000 XP by its
-   level), plus what your playing does in the games (performer powers, added game by game). 30 levels unlock instrument
-   packs, stage effects and performer powers (the Solo button at level 4). You start with Bassoon, Trumpet and a clean
+   level), plus what your playing does in the games (performer powers, added game by game). 30 levels unlock stage effects
+   and performer powers (the Solo button at level 4), and every level gives a GOLDEN NOTE (two on the levels marked "extra"):
+   one golden note buys any instrument in the instrument shop (shop.html). You start with Bassoon, Trumpet and a clean
    electric guitar, and Auto / Warm / Cool lights and Confetti.
-   Saved on this device (uk_perf): {xp, songs, best, hist, stats, grand, test}. grand: a player who was here before the
+   Saved on this device (uk_perf): {xp, songs, best, hist, stats, grand, test, own: [bought instrument ids]}. grand: a player who was here before the
    track came in keeps everything unlocked; test: they've switched the locks on to try the track as a new performer.
    ============================================================ */
 window.UKPERF=(function(){
@@ -15,35 +16,35 @@ window.UKPERF=(function(){
      "p:<power>" a performer power, "soon:<thing>" designed but not built yet */
   var TRACK=[
     ["Spotlight and Party lights","Lighting",["fx:lights:spot","fx:lights:party"]],
-    ["Woodwinds pack (Flute, Clarinet, Sax)","Instruments",["i:woodwind"]],
+    ["Extra golden note","Golden note",["n:extra"]],
     ["Neon checker dance floor","Dance floor",["soon:floor-neon"]],
     ["Solo button","Power",["p:solo"]],
-    ["Brass pack (French horn, Trombone, Tuba)","Instruments",["i:brass"]],
+    ["Extra golden note","Golden note",["n:extra"]],
     ["Fog, Rain, Snow","Weather",["fx:fog","fx:weather:rain","fx:weather:snow"]],
     ["Lighters up","Crowd effect",["soon:crowd-lighters"]],
-    ["Guitar & Bass pack","Instruments",["i:rock"]],
+    ["Extra golden note","Golden note",["n:extra"]],
     ["Disco ball, Sparkle","Scene",["fx:disco","fx:c:sparkle"]],
     ["Lights follow my playing","Lighting",["fx:follow"]],
-    ["Strings pack (Violin, Cello, Contrabass, Harp)","Instruments",["i:strings"]],
+    ["Extra golden note","Golden note",["n:extra"]],
     ["Wooden club dance floor","Dance floor",["soon:floor-wood"]],
     ["Phone lights, Crowd wave","Crowd effect",["soon:crowd-phones","soon:crowd-wave"]],
-    ["Keys pack and the HQ pianos","Instruments",["i:keys","i:hq-piano"]],
+    ["Extra golden note","Golden note",["n:extra"]],
     ["EDM and Strobe lights, Lasers, Hand lasers","Lighting",["fx:lights:edm","fx:lights:strobe","fx:lasers","fx:c:lasers"]],
-    ["Lo-fi pack","Instruments",["i:lofi"]],
+    ["Extra golden note","Golden note",["n:extra"]],
     ["Balloon drop, Banner","Scene",["fx:m:balloonT","fx:banner"]],
     ["Glass light-up dance floor","Dance floor",["soon:floor-glass"]],
-    ["Chiptune and Basic synths packs","Instruments",["i:chip","i:basic"]],
+    ["Extra golden note","Golden note",["n:extra"]],
     ["Crowd call","Power",["soon:crowd-call"]],
     ["Storm, Neon night, Sunset","Scene",["fx:weather:storm","fx:neon","fx:sunset"]],
-    ["EDM / Electronic pack","Instruments",["i:edm"]],
+    ["Extra golden note","Golden note",["n:extra"]],
     ["Crowd surf","Crowd effect",["soon:crowd-surf"]],
-    ["HQ and Warm guitar packs","Instruments",["i:mk-guitar","i:fb-guitar"]],
+    ["Extra golden note","Golden note",["n:extra"]],
     ["On fire, Fireworks","Scene",["fx:c:fire","fx:fireworks","fx:launch"]],
     ["Mirror dance floor","Dance floor",["soon:floor-mirror"]],
-    ["Vintage (Mellotron, Chamberlin, Casio) and General MIDI","Instruments",["i:hq-casio","i:gm-keys","i:gm-guitar","i:gm-strings","i:gm-brass","i:gm-perc","i:gm-synth"]],
+    ["Extra golden note","Golden note",["n:extra"]],
     ["Floating in space, Fill with water, Float","Scene",["fx:space","fx:water","fx:c:float"]],
     ["Lava dance floor, Burning building","Dance floor, Scene",["soon:floor-lava","fx:fire"]],
-    ["Rage Bassoon and the gold stage","Instruments, Stage",["i:graal","soon:gold-stage"]]];
+    ["The gold stage, extra golden note","Stage",["soon:gold-stage","n:extra"]]];
   var START_INST={bassoon:1,trumpet:1,"guitar-electric":1};
   var LV={};TRACK.forEach(function(r,i){r[2].forEach(function(k){LV[k]=i+1;});});
   /* the Applause-o-meter: the fill each level starts at, its name and the performer XP it pays */
@@ -57,14 +58,36 @@ window.UKPERF=(function(){
   function freeAll(d){return d.grand&&!d.test;}
   function lvOfKey(k){return LV[k]||0;}
   function fxKey(k){return "fx:"+k;}
-  function instLv(id,cat){if(START_INST[id])return 0;if(!cat)return 0;return LV["i:"+cat]||0;}   /* an instrument with no pack (a new one) is open */
+  /* golden notes: one per level reached, one more on each "extra" level; each bought instrument spends one */
+  function notesEarned(l){var n=l;for(var i=0;i<l;i++)if(TRACK[i][2].indexOf("n:extra")>=0)n++;return n;}
+  function own(d){return Array.isArray(d.own)?d.own:[];}
+  /* one golden note buys an instrument and all its variations: the Bassoon buys every bassoon (GM, sampled, Rage Bassoon).
+     An instrument's base is worked out from its name (and id): the first rule that matches */
+  var BASES=[["chiptune",/chip8|chip-|\bnes |pulse 25|8-bit/],["orchestra hit",/orchestra hit/],["bassoon",/bassoon/],["clarinet",/clarinet/],["oboe",/oboe|english horn|shanai/],["sax",/sax/],["recorder",/recorder/],["ocarina",/ocarina/],["flute",/flute|piccolo|shakuhachi|whistle|bottle/],
+    ["harmonica",/harmonica/],["accordion",/accordion|bandoneon/],["bagpipe",/bagpipe/],["french horn",/fr\. horn|french horn/],["trumpet",/trumpet/],["trombone",/trombone/],["tuba",/tuba/],["brass section",/brass/],
+    ["violin",/violin|fiddle/],["viola",/viola/],["cello",/cello/],["contrabass",/contrabass|double bass/],["harp",/harp(?!sichord)/],["timpani",/timpani/],["acoustic guitar",/steel string/],["string ensemble",/string|tremolo|pizzicato|psaltery/],
+    ["choir",/choir|voice|aahs|oohs|vox/],["harpsichord",/harpsichord/],["clavinet",/clavinet/],["celesta",/celesta/],["harmonium",/harmonium|reed organ/],["organ",/organ/],
+    ["electric piano",/electric piano|e-piano|wurlitzer|cp80|\bep\b|-ep|lo-fi keys|lofi-keys|electric grand|rhodes/],["piano",/piano|grand|salamander|steinway|upright|honky/],["casio",/casio/],
+    ["music box",/music box|tinkle|glass chime|lofi-bell/],["glockenspiel",/glockenspiel/],["vibraphone",/vibraphone|vibes/],["marimba",/marimba|balafon/],["xylophone",/xylophone/],["bells",/bell|wine glass/],
+    ["kalimba",/kalimba|mbira/],["steel drums",/steel drum/],["dulcimer",/dulcimer|dan tranh|koto|shamisen|sitar|banjo|strumstick|lute/],
+    ["bass",/bass/],["acoustic guitar",/acoustic|steel string|steel guitar|nylon|classical|spanish|bossa|fingerpick/],["electric guitar",/guitar|elec|clean|jazz|muted|overdrive|distortion|crunch|metal|hard rock|pinch|harmonics/],
+    ["chiptune",/^chip|nes |pulse|8-bit|handheld|sid |duty|blip|staccato blip|trill|arp/],["percussion",/drum|taiko|woodblock|agogo|tom|percussion|reverse cymbal|sfx|fx|gunshot|seashore|bird|helicopter|applause|breath|fret noise|telephone/],
+    ["synth pad",/pad|haze|dream|warm/],["synth lead",/lead|saw|square|sine|triangle|fm|am synth|acid|trance|daft|deadmau5|strobe|pluck|calliope|chiff|charang|fifths|synth/]];
+  function baseOf(id,label){var t=(String(label||"")+" "+String(id||"")).toLowerCase();for(var i=0;i<BASES.length;i++)if(BASES[i][1].test(t))return BASES[i][0];return String(label||id).toLowerCase();}
+  var START_BASE={bassoon:1,trumpet:1,"electric guitar":1};
+  function instOwned(d,id,label){var b=baseOf(id,label);return !!START_INST[id]||!!START_BASE[b]||own(d).indexOf(b)>=0||own(d).indexOf(id)>=0;}
   function open(lv){var d=load();return freeAll(d)||level(d.xp)>=lv;}
   var api={
     XPT:XPT,TRACK:TRACK,CLAP:CLAP,clapLv:clapLv,START_INST:START_INST,
-    state:function(){var d=load(),l=level(d.xp);return{xp:d.xp,level:l,next:l<XPT.length?XPT[l]:null,prev:l?XPT[l-1]:0,songs:d.songs||0,best:d.best,hist:d.hist,stats:d.stats,grand:!!d.grand,test:!!d.test,free:freeAll(d)};},
+    state:function(){var d=load(),l=level(d.xp);return{notes:notesEarned(l)-own(d).length,own:own(d).slice(),xp:d.xp,level:l,next:l<XPT.length?XPT[l]:null,prev:l?XPT[l-1]:0,songs:d.songs||0,best:d.best,hist:d.hist,stats:d.stats,grand:!!d.grand,test:!!d.test,free:freeAll(d)};},
     level:function(){return level(load().xp);},
-    instLevel:instLv,
-    instOpen:function(id,cat){return open(instLv(id,cat));},
+    baseOf:baseOf,
+    instOpen:function(id,label){var d=load();return freeAll(d)||instOwned(d,id,label);},
+    owned:function(id,label){return instOwned(load(),id,label);},
+    notes:function(){var d=load();return notesEarned(level(d.xp))-own(d).length;},
+    notesEarned:function(l){return notesEarned(l==null?level(load().xp):l);},
+    /* the instrument shop: one golden note buys one instrument for good */
+    buy:function(id,label){var d=load();id=String(id||"");if(!id||instOwned(d,id,label))return{ok:false,why:"owned"};if(notesEarned(level(d.xp))-own(d).length<1)return{ok:false,why:"notes"};d.own=own(d).concat([baseOf(id,label)]);save(d);fire();return{ok:true,base:baseOf(id,label)};},
     fxLevel:function(k){return lvOfKey(fxKey(k));},
     fxOpen:function(k){return open(lvOfKey(fxKey(k)));},
     powerLevel:function(p){return lvOfKey("p:"+p);},
@@ -80,7 +103,7 @@ window.UKPERF=(function(){
       save(d);var after=level(d.xp),ups=[];for(var l=before+1;l<=after;l++)ups.push(l);fire();return{gained:gained,clapXp:CLAP[cl].xp,powers:pw,reacts:rx,before:before,after:after,ups:ups,xp:d.xp};},
     /* tests and the owner: set the XP outright */
     setXp:function(x){var d=load();d.xp=Math.max(0,+x||0);save(d);fire();},
-    reset:function(){try{localStorage.removeItem(KEY);}catch(e){}fire();},
+    reset:function(){var d=load();try{localStorage.setItem(KEY,JSON.stringify({xp:0,songs:0,hist:[],stats:{},grand:d.grand,test:d.test,own:[]}));}catch(e){}fire();},
     unlocksAt:function(l){var r=TRACK[l-1];return r?{label:r[0],kind:r[1],keys:r[2],soon:r[2].every(function(k){return k.indexOf("soon:")===0;})}:null;}
   };
   function fire(){try{window.dispatchEvent(new CustomEvent("ukperf"));}catch(e){}}
