@@ -1688,6 +1688,16 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.656
+- **Dungeon classes.** At the start of the dungeon you pick a class (tap, or 1-5): Sword (as before), Lance, Hammer, Bow, Mage. Remembered for next time. The attack stick per class:
+  - Lance: up = poke (3 in a row is a combo, the 3rd lunges and hits double); down = shield, any time, held; left / right = a quick shuffle that way.
+  - Hammer: up = slam, slam, BIG SLAM (shockwave, triple damage); left / right = roll that way; down = wind up, let go when it glows to spin.
+  - Bow: pull the stick BACK, it draws (aimed the other way); flick forward through the middle, or let go, to loose. A full draw hits double.
+  - Mage: up = magic missile (curves onto the nearest spider); left / right = teleport; down = a blast all round you.
+  - Keyboard / pad: the main button is each class's main attack (bow: hold to draw), E / block = lance shield, hammer wind-up, mage blast; Q / roll = lance shuffle, mage teleport.
+  Others see your class and moves (server and client now carry the move codes past 9, the class, and your facing and hearts, which were being cut). Bots stay swords.
+- **Shredder is now called Shane.**
+
 ## v1.82.655
 - **Coin dive water no longer follows you into the next game.** The flood drained only while the venue scene was drawn, so a game with its own floor (the dungeon) kept everyone swimming in bubbles. The water now goes when Coin dive ends.
 - **Practice: 90 s games, like a show.** New practice setting "Game length: 90 s, like a show" (default) or "the whole song". With 90 s, a song over 100 s is cut to the 90 s round its drop / loudest part, faded in and out, the same cut the host makes (Key Quest's slicer); the games pace to it. Beat Battle keeps its own length.
