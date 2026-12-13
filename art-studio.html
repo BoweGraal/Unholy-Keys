@@ -24,8 +24,14 @@ canvas{image-rendering:pixelated}
 .pe-bar{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.pe-sw{display:flex;align-items:center;gap:6px;font:11px Silkscreen,monospace;padding:6px 8px}.pe-sw i{width:14px;height:14px;display:inline-block;border:1px solid #fff4}.pe-sw.on{outline:2px solid #FFE83D}
 .pe-shift{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0}.pe-shift button{min-width:40px;font-size:16px;padding:6px 10px}.pe-shift select{font:12px ui-monospace,monospace;padding:6px;background:#1b1630;color:#fff;border:1px solid #fff3}
 .pe-wrap{overflow:auto;max-width:100%;border:1px solid #fff2;background:#1b1630;-webkit-overflow-scrolling:touch}.pe-cv{display:block;image-rendering:pixelated;cursor:crosshair}.pe-prev canvas{max-width:100%;image-rendering:pixelated}
+.pe-fs{position:fixed;inset:0;z-index:9999;background:#0d0a18;display:flex;flex-direction:column;padding:10px;gap:10px}
+.pe-fs-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.pe-fs-pal{display:flex;flex-wrap:wrap;gap:6px}.pe-fs-top>button[data-f="close"]{margin-left:auto}
+.pe-fs-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:8px}
+@media (orientation:portrait){.pe-fs-grid{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(4,minmax(0,1fr))}}
+.pe-fs-p{min-height:0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;background:#17122a;border:1px solid #3a2f5e;padding:4px}
+.pe-fs-p canvas{flex:1;min-height:0;max-width:100%;aspect-ratio:20/22;object-fit:contain;image-rendering:pixelated;cursor:crosshair}
 </style>
-<script src="dlg.js?v=1.82.646"></script>
+<script src="dlg.js?v=1.82.647"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="supabase-config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -155,12 +161,12 @@ ITEMS.forEach(o=>{const m=/^char-hair-(\d+)$/.exec(o.k);if(!m)return;const n=+m[
 /* the touch-up editor: paint pixels on the 160x22 over the head guide, then download or submit it */
 function pixelEd(el,o){const n=o.hair8,W=160,H=22,Z=Math.max(4,Math.min(8,Math.floor((Math.min(innerWidth,900)-40)/W*2)/2|0)||6);
   const PAL=[["#000000","Outline"],["#ff82ff","Light"],["#ff00ff","Hair"],["#b300b3","Shade"],["#600060","Dark"],[null,"Eraser"]];
-  el.innerHTML='<div class="pe-bar"></div><div class="pe-shift"><span class="spec">SHIFT</span><select class="pe-fr"><option value="-1">All 8 frames</option>'+["Front","Front-right","Right","Back-right","Back","Back-left","Left","Front-left"].map((t,i)=>'<option value="'+i+'">'+(i+1)+' · '+t+'</option>').join("")+'</select><button data-s="l" title="Left 1 px">&#8592;</button><button data-s="r" title="Right 1 px">&#8594;</button><button data-s="u" title="Up 1 px">&#8593;</button><button data-s="d" title="Down 1 px">&#8595;</button></div><div class="pe-wrap"><canvas class="pe-cv"></canvas></div><div class="btns pe-act"><button data-a="undo">Undo</button><button data-a="guide">Guide: on</button><button data-a="reset">Start over from the file</button><button data-a="dl">Download PNG</button>'+(canWrite?'<button data-a="sub" class="ok">Submit this</button>':'')+'</div><div class="spec">Tap or drag to paint. The face guide is only a guide: it isn\'t saved.</div><h3>YOUR EDIT ON THE HEAD</h3><div class="pe-prev"></div>';
+  el.innerHTML='<div class="pe-bar"></div><div class="pe-shift"><span class="spec">SHIFT</span><select class="pe-fr"><option value="-1">All 8 frames</option>'+["Front","Front-right","Right","Back-right","Back","Back-left","Left","Front-left"].map((t,i)=>'<option value="'+i+'">'+(i+1)+' · '+t+'</option>').join("")+'</select><button data-s="l" title="Left 1 px">&#8592;</button><button data-s="r" title="Right 1 px">&#8594;</button><button data-s="u" title="Up 1 px">&#8593;</button><button data-s="d" title="Down 1 px">&#8595;</button></div><div class="pe-wrap"><canvas class="pe-cv"></canvas></div><div class="btns pe-act"><button data-a="full" class="ok">&#x26F6; Full screen</button><button data-a="undo">Undo</button><button data-a="guide">Guide: on</button><button data-a="reset">Start over from the file</button><button data-a="dl">Download PNG</button>'+(canWrite?'<button data-a="sub" class="ok">Submit this</button>':'')+'</div><div class="spec">Tap or drag to paint. The face guide is only a guide: it isn\'t saved.</div><h3>YOUR EDIT ON THE HEAD</h3><div class="pe-prev"></div>';
   const [dc,dg]=cvs(W,H),cv=el.querySelector(".pe-cv"),cg=cv.getContext("2d");cv.width=W*Z;cv.height=H*Z;cv.style.width=W*Z+"px";cv.style.touchAction="none";
   let col=PAL[2][0],guide=true,hist=[],down=false;
   function load(){dg.clearRect(0,0,W,H);const im=hairImg(n);if(im.naturalWidth)dg.drawImage(im,0,0);hist=[];draw();}
   function draw(){cg.imageSmoothingEnabled=false;cg.fillStyle="#2a2244";cg.fillRect(0,0,cv.width,cv.height);if(guide&&GUIDE.naturalWidth)cg.drawImage(GUIDE,0,0,W*Z,H*Z);cg.drawImage(dc,0,0,W*Z,H*Z);
-    cg.fillStyle="rgba(255,255,255,.07)";for(let x=1;x<W;x++)cg.fillRect(x*Z,0,1,cv.height);for(let y=1;y<H;y++)cg.fillRect(0,y*Z,cv.width,1);cg.fillStyle="rgba(255,255,255,.45)";for(let i=1;i<8;i++)cg.fillRect(i*20*Z-1,0,2,cv.height);const sf=+(el.querySelector(".pe-fr")||{value:-1}).value;if(sf>=0){cg.strokeStyle="#FFE83D";cg.lineWidth=2;cg.strokeRect(sf*20*Z+1,1,20*Z-2,H*Z-2);}prev();}
+    cg.fillStyle="rgba(255,255,255,.07)";for(let x=1;x<W;x++)cg.fillRect(x*Z,0,1,cv.height);for(let y=1;y<H;y++)cg.fillRect(0,y*Z,cv.width,1);cg.fillStyle="rgba(255,255,255,.45)";for(let i=1;i<8;i++)cg.fillRect(i*20*Z-1,0,2,cv.height);if(typeof fsDraw==="function")fsDraw();const sf=+(el.querySelector(".pe-fr")||{value:-1}).value;if(sf>=0){cg.strokeStyle="#FFE83D";cg.lineWidth=2;cg.strokeRect(sf*20*Z+1,1,20*Z-2,H*Z-2);}prev();}
   /* move the drawing one pixel at a time: one frame (it stays inside its own 20 x 22) or all eight together */
   function shift(dx,dy){const f=+el.querySelector(".pe-fr").value;hist.push(dg.getImageData(0,0,W,H));if(hist.length>60)hist.shift();
     const fr=f<0?[0,1,2,3,4,5,6,7]:[f];fr.forEach(i=>{const x0=i*20,d=dg.getImageData(x0,0,20,H);dg.clearRect(x0,0,20,H);const [tc,tg]=cvs(20,H);tg.putImageData(d,0,0);dg.save();dg.beginPath();dg.rect(x0,0,20,H);dg.clip();dg.drawImage(tc,x0+dx,dy);dg.restore();});draw();}
@@ -172,8 +178,32 @@ function pixelEd(el,o){const n=o.hair8,W=160,H=22,Z=Math.max(4,Math.min(8,Math.f
   cv.onpointerdown=e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);hist.push(dg.getImageData(0,0,W,H));if(hist.length>60)hist.shift();down=true;put(e);};
   cv.onpointermove=e=>{if(down)put(e);};cv.onpointerup=cv.onpointercancel=()=>{down=false;};
   const bar=el.querySelector(".pe-bar");PAL.forEach(([c,l])=>{const b=document.createElement("button");b.type="button";b.className="pe-sw"+(c===col?" on":"");b.title=l;b.innerHTML=c?'<i style="background:'+c+'"></i>'+l:'&#10005; '+l;b.onclick=()=>{col=c;bar.querySelectorAll(".pe-sw").forEach(x=>x.classList.remove("on"));b.classList.add("on");};bar.appendChild(b);});
+  /* full screen: the eight frames as eight big panels, each over a see-through copy of the game's head. Paints the same drawing */
+  const FN=["Front","Front-right","Right","Back-right","Back","Back-left","Left","Front-left"],FZ=16;let fs=null,gA=0.45;
+  function fsDraw(){if(!fs)return;fs.querySelectorAll("canvas").forEach((c,i)=>{const g=c.getContext("2d");g.imageSmoothingEnabled=false;g.fillStyle="#2a2244";g.fillRect(0,0,c.width,c.height);
+      if(guide&&GUIDE.naturalWidth){g.globalAlpha=gA;g.drawImage(GUIDE,i*20,0,20,H,0,0,20*FZ,H*FZ);g.globalAlpha=1;}g.drawImage(dc,i*20,0,20,H,0,0,20*FZ,H*FZ);
+      g.fillStyle="rgba(255,255,255,.09)";for(let x=1;x<20;x++)g.fillRect(x*FZ,0,1,c.height);for(let y=1;y<H;y++)g.fillRect(0,y*FZ,c.width,1);});}
+  function fsOpen(){if(fs)return;fs=document.createElement("div");fs.className="pe-fs";
+    fs.innerHTML='<div class="pe-fs-top"><div class="pe-fs-pal"></div><button data-f="undo">Undo</button><button data-f="guide">Head: '+(guide?"on":"off")+'</button><label class="spec">See-through <input type="range" min="10" max="100" value="'+Math.round(gA*100)+'" class="pe-fs-a"></label><button data-f="close" class="ok">&#10005; Done</button></div><div class="pe-fs-grid">'+
+      FN.map((t,i)=>'<div class="pe-fs-p"><div class="spec">'+(i+1)+' · '+t+'</div><canvas width="'+20*FZ+'" height="'+H*FZ+'" data-i="'+i+'"></canvas></div>').join("")+'</div>';
+    document.body.appendChild(fs);document.body.style.overflow="hidden";
+    const pal=fs.querySelector(".pe-fs-pal");PAL.forEach(([c,l])=>{const b=document.createElement("button");b.type="button";b.className="pe-sw"+(c===col?" on":"");b.title=l;b.innerHTML=c?'<i style="background:'+c+'"></i>'+l:'&#10005; '+l;
+      b.onclick=()=>{col=c;fs.querySelectorAll(".pe-sw").forEach(x=>x.classList.remove("on"));b.classList.add("on");bar.querySelectorAll(".pe-sw").forEach((x,j)=>x.classList.toggle("on",PAL[j][0]===c));};pal.appendChild(b);});
+    fs.querySelector(".pe-fs-a").oninput=e=>{gA=e.target.value/100;fsDraw();};
+    fs.querySelector(".pe-fs-top").onclick=e=>{const f=e.target.dataset&&e.target.dataset.f;if(!f)return;
+      if(f==="undo"){const h=hist.pop();if(h){dg.putImageData(h,0,0);draw();}}
+      else if(f==="guide"){guide=!guide;e.target.textContent="Head: "+(guide?"on":"off");el.querySelector('[data-a="guide"]').textContent="Guide: "+(guide?"on":"off");draw();}
+      else if(f==="close"){fs.remove();fs=null;document.body.style.overflow="";draw();}};
+    fs.querySelectorAll("canvas").forEach(c=>{const i=+c.dataset.i;let dn=false;c.style.touchAction="none";
+      let lp=null;const dot=(x,y)=>{if(x<0||y<0||x>=20||y>=H)return;if(col){dg.fillStyle=col;dg.fillRect(i*20+x,y,1,1);}else dg.clearRect(i*20+x,y,1,1);};
+      const put2=e=>{const r=c.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*20),y=Math.floor((e.clientY-r.top)/r.height*H);
+        if(lp){const n2=Math.max(Math.abs(x-lp[0]),Math.abs(y-lp[1]));for(let k=1;k<=n2;k++)dot(Math.round(lp[0]+(x-lp[0])*k/n2),Math.round(lp[1]+(y-lp[1])*k/n2));}else dot(x,y);lp=[x,y];draw();};   /* a quick drag still makes a solid line */
+      c.onpointerdown=e=>{e.preventDefault();c.setPointerCapture(e.pointerId);hist.push(dg.getImageData(0,0,W,H));if(hist.length>60)hist.shift();dn=true;put2(e);};
+      c.onpointermove=e=>{if(dn)put2(e);};c.onpointerup=c.onpointercancel=()=>{dn=false;lp=null;};});
+    fsDraw();}
   el.querySelector(".pe-act").onclick=e=>{const a=e.target.dataset&&e.target.dataset.a;if(!a)return;
-    if(a==="undo"){const h=hist.pop();if(h){dg.putImageData(h,0,0);draw();}}
+    if(a==="full")fsOpen();
+    else if(a==="undo"){const h=hist.pop();if(h){dg.putImageData(h,0,0);draw();}}
     else if(a==="guide"){guide=!guide;e.target.textContent="Guide: "+(guide?"on":"off");draw();}
     else if(a==="reset"){load();}
     else if(a==="dl")saveCanvas(dc,HAIR8[n]);

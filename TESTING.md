@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.647
+- **Art studio: full-screen hair editor.** "Full screen" in a hair card's touch-up opens all 8 frames as big panels (4 × 2, or 2 × 4 on a phone held upright), each over a see-through copy of the game's head. A slider sets how see-through the head is; Head on/off, Undo and the palette are at the top. It paints the same drawing as the small editor (Done goes back, and the edit, preview, Download and Submit all have it). A fast drag draws a solid line.
+
 ## v1.82.646
 - **Art studio: the head guide always shows under the hair.** It is built into the page now, so it no longer depends on loading Assets/Hair/_head-guide-8dir-1x.png (which could fail or arrive late and leave the hair floating with no head). If it does arrive late, the open hair card redraws.
 
