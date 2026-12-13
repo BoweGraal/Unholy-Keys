@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.672
+- Event center "Try it": starts the game straight away (60 s, Normal, a random song, no menus). When it ends you're back at that zone's host, and the group counts as played.
+- A zone is finished when you've played one game from each of its groups (no more "Got it" buttons). Practice has a new "Game length: 60 s".
+
 ## v1.82.671
 - Links to the new game, the event center and the shop carry the version, so a phone can't open an old cached copy (the event center was showing the old stretched screen).
 - Event center and shop: touch screens are detected more ways (any touch support), so the stick always shows on a phone.

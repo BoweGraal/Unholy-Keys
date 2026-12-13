@@ -74,16 +74,15 @@ var HUB=(function(){
     hudPaint();
     /* ---- the zone panel: the games and how to play them ---- */
     function openZone(z){talkTo=z;keys={};tgt=null;
-      var h='<div class="in"><button class="x" data-a="close">Close</button><h2 style="color:'+z.c+'">'+z.l+'</h2><p class="hi"><b>'+z.host+':</b> '+z.hi+'</p>';
-      z.cards.forEach(function(cd){var ok=ST.cards[z.id+":"+cd.id];h+='<div class="card'+(ok?" ok":"")+'"><h3>'+cd.l+'</h3>'+cd.games.map(function(gm){return '<div class="g"><div><b>'+gm.l+'</b><br>'+gm.how+'</div><a href="venue.html?v=1.82.671&practice&try='+gm.m+'">Try it &#9654;</a></div>';}).join("")+
-        '<button class="got" data-c="'+cd.id+'">'+(ok?"&#10003; Got it":"Got it")+'</button></div>';});
+      var h='<div class="in"><button class="x" data-a="close">Close</button><h2 style="color:'+z.c+'">'+z.l+'</h2><p class="hi"><b>'+z.host+':</b> '+z.hi+(z.cards.length>1?' Play one game from each group to finish here. Each one is a quick 60 seconds.':' Give it a quick 60-second try.')+'</p>';
+      z.cards.forEach(function(cd){var ok=ST.cards[z.id+":"+cd.id];h+='<div class="card'+(ok?" ok":"")+'"><h3>'+cd.l+(ok?' <span style="color:#4CC38A">&#10003; played</span>':' <span style="color:#F5C518;font-size:10px">play one</span>')+'</h3>'+cd.games.map(function(gm){return '<div class="g"><div><b>'+gm.l+'</b><br>'+gm.how+'</div><a href="venue.html?v=1.82.672&practice&try='+gm.m+'&zone='+z.id+'&card='+cd.id+'">Try it &#9654;</a></div>';}).join("")+'</div>';});
       pan.innerHTML=h+'</div>';pan.classList.add("on");}
     function closeZone(){var z=talkTo;pan.classList.remove("on");talkTo=null;if(!z)return;
       var all=z.cards.every(function(cd){return ST.cards[z.id+":"+cd.id];});
       if(all&&!ST.done[z.id]){ST.done[z.id]=1;save();hudPaint();var left=ZONES.filter(function(q){return !ST.done[q.id];});
         line("partner",left.length?(left.length===2?"One down! ":"Two down! ")+"Next up: the "+left.map(function(q){return q.l;}).join(" and ")+".":"That's all of them. Come here a sec, I want to ask you something.",4200);
         if(!left.length)setTimeout(finish,4300);}
-      else if(!all)line(z.host,"Come back when you've had a look at all of them.",2600);}
+      else if(!all)line(z.host,"Play one from each group, then come back.",2600);}
     pan.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-a],[data-c]");if(!b)return;if(b.getAttribute("data-a")==="close"){closeZone();return;}
       var z=talkTo;if(!z)return;ST.cards[z.id+":"+b.getAttribute("data-c")]=1;save();openZone(z);});
     function finish(){if(ended)return;ended=true;cancelAnimationFrame(raf);window.removeEventListener("resize",fit);[cv,hud,say,pan,css,joyEl,actB].forEach(function(e){try{e.remove();}catch(x){}});
@@ -156,6 +155,11 @@ var HUB=(function(){
       g.setTransform(1,0,0,1,0,0);}
     if(!ST.seen.start){ST.seen.start=1;save();setTimeout(function(){line("partner",document.body.classList.contains("touch")?"Talk to the host in each zone. Use the stick to walk, Talk when you're next to them.":"Talk to the host in each zone. Arrows or WASD to walk, E to talk.",5200);},500);}
     raf=requestAnimationFrame(frame);
+    /* back from a game: stand by that zone's host; finish the zone if every group's been played */
+    var at=(new URLSearchParams(location.search)).get("at");ZONES.forEach(function(z){if(z.id!==at)return;me.x=pal.x=z.hx;me.y=z.hy+26;pal.x+=18;
+      var all=z.cards.every(function(cd){return ST.cards[z.id+":"+cd.id];});if(all&&!ST.done[z.id]){talkTo=z;closeZone();}
+      else{var left=z.cards.filter(function(cd){return !ST.cards[z.id+":"+cd.id];}).length;setTimeout(function(){line(z.host,left?"Nice! "+left+" more group"+(left===1?"":"s")+" to go here.":"Welcome back!",3200);},400);}});
+    try{if(at)history.replaceState(null,"",location.pathname+"?hub");}catch(e){}
     if(allDone())setTimeout(finish,400);
     window.ukHub={me:me,pal:pal,go:function(x,y){me.x=x;me.y=y;},near:function(){var z=near();return z&&z.id;},open:function(id){ZONES.forEach(function(z){if(z.id===id)openZone(z);});},close:closeZone,state:function(){return JSON.parse(JSON.stringify(ST));},finish:finish};
   }
