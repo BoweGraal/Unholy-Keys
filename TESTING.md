@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.642
+- **Ice rink: even, varied parts.** Between the intro, the build + axel and the finale, the routine is cut into near-equal parts of about 16 beats (~8 s) that take turns: glide, free dance, glide, spin... No more 4-second parts. Each glide gets exactly one big move (on its loudest entrance, or in the middle), so no more big jumps back to back.
+
 ## v1.82.641
 - **Target dance: no 1.0× button.** Targets don't scroll, so the speed button is hidden in Target dance. Step dance and Note highway still have it.
 
