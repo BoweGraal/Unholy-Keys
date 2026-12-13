@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.646
+- **Art studio: the head guide always shows under the hair.** It is built into the page now, so it no longer depends on loading Assets/Hair/_head-guide-8dir-1x.png (which could fail or arrive late and leave the hair floating with no head). If it does arrive late, the open hair card redraws.
+
 ## v1.82.645
 - **Phone stick works again in Pool fishing, Fishing, Dungeon, Supermarket sweep and Boats.** Since v1.82.478 their full-screen game layer sat on top of the stick and swallowed the touches. The layer lets touches through again; its own buttons (CAST/REEL etc.) still work.
 
