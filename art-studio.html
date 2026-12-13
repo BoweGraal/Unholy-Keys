@@ -31,7 +31,7 @@ canvas{image-rendering:pixelated}
 .pe-fs-p{min-height:0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;background:#17122a;border:1px solid #3a2f5e;padding:4px}
 .pe-fs-p canvas{flex:1;min-height:0;max-width:100%;aspect-ratio:20/22;object-fit:contain;image-rendering:pixelated;cursor:crosshair}
 </style>
-<script src="dlg.js?v=1.82.650"></script>
+<script src="dlg.js?v=1.82.651"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="supabase-config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -161,9 +161,9 @@ ITEMS.forEach(o=>{const m=/^char-hair-(\d+)$/.exec(o.k);if(!m)return;const n=+m[
 /* the touch-up editor: paint pixels on the 160x22 over the head guide, then download or submit it */
 function pixelEd(el,o){const n=o.hair8,W=160,H=22,Z=Math.max(4,Math.min(8,Math.floor((Math.min(innerWidth,900)-40)/W*2)/2|0)||6);
   const PAL=[["#000000","Outline"],["#ff82ff","Light"],["#ff00ff","Hair"],["#b300b3","Shade"],["#600060","Dark"],[null,"Eraser"]];
-  el.innerHTML='<div class="pe-bar"></div><div class="pe-shift"><span class="spec">SHIFT</span><select class="pe-fr"><option value="-1">All 8 frames</option>'+["Front","Front-right","Right","Back-right","Back","Back-left","Left","Front-left"].map((t,i)=>'<option value="'+i+'">'+(i+1)+' · '+t+'</option>').join("")+'</select><button data-s="l" title="Left 1 px">&#8592;</button><button data-s="r" title="Right 1 px">&#8594;</button><button data-s="u" title="Up 1 px">&#8593;</button><button data-s="d" title="Down 1 px">&#8595;</button></div><div class="pe-wrap"><canvas class="pe-cv"></canvas></div><div class="btns pe-act"><button data-a="full" class="ok">&#x26F6; Full screen</button><button data-a="undo">Undo</button><button data-a="guide">Guide: on</button><button data-a="reset">Start over from the file</button><button data-a="dl">Download PNG</button>'+(canWrite?'<button data-a="sub" class="ok">Submit this</button>':'')+'</div><div class="spec">Tap or drag to paint. The face guide is only a guide: it isn\'t saved.</div><h3>YOUR EDIT ON THE HEAD</h3><div class="pe-prev"></div>';
+  el.innerHTML='<div class="pe-bar"></div><div class="pe-shift"><span class="spec">SHIFT</span><select class="pe-fr"><option value="-1">All 8 frames</option>'+["Front","Front-right","Right","Back-right","Back","Back-left","Left","Front-left"].map((t,i)=>'<option value="'+i+'">'+(i+1)+' · '+t+'</option>').join("")+'</select><button data-s="l" title="Left 1 px">&#8592;</button><button data-s="r" title="Right 1 px">&#8594;</button><button data-s="u" title="Up 1 px">&#8593;</button><button data-s="d" title="Down 1 px">&#8595;</button></div><div class="pe-wrap"><canvas class="pe-cv"></canvas></div><div class="btns pe-act"><button data-a="full" class="ok">&#x26F6; Full screen</button><button data-a="undo">Undo</button><button data-a="guide">Guide: on</button><button data-a="reset">Start over from the file</button><button data-a="dl">Download PNG</button>'+(canWrite?'<button data-a="sub" class="ok">Submit this</button>':'')+'</div><div class="spec">Tap or drag to paint; right-click erases. The face guide is only a guide: it isn\'t saved.</div><h3>YOUR EDIT ON THE HEAD</h3><div class="pe-prev"></div>';
   const [dc,dg]=cvs(W,H),cv=el.querySelector(".pe-cv"),cg=cv.getContext("2d");cv.width=W*Z;cv.height=H*Z;cv.style.width=W*Z+"px";cv.style.touchAction="none";
-  let col=PAL[2][0],guide=true,hist=[],down=false;
+  let col=PAL[2][0],guide=true,hist=[],down=false,rub=false;   /* rub: right mouse button held = eraser */
   function load(){dg.clearRect(0,0,W,H);const im=hairImg(n);if(im.naturalWidth)dg.drawImage(im,0,0);hist=[];draw();}
   function draw(){cg.imageSmoothingEnabled=false;cg.fillStyle="#2a2244";cg.fillRect(0,0,cv.width,cv.height);if(guide&&GUIDE.naturalWidth)cg.drawImage(GUIDE,0,0,W*Z,H*Z);cg.drawImage(dc,0,0,W*Z,H*Z);
     cg.fillStyle="rgba(255,255,255,.07)";for(let x=1;x<W;x++)cg.fillRect(x*Z,0,1,cv.height);for(let y=1;y<H;y++)cg.fillRect(0,y*Z,cv.width,1);cg.fillStyle="rgba(255,255,255,.45)";for(let i=1;i<8;i++)cg.fillRect(i*20*Z-1,0,2,cv.height);if(typeof fsDraw==="function")fsDraw();const sf=+(el.querySelector(".pe-fr")||{value:-1}).value;if(sf>=0){cg.strokeStyle="#FFE83D";cg.lineWidth=2;cg.strokeRect(sf*20*Z+1,1,20*Z-2,H*Z-2);}prev();}
@@ -174,8 +174,8 @@ function pixelEd(el,o){const n=o.hair8,W=160,H=22,Z=Math.max(4,Math.min(8,Math.f
   el.querySelector(".pe-fr").onchange=()=>draw();
   function prev(){const pv=el.querySelector(".pe-prev");pv.innerHTML="";pv.appendChild(hairRef(n,3,dc,false));}
   function at(e){const r=cv.getBoundingClientRect();return [Math.floor((e.clientX-r.left)/r.width*W),Math.floor((e.clientY-r.top)/r.height*H)];}
-  function put(e){const [x,y]=at(e);if(x<0||y<0||x>=W||y>=H)return;if(col){dg.fillStyle=col;dg.fillRect(x,y,1,1);}else dg.clearRect(x,y,1,1);draw();}
-  cv.onpointerdown=e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);hist.push(dg.getImageData(0,0,W,H));if(hist.length>60)hist.shift();down=true;put(e);};
+  function put(e){const [x,y]=at(e);if(x<0||y<0||x>=W||y>=H)return;if(col&&!rub){dg.fillStyle=col;dg.fillRect(x,y,1,1);}else dg.clearRect(x,y,1,1);draw();}
+  cv.oncontextmenu=e=>e.preventDefault();cv.onpointerdown=e=>{e.preventDefault();rub=e.button===2;cv.setPointerCapture(e.pointerId);hist.push(dg.getImageData(0,0,W,H));if(hist.length>60)hist.shift();down=true;put(e);};
   cv.onpointermove=e=>{if(down)put(e);};cv.onpointerup=cv.onpointercancel=()=>{down=false;};
   const bar=el.querySelector(".pe-bar");PAL.forEach(([c,l])=>{const b=document.createElement("button");b.type="button";b.className="pe-sw"+(c===col?" on":"");b.title=l;b.innerHTML=c?'<i style="background:'+c+'"></i>'+l:'&#10005; '+l;b.onclick=()=>{col=c;bar.querySelectorAll(".pe-sw").forEach(x=>x.classList.remove("on"));b.classList.add("on");};bar.appendChild(b);});
   /* full screen: the eight frames as eight big panels, each over a see-through copy of the game's head. Paints the same drawing */
@@ -195,10 +195,10 @@ function pixelEd(el,o){const n=o.hair8,W=160,H=22,Z=Math.max(4,Math.min(8,Math.f
       else if(f==="guide"){guide=!guide;e.target.textContent="Head: "+(guide?"on":"off");el.querySelector('[data-a="guide"]').textContent="Guide: "+(guide?"on":"off");draw();}
       else if(f==="close"){fs.remove();fs=null;document.body.style.overflow="";draw();}};
     fs.querySelectorAll("canvas").forEach(c=>{const i=+c.dataset.i;let dn=false;c.style.touchAction="none";
-      let lp=null;const dot=(x,y)=>{if(x<0||y<0||x>=20||y>=H)return;if(col){dg.fillStyle=col;dg.fillRect(i*20+x,y,1,1);}else dg.clearRect(i*20+x,y,1,1);};
+      let lp=null;const dot=(x,y)=>{if(x<0||y<0||x>=20||y>=H)return;if(col&&!rub){dg.fillStyle=col;dg.fillRect(i*20+x,y,1,1);}else dg.clearRect(i*20+x,y,1,1);};
       const put2=e=>{const r=c.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*20),y=Math.floor((e.clientY-r.top)/r.height*H);
         if(lp){const n2=Math.max(Math.abs(x-lp[0]),Math.abs(y-lp[1]));for(let k=1;k<=n2;k++)dot(Math.round(lp[0]+(x-lp[0])*k/n2),Math.round(lp[1]+(y-lp[1])*k/n2));}else dot(x,y);lp=[x,y];draw();};   /* a quick drag still makes a solid line */
-      c.onpointerdown=e=>{e.preventDefault();c.setPointerCapture(e.pointerId);hist.push(dg.getImageData(0,0,W,H));if(hist.length>60)hist.shift();dn=true;put2(e);};
+      c.oncontextmenu=e=>e.preventDefault();c.onpointerdown=e=>{e.preventDefault();rub=e.button===2;c.setPointerCapture(e.pointerId);hist.push(dg.getImageData(0,0,W,H));if(hist.length>60)hist.shift();dn=true;put2(e);};
       c.onpointermove=e=>{if(dn)put2(e);};c.onpointerup=c.onpointercancel=()=>{dn=false;lp=null;};});
     fsDraw();}
   el.querySelector(".pe-act").onclick=e=>{const a=e.target.dataset&&e.target.dataset.a;if(!a)return;
