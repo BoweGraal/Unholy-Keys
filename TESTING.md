@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.669
+- Instrument shop on a phone: the venue's stick bottom left to walk (the panel sits above it).
+- Shop "Hear it" plays again (it was stopped because the picker wasn't open). Sampled sounds show the name while loading, play once loaded, then switch back to your own instrument.
+
 ## v1.82.668
 - Event center (story.html?hub): now drawn like the venue: sharp pixels at the screen's own resolution and the right shape on a phone (was a stretched 320x180 picture). On phones: the venue's stick bottom left and a Talk button bottom right (lights up next to a host).
 
