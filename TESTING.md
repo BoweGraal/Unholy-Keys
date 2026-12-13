@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.641
+- **Target dance: no 1.0× button.** Targets don't scroll, so the speed button is hidden in Target dance. Step dance and Note highway still have it.
+
 ## v1.82.640
 - **Difficulty locked once the round starts.** The Easy / Normal / Hard switch is gone from the dance game bar (step, target, note highway); the level picked at the start stays for the round. The scroll speed (1.0×) stays.
 
