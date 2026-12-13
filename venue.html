@@ -9,7 +9,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Unholy Keys Play">
 <title>Unholy Keys — Live</title>
-<script src="dlg.js?v=1.82.652"></script>
+<script src="dlg.js?v=1.82.665"></script>
+<script src="perf.js?v=1.82.665"></script>
 <script>/* low detail mode: drawing at 1x instead of the screen's 2x is 4 times fewer pixels a frame, the biggest win on an
    older phone (pixel art barely changes). Turned on from the network readout, or by itself when a game keeps dropping frames */
 var UKLOW=false;try{UKLOW=localStorage.getItem("uk_low")==="1";}catch(e){}
@@ -29,7 +30,7 @@ body.vz-turn #fdUI .fd-help{display:none}   /* your turn: the camera is on your 
 body.gaming-ski #skiSpeed{top:128px!important}   /* below the little top-3 board */
 @media (hover:none) and (pointer:coarse){#mmTvp{display:none!important}}
 /* TV mode menu (a TV / computer with a controller): just Jam session, Practice, Character */
-body.mm-tv .mm-btns #mmPrac,body.mm-tv .mm-btns #mmStory,body.mm-tv .mm-btns #mmStudio,body.mm-tv .mm-btns #mmInst,body.mm-tv .mm-btns #nearRooms{display:none!important}
+body.mm-tv .mm-btns #mmPrac,body.mm-tv .mm-btns #mmStory,body.mm-tv .mm-btns #mmStudio,body.mm-tv .mm-btns #mmInst,body.mm-tv .mm-btns #nearRooms,body.mm-tv .mm-btns #perfRooms{display:none!important}
 body.mm-tv .mm-btns #mmTvp{display:flex!important}body.mm-tv .mm-btns .mm-btn{min-height:110px;font-size:24px!important}body.mm-tv .mm-btns .mm-btn small{font-size:12px!important}
 body.mm-tv .mm-btns .mm-btn:focus,body.mm-tv .mm-btns .mm-btn.pad-hl{outline:4px solid #7DF3FF;outline-offset:3px}
 #mmTvToggle{grid-column:span 2;justify-self:center;background:none;border:0;color:#9a93c0;font:700 11px 'Silkscreen',ui-monospace,monospace;letter-spacing:1px;cursor:pointer;padding:6px}
@@ -86,28 +87,51 @@ body.tv-screen:not(.tv-embed) #couchJoin{display:block}#couchLayer.on~#couchJoin
 #srDrvSaved{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}#srDrvSaved button{font-size:11px;padding:5px 8px}#srDrvSaved .sr-dx{padding:5px 6px;opacity:.7}
 #srDrvList .sr-dmsg{font-size:12px;opacity:.85;margin:6px 0}#srDrvList .sr-dmsg.bad{color:#ff9a9a;opacity:1}#srDrvList input{width:100%;box-sizing:border-box;margin:4px 0}
 #srDrvList .sr-dl{max-height:38vh;overflow:auto;display:flex;flex-direction:column;gap:3px;-webkit-overflow-scrolling:touch}#srDrvList .sr-ds{text-align:left;font-size:12px;padding:7px 9px;display:flex;flex-direction:column}#srDrvList .sr-ds i{font-size:10px;opacity:.6;font-style:normal}
+#clapUI{display:none;position:fixed;left:50%;top:14%;transform:translateX(-50%);z-index:9000;width:min(560px,92vw);padding:12px 14px 14px;background:rgba(14,9,26,.92);border:3px solid #F5C518;box-shadow:5px 5px 0 #000;text-align:center;font-family:'Silkscreen',ui-monospace,monospace}#clapUI.on{display:block}
+#clapUI .cl-t{font:900 14px 'Silkscreen',ui-monospace,monospace;color:#F5C518;letter-spacing:2px}#clapUI .cl-bar{position:relative;height:22px;margin:10px 0 6px;background:linear-gradient(90deg,#3a2f5e 0 20%,#4a3d80 20% 40%,#5d4aa0 40% 60%,#7a3a9a 60% 80%,#a83a7a 80% 95%,#d8a020 95%);border:3px solid #000}
+#clapUI .cl-bar i{position:absolute;left:0;top:0;bottom:0;background:rgba(255,232,61,.55);transition:width .25s}#clapUI .cl-bar b{position:absolute;top:-6px;bottom:-6px;width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 8px #fff;transition:left .25s}
+#clapUI .cl-lv{font:900 22px 'Silkscreen',ui-monospace,monospace;color:#fff;text-shadow:3px 3px 0 #000}#clapUI.hot .cl-lv{color:#FFE83D;animation:clHot .4s steps(2) infinite}@keyframes clHot{50%{color:#FF4FD8}}
+#clapUI .cl-btn{margin-top:10px;width:100%;padding:16px;font:900 22px 'Silkscreen',ui-monospace,monospace;color:#000;background:#F5C518;border:4px solid #000;box-shadow:4px 4px 0 #000;touch-action:manipulation}#clapUI .cl-btn.pop{transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
+#clapUI .cl-sub{margin-top:6px;font:700 11px 'Silkscreen',ui-monospace,monospace;color:#bdb3e6}
+#clapCard{display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9001;width:min(420px,90vw);padding:14px;background:#140f26;border:3px solid #FF4FD8;box-shadow:6px 6px 0 #000;font-family:'Silkscreen',ui-monospace,monospace;color:#fff}#clapCard.on{display:block}
+#clapCard .cc-t{font:900 16px 'Silkscreen',ui-monospace,monospace;color:#FF4FD8;margin-bottom:8px}#clapCard .cc-r{display:flex;justify-content:space-between;font:700 12px 'Silkscreen',ui-monospace,monospace;padding:3px 0}#clapCard .cc-r b{color:#9cff4a}#clapCard .cc-r.tot{border-top:2px solid #3a2f5e;margin-top:4px;padding-top:6px;font-size:14px}
+#clapCard .cc-lv{margin-top:8px;font:700 11px 'Silkscreen',ui-monospace,monospace;color:#bdb3e6}#clapCard .cc-bar{height:10px;background:#2a2244;border:2px solid #000;margin-top:4px}#clapCard .cc-bar i{display:block;height:100%;background:#F5C518}
+#clapCard .cc-up{margin-top:8px;font:900 13px 'Silkscreen',ui-monospace,monospace;color:#FFE83D}#clapCard .cc-x{margin-top:10px;width:100%;padding:8px;font:900 12px 'Silkscreen',ui-monospace,monospace;background:#FF4FD8;color:#000;border:3px solid #000}
+#perfOv{display:none;position:fixed;inset:0;z-index:9500;background:rgba(8,5,16,.85);align-items:center;justify-content:center;padding:10px}#perfOv.on{display:flex}
+#perfOv .pf-in{width:min(900px,100%);max-height:100%;overflow:auto;background:#140f26;border:3px solid #FF4FD8;box-shadow:6px 6px 0 #000;font-family:'Silkscreen',ui-monospace,monospace;color:#fff}
+#perfOv .pf-top{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#1d1538;font:900 16px 'Silkscreen',ui-monospace,monospace;color:#FF4FD8}#perfOv .pf-x{background:#E8505B;color:#fff;border:3px solid #000;padding:4px 10px}
+#perfOv .pf-body{padding:12px}#perfOv .pf-lv{font:900 26px 'Silkscreen',ui-monospace,monospace;color:#F5C518;text-shadow:3px 3px 0 #000}#perfOv .pf-xp{font:700 11px 'Silkscreen',ui-monospace,monospace;color:#bdb3e6;margin:4px 0}
+#perfOv .pf-bar{height:12px;background:#2a2244;border:2px solid #000}#perfOv .pf-bar i{display:block;height:100%;background:#F5C518}#perfOv .pf-gn{margin-top:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:900 13px 'Silkscreen',ui-monospace,monospace;color:#FFE83D}#perfOv .pf-gn button{padding:6px 10px;background:#F5C518;color:#000;border:3px solid #000;box-shadow:2px 2px 0 #000;font:900 11px 'Silkscreen',ui-monospace,monospace;cursor:pointer}#clapCard .cc-gn{font:700 11px 'Silkscreen',ui-monospace,monospace;color:#F5C518}#perfOv .pf-note{margin-top:8px;font:700 10px 'Silkscreen',ui-monospace,monospace;color:#9cff4a}
+#perfOv .pf-st{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0;font:700 10px 'Silkscreen',ui-monospace,monospace;color:#bdb3e6}#perfOv .pf-st b{color:#fff}
+#perfOv .pf-h{margin:14px 0 6px;font:900 12px 'Silkscreen',ui-monospace,monospace;color:#3DF2FF}#perfOv .pf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+#perfOv .pf-tile{position:relative;padding:8px;background:#1a1430;border:2px solid #3a2f5e;opacity:.6}#perfOv .pf-tile.got{opacity:1;border-color:#F5C518}#perfOv .pf-tile i{font:900 14px 'Silkscreen',ui-monospace,monospace;font-style:normal;color:#F5C518}
+#perfOv .pf-tile b{display:block;font:700 10px 'Silkscreen',ui-monospace,monospace;margin:3px 0}#perfOv .pf-tile small{display:block;font:700 8px 'Silkscreen',ui-monospace,monospace;color:#9a8fc0}#perfOv .pf-tile em{display:block;font:700 8px 'Silkscreen',ui-monospace,monospace;font-style:normal;color:#6f6699;margin-top:3px}
+#perfOv .pf-test{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:700 10px 'Silkscreen',ui-monospace,monospace}#perfOv .pf-test button,#perfOv .pf-test select{font:700 10px 'Silkscreen',ui-monospace,monospace;background:#2a2244;color:#fff;border:2px solid #7F77DD;padding:6px 8px}
+#boostTag{display:none;position:fixed;right:10px;top:54px;z-index:70;padding:4px 8px;font:700 10px 'Silkscreen',ui-monospace,monospace;color:#000;background:#F5C518;border:2px solid #000;box-shadow:2px 2px 0 #000;pointer-events:none}
+#bigScreen.jt-mini{position:fixed!important;z-index:26!important;left:auto!important;right:10px!important;top:58px!important;width:min(240px,42vw)!important;height:auto!important;aspect-ratio:16/9;border-width:3px;border-bottom-width:7px;transform:none!important;visibility:visible!important;box-shadow:0 0 0 2px #2a2440,0 4px 18px rgba(0,0,0,.6)}#bigScreen.jt-mini::before,#bigScreen.jt-mini::after{display:none}
+@media (max-width:700px){#bigScreen.jt-mini{top:96px!important;width:min(170px,44vw)!important}}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.652"></script>
-<script src="tune.js?v=1.82.652"></script>
-<script src="gfx.js?v=1.82.652"></script>
-<script src="chip.js?v=1.82.652"></script>
-<script src="assets.js?v=1.82.652"></script>
-<script src="art.js?v=1.82.652"></script>
-<script src="unholy.js?v=1.82.652"></script>
-<script src="osk.js?v=1.82.652"></script>
-<script src="kit.js?v=1.82.652"></script>
-<script src="hero.js?v=1.82.652"></script>
-<script src="supabase-config.js?v=1.82.652"></script>
-<script src="accounts.js?v=1.82.652"></script>
-<script src="slots-world.js?v=1.82.652"></script>
-<script src="chart2.js?v=1.82.652"></script>
-<script src="qr.js?v=1.82.652"></script>
-<script src="voice.js?v=1.82.652"></script>
-<script src="instruments.js?v=1.82.652"></script>
-<script src="kart.js?v=1.82.652"></script>
-<script src="explain.js?v=1.82.652"></script>
+<script src="px8.js?v=1.82.665"></script>
+<script src="tune.js?v=1.82.665"></script>
+<script src="gfx.js?v=1.82.665"></script>
+<script src="chip.js?v=1.82.665"></script>
+<script src="assets.js?v=1.82.665"></script>
+<script src="art.js?v=1.82.665"></script>
+<script src="unholy.js?v=1.82.665"></script>
+<script src="osk.js?v=1.82.665"></script>
+<script src="kit.js?v=1.82.665"></script>
+<script src="hero.js?v=1.82.665"></script>
+<script src="supabase-config.js?v=1.82.665"></script>
+<script src="accounts.js?v=1.82.665"></script>
+<script src="slots-world.js?v=1.82.665"></script>
+<script src="chart2.js?v=1.82.665"></script>
+<script src="qr.js?v=1.82.665"></script>
+<script src="voice.js?v=1.82.665"></script>
+<script src="instruments.js?v=1.82.665"></script>
+<script src="kart.js?v=1.82.665"></script>
+<script src="explain.js?v=1.82.665"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -170,7 +194,7 @@ body.sr-ok #songReqBtn{display:block}
   #joinScreen[data-view=menu] .mm-btns{grid-area:btns;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-self:center}
   #joinScreen[data-view=menu] .mm-btns .mm-btn{min-height:72px;justify-content:center}
   #joinScreen[data-view=menu] .mm-btns .mm-join{grid-column:span 2}
-  #joinScreen[data-view=menu] .mm-btns #nearRooms{grid-column:span 2}
+  #joinScreen[data-view=menu] .mm-btns #nearRooms,#joinScreen[data-view=menu] .mm-btns #perfRooms{grid-column:span 2}
   .mm-studio{display:flex!important}#joinScreen[data-view=menu] .mm-inst{display:none!important}
   #joinScreen .join-logo{font-size:58px}}
 .mm-push{background:#4a1220!important;border-color:#E8505B!important;box-shadow:0 0 12px rgba(232,80,91,.45)}
@@ -312,7 +336,7 @@ body.tvplay #prGames button.tv-no{opacity:.35;filter:grayscale(1)}body.tvplay #p
 #actBtns button{font:700 18px/1 'Silkscreen',ui-monospace,monospace;color:#fff;background:rgba(20,18,32,.78);border:1px solid rgba(127,119,221,.45);border-radius:12px;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 /* jump on stage: your instrument fills the bottom half of the screen (a panel on a computer) */
 #stageBtn.on{background:#c8407e!important;border-color:#ff8ac8!important}#stageBtn:disabled{opacity:.45;cursor:default}
-body.gaming #stageBtn{display:none!important}body.gaming #heroBtn,body[class*="gaming"] #heroBtn{display:none!important}
+body.gaming #stageBtn{display:none!important}body.gaming #heroBtn,body[class*="gaming"] #heroBtn,body[class*="gaming"] #perfBtn,body[class*="gaming"] #shopBtn{display:none!important}body.watching #perfBtn,body.watching #shopBtn{display:none!important}
 #pushPick.jam{position:fixed;z-index:900}#pushPick .rw-train{background:linear-gradient(135deg,#d3549f,#7f77dd);border:2px solid #ffb3e0;color:#fff;font:700 12px 'Silkscreen',monospace;padding:8px 12px;cursor:pointer;min-height:40px;margin-left:8px}#pushPick .rw-back{background:#241c44;border:2px solid #5a4b98;color:#fff;font:700 12px 'Silkscreen',monospace;padding:8px 12px;cursor:pointer;min-height:40px}#pushPick .rw-hd{display:flex;gap:14px;align-items:center;margin:10px 0 6px}#pushPick .rw-hd canvas{width:96px;height:96px;image-rendering:pixelated;background:#1a1430;border:2px solid #3a2f63}#pushPick .pk-c.taken{opacity:.4;filter:grayscale(.7);cursor:not-allowed}#pushPick .pk-c.taken u{color:#3DF2FF}#pushPick .pk-tab b.bt{background:#F5C518;color:#000;padding:0 3px;font-size:9px}#pushPick .pk-c u.bot{color:#000;background:#F5C518;padding:1px 4px;font-size:9px;text-decoration:none}#pushPick .pk-c sup{position:absolute;top:4px;right:6px;color:#F5C518;font-size:10px}#pushPick .pk-c{position:relative}
 #gStage{display:none;position:fixed;left:0;right:0;bottom:0;height:52vh;z-index:60;background:#0b0818;border-top:3px solid #ff8ac8;box-shadow:0 -4px 0 #07040f;flex-direction:column}
 #gStage.on{display:flex}
@@ -559,6 +583,11 @@ body[data-game="fish"] #fiHint{top:max(178px,22vh);white-space:normal;text-align
 #chartBox .cb-bt{display:flex;gap:8px}#chartBox .cb-bt button{flex:1;padding:10px;background:#2a2440;color:#fff;border:1px solid rgba(255,255,255,.2);font:700 13px system-ui}#cbCopy{background:linear-gradient(135deg,#D354A0,#7F77DD)!important}
 #chartBox .cb-nt{opacity:.7;font-size:11px}
 body.tv-embed #tvCard,body.tv-embed #plTv{display:none!important}
+#dgPick{display:none;position:fixed;inset:0;z-index:80;background:rgba(10,6,20,.82);flex-direction:column;align-items:center;justify-content:center;gap:12px;pointer-events:auto;padding:12px}#dgPick.on{display:flex}
+#dgPick .dgp-t{font:900 20px 'Silkscreen',ui-monospace,monospace;color:#F5C518;text-shadow:3px 3px 0 #000}#dgPick .dgp-k{font:700 11px 'Silkscreen',ui-monospace,monospace;color:#9a8fc0}
+#dgPick .dgp-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;width:min(820px,100%)}
+#dgPick button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 8px;background:#1a1430;border:3px solid #4a3d80;color:#fff;box-shadow:4px 4px 0 #000;cursor:pointer}
+#dgPick button.on{border-color:#F5C518}#dgPick button i{font-size:30px;font-style:normal}#dgPick button b{font:900 14px 'Silkscreen',ui-monospace,monospace}#dgPick button small{font:700 9px 'Silkscreen',ui-monospace,monospace;color:#bdb3e6;text-align:center;line-height:1.4}
 #dgStick{display:none;position:fixed;right:calc(max(14px,env(safe-area-inset-right)) + 22px);bottom:calc(env(safe-area-inset-bottom) + 92px);width:124px;height:124px;pointer-events:auto;touch-action:none;background:var(--uiStick) center/100% 100% no-repeat;image-rendering:pixelated;z-index:22;-webkit-tap-highlight-color:transparent}
 #dgStick.held{background-image:var(--uiStickOn)}
 #dgStick .joy-knob{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;background:var(--uiKnob) center/100% 100% no-repeat;image-rendering:pixelated;pointer-events:none;transition:transform .12s ease-out}
@@ -1164,7 +1193,8 @@ body.practice:not(.pr-busy) #roundBox{top:180px}
 body.tv-screen button,body.tv-screen input,body.tv-screen select,body.tv-screen #moveCtl,body.tv-screen #chatBar,body.tv-screen #chatBox,body.tv-screen [id$="Hint"],body.tv-screen #fiTuneW,body.tv-screen #fiTen,body.tv-screen #fiReel,body.tv-screen #fgRing,body.tv-screen #fiTut,body.tv-screen #joinScreen{display:none!important}
 body.host-play #songReqBtn{display:none!important}
 body.tv-screen{cursor:none;--chatH:0px!important}body.tv-screen #hudRoom,body.tv-screen .hud-room,body.tv-screen #hudTL{display:none}
-#nearRooms{display:none;margin-bottom:10px}#nearRooms.on{display:block}
+#nearRooms,#perfRooms{display:none;margin-bottom:10px}#nearRooms.on,#perfRooms.on{display:block}
+#perfRooms label{display:block;font:700 11px 'Silkscreen',ui-monospace,monospace;color:#F5C518}#perfRooms .near-btn{display:block;width:100%;margin:6px 0;padding:10px 12px;background:#3a1438;border:2px solid #FF4FD8;border-radius:8px;color:#fff;font:700 14px 'Silkscreen',ui-monospace,monospace;text-align:left;cursor:pointer}#perfRooms .near-btn small{display:block;font:11px system-ui;opacity:.75;margin-top:2px}
 #nearRooms .near-btn{display:block;width:100%;margin:6px 0;padding:10px 12px;background:#2a1f4d;border:2px solid #9cff4a;border-radius:8px;color:#fff;font:700 14px 'Silkscreen',ui-monospace,monospace;text-align:left;cursor:pointer}
 #nearRooms .near-btn.mine{border-color:#F5C518;background:#4a3410}
 #nearRooms .near-btn small{display:block;font:11px system-ui;opacity:.75;margin-top:2px}
@@ -1309,6 +1339,7 @@ select option,select optgroup{background:#1a1530;color:#fff}select option:checke
     <input type="text" id="inName" placeholder="Your name" maxlength="24" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" aria-label="Your name">
     <div class="mm-btns">
       <div id="nearRooms"></div>
+      <div id="perfRooms"></div>
       <button class="mm-btn mm-join" id="mmJoin"><i class="pxi" data-pxi="play"></i> Jam session<small>play with friends · join or start a room</small></button>
       <button class="mm-btn mm-char" id="mmChar"><i class="pxi" data-pxi="palette"></i> Character<small>change your look</small></button>
       <button class="mm-btn mm-prac" id="mmPrac"><i class="pxi" data-pxi="dance"></i> Practice<small>the practice zone, no show needed</small></button>
@@ -1372,6 +1403,8 @@ select option,select optgroup{background:#1a1530;color:#fff}select option:checke
       <button id="danceBtn" title="Dance (Space)">&#128131; Dance</button>
       <button id="stageBtn" title="Jump on stage and play an instrument between songs (up to 3 at a time; a song starting sends you back to the floor)">&#127908; Jump on stage</button>
       <button id="heroBtn" title="Your heroes: rewards tracks, and pick the skin, weapon, skill and kit each one uses in Beat Battle">&#127942; Heroes</button>
+      <button id="perfBtn" title="Your performer track: level, unlocks, stats">&#127908; Performer</button>
+      <button id="shopBtn" title="The instrument shop: spend golden notes on instruments (one buys every version of it)">&#128722; Shop</button>
       <button id="prStart" title="Pick a mini game and a song">&#127918; Start game</button>
       <button id="prWatch" title="Watch bots play Beat Battle 5v5 on a loop: pick the difficulty and how long, new heroes every match">&#128065; Watch bots</button>
       <button id="prSkip" title="Skip the countdown">&#9193; Skip timer</button>
@@ -1482,6 +1515,7 @@ select option,select optgroup{background:#1a1530;color:#fff}select option:checke
       <select id="prLevel"><option value="0.8">Easy</option><option value="1" selected>Normal</option><option value="1.2">Hard</option><option value="1.5">Expert</option></select>
       <label id="prVibeL" title="Beat Battle / Soccer Kart: the song drives the map (chorus, the drop, finale fireworks, lights)"><input type="checkbox" id="prVibe"> &#127878; Song effects</label>
       <select id="prBots"><option value="0">No other dancers</option><option value="1">1 practice dancer</option><option value="2">2 practice dancers</option><option value="3" selected>3 practice dancers</option><option value="4">4 practice dancers</option><option value="5">5 practice dancers</option><option value="6">6 practice dancers</option><option value="7">7 practice dancers</option><option value="8">8 practice dancers</option><option value="9">9 practice dancers</option></select>
+      <select id="prLen" title="How much of the song a game gets: in a show each game gets up to 90 s of the song"><option value="90" selected>Game length: 90 s, like a show</option><option value="0">Game length: the whole song</option></select>
       <select id="prKind" hidden style="display:none!important" aria-hidden="true"><option value="" selected>Normal round</option></select><select id="prPmap" style="display:none" title="Which Beat Battle map"><option value="">Maps take turns</option><option value="quarry">Quarry Run</option><option value="shaft">Deep Shaft (mine)</option></select><label id="prUnholyL" style="display:none;font-size:11px;align-items:center;gap:6px" title="Lets the Unholy heroes be picked (you and the bots). Off: they're hidden."><input type="checkbox" id="prUnholy"> Unholy heroes (test)</label>
       <button id="prGo" disabled>Start round</button>
       <button id="prChart" title="See the chart this song gets at each level (DDR Groove Radar), and copy it as a StepMania .sm file">&#128203; Chart</button>
@@ -2669,6 +2703,18 @@ var NEAR=(function(){var sk=null,tm=null,box=document.getElementById("nearRooms"
     if(sk.readyState===1)try{sk.send(JSON.stringify({type:"nearby"}));}catch(e){}}
   tm=setInterval(ask,4000);setTimeout(ask,600);
   window.ukNear=function(){return box?box.textContent:"";};return{render:render};})();
+/* ---- rooms that need a performer: live rooms where nobody is performing. Tap one to join it as the performer: you go
+   straight on stage and stay there through the games (the server's perf-claim) ---- */
+var PERFROOMS=(function(){var sk=null,box=document.getElementById("perfRooms"),lastJ="",MODE={step:"Step dance",aim:"Target dance",keys:"Note highway",mosh:"Mosh pit",skate:"Roller rink",keepy:"Keepy uppy",kart:"Mars Rally",walk:"Dance walk",pipe:"Half pipe",ski:"Ski",ctf:"Kart games",fish:"Fishing",pond:"Pool fishing",dungeon:"Dungeon",sweep:"Supermarket sweep",boats:"Bumper boats",swim:"Coin dive",run:"Music run",ball:"Ball run",dragon:"Dragon riders",push:"Beat Battle",free:"Free dance"};
+  function on(){var j=document.getElementById("joinScreen");return !!j&&!j.classList.contains("hidden")&&!TVSCREEN&&!(typeof PRACTICE!=="undefined"&&PRACTICE&&PRACTICE.on);}
+  function esc(t){return String(t).replace(/[<>&"]/g,"");}
+  function render(list){if(!box)return;var j=JSON.stringify(list||[]);if(j===lastJ)return;lastJ=j;if(!list||!list.length){box.innerHTML="";box.classList.remove("on");return;}box.classList.add("on");
+    box.innerHTML='<label>Needs a performer</label>'+list.map(function(r){var who=r.n+(r.n===1?" player":" players")+(r.bots?" + "+r.bots+" bots":""),what=r.game?(MODE[r.game]||"a game")+" on":r.song?"a song on":"jamming";return '<button class="near-btn perf" data-room="'+esc(r.room)+'">&#127908; Perform in '+esc(r.name)+'\'s room<small>'+who+' \u00B7 '+what+' \u00B7 '+esc(r.room)+'</small></button>';}).join("");
+    Array.prototype.forEach.call(box.querySelectorAll(".near-btn"),function(b){b.addEventListener("click",function(){window.__wantPerf=1;document.getElementById("inRoom").value=b.getAttribute("data-room");document.getElementById("enterBtn").click();});});}
+  function ask(){if(!on()){if(sk){try{sk.close();}catch(e){}sk=null;}return;}
+    if(!sk||sk.readyState>1){try{sk=new WebSocket(LIVE_URL);sk.onopen=function(){try{sk.send(JSON.stringify({type:"perf-list"}));}catch(e){}};sk.onmessage=function(e){try{var m=JSON.parse(e.data);if(m.type==="perf-list")render(m.rooms);}catch(x){}};sk.onclose=function(){sk=null;};}catch(e){sk=null;}return;}
+    if(sk.readyState===1)try{sk.send(JSON.stringify({type:"perf-list"}));}catch(e){}}
+  setInterval(ask,5000);setTimeout(ask,900);window.ukPerfRooms=function(){return box?box.textContent:"";};return{render:render};})();
 /* ---- the TV screen: straight into the room, everything you'd tap hidden, no sound, the screen kept awake, and a corner card
    so people in the room can join on their phones ---- */
 if(HOSTPLAY)setTimeout(function(){
@@ -3208,13 +3254,15 @@ function handleMsg(msg){
     backToJoin(safeText(msg.msg,80)||"Could not join that room");
     return;
   }
+  if(t==="perf-ok"){netToast("\uD83C\uDFA4 You're the performer: you stay on stage through the games","#F5C518");return;}
+  if(t==="perf-no"){netToast("Someone is already performing here","#E8505B");return;}
   if(t==="vibe"){VIBE_ON=!!msg.on;return;}
   if(t==="noperf"){NOPERF=!!msg.v;return;}
   if(t==="solo"){SOLOFX.on(!!msg.on);return;}
   if(t==="pluck"){SOLOFX.pluck(+msg.m,+msg.v);return;}
   if(t==="stage-snd"){try{STAGEUP.snd(msg);}catch(e){}return;}
   if(t==="room-state"){if(msg.vibe!==undefined)VIBE_ON=!!msg.vibe;if(msg.av!==undefined)TVSYNC.av(msg.av);if(msg.tvp)TVSYNC.set(msg.tvp);if(msg.band)ART.BAND.set(msg.band.m,msg.band.p);if(msg.stage)setTimeout(function(){STAGEUP.onList(msg.stage);},0);SRV.reported(msg.host,msg.hostName);if(msg.round&&msg.round.tug)setTimeout(function(){MOSH.onTug({s:msg.round.tug});},0);if(msg.version){SERVER_VERSION=String(msg.version).slice(0,20);showVersion();}
-    myId=msg.yourId||msg.myId;NOPERF=!!msg.noPerf;try{SOLOFX.on(!!msg.solo);}catch(e){}setTimeout(function(){try{LAN.hi();}catch(e){}},300);if(RESTARTING){RESTARTING=0;netToast("Back in!","#4CC38A");}
+    myId=msg.yourId||msg.myId;NOPERF=!!msg.noPerf;if(window.__wantPerf){window.__wantPerf=0;setTimeout(function(){wsSend({type:"perf-claim",lv:window.UKPERF?UKPERF.level():0});},400);}try{SOLOFX.on(!!msg.solo);}catch(e){}setTimeout(function(){try{LAN.hi();}catch(e){}},300);if(RESTARTING){RESTARTING=0;netToast("Back in!","#4CC38A");}
     viewers={}; /* fresh list: after a reconnect the old one still held everyone, including a stale copy of you */
     if(Array.isArray(msg.viewers)){
       msg.viewers.forEach(function(v){
@@ -3289,7 +3337,7 @@ function handleMsg(msg){
   else if(t==="pose"){
     var pv=viewers[msg.id],pp=safePose(msg.a);
     if(pv&&pp&&msg.id!==myId){var nc=Math.max(0,Math.min(9999,Math.floor(+msg.c||0)));var ofd=pv.fd;pv.fd=safeFd(msg.fd);if(pv.fd&&ofd&&ofd.cs&&ofd.s===pv.fd.s){pv.fd.cs=ofd.cs;pv.fd._lt=ofd._lt;}if(!pv.fd||nc>(pv.combo||0))pv.hitT=Date.now();pv.pose=pp;pv.combo=nc;
-      pv.sk=msg.sk&&typeof msg.sk==="object"?{h:Math.max(0,Math.min(60,+msg.sk.h||0)),f:msg.sk.f?1:0,t:Math.max(0,Math.min(9,Math.floor(+msg.sk.t||0))),d:Math.max(0,Math.min(11,Math.floor(+msg.sk.d||0))),cx:Math.max(0,Math.min(1000,Math.floor(+msg.sk.cx||0))),cy:Math.max(0,Math.min(1000,Math.floor(+msg.sk.cy||0))),cf:Math.max(0,Math.min(7,Math.floor(+msg.sk.cf||0)))}:null;}
+      pv.sk=msg.sk&&typeof msg.sk==="object"?{h:Math.max(0,Math.min(60,+msg.sk.h||0)),f:msg.sk.f===true?1:Math.max(0,Math.min(7,Math.floor(+msg.sk.f||0))),t:Math.max(0,Math.min(19,Math.floor(+msg.sk.t||0))),c:Math.max(0,Math.min(4,Math.floor(+msg.sk.c||0))),hp:Math.max(0,Math.min(5,Math.floor(+msg.sk.hp||0))),a:Math.max(-9,Math.min(9,Math.round(+msg.sk.a||0))),d:Math.max(0,Math.min(11,Math.floor(+msg.sk.d||0))),cx:Math.max(0,Math.min(1000,Math.floor(+msg.sk.cx||0))),cy:Math.max(0,Math.min(1000,Math.floor(+msg.sk.cy||0))),cf:Math.max(0,Math.min(7,Math.floor(+msg.sk.cf||0)))}:null;}
   }
   else if(t==="dance"){
     if(viewers[msg.id])viewers[msg.id].dance=danceStyle(msg.style);
@@ -3304,7 +3352,8 @@ function handleMsg(msg){
     }
   }
   else if(t==="tug"){MOSH.onTug(msg);}
-  else if(t==="react"){if(msg.id!==myId&&viewers[msg.id])addReact(msg.id,String(msg.k),typeof msg.h==="number"?msg.h:0);}
+  else if(t==="react"){if(msg.id!==myId&&viewers[msg.id]){addReact(msg.id,String(msg.k),typeof msg.h==="number"?msg.h:0);CLAP.react(msg.id);}}
+  else if(t==="applause"){CLAP.onMsg(msg);}
   else if(t==="stage"){STAGEUP.onList(msg);}else if(t==="stage-no"){STAGEUP.no(msg.why);}else if(t==="gnote"){STAGEUP.note(msg);}else if(t==="time"){CLOCK.got(msg);}else if(t==="tvpos"){TVSYNC.set(msg);}else if(t==="av"){TVSYNC.av(msg.ms);}else if(t==="cal"){CALUI.show(msg.on);}else if(t==="band"){if(msg.m)ART.BAND.set(msg.m,msg.p);else if(msg.p)ART.BAND.set(ART.BAND.members,msg.p);if(msg.e)ART.BAND.ev(msg.e,msg.i,msg.ms);}
   else if(t==="voice-songs"){window.__voiceSongs=!!msg.on;}
   else if(typeof t==="string"&&t.indexOf("voice-")===0){VOICE.onMsg(msg);}
@@ -3789,6 +3838,7 @@ document.addEventListener("keydown",function(e){
   if(GAME.mode==="sweep"&&SWEEP.quizKey&&SWEEP.quizKey(e)){e.preventDefault();return;}
   if(GAME.mode==="sweep"&&(e.code==="KeyE"||e.code==="KeyK"||e.code==="KeyQ"||e.code==="KeyL")){e.preventDefault();if(!e.repeat)SWEEP.cartBtn();return;}
   if(GAME.mode==="sweep"&&(e.code==="Space"||e.code==="Enter"||e.code==="KeyJ")){e.preventDefault();if(!e.repeat)SWEEP.grabDown();return;}
+  if(GAME.mode==="dungeon"&&!e.repeat&&DUNGEON.pickKey(e.code)){e.preventDefault();return;}   /* the class picker: 1-5 */
   if(GAME.mode==="dungeon"&&(e.code==="KeyE"||e.code==="KeyK")){e.preventDefault();if(!e.repeat)DUNGEON.blockDown();return;}
   if(GAME.mode==="dungeon"&&(e.code==="KeyQ"||e.code==="KeyL"||e.code==="ShiftLeft"||e.code==="ShiftRight")){e.preventDefault();if(!e.repeat)DUNGEON.roll();return;}
   if(GAME.mode==="dungeon"&&(e.code==="Space"||e.code==="Enter"||e.code==="KeyJ")){e.preventDefault();if(!e.repeat)DUNGEON.btnDown();return;}
@@ -3836,11 +3886,13 @@ Array.prototype.forEach.call(document.querySelectorAll("#keepyUI .kpX"),function
   /* the direction is read from where your thumb first landed (a swipe up that starts low on the stick is still UP), and DOWN only
      guards once it's been held there a moment, so a swipe can't catch it on the way through */
   function mv(e){var b=st.getBoundingClientRect(),dx=e.clientX-o0[0],dy=e.clientY-o0[1],d=Math.hypot(dx,dy),k=d>R?R/d:1;kn.style.transform="translate("+Math.round(dx*k)+"px,"+Math.round(dy*k)+"px)";
-    var dir=d<R*0.45?null:Math.abs(dy)>=Math.abs(dx)?(dy<0?"u":"d"):(dx<0?"l":"r");if(dir===sdir)return;if(sdir==="u")DUNGEON.btnUp();if(sdir==="d"&&dir!=="u")DUNGEON.guardUp();if(gT){clearTimeout(gT);gT=null;}sdir=dir;sym(dir);
+    if(DUNGEON.cls()==="bow"&&DUNGEON.picked()){DUNGEON.bowPull(dx/R,dy/R);return;}   /* the bow: the stick pulled back draws it, a flick forward looses */
+    var dir=d<R*0.45?null:Math.abs(dy)>=Math.abs(dx)?(dy<0?"u":"d"):(dx<0?"l":"r");if(dir===sdir)return;
+    if(DUNGEON.cls()!=="sword"||!DUNGEON.picked()){if(sdir)DUNGEON.stick(sdir,true);sdir=dir;sym(dir);if(dir)DUNGEON.stick(dir,false);return;}   /* lance, hammer, mage: their own moves */if(sdir==="u")DUNGEON.btnUp();if(sdir==="d"&&dir!=="u")DUNGEON.guardUp();if(gT){clearTimeout(gT);gT=null;}sdir=dir;sym(dir);
     if(dir==="u")DUNGEON.btnDown();else if(dir==="l")DUNGEON.dodge(-1);else if(dir==="r")DUNGEON.dodge(1);else if(dir==="d"){if(DUNGEON.fin())DUNGEON.guard();else gT=setTimeout(function(){gT=null;if(sdir==="d")DUNGEON.guard();},160);}}   /* the finisher's roll back goes at once */
   /* up: slash (the combo); left / right: a quick slash and a side-step that way; down: guard and charge (2 s, or push up to let go). The way you face comes from the move stick */
   function sym(dd){["u","l","r","d"].forEach(function(k){var e=st.querySelector(".dgs-"+k);if(e)e.classList.toggle("on",dd===k);});}
-  function up(){if(pid===null)return;pid=null;st.classList.remove("held");kn.style.transform="";if(sdir==="u")DUNGEON.btnUp();if(sdir==="d")DUNGEON.guardUp();if(gT){clearTimeout(gT);gT=null;}sdir=null;sym(null);}
+  function up(){if(pid===null)return;pid=null;st.classList.remove("held");kn.style.transform="";if(DUNGEON.cls()==="bow"){DUNGEON.bowLet();sdir=null;sym(null);return;}if(DUNGEON.cls()!=="sword"){if(sdir)DUNGEON.stick(sdir,true);sdir=null;sym(null);return;}if(sdir==="u")DUNGEON.btnUp();if(sdir==="d")DUNGEON.guardUp();if(gT){clearTimeout(gT);gT=null;}sdir=null;sym(null);}
   st.addEventListener("pointerdown",function(e){e.preventDefault();e.stopPropagation();if(pid!==null)return;pid=e.pointerId;sdir=null;var b0=st.getBoundingClientRect(),cx0=b0.left+b0.width/2,cy0=b0.top+b0.height/2,ox=e.clientX-cx0,oy=e.clientY-cy0,od=Math.hypot(ox,oy),ok=od>R*0.6?R*0.6/od:1;o0=[cx0+ox*ok,cy0+oy*ok];try{st.setPointerCapture(pid);}catch(x){}st.classList.add("held");mv(e);});   /* the origin: where the thumb landed (pulled in a little toward the middle) */
   st.addEventListener("pointermove",function(e){if(e.pointerId!==pid)return;e.preventDefault();mv(e);});
   ["pointerup","pointercancel","lostpointercapture"].forEach(function(ev){st.addEventListener(ev,function(e){if(e.pointerId===pid)up();});});st.addEventListener("contextmenu",function(e){e.preventDefault();});
@@ -5669,7 +5721,7 @@ var GAME=(function(){
     lastFit=0;DEVICE.fit();
     document.getElementById("gameTitle").textContent=m==="push"?"🔊 Beat Battle":m==="run"?"🏃 Music run":m==="dragon"?"🐉 Dragon riders":m==="ball"?"⚪ Ball run":m==="swim"?"🐠 Coin dive":m==="fish"?"🎣 Fishing":m==="pond"?"🎣 Pool fishing":m==="dungeon"?"🗡 Dungeon":m==="sweep"?"🛒 The Big Sweep":m==="boats"?"🚤 Bumper boats":m==="ctf"?"🚩 Capture the flag":m==="ski"?"⛷ Ski":m==="pipe"?"🛹 Half pipe":m==="walk"?"💃 Dance walk race":m==="kart"?"🏍 Mars Rally":m==="keepy"?"🎈 Keepy uppy":m==="skate"?(ICE?"⛸ Ice rink":"🛼 Roller rink"):m==="mosh"?"🤘 Mosh pit":m==="free"?"🕺 Free dance":m==="aim"?"🎯 Target dance":m==="keys"?(four?"🥁 Note highway · 4 keys":"🎹 Note highway"):"⬆️ Step dance";
     if(m==="free")setTimeout(function(){if(fStyle<=0)fdPick(1);else fdRender();},0);   /* no blank freestyle: you start in the Two-step */
-    document.getElementById("moveHint").textContent=m==="push"?(padShown()?PUSH_PAD_HINT:matchMedia("(pointer:fine)").matches?"Move: WASD · aim with the mouse · hold left click: attack · right click: alt fire · Q: spell 1 · E: spell 2 · R: ultimate · Space: jump":"Move: the left stick · aim and attack with the right stick · tap a spell, hold any move to see what it does"):m==="dragon"?(matchMedia("(pointer:fine)").matches?"Fly: WASD / arrows · 🔥 left click (fuller bar = bigger) · eat fire notes, right click = SUPER · dodge the imps":"Fly: the stick · 🔥 FIRE (fuller bar = bigger) · eat fire notes, then SUPER · dodge the imps"):m==="ball"?"Run with the arrows / WASD or the stick · keep away from the giant ball · last one standing wins the round":m==="swim"?"Swim with the arrows / WASD or the stick · flick the stick or click to dash that way · on the beat = PERFECT · grab the notes (🎵 = double points)":m==="sweep"?"Push your cart: stick / arrows · GRAB (Space) takes the item in front of you (into the cart if it's close, else in your hands: GRAB at your cart drops it in) · CART (E) lets go / takes it back · full cart → the CHECKOUT at the front banks it · ☕ grinder & 🍬 candy bar ($1.00 ±3¢) bonuses · 🎈 inflatables pay out at the end":m==="dungeon"?"Move: stick / arrows · SWORD (Space) swings (on the beat = CRIT), hold to charge a spin · BLOCK (E, hold) raises your shield · ROLL (Q / Shift) dodges":m==="pond"?"CAST · hold REEL to rise, let go to sink · stick slides the box · stay on the fish · NET when it's over it":m==="fish"?"Drag the water to aim · swoop up to cast · 🐟 under the float bites: flick ← → to jerk the float, ⟳ pulls it in · ❗ turn the reel to hook · ⟳ to the beat ♩ · 🥅 net":m==="boats"?"Steer with the arrows / WASD or the stick · BOOST (Space) to ram · knock them off the edge, don't fall off yourself":m==="ctf"?"Arrows / WASD or the stick to run · hold SPRINT (Space) · grab their flag, bring it home · tag their carrier · block them with your body":m==="ski"?"Point to steer, click to hop · down the mountain; flag zones then jump zones; Space pops you up so you can cut onto a new line":m==="pipe"?"Tap BEAT (Space) on the beat to build speed · swipe at the lip for a dance trick · A/D to lean and spin":m==="walk"?"Keep your cursor in the circle to dance-walk to the finish":m==="kart"?"Push the stick (or WASD) the way you want to go, further is faster, pull back to reverse · Space taps DRIFT to hop, hold it through the turn":m==="keepy"?"Shuffle round with the arrows / WASD or the stick (push it right out sideways to T-step) · Space to jump, again in the air to double jump · Q spin · E twirl · head them up!":m==="skate"&&ICE?"Figure skating routine: you skate the path with everyone · Space (or TAP) on the beat · hold it to spin · arrows dance in the free dance · build speed, then jump on the drop":m==="skate"?"Skate with the arrows / WASD or the stick · JUMP with Space · in the air: hold a direction for tricks":m==="free"?(("ontouchstart" in window)?"Drag your hands and feet to dance · tap the floor to walk":"Drag your hands and feet (or D F J K) · click the floor or arrow keys to walk · Space to jump · Esc to stop"):m==="aim"?"Click each target as its ring closes on it · arrows or WASD walk · Space to stop":m==="keys"&&four?"Play each note on the beat: D F J K (or the arrows), or tap its key · Space to stop":m==="keys"?"Play each note as it lands: A S D F G H J, or tap its key · Space to stop":"Hit each arrow as it reaches the top: arrow keys or the pad · Space to stop";
+    document.getElementById("moveHint").textContent=m==="push"?(padShown()?PUSH_PAD_HINT:matchMedia("(pointer:fine)").matches?"Move: WASD · aim with the mouse · hold left click: attack · right click: alt fire · Q: spell 1 · E: spell 2 · R: ultimate · Space: jump":"Move: the left stick · aim and attack with the right stick · tap a spell, hold any move to see what it does"):m==="dragon"?(matchMedia("(pointer:fine)").matches?"Fly: WASD / arrows · 🔥 left click (fuller bar = bigger) · eat fire notes, right click = SUPER · dodge the imps":"Fly: the stick · 🔥 FIRE (fuller bar = bigger) · eat fire notes, then SUPER · dodge the imps"):m==="ball"?"Run with the arrows / WASD or the stick · keep away from the giant ball · last one standing wins the round":m==="swim"?"Swim with the arrows / WASD or the stick · flick the stick or click to dash that way · grab the notes (🎵 = double points)":m==="sweep"?"Push your cart: stick / arrows · GRAB (Space) takes the item in front of you (into the cart if it's close, else in your hands: GRAB at your cart drops it in) · CART (E) lets go / takes it back · full cart → the CHECKOUT at the front banks it · ☕ grinder & 🍬 candy bar ($1.00 ±3¢) bonuses · 🎈 inflatables pay out at the end":m==="dungeon"?"Move: stick / arrows · SWORD (Space) swings (on the beat = CRIT), hold to charge a spin · BLOCK (E, hold) raises your shield · ROLL (Q / Shift) dodges":m==="pond"?"CAST · hold REEL to rise, let go to sink · stick slides the box · stay on the fish · NET when it's over it":m==="fish"?"Drag the water to aim · swoop up to cast · 🐟 under the float bites: flick ← → to jerk the float, ⟳ pulls it in · ❗ turn the reel to hook · ⟳ to the beat ♩ · 🥅 net":m==="boats"?"Steer with the arrows / WASD or the stick · BOOST (Space) to ram · knock them off the edge, don't fall off yourself":m==="ctf"?"Arrows / WASD or the stick to run · hold SPRINT (Space) · grab their flag, bring it home · tag their carrier · block them with your body":m==="ski"?"Point to steer, click to hop · down the mountain; flag zones then jump zones; Space pops you up so you can cut onto a new line":m==="pipe"?"Tap BEAT (Space) on the beat to build speed · swipe at the lip for a dance trick · A/D to lean and spin":m==="walk"?"Keep your cursor in the circle to dance-walk to the finish":m==="kart"?"Push the stick (or WASD) the way you want to go, further is faster, pull back to reverse · Space taps DRIFT to hop, hold it through the turn":m==="keepy"?"Shuffle round with the arrows / WASD or the stick (push it right out sideways to T-step) · Space to jump, again in the air to double jump · Q spin · E twirl · head them up!":m==="skate"&&ICE?"Figure skating routine: you skate the path with everyone · Space (or TAP) on the beat · hold it to spin · arrows dance in the free dance · build speed, then jump on the drop":m==="skate"?"Skate with the arrows / WASD or the stick · JUMP with Space · in the air: hold a direction for tricks":m==="free"?(("ontouchstart" in window)?"Drag your hands and feet to dance · tap the floor to walk":"Drag your hands and feet (or D F J K) · click the floor or arrow keys to walk · Space to jump · Esc to stop"):m==="aim"?"Click each target as its ring closes on it · arrows or WASD walk · Space to stop":m==="keys"&&four?"Play each note on the beat: D F J K (or the arrows), or tap its key · Space to stop":m==="keys"?"Play each note as it lands: A S D F G H J, or tap its key · Space to stop":"Hit each arrow as it reaches the top: arrow keys or the pad · Space to stop";
     var b=document.getElementById("danceBtn");b.classList.add("on");b.innerHTML="&#128131; Stop";
     closeMenu();foot();
     var mm=me();if(mm)mm.dance=myDance;
@@ -5898,7 +5950,7 @@ var FISH=(function(){
   var LC=0.76,px=0.38,py=0.5,fy=0.5,drag=null,pvx=0,pvy=0,pxT=0.38,holdP=false,mouseX=null;   /* the reel box: the fish swims round the wide column; your paddle falls slowly, rises while you reel, bounces softly off the edges */   /* the reel box: the fish swims up and down the left (REEL) column; your paddle (px, py: 0-1 across / down the water) follows your drag */
   var from0=null,on=false,st="idle",stAt=0,ang=0.5,score=0,count=0,kind=0,zx=0,reeling=false,prog=0,ten=0,fx=0,fv=0,ftg=0,ftgAt=0,net=null,pops=[],lastT=0,biteAt=0,openAt=0,shadows=[],botF={},best=0,heldUp=false;
   function $(id){return document.getElementById(id);}
-  function fishOn(){return GAME.mode==="fish"||(typeof ROUND!=="undefined"&&ROUND.mode==="fish");}
+  function fishOn(){return GAME.mode?GAME.mode==="fish":(typeof ROUND!=="undefined"&&ROUND.mode==="fish");}
   function sc(){return Math.max(2,Math.round(Math.min(W/420,H/320)));}
   function songT(){var p=ROUND.pos();return p>-1e8?Math.max(0,p):0;}
   function input(){var x=(held.right?1:0)-(held.left?1:0),y=(held.down?1:0)-(held.up?1:0);if(joy.id!==null&&Math.hypot(joy.x,joy.y)>0.15){x=joy.x;y=joy.y;}return{x:Math.max(-1,Math.min(1,x)),y:Math.max(-1,Math.min(1,y))};}
@@ -6377,7 +6429,7 @@ var POND=(function(){
   var on=false,st="idle",stAt=0,ang=Math.PI/2,score=0,count=0,kind=0,zx=0,reeling=false,prog=0,fx=0,fv=0,ftg=0,ftgAt=0,net=null,pops=[],lastT=0,biteAt=0,openAt=0,shadows=[],botF={},best=0;
   var TOUCHF=!!(window.matchMedia&&matchMedia("(pointer:coarse)").matches);
   function $(id){return document.getElementById(id);}
-  function pondOn(){return GAME.mode==="pond"||(typeof ROUND!=="undefined"&&ROUND.mode==="pond");}
+  function pondOn(){return GAME.mode?GAME.mode==="pond":(typeof ROUND!=="undefined"&&ROUND.mode==="pond");}
   function sc(){return Math.max(2,Math.round(Math.min(W/420,H/320)));}
   function songT(){var p=ROUND.pos();return p>-1e8?Math.max(0,p):0;}
   function stick(){return joy.id!==null&&Math.hypot(joy.x,joy.y)>0.12?{x:joy.x,y:joy.y}:null;}
@@ -6574,7 +6626,7 @@ var DUNGEON=(function(){
   var swapped=false,reviveT=0,wp=null,GATHER=1000,WALKIN=700,on=false,room=1,mobs=[],st="idle",stAt=0,face=0,holding=false,hearts=3,downTo=0,invTo=0,score=0,pops=[],lastPh=0,lastT=0,clearAt=0,scrollAt=0,botS={},oth={},kills=0,hitSet=null,doorOpen=false,beatN=0,fallbackAt=0;
   var CODE={idle:0,swing:1,charge:2,spin:3,hurt:4,down:5,block:6,roll:7,stance:0,guard:6,bash:6},cmb=0,rev=false,queued=false,COMBO=420,GUARD=2000,BASH=260,BASHMIN=450,dodgeV=null,dodgeTo=0,DODGE=230,LUNGE=[0,8,10,18],LS={},pin=null,pinTo=0,rollAt=0,rollV=[0,0],blocking=false,clangs=[],crit=false;
   function $(id){return document.getElementById(id);}
-  function dunOn(){return GAME.mode==="dungeon"||(typeof ROUND!=="undefined"&&ROUND.mode==="dungeon");}
+  function dunOn(){return GAME.mode?GAME.mode==="dungeon":(typeof ROUND!=="undefined"&&ROUND.mode==="dungeon");}
   function sc(){return Math.max(2,Math.round(Math.min(W/420,H/320)));}
   function reach(){return sc()*17;}
   function me(){return myId&&viewers[myId];}
@@ -6586,14 +6638,59 @@ var DUNGEON=(function(){
   function makeRoom(n){mobs=[];var k=Math.min(9,2+n);for(var i=0;i<k;i++)mobs.push({x:0.45+Math.random()*0.42,y:Y0+0.05+Math.random()*(Y1-Y0-0.1),hp:n>=4&&Math.random()<0.3?3:2,hopAt:0,fx:0,fy:0,tx:0,ty:0,flash:0,kb:null,dead:0,leg:Math.random()*6,big:0});
     mobs.forEach(function(o){o.big=o.hp>2?1:0;o.tx=o.fx=o.x;o.ty=o.fy=o.y;});doorOpen=false;}
   function start(){on=true;if(H>W*1.25){FLOOR=0.21;Y0=0.32;}else{FLOOR=0.38;Y0=0.5;}   /* a tall phone: the dungeon takes over most of the stage, more room to fight */
-    room=1;score=0;kills=0;hearts=3;downTo=0;invTo=0;pops=[];botS={};oth={};st="idle";holding=false;makeRoom(1);
+    room=1;score=0;kills=0;hearts=3;downTo=0;invTo=0;pops=[];botS={};oth={};st="idle";holding=false;makeRoom(1);shots=[];booms=[];picked=false;invTo=performance.now()+1e9;stickSyms();setTimeout(showPick,0);   /* pick a class first: safe till you do */
     document.body.classList.add("gaming-dungeon");$("dgUI").classList.add("on");setMe(0.16,0.72);hud();banner("🗡 THE DUNGEON");}
-  function stop(){on=false;holding=false;document.body.classList.remove("gaming-dungeon");$("dgUI").classList.remove("on");}
+  function stop(){on=false;holding=false;shots=[];booms=[];var pk0=$("dgPick");if(pk0)pk0.classList.remove("on");document.body.classList.remove("gaming-dungeon");$("dgUI").classList.remove("on");}
   function banner(t){var b=$("dgBanner");if(!b)return;if(typeof PXEMO!=="undefined")PXEMO.set(b,t);else b.textContent=t;b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");}
   function hud(){var h=$("dgScore");if(h)h.textContent=score.toLocaleString();var r=$("dgRoom");if(r)r.textContent="ROOM "+room;var hh=$("dgHearts");if(hh){var t="";for(var i=0;i<3;i++)t+=i<hearts?"♥":"♡";hh.textContent=t;}}
-  function set(s){st=s;stAt=performance.now();if(s==="swing"||s==="spin"){var mm=me();if(mm&&!pin)pin=[mm.x,mm.y];pinTo=stAt+(s==="spin"?SPIN:swDur())+90;}if(s==="stance")pinTo=stAt+COMBO+60;if(s!=="swing"&&s!=="stance"&&s!=="charge"){cmb=0;queued=false;}var b=$("dgBtn");if(b)b.classList.toggle("held",holding);}
+  function set(s){st=s;stAt=performance.now();if(s==="swing"||s==="spin"){var mm=me();if(mm&&!pin)pin=[mm.x,mm.y];pinTo=stAt+(s==="spin"?SPIN:swDur())+90;}if(s==="stance")pinTo=stAt+COMBO+60;if(s!=="swing"&&s!=="stance"&&s!=="charge"&&s!=="poke"&&s!=="slam"){cmb=0;queued=false;}var b=$("dgBtn");if(b)b.classList.toggle("held",holding);}
   /* the sword button: a press swings; keep holding to charge; let go when charged to spin */
   /* the right stick aims: you face the way it points while it's held (the move stick stops turning you) */
+  /* ===== the classes: picked at the start of the dungeon (Sword, Lance, Hammer, Bow, Mage). The attack stick does a different
+     thing for each (the move stick is the same):
+       Lance:  up = a poke (three in a row is a combo), down = the shield, any time, held; left / right = a quick shuffle that way.
+       Hammer: up = slam, slam, BIG SLAM; left / right = a roll that way; down = wind up (hold), let go when it glows for a spin.
+       Bow:    pull the stick BACK (away from where you want to shoot): the bow draws, aimed the other way; flick it forward
+               (past the middle) or let go to loose the arrow. The longer the draw, the harder and faster it flies.
+       Mage:   up = a magic missile (it curves onto the nearest spider); left / right = teleport that way; down = a blast all
+               round you (a short cast, then everything close gets hit). ===== */
+  var CLS=["sword","lance","hammer","bow","mage"],cls="sword",picked=false,shots=[],booms=[],drawAt=0,drawV=null,castAt=0,tpAt=0,mmAt=0,AOE=420,POKE=230,SLAM=[0,330,330,560];
+  try{var sc0=localStorage.getItem("uk_dgcls");if(CLS.indexOf(sc0)>=0)cls=sc0;}catch(e){}
+  function clsOf(id,v){if(id===myId)return cls;var c=v&&v.sk&&v.sk.c;return CLS[c|0]||"sword";}
+  function pickCls(c){if(CLS.indexOf(c)<0)return;cls=c;picked=true;try{localStorage.setItem("uk_dgcls",c);}catch(e){}var pk=$("dgPick");if(pk)pk.classList.remove("on");invTo=performance.now()+800;set("idle");
+    var ic={sword:"🗡",lance:"🔱",hammer:"🔨",bow:"🏹",mage:"🔮"}[c];banner(ic+" "+c.toUpperCase());stickSyms();}
+  function stickSyms(){var S={sword:["⚔","«","»","⛉"],lance:["↑","«","»","⛉"],hammer:["⬇","⟲","⟳","↻"],bow:["","","",""],mage:["✦","«","»","✺"]}[cls]||[];["u","l","r","d"].forEach(function(k,i){var e=document.querySelector("#dgStick .dgs-"+k);if(e)e.textContent=S[i]||"";});
+    var st0=$("dgStick");if(st0)st0.classList.toggle("bow",cls==="bow");}
+  function showPick(){var pk=$("dgPick");if(!pk){pk=document.createElement("div");pk.id="dgPick";
+      pk.innerHTML='<div class="dgp-t">PICK YOUR CLASS</div><div class="dgp-g">'+[["sword","🗡","SWORD","Slash combo, spin, shield"],["lance","🔱","LANCE","↑ poke combo · ↓ shield · ← → shuffle"],["hammer","🔨","HAMMER","↑ slam slam BIG SLAM · ← → roll · ↓ wind up a spin"],["bow","🏹","BOW","Pull the stick back, flick forward to shoot"],["mage","🔮","MAGE","↑ magic missile · ← → teleport · ↓ blast"]].map(function(q){return '<button data-c="'+q[0]+'"><b>'+q[2]+'</b><small>'+q[3]+'</small></button>';}).join("")+'</div><div class="dgp-k">1-5 to pick</div>';
+      pk.addEventListener("pointerdown",function(e){var b=e.target.closest&&e.target.closest("button[data-c]");if(!b)return;e.preventDefault();e.stopPropagation();pickCls(b.dataset.c);});$("dgUI").appendChild(pk);}
+    pk.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.dataset.c===cls);});pk.classList.add("on");}
+  function pickKey(code){if(picked||!on)return false;var m=/^Digit([1-5])$/.exec(code);if(m){pickCls(CLS[+m[1]-1]);return true;}if(code==="Enter"||code==="Space"){pickCls(cls);return true;}return false;}
+  /* the lance */
+  function poke(){var now=performance.now();if(st==="poke"&&cmb<3&&now-stAt>POKE*0.45){queued=true;return;}if(st==="poke")return;if(st==="stance"&&cmb<3)cmb++;else cmb=1;hitSet=[];crit=onBeat(now);var mm=me();pin=mm?[mm.x,mm.y]:null;set("poke");pinTo=now+POKE+60;}
+  function shuffle(side){var now=performance.now();if(!on||st==="down"||st==="roll"||now-rollAt<380)return;var fx=DV[face][0],fy=DV[face][1],d=Math.hypot(fx,fy)||1,mm=me();dodgeV=side<0?[fy/d,-fx/d]:[-fy/d,fx/d];dodgeTo=now+DODGE;rollAt=now;invTo=Math.max(invTo,now+DODGE);pin=mm?[mm.x,mm.y]:null;pinTo=now+DODGE+40;}
+  /* the hammer */
+  function slam(){var now=performance.now();if(st==="slam"&&cmb<3&&now-stAt>SLAM[cmb]*0.5){queued=true;return;}if(st==="slam")return;if(st==="stance"&&cmb<3)cmb++;else cmb=1;hitSet=[];crit=onBeat(now);var mm=me();pin=mm?[mm.x,mm.y]:null;set("slam");pinTo=now+SLAM[cmb]+90;}
+  function sideRoll(side){var now=performance.now();if(!on||st==="down"||st==="roll"||now-rollAt<ROLLCD)return;var fx=DV[face][0],fy=DV[face][1];rollOut(side<0?[fy,-fx]:[-fy,fx]);}
+  function windUp(){if(!on||st==="down"||st==="roll")return;holding=true;pressAt=performance.now();cmb=0;set("charge");}
+  /* the bow: the stick vector while it's pulled back (null when let go) */
+  function bowPull(x,y){if(!on||st==="down"||st==="roll")return;var now=performance.now(),d=Math.hypot(x,y);
+    if(st==="draw"&&drawV){var dot=(x*drawV[0]+y*drawV[1])/(d||1);if(d>0.3&&dot<-0.2){loose();return;}}   /* flicked forward through the middle: loose */
+    if(d<0.45)return;var ax=-x/d,ay=-y/d;face=ART.face8(ax,ay,face);if(st!=="draw"){drawAt=now;set("draw");}drawV=[x/d,y/d];}
+  function bowLet(){if(st==="draw"){if(performance.now()-drawAt>=140)loose();else set("idle");}drawV=null;}
+  function loose(){var now=performance.now(),k=Math.min(1,(now-drawAt)/700),m=me();if(!m){set("idle");return;}var a=drawV?Math.atan2(-drawV[1],-drawV[0]):angOf(face),sp=(0.9+k*1.3);
+    shots.push({k:"arrow",x:m.x,y:m.y-sc()*8/H,vx:Math.cos(a)*sp*0.5,vy:Math.sin(a)*sp*0.5*(W/H),a:a,t:now,dmg:k>=0.95?2:1,hit:[],life:1600});drawV=null;crit=onBeat(now);set("loose");}
+  /* the mage */
+  function missile(){var now=performance.now(),m=me();if(!on||!m||st==="down"||st==="roll"||now-mmAt<330)return;mmAt=now;var a=angOf(face);shots.push({k:"mm",x:m.x+Math.cos(a)*0.02,y:m.y-sc()*10/H,vx:Math.cos(a)*0.55,vy:Math.sin(a)*0.55*(W/H),a:a,t:now,dmg:1,hit:[],life:1800});set("cast");}
+  function teleport(side){var now=performance.now(),m=me();if(!on||!m||st==="down"||now-tpAt<700)return;tpAt=now;var fx=DV[face][0],fy=DV[face][1],dv=side<0?[fy,-fx]:[-fy,fx],dd=Math.hypot(dv[0],dv[1])||1,L=sc()*40;
+    booms.push({k:"tp",x:m.x,y:m.y,t:now});var nx=Math.max(X0,Math.min(X1,m.x+dv[0]/dd*L/W)),ny=Math.max(Y0,Math.min(Y1,m.y+dv[1]/dd*L/H));pin=null;setMe(nx,ny);booms.push({k:"tp",x:nx,y:ny,t:now});invTo=Math.max(invTo,now+250);}
+  function blast(){var now=performance.now();if(!on||st==="down"||st==="roll"||now-castAt<1100)return;castAt=now;hitSet=[];crit=onBeat(now);var mm=me();pin=mm?[mm.x,mm.y]:null;pinTo=now+AOE+150;set("aoe");}
+  /* what the attack stick does for this class: dir u / d / l / r, and "up" when it's let go of that direction */
+  function stick(dir,off){if(!picked&&on)return true;if(cls==="sword")return false;
+    if(cls==="lance"){if(off){if(dir==="d")blockUp();return true;}if(dir==="u")poke();else if(dir==="d")blockDown();else if(dir)shuffle(dir==="l"?-1:1);return true;}
+    if(cls==="hammer"){if(off){if(dir==="d")up0();return true;}if(dir==="u")slam();else if(dir==="d")windUp();else if(dir)sideRoll(dir==="l"?-1:1);return true;}
+    if(cls==="mage"){if(off)return true;if(dir==="u")missile();else if(dir==="d")blast();else if(dir)teleport(dir==="l"?-1:1);return true;}
+    return true;}
   var aiming=false;function aim(x,y){if(!on||st==="down"||st==="roll")return;aiming=true;if(x||y)face=ART.face8(x,y,face);}function aimEnd(){aiming=false;}
   /* the combo: a swing chops down and steps you forward, then holds you in your attack stance for a moment. Swing again in that
      window (or late in the swing: it's queued) and the next one follows on: the 2nd comes back the other way, the 3rd is a heavy
@@ -6613,15 +6710,16 @@ var DUNGEON=(function(){
   function bash(){var now=performance.now();hitSet=[];crit=onBeat(now);var mm=me();pin=mm?[mm.x,mm.y]:null;set("bash");pinTo=now+BASH+80;invTo=Math.max(invTo,now+BASH);}
   /* letting go of DOWN: held long enough, it bashes; a quick tap just drops the guard */
   function guardUp(){if(st!=="guard")return;if(performance.now()-stAt>=BASHMIN)bash();else set("idle");}
-  function down0(){if(!on||st==="down"||st==="roll")return;var now0=performance.now();if(st==="guard"){bash();return;}holding=true;pressAt=now0;var now=now0;
+  function down0(){if(!picked&&on){pickCls(cls);return;}if(cls==="lance"){poke();return;}if(cls==="hammer"){slam();return;}if(cls==="mage"){missile();return;}if(cls==="bow"){if(st!=="draw"){drawAt=performance.now();drawV=[-DV[face][0],-DV[face][1]];set("draw");}return;}   /* the keyboard / pad button: each class's main attack (the bow draws while it's held) */
+    if(!on||st==="down"||st==="roll")return;var now0=performance.now();if(st==="guard"){bash();return;}holding=true;pressAt=now0;var now=now0;
     if(st==="idle"||st==="hurt"){cmb=1;swingGo();}else if(st==="stance"&&cmb>=3){cmb=1;swingGo();}else if(st==="stance"&&cmb<3){cmb++;swingGo();}else if(st==="swing"&&cmb<3&&now-stAt>swDur()*0.45)queued=true;}
-  function up0(){holding=false;var now=performance.now();if(st==="charge"){if(now-stAt>=CHARGE){hitSet=[];crit=onBeat(now);set("spin");}else if(cmb)set("stance");else set("idle");}   /* let go before the spin is ready: back to the stance (the combo / finisher carries on) */var b=$("dgBtn");if(b)b.classList.remove("held");}
+  function up0(){if(cls==="bow"){if(st==="draw"){drawV=drawV||[-DV[face][0],-DV[face][1]];bowLet();}return;}holding=false;var now=performance.now();if(st==="charge"){if(now-stAt>=CHARGE){hitSet=[];crit=onBeat(now);set("spin");}else if(cmb)set("stance");else set("idle");}   /* let go before the spin is ready: back to the stance (the combo / finisher carries on) */var b=$("dgBtn");if(b)b.classList.remove("held");}
   function angOf(f){return Math.atan2(DV[f][1],DV[f][0]);}
   /* BLOCK (hold): the shield up in front; bites from the front glance off it. ROLL: a quick tumble the way you're pushing
      (or facing), nothing can bite you mid-roll */
-  function blockDown(){if(!on||st==="down"||st==="roll")return;blocking=true;holding=false;if(st!=="hurt")set("block");var b=$("dgBlock");if(b)b.classList.add("held");}
-  function blockUp(){blocking=false;if(st==="block")set("idle");var b=$("dgBlock");if(b)b.classList.remove("held");}
-  function roll(){var now=performance.now();if(!on||st==="down"||st==="roll"||now-rollAt<ROLLCD)return;var ix=0,iy=0;if(joy.id!==null&&Math.hypot(joy.x,joy.y)>0.2){ix=joy.x;iy=joy.y;}else{ix=(held.right?1:0)-(held.left?1:0);iy=(held.down?1:0)-(held.up?1:0);}
+  function blockDown(){if(cls==="hammer"){windUp();return;}if(cls==="mage"){blast();return;}if(cls==="bow")return;if(!on||st==="down"||st==="roll")return;blocking=true;holding=false;if(st!=="hurt")set("block");var b=$("dgBlock");if(b)b.classList.add("held");}
+  function blockUp(){if(cls==="hammer"){if(st==="charge")up0();return;}blocking=false;if(st==="block")set("idle");var b=$("dgBlock");if(b)b.classList.remove("held");}
+  function roll(){var now=performance.now();if(cls==="mage"){var jx2=(held.right?1:0)-(held.left?1:0);teleport(jx2<0?-1:1);return;}if(cls==="lance"){shuffle((held.left?-1:1));return;}if(!on||st==="down"||st==="roll"||now-rollAt<ROLLCD)return;var ix=0,iy=0;if(joy.id!==null&&Math.hypot(joy.x,joy.y)>0.2){ix=joy.x;iy=joy.y;}else{ix=(held.right?1:0)-(held.left?1:0);iy=(held.down?1:0)-(held.up?1:0);}
     if(!ix&&!iy){ix=DV[face][0];iy=DV[face][1];}else face=ART.face8(ix,iy,face);var d=Math.hypot(ix,iy)||1;rollV=[ix/d,iy/d];rollAt=now;holding=false;set("roll");}
   /* on the beat? (a swing or a spin started within a short window either side of a beat lands a CRIT: double damage) */
   function onBeat(now){var ph=window.__beatPh!==undefined?window.__beatPh:BEAT.phase(now);if(!isFinite(ph)||ph<0)return false;var bpm=(typeof ROUND!=="undefined"&&ROUND.chart&&ROUND.chart()&&ROUND.chart().bpm)||120,win=Math.min(0.2,110/(60000/bpm));return ph<win||ph>1-win;}
@@ -6638,13 +6736,21 @@ var DUNGEON=(function(){
     var FZ=window.__dunFreeze;if(FZ){face=FZ.f;st=FZ.s;stAt=now-FZ.k*(FZ.s==="spin"?SPIN:FZ.s==="charge"?CHARGE*1.2:SWING);m.dance=4;var fzb={s:st,at:stAt,f:face};GAME.moshPose(st==="block"?guardFor(face):st==="idle"?[0.25,-0.35,0,0]:armsFor(st==="spin"?twirlFace(fzb,now):face,bladeAng(fzb,now)));if(GAME.poseNow)GAME.poseNow();return;}   /* tests: hold a pose */
     /* moving: where you're heading is where you face (not while the blade's out or charging: you strafe) */
     var ix=0,iy=0;if(joy.id!==null&&Math.hypot(joy.x,joy.y)>0.15){ix=joy.x;iy=joy.y;}else{ix=(held.right?1:0)-(held.left?1:0);iy=(held.down?1:0)-(held.up?1:0);}
-    if((ix||iy)&&!aiming&&st!=="charge"&&st!=="swing"&&st!=="stance"&&st!=="guard"&&st!=="bash"&&st!=="spin"&&st!=="block"&&st!=="roll")face=ART.face8(ix,iy,face);   /* the shield up: you keep facing your guard (and side-step) */
+    if((ix||iy)&&!aiming&&st!=="charge"&&st!=="swing"&&st!=="stance"&&st!=="guard"&&st!=="bash"&&st!=="spin"&&st!=="block"&&st!=="roll"&&st!=="poke"&&st!=="slam"&&st!=="draw"&&st!=="aoe"&&st!=="loose")face=ART.face8(ix,iy,face);   /* the shield up: you keep facing your guard (and side-step) */
     if(dodgeV&&now<dodgeTo&&pin&&!scrollAt){var dsp=sc()*28*dt/(DODGE/1000);pin=[Math.max(X0,Math.min(X1,pin[0]+dodgeV[0]*dsp/W)),Math.max(Y0,Math.min(Y1,pin[1]+dodgeV[1]*dsp/H))];}else if(dodgeV&&now>=dodgeTo)dodgeV=null;   /* the side-step */
     if(st==="guard"&&now-stAt>=GUARD)bash();
     if(st==="bash"){if(now-stAt>=BASH)set("idle");else if(pin&&!scrollAt){var bs=sc()*26*dt/(BASH/1000);pin=[Math.max(X0,Math.min(X1,pin[0]+DV[face][0]*bs/W)),Math.max(Y0,Math.min(Y1,pin[1]+DV[face][1]*bs/H))];}}   /* the lunge */
     if(st==="swing"&&!dodgeV&&now-stAt<swDur()*0.6&&pin&&!scrollAt){var lg=sc()*LUNGE[cmb||1]*dt/(swDur()*0.6/1000);pin=[Math.max(X0,Math.min(X1,pin[0]+DV[face][0]*lg/W)),Math.max(Y0,Math.min(Y1,pin[1]+DV[face][1]*lg/H))];}   /* the step in */
+    /* the lance's pokes, the hammer's slams, the bow, the mage's blast */
+    if(st==="poke"){if(now-stAt<POKE*0.5&&pin&&!scrollAt&&cmb===3){var lg3=sc()*14*dt/(POKE*0.5/1000);pin=[Math.max(X0,Math.min(X1,pin[0]+DV[face][0]*lg3/W)),Math.max(Y0,Math.min(Y1,pin[1]+DV[face][1]*lg3/H))];}
+      if(now-stAt>=POKE){if(queued&&cmb<3){queued=false;cmb++;hitSet=[];crit=onBeat(now);set("poke");pinTo=now+POKE+60;}else set("stance");}}
+    if(st==="slam"&&now-stAt>=SLAM[cmb||1]){if(queued&&cmb<3){queued=false;cmb++;hitSet=[];crit=onBeat(now);var mq=me();pin=mq?[mq.x,mq.y]:null;set("slam");pinTo=now+SLAM[cmb]+90;}else set("stance");}
+    if(st==="loose"&&now-stAt>=180)set("idle");
+    if(st==="cast"&&now-stAt>=200)set("idle");
+    if(st==="aoe"&&now-stAt>=AOE+120)set("idle");
+    if(st==="stance"&&cls!=="sword"&&now-stAt>=COMBO){set("idle");}
     if(st==="swing"&&now-stAt>=swDur()){if(queued&&cmb<3){queued=false;cmb++;swingGo();}else set("stance");}   /* after the big 3rd swing the stance is the finisher: roll out or start again */
-    else if(st==="stance"){if(holding&&now-pressAt>=350){set("charge");stAt=pressAt;}else if(now-stAt>=COMBO)set("idle");}   /* keep holding: charge a spin */
+    else if(st==="stance"&&cls==="sword"){if(holding&&now-pressAt>=350){set("charge");stAt=pressAt;}else if(now-stAt>=COMBO)set("idle");}   /* keep holding: charge a spin */
     else if(st==="spin"&&now-stAt>=SPIN)set("idle");
     else if(st==="hurt"&&now-stAt>=300)set(blocking?"block":"idle");
     else if(st==="roll"){if(now-stAt>=ROLL)set(blocking?"block":"idle");else if(!scrollAt){var rs=sc()*46*dt/(ROLL/1000),m3=me();setMe(Math.max(X0,Math.min(X1,m3.x+rollV[0]*rs/W)),Math.max(Y0,Math.min(Y1,m3.y+rollV[1]*rs/H)));}}
@@ -6677,6 +6783,19 @@ var DUNGEON=(function(){
     var cp=px(m.x,m.y),cx=cp[0],cy=cp[1]-sc()*8;
     if(st==="bash"){var bx=cx+DV[face][0]*sc()*7,by=cy+DV[face][1]*sc()*5;mobs.forEach(function(o){if(o.dead||hitSet.indexOf(o)>=0)return;var p=px(o.x,o.y);if(Math.hypot(p[0]-bx,(p[1]-by)*1.25)<sc()*(o.big?13:11)){hitSet.push(o);hurtMob(o,crit?2:1,cx,cy,myId);if(o.kb){o.kb.vx*=2.2;o.kb.vy*=2.2;}clangs.push({t:now,x:p[0],y:p[1]+sc()*10});pops.push({t:now,x:o.x,y:o.y-0.03,txt:crit?"CRIT BASH!":"BASH!",col:"#cfe3ff"});}});}   /* the shield's face: a hard shove */
     if(st==="swing"||st==="spin"){mobs.forEach(function(o){if(o.dead||hitSet.indexOf(o)>=0)return;var p=px(o.x,o.y);if(hits(cx,cy,p[0],p[1],sc()*(o.big?7:5),now)){hitSet.push(o);if(crit){var pc=px(o.x,o.y);pops.push({t:now,x:o.x,y:o.y-0.03,txt:"CRIT!",col:"#ff5ad1"});clangs.push({t:now,x:pc[0],y:pc[1]+sc()*10,crit:1});}hurtMob(o,(st==="spin"?2:1)*(st==="swing"&&cmb===3?2:1)*(crit?2:1),cx,cy,myId);}});}
+    if(st==="poke"){var pk=Math.min(1,(now-stAt)/POKE),Lp=reach()*(cmb===3?2.0:1.6)*Math.sin(Math.min(1,pk/0.55)*Math.PI/2);if(pk<0.8)mobs.forEach(function(o){if(o.dead||hitSet.indexOf(o)>=0)return;var p=px(o.x,o.y),dx=p[0]-cx,dy=(p[1]-sc()*4-cy)*1.25,al=dx*DV[face][0]+dy*DV[face][1],lat=Math.abs(-dx*DV[face][1]+dy*DV[face][0]);
+        if(al>0&&al<Lp+sc()*4&&lat<sc()*(o.big?8:6)){hitSet.push(o);hurtMob(o,(cmb===3?2:1)*(crit?2:1),cx,cy,myId);if(crit)pops.push({t:now,x:o.x,y:o.y-0.03,txt:"CRIT!",col:"#ff5ad1"});}});}
+    if(st==="slam"){var sd=SLAM[cmb||1],sk2=(now-stAt)/sd;if(sk2>=0.55&&!hitSet.done){hitSet.done=1;var big=cmb===3,R2=reach()*(big?1.5:0.9),hx2=cx+DV[face][0]*reach()*(big?0.6:0.9),hy2=cy+sc()*8+DV[face][1]*reach()*(big?0.5:0.75);
+        clangs.push({t:now,x:hx2,y:hy2,crit:big||crit});booms.push({k:"slam",x:hx2/W,y:hy2/H,t:now,r:R2});try{if(navigator.vibrate)navigator.vibrate(big?60:25);}catch(e){}
+        mobs.forEach(function(o){if(o.dead)return;var p=px(o.x,o.y);if(Math.hypot(p[0]-hx2,(p[1]-hy2)*1.25)<R2+sc()*(o.big?7:5)){hurtMob(o,(big?3:1)*(crit?2:1),hx2,hy2,myId);if(o.kb&&big){o.kb.vx*=2;o.kb.vy*=2;}}});if(big)pops.push({t:now,x:hx2/W,y:hy2/H-0.03,txt:"BIG SLAM!",col:"#ffd24a"});}}
+    if(st==="aoe"&&now-stAt>=AOE&&!hitSet.done){hitSet.done=1;var R3=reach()*2.1;booms.push({k:"aoe",x:cx/W,y:(cy+sc()*8)/H,t:now,r:R3});mobs.forEach(function(o){if(o.dead)return;var p=px(o.x,o.y);if(Math.hypot(p[0]-cx,(p[1]-cy-sc()*8)*1.25)<R3)hurtMob(o,2*(crit?2:1),cx,cy,myId);});try{if(navigator.vibrate)navigator.vibrate(40);}catch(e){}}
+    /* arrows and missiles: fly, curve (missiles), hit the first spider in the way */
+    shots=shots.filter(function(sh){var age=now-sh.t;if(age>sh.life)return false;
+      if(sh.k==="mm"){var tg=null,bd2=1e9;mobs.forEach(function(o){if(o.dead)return;var d2=Math.hypot((o.x-sh.x)*W,(o.y-sh.y)*H);if(d2<bd2){bd2=d2;tg=o;}});if(tg&&age>80){var want=Math.atan2((tg.y-sh.y)*H,(tg.x-sh.x)*W),da=want-sh.a;while(da>Math.PI)da-=2*Math.PI;while(da<-Math.PI)da+=2*Math.PI;sh.a+=Math.max(-5*dt,Math.min(5*dt,da));var spd=Math.hypot(sh.vx*W,sh.vy*H)/W;sh.vx=Math.cos(sh.a)*spd;sh.vy=Math.sin(sh.a)*spd*(W/H);}}
+      sh.x+=sh.vx*dt;sh.y+=sh.vy*dt;if(sh.x<X0-0.02||sh.x>X1+0.02||sh.y<Y0-0.04||sh.y>Y1+0.02)return false;
+      var hitOne=false;mobs.forEach(function(o){if(hitOne||o.dead||sh.hit.indexOf(o)>=0)return;var p=px(o.x,o.y);if(Math.hypot(p[0]-sh.x*W,(p[1]-sc()*4-sh.y*H)*1.2)<sc()*(o.big?8:6)){sh.hit.push(o);hurtMob(o,sh.dmg,sh.x*W-sh.vx*20,sh.y*H-sh.vy*20,myId);hitOne=true;booms.push({k:sh.k==="mm"?"mmhit":"ahit",x:sh.x,y:sh.y,t:now});}});
+      return !hitOne;});
+    booms=booms.filter(function(b){return now-b.t<500;});
     /* getting bitten */
     if(st!=="down"&&st!=="roll"&&now>=invTo){mobs.forEach(function(o){if(o.dead||now<invTo)return;var p=px(o.x,o.y);if(Math.hypot(p[0]-cp[0],(p[1]-cp[1])*1.3)<sc()*(o.big?10:8)){
       if(st==="block"||st==="guard"||st==="bash"){var ba=Math.atan2(p[1]-cp[1],p[0]-cp[0])-angOf(face);while(ba>Math.PI)ba-=2*Math.PI;while(ba<-Math.PI)ba+=2*Math.PI;
@@ -6685,6 +6804,7 @@ var DUNGEON=(function(){
     mobs=mobs.filter(function(o){return !o.dead||now-o.dead<400;});
     if(!doorOpen&&mobs.every(function(o){return o.dead;})){doorOpen=true;clearAt=now;score+=100;GAME.moshPts(100);pops.push({t:now,txt:"ROOM CLEAR! +100  →",col:"#9cff4a",big:1});hud();}
     m.dance=4;var bl={s:st,at:stAt,f:face,rev:st==="swing"&&rev,cmb:cmb};
+    var wa=wpnAng(cls,bl,now);if(wa!==null&&cls!=="sword"){GAME.moshPose(cls==="bow"||cls==="lance"&&st==="poke"?twoHand(face,wa):armsFor(face,wa));if(GAME.poseNow)GAME.poseNow();if(LBOTS())botTick(dt,now);return;}
     GAME.moshPose(st==="down"?[0.2,-0.2,0,0]:st==="spin"?armsFor(twirlFace(bl,now),bladeAng(bl,now)):st==="swing"||st==="charge"?armsFor(face,bladeAng(bl,now)):st==="stance"?armsFor(face,endAng({f:face,cmb:cmb})):st==="block"||st==="guard"||st==="bash"?guardFor(face):st==="roll"?[1.4,-1.4,0.9,-0.9]:[0.25,-0.35,0,0]);if(GAME.poseNow)GAME.poseNow();
     if(LBOTS())botTick(dt,now);
   }
@@ -6700,7 +6820,7 @@ var DUNGEON=(function(){
     else if(doorOpen){b.x=Math.min(X1,b.x+0.12*dt);}
     if(b.st===1){var k=(now-b.at)/SWING;if(k>=1)b.st=0;else{var p0=px(b.x,b.y),cx=p0[0],cy=p0[1]-sc()*8,R=reach();mobs.forEach(function(o){if(o.dead||b.hit.indexOf(o)>=0)return;var p=px(o.x,o.y),dx2=p[0]-cx,dy2=(p[1]-cy)*1.25;if(Math.hypot(dx2,dy2)<R+sc()*5){var bsd=swDir(b.face),a=Math.atan2(dy2,dx2),c=angOf(b.face)-bsd*1.22+bsd*2.44*k,dd=(a-c)*-bsd;while(dd>Math.PI)dd-=2*Math.PI;while(dd<-Math.PI)dd+=2*Math.PI;if(dd>=-0.35&&dd<=2.8){b.hit.push(o);hurtMob(o,1,cx,cy,id);}}});}}
     b.x=Math.max(X0,Math.min(X1,b.x));b.y=Math.max(Y0,Math.min(Y1,b.y));v.tx=v.x=b.x;v.ty=v.y=b.y;v.dance=4;v.sk={h:room,f:b.face,t:b.st};v.pose=b.st===1?armsFor(b.face,bladeAng({s:"swing",at:b.at,f:b.face},now)):[0.25,-0.35,0,0];v.fd=null;});}
-  function wire(){return{h:room,hp:hearts,f:face,t:st==="swing"&&cmb===2?8:st==="swing"&&cmb===3?9:(CODE[st]||0)};}   /* 8: the combo's back swing */
+  function wire(){var t=st==="swing"&&cmb===2?8:st==="swing"&&cmb===3?9:st==="poke"?9+(cmb||1):st==="slam"?12+(cmb||1):st==="draw"?16:st==="loose"?17:st==="cast"?18:st==="aoe"?19:(CODE[st]||0);return{h:room,hp:hearts,f:face,t:t,c:CLS.indexOf(cls)};}   /* 8: the combo's back swing */
   /* the blade's angle on screen for a blade state: sweeping 140° across the facing, pointing ahead while charging, round and round in a spin */
   /* which way a swing sweeps: from high to low. Side on and at the diagonals that means starting at the top (facing right:
      clockwise on screen, facing left: anticlockwise); facing us or away it starts from the sword hand's side */
@@ -6733,7 +6853,7 @@ var DUNGEON=(function(){
   var GUARDTH={0:2.5,4:1.75,1:0.2,5:2.0,2:2.0,3:Math.PI-0.2,6:2.0,7:2.3};
   function guardFor(f){var r=rArm(f),l=r==="L"?"R":"L",o=[0.25,-0.25,0,0];setArm(o,f,l,GUARDTH[f]);setArm(o,f,r,Math.PI/2+(DV[f][0]>=0?-0.5:0.5));return o;}
   /* the shield's on the left arm the whole time (hanging at the side; held up in front while blocking); not while down or mid-roll */
-  function shieldOf(id,v){var s=bladeOf(id,v,performance.now()).s;return s==="guard"||s==="block"||s==="bash"?"up":s!=="down"&&s!=="roll";}   /* "up": raised in front, guarding */
+  function shieldOf(id,v){var cz=clsOf(id,v);if(cz!=="sword"&&cz!=="lance")return false;var s=bladeOf(id,v,performance.now()).s;return s==="guard"||s==="block"||s==="bash"?"up":s!=="down"&&s!=="roll";}   /* "up": raised in front, guarding */
   function armsFor(f,a){var r=rArm(f),o=[0.25,-0.25,0,0];setArm(o,f,r,a);return o;}   /* the sword in the RIGHT hand, always */
   /* the lunge: the body leans out over the planted feet and back (it never moves you) */
   function lungeOf(id,v){return[0,0];}   /* the body never shifts in a slash: the reach is the arm and the blade */
@@ -6745,7 +6865,17 @@ var DUNGEON=(function(){
   function rollDir(id,v){var f=faceOf(id,v);return DV[f][0]<-0.1?-1:1;}
   /* the sword at rest, the whole time you're not swinging: blade down and a little out from the right hand (side on, a little forward) */
   var RESTA={0:Math.PI/2+0.35,1:Math.PI/2-0.6,2:Math.PI/2-0.35,3:Math.PI/2+0.6,4:Math.PI/2-0.4,5:Math.PI/2-0.4,6:Math.PI/2+0.4,7:Math.PI/2+0.4};
-  function swordOf(id,v){var now=performance.now(),b=bladeOf(id,v,now),cr=null;
+  /* the weapon's angle for a class (null: the sword's own code decides) */
+  function wpnAng(c,b,now){var a0=angOf(b.f),sd=swDir(b.f);
+    if(c==="lance")return b.s==="block"?a0-0.9*sd:b.s==="down"||b.s==="roll"?null:a0;
+    if(c==="hammer"){if(b.s==="slam"){var k=Math.min(1,(now-b.at)/SLAM[b.cmb||1]),e=k<0.55?k/0.55:1;return a0-(1-e*e)*2.2*sd;}if(b.s==="charge")return a0+Math.PI*0.8*sd;if(b.s==="spin")return a0+Math.min(1,(now-b.at)/SPIN)*Math.PI*2;if(b.s==="stance")return a0+0.2*sd;return b.s==="down"||b.s==="roll"?null:a0+0.7*sd;}
+    if(c==="bow")return b.s==="down"||b.s==="roll"?null:a0;
+    if(c==="mage"){if(b.s==="aoe")return -Math.PI/2;if(b.s==="cast")return a0;return b.s==="down"||b.s==="roll"?null:a0+0.5*sd;}
+    return null;}
+  function swordOf(id,v){var now=performance.now(),b=bladeOf(id,v,now),cr=null,c=clsOf(id,v);
+    if(c!=="sword"){if(b.s==="down"||b.s==="roll")return null;var wa2=wpnAng(c,b,now);if(wa2===null)return null;
+      var ext=c==="lance"&&b.s==="poke"?Math.sin(Math.min(1,(now-b.at)/POKE/0.55)*Math.PI/2)*(Math.min(1,(now-b.at)/POKE)<0.8?1:Math.max(0,1-((now-b.at)/POKE-0.8)*5)):0;
+      return{wk:c,a:wa2,len:c==="lance"?20+ext*(b.cmb===3?14:10):c==="hammer"?14:c==="bow"?10:13,glow:c==="hammer"&&b.s==="charge"&&now-b.at>=CHARGE||c==="mage"&&(b.s==="aoe"||b.s==="cast"),pull:c==="bow"&&b.s==="draw"?Math.min(1,(now-b.at)/700):0,tail:c==="hammer"&&b.s==="spin"?6:0,dir:1,spin:c==="hammer"&&b.s==="spin",rest:false,cr:null,cv:1};}
     /* the slash crescent (drawn by ART from the hand): over the arc swept so far, then fading for a moment after the swing */
     if(b.s==="swing"){var F=form(b),k=Math.min(1,(now-b.at)/F.dur),e=1-Math.pow(1-k,2);cr={a1:F.a1,a2:F.a1+F.span*e,al:1,fl:F.fl,rf:F.rf};LS[id]={c:cr,t:now};}
     else if(LS[id]){var fa=1-(now-LS[id].t)/200;if(fa>0)cr=Object.assign({},LS[id].c,{al:fa});else delete LS[id];}
@@ -6760,7 +6890,7 @@ var DUNGEON=(function(){
   function twirlFace(b,now){var a=bladeAng(b,now);return ART.face8(Math.cos(a),Math.sin(a),-1);}
   function facing(id,v){var now=performance.now(),b=bladeOf(id,v,now);if(b.s==="spin")return twirlFace(b,now);return faceOf(id,v);}
   /* someone's blade state: mine directly, others from what they send (their swing timed from when it changed) */
-  function bladeOf(id,v,now){if(id===myId)return{s:st,at:stAt,f:face,hold:holding,rev:st==="swing"&&rev,cmb:cmb};var t=id.indexOf("bot")===0&&botS[id]?botS[id].st:(v.sk?v.sk.t|0:0),o=oth[id]||(oth[id]={t:-1,at:0});if(t!==o.t){o.t=t;o.at=now;}var names=["idle","swing","charge","spin","hurt","down","block","roll","swing","swing"];return{s:names[t]||"idle",at:o.at,f:faceOf(id,v),rev:t===8,cmb:t===8?2:t===9?3:1};}
+  function bladeOf(id,v,now){if(id===myId)return{s:st,at:stAt,f:face,hold:holding,rev:st==="swing"&&rev,cmb:cmb};var t=id.indexOf("bot")===0&&botS[id]?botS[id].st:(v.sk?v.sk.t|0:0),o=oth[id]||(oth[id]={t:-1,at:0});if(t!==o.t){o.t=t;o.at=now;}var names=["idle","swing","charge","spin","hurt","down","block","roll","swing","swing","poke","poke","poke","slam","slam","slam","draw","loose","cast","aoe"];return{s:names[t]||"idle",at:o.at,f:faceOf(id,v),rev:t===8,cmb:t===8?2:t===9?3:t>=10&&t<=12?t-9:t>=13&&t<=15?t-12:1};}
   /* the dungeon: stone floor, the walls, torches that flare on the beat, the door; slides sideways between rooms */
   function under(g){
     if(!dunOn())return;var now=performance.now(),s=sc(),y0=FLOOR*H,sk=0,off=0,pl=Math.pow(1-Math.max(0,BEAT.phase(now)||0),2);
@@ -6839,6 +6969,17 @@ var DUNGEON=(function(){
   function draw(g){
     if(!dunOn())return;var now=performance.now(),s=sc();
     if(!scrollAt)mobs.slice().sort(function(a,b){return a.y-b.y;}).forEach(function(o){spider(g,o,now);});
+    booms.forEach(function(b){var a=(now-b.t)/500,x=b.x*W,y=b.y*H;g.save();
+      if(b.k==="slam"){g.globalAlpha=Math.max(0,0.8*(1-a));g.strokeStyle="#ffe7a8";g.lineWidth=s*2;g.beginPath();g.ellipse(x,y,b.r*(0.4+a),b.r*(0.4+a)*0.6,0,0,Math.PI*2);g.stroke();}
+      else if(b.k==="aoe"){g.globalAlpha=Math.max(0,0.85*(1-a));g.fillStyle="rgba(160,110,255,.35)";g.beginPath();g.ellipse(x,y,b.r*(0.3+0.7*Math.min(1,a*3)),b.r*(0.3+0.7*Math.min(1,a*3))*0.6,0,0,Math.PI*2);g.fill();g.strokeStyle="#d7b8ff";g.lineWidth=s*2;g.stroke();}
+      else if(b.k==="tp"){g.globalAlpha=Math.max(0,1-a*1.6);g.fillStyle="#b98cff";for(var q=0;q<10;q++){var an=q/10*Math.PI*2+a*3;g.fillRect(Math.round(x+Math.cos(an)*s*(4+a*12))-s,Math.round(y-s*8+Math.sin(an)*s*(6+a*10))-s,s*2,s*2);}}
+      else{g.globalAlpha=Math.max(0,1-a*2);g.fillStyle=b.k==="mmhit"?"#e6d4ff":"#fff2c4";for(var q2=0;q2<6;q2++){var an2=q2/6*Math.PI*2;g.fillRect(Math.round(x+Math.cos(an2)*s*(2+a*8))-s/2,Math.round(y+Math.sin(an2)*s*(2+a*8))-s/2,s,s);}}
+      g.restore();});
+    if(on&&st==="aoe"){var mA=me();if(mA){var ka=Math.min(1,(now-stAt)/AOE);g.save();g.strokeStyle="rgba(200,160,255,"+(0.4+0.4*ka).toFixed(2)+")";g.lineWidth=s;g.setLineDash([s*2,s*2]);g.beginPath();g.ellipse(mA.x*W,mA.y*H,reach()*2.1*ka,reach()*2.1*ka*0.6,0,0,Math.PI*2);g.stroke();g.restore();}}   /* the blast gathering */
+    shots.forEach(function(sh){var x=sh.x*W,y=sh.y*H;g.save();if(sh.k==="arrow"){var ca=Math.cos(sh.a),sa=Math.sin(sh.a),L=s*9;g.strokeStyle="#7a5230";g.lineWidth=Math.max(1,s*0.9);g.beginPath();g.moveTo(x-ca*L,y-sa*L);g.lineTo(x,y);g.stroke();
+        g.fillStyle="#dfe8f5";g.beginPath();g.moveTo(x+ca*s*3,y+sa*s*3);g.lineTo(x-sa*s*1.5,y+ca*s*1.5);g.lineTo(x+sa*s*1.5,y-ca*s*1.5);g.closePath();g.fill();g.fillStyle="#ff5a6e";g.fillRect(Math.round(x-ca*L)-s,Math.round(y-sa*L)-s,s*2,s*2);}
+      else{g.globalCompositeOperation="lighter";[[5,0.18],[3,0.35],[1.6,0.9]].forEach(function(r){g.fillStyle="rgba(190,140,255,"+r[1]+")";ART.PX.disc?ART.PX.disc(g,x,y,s*r[0]):g.fillRect(x-s*r[0],y-s*r[0],s*r[0]*2,s*r[0]*2);});g.fillStyle="rgba(170,120,255,.35)";g.fillRect(Math.round(x-sh.vx*W*0.04)-s,Math.round(y-sh.vy*H*0.04)-s,s*2,s*2);}
+      g.restore();});
     sparkles(g);clangs=clangs.filter(function(c){return now-c.t<300;});clangs.forEach(function(c){var a=(now-c.t)/300;g.fillStyle=c.crit?"rgba(255,90,209,"+(1-a).toFixed(2)+")":"rgba(255,240,180,"+(1-a).toFixed(2)+")";var n=c.crit?10:6;for(var q=0;q<n;q++){var an=q/n*Math.PI*2,rr=s*(3+a*(c.crit?14:8));g.fillRect(Math.round(c.x+Math.cos(an)*rr)-s/2,Math.round(c.y-s*10+Math.sin(an)*rr)-s/2,c.crit?s*2:s,c.crit?s*2:s);}});   /* sparks: off a shield, or a CRIT burst */
     if(on){var m=me();if(m&&now<invTo&&Math.floor(now/90)%2){g.fillStyle="rgba(255,255,255,.25)";ART.PX.oval(g,m.x*W,m.y*H-s*10,s*7,s*11,0);}}
     /* hearts over each dancer's head (bots don't get hurt, so none for them); a downed dancer shows HELP!, and you see a ring fill as a friend picks you up */
@@ -6851,11 +6992,11 @@ var DUNGEON=(function(){
     pops=pops.filter(function(p){return now-p.t<1500;});pops.forEach(function(p,i){var a=1-Math.max(0,(now-p.t-700)/800),x=p.x!==undefined?p.x*W:W/2,y=p.y!==undefined?p.y*H-s*14:H*0.45+i*26;y-=(now-p.t)/40;
       g.save();g.globalAlpha=Math.max(0,a);g.font="900 "+(p.big?Math.max(16,s*7):Math.max(12,s*5))+"px 'Silkscreen',ui-monospace,monospace";g.textAlign="center";g.lineWidth=3;g.strokeStyle="rgba(0,0,0,.85)";g.strokeText(p.txt,x,y);g.fillStyle=p.col;g.fillText(p.txt,x,y);g.restore();});
   }
-  window.ukDungeon=function(){var m=me();return{bots:Object.keys(botS).map(function(k){return [+botS[k].x.toFixed(2),+botS[k].y.toFixed(2)];}),scroll:!!scrollAt,on:on,st:st,cmb:cmb,rev:rev,face:face,room:room,hearts:hearts,score:score,kills:kills,door:doorOpen,mobs:mobs.filter(function(o){return !o.dead;}).map(function(o){return[+o.x.toFixed(3),+o.y.toFixed(3),o.hp];}),me:m?[+m.x.toFixed(3),+m.y.toFixed(3)]:null};};
+  window.ukDungeon=function(){var m=me();return{cls:cls,picked:picked,shots:shots.length,bots:Object.keys(botS).map(function(k){return [+botS[k].x.toFixed(2),+botS[k].y.toFixed(2)];}),scroll:!!scrollAt,on:on,st:st,cmb:cmb,rev:rev,face:face,room:room,hearts:hearts,score:score,kills:kills,door:doorOpen,mobs:mobs.filter(function(o){return !o.dead;}).map(function(o){return[+o.x.toFixed(3),+o.y.toFixed(3),o.hp];}),me:m?[+m.x.toFixed(3),+m.y.toFixed(3)]:null};};
   window.ukDungeonForce=function(o){if(o.hearts!==undefined){hearts=o.hearts;hud();}if(o.down){hearts=0;set("down");downTo=performance.now()+4000;reviveT=0;}if(o.mobs)mobs=o.mobs.map(function(q){return{x:q[0],y:q[1],hp:q[2]||2,hopAt:0,fx:q[0],fy:q[1],tx:q[0],ty:q[1],flash:0,kb:null,dead:0,leg:0,big:0};});if(o.face!==undefined)face=o.face;if(o.me)setMe(o.me[0],o.me[1]);if(o.inv!==undefined)invTo=performance.now()+o.inv;if(o.hearts!==undefined){hearts=o.hearts;if(st==="down")set("idle");hud();}};
   function armsAim(f,aL,aR){var o=[0.25,-0.25,0,0];setArm(o,f,"L",aL);setArm(o,f,"R",aR);return o;}   /* each hand its own way (a guitar: one on the neck, one strumming) */
   function twoHand(f,a){var o=[0.25,-0.25,0,0];setArm(o,f,"L",a);setArm(o,f,"R",a);return o;}   /* both hands on one big weapon */
-  return{armsFor:armsFor,guardFor:guardFor,twoHand:twoHand,armsAim:armsAim,downOf:function(id,v){return bladeOf(id,v,performance.now()).s==="down";},fin:fin,dodge:dodge,guard:guard,guardUp:guardUp,aim:aim,aimEnd:aimEnd,swordOf:swordOf,shieldOf:shieldOf,lungeOf:lungeOf,leanOf:leanOf,maxY:function(){return Y1;},rollOf:rollOf,rollDir:rollDir,blockDown:blockDown,blockUp:blockUp,roll:roll,start:start,stop:stop,tick:tick,btnDown:down0,btnUp:up0,under:under,draw:draw,wire:wire,looks:looks,facing:facing,dunOn:dunOn,reset:function(){},get on(){return on;},get st(){return st;}};
+  return{cls:function(){return cls;},picked:function(){return picked;},pickCls:pickCls,pickKey:pickKey,stick:stick,bowPull:bowPull,bowLet:bowLet,armsFor:armsFor,guardFor:guardFor,twoHand:twoHand,armsAim:armsAim,downOf:function(id,v){return bladeOf(id,v,performance.now()).s==="down";},fin:fin,dodge:dodge,guard:guard,guardUp:guardUp,aim:aim,aimEnd:aimEnd,swordOf:swordOf,shieldOf:shieldOf,lungeOf:lungeOf,leanOf:leanOf,maxY:function(){return Y1;},rollOf:rollOf,rollDir:rollDir,blockDown:blockDown,blockUp:blockUp,roll:roll,start:start,stop:stop,tick:tick,btnDown:down0,btnUp:up0,under:under,draw:draw,wire:wire,looks:looks,facing:facing,dunOn:dunOn,reset:function(){},get on(){return on;},get st(){return st;}};
 })();
 /* ============================================================
    SWEEP (supermarket sweep): the dance floor turns into a supermarket, seen from above. Everyone starts at the front
@@ -6891,7 +7032,7 @@ var SWEEP=(function(){
   function $(id){return document.getElementById(id);}
   /* everyone in a long-sleeved sweatshirt in their own shirt colour (the hoodie top: sleeves to the wrist, the front pocket) */
   function look(L){if(!L)return L;var c=LK&&LK.get(L);if(c)return c;c=Object.assign({},L,{top:2,held:0});if(LK)LK.set(L,c);return c;}
-  function sweepOn(){return GAME.mode==="sweep"||(typeof ROUND!=="undefined"&&ROUND.mode==="sweep");}
+  function sweepOn(){return GAME.mode?GAME.mode==="sweep":(typeof ROUND!=="undefined"&&ROUND.mode==="sweep");}
   function sc(){return Math.max(2,Math.round(Math.min(W/420,H/320)));}
   /* the host: at the front by the checkouts in his purple sweater, clapping you on, cheering every cart banked */
   var HOST={x:0.3,y:0.79},cheerAt=-1e9,cheerTxt="",CHEERS=["WHAT A SWEEP!","GO GO GO!","LOOK AT THAT CART!","KEEP SWEEPING!","FANTASTIC!"];
@@ -7401,7 +7542,7 @@ var BOATS=(function(){
   var on=false,u=0,v=0,vu=0,vv=0,hd=Math.PI/2,out=false,outAt=0,fallAt=0,boostAt=-1e9,score=0,pops=[],lastT=0,oth={},myHits={},seenOut={},survAt=0,lastBonus=false,splashes=[],dropAt=0,botB={},rivals=0;
   var tip=0,saves=0,saveAt=-1e9,graceTo=0,rnd=-1,edgeIn=false;   /* tip: how far over the lip you're leaning (1 = over you go); saves: earned by knock-offs */
   function $(id){return document.getElementById(id);}
-  function boatsOn(){return GAME.mode==="boats"||(typeof ROUND!=="undefined"&&ROUND.mode==="boats");}
+  function boatsOn(){return GAME.mode?GAME.mode==="boats":(typeof ROUND!=="undefined"&&ROUND.mode==="boats");}
   function T(k,d){try{var x=TUNE.v("bb."+k);return isFinite(x)?x:d;}catch(e){return d;}}
   function sc(){return Math.max(2,Math.round(Math.min(W/420,H/320)));}
   function input(){var x=(held.right?1:0)-(held.left?1:0),y=(held.down?1:0)-(held.up?1:0);if(joy.id!==null&&Math.hypot(joy.x,joy.y)>0.15){x=joy.x;y=joy.y;}var m=Math.hypot(x,y);if(m>1){x/=m;y/=m;}return{x:x,y:y};}
@@ -7508,6 +7649,9 @@ var BOATS=(function(){
       var dx=b.tg.u-b.u,dy=b.tg.v-b.v,d=Math.hypot(dx,dy)||1;b.vu+=dx/d*1.0*dt;b.vv+=dy/d*1.0*dt;var dr=Math.exp(-1.1*dt);b.vu*=dr;b.vv*=dr;
       if(br>R*0.78&&br<=R){var lp=1.2*(br-R*0.78)/(R*0.22);b.vu-=b.u/br*lp*dt;b.vv-=b.v/br*lp*dt;}
       var mdx=b.u-u,mdy=b.v-v,md=Math.hypot(mdx,mdy);if(!out&&md<BR*2&&md>1e-4){var nx=mdx/md,ny=mdy/md,rv=(b.vu-vu)*nx+(b.vv-vv)*ny;if(rv<0){b.vu+=nx*(-rv*0.95+0.25);b.vv+=ny*(-rv*0.95+0.25);}}
+      /* bots bump each other too, the same as they bump you (they used to sail through each other) */
+      Object.keys(botB).forEach(function(k2){if(k2===id)return;var o2=botB[k2];if(!o2||o2.out)return;var ex=b.u-o2.u,ey=b.v-o2.v,ed=Math.hypot(ex,ey);if(ed<BR*2&&ed>1e-4){var nx2=ex/ed,ny2=ey/ed,rv2=(b.vu-o2.vu)*nx2+(b.vv-o2.vv)*ny2;
+        if(rv2<0){var j=-rv2*0.95+0.25;b.vu+=nx2*j*0.5;b.vv+=ny2*j*0.5;o2.vu-=nx2*j*0.5;o2.vv-=ny2*j*0.5;}var pen=(BR*2-ed)*0.5;b.u+=nx2*pen;b.v+=ny2*pen;o2.u-=nx2*pen;o2.v-=ny2*pen;}});
       b.u+=b.vu*dt;b.v+=b.vv*dt;
       var alive=(out?0:1)+Object.keys(botB).filter(function(k){return !botB[k].out;}).length;
       var rb2=Math.hypot(b.u,b.v)||1e-6;b.tip=b.tip||0;
@@ -7586,7 +7730,7 @@ var BOATS=(function(){
     pops=pops.filter(function(p){var a3=(now-p.t)/1300;if(a3>1)return false;var me=viewers[myId];var px=me?me.x*W:W/2,py=me?me.y*H-s*34:H/2;g.globalAlpha=1-a3*a3;g.font="900 "+Math.max(14,s*6)+"px 'Silkscreen',ui-monospace,monospace";g.textAlign="center";g.lineWidth=3;PXEMO.draw(g,p.txt,px,py-a3*30,Math.max(14,s*6),"center",p.col,"rgba(0,0,0,.75)",3);return true;});
     g.globalAlpha=1;
   }
-  window.ukBoats=function(){return{on:on,out:out,score:score,tip:+tip.toFixed(2),saves:saves,rnd:rndAt(performance.now()),nr:nRounds(),R:+rad().toFixed(3),u:+u.toFixed(3),v:+v.toFixed(3),vu:+vu.toFixed(3),vv:+vv.toFixed(3),rivals:rivals,bots:Object.keys(botB).map(function(k){return[k,botB[k].out];})};};
+  window.ukBoats=function(){return{on:on,out:out,score:score,tip:+tip.toFixed(2),saves:saves,rnd:rndAt(performance.now()),nr:nRounds(),R:+rad().toFixed(3),u:+u.toFixed(3),v:+v.toFixed(3),vu:+vu.toFixed(3),vv:+vv.toFixed(3),rivals:rivals,bots:Object.keys(botB).map(function(k){return[k,botB[k].out,+botB[k].u.toFixed(3),+botB[k].v.toFixed(3)];})};};
   window.ukBoatsAt=function(a,b,c,d){u=a;v=b;vu=c||0;vv=d||0;};
   window.ukBoatsRam=function(){var ids=Object.keys(botB);if(!ids.length)return null;var b=botB[ids[0]],R=rad();b.u=R*0.8;b.v=0;b.vu=0;b.vv=0;b.tg={u:R*2,v:0};b.at=performance.now()+5000;u=R*0.8-BR*2.2;v=0;vu=1.6;vv=0;return ids[0];};window.ukBoatsSet=function(o){if(o.saves!==undefined)saves=o.saves;if(o.grace!==undefined)graceTo=performance.now()+o.grace;if(o.t0!==undefined)t0=performance.now()-o.t0;if(o.tip!==undefined)tip=o.tip;if(o.botsOut)Object.keys(botB).forEach(function(k){botB[k].out=true;});};
   return{start:start,stop:stop,tick:tick,boost:boost,under:under,draw:draw,wire:wire,looks:looks,facing:facing,isOut:isOut,boatsOn:boatsOn,reset:function(){dropAt=0;},get on(){return on;},get out(){return out;}};
@@ -7604,7 +7748,7 @@ var SWIM=(function(){
   var flk={low:0,used:false};
   var on=false,px=0,py=0,vx=0,vy=0,hd=0,score=0,pops=[],lastT=0,dashAt=-1e9,dashOk=false,lastBeat=-1,coins=[],cKey=null,taken={},firstIdx=0,botS={},spl=[],hintT=0;
   function $(id){return document.getElementById(id);}
-  function swimOn(){return GAME.mode==="swim"||(typeof ROUND!=="undefined"&&ROUND.mode==="swim");}
+  function swimOn(){return GAME.mode?GAME.mode==="swim":(typeof ROUND!=="undefined"&&ROUND.mode==="swim");}
   function T(k,d){try{var x=TUNE.v("sw."+k);return isFinite(x)?x:d;}catch(e){return d;}}
   function sc(){return Math.max(2,Math.round(Math.min(W/420,H/320)));}
   function K(){return Math.min(W,H);}
@@ -7623,18 +7767,18 @@ var SWIM=(function(){
   function start(round){on=true;score=0;pops=[];spl=[];taken={};coins=[];botS={};dashAt=-1e9;lastBeat=-1;
     var me=myId&&viewers[myId],A=area();px=(me?+me.x:0.5)*W;py=Math.max(A.y0,Math.min(A.y1,me?+me.y:0.6))*H;vx=vy=0;hd=0;
     document.body.classList.add("gaming-swim");$("swimUI").classList.add("on");hud();banner("🐠 COIN DIVE");btn(0);}
-  function stop(){on=false;document.body.classList.remove("gaming-swim");$("swimUI").classList.remove("on");}
+  function stop(){on=false;document.body.classList.remove("gaming-swim");$("swimUI").classList.remove("on");try{ART.dry();}catch(e){}}
   function banner(t){var b=$("swBanner");if(!b)return;PXEMO.set(b,t);b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");}
   function hud(){var h=$("swScore");if(h)h.textContent=score.toLocaleString();}
   function add(n,txt,col,x,y){score+=n;GAME.moshPts(n);hud();pops.push({t:performance.now(),txt:txt+" +"+n,col:col||"#fff",x:x,y:y});}
-  function btn(ph){var b=$("swDash");if(!b)return;var near=Math.min(ph,1-ph)<0.15;b.classList.toggle("beat",near);var sk=$("swStick");if(sk)sk.classList.toggle("beat",near);
-    var h=$("swHint");if(h&&performance.now()>hintT){hintT=performance.now()+500;h.textContent=window.matchMedia&&matchMedia("(pointer:coarse)").matches?"Left stick to swim · tap DASH on the beat for PERFECT":"Arrows / WASD to swim · CLICK to dash that way · on the beat = PERFECT";}}
+  function btn(ph){var b=$("swDash");if(!b)return;var near=false;b.classList.toggle("beat",near);var sk=$("swStick");if(sk)sk.classList.toggle("beat",near);   /* no beat timing in the swim: it is a collecting game */
+    var h=$("swHint");if(h&&performance.now()>hintT){hintT=performance.now()+500;h.textContent=window.matchMedia&&matchMedia("(pointer:coarse)").matches?"Left stick to swim · DASH for a burst · grab the notes!":"Arrows / WASD to swim · CLICK to dash that way · grab the notes!";}}
   /* DASH: a kick of speed the way you're going; right on the beat it's a big one */
   /* DASH: flick the stick (phone), click where you want to go (computer), or Space. It turns you that way and kicks you off:
      a sharp change of direction. Right on the beat it's a big one */
-  function dash(ang){if(!on)return;var now=performance.now(),P=per();if(now<dashAt+P*0.75)return;dashAt=now;var b=beatNow(),ph=((b%1)+1)%1,off=Math.min(ph,1-ph),i=input(),a=typeof ang==="number"?ang:i.m>0.2?Math.atan2(i.y,i.x):hd,k=K();
-    dashOk=off<T("perfect",0.13);var kick=(dashOk?0.85:0.32)*k,keep=Math.hypot(vx,vy)*0.35;vx=Math.cos(a)*(keep+kick);vy=Math.sin(a)*(keep+kick);hd=a;
-    if(dashOk){add(5,"PERFECT","#F5C518",px,py);spl.push({x:px,y:py,t:now,big:true});}else pops.push({t:now,txt:"OFF BEAT",col:"#9ab",x:px,y:py});}
+  function dash(ang){if(!on)return;var now=performance.now(),P=per();if(now<dashAt+450)return;dashAt=now;var b=beatNow(),ph=((b%1)+1)%1,off=Math.min(ph,1-ph),i=input(),a=typeof ang==="number"?ang:i.m>0.2?Math.atan2(i.y,i.x):hd,k=K();
+    dashOk=false;var kick=T("dash",0.6)*k,keep=Math.hypot(vx,vy)*0.35;vx=Math.cos(a)*(keep+kick);vy=Math.sin(a)*(keep+kick);hd=a;
+    spl.push({x:px,y:py,t:now,big:true});}
   document.addEventListener("pointerdown",function(e){if(!on||e.pointerType!=="mouse"||e.button!==0)return;var t=e.target;if(t&&t.closest&&t.closest("button,input,select,textarea,a,#chatPanel,#scoreBox,#roundBox,#swStick,#moveCtl"))return;
     dash(Math.atan2(e.clientY-py,e.clientX-px));},true);
   /* the right stick (phones): flick it from the middle out to the edge and you dash that way */
@@ -7656,7 +7800,7 @@ var SWIM=(function(){
     var A=area(),k=K(),i=input(),b=beatNow(),ph=((b%1)+1)%1,bi=Math.floor(b);
 
     /* swimming: a gentle pull the way you push, and on each beat a stroke that surges you forward over the first part of the beat */
-    var st=ph<0.45?Math.sin(ph/0.45*Math.PI):0,thrust=(T("glide",0.55)+st*T("stroke",2.4))*k*i.m;
+    var thrust=(T("glide",0.55)+T("stroke",0.75))*k*i.m;   /* a steady swim (it used to surge on each beat) */
     if(i.m>0.1){var a=Math.atan2(i.y,i.x);vx+=Math.cos(a)*thrust*dt;vy+=Math.sin(a)*thrust*dt;}
     var dr=Math.exp(-T("drag",1.5)*dt);vx*=dr;vy*=dr;
     var sp=Math.hypot(vx,vy),mx=T("max",0.8)*k*(now<dashAt+300?1.6:1);if(sp>mx){vx*=mx/sp;vy*=mx/sp;sp=mx;}
@@ -7668,8 +7812,8 @@ var SWIM=(function(){
     /* coins */
     var pos=songPos();if(pos!==null){var R=Math.max(18,sc()*10)*T("reach",1),P=per();
       for(var j=firstIdx;j<coins.length;j++){var o=coins[j];if(o.t>pos+P)break;if(o.t+life()<pos){if(j===firstIdx)firstIdx++;continue;}if(!visible(o,pos)||pos<o.t-P*0.3)continue;
-        if(Math.hypot(o.x*W-px,o.y*H-py)<R+(o.k==="g"?4:0)){claim(o,"me");var fresh=pos-o.t<2*P,onb=Math.min(ph,1-ph)<0.15,n=Math.round(o.v*(fresh?1:0.6)*(onb?2:1));
-          add(n,(o.k==="d"?"DROP ":o.k==="g"?"\uD83C\uDFB5 x2 ":"")+(onb?"ON BEAT":"NOTE"),onb?"#F5C518":o.k==="g"?"#FFD24D":"#fff",o.x*W,o.y*H);spl.push({x:o.x*W,y:o.y*H,t:now,col:"#FFE14D"});if(navigator.vibrate)try{navigator.vibrate(onb?25:12);}catch(e){}}}}
+        if(Math.hypot(o.x*W-px,o.y*H-py)<R+(o.k==="g"?4:0)){claim(o,"me");var fresh=pos-o.t<2*P,onb=false,n=Math.round(o.v*(fresh?1:0.6));
+          add(n,(o.k==="d"?"DROP ":o.k==="g"?"\uD83C\uDFB5 x2 ":"")+"NOTE",o.k==="g"?"#FFD24D":"#fff",o.x*W,o.y*H);spl.push({x:o.x*W,y:o.y*H,t:now,col:"#FFE14D"});if(navigator.vibrate)try{navigator.vibrate(onb?25:12);}catch(e){}}}}
     me.tx=me.x=px/W;me.ty=me.y=py/H;sendPos(me.x,me.y);
     me.dance=4;GAME.moshPose([2.4,-2.4,0.3,-0.3]);if(GAME.poseNow)GAME.poseNow();
     btn(ph);if(LBOTS())botTick(dt,now,pos);
@@ -7722,7 +7866,7 @@ var RUN=(function(){
   var on=false,cv=null,g=null,ui=null,lv=null,lag=0,jumpAt=-9,slideAt=-9,hurtAt=-9,score=0,combo=0,best=0,passed=0,lastB=0,pops=[],botS={},done=false,notesGot={},nextOb=0;
   var JD=0.92,JH=1.75,SD=0.85;
   function $(id){return document.getElementById(id);}
-  function runOn(){return GAME.mode==="run"||(typeof ROUND!=="undefined"&&ROUND.mode==="run");}
+  function runOn(){return GAME.mode?GAME.mode==="run":(typeof ROUND!=="undefined"&&ROUND.mode==="run");}
   function chart(){return ROUND.chart&&ROUND.chart();}
   function songPos(){var p=ROUND.pos();return p>-1e8?p:null;}
   function beatNow(){var c=chart(),p=songPos();if(c&&p!==null)return ART.PIPE.beatAt(c,p);return GAME.beatPos();}
@@ -7860,7 +8004,7 @@ var WALK=(function(){
   /* how long a full-speed run takes. In a show the host sends how long this game has (a slot of 60 to 90 s in the song), and the race is
      fitted to it so a typical finish lands just inside it; otherwise the tuning value. Same sum as server/bots.js wkTime. */
   function raceTime(){var c=ROUND.chart&&ROUND.chart(),g=c&&c.gameMs>0?c.gameMs:0;return g?Math.max(45,Math.min(90,(g/1000-6)*0.8)):T("time");}
-  function walkRound(){return GAME.mode==="walk"||(typeof ROUND!=="undefined"&&ROUND.mode==="walk");}
+  function walkRound(){return GAME.mode?GAME.mode==="walk":(typeof ROUND!=="undefined"&&ROUND.mode==="walk");}
   /* the song's beat, from the chart's beat times when there are some (the same on every screen) */
   function songPos(){var p=ROUND.pos();return p>-1e8?p:-1e9;}
   function beatAt(pos){
@@ -8032,7 +8176,7 @@ var PIPE=(function(){
   var keyLane=0,prevU=0,boostT=0,on=false,phi=0,A=0.3,lean=0,keyLean=0,air=null,r=0,score=0,combo=0,superK=0,bailUntil=0,lastT=0,lastBeat=-1,pressedBeat={},trick=0,stance=0,stanceT=0,stances={},pops=[],warp=0,warpAt=-1e9,wasRound=false,lane=0.6,grp=null,swipe=null,wasWin=false,lastJudgeT=0,bots={},rem={},tuck=false,charge=0,prX=0,prY=0,camC=0.5,myDir=1,lastXW=0.5,camT=0,grind=null,rs={x:0,y:0},prevRs={x:0,y:0},rsHoldT=0,rsHoldSign=0,kh={},padDown=false;
   function $(id){return document.getElementById(id);}
   function T(k){return TUNE.v("pp."+k);}
-  function pipeRound(){return GAME.mode==="pipe"||(typeof ROUND!=="undefined"&&ROUND.mode==="pipe");}
+  function pipeRound(){return GAME.mode?GAME.mode==="pipe":(typeof ROUND!=="undefined"&&ROUND.mode==="pipe");}
   function songPos(){var p=ROUND.pos();return p>-1e8?p:-1e9;}
   function beatAt(pos){return PP.beatAt(ROUND.chart&&ROUND.chart(),pos);}
   function wallPx(){return H*0.14*warp;}   /* lower walls than before: a wide, shallow pipe */
@@ -8368,7 +8512,7 @@ var SKI=(function(){
   var cv=null,g=null;
   function $(id){return document.getElementById(id);}
   function T(k){return TUNE.v("ski."+k);}
-  function skiRound(){return GAME.mode==="ski"||(typeof ROUND!=="undefined"&&ROUND.mode==="ski");}
+  function skiRound(){return GAME.mode?GAME.mode==="ski":(typeof ROUND!=="undefined"&&ROUND.mode==="ski");}
   function songPos(){var p=ROUND.pos();return p>-1e8?p:-1e9;}
   function beatAt(pos){return ART.PIPE.beatAt(ROUND.chart&&ROUND.chart(),pos);}
   function halfW(yy){return SK.halfW(yy);}
@@ -8778,7 +8922,7 @@ var CTFG=(function(){
   var sTight=false;   /* kart soccer: R1 held, a little slower, much sharper turning */
   var CW=null,sKw=0,soc=false,sZ=0,sVz=0,sBoostHeld=false,sFlipped=false,sHop=-1e9,sFlip=-1e9,sFlipA=0,sFlipK="f",sFlipS=0,REMFL={},sHeld=false,sBoost=1,sBoosting=false,sLastSrv=0,sBall=null,sPred=0,C=ART.CTF,kart=false,ka=0,ma=0,kv=0,nitroT=0,kfx=[],drift=false,dCharge=0,dDir=0,boostT=0,launchCd=0,hopT=0,sparks=[],spr={e:1,on:false},sprWant=false,on=false,map=null,I=null,st=null,me={x:0,y:0},push=[0,0],hold=0,lastT=0,team=0,others={},bots={},banT=0,roundN=0,face=0,cv=null,g=null,GO_BEAT=8;
   function $(id){return document.getElementById(id);}
-  function ctfRound(){return GAME.mode==="ctf"||(typeof ROUND!=="undefined"&&ROUND.mode==="ctf");}
+  function ctfRound(){return GAME.mode?GAME.mode==="ctf":(typeof ROUND!=="undefined"&&ROUND.mode==="ctf");}
   function songPos(){var p=ROUND.pos();return p>-1e8?p:-1e9;}
   function beat(){var p=songPos();return p>-1e8?ART.PIPE.beatAt(ROUND.chart&&ROUND.chart(),p):-99;}
   var goCnt=-1;
@@ -9118,7 +9262,7 @@ var PUSHG=(function(){
       shakeAt=-1e9,cmb=0,swEnd=0,wallOn=false,wantWall=false,dead=false,deadSeen=0,hudSig="",won=-1,lastTick=0,ptsSent=0,spect=false,WATCH=null;
   var COMBO=600,SWDUR=[0,320,240,420],COMBO_REST=380;   /* the breather after a 3rd hit (it was missing: the 3rd hit of the Bassist and Blade dancer combos threw an error and never went out) */
   function $(id){return document.getElementById(id);}
-  function pushRound(){return GAME.mode==="push"||(typeof ROUND!=="undefined"&&ROUND.mode==="push");}
+  function pushRound(){return GAME.mode?GAME.mode==="push":(typeof ROUND!=="undefined"&&ROUND.mode==="push");}
   function songPos(){var p=ROUND.pos();return p>-1e8?p:-1e9;}
   function beat(){var p=songPos();return p>-1e8?ART.PIPE.beatAt(ROUND.chart&&ROUND.chart(),p):-99;}
   function going(){return beat()>=GO_BEAT&&st&&st.win<0;}
@@ -9281,7 +9425,7 @@ var PUSHG=(function(){
   var xpLog=null;   /* this game: seconds on each hero and score when you took it */
   function xpTrack(now){if(!st||!myId||spect)return;var c=st.cls[myId];if(!c)return;xpLog=xpLog||{t:{},at:now,c:c,s0:st.score[myId]||0};var L=xpLog;L.t[L.c]=(L.t[L.c]||0)+(now-L.at)/1000;L.at=now;if(c!==L.c){L.c=c;}}
   function xpEnd(win){var now=performance.now();xpTrack(now);if(!xpLog)return null;var L=xpLog,c=st.cls[myId],tot=0;xpLog=null;for(var k in L.t)tot+=L.t[k];if(tot<20)return null;
-    var gain=Math.round((st.score[myId]||0)/6)+(win?150:60),res=[];for(var k2 in L.t){var share=Math.round(L.t[k2]*1.2)+(k2===c?gain:0);if(share>0)res.push(giveXp(k2,share));}var sum=0;res.forEach(function(x){sum+=x.n;});mainXp=sum?PLEVEL.add(sum):null;return res;}
+    var gain=Math.round((st.score[myId]||0)/6)+(win?150:60),res=[];for(var k2 in L.t){var share=Math.round((Math.round(L.t[k2]*1.2)+(k2===c?gain:0))*(1+(window.ukRoomBoost?ukRoomBoost():0)));   /* a live performer on stage: the room XP boost */if(share>0)res.push(giveXp(k2,share));}var sum=0;res.forEach(function(x){sum+=x.n;});mainXp=sum?PLEVEL.add(sum):null;return res;}
   var mainXp=null;
   var TICO={skin:"\u{1F3A8}",skill:"\u26A1",weapon:"\u{1F52B}",up:"\u2B06",variant:"\u{1F49A}",trail:"\u2728"};
   function rewardsHtml(c){var xp=xpOf(c),t=P.tierOf(xp),nx=t<10?P.XPAT(t+1):P.XPAT(10),pv=P.XPAT(t),f=t>=10?1:(xp-pv)/(nx-pv),L=myLoad(c),A=P.ALTW[c],V=P.VARIANT[c],h='<div class="pk-rw"><div class="rw-h">REWARDS TRACK · LEVEL '+t+'/10<span>'+(t<10?xp+' / '+nx+' XP':'MAXED')+'</span></div><div class="rw-bar"><i style="width:'+Math.round(f*100)+'%"></i></div><div class="rw-track">';
@@ -9327,6 +9471,23 @@ var PUSHG=(function(){
   function closeRewards(){var b=$("pushPick");if(!b)return;b.classList.remove("on","jam","split");b.innerHTML="";pkPrev=null;if(typeof PAD!=="undefined"&&PAD.focus)PAD.focus(null);if(rwHome&&b.parentNode!==rwHome)rwHome.appendChild(b);}
   window.ukHeroes=openRewards;
   (function(){var hb=document.getElementById("heroBtn");if(hb)hb.onclick=function(e){e.preventDefault();hb.blur();openRewards();};})();
+  /* ===== the PERFORMER screen (perf.js): your level, the 30-level track, career stats, best song. Testing: switch the locks on
+     (a player from before the track has everything open) and set your level ===== */
+  (function(){var pb=document.getElementById("perfBtn");if(!pb)return;
+    function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+    function paint(o){var st=UKPERF.state(),k=st.next?Math.max(0,Math.min(1,(st.xp-st.prev)/(st.next-st.prev))):1,N=UKPERF.CLAP,S=st.stats||{};
+      var tiles=UKPERF.TRACK.map(function(r,i){var l=i+1,got=st.level>=l,soon=r[2].every(function(x){return x.indexOf("soon:")===0;});return '<div class="pf-tile'+(got?' got':'')+(soon?' soon':'')+'"><i>'+l+'</i><b>'+esc(r[0])+'</b><small>'+esc(r[1])+(soon?' · coming soon':'')+'</small><em>'+UKPERF.XPT[i].toLocaleString()+' XP</em></div>';}).join("");
+      var fav="";if(S.inst){var bk=null,bn=0;for(var q in S.inst)if(S.inst[q]>bn){bn=S.inst[q];bk=q;}if(bk)fav=bk;}
+      o.querySelector(".pf-body").innerHTML='<div class="pf-head"><div class="pf-lv">LEVEL '+st.level+'</div><div class="pf-xp">'+st.xp.toLocaleString()+' XP'+(st.next?' · next level at '+st.next.toLocaleString():' · MAX')+'</div><div class="pf-bar"><i style="width:'+Math.round(k*100)+'%"></i></div>'+'<div class="pf-gn">♪ '+UKPERF.notes()+' golden note'+(UKPERF.notes()===1?'':'s')+' to spend <button data-a="shop">🛒 Instrument shop</button></div>'+(st.free?'<div class="pf-note">You played before the track came in, so everything is unlocked. Switch the locks on below to try it as a new performer.</div>':'')+'</div>'+
+        '<div class="pf-st"><span>Songs performed <b>'+(st.songs||0)+'</b></span><span>Ovations <b>'+(S.ovations||0)+'</b></span><span>Encores <b>'+(S.encores||0)+'</b></span><span>Crowd reactions <b>'+(S.reacts||0)+'</b></span><span>Notes <b>'+(S.notes||0).toLocaleString()+'</b></span>'+(st.best?'<span>Best song <b>'+esc(st.best.title||"untitled")+' · '+N[st.best.clap].n+' · '+st.best.xp+' XP</b></span>':'')+'</div>'+
+        '<div class="pf-h">THE TRACK</div><div class="pf-grid">'+tiles+'</div>'+
+        '<div class="pf-h">TESTING</div><div class="pf-test">'+(st.grand?'<button data-a="test">'+(st.test?'🔒 Locks ON (as a new performer): turn off':'🔓 Locks off: turn on to test')+'</button>':'')+'<label>Set level <select data-a="lv">'+[0].concat(UKPERF.XPT.map(function(x,i){return i+1;})).map(function(l){return '<option value="'+l+'"'+(l===st.level?' selected':'')+'>'+l+'</option>';}).join("")+'</select></label><button data-a="reset">Reset the track</button></div>';}
+    function openP(){var o=document.getElementById("perfOv");if(!o){o=document.createElement("div");o.id="perfOv";o.innerHTML='<div class="pf-in"><div class="pf-top"><span>🎤 PERFORMER</span><button class="pf-x">CLOSE</button></div><div class="pf-body"></div></div>';document.body.appendChild(o);
+        o.querySelector(".pf-x").onclick=function(){o.classList.remove("on");};o.addEventListener("click",function(e){var tg=e.target&&e.target.closest?e.target.closest("[data-a]"):null,a=tg&&tg.getAttribute("data-a");if(a==="shop"){location.href="index.html?shop";return;}if(a==="test"){var st=UKPERF.state();UKPERF.setTest(!st.test);paint(o);}if(a==="reset"){UKDLG.ask("Reset your performer track to level 0?").then(function(y){if(y){UKPERF.reset();paint(o);}});}});
+        o.addEventListener("change",function(e){if(e.target.getAttribute("data-a")==="lv"){var l=+e.target.value;UKPERF.setXp(l?UKPERF.XPT[l-1]:0);paint(o);}});}
+      paint(o);o.classList.add("on");}
+    pb.onclick=function(e){e.preventDefault();pb.blur();openP();};window.ukPerfScreen=openP;
+    var sb=document.getElementById("shopBtn");if(sb)sb.onclick=function(e){e.preventDefault();location.href="index.html?shop";};})();
   window.ukHeroRewards=function(){openRewards();};
   window.addEventListener("keydown",function(e){if(e.key==="Escape"){var b=$("pushPick");if(b&&b.classList.contains("jam"))closeRewards();}});
   function closePick(){pickOpen=false;pickFor=null;pkPrev=null;if(typeof PAD!=="undefined"&&PAD.focus&&!NPRIM)PAD.focus(null);var cl=curLP();if(cl)cl.ch=null;if(NPRIM)return;document.body.classList.remove("pu-picking");var b=$("pushPick");if(b)b.classList.remove("on");}
@@ -10045,7 +10206,11 @@ var PUSHG=(function(){
     if(left>0&&left<=10000){var sec=Math.ceil(left/1000),fr=1-(left/1000-(sec-1)),pop=fr<0.18?1+(0.18-fr)*2.2:1,col=sec<=3?"#E8505B":"#F5C518";
       g.save();g.globalAlpha=sec<=3?1:0.85;ART.pixText(g,String(sec),Wc/2,Hc*0.2,Math.round(z*2.2*pop),col,"center","#000");g.restore();}
     else if(left<=0){var fl=Math.floor(now/260)%2;g.save();ART.pixText(g,"OVERTIME",Wc/2,Hc*0.17,Math.round(z*1.3),fl?"#F5C518":"#E8505B","center","#000");
-      var ot=st.ot,pt=P.OT,bk=ot?Math.max(0,1-(Date.now()-ot.last)/pt.grace):1;if(st.cart.s==="idle"||bk<0.8){ART.pixText(g,"GET ON THE AMP!",Wc/2,Hc*0.17+z*12,Math.max(2,Math.round(z*0.6)),"#fff","center","#000");}g.restore();}}
+      /* the 4 s bar: how long till the team ahead wins with nobody from the team behind on the amp (full and blue while they're on it) */
+      var ol=P.otLeft?P.otLeft(st,Date.now()):null;if(ol!==null){var bw=Math.min(Wc*0.6,z*70),bh=Math.max(6,z*2.4),bx=Math.round(Wc/2-bw/2),by=Math.round(Hc*0.17+z*8),k=ol<0?1:ol/P.OT.grace,behind=st.ot&&st.ot.t!==undefined?st.ot.t:(st.ot&&st.ot.lead0),tcol=behind===0?"#E8505B":behind===1?"#4D8BFF":"#F5C518";   /* the team ahead (the one about to win) */
+        g.fillStyle="#000";g.fillRect(bx-3,by-3,bw+6,bh+6);g.fillStyle="#2a2440";g.fillRect(bx,by,bw,bh);g.fillStyle=ol<0?"#3DF2FF":(k<0.35&&fl?"#fff":tcol);g.fillRect(bx,by,Math.round(bw*k),bh);
+        ART.pixText(g,ol<0?"CONTESTED · KEEP IT":"GET ON THE AMP! "+(ol/1000).toFixed(1)+"s",Wc/2,by+bh+z*5,Math.max(2,Math.round(z*0.6)),"#fff","center","#000");}
+      g.restore();}}
   function drawView(Wc,Hc,TOP,BOT){var now=performance.now(),dn=Date.now(),V=camFramed(Wc,Hc,TOP,BOT)||C.cam(I,Wc,Hc,TOP,BOT,me,false,LAB?LAB.zoom:window.ukGZ("push")*(Wc>Hc&&Hc<560?0.66:Wc<1000?1:1));if(LAB)labFrame(now);   /* phone sideways: further out, so more of the fight shows; upright: a little closer */var shk=now-shakeAt<320?(1-(now-shakeAt)/320)*V.s*0.12:0;if(shk){V.ox+=Math.round((Math.random()-0.5)*2*shk);V.oy+=Math.round((Math.random()-0.5)*2*shk);}   /* a bit further out than capture the flag: more of the fight in view */lastV=V;
     g.save();g.beginPath();g.rect(0,TOP,Wc,Hc-TOP-BOT);g.clip();
     C.draw(g,map,I,V,now,null);P.drawTrack(g,I,V,st,now);
@@ -11470,8 +11635,9 @@ var ROUND=(function(){
     if(!rd||!rd.isBattle||rd.phase!=="play"||sat)return;
     var p=pos(),k=rd.b?BATTLE.live(rd.b,p,1200):-1,x=k>=0?rd.b.slots[k]:null;
     var mine=!!x&&x.w<0&&((ent(x.a)||{}).id===myId||(ent(x.b)||{}).id===myId);
-    if(mine&&rd.mode!=="free"){if(GAME.mode!==rd.mode||GAME.roundM!==k)GAME.start(rd.mode,{chart:rd.chart,n:rd.n,m:k,win:[x.start,x.end]});}
-    else if(GAME.mode!=="free")GAME.start("free",{chart:null,n:rd.n});
+    if(perfMe()){if(GAME.mode)GAME.stop();}
+    else if(mine&&rd.mode!=="free"){if(GAME.mode!==rd.mode||GAME.roundM!==k)GAME.start(rd.mode,{chart:rd.chart,n:rd.n,m:k,win:[x.start,x.end]});}
+    else if(GAME.mode!=="free"&&!perfMe())GAME.start("free",{chart:null,n:rd.n});
     document.body.classList.toggle("battle-match",mine);
   }
   function battleLine(nodes){
@@ -11608,7 +11774,9 @@ var ROUND=(function(){
     if(rd.phase==="countdown"){if(rd.link)linkCard();else drawCountdown();}
     else if(rd.phase==="vote")drawVote();
   }
-  function join(){if(!active())return;sat=false;if(rd.isBattle){GAME.start("free",{chart:null,n:rd.n});battleSync();}else GAME.start(rd.mode,{chart:rd.mode==="free"?null:rd.chart,n:rd.n,ski:rd.ski,track:rd.track,ctf:rd.ctf,kflag:rd.kflag,ksoc:rd.ksoc,push:rd.push});drawPlay();}
+  /* the host performing (Performer ON): they're the music, on the stage: no car, no dancer, no team in the games */
+  function perfMe(){return typeof STAGEUP!=="undefined"&&STAGEUP.perfMe&&STAGEUP.perfMe();}
+  function join(){if(!active()||perfMe())return;sat=false;if(rd.isBattle){GAME.start("free",{chart:null,n:rd.n});battleSync();}else GAME.start(rd.mode,{chart:rd.mode==="free"?null:rd.chart,n:rd.n,ski:rd.ski,track:rd.track,ctf:rd.ctf,kflag:rd.kflag,ksoc:rd.ksoc,push:rd.push});drawPlay();}
   function sitOut(){sat=true;if(active())drawPlay();}
   function cleanChart(c){
     if(!c||!Array.isArray(c.steps)||!Array.isArray(c.beats)||!(c.bpm>=30&&c.bpm<=300))return null;
@@ -11644,7 +11812,7 @@ var ROUND=(function(){
       if(m.b)setBattle({n:rd.n,b:m.b});                         /* joined after the bracket was drawn */
       if(first){
         clearInterval(alignT);alignT=setInterval(align,500);
-        if(!sat){if(rd.isBattle){GAME.start("free",{chart:null,n:rd.n});battleSync();}else GAME.start(rd.mode,{chart:rd.mode==="free"?null:rd.chart,n:rd.n,ski:rd.ski,track:rd.track,ctf:rd.ctf,kflag:rd.kflag,ksoc:rd.ksoc,push:rd.push});}
+        if(!sat&&!perfMe()){if(rd.isBattle){GAME.start("free",{chart:null,n:rd.n});battleSync();}else GAME.start(rd.mode,{chart:rd.mode==="free"?null:rd.chart,n:rd.n,ski:rd.ski,track:rd.track,ctf:rd.ctf,kflag:rd.kflag,ksoc:rd.ksoc,push:rd.push});}
         drawPlay();
       }
     }
@@ -12511,7 +12679,9 @@ var PRACTICE=(function(){
     n++;
     var go=function(c){
       if(my!==job)return;
+      if(!KQP&&c&&mode!=="push"&&+($("prLen")||{value:0}).value>0){var cdur=c.dur||0;if(cdur>100000)KQP={len:90000,lens:[90000],part:0,cap:1};}   /* like a show: the game gets up to 90 s of the song, round its big moment (the same cut the host makes) */
       if(KQP&&(KQP.seg||KQP.len)&&c)c=kqSlice(c,KQP);   /* Key Quest: half a song per minigame */
+      if(KQP&&KQP.cap&&c){c.gameMs=c.dur;}   /* the games that pace themselves to their length (the walk race, ski, boats) get the 90 s */
       chart=c;
       ROUND.onMsg({type:"round",phase:"countdown",n:n,mode:mode,ice:ice,kflag:kflag,ksoc:ksoc,battle:battle,title:title,chart:c,ms:secs*1000});
       document.body.classList.add("pr-count");
@@ -12553,7 +12723,7 @@ var PRACTICE=(function(){
     afterStart(my,lagMs);
   }
   /* the song has started (lagMs until its first moment is heard): the round's clock, the dancers, the scoring */
-  function afterStart(my,lagMs){
+  function afterStart(my,lagMs){try{CLAP.localStart();}catch(e){}
     document.body.classList.remove("pr-count");window.__skipPressed=false;
     playAt=performance.now()+lagMs;
     viewers.me.dance=0;bots.forEach(function(b){if(viewers[b.id])viewers[b.id].dance=mode==="free"||mode==="mosh"||mode==="skate"||mode==="keepy"||mode==="kart"||mode==="walk"||mode==="pipe"||mode==="ski"||mode==="ctf"||mode==="fish"||mode==="pond"||mode==="dungeon"||mode==="sweep"||mode==="boats"||mode==="swim"||mode==="run"||mode==="push"||battle?4:5;});
@@ -12672,7 +12842,7 @@ var PRACTICE=(function(){
   function PRACTICE_JOB(){return job;}
   function PRACTICE_END(my){if(my===job)endRound(my);}
   function PRACTICE_BUSY(){return document.body.classList.contains("pr-busy");}
-  function endRound(my){
+  function endRound(my){try{if(document.body.classList.contains("on-stage"))CLAP.localEnd(title);}catch(e){}
     if(battle){
       /* decide the match that was on, then the bracket placings */
       if(plan){var lk=BATTLE.live(plan,ROUND.pos()+1200,0);if(lk<0)lk=BATTLE.live(plan,ROUND.pos()-1000,0);if(lk>=0)bDecide(my,lk);}
@@ -13174,6 +13344,47 @@ var LIMB_LEN=ART.LIMB;
    Your instrument opens in the bottom half of the screen (the performer page's play pad, index.html?guest); on a computer the
    arrows and D / Space / E / 3 play it like the jam screen. A song starting sends everyone back to the floor.
    ============================================================ */
+/* ============================================================
+   THE APPLAUSE-O-METER (the performer rewards track, perf.js). When a song ends with someone performing it, the room gets 6 s
+   to applaud: a big APPLAUD button (Space / click / A on PC). The meter fills over the stage; where it lands pays the performer
+   100 to 1,000 XP (perf.js CLAP). In a room the server runs it (bots clap by how much the performer played, up to Loud);
+   in practice this page does, with the practice dancers clapping. The performer gets a card: the applause, the XP, the level bar.
+   ============================================================ */
+var CLAP=(function(){
+  var on=false,perf=[],fill=0,lv=0,taps=0,sendT=null,songAt=0,win={},notes=0,reacts=0,fx=0,local=null,el=null;
+  function $(id){return document.getElementById(id);}
+  function amPerf(){return perf.indexOf(myId)>=0;}
+  function ui(){if(!el){el=document.createElement("div");el.id="clapUI";el.innerHTML='<div class="cl-t">APPLAUSE-O-METER</div><div class="cl-bar"><i></i><b></b></div><div class="cl-lv"></div><button class="cl-btn">👏 APPLAUD!</button><div class="cl-sub"></div>';document.body.appendChild(el);
+      var b=el.querySelector(".cl-btn");b.addEventListener("pointerdown",function(e){e.preventDefault();e.stopPropagation();tap();});}
+    var N=UKPERF.CLAP;el.querySelector(".cl-bar i").style.width=Math.round(fill*100)+"%";el.querySelector(".cl-bar b").style.left=Math.round(fill*100)+"%";el.querySelector(".cl-lv").textContent=N[lv].n.toUpperCase();el.classList.toggle("hot",lv>=4);
+    el.querySelector(".cl-btn").style.display=amPerf()||!on?"none":"";el.querySelector(".cl-sub").textContent=amPerf()?"The crowd decides your XP…":on?"Tap as fast as you can!":"";}
+  function tap(){if(!on||amPerf())return;taps++;if(local)local.taps++;var b=el&&el.querySelector(".cl-btn");if(b){b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");}}
+  function open(m){on=true;perf=m.perf||[];fill=0;lv=0;taps=0;ui();el.classList.add("on");clearInterval(sendT);if(!local)sendT=setInterval(function(){if(taps>0){var n=Math.min(4,taps);taps-=n;wsSend({type:"clap",n:n});}},220);}
+  function done(f,l){on=false;clearInterval(sendT);fill=f;lv=l;ui();var mine=amPerf();setTimeout(function(){if(el)el.classList.remove("on");},mine?1200:2600);if(mine)award(l);perf=[];}
+  function award(l){var title="";try{title=(document.getElementById("jtSong")||{}).textContent||"";}catch(e){}
+    var r=UKPERF.addSong({clap:l,reacts:reacts,notes:notes,fx:fx,title:title,inst:""});notes=0;reacts=0;fx=0;card(r,l);}
+  function card(r,cl){var c=$("clapCard");if(!c){c=document.createElement("div");c.id="clapCard";document.body.appendChild(c);}var st=UKPERF.state(),N=UKPERF.CLAP,lv0=st.level,pr=st.prev,nx=st.next,k=nx?Math.max(0,Math.min(1,(st.xp-pr)/(nx-pr))):1;
+    c.innerHTML='<div class="cc-t">🎤 YOUR SET</div><div class="cc-r"><span>Applause: '+N[cl].n+'</span><b>+'+r.clapXp+'</b></div>'+(r.reacts?'<div class="cc-r"><span>Crowd reactions</span><b>+'+r.reacts+'</b></div>':'')+(r.powers?'<div class="cc-r"><span>Game moments</span><b>+'+r.powers+'</b></div>':'')+
+      '<div class="cc-r tot"><span>Performer XP</span><b>+'+r.gained+'</b></div><div class="cc-lv">Level '+lv0+(nx?' · '+(st.xp-pr)+' / '+(nx-pr):' · MAX')+'</div><div class="cc-bar"><i style="width:'+Math.round(k*100)+'%"></i></div>'+
+      (r.ups.length?r.ups.map(function(u){var w=UKPERF.unlocksAt(u);return '<div class="cc-up">⭐ LEVEL '+u+'! '+(w?w.label+(w.soon?' (coming soon)':''):'')+'</div><div class="cc-gn">+'+(UKPERF.notesEarned(u)-UKPERF.notesEarned(u-1))+' golden note ♪</div>';}).join(""):'')+'<button class="cc-x">OK</button>';
+    c.classList.add("on");c.querySelector(".cc-x").onclick=function(){c.classList.remove("on");};clearTimeout(c._t);c._t=setTimeout(function(){c.classList.remove("on");},r.ups.length?12000:7000);}
+  /* practice: this page runs it; the practice dancers clap by how much you played (up to Loud) */
+  function localStart(){songAt=Date.now();win={};notes=0;reacts=0;fx=0;}
+  function localEnd(title){if(!songAt)return;var now=Date.now(),len=now-songAt,nw=Math.max(1,Math.floor(len/10000)),w=Object.keys(win).length;songAt=0;
+    if(len<45000||w<Math.max(3,Math.ceil(nw/2)))return;var act=Math.min(1,notes/150),cap=Math.min(0.59,0.18+0.41*act),t0=now;
+    local={taps:0};perf=[myId];open({perf:perf});var iv=setInterval(function(){var k=Math.min(1,(Date.now()-t0)/4500);fill=cap*k;lv=UKPERF.clapLv(fill);ui();if(Date.now()-t0>=6000){clearInterval(iv);var l=lv;local=null;done(fill,l);}},150);}
+  document.addEventListener("keydown",function(e){if(!on||amPerf())return;var t=e.target,tg=t&&t.tagName;if(tg==="INPUT"||tg==="TEXTAREA")return;if(e.code==="Space"||e.code==="Enter"){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)tap();}},true);
+  window.ukClapMsg=function(m){CLAP.onMsg(m);};window.ukClapAward=function(l){award(l);};   /* tests */
+  window.ukClap=function(){return{on:on,fill:+fill.toFixed(2),lv:lv,perf:perf.slice(),notes:notes,win:Object.keys(win).length};};
+  return{onMsg:function(m){if(m.ph==="open")open(m);else if(m.ph==="live"){if(!on)open(m);fill=+m.fill||0;lv=m.lv|0;ui();}else if(m.ph==="done"){if(m.perf)perf=m.perf;done(+m.fill||0,m.lv|0);}},
+    note:function(){notes++;var b=songAt||(typeof ROUND!=="undefined"&&ROUND.active&&ROUND.active()?1:0);if(songAt)win[Math.floor((Date.now()-songAt)/10000)]=1;},
+    react:function(id){if(typeof STAGEUP!=="undefined"&&STAGEUP.perfMe&&document.body.classList.contains("on-stage"))reacts++;},
+    fx:function(){fx++;},localStart:localStart,localEnd:localEnd,tap:tap,get on(){return on;}};
+})();
+var CLAPACT={};
+/* the room XP boost on screen while a game's on: "Live performer +12% XP" */
+setInterval(function(){var b=document.getElementById("boostTag"),k=window.ukRoomBoost?ukRoomBoost():0,g=/(^| )gaming/.test(document.body.className);if(!b){b=document.createElement("div");b.id="boostTag";document.body.appendChild(b);}
+  b.style.display=k>0&&g?"block":"none";if(k>0)b.textContent="\uD83C\uDFA4 Live performer +"+Math.round(k*100)+"% XP";},1000);   /* when each stage player last played a note (a live performer = played in the last 20 s) */
 var STAGEUP=(function(){
   var list=[],song=false,me=false,root=0,V={},P={},el=function(id){return document.getElementById(id);};
   function toast(msg){var d=el("gsToast");if(!d){d=document.createElement("div");d.id="gsToast";d.style.cssText="position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:9999;padding:8px 14px;font:700 12px 'Silkscreen',ui-monospace,monospace;color:#fff;background:#140f26;border:3px solid #ff8ac8;box-shadow:3px 3px 0 #07040f;pointer-events:none;transition:opacity .4s";document.body.appendChild(d);}
@@ -13211,8 +13422,13 @@ var STAGEUP=(function(){
   function playPoly(m){var mi=+m.midi;if(!(mi>=0&&mi<=127))return;var k=m.id+":"+mi;offK(k);vis(m.id,m);if(!m.on||!audioReady)return;var ins=findInst(m.inst||"piano");if(!ins)return;if(ins.t==="samp"&&!samplers[ins.id]){loadSamp(ins.id);return;}var v=mkVoice(Tone.Frequency(mi,"midi").toNote(),ins.id,fxOf(m.id));if(v){v.atk();V[k]=v;}}
   function play(m){if(m.poly){playPoly(m);return;}off(m.id);vis(m.id,m);if(!m.on||!audioReady)return;var mi=+m.midi;if(!(mi>=0&&mi<=127))return;var ins=findInst(m.inst||"piano");if(!ins)return;if(ins.t==="samp"&&!samplers[ins.id]){loadSamp(ins.id);return;}
     var v=mkVoice(Tone.Frequency(mi,"midi").toNote(),ins.id,fxOf(m.id));if(!v)return;if(m.mode==="impact")v.ar("32n");else if(m.mode==="staccato")v.ar("16n");else v.atk();V[m.id]=v;}
+  /* the host as the performer (Performer ON): each note's direction (up / left / down / right on the pad or the arrow keys) goes to the
+     show's engine as an arrow key, so the performer steers the ball in Ball run and sends the waves in Dragon riders */
+  var pdHeld=null,AK={up:"ArrowUp",down:"ArrowDown",left:"ArrowLeft",right:"ArrowRight"};
+  function perfDir(m){if(!window.__perfHost||!window.PARTYHOST||!PARTYHOST.on)return;var w=null;try{w=PARTYHOST.eng&&PARTYHOST.eng()&&document.getElementById("partyEngine").contentWindow;}catch(x){}if(!w||!w.ukPerfKey)return;
+    if(m.poly)return;if(m.on){var d=typeof m.nk==="string"?AK[m.nk.split("-").pop()]:null;if(pdHeld&&pdHeld!==d)try{w.ukPerfKey(pdHeld,false);}catch(x){}pdHeld=d;if(d)try{w.ukPerfKey(d,true);}catch(x){}}else if(pdHeld){try{w.ukPerfKey(pdHeld,false);}catch(x){}pdHeld=null;}}
   window.addEventListener("message",function(e){var m=e.data,f=el("gFrame");if(!m||!m.uk||!f||e.source!==f.contentWindow)return;
-    if(m.uk==="gnote"){if(!me)return;vis(myId,m);wsSend({type:"gnote",on:m.on?1:0,midi:m.midi,inst:m.inst,mode:m.mode,poly:m.poly?1:undefined});}
+    if(m.uk==="gnote"){if(!me)return;perfDir(m);vis(myId,m);if(m.on)CLAP.note();wsSend({type:"gnote",on:m.on?1:0,midi:m.midi,inst:m.inst,mode:m.mode,poly:m.poly?1:undefined});}
     if(m.uk==="gleave"){leave();}
     if(m.uk==="gbig"){var w=el("gStage");if(w)w.classList.toggle("big",!!m.on);}
     if(m.uk==="gsnd"&&m.fx&&typeof m.fx==="object"){if(!me)return;wsSend({type:"stage-snd",fx:m.fx});}
@@ -13224,8 +13440,8 @@ var STAGEUP=(function(){
   function compact(){var f=el("gFrame"),w=el("gStage");try{f.contentWindow.postMessage({uk:"gcompact",on:!!(w&&w.classList.contains("pcx"))},"*");}catch(e){}}
   /* practice: no room to ask, so the stage is yours: up you go, on your own */
   function solo(){return document.body.classList.contains("practice");}
-  function join(){if(solo()){STAGEUP.onList({list:[{id:myId,inst:"piano"}],song:false});return;}wsSend({type:"stage-join"});}
-  function leave(){if(solo()){STAGEUP.onList({list:[]});return;}wsSend({type:"stage-leave"});close();}
+  function join(){if(solo()){STAGEUP.onList({list:[{id:myId,inst:"piano"}],song:false});return;}wsSend({type:"stage-join",lv:window.UKPERF?UKPERF.level():0});}
+  function leave(){if(solo()){STAGEUP.onList({list:[]});return;}if(phId&&phId===myId&&!(window.PARTYHOST&&PARTYHOST.on))wsSend({type:"perf-drop"});wsSend({type:"stage-leave"});close();}   /* a guest performer stepping down frees the room for another */
   function wire(){var b=el("stageBtn");if(b)b.onclick=function(e){e.preventDefault();b.blur();if(me)leave();else join();};
     var lv=el("gsLeave");if(lv)lv.onclick=leave;var gc=el("gsCtl");if(gc)gc.onclick=function(){var on=el("gStage").classList.toggle("pcx");gc.innerHTML=on?"&#9660; Hide controls":"&#9650; Controls";compact();};btn();}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",wire);else setTimeout(wire,0);
@@ -13235,11 +13451,16 @@ var STAGEUP=(function(){
       x=Math.max(30,Math.min(W-30,x));var kind=ART.INST.kindOf(ins?ins.id:"piano",ins&&ins.l);
       ART.INST.draw(ctx,x,py+s*4,s,v.look||lookOf(null,v.color,v.name),kind,{midi:p.midi,on:p.on,t0:p.t0,off:p.off,now:now,n:p.n});
       ctx.font="bold 13px 'Silkscreen',ui-monospace,monospace";ctx.textAlign="center";ctx.textBaseline="top";var ny=py+s*4+12*s+3+6*s;ctx.lineWidth=3;ctx.strokeStyle="rgba(0,0,0,.75)";ctx.strokeText(v.name,x,ny);ctx.fillStyle="#F5C518";ctx.fillText(v.name,x,ny);ctx.textBaseline="alphabetic";});}
-  return{onList:function(m){var was=me;list=(m&&m.list)||[];song=!!(m&&m.song);phId=(m&&m.ph)||"";me=onStage(myId);
+  window.ukPerfMe=function(){return me&&!!phId&&phId===myId;};   /* tests */
+  /* someone is performing: on the stage and played in the last 20 s (or the room's performer is up there) */
+  window.ukPerfLive=function(){var n=Date.now();return list.length>0&&(!!phId&&list.some(function(g){return g.id===phId;})||me||list.some(function(g){return CLAPACT[g.id]&&n-CLAPACT[g.id]<20000;}));};
+  /* the room XP boost: someone else performing on stage right now gives +10%, +1% for every 3 of their performer levels (+20% at most) */
+  window.ukRoomBoost=function(){var best=-1;list.forEach(function(g){if(g.id===myId)return;var a=CLAPACT[g.id];if(!a||Date.now()-a>20000)return;best=Math.max(best,g.lv|0);});return best<0?0:Math.min(0.2,0.1+Math.floor(best/3)*0.01);};
+  return{perfMe:function(){return me&&!!phId&&phId===myId;},onList:function(m){var was=me;list=(m&&m.list)||[];song=!!(m&&m.song);phId=(m&&m.ph)||"";me=onStage(myId);
       Object.keys(V).forEach(function(id){if(!onStage(id))off(id);});
       if(me&&!was)open();if(!me&&was){close();if(m&&(m.why==="song"||m.why==="game"))toast("A game's starting: back to the floor!");}if(me&&!was&&phId===myId&&gameNow())toast("You're the performer: play along while they play!");btn();},
     no:function(why){toast(why==="full"?"The stage is full (3 at a time)":"Not during a game: jump up between games");btn();},
-    note:function(m){if(m&&m.id&&onStage(m.id))play(m);},
+    note:function(m){if(m&&m.id&&onStage(m.id)){play(m);if(m.on)CLAPACT[m.id]=Date.now();}},
     snd:function(m){if(m&&m.id&&m.id!==myId)setFx(m.id,m.fx);},
     key:function(){var f=el("gFrame");if(me&&f&&f.contentWindow)try{f.contentWindow.postMessage({uk:"gkey",root:root,scale:perfScale},"*");}catch(e){}},
     set root(r){if(isFinite(r))root=r;},get root(){return root;},
@@ -13404,7 +13625,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a||document.body.classList.contains("watching"))return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill,start:start,get pos(){return a?a.currentTime:-1;}};
 })();window.ukMenuMusic=function(){return MENUMUSIC;};
-var PAGE_VERSION="1.82.652",SERVER_VERSION="";
+var PAGE_VERSION="1.82.665",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13439,7 +13660,7 @@ function showVersion(){var el=document.getElementById("verTag");if(!el)return;va
 showVersion();window.ukVersion=function(){showVersion();return document.getElementById("verTag").textContent;};
 var AVO=null,PERF_AT=null;   /* PERF_AT: where the performer is drawn this frame (for their speech bubble) */
 /* the roller rink is out while a skate round is on (or you're skating in practice) */
-function rinkOn(){return GAME.mode==="skate"||(typeof ROUND!=="undefined"&&ROUND.mode==="skate");}
+function rinkOn(){return GAME.mode?GAME.mode==="skate":(typeof ROUND!=="undefined"&&ROUND.mode==="skate");}
 /* the part of the song the performer's playing: a banner as each starts (the finale burns the dance games' border too) */
 var PART="";var PART_NAMES={intro:"🌅 INTRO",verse:"🎤 VERSE",chorus:"🔥 CHORUS",solo:"🎸 SOLO",bridge:"🌉 BRIDGE",breakdown:"🌑 BREAKDOWN",finale:"🎆 FINALE",outro:"🌙 OUTRO"};
 /* a little pixel speaker with sound waves, over someone talking on voice */
@@ -14327,7 +14548,7 @@ var DRAGON=(function(){
   function isOut(id,w){return id===myId?down:!!(w.sk&&w.sk.t===2);}
   return{seat:seat,isOut:isOut,maxY:maxY,spinning:spinning,start:start,stop:stop,tick:tick,msg:msg,hp:hp,over:over,enc:enc,isOutMe:isOutMe,wire:wire,under:under,draw:draw,hidePerf:hidePerf,perfPos:perfPos,get on(){return on;}};})();
 function LBOTS(){for(var k in viewers)if(k.indexOf("bot")===0)return true;return false;}   /* this screen's own practice dancers (the server's bots have normal ids) */
-function keepyOn(){return GAME.mode==="keepy"||(typeof ROUND!=="undefined"&&ROUND.mode==="keepy");}          /* set just before drawAvatar: {r: reaction pose, e: space / water pose} */
+function keepyOn(){return GAME.mode?GAME.mode==="keepy":(typeof ROUND!=="undefined"&&ROUND.mode==="keepy");}          /* set just before drawAvatar: {r: reaction pose, e: space / water pose} */
 var AVFLEX={},SKIPS=null;   /* SKIPS: how many in the room have pressed Skip timer this countdown */   /* per dancer: last arm angles, for the elbow follow-through */
 /* tests: draw one dancer onto a given canvas, facing dir, dancing fd {s,m,c} at beat bp (the audit of every dance in every direction) */
 window.ukDrawDancer=function(c2,x,y,sc,dir,fd,bp,look,color){var sv=ctx,sd=AVDIR,od=ART.dance;ctx=c2;AVDIR=dir;ART.dance=function(s0,m0,cc,b0){return od(s0,m0,cc,bp);};
@@ -14524,7 +14745,7 @@ window.ukJT=function(){return JT;};   /* test hook */
 var JN=[];
 setInterval(function(){
   var cv=document.getElementById("jtNotes");if(!cv)return;
-  var show=JT.video&&!JT.visuals&&!(vYT&&vYT.ad);cv.style.display=show?"block":"none";if(!show)return;
+  var pl=window.ukPerfLive&&ukPerfLive(),show=(JT.video||pl)&&!JT.visuals&&!(vYT&&vYT.ad);cv.style.display=show?"block":"none";if(!show)return;   /* with a performer the note roll shows even with no video */
   var g=cv.getContext("2d"),w=cv.width,h=cv.height,now=Date.now(),WIN=3500,nowX=w*0.86,list=JN.filter(function(n){return (n.t1||now)>now-WIN;}),lo=1e9,hi=-1e9;
   g.clearRect(0,0,w,h);g.fillStyle="rgba(0,0,0,.28)";g.fillRect(0,0,w,h);
   list.forEach(function(n){lo=Math.min(lo,n.m);hi=Math.max(hi,n.m);});if(!list.length){lo=55;hi=72;}if(hi-lo<12){var mid=(hi+lo)/2;lo=mid-6;hi=mid+6;}lo-=1;hi+=1;
@@ -14537,7 +14758,11 @@ setInterval(function(){
 function jumboTick(){
   var el=document.getElementById("bigScreen");if(!el)return;
   /* a YouTube video always plays on the Jumbotron, in view (YouTube's embed rules: the player can't be hidden or covered) */
-  var fx=SHOWFX||{},want=JT.video||fx.jumbo==="down"||(fx.jumbo!=="up"&&JT.visuals);
+  var pl=!!(window.ukPerfLive&&ukPerfLive()),fx=SHOWFX||{},want=JT.video||pl||fx.jumbo==="down"||(fx.jumbo!=="up"&&JT.visuals);   /* a performer on stage: the Jumbotron's always down (their video, notes or visuals) */
+  document.body.classList.toggle("perf-live",pl);
+  /* in a game whose own picture covers it, the Jumbotron moves to a corner, over the game */
+  var gm=/(^| )gaming-/.test(document.body.className),mini=false;if(pl&&want&&gm&&!el.classList.contains("ctfg")){if(el.classList.contains("jt-mini"))mini=true;else{var rb=el.getBoundingClientRect(),hit=rb.width>4?document.elementFromPoint(rb.left+rb.width/2,rb.top+rb.height/2):null;mini=!hit||!(hit===el||el.contains(hit));}}
+  if(!(pl&&want&&gm))mini=false;el.classList.toggle("jt-mini",mini);
   if(want!==el.classList.contains("on"))el.classList.toggle("on",want);
   document.getElementById("jtLogo").style.display=want&&!JT.video&&!JT.visuals?"flex":"none";
   document.body.classList.toggle("jt-top",want||!!fx.banner);
@@ -14980,8 +15205,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.652"></script>
-<script src="keyquest.js?v=1.82.652"></script>
+<script src="lab.js?v=1.82.665"></script>
+<script src="keyquest.js?v=1.82.665"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and

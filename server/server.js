@@ -149,6 +149,27 @@ function str(v, max) { return (typeof v === "string" ? v : "").replace(/[\u0000-
 function color(v) { return (typeof v === "string" && /^#[0-9a-fA-F]{3,8}$/.test(v)) ? v : "#D354A0"; }
 function unit(v) { v = +v; return isFinite(v) ? Math.max(0, Math.min(1, +v.toFixed(3))) : null; }
 
+/* ── the Applause-o-meter (the performer rewards track): when a song ends with someone performing it, everyone gets 6 s to
+   applaud. Each person's taps fill their share (36 taps = full, 60 at most counted); the meter is the average of the real people
+   in the room (not the performers). Bots clap too, by how much the performer played: they lift it to Loud at most (0.59).
+   The performer's own page turns the final level into XP. "Performing" = on stage, playing in at least half the song's
+   10-second windows (3 at least), the song 45 s or longer. ── */
+var CLAPAT = [0, 0.2, 0.4, 0.6, 0.8, 0.95];
+function clapLv(f) { var k = 0; for (var i = 0; i < CLAPAT.length; i++) if (f >= CLAPAT[i]) k = i; return k; }
+function stageAct(r, id, now) { if (!r.songAt) return; var a = r.sAct || (r.sAct = {}), o = a[id] || (a[id] = { n: 0, w: {} }); o.n++; o.w[Math.floor((now - r.songAt) / 10000)] = 1; }
+function applauseOpen(code) { var r = rooms[code]; if (!r || r.clap || !r.songAt) return; var now = Date.now(), len = now - r.songAt; if (len < 45000) return;
+  var nw = Math.max(1, Math.floor(len / 10000)), perf = [], act = 0;
+  Object.keys(r.sAct || {}).forEach(function(id) { var o = r.sAct[id]; if (r.viewers.has(id) && Object.keys(o.w).length >= Math.max(3, Math.ceil(nw / 2))) { perf.push(id); act = Math.max(act, Math.min(1, o.n / 150)); } });
+  if (!perf.length) return;
+  r.clap = { t0: now, end: now + 6000, taps: {}, perf: perf, act: act, timer: null };
+  broadcast(code, { type: "applause", ph: "open", ms: 6000, perf: perf, fill: 0 });
+  var tm = setInterval(function() { if (!rooms[code] || !rooms[code].clap) { clearInterval(tm); return; } applauseTick(code); }, 300); r.clap.timer = tm; }
+function clapFill(r) { var c = r.clap, sum = 0, n = 0, bots = 0;
+  r.viewers.forEach(function(v, id) { if (!v.ws || c.perf.indexOf(id) >= 0) return; if (v.ws.bot) { bots++; return; } n++; sum += Math.min(1, (c.taps[id] || 0) / 36); });
+  var real = n ? sum / n : 0, bf = bots ? Math.min(0.59, 0.18 + 0.41 * c.act) * Math.min(1, (Date.now() - c.t0) / 4500) : 0; return Math.max(real, bf); }
+function applauseTick(code) { var r = rooms[code], c = r && r.clap; if (!c) return; var f = clapFill(r);
+  if (Date.now() >= c.end) { clearInterval(c.timer); r.clap = null; broadcast(code, { type: "applause", ph: "done", fill: +f.toFixed(3), lv: clapLv(f), perf: c.perf }); return; }
+  broadcast(code, { type: "applause", ph: "live", fill: +f.toFixed(3), lv: clapLv(f) }); }
 function send(ws, msg) { try { ws.send(JSON.stringify(msg)); } catch (e) {} }
 
 /* real-time snapshots (positions, the Push state, the soccer ball) are replaced by the next one a moment later, so a
@@ -456,9 +477,9 @@ function share1000(list) {
   list.map(function(x, i) { return i; }).sort(function(a, b) { return (raw[b] - Math.floor(raw[b])) - (raw[a] - Math.floor(raw[a])); })
     .slice(0, 1000 - given).forEach(function(i) { list[i].pts++; });
 }
-/* Beat Battle overtime: the results wait until the amp game is decided (60 s at most) */
+/* Beat Battle overtime: the results wait until the amp game is decided (2 min at most) */
 function finishSettled(code) { var r = rooms[code], rd = r && r.round, c = rd && rd.push; if (!rd) return;
-  if (c && c.st && c.st.win < 0 && c.timer) { rd.otAt = rd.otAt || Date.now(); if (Date.now() - rd.otAt < 60000) { rd.timer = setTimeout(function() { finishSettled(code); }, 400); return; } }
+  if (c && c.st && c.st.win < 0 && c.timer) { rd.otAt = rd.otAt || Date.now(); if (Date.now() - rd.otAt < 125000) { rd.timer = setTimeout(function() { finishSettled(code); }, 400); return; } }
   roundFinish(code); }
 function roundFinish(code) {
   var r = rooms[code]; if (!r || !r.round) return;
@@ -689,7 +710,7 @@ var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.652";
+var VERSION = "1.82.665";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);
@@ -725,7 +746,9 @@ function viewerList(room) {
 /* JUMP ON STAGE: up to 3 viewers can play an instrument on stage between songs. Their notes go to the whole room.
    Starting a song (or a game) sends everyone back to the floor, and nobody can jump up while a song is on. */
 var STAGE_MAX = 3;
-function stageList(r) { return Object.keys(r.stage || {}).map(function(k) { return { id: k, inst: r.stage[k].inst || "" }; }); }
+function stageList(r) { return Object.keys(r.stage || {}).map(function(k) { return { id: k, inst: r.stage[k].inst || "", lv: r.stage[k].lv || 0 }; }); }   /* lv: their performer level (the room XP boost) */
+/* someone is performing in this room: the host (Performer ON) or a guest who claimed it, still in the room */
+function livePerf(r) { return !!(r.perfHostId && r.viewers.has(r.perfHostId)); }
 function gameOn(r) { var rd = r.round, ph = rd && rd.phase; return !!((ph && ph !== "off" && ph !== "result") || (r.match && !r.match.over)); }   /* a game is being played (jam = no game) */
 function stageSend(code, why) { var r = rooms[code]; if (!r) return; broadcast(code, { type: "stage", list: stageList(r), song: gameOn(r) ? 1 : 0, game: gameOn(r) ? 1 : 0, ph: r.perfHostId || "", why: why || "" }); }
 /* a game starting: the stage is the performer's. Performer ON from a phone: the host goes up and plays (out of the game);
@@ -783,6 +806,18 @@ function onMessage(ws, raw, isBinary) {
         near.push({ room: code, name: rm.performerName || "Host", n: n });
       } });
     send(ws, { type: "nearby", rooms: near.slice(0, 8) });
+    return;
+  }
+  /* ── Rooms that need a performer, for "Perform in a room" on the join screen: live rooms with players in them and nobody
+     performing (the host isn't, and no guest has claimed it). The host can switch the listing off (perf-listed). ── */
+  if (msg.type === "perf-list") {
+    if (!allow(ws, "pfl", 10, 1)) return;
+    var pl = [];
+    Object.keys(rooms).forEach(function(code) { var rm = rooms[code]; if (!rm.performer || rm.perfUnlisted || rm.kq || livePerf(rm)) return;
+      var n = 0, b = 0; rm.viewers.forEach(function(v) { if (v.ws.bot) b++; else n++; }); if (n + b < 1) return;
+      var rd = rm.round, mode = rd && rd.phase && rd.phase !== "off" ? (rd.mode || "") : ""; pl.push({ room: code, name: rm.performerName || "Host", n: n, bots: b, game: mode, song: rm.songOn ? 1 : 0 }); });
+    pl.sort(function(a, c) { return (c.n + c.bots) - (a.n + a.bots); });
+    send(ws, { type: "perf-list", rooms: pl.slice(0, 30) });
     return;
   }
   /* ── Key Quest rooms waiting for players, for "Find a game" (public ones only) ── */
@@ -989,12 +1024,16 @@ function onMessage(ws, raw, isBinary) {
     if (msg.type === "push-match") { if (msg.op === "start") matchStart(ws.room, msg); else if (msg.op === "stop") matchStop(ws.room); return; }   /* PUSH IT: best of 3 */
     if (msg.type === "kq-open") { var kr = rooms[ws.room]; if (kr.kq) kr.kq.open = !!msg.open; return; }   /* Key Quest: the game started (closed to new players) or back to the lobby */
     if (msg.type === "perf-host") {   /* the phone host's own page (engine) naming the host's player: Performer ON, they perform during games */
-      var phr = rooms[ws.room]; if (!phr || phr.performer !== ws) return; var old = phr.perfHostId && phr.viewers.get(phr.perfHostId);
+      var phr = rooms[ws.room]; if (!phr || phr.performer !== ws) return;
+      if (!msg.on && phr.perfGuest && phr.perfGuest === phr.perfHostId && phr.viewers.has(phr.perfGuest)) { var hv = str(msg.vid, 40); if (hv && phr.viewers.has(hv)) phr.hostVid = hv; return; }   /* a guest is performing: the host with Performer off leaves them be */
+      if (msg.on) phr.perfGuest = null;   /* the host takes the stage back */
+      var old = phr.perfHostId && phr.viewers.get(phr.perfHostId);
       if (old && old.ws) old.ws.watch = false;
       var vid = str(msg.vid, 40), pv = vid && phr.viewers.get(vid); if (pv) phr.hostVid = vid; phr.perfHostId = msg.on && pv ? vid : null;   /* hostVid: the host's own player, Performer on or off */
       if (pv && pv.ws) pv.ws.watch = !!phr.perfHostId;   /* sits out of the games (teams, matches): they're the music */
       if (phr.perfHostId && gameOn(phr)) stageForGame(ws.room); else stageSend(ws.room, ""); return;
     }
+    if (msg.type === "perf-listed") { var plr = rooms[ws.room]; if (plr && plr.performer === ws) plr.perfUnlisted = !msg.on; return; }   /* the host: list the room for performers, or not */
     if (msg.type === "pbot") { var pr = rooms[ws.room]; if (pr) { pr.pbotOn = !!msg.on; BOTS.perfBot(ws.room, pr.pbotOn && !pr.pPlayer); } return; }
     if (msg.type === "gvote-open") { gvoteOpen(ws.room, msg); return; }
     if (msg.type === "svote-open") { svoteOpen(ws.room, msg); return; }
@@ -1032,7 +1071,7 @@ function onMessage(ws, raw, isBinary) {
       if (["k", "s", "h", "b"].indexOf(msg.e) >= 0) { bo.e = msg.e; bo.i = (msg.i | 0) % 100000; bo.ms = Math.max(150, Math.min(2000, msg.ms | 0)); }
       broadcast(ws.room, bo, ws); return;
     }
-    if (msg.type === "song-on") { var so = rooms[ws.room]; so.songOn = !!msg.on; stageSend(ws.room, ""); return; }   /* songs no longer clear the stage: in jam anyone can play along */   /* a song starts: everyone off the stage */
+    if (msg.type === "song-on") { var so = rooms[ws.room]; if (msg.on) { so.songAt = Date.now(); so.sAct = {}; } else { if (so.songOn || so.songAt) applauseOpen(ws.room); so.songAt = 0; } so.songOn = !!msg.on; stageSend(ws.room, ""); return; }   /* a song that ends with someone performing it: the Applause-o-meter */   /* songs no longer clear the stage: in jam anyone can play along */   /* a song starts: everyone off the stage */
     if (msg.type === "state") rooms[ws.room].state = msg;
     if (msg.type === "video") { if (msg.action === "stop") rooms[ws.room].video = null; else { rooms[ws.room].video = msg; rooms[ws.room].videoAt = Date.now(); } }
     if (msg.type === "stream") rooms[ws.room].stream = msg.active ? msg : null;
@@ -1109,18 +1148,28 @@ function onMessage(ws, raw, isBinary) {
       var isPH = sr3.perfHostId && sr3.perfHostId === ws.viewerId;   /* the performing host: always allowed, never counts toward the 3 */
       if (!isPH && gameOn(sr3)) { send(ws, { type: "stage-no", why: "game" }); return; }
       if (!isPH && !sr3.stage[ws.viewerId] && Object.keys(sr3.stage).filter(function(k) { return k !== sr3.perfHostId; }).length >= STAGE_MAX) { send(ws, { type: "stage-no", why: "full" }); return; }
-      sr3.stage[ws.viewerId] = { inst: str(msg.inst, 40) || "" }; stageSend(ws.room, ""); return;
+      sr3.stage[ws.viewerId] = { inst: str(msg.inst, 40) || "", lv: Math.max(0, Math.min(30, msg.lv | 0)) }; stageSend(ws.room, ""); return;
     }
+    /* a player who came to perform (picked from "Perform in a room"): if nobody is performing, they're the performer: on the
+       stage through the games, out of the teams, the same as a host with Performer ON */
+    if (msg.type === "perf-claim") { var pc = rooms[ws.room]; if (!pc || ws.bot) return;
+      if (livePerf(pc) && pc.perfHostId !== ws.viewerId) { send(ws, { type: "perf-no", why: "taken" }); return; }
+      pc.perfHostId = ws.viewerId; pc.perfGuest = ws.viewerId; ws.watch = true; pc.stage = pc.stage || {}; pc.stage[ws.viewerId] = pc.stage[ws.viewerId] || { inst: "", lv: Math.max(0, Math.min(30, msg.lv | 0)) };
+      send(ws, { type: "perf-ok" }); broadcast(ws.room, { type: "chat", id: "performer", viewerId: "performer", perf: 1, name: "Stage", color: "#F5C518", text: "\uD83C\uDFA4 " + ws.viewerName + " is performing" });
+      if (gameOn(pc)) stageForGame(ws.room); else stageSend(ws.room, ""); return; }
+    if (msg.type === "perf-drop") { var pd = rooms[ws.room]; if (pd && pd.perfGuest === ws.viewerId) { pd.perfGuest = null; if (pd.perfHostId === ws.viewerId) pd.perfHostId = null; ws.watch = false; if (pd.stage) delete pd.stage[ws.viewerId]; stageSend(ws.room, ""); } return; }
     if (msg.type === "stage-leave") { var sr4 = rooms[ws.room]; if (sr4.stage && sr4.stage[ws.viewerId]) { delete sr4.stage[ws.viewerId]; stageSend(ws.room, ""); } return; }
     if (msg.type === "gnote") {   /* a note from someone on stage, for everyone (the performer too) */
       var sr5 = rooms[ws.room]; if (!sr5.stage || !sr5.stage[ws.viewerId] || !allow(ws, "gnote", 80, 50)) return;
       var gm = +msg.midi, gi = str(msg.inst, 40) || "";
       if (msg.on && !(gm >= 0 && gm <= 127)) return;
       if (gi) sr5.stage[ws.viewerId].inst = gi;
+      if (msg.on) stageAct(sr5, ws.viewerId, Date.now());
       if (msg.poly && !(gm >= 0 && gm <= 127)) return;
       broadcast(ws.room, { type: "gnote", id: ws.viewerId, on: msg.on ? 1 : 0, midi: msg.on || msg.poly ? gm : 0, inst: gi, mode: str(msg.mode, 10) || "sustain", poly: msg.poly ? 1 : undefined }, ws);   /* poly: chords, each key on and off by its note */
       return;
     }
+    if (msg.type === "clap") { var cr = rooms[ws.room], cc = cr && cr.clap; if (!cc || !ws.viewerId || cc.perf.indexOf(ws.viewerId) >= 0) return; cc.taps[ws.viewerId] = Math.min(60, (cc.taps[ws.viewerId] || 0) + Math.max(0, Math.min(4, msg.n | 0))); return; }   /* applause taps, a few at a time */
     if (msg.type === "chat") {
       var text = str(msg.text, 300);
       if (!text || !allow(ws, "chat", 12, 3)) return;
@@ -1278,7 +1327,7 @@ function onMessage(ws, raw, isBinary) {
       if (pv) { pv.pose = a; pv.combo = combo; pv.fd = fd; var prd = rooms[ws.room].round; if (prd && prd.phase === "play") pv.danced = true; }
       var pm = { type: "pose", id: ws.viewerId, a: a, c: combo }; if (fd) pm.fd = fd;
       /* on the roller rink: height in the air (0-60), a wipe-out, the trick (0-4) */
-      if (msg.sk && typeof msg.sk === "object") pm.sk = { h: intIn(msg.sk.h, 0, 60, 0), f: intIn(msg.sk.f === true ? 1 : msg.sk.f, 0, 7, 0), t: intIn(msg.sk.t, 0, 9, 0), hp: intIn(msg.sk.hp, 0, 5, 0), a: intIn(msg.sk.a, -9, 9, 0), d: intIn(msg.sk.d, 0, 11, 7), cx: intIn(msg.sk.cx, 0, 1000, 0), cy: intIn(msg.sk.cy, 0, 1000, 0), cf: intIn(msg.sk.cf, 0, 7, 0) };   /* the supermarket: where a parked cart is; f: a flag, or which way you face (the dungeon); hp: hearts (the dungeon) */
+      if (msg.sk && typeof msg.sk === "object") pm.sk = { h: intIn(msg.sk.h, 0, 60, 0), f: intIn(msg.sk.f === true ? 1 : msg.sk.f, 0, 7, 0), t: intIn(msg.sk.t, 0, 19, 0), c: intIn(msg.sk.c, 0, 4, 0), hp: intIn(msg.sk.hp, 0, 5, 0), a: intIn(msg.sk.a, -9, 9, 0), d: intIn(msg.sk.d, 0, 11, 7), cx: intIn(msg.sk.cx, 0, 1000, 0), cy: intIn(msg.sk.cy, 0, 1000, 0), cf: intIn(msg.sk.cf, 0, 7, 0) };   /* the supermarket: where a parked cart is; f: a flag, or which way you face (the dungeon); hp: hearts (the dungeon); t up to 19: the dungeon classes' moves; c: the dungeon class (0 sword, 1 lance, 2 hammer, 3 bow, 4 mage) */
       broadcast(ws.room, pm, ws);
       return;
     }
@@ -1377,6 +1426,7 @@ function onClose(ws) {
   }
   if (ws.role === "viewer" && rooms[ws.room]) {
     rooms[ws.room].viewers.delete(ws.viewerId);
+    if (rooms[ws.room].perfGuest === ws.viewerId) { rooms[ws.room].perfGuest = null; if (rooms[ws.room].perfHostId === ws.viewerId) rooms[ws.room].perfHostId = null; }   /* the guest performer left */
     broadcast(ws.room, { type: "viewer-leave", id: ws.viewerId });
     if (rooms[ws.room].stage && rooms[ws.room].stage[ws.viewerId]) { delete rooms[ws.room].stage[ws.viewerId]; stageSend(ws.room, ""); }
     var r = rooms[ws.room];

@@ -1688,6 +1688,68 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.665
+**Instrument picker groups versions**
+- Lists show one tile per instrument (e.g. "Cello · 6 versions · MK Cello") instead of every GM/MK/FB/Tron copy.
+- Open one: a VERSIONS row lists every version with its collection. Tap to hear and switch. "Make this my favourite Cello" stars it; the tile then plays that version. Prev/Next step between instruments, not versions.
+- Search and collection filters still work (a group shows if any version matches).
+
+## v1.82.664
+**Golden notes and the instrument shop**
+- Every track level gives a golden note (the old instrument rows are now "Extra golden note"). Performer screen shows how many you have and an **Instrument shop** button; there's also a **Shop** button in the venue's action buttons.
+- Shop (index.html?shop): walk the aisles (8 sections, 48 stands). Near a stand: Hear it / Buy · 1 note / Play it.
+- **One note buys every version**: buy Cello and GM Cello, MK Cello, Tron Cello, Chamberlin Cello all unlock. Bassoon includes Rage Bassoon. Starters: bassoon, trumpet, electric guitar (all versions).
+- Locked instruments in the picker say "Shop · 1 golden note". Level-ups on the YOUR SET card show "+1 golden note".
+- To test: Performer > Testing > turn locks on, set a level, open the shop, buy, check the picker.
+
+**Controller for the instrument**
+- Right stick and face buttons = arrows (Y up, A down, X left, B right). Left stick or D-pad held = Space. L1 = D. L2 = E. The modifier label should read Space+D etc. while held.
+
+## v1.82.663
+- **Perform in a room.** The join screen lists live rooms with nobody performing ("Needs a performer": host, players + bots, what's on, the code). Tap one: you join that room as its performer, straight onto the stage, and stay there through the games (no kart, dancer or team), the same as a host with Performer ON. Leaving the stage frees the room for another performer; a host turning Performer ON takes it back. Tested: the room listed, the guest claimed it, stayed on stage through a Step dance round, and the room dropped off the list. Server: perf-list, perf-claim, perf-drop, perf-listed (host can unlist; no switch in the hub yet). Redeploy Render.
+- **The Jumbotron with a performer.** While someone is performing, the Jumbotron is always down, and the note roll shows on it even with no video. In a game whose own picture covers it (Dungeon, Beat Battle, ...), it moves to the top-right corner over the game. Tested: Dungeon and Beat Battle in the corner, Step dance in place.
+
+## v1.82.662
+- **Performer track, part 3: the Performer screen and the room boost.** A 🎤 Performer button next to Heroes: your level and XP bar, the 30 levels (unlocked ones lit, "coming soon" on the designed-but-not-built ones), career stats and your best song. Testing tools at the bottom: switch the locks on (a player from before the track has everything open), set your level, reset the track.
+- **Room XP boost:** someone performing on stage (a note in the last 20 s) gives everyone else +10% Beat Battle hero XP, +1% for every 3 of their performer levels (+20% at most). A "🎤 Live performer +N% XP" tag shows in games while it's on. The stage list carries each performer's level (server change: redeploy Render).
+
+## v1.82.661
+- **Performer track, part 2: the Applause-o-meter.** When a song ends (played to the end or skipped after 45 s) and someone performed it (on stage, playing in at least half of its 10-second windows, 3 at least), everyone gets 6 s to applaud: a meter over the stage and a big APPLAUD button (Space / Enter on PC). Each person's taps fill their share; the meter is the average of the real people; bots clap by how much the performer played (Loud at most). The performer gets "YOUR SET": the applause level, its XP (Polite 100, Warm 200, Loud 350, Roaring 500, Standing ovation 700, ENCORE 1,000), crowd reactions (+2 each, 100 max), the level bar and any level-ups with what they unlock. Practice: on stage when a practice song ends, the practice dancers clap (Loud at most). Server: song-on now carries nat; the server runs the window (redeploy Render).
+
+## v1.82.660
+- **Performer track, part 1: levels and locks.** New perf.js (the track: 30 levels, XP saved on the device as uk_perf). A new performer starts with Bassoon, Trumpet and the clean electric guitar, and Auto / Warm / Cool lights and Confetti. Locked instruments show greyed with "Level N" in the picker (a tap plays a 3 s taste); locked Stage FX buttons show a padlock and their level and say when they unlock; the Solo button unlocks at level 4. A player who was here before keeps everything unlocked (they can switch the locks on to test, in the Performer screen, coming next).
+
+## v1.82.659
+- **Host on stage: you hear your instrument once, as you set it.** The show's engine (the hidden host page) played every stage note it got, including the host's own: so the host heard a second, plain copy of each note (no preset, its own volume, its own mode) on top of their stage instrument. That's why it sounded different and why Vol / Power on the stage bar seemed not to work. The engine now skips the host's own notes; their stage frame plays them, with their sound and volume.
+
+## v1.82.658
+- **Performer ON: the host is the performer in every game.** With Performer ON, the host's own page no longer starts the game for them (no kart, no dancer, no hero, no team): they stay on the stage playing. Tested all 24 game modes (step, aim, keys, mosh, skate, ice, keepy, kart, walk, pipe, ski, ctf, kflag, ksoc, fish, pond, dungeon, sweep, boats, swim, run, ball, dragon, push): performer stays on stage, no game started.
+- **Ball run / Dragon riders as the performer from the stage.** The direction of each note you play on stage (arrow keys or the pad) now goes to the show's engine as an arrow key: it steers the ball and sends the dragon waves. (Before, only arrows pressed on the engine page itself counted.) Tested: 3 left notes rolled the ball to the left; 3 notes sent 3 dragon waves.
+- **On stage: play mode picker.** The stage bar has a Sustain / Impact / Staccato / Legato picker (as on the instrument page).
+
+## v1.82.657
+- **Beat Battle overtime reworked.** When time runs out and the team behind is on the amp, overtime runs for as long as they stay on it (up to 2 min). Under OVERTIME, a 4 s bar in the leading team's colour shows how long until they win if nobody from the team behind is on the amp; it shows full and cyan ("CONTESTED · KEEP IT") while they are. If they all die or step off and the bar runs out, the team ahead wins. If they push it over the middle, they win straight away. (Was: 0.7 s grace, 45 s max, and crossing the middle just flipped who had to get on.) Server waits up to 2 min for the result.
+
+## v1.82.656
+- **Dungeon classes.** At the start of the dungeon you pick a class (tap, or 1-5): Sword (as before), Lance, Hammer, Bow, Mage. Remembered for next time. The attack stick per class:
+  - Lance: up = poke (3 in a row is a combo, the 3rd lunges and hits double); down = shield, any time, held; left / right = a quick shuffle that way.
+  - Hammer: up = slam, slam, BIG SLAM (shockwave, triple damage); left / right = roll that way; down = wind up, let go when it glows to spin.
+  - Bow: pull the stick BACK, it draws (aimed the other way); flick forward through the middle, or let go, to loose. A full draw hits double.
+  - Mage: up = magic missile (curves onto the nearest spider); left / right = teleport; down = a blast all round you.
+  - Keyboard / pad: the main button is each class's main attack (bow: hold to draw), E / block = lance shield, hammer wind-up, mage blast; Q / roll = lance shuffle, mage teleport.
+  Others see your class and moves (server and client now carry the move codes past 9, the class, and your facing and hearts, which were being cut). Bots stay swords.
+- **Shredder is now called Shane.**
+
+## v1.82.655
+- **Coin dive water no longer follows you into the next game.** The flood drained only while the venue scene was drawn, so a game with its own floor (the dungeon) kept everyone swimming in bubbles. The water now goes when Coin dive ends.
+- **Practice: 90 s games, like a show.** New practice setting "Game length: 90 s, like a show" (default) or "the whole song". With 90 s, a song over 100 s is cut to the 90 s round its drop / loudest part, faded in and out, the same cut the host makes (Key Quest's slicer); the games pace to it. Beat Battle keeps its own length.
+
+## v1.82.654
+- **Coin dive is a collecting game.** No beat timing: a steady swim (no surge on the beat), DASH is the same burst any time (no PERFECT / OFF BEAT, short cooldown), and notes are worth the same whenever you grab them (no ON BEAT double). The hint says "DASH for a burst · grab the notes!".
+
+## v1.82.653
+- **Bumper boats: bots bump each other.** Bots used to sail through each other and stack up on one spot (they only bounced off you). Now they bounce off each other too, in practice (venue.html) and in rooms (server/bots.js: redeploy Render). Test: 9 practice bots never got closer than two boats' width.
+
 ## v1.82.652
 - **Hair drawn in brown.** The hair key is now four reserved browns that look like real hair: light #c68e5a, hair #8e5b32, shade #6a4021, dark #452813 (nothing else in the game uses them). The studio palette paints them, hair cards and both editors show magenta files in these browns, and tools/hair_strip.py turns either the browns or magenta shades into the player's hair colour. Magenta files still work.
 

@@ -9,11 +9,12 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Unholy Keys">
 <title>Unholy Keys</title>
-<script src="dlg.js?v=1.82.652"></script>
+<script src="dlg.js?v=1.82.665"></script>
+<script src="perf.js?v=1.82.665"></script>
 <script>/* opening the site lands on the main menu (venue.html), on a PC as well as a phone. The studio (this page) opens with ?studio,
    or ?host, ?instrument, ?guest etc. (the main menu's Studio button, hosting, the phone instrument) */
 (function(){try{var q=location.search;
-  if(!/[?&](studio|host|instrument|guest|embed|tv|lab|test|party|kq)\b/.test(q)&&window===window.top)location.replace("venue.html"+(q||""));}catch(e){}})();
+  if(!/[?&](studio|host|instrument|guest|embed|tv|lab|test|party|kq|shop)\b/.test(q)&&window===window.top)location.replace("venue.html"+(q||""));}catch(e){}})();
 </script>
 <script>/* iPhones can't make a web page fullscreen (and the Home Screen app already is), so the fullscreen buttons are hidden there */
 (function(){try{var d=document.documentElement,ios=/iPhone|iPod/.test(navigator.userAgent),api=!!(d.requestFullscreen||d.webkitRequestFullscreen),app=window.navigator.standalone||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);if(ios||!api||app)d.classList.add("no-fs");}catch(e){}})();</script>
@@ -50,21 +51,24 @@
 #mbWk .wk-keys.piano{position:relative}   /* piano mode: black keys over the white ones, two-thirds of the way down */
 #mbWk .wk-k.wk-b{position:absolute;top:6px;height:58%;background:linear-gradient(#3a3456,#15111f);border-radius:0 0 6px 6px;box-shadow:inset 0 -6px 0 #000,0 3px 0 #07040f;padding-bottom:10px;z-index:2}
 #mbWk .wk-k.wk-b b{color:#cfc8ff;font-size:calc(var(--wkf,14px) * 0.75)}#mbWk .wk-k.wk-b.dn{background:linear-gradient(#7F77DD,#4a3f9a);transform:translateY(2px)}
+.pkTile.pkLock{opacity:.55;filter:grayscale(.6)}.pkTile .pkLv{display:block;color:#F5C518!important;font-weight:700}
+#showPnl .fxLock{opacity:.45;position:relative}#showPnl button.fxLock::after{content:"\1F512 " attr(data-lv);font-size:9px;margin-left:4px;color:#F5C518}
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="chip.js?v=1.82.652"></script>
-<script src="gfx.js?v=1.82.652"></script>
-<script src="px8.js?v=1.82.652"></script>
-<script src="assets.js?v=1.82.652"></script>
-<script src="art.js?v=1.82.652"></script>
-<script src="osk.js?v=1.82.652"></script>
-<script src="kit.js?v=1.82.652"></script>
-<script src="slots-world.js?v=1.82.652"></script>
-<script src="qr.js?v=1.82.652"></script>
-<script src="voice.js?v=1.82.652"></script>
-<script src="instruments.js?v=1.82.652"></script>
-<script src="kart.js?v=1.82.652"></script>
+<script src="chip.js?v=1.82.665"></script>
+<script src="gfx.js?v=1.82.665"></script>
+<script src="px8.js?v=1.82.665"></script>
+<script src="assets.js?v=1.82.665"></script>
+<script src="art.js?v=1.82.665"></script>
+<script src="osk.js?v=1.82.665"></script>
+<script src="kit.js?v=1.82.665"></script>
+<script src="slots-world.js?v=1.82.665"></script>
+<script src="qr.js?v=1.82.665"></script>
+<script src="voice.js?v=1.82.665"></script>
+<script src="instruments.js?v=1.82.665"></script>
+<script src="shop.js?v=1.82.665"></script>
+<script src="kart.js?v=1.82.665"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -1983,6 +1987,22 @@ function refreshNote(){if(arrowStack.length===0){silenceNote();return;}var dir=a
 function handleKeyDown(code,key){initAudio();if(key==="F11"){jamFullscreen();showJamToast("Fullscreen","#888");return;}if(key==="F12"){LOCAL.restart();BACKING.restart();showJamToast("↺ Restart","#D354A0");return;}if(key==="Escape"&&jamOn){exitJam();return;}if(code==="KeyT"&&jamOn){if(ytJamOn()){showJamToast("YouTube videos stay on the Jumbotron","#888");return;}toggleSplit();showJamToast(document.getElementById("jmF").style.opacity==="0"?"Video hidden":"Video shown","#888");return;}if(code==="KeyL"&&jamOn){toggleJamLoop();showJamToast(document.getElementById("jloop").style.display==="flex"?"Loop panel open":"Loop panel closed","#888");return;}if(code==="KeyQ"&&jamOn){var _jp=document.getElementById("jamPicker");if(_jp&&_jp.style.display==="flex"){closeJamPicker();}else{openJamPicker();}return;}if(code==="KeyF"&&!jamOn){enterJam();return;}if(code==="KeyF"&&jamOn){jamFullscreen();return;}if(code==="KeyN"&&jamOn){if(typeof SHOW!=="undefined"&&SHOW.playing){SHOW.advance(1);return;}if(SETLIST.isActive()){SETLIST.next();syncJamVideo();}else if(LOCAL.hasPlaylist()){LOCAL.next();}else if(BACKING.hasPlaylist()){BACKING.next();}else if(YT.list.length){YT.next();syncJamVideo();}showJamToast("▶▶ Next","#1D9E75");return;}if(code==="KeyP"&&jamOn){if(typeof SHOW!=="undefined"&&SHOW.playing){SHOW.advance(-1);return;}if(SETLIST.isActive()){SETLIST.prev();syncJamVideo();}else if(LOCAL.hasPlaylist()){LOCAL.prev();}else if(BACKING.hasPlaylist()){BACKING.prev();}else if(YT.list.length){YT.prev();syncJamVideo();}showJamToast("◄◄ Prev","#1D9E75");return;}if(code==="Backslash"){SOLO.set(!SOLO.on);return;}if(code==="Backquote"){VIZFX.random();if(!jamOn)showJamToast("\u2728 "+VIZFX.getName(),"#7F77DD");return;}if(code==="F4"&&jamOn){openVizStampPicker();return;}if(code==="F5"&&jamOn){VIZFX.cycle();return;}if(code==="NumpadAdd"||code==="Numpad0"){if(S.oct<7){S.oct++;rememberOct();rebuild();showOctFlash();saveSession();}return;}if(code==="NumpadSubtract"){if(S.oct>1){S.oct--;rememberOct();rebuild();showOctFlash();saveSession();}return;}if(code==="Delete"){S.power=Math.max(0,Math.round((S.power-0.1)*10)/10);updPowerUI();showJamToast("Power "+Math.round(S.power*100)+"%","#7F77DD");return;}if(code==="PageDown"){S.power=Math.min(1,Math.round((S.power+0.1)*10)/10);updPowerUI();showJamToast("Power "+Math.round(S.power*100)+"%","#7F77DD");return;}if(code==="Insert"||code==="Minus"){S.vol=Math.max(0,Math.round((S.vol-0.1)*10)/10);document.getElementById("sV").value=S.vol;updJamVol();showJamToast("Vol "+Math.round(S.vol*100)+"%","#EF9F27");return;}if(code==="PageUp"||code==="Equal"){S.vol=Math.min(1,Math.round((S.vol+0.1)*10)/10);document.getElementById("sV").value=S.vol;updJamVol();showJamToast("Vol "+Math.round(S.vol*100)+"%","#EF9F27");return;}if(code==="Numpad1"){handleNumpad(1);return;}if(code==="Numpad2"){handleNumpad(2);return;}if(code==="Numpad3"){handleNumpad(3);return;}if(code==="Numpad4"){handleNumpad(4);return;}if(code==="Numpad5"){handleNumpad(5);return;}if(code==="Numpad6"){handleNumpad(6);return;}if(code==="Numpad7"){handleNumpad(7);return;}if(code==="Numpad8"){handleNumpad(8);return;}if(code==="Numpad9"){handleNumpad(9);return;}if(key===" "){if(!mods.space){mods.space=true;updModInd();if(spaceGraceTimer)clearTimeout(spaceGraceTimer);spaceGraceTimer=setTimeout(function(){spaceGraceTimer=null;refreshNote();},spaceGraceMs);}return;}if(code==="KeyD"){if(!mods.d){mods.d=true;updModInd();if(spaceGraceTimer){clearTimeout(spaceGraceTimer);spaceGraceTimer=null;}refreshNote();}return;}if(code==="KeyE"){if(!mods.e){mods.e=true;updModInd();refreshNote();}return;}if(code==="Digit3"){if(!mods.three){mods.three=true;updModInd();refreshNote();}return;}if(key==="Tab"){return;}if(code==="KeyX"||code==="KeyZ"||code==="KeyV"){return;}   /* no articulation hotkeys: change it in the menu (too easy to knock out of sustain) */if(key==="Shift"){swapScale();return;}if(key==="Control"){return;}if(keyMap[key]){selInst(keyMap[key]);return;}var dir=null;if(key==="ArrowUp")dir="up";else if(key==="ArrowLeft")dir="left";else if(key==="ArrowDown")dir="down";else if(key==="ArrowRight")dir="right";if(!dir)return;if(arrowStack.indexOf(dir)===-1)arrowStack.push(dir);dbg("stack=["+arrowStack.join(",")+"] mod="+getMod());refreshNote();}
 function handleKeyUp(code,key){if(key===" "){if(spaceGraceTimer){clearTimeout(spaceGraceTimer);spaceGraceTimer=null;/* released before grace expired — don't play Space-only pip */}mods.space=false;}if(code==="KeyD")mods.d=false;if(code==="KeyE"){mods.e=false;updModInd();refreshNote();}if(code==="Digit3"){mods.three=false;updModInd();refreshNote();}var dir=null;if(key==="ArrowUp")dir="up";else if(key==="ArrowLeft")dir="left";else if(key==="ArrowDown")dir="down";else if(key==="ArrowRight")dir="right";if(dir){var idx=arrowStack.indexOf(dir);if(idx!==-1)arrowStack.splice(idx,1);}updModInd();refreshNote();}
 
+/* controller: play the instrument with a gamepad. Right stick and the face buttons are the arrow keys
+   (Y up, A down, X left, B right), the left stick or D-pad held is Space, L1 is D, L2 is E. Held = key held. */
+(function(){if(!navigator.getGamepads)return;
+  var MAP=[["Space"," "],["KeyD","d"],["KeyE","e"],["ArrowUp","ArrowUp"],["ArrowDown","ArrowDown"],["ArrowLeft","ArrowLeft"],["ArrowRight","ArrowRight"]],held={},DZ=0.5;
+  function bt(p,i){var b=p.buttons[i];return !!b&&(b.pressed||b.value>0.5);}
+  function want(p){var ax=p.axes||[],lx=ax[0]||0,ly=ax[1]||0,rx=ax[2]||0,ry=ax[3]||0,w={};
+    w.Space=Math.abs(lx)>DZ||Math.abs(ly)>DZ||bt(p,12)||bt(p,13)||bt(p,14)||bt(p,15);
+    w.KeyD=bt(p,4);w.KeyE=bt(p,6);
+    w.ArrowUp=bt(p,3)||ry<-DZ;w.ArrowDown=bt(p,0)||ry>DZ;w.ArrowLeft=bt(p,2)||rx<-DZ;w.ArrowRight=bt(p,1)||rx>DZ;return w;}
+  function busy(){var a=document.activeElement;if(a&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA"||a.tagName==="SELECT"||a.isContentEditable))return true;var sh=document.getElementById("shopUI");return !!(sh&&sh.style.display!=="none"&&sh.offsetParent!==null);}
+  function tick(){requestAnimationFrame(tick);if(document.hidden)return;var ps=navigator.getGamepads(),p=null;for(var i=0;ps&&i<ps.length;i++)if(ps[i]&&ps[i].connected){p=ps[i];break;}
+    var w=p&&!busy()?want(p):{};
+    MAP.forEach(function(m){var on=!!w[m[0]];if(on===!!held[m[0]])return;held[m[0]]=on;try{if(on)handleKeyDown(m[0],m[1]);else handleKeyUp(m[0],m[1]);}catch(e){}});}
+  window.addEventListener("gamepadconnected",function(){try{showJamToast("\uD83C\uDFAE Controller: stick/buttons = arrows, left stick = Space, L1 = D, L2 = E","#3DF2FF",3200);}catch(e){}});
+  window.ukPadKeys=function(){return held;};requestAnimationFrame(tick);})();
+
 var cap=document.getElementById("cap");
 /* The document-level capture listener below already calls handleKeyDown for every key, including keys typed
    in this box. Calling it here as well made every key fire twice (Tab/CapsLock toggled back, octave jumped by 2). */
@@ -2046,7 +2066,7 @@ if(GUEST)(function(){var q=new URLSearchParams(location.search),rt=+q.get("root"
   if(m.uk==="gend")try{exitMobile();silenceNote();}catch(x){}});
   var o=document.createElement("div");o.id="gStart";o.innerHTML='<button id="gStartBtn">&#127929; Tap to start playing</button>';
   var st=document.createElement("style");st.textContent="#gStart{position:fixed;inset:0;z-index:99999;background:#0b0818;display:flex;align-items:center;justify-content:center}#gStartBtn{padding:18px 26px;border:0;color:#fff;background:#c8407e;font:700 18px Silkscreen,ui-monospace,monospace;cursor:pointer;box-shadow:inset -4px -4px 0 #8d2a58,inset 4px 4px 0 #e46aa1}"+
-    "html.gcompact #mb-play,html.gcompact #mb-bottom{display:none!important}html.gcompact #mb-top{flex-wrap:wrap;row-gap:6px;height:auto!important}html.gcompact #mb-top>*{flex:none}html.gcompact #hkPop,html.gcompact #jToast{display:none!important}html.gcompact #mobileMode{bottom:auto}.gSl{display:inline-flex;align-items:center;gap:4px;font:700 10px Silkscreen,ui-monospace,monospace;color:#cfc8ff}.gSl input{width:64px;accent-color:#ff8ac8}.gSl b{min-width:30px;color:#fff;font-weight:700}#gKeyR,#gKeyS,#gFxP{font:700 11px Silkscreen,ui-monospace,monospace;color:#fff;background:#1c1536;border:2px solid #7F77DD;padding:6px 8px;border-radius:4px;max-width:150px}#gKeyR{max-width:110px}#gKeyPick{position:fixed;inset:0;z-index:9500;background:#0b0818;overflow:auto;padding:10px 12px;color:#fff;font:700 11px Silkscreen,ui-monospace,monospace}#gKeyPick .gk-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}#gKeyPick .gk-l{color:#9a93d8;margin:8px 0 4px}#gKeyPick .gk-r{display:flex;flex-wrap:wrap;gap:5px}#gKeyPick button{font:700 11px Silkscreen,ui-monospace,monospace;color:#fff;background:#241c40;border:2px solid #7F77DD;padding:6px 9px;cursor:pointer}#gKeyPick button.on{background:#c8407e;border-color:#ff8ac8}#gKeyPick .gk-auto{margin-top:12px;width:100%}html.gfxopen #sec-show{display:block!important;position:fixed;inset:0;z-index:9500;overflow:auto;background:#0b0818;padding:10px;margin:0}html.gfxopen #sec-show .sl{display:none}#gFxClose{margin-bottom:8px}html.guest #mb-note,html.guest #mb-fs,html.guest #mb-title{display:none!important}html.guest #mb-play{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr)!important}html.guest #mb-zones{grid-row:1!important;grid-column:1!important}html.guest #mb-padWrap{grid-row:2!important;grid-column:1!important;justify-content:center}@media (orientation:portrait){html.guest #mb-play{grid-template-columns:auto minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}html.guest #mb-zones{grid-row:1!important;grid-column:1!important}html.guest #mb-padWrap{grid-row:1!important;grid-column:2!important;align-items:center}}";
+    "html.gcompact #mb-play,html.gcompact #mb-bottom{display:none!important}html.gcompact #mb-top{flex-wrap:wrap;row-gap:6px;height:auto!important}html.gcompact #mb-top>*{flex:none}html.gcompact #hkPop,html.gcompact #jToast{display:none!important}html.gcompact #mobileMode{bottom:auto}.gSl{display:inline-flex;align-items:center;gap:4px;font:700 10px Silkscreen,ui-monospace,monospace;color:#cfc8ff}.gSl input{width:64px;accent-color:#ff8ac8}.gSl b{min-width:30px;color:#fff;font-weight:700}#gKeyR,#gKeyS,#gFxP,#gMode{font:700 11px Silkscreen,ui-monospace,monospace;color:#fff;background:#1c1536;border:2px solid #7F77DD;padding:6px 8px;border-radius:4px;max-width:150px}#gKeyR{max-width:110px}#gKeyPick{position:fixed;inset:0;z-index:9500;background:#0b0818;overflow:auto;padding:10px 12px;color:#fff;font:700 11px Silkscreen,ui-monospace,monospace}#gKeyPick .gk-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}#gKeyPick .gk-l{color:#9a93d8;margin:8px 0 4px}#gKeyPick .gk-r{display:flex;flex-wrap:wrap;gap:5px}#gKeyPick button{font:700 11px Silkscreen,ui-monospace,monospace;color:#fff;background:#241c40;border:2px solid #7F77DD;padding:6px 9px;cursor:pointer}#gKeyPick button.on{background:#c8407e;border-color:#ff8ac8}#gKeyPick .gk-auto{margin-top:12px;width:100%}html.gfxopen #sec-show{display:block!important;position:fixed;inset:0;z-index:9500;overflow:auto;background:#0b0818;padding:10px;margin:0}html.gfxopen #sec-show .sl{display:none}#gFxClose{margin-bottom:8px}html.guest #mb-note,html.guest #mb-fs,html.guest #mb-title{display:none!important}html.guest #mb-play{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr)!important}html.guest #mb-zones{grid-row:1!important;grid-column:1!important}html.guest #mb-padWrap{grid-row:2!important;grid-column:1!important;justify-content:center}@media (orientation:portrait){html.guest #mb-play{grid-template-columns:auto minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}html.guest #mb-zones{grid-row:1!important;grid-column:1!important}html.guest #mb-padWrap{grid-row:1!important;grid-column:2!important;align-items:center}}";
   document.head.appendChild(st);
   /* straight to the instrument (no "Tap to start playing"): a phone only lets sound on after a tap in here, so the first touch
      anywhere (your first note) wakes it */
@@ -2069,6 +2089,10 @@ if(GUEST)(function(){var q=new URLSearchParams(location.search),rt=+q.get("root"
     sl("gVol","Vol",function(){return S.vol;},function(v){S.vol=v;var sv=document.getElementById("sV");if(sv){sv.value=v;try{sv.dispatchEvent(new Event("input"));}catch(e){}}updJamVol();});
     sl("gPow","Power",function(){return S.power;},function(v){S.power=v;updPowerUI();});
     setInterval(function(){Array.prototype.forEach.call(document.querySelectorAll(".gSl"),function(w){if(w.__show&&document.activeElement!==w.querySelector("input"))w.__show();});},400);
+    /* the play mode (Sustain, Impact, Staccato, Legato), as on the instrument's own page: Z / X / Ctrl / V still work too */
+    var md=document.createElement("select");md.id="gMode";md.title="Play mode (Z / X / Ctrl / V)";md.innerHTML=MODES.map(function(m){return '<option value="'+m.id+'">'+m.icon+' '+m.l+'</option>';}).join("");md.value=S.mode;
+    md.onchange=function(){S.mode=md.value;try{renderModes();mbUpdMode();}catch(x){}saveSession();md.blur();};t.insertBefore(md,x);
+    setInterval(function(){if(document.activeElement!==md&&md.value!==S.mode)md.value=S.mode;},500);
     var fp=document.createElement("select");fp.id="gFxP";fp.title="Sound: effects for this instrument (Studio = dry)";fp.onchange=function(){var i=+fp.value;try{applyPerfPreset(i);}catch(x){}fp.blur();sndSend();};t.insertBefore(fp,x);
     kLbl();}
   /* the sound preset (Studio, Hall, ...): the presets that suit this instrument. The room hears it too (stage-snd) */
@@ -2155,7 +2179,8 @@ function applyNatOct(id){
 /* plucked strings (guitars, banjo, shamisen) start in Impact mode; going back to another instrument puts back the mode you had */
 var autoImpactPrev=null;
 function isPlucked(ins){var t=(ins.id+" "+ins.l+" "+(ins.sbase||"")).toLowerCase();return /guitar|banjo|shamisen/.test(t)&&!/bass/.test(t);}
-function selInst(id){var ins=findInst(id);if(!ins)return;if(ins.t==="samp"&&!samplers[id]){initAudio();loadSamp(id);}S.eng=id;applyNatOct(id);
+function selInst(id){var ins=findInst(id);if(!ins)return;if(window.UKPERF&&!selInst.force&&!UKPERF.instOpen(id,ins.l)){showJamToast("\uD83D\uDD12 "+ins.l+": buy it in the instrument shop (1 golden note)","#F5C518",2400);return;}   /* the performer track: a locked instrument isn't picked */
+  if(ins.t==="samp"&&!samplers[id]){initAudio();loadSamp(id);}S.eng=id;applyNatOct(id);
   if(isPlucked(ins)){if(S.mode!=="impact"){autoImpactPrev=S.mode;S.mode="impact";renderModes();mbUpdMode();}}else if(autoImpactPrev&&S.mode==="impact"){S.mode=autoImpactPrev;autoImpactPrev=null;renderModes();mbUpdMode();}else autoImpactPrev=null;
   var matched=false;for(var _i=0;_i<9;_i++){if(hkSlots[_i]===id){activeSlot=_i;matched=true;break;}}if(!matched)activeSlot=-1;
   renderInst();updBdg();updJInfo();renderHkGrid();if(typeof pkCard==="function")pkCard();
@@ -4577,6 +4602,16 @@ function pkList(){
     if(q&&(ins.l+" "+PK_KL[pkKind(ins)]+" "+pkFamOf(ins).l+(ins.chip?" chiptune chip 8-bit "+ins.chip.d:"")).toLowerCase().indexOf(q)<0)return false;
     return true;});
 }
+/* versions: every instrument groups with its other versions (GM, MK, FB, Tron...). One tile per instrument in the list;
+   its page lists the versions, and you can star the one you like best (that's the one the tile plays) */
+var PKVER={};try{PKVER=JSON.parse(localStorage.getItem("uk_pkver")||"{}")||{};}catch(e){}
+function pkBase(ins){try{if(window.UKPERF)return UKPERF.baseOf(ins.id,ins.l);}catch(e){}return String(ins.l).toLowerCase();}
+function pkTitle(b){return String(b).replace(/(^| )\w/g,function(c){return c.toUpperCase();});}
+function pkVers(base){return allInst.filter(function(i){return pkBase(i)===base;});}
+function pkGroups(list){var m={},o=[];list.forEach(function(i){var b=pkBase(i);if(!m[b]){m[b]=[];o.push(b);}m[b].push(i);});return o.map(function(b){return{base:b,vars:m[b]};});}
+function pkRep(base,vars){vars=vars||pkVers(base);var f=PKVER[base],i;for(i=0;i<vars.length;i++)if(vars[i].id===f)return vars[i];for(i=0;i<vars.length;i++)if(vars[i].id===S.eng)return vars[i];
+  for(i=0;i<vars.length;i++)if(!/^(gm|mk|fb|vc|mel|cham|chip8)-/.test(vars[i].id))return vars[i];return vars[0];}
+function pkColL(id){for(var i=0;i<COLS.length;i++)if(COLS[i].id===id)return COLS[i].l;return "";}
 function pkEl(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;}
 function pkEsc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
 function pkStop(){PK.timers.forEach(clearTimeout);PK.timers=[];}
@@ -4645,16 +4680,19 @@ function pkListView(root,body){
   var list=pkList();
   if(!list.length){body.appendChild(pkEl("div","pkSub","Nothing matches. Clear a filter or search for something else."));return;}
   var g=pkEl("div","pkGrid sm");
-  list.forEach(function(ins){
-    var fav=hkSlots.indexOf(ins.id)>=0,cur=S.eng===ins.id;
-    var b=pkEl("button","pkTile"+(cur?" on":""),"<b>"+(fav?"&#9733; ":"")+pkEsc(ins.l)+"</b><small>"+pkEsc(PK_KL[pkKind(ins)]||"")+(ins.t==="samp"&&samplers[ins.id]?" &middot; ready":"")+"</small>");
+  pkGroups(list).forEach(function(gr){var ins=pkRep(gr.base,gr.vars),all=pkVers(gr.base),nv=all.length;
+    var fav=all.some(function(v){return hkSlots.indexOf(v.id)>=0;}),cur=all.some(function(v){return v.id===S.eng;});
+    var b=pkEl("button","pkTile"+(cur?" on":""),"<b>"+(fav?"&#9733; ":"")+pkEsc(nv>1?pkTitle(gr.base):ins.l)+"</b><small>"+(nv>1?nv+" versions &middot; "+pkEsc(ins.l):pkEsc(PK_KL[pkKind(ins)]||""))+(ins.t==="samp"&&samplers[ins.id]?" &middot; ready":"")+"</small>");
     b.setAttribute("data-id",ins.id);b.style.borderTop="6px solid "+(ins.catC||"#888");b.style.paddingTop="8px";
-    b.onclick=function(){initAudio();selInst(ins.id);PK.id=ins.id;PK.view="inst";pkRender();pkDemo();};g.appendChild(b);});
+    var lk=window.UKPERF&&!UKPERF.instOpen(ins.id,ins.l);if(lk){b.classList.add("pkLock");b.insertAdjacentHTML("beforeend","<small class='pkLv'>&#128274; Shop \u00B7 1 golden note</small>");}
+    b.onclick=function(){initAudio();if(lk){pkPreview(ins);return;}selInst(ins.id);PK.id=ins.id;PK.view="inst";pkRender();pkDemo();};g.appendChild(b);});
   body.appendChild(g);
 }
+/* a locked instrument: a 3 s taste of it, then back to yours */
+var pkPrevT=null;function pkPreview(ins){var was=S.eng;showJamToast("\uD83D\uDD12 "+ins.l+": a taste. Buy it in the instrument shop (1 golden note)","#F5C518",2600);try{selInst.force=1;selInst(ins.id);}finally{selInst.force=0;}try{pkDemo();}catch(e){}clearTimeout(pkPrevT);pkPrevT=setTimeout(function(){try{pkStop();silenceNote();}catch(e){}try{selInst.force=1;selInst(was);}finally{selInst.force=0;}},3200);}
 function pkInstView(body){
   var ins=findInst(PK.id);if(!ins){PK.view="list";pkRender();return;}
-  var list=pkList(),ix=-1;for(var i=0;i<list.length;i++)if(list[i].id===ins.id){ix=i;break;}
+  var base=pkBase(ins),vers=pkVers(base),list=pkGroups(pkList()).map(function(gr){return pkRep(gr.base,gr.vars);}),ix=-1;for(var i=0;i<list.length;i++)if(pkBase(list[i])===base){ix=i;break;}
   body.appendChild(pkEl("div","pkBig",pkEsc(ins.l)));
   body.appendChild(pkEl("div","pkSub",pkEsc((PK_KL[pkKind(ins)]||"")+" - "+pkFamOf(ins).l)));
   var nav=pkEl("div","pkRow");
@@ -4663,6 +4701,15 @@ function pkInstView(body){
   pv.onclick=function(){go(-1);};nx.onclick=function(){go(1);};pl.onclick=function(){pkDemo();};
   if(list.length>1)nav.appendChild(pv);nav.appendChild(pl);if(list.length>1)nav.appendChild(nx);body.appendChild(nav);
   var nt=pkEl("div","pkNote");nt.id="pkNote";body.appendChild(nt);
+  if(vers.length>1){var isF=PKVER[base]===ins.id;
+    body.appendChild(pkEl("div","pkH",vers.length+" VERSIONS OF "+pkEsc(pkTitle(base).toUpperCase())+": TAP ONE TO HEAR IT, STAR YOUR FAVOURITE"));
+    var fb=pkEl("button",isF?"on":"",isF?"&#9733; Your favourite "+pkEsc(pkTitle(base)):"&#9734; Make this my favourite "+pkEsc(pkTitle(base)));fb.id="pkVerFav";fb.style.margin="0 0 8px";
+    fb.onclick=function(){if(PKVER[base]===ins.id)delete PKVER[base];else PKVER[base]=ins.id;try{localStorage.setItem("uk_pkver",JSON.stringify(PKVER));}catch(e){}showJamToast(PKVER[base]?"\u2605 "+ins.l+" is your "+pkTitle(base):"Favourite cleared","#EF9F27");pkRender();};body.appendChild(fb);
+    var vr=pkEl("div","pkGrid sm");vr.id="pkVers";
+    vers.forEach(function(v){var lk=window.UKPERF&&!UKPERF.instOpen(v.id,v.l),b=pkEl("button","pkTile"+(v.id===ins.id?" on":"")+(lk?" pkLock":""),"<b>"+(PKVER[base]===v.id?"&#9733; ":"")+pkEsc(v.l)+"</b><small>"+pkEsc(pkColL(v.col)||PK_KL[pkKind(v)]||"")+"</small>");
+      b.setAttribute("data-id",v.id);b.style.borderTop="6px solid "+(v.catC||"#888");b.style.paddingTop="8px";b.style.minHeight="60px";
+      b.onclick=function(){initAudio();if(lk){pkPreview(v);return;}selInst(v.id);PK.id=v.id;pkRender();pkDemo();};vr.appendChild(b);});
+    body.appendChild(vr);}
   body.appendChild(pkEl("div","pkH","SOUNDS FOR THIS INSTRUMENT: TAP ONE TO HEAR IT"));
   var g=pkEl("div","pkGrid"),cur=activePerfPreset;
   pkPresetIdx(ins).forEach(function(pr){var b=pkEl("button","pkFx"+(cur===pr.i?" on":""),"<b>"+pkEsc(pr.n)+"</b><small>"+pkEsc(pr.d)+"</small>");b.setAttribute("data-fx",pr.i);b.style.borderLeft="6px solid "+pr.c;
@@ -5036,7 +5083,7 @@ var LIVERC={room:null,key:null,until:0,n:0,t:0};   /* reconnecting after a blip 
 window.ukSoloTest=function(on,m){SOLO.set(on);if(m!==undefined)liveSend({type:"note",midi:m,on:true,inst:S.eng,mode:"sustain"});};
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#soloBtn,#soloBtn2");if(b){e.preventDefault();SOLO.set(!SOLO.on);b.blur();}});
 var SOLO={on:false,dt:0,
-  set:function(v){v=!!v;if(v===SOLO.on)return;SOLO.on=v;liveSend({type:"solo",on:v?1:0});showJamToast(v?"\uD83C\uDFB8 SOLO ON: everything you play fires on screen":"Solo off",v?"#FF4FD8":"#888",2200);["soloBtn","soloBtn2"].forEach(function(id){var b=document.getElementById(id);if(b)b.classList.toggle("on",v);});},
+  set:function(v){v=!!v;if(v===SOLO.on)return;if(v&&window.UKPERF&&!UKPERF.powerOpen("solo")){showJamToast("\uD83D\uDD12 The Solo button unlocks at performer level "+UKPERF.powerLevel("solo"),"#F5C518",2600);return;}SOLO.on=v;liveSend({type:"solo",on:v?1:0});showJamToast(v?"\uD83C\uDFB8 SOLO ON: everything you play fires on screen":"Solo off",v?"#FF4FD8":"#888",2200);["soloBtn","soloBtn2"].forEach(function(id){var b=document.getElementById(id);if(b)b.classList.toggle("on",v);});},
   pluck:function(m,v){if(!SOLO.on||!(m>=0))return;liveSend({type:"pluck",m:m,v:v===undefined?0.7:v});
     var r=typeof ROUNDS!=="undefined"?ROUNDS.current:null,now=performance.now();if(r&&r.mode==="dragon"&&r.phase==="play"&&now-SOLO.dt>110){SOLO.dt=now;liveSend({type:"drg",k:((m%4)+4)%4});}}};
 function liveSend(msg){if(msg&&msg.type==="note")pvNoteT=Date.now();if(msg&&msg.type==="note"&&msg.on&&SOLO.on&&msg.midi>=0&&msg.nk!=="ain")SOLO.pluck(+msg.midi,msg.v);if(msg&&msg.type==="video")pvVideo=msg.action!=="stop";if(msg&&msg.type==="song-part")pvPart=!!msg.k;if(liveOn&&liveWs&&liveWs.readyState===1)try{liveWs.send(JSON.stringify(msg));}catch(e){}}
@@ -5067,7 +5114,7 @@ if(PARTY_ON)window.addEventListener("load",function(){setTimeout(function(){
   var q=new URLSearchParams(location.search),pn=(q.get("pn")||"").slice(0,16),el=document.getElementById("stageName");if(el)el.value=KQ_ON?(pn||"Host"):pn?("DJ "+pn).slice(0,24):"DJ";
   try{if(typeof jamOn!=="undefined"&&!jamOn)enterJam();}catch(e){}
   var rq=q.get("resume"),rk=q.get("rk");if(!liveOn&&!liveWs){if(rq&&rk&&!KQ_ON)goLive({room:rq.toUpperCase(),key:rk});else goLive();}},600);});   /* resume: the jam host's page reloaded; take the same room back */
-var VIBE_ON=0;window.ukParty={on:PARTY_ON,perfHost:function(vid,perf){if(!(liveOn&&liveWs&&liveWs.readyState===1))return false;liveSend({type:"perf-host",on:perf===false?0:1,vid:String(vid)});return true;},   /* Performer ON from a phone: name the host's own player as the performer */
+var VIBE_ON=0,HOSTVID="";window.ukParty={on:PARTY_ON,perfHost:function(vid,perf){HOSTVID=String(vid||"");if(!(liveOn&&liveWs&&liveWs.readyState===1))return false;liveSend({type:"perf-host",on:perf===false?0:1,vid:String(vid)});return true;},   /* Performer ON from a phone: name the host's own player as the performer */
 endRoom:function(){try{if(liveOn)endLive();else HOSTING.clear();}catch(e){}},   /* the host leaving: close the room for everyone, now (not "host dropped, keep it open") */
 vibe:function(on){if(on!==undefined){VIBE_ON=on?1:0;liveSend({type:"vibe",on:VIBE_ON});}return VIBE_ON;},bots:function(n){if(n!==undefined)BOTFILL.set(n);return{fill:BOTFILL.fill,in:BOTFILL.inRoom};},yt:function(){return YT._dbg();},diag:function(){var f=function(id){var e=document.getElementById(id);if(!e)return "none";var r=e.getBoundingClientRect();return Math.round(r.width)+"x"+Math.round(r.height);};return{jam:jamOn,ytF:f("ytF"),jmF:f("jmF")};},
   code:function(){return typeof liveOn!=="undefined"&&liveOn&&LIVERC.room?LIVERC.room:"";},
@@ -5126,7 +5173,7 @@ function goLive(rs){
     var msg;try{msg=JSON.parse(e.data);}catch(x){return;}
     if(typeof msg.type==="string"&&msg.type.indexOf("voice-")===0){VOICE.onMsg(msg);return;}
     if(msg.type==="time"){PCLOCK.got(msg);return;}if(msg.type==="cal-tap"){TVMODE.tap(msg);return;}
-    if(msg.type==="gnote"){GUESTS.note(msg);return;}if(msg.type==="stage"){GUESTS.list(msg.list||[]);return;}
+    if(msg.type==="gnote"){if(HOSTVID&&msg.id===HOSTVID)return;GUESTS.note(msg);return;}   /* not the host's own stage notes: their own stage frame plays them (with their sound, at their volume); this was a second, plain copy */if(msg.type==="stage"){GUESTS.list(msg.list||[]);return;}
     if(msg.type==="server-restart"){showJamToast("Server updating: your room comes straight back under the same code","#F5C518",6000);return;}
     if(msg.type==="resume-failed"&&PARTY_ON){LIVERC.until=0;endLive();setTimeout(function(){if(!liveOn&&!liveWs)goLive();},400);showJamToast("That room had closed: here's a new one","#F5C518",3000);return;}   /* a jam host coming back too late: a fresh room instead */
     if(msg.type==="resume-failed"){LIVERC.until=0;endLive();showJamToast("Couldn't get back into the room: the show has ended","#E8505B",4000);return;}
@@ -5206,7 +5253,7 @@ document.getElementById("liveStop").onclick=function(){endLive();};
 /* your own playing, for the lights that follow it (Show tab), in your previews and stage view */
 /* the version label at the bottom of the sidebar: this page's version, a warning if a cached script is older,
    and the server's version once you're live (so you can tell Render has the new build) */
-var PAGE_VERSION="1.82.652",SERVER_VERSION="";
+var PAGE_VERSION="1.82.665",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -5269,6 +5316,29 @@ window.ukFx=function(){return{preset:activePerfPreset,trim:fxTrim?fxTrim.volume.
 window.ukPerfKind=function(){return{id:S.eng,kind:perfKind(),band:PKIND.band,playing:PPLAY.on,midi:PPLAY.midi};};
 window.ukInstKinds=function(){var by={},ids={};allInst.forEach(function(i){var k=ART.INST.kindOf(i.id,i.l);(by[k]=by[k]||[]).push(i.l);if(!ids[k])ids[k]=i.id;});return{n:allInst.length,by:by,ids:ids};};      /* for testing: which art each instrument gets */
 window.ukSelInst=function(id){selInst(id);return S.eng;};
+/* what the instrument shop (shop.js) uses of this page */
+window.ukShopAPI={cats:function(){return CATS;},find:function(id){return findInst(id);},sel:function(id,force){if(force)selInst.force=1;try{selInst(id);}finally{selInst.force=0;}},init:function(){try{initAudio();}catch(e){}},demo:function(){try{pkDemo();}catch(e){}},stop:function(){try{pkStop();silenceNote();}catch(e){}},save:function(){try{saveSession();}catch(e){}},eng:function(){return S.eng;}};
+/* the instrument shop (shop.html) runs this page hidden for its sound: it asks for the catalogue, plays a taste of an
+   instrument, and sets the one you pick to play */
+window.addEventListener("message",function(e){var m=e.data;if(!m||!m.uk||e.source!==window.parent)return;
+  if(m.uk==="shop-cat"){var L=[];CATS.forEach(function(c){(c.items||[]).forEach(function(it){L.push({id:it.id,l:it.l,cat:c.id,catL:c.l,catC:c.c});});});try{parent.postMessage({uk:"shop-cat",list:L},"*");}catch(x){}}
+  if(m.uk==="shop-hear"){var ins=findInst(m.id);if(!ins)return;try{initAudio();}catch(x){}var was=S.eng;try{selInst.force=1;selInst(ins.id);}finally{selInst.force=0;}try{pkDemo();}catch(x){}clearTimeout(window.__shopT);window.__shopT=setTimeout(function(){try{pkStop();silenceNote();}catch(x){}try{selInst.force=1;selInst(was);}finally{selInst.force=0;}},3600);}
+  if(m.uk==="shop-use"){try{selInst(m.id);saveSession();}catch(x){}}
+});
+/* the performer track in the Stage FX panel: a locked effect shows a padlock and its level, and a press says when it unlocks.
+   Keys: lights:<v>, weather:<v>, a toggle's data-k (disco, banner, follow, a scene), m:<moment>, c:<crowd effect>, fog */
+(function(){function keyOf(b){if(!b||!b.getAttribute)return null;var p=b.parentNode;
+    if(b.getAttribute("data-m"))return"m:"+b.getAttribute("data-m");if(b.getAttribute("data-c"))return"c:"+b.getAttribute("data-c");
+    if(p&&p.classList&&p.classList.contains("sx-btns")&&p.getAttribute("data-k")&&b.getAttribute("data-v"))return p.getAttribute("data-k")+":"+b.getAttribute("data-v");
+    if(b.tagName==="BUTTON"&&b.getAttribute("data-k"))return b.getAttribute("data-k");if(b.tagName==="INPUT"&&b.getAttribute("data-k")==="fog")return"fog";if(/launch/i.test(b.id||"")||/Launch fireworks/.test(b.textContent||""))return"launch";return null;}
+  function paint(){var P=document.getElementById("showPnl");if(!P||!window.UKPERF)return;Array.prototype.forEach.call(P.querySelectorAll("button,input[data-k=fog]"),function(b){var k=keyOf(b);if(!k)return;var lv=UKPERF.fxLevel(k),lk=lv>0&&!UKPERF.fxOpen(k);b.classList.toggle("fxLock",lk);if(lk)b.setAttribute("data-lv",lv);else b.removeAttribute("data-lv");});}
+  function stop(e){var b=e.target&&e.target.closest?e.target.closest("button,input"):null,k=keyOf(b);if(!k||!window.UKPERF||UKPERF.fxOpen(k))return;e.preventDefault();e.stopImmediatePropagation();if(b.tagName==="INPUT"){b.value=0;}showJamToast("🔒 That effect unlocks at performer level "+UKPERF.fxLevel(k),"#F5C518",2200);}
+  function wire(){var P=document.getElementById("showPnl");if(!P)return;["click","input","change","pointerdown"].forEach(function(t){P.addEventListener(t,function(e){if(t==="pointerdown"){var b=e.target.closest&&e.target.closest("input[data-k=fog]");if(!b)return;}stop(e);},true);});paint();}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",wire);else setTimeout(wire,0);window.addEventListener("ukperf",paint);setInterval(paint,3000);
+  /* the saved instrument is locked (the track switched on, or a new device): back to a starter one */
+  setTimeout(function(){try{var ins=findInst(S.eng);if(ins&&window.UKPERF&&!UKPERF.instOpen(ins.id,ins.l)){selInst.force=1;selInst("trumpet");}}catch(e){}finally{selInst.force=0;}},400);
+  window.addEventListener("ukperf",function(){try{var ins=findInst(S.eng);if(ins&&!UKPERF.instOpen(ins.id,ins.l)){selInst.force=1;selInst("trumpet");}}catch(e){}finally{selInst.force=0;}});
+})();
 /* viewers who jumped on stage: you hear what they play (each has their own voice, on their own instrument) */
 var GUESTS=(function(){var V={},on={};
   function off(id){var v=V[id];if(v){delete V[id];try{v.rel();}catch(e){}setTimeout(function(){try{v.kill();}catch(e){}},500);}}
@@ -5284,7 +5354,7 @@ playNote=function(nk,midi){
   _origPlayNote(nk,midi);
   PFOLLOW.note(midi,true);PPLAY.midi=midi;PPLAY.on=true;PPLAY.t0=Date.now();PPLAY.n++;jnrOn(nk,midi);
   liveSend({type:"note",midi:midi,on:true,inst:S.eng,mode:S.mode,nk:nk});
-  if(GUEST)try{parent.postMessage({uk:"gnote",on:1,midi:midi,inst:S.eng,mode:S.mode},"*");}catch(e){}
+  if(GUEST)try{parent.postMessage({uk:"gnote",on:1,midi:midi,inst:S.eng,mode:S.mode,nk:nk},"*");}catch(e){}
 };
 var _origSilence=silenceNote;
 silenceNote=function(){
@@ -5950,7 +6020,7 @@ var LSET=(function(){
     if(jv&&!BVID.playing)jv.style.display="none";
   }
   function end(natural){
-    liveSend({type:"song-on",on:false});
+    liveSend({type:"song-on",on:false,nat:natural?1:0});   /* nat: the song played to its end (the Applause-o-meter follows) */
     if(!cur)return;clearInterval(cdT);cdT=null;clearInterval(tick);tick=null;
     if(ROUNDS.current)ROUNDS.end();           /* counts the scores (or cancels if it hadn't started) */
     SONGMAP.stop();liveSend({type:"song-part",k:""});
@@ -6416,7 +6486,7 @@ var CTFVIEW=(function(){
 window.ukRoundView=function(mode,vid){if(!jamOn)enterJam();liveOn=true;Object.defineProperty(ROUNDS,"current",{get:function(){return{mode:mode,phase:"play"};},configurable:true});var v=document.getElementById("jmV");if(v&&vid){v.style.display="block";var fr=document.getElementById("jmF");if(fr){fr.style.display="block";fr.setAttribute("src","data:text/html,<body style='margin:0;background:%233a7;color:%23fff;font:bold 24px sans-serif;display:flex;align-items:center;justify-content:center;height:100vh'>LYRICS LINE HERE</body>");}}
   if(mode==="ctf"||mode==="kflag")CTFVIEW.msg({map:ART.CTF.defaultMap(),teams:{},flags:[],caps:[0,0]});[JAMSTAGE,RACEVIEW,CTFVIEW,SKIVIEW].forEach(function(m){try{m.apply();}catch(e){}});};
 window.ukCtfView=function(vid){window.ukRoundView("ctf",vid);};
-window.ukRoundMsg=function(m,clear){if(clear)Object.defineProperty(ROUNDS,"current",{get:function(){return null;},configurable:true});ROUNDS.onMsg(m);};window.ukToast=function(t,c,ms){showJamToast(t,c,ms);};window.ukAudPeople=function(p){AUD.people=p;};   /* test hooks */
+window.ukLiveSend=function(m){liveSend(m);};window.ukRoundMsg=function(m,clear){if(clear)Object.defineProperty(ROUNDS,"current",{get:function(){return null;},configurable:true});ROUNDS.onMsg(m);};window.ukToast=function(t,c,ms){showJamToast(t,c,ms);};window.ukAudPeople=function(p){AUD.people=p;};   /* test hooks */
 var SKIVIEW=(function(){
   var liftY=null,course=null,raf=0,cv=null,act=false,force=null,cache={},seedN=-1,seed=1,sm={},camX=0,camY=0,last=[],MEDAL=["#F5C518","#C9D3E6","#D9894A"];
   function $(id){return document.getElementById(id);}
@@ -7157,22 +7227,26 @@ var BALLHOST=(function(){var b=null,keys={},playAt=0,lastK=-1,lastSend=0,lastT=0
     ART.BALLSIM.step(b,inp,dt,t,now);
     if(now-lastSend>80){lastSend=now;liveSend({type:"ball",u:+b.u.toFixed(3),v:+b.v.toFixed(3),vu:+b.vu.toFixed(3),vv:+b.vv.toFixed(3),k:k});}},50);
   window.ukBallHost=function(){return b?{u:+b.u.toFixed(2),v:+b.v.toFixed(2),k:lastK,keys:Object.keys(keys)}:null;};
-  return{};})();
+  return{key:function(k,down){if(!/^Arrow/.test(k))return;if(down)keys[k]=1;else delete keys[k];}};})();
 /* ---- Dragon riders: each arrow you play sends a wave at the riders (imps, skulls, bats, a gargoyle); in the boss fight it
    fires a flaming note out of that pipe of the demon's organ. Stop playing and the song's own steps take over on every phone ---- */
 var DRAGONHOST=(function(){var told=false,last=0,sent=0;
   function cur(){var r=typeof ROUNDS!=="undefined"?ROUNDS.current:null;return r&&r.mode==="dragon"&&r.phase==="play"&&typeof liveOn!=="undefined"&&liveOn?r:null;}
   var K={ArrowLeft:0,ArrowRight:1,ArrowUp:2,ArrowDown:3};
-  window.addEventListener("keydown",function(e){if(e.repeat||!(e.key in K))return;var r=cur();if(!r)return;var now=performance.now();
+  window.addEventListener("keydown",function(e){if(e.repeat||!(e.key in K))return;fire(e.key);},true);
+  function fire(key){var r=cur();if(!r)return;var now=performance.now();
     if(!told){told=true;showJamToast("\uD83D\uDC09 DRAGON RIDERS: your arrows send the monsters, then fire the organ's notes!","#ff5a3c",3500);}
-    if(now-last<110)return;last=now;sent++;liveSend({type:"drg",k:K[e.key]});},true);
+    if(now-last<110)return;last=now;sent++;liveSend({type:"drg",k:K[key]});}
   /* the boss fight: you turn demonic and fly into the organ, so your instrument becomes a church organ; it goes back after */
   var organ=false,prevEng=null;
   setInterval(function(){var r=cur();if(!r){told=false;if(organ){organ=false;if(prevEng&&typeof selInst==="function")try{selInst(prevEng);}catch(e){}prevEng=null;}return;}
     var gm=r.chart&&r.chart.gameMs>20000?r.chart.gameMs:90000,p=typeof ROUNDS.pos==="function"?ROUNDS.pos():-1;
     if(!organ&&p>=Math.max(gm*0.3,gm-90000)){organ=true;prevEng=S.eng;try{selInst("gm-church-organ");}catch(e){}showJamToast("\uD83D\uDE08 You've turned demonic! You're the ORGANIST now: every arrow fires a flaming note","#ff3d1f",4000);}},400);
   window.ukDragonHost=function(){return{sent:sent,live:!!cur(),organ:organ,eng:S.eng};};
-  return{};})();
+  return{key:function(k,down){if(down&&k in K)fire(k);}};})();
+/* the performer playing from the venue's stage (Performer ON, the host on a phone or the PC): their notes' directions arrive here
+   as arrow keys, so they steer the ball and send the dragon waves just as if they played on this page */
+window.ukPerfKey=function(k,down){try{BALLHOST.key(k,down);}catch(e){}try{DRAGONHOST.key(k,down);}catch(e){}};
 /* ---- the performer's bot: a bot with your name and look that dances and plays the games for you on the dance floor
    (handy when the song's a track you aren't playing live). "Play the game" opens your player view over this page: the bot
    steps aside and it's you; close it and the bot takes over again. ---- */
