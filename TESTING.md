@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.645
+- **Phone stick works again in Pool fishing, Fishing, Dungeon, Supermarket sweep and Boats.** Since v1.82.478 their full-screen game layer sat on top of the stick and swallowed the touches. The layer lets touches through again; its own buttons (CAST/REEL etc.) still work.
+
 ## v1.82.644
 - **Travelling Camel spin.** A fifth spin (order: Sit, Biellmann, Camel, Pancake, Travelling Camel). A pink ring drifts round the rink; keep circling it with your finger (phone) or the mouse (PC) the way its arrow spins. Stray too far from the ring and it stops counting. With a pad, the left stick works as in a normal spin.
 
