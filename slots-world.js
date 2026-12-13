@@ -104,4 +104,43 @@
   slot("bg_arcade",{w:160,h:90,group:C,note:"Opening scene: the arcade/event center, the music show cabinet",draw:function(g){var R=P(g);R(0,0,160,90,"#120e1e");R(0,62,160,28,"#1e1830");for(var x=0;x<160;x+=10)for(var y=64;y<90;y+=10)R(x+((y/10)%2)*5,y,5,5,"#2a2244");
     var cols=["#3DF2FF","#FF3DA8","#B6FF3D","#FFE83D"];for(var i=0;i<4;i++){var x0=12+i*38;R(x0,22,26,42,"#2a2440");R(x0+3,26,20,14,cols[i]);R(x0+4,27,18,12,"#0b0814");for(var k=0;k<5;k++)R(x0+5+k*3,34-((k*3+i)%5),2,4,cols[i]);R(x0,20,26,3,cols[i]);R(x0+5,46,16,3,"#3a3458");R(x0+7,45,3,2,"#E8505B");R(x0+15,45,3,2,"#4CC38A");}
     R(40,4,80,10,"#2a2440");R(42,6,76,6,"#FF3DA8");R(44,7,72,4,"#ff8ad0");}});
+
+  /* ---------- the new opening: the subway, the platform, the event center ---------- */
+  /* a 3 x 5 pixel font for signs drawn in the placeholder art */
+  var F3={A:"010101111101101",B:"110101110101110",C:"011100100100011",D:"110101101101110",E:"111100110100111",F:"111100110100100",G:"011100101101011",H:"101101111101101",I:"111010010010111",K:"101110100110101",L:"100100100100111",M:"101111111101101",N:"110101101101101",O:"010101101101010",P:"110101110100100",R:"110101110101101",S:"011100010001110",T:"111010010010010",U:"101101101101111",V:"101101101101010",W:"101101111111101",X:"101101010101101",Y:"101101010010010",Z:"111001010100111"," ":"000000000000000"};
+  function txt3(R,s,x,y,c){for(var i=0;i<s.length;i++){var m=F3[s[i]]||F3[" "];for(var k=0;k<15;k++)if(m[k]==="1")R(x+i*4+k%3,y+Math.floor(k/3),1,1,c);}}
+  slot("bg_subway",{w:160,h:90,frames:4,fps:10,group:C,note:"Opening: inside the subway car at night, a long bench along the back wall, the tunnel lights streaking past the windows (4 frames, loops)",draw:function(g,f){var R=P(g);
+    R(0,0,160,90,"#1c2434");R(0,0,160,6,"#2a3448");for(var lx=10;lx<160;lx+=36){R(lx,2,20,2,"#e8f0ff");R(lx-1,4,22,1,"#8a9ab8");}   /* ceiling and its lights */
+    R(0,10,160,24,"#0b0e16");for(var wx=4;wx<160;wx+=40){R(wx,12,32,20,"#06070c");for(var k=0;k<3;k++){var sx=(wx+((f*11+k*13)%32));R(Math.min(wx+30,sx),14+k*6,Math.min(6,wx+32-sx),1,k===1?"#ffd86a":"#5a6a8a");}R(wx-1,11,34,1,"#3a4458");R(wx-1,32,34,1,"#3a4458");R(wx-1,11,1,22,"#3a4458");R(wx+32,11,1,22,"#3a4458");}
+    R(0,34,160,2,"#3a4458");R(0,36,160,8,"#26303f");for(var ax=6;ax<84;ax+=28)R(ax,38,16,4,"#e85a8a");   /* ad strip */
+    R(0,44,160,6,"#3a5aa8");R(0,44,160,1,"#5a7ad8");R(0,50,160,8,"#2a4688");R(0,57,160,1,"#14203c");   /* the bench */
+    R(0,58,160,32,"#3a3e4a");for(var fy=60;fy<90;fy+=6)R(0,fy,160,1,"#34383f");R(0,58,160,1,"#5a5e6a");
+    [30,130].forEach(function(px){R(px,6,2,52,"#c9ced8");R(px,6,1,52,"#ffffff");});R(0,7,160,1,"#8a9ab8");   /* poles and the grab rail */
+    var map=["CRESCENDO","NEXT EVENT CENTER"];txt3(R,map[1],92,39,"#fff3b0");}});
+  slot("prop_subway_seat",{w:60,h:12,group:N,note:"The front edge of the subway bench, drawn over the riders' legs so they look seated",draw:function(g){var R=P(g);R(0,0,60,9,"#2a4688");R(0,0,60,1,"#5a7ad8");R(0,9,60,3,"#14203c");for(var x=4;x<60;x+=12)R(x,10,2,2,"#0b0e16");}});
+  slot("fx_notes",{w:24,h:16,frames:3,fps:4,group:N,note:"Music notes floating up from shared earbuds (3 frames, loops)",draw:function(g,f){var R=P(g);[[3,10,"#3DF2FF"],[11,6,"#FF3DA8"],[18,11,"#FFE83D"]].forEach(function(n,i){var y=n[1]-((f+i)%3)*2;R(n[0],y,2,2,n[2]);R(n[0]+2,y-4,1,5,n[2]);R(n[0]+3,y-4,2,1,n[2]);});}});
+  slot("prop_earbuds",{w:24,h:14,group:N,note:"One pair of earbuds shared between two heads: a white cable from each ear down to the phone",draw:function(g){var R=P(g);for(var i=0;i<10;i++){R(1+i,1+i,1,1,"#f4f4f4");R(22-i,1+i,1,1,"#f4f4f4");}R(0,0,2,2,"#ffffff");R(22,0,2,2,"#ffffff");R(11,10,2,3,"#f4f4f4");R(9,12,6,2,"#2a2440");R(10,12,4,1,"#3DF2FF");}});
+  slot("bg_subway_platform",{w:160,h:90,group:C,note:"The subway platform: the train on the left, tiles, the yellow edge line, stairs going up on the right under an EVENT CENTER exit sign",draw:function(g){var R=P(g);
+    R(0,0,160,90,"#1a1828");for(var ty=0;ty<44;ty+=6)for(var tx=0;tx<160;tx+=8)R(tx+(ty/6%2)*4,ty,7,5,"#232134");   /* tiled wall */
+    R(0,10,58,40,"#2D4E9B");R(0,10,58,3,"#5a7ad8");for(var w=4;w<54;w+=14)R(w,16,10,12,"#0b0e16");R(20,28,14,22,"#1f3a78");R(26,28,1,22,"#0b0e16");   /* the train, doors open */
+    R(0,50,160,40,"#4a4658");for(var y=52;y<90;y+=8)for(var x=0;x<160;x+=16)R(x+(y/8%2)*8,y,15,7,"#545066");R(0,50,160,2,"#F5C518");
+    for(var st=0;st<8;st++){R(112+st*4,50-st*6,48-st*4,6,st%2?"#6a6680":"#7a7690");R(112+st*4,50-st*6,48-st*4,1,"#9a96b0");}R(110,2,2,48,"#c9ced8");   /* stairs up, rail */
+    R(112,2,46,10,"#1D9E75");R(112,2,46,1,"#4CC38A");txt3(R,"EXIT",116,4,"#ffffff");txt3(R,"EVENT",134,4,"#ffffff");R(152,4,3,5,"#ffffff");R(151,5,5,1,"#ffffff");}});
+  slot("bg_event_plaza",{w:160,h:90,group:C,note:"The event center at night from the plaza: Beat Battle VR's purple dome on the left, the ARCADE marquee straight ahead, the RACEWAY with its checkered arch on the right",draw:function(g){var R=P(g);
+    for(var i=0;i<6;i++)R(0,i*6,160,6,["#0b0814","#130d24","#1c1232","#261640","#30184a","#3a1a50"][i]);for(var s2=0;s2<30;s2++)R(Math.floor(hash(s2,1,9)*160),Math.floor(hash(s2,2,9)*30),1,1,"#ffffff");
+    for(var b=0;b<14;b++){var bh=14+Math.floor(hash(b,3,4)*20);R(b*12,40-bh,11,bh,"#1a1428");for(var wy=42-bh;wy<38;wy+=4)if(hash(b,wy,6)>0.5)R(b*12+3,wy,2,2,"#ffd86a");}   /* skyline */
+    R(0,40,160,50,"#2a2440");for(var py=44;py<90;py+=8)for(var px=0;px<160;px+=16)R(px+(py/8%2)*8,py,15,7,"#322a4c");
+    /* left: the VR dome */for(var y=0;y<22;y++){var hw=Math.round(Math.sqrt(Math.max(0,22*22-(22-y)*(22-y))));R(26-hw,20+y,hw*2,1,y%4===0?"#8E5CF0":"#6a3ad0");}R(4,42,44,6,"#4a2a9a");R(18,32,16,16,"#0b0814");txt3(R,"BEAT BATTLE",4,50,"#B98CFF");txt3(R,"VR",20,57,"#FF3DA8");
+    /* ahead: the arcade */R(56,14,48,34,"#2a2244");R(54,10,52,8,"#FF3DA8");R(56,11,48,6,"#ff8ad0");txt3(R,"ARCADE",68,12,"#2a0a20");for(var c=0;c<4;c++){R(60+c*11,24,8,12,["#3DF2FF","#B6FF3D","#FFE83D","#FF8A3D"][c]);R(61+c*11,25,6,7,"#0b0814");}R(72,38,16,10,"#0b0814");
+    /* right: the raceway */R(116,18,40,4,"#ffffff");for(var k=0;k<10;k++)R(116+k*4,18+(k%2)*2,2,2,"#14102a");R(116,22,3,26,"#c9ced8");R(153,22,3,26,"#c9ced8");txt3(R,"RACEWAY",122,25,"#F5C518");R(119,40,34,8,"#3a3a3a");R(119,43,34,1,"#ffffff");
+    R(126,34,8,5,"#E8505B");R(127,33,4,2,"#ffd0d0");R(125,38,2,2,"#14102a");R(132,38,2,2,"#14102a");   /* a kart */
+    R(78,60,4,30,"#F5C518");R(76,58,8,3,"#fff3b0");}});
+  slot("bg_lounge",{w:160,h:90,group:C,note:"The music lounge: a small stage with a spotlight and an amp on the right, warm lamps, tables and a little crowd facing the stage",draw:function(g){var R=P(g);
+    R(0,0,160,90,"#1e1220");for(var x=0;x<160;x+=8)R(x,0,4,44,"#24162a");R(0,44,160,2,"#5a3a2a");R(0,46,160,44,"#3a2418");for(var fy=50;fy<90;fy+=6)R(0,fy,160,1,"#2e1c12");   /* wall, wood floor */
+    R(96,30,64,18,"#4a2e1e");R(96,30,64,2,"#7a4e2e");R(96,48,64,3,"#2a1a10");   /* the stage */
+    for(var y=0;y<30;y++){var hw=Math.round(4+y*0.7);R(128-hw,y,hw*2,1,"rgba(255,230,160,"+(0.05+y*0.004).toFixed(3)+")");}R(124,0,8,3,"#c9ced8");   /* spotlight */
+    R(146,20,10,12,"#14102a");R(147,21,8,8,"#2a2440");R(150,24,2,2,"#5a5470");txt3(R,"LIVE",104,6,"#FF3DA8");R(102,4,20,9,"rgba(255,61,168,.18)");
+    [[14,20],[40,24],[66,20]].forEach(function(l){R(l[0],l[1],6,4,"#ffd86a");R(l[0]+2,l[1]-8,2,8,"#5a3a2a");R(l[0]-2,l[1]+4,10,1,"rgba(255,216,106,.35)");});
+    [[18,60],[54,66],[84,58]].forEach(function(t){R(t[0],t[1],18,4,"#6a4228");R(t[0]+8,t[1]+4,2,8,"#3a2418");R(t[0]+5,t[1]-3,3,3,"#c9ced8");});
+    for(var c=0;c<9;c++){var cx=8+c*10,cy=74+(c%2)*6;R(cx,cy,6,10,["#E8505B","#3DB2FF","#4CC38A","#F5C518","#B98CFF"][c%5]);R(cx+1,cy-5,4,5,["#c68e5a","#8e5b32","#e0b48a","#6a4021"][c%4]);}}});   /* the crowd, from behind */
 })();

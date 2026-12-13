@@ -1,4 +1,4 @@
-/* The story opening (draft): the arcade, the train, the storm last spring, the boat ride, arriving at the cabin.
+/* The story opening (draft): the subway, the event center (hub.js), the lounge gig, the train, the storm last spring, the boat ride, arriving at the cabin.
    Plain data for the cutscene player (cutscene.js): edit the lines and positions freely. Dialogue is placeholder. */
 var UKSTORY=(function(){
   /* the trail out of the city: grass, a dirt path, trees along both sides (40 x 12 tiles) */
@@ -8,24 +8,90 @@ var UKSTORY=(function(){
   var KEY={g:"tile_grass",d:"tile_dirt",s:"tile_sand",w:"tile_water",k:"tile_dock"};
   function trees(list,id){return list.map(function(p,i){return{prop:(id||"pine")+i,slot:p[2]||"prop_pine",x:p[0],y:p[1]};});}
 
+  /* part 1: the subway ride to the event center (then the event center itself is played: hub.js) */
   function opening(){return[
-    /* ---- 1. the arcade ---- */
-    {scene:"bg_arcade"},{fade:"out",ms:1},
-    {title:"Crescendo City",sub:"the arcade",ms:2000},
-    {title:"Tutorial goes here",sub:"the music show game teaches the controls",ms:2400},   /* the games first; the chat after */
-    {actor:"you",look:"you",x:138,y:150,dir:2},{actor:"partner",look:"partner",x:182,y:150,dir:2},
-    {bars:true},{fade:"in",ms:900},
-    {emote:"partner",icon:"excited",ms:1400},{wait:600},
+    /* ---- 1. the subway ---- */
+    {scene:"bg_subway"},{fade:"out",ms:1},
+    {title:"Crescendo City",sub:"Friday night",ms:2000},
+    {actor:"you",look:"you",x:150,y:112,dir:0},{actor:"partner",look:"partner",x:172,y:112,dir:0},
+    {prop:"seat",slot:"prop_subway_seat",x:161,y:128,z:4},{prop:"buds",slot:"prop_earbuds",x:161,y:112,z:6},{prop:"notes",slot:"fx_notes",x:161,y:84,z:8},
+    {bars:true},{fade:"in",ms:1200},
+    {wait:2600},
+    {emote:"partner",icon:"happy",ms:1400},{wait:1200},
+    {prop:"notes",hide:true},{shake:700,amt:2},{wait:500},   /* the song cuts out as the train brakes */
+    {emote:"partner",icon:"exclaim",ms:1000},
     {face:"partner",dir:3},
-    {say:"partner",text:"New high score. Again."},
+    {say:"partner",text:"{you}! This is our stop!"},
+    {prop:"buds",hide:true},
+    {all:[{walk:"partner",to:[163,118],speed:60},{wait:300}]},   /* grabs you */
     {face:"you",dir:1},
-    {say:"you",text:"Six nights in a row. They're going to name the machine after you."},
+    {say:"you",text:"The song wasn't even over!"},
+    {say:"partner",text:"Then finish it on the big screen. Come on, the doors!"},
+    {prop:"seat",hide:true},
+    {all:[{walk:"partner",to:[-20,150],speed:70},{walk:"you",to:[-10,146],speed:66},{fade:"out",ms:1600}]},
+
+    /* ---- 2. the platform and up the stairs ---- */
+    {scene:"bg_subway_platform"},
+    {actor:"partner",look:"partner",x:56,y:140,dir:1},{actor:"you",look:"you",x:40,y:144,dir:1},
+    {fade:"in",ms:600},
+    {all:[{walk:"partner",to:[222,104],speed:72},{walk:"you",to:[206,110],speed:68}]},
+    {all:[{walk:"partner",to:[290,24],speed:60},{walk:"you",to:[276,30],speed:58},{fade:"out",ms:1500}]},
+
+    /* ---- 3. the event center ---- */
+    {scene:"bg_event_plaza"},
+    {actor:"you",look:"you",x:150,y:176,dir:2},{actor:"partner",look:"partner",x:172,y:176,dir:2},
+    {fade:"in",ms:900},
+    {all:[{walk:"you",to:[150,150],speed:40},{walk:"partner",to:[172,150],speed:40}]},
+    {title:"The Event Center",ms:2000},
+    {face:"partner",dir:3},
+    {say:"partner",text:"The raceway's on the right, the arcade's straight ahead, and Beat Battle VR is on the left."},
+    {face:"you",dir:1},
+    {say:"you",text:"Where first?"},
+    {say:"partner",text:"All of it. Let's check out every zone."},
+    {fade:"out",ms:900}
+  ];}
+
+  /* after every zone: the partner got you a five-minute spot at the lounge (the choice comes after this) */
+  function gigOffer(){return[
+    {scene:"bg_event_plaza"},{fade:"out",ms:1},
+    {actor:"you",look:"you",x:150,y:150,dir:1},{actor:"partner",look:"partner",x:172,y:150,dir:3},
+    {bars:true},{fade:"in",ms:800},
+    {emote:"partner",icon:"excited",ms:1300},{wait:400},
+    {say:"partner",text:"That's every zone. Okay, I've been sitting on this all night..."},
+    {say:"partner",text:"I got you a five-minute spot at the lounge downstairs. You should play your new song!"}
+  ];}
+  function gigDeclined(){return[
+    {scene:"bg_event_plaza"},{fade:"out",ms:1},
+    {actor:"you",look:"you",x:150,y:150,dir:1},{actor:"partner",look:"partner",x:172,y:150,dir:3},{bars:true},{fade:"in",ms:500},
+    {emote:"partner",icon:"confused",ms:1100},
+    {say:"partner",text:"Okay. But they said any time you want to jump in and play a set, just let me know."},
+    {fade:"out",ms:700}
+  ];}
+  /* the lounge: in, backstage to pick the instrument and the style (the pickers come after this) */
+  function lounge(){return[
+    {scene:"bg_lounge"},{fade:"out",ms:1},
+    {actor:"you",look:"you",x:30,y:150,dir:1},{actor:"partner",look:"partner",x:12,y:154,dir:1},
+    {bars:true},{fade:"in",ms:800},
+    {all:[{walk:"you",to:[170,128],speed:46},{walk:"partner",to:[150,136],speed:46}]},
+    {face:"you",dir:3},{face:"partner",dir:1},
+    {say:"partner",text:"This is it. Pick your instrument and how you want it to sound, then go show them that song."},
+    {say:"you",text:"Five minutes. I can do five minutes."},
+    {fade:"out",ms:600}
+  ];}
+
+  /* part 2: after you've been round every zone: the talk about the cabin, then the trip out */
+  function cabinTrip(played){return[
+    {scene:"bg_event_plaza"},{fade:"out",ms:1},
+    {actor:"you",look:"you",x:150,y:150,dir:1},{actor:"partner",look:"partner",x:172,y:150,dir:3},
+    {bars:true},{fade:"in",ms:900},
+    {emote:"partner",icon:"excited",ms:1400},{wait:500},
+    {say:"partner",text:played?"You were amazing up there. Best night in ages.":"Best night in ages."},
     {say:"partner",text:"Did you ever open that letter from your mom?"},
     {say:"you",text:"Grandpa's cabin got wrecked in the spring storm. She wants us out there all summer fixing it up."},
     {emote:"partner",icon:"wow",ms:1200},
     {say:"partner",text:"A whole summer at a lake? I'm in. When do we leave?"},
     {say:"you",text:"Train out of the city, first thing in the morning."},
-    {all:[{walk:"you",to:[340,160],speed:42},{walk:"partner",to:[360,152],speed:42},{fade:"out",ms:1800}]},
+    {all:[{walk:"you",to:[150,190],speed:42},{walk:"partner",to:[172,190],speed:42},{fade:"out",ms:1800}]},
 
     /* ---- 2. the train ---- */
     {scene:"bg_countryside"},
@@ -82,5 +148,5 @@ var UKSTORY=(function(){
     {fade:"out",ms:1200},
     {title:"To be continued",sub:"story preview: placeholder art and dialogue",ms:2600}
   ];}
-  return{opening:opening};
+  return{opening:opening,gigOffer:gigOffer,gigDeclined:gigDeclined,lounge:lounge,cabinTrip:cabinTrip};
 })();
