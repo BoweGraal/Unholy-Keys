@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Unholy Keys">
 <title>Unholy Keys</title>
-<script src="dlg.js?v=1.82.669"></script>
-<script src="perf.js?v=1.82.669"></script>
+<script src="dlg.js?v=1.82.673"></script>
+<script src="perf.js?v=1.82.673"></script>
 <script>/* opening the site lands on the main menu (venue.html), on a PC as well as a phone. The studio (this page) opens with ?studio,
    or ?host, ?instrument, ?guest etc. (the main menu's Studio button, hosting, the phone instrument) */
 (function(){try{var q=location.search;
@@ -56,19 +56,20 @@
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="chip.js?v=1.82.669"></script>
-<script src="gfx.js?v=1.82.669"></script>
-<script src="px8.js?v=1.82.669"></script>
-<script src="assets.js?v=1.82.669"></script>
-<script src="art.js?v=1.82.669"></script>
-<script src="osk.js?v=1.82.669"></script>
-<script src="kit.js?v=1.82.669"></script>
-<script src="slots-world.js?v=1.82.669"></script>
-<script src="qr.js?v=1.82.669"></script>
-<script src="voice.js?v=1.82.669"></script>
-<script src="instruments.js?v=1.82.669"></script>
-<script src="shop.js?v=1.82.669"></script>
-<script src="kart.js?v=1.82.669"></script>
+<script src="chip.js?v=1.82.673"></script>
+<script src="gfx.js?v=1.82.673"></script>
+<script src="px8.js?v=1.82.673"></script>
+<script src="assets.js?v=1.82.673"></script>
+<script src="art.js?v=1.82.673"></script>
+<script src="osk.js?v=1.82.673"></script>
+<script src="kit.js?v=1.82.673"></script>
+<script src="slots-world.js?v=1.82.673"></script>
+<script src="qr.js?v=1.82.673"></script>
+<script src="voice.js?v=1.82.673"></script>
+<script src="instruments.js?v=1.82.673"></script>
+<script src="world.js?v=1.82.673"></script>
+<script src="shop.js?v=1.82.673"></script>
+<script src="kart.js?v=1.82.673"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -661,6 +662,7 @@ i.bt{display:inline-block;width:.8em;height:.8em;margin-right:.35em;vertical-ali
 #jToast,#hkPop{top:64px!important;left:20px!important;transform:none!important;border-radius:0!important;background:#120e22!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:3px solid currentColor!important;box-shadow:4px 4px 0 #000!important;font:700 13px 'Silkscreen',ui-monospace,monospace!important;letter-spacing:0!important;padding:6px 10px!important;text-shadow:none!important;max-width:min(320px,70vw);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 select option,select optgroup{background:#1a1530;color:#fff}select option:checked{background:#c8407e;color:#fff}
 </style>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head>
 <body>
 <div id="rdFloat"></div>
@@ -5069,7 +5071,7 @@ function perfLookStr(){return ART.looks.pack(perfLook);}
 })();
 (function(){
   var el=document.getElementById("stageName");if(!el)return;
-  try{el.value=localStorage.getItem("uk_stage_name")||"";}catch(e){}
+  try{el.value=localStorage.getItem("uk_stage_name")||localStorage.getItem("uk_name")||"";}catch(e){}   /* starts as your venue name */
   var t=null;
   el.addEventListener("input",function(){
     try{localStorage.setItem("uk_stage_name",el.value.trim());}catch(e){}
@@ -5254,7 +5256,7 @@ document.getElementById("liveStop").onclick=function(){endLive();};
 /* your own playing, for the lights that follow it (Show tab), in your previews and stage view */
 /* the version label at the bottom of the sidebar: this page's version, a warning if a cached script is older,
    and the server's version once you're live (so you can tell Render has the new build) */
-var PAGE_VERSION="1.82.669",SERVER_VERSION="";
+var PAGE_VERSION="1.82.673",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -5318,7 +5320,7 @@ window.ukPerfKind=function(){return{id:S.eng,kind:perfKind(),band:PKIND.band,pla
 window.ukInstKinds=function(){var by={},ids={};allInst.forEach(function(i){var k=ART.INST.kindOf(i.id,i.l);(by[k]=by[k]||[]).push(i.l);if(!ids[k])ids[k]=i.id;});return{n:allInst.length,by:by,ids:ids};};      /* for testing: which art each instrument gets */
 window.ukSelInst=function(id){selInst(id);return S.eng;};
 /* what the instrument shop (shop.js) uses of this page */
-window.ukShopAPI={cats:function(){return CATS;},find:function(id){return findInst(id);},sel:function(id,force){if(force)selInst.force=1;try{selInst(id);}finally{selInst.force=0;}},init:function(){try{initAudio();}catch(e){}},demo:function(done){try{pkDemo(true,done);}catch(e){if(done)done(false);}},stop:function(){try{pkStop();silenceNote();}catch(e){}},save:function(){try{saveSession();}catch(e){}},eng:function(){return S.eng;}};
+window.ukShopAPI={play:function(){try{enterMobile();}catch(e){}},playing:function(){return !!mobileOn;},cats:function(){return CATS;},find:function(id){return findInst(id);},sel:function(id,force){if(force)selInst.force=1;try{selInst(id);}finally{selInst.force=0;}},init:function(){try{initAudio();}catch(e){}},demo:function(done){try{pkDemo(true,done);}catch(e){if(done)done(false);}},stop:function(){try{pkStop();silenceNote();}catch(e){}},save:function(){try{saveSession();}catch(e){}},eng:function(){return S.eng;}};
 /* the instrument shop (shop.html) runs this page hidden for its sound: it asks for the catalogue, plays a taste of an
    instrument, and sets the one you pick to play */
 window.addEventListener("message",function(e){var m=e.data;if(!m||!m.uk||e.source!==window.parent)return;

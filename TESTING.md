@@ -1688,6 +1688,24 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.673
+**world.js: one foundation for every walkable place** (event center and shop now; the city, towns and cabin later)
+- Same everywhere: sharp pixels sized to the screen, arrows/WASD, controller stick/D-pad (A use, B back), the stick + a big Use/Talk/Look button on touch screens, tap to walk (tap a thing to walk up and use it), the same top bar (title, info chip, Back), speech box, toasts and panels.
+- Event center: a lobby with three doors (Beat Battle VR left, Arcade ahead, Raceway right). Each is its own room with its host; walk through a door to go in, the Lobby door/button to go back.
+- Shop: walk up to an instrument and Look: Hear it, **Play it here** (the real phone instrument opens with it loaded; close it to come back), Buy, or Make it my instrument (was the confusing "Play it / Playing it").
+- iPhone/iPad in a browser: a one-time tip to Add to Home Screen, which is the only way to lose the browser's own buttons; the game now has a manifest and icon so it opens full screen from there.
+
+## v1.82.672
+- Event center "Try it": starts the game straight away (60 s, Normal, a random song, no menus). When it ends you're back at that zone's host, and the group counts as played.
+- A zone is finished when you've played one game from each of its groups (no more "Got it" buttons). Practice has a new "Game length: 60 s".
+
+## v1.82.671
+- Links to the new game, the event center and the shop carry the version, so a phone can't open an old cached copy (the event center was showing the old stretched screen).
+- Event center and shop: touch screens are detected more ways (any touch support), so the stick always shows on a phone.
+
+## v1.82.670
+- Your name: also kept in a year-long cookie and restored from it if storage was cleared. The instrument's stage name and the new game's "You" start from your menu name.
+
 ## v1.82.669
 - Instrument shop on a phone: the venue's stick bottom left to walk (the panel sits above it).
 - Shop "Hear it" plays again (it was stopped because the picker wasn't open). Sampled sounds show the name while loading, play once loaded, then switch back to your own instrument.
