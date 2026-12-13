@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.661
+- **Performer track, part 2: the Applause-o-meter.** When a song ends (played to the end or skipped after 45 s) and someone performed it (on stage, playing in at least half of its 10-second windows, 3 at least), everyone gets 6 s to applaud: a meter over the stage and a big APPLAUD button (Space / Enter on PC). Each person's taps fill their share; the meter is the average of the real people; bots clap by how much the performer played (Loud at most). The performer gets "YOUR SET": the applause level, its XP (Polite 100, Warm 200, Loud 350, Roaring 500, Standing ovation 700, ENCORE 1,000), crowd reactions (+2 each, 100 max), the level bar and any level-ups with what they unlock. Practice: on stage when a practice song ends, the practice dancers clap (Loud at most). Server: song-on now carries nat; the server runs the window (redeploy Render).
+
 ## v1.82.660
 - **Performer track, part 1: levels and locks.** New perf.js (the track: 30 levels, XP saved on the device as uk_perf). A new performer starts with Bassoon, Trumpet and the clean electric guitar, and Auto / Warm / Cool lights and Confetti. Locked instruments show greyed with "Level N" in the picker (a tap plays a 3 s taste); locked Stage FX buttons show a padlock and their level and say when they unlock; the Solo button unlocks at level 4. A player who was here before keeps everything unlocked (they can switch the locks on to test, in the Performer screen, coming next).
 

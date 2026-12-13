@@ -149,6 +149,27 @@ function str(v, max) { return (typeof v === "string" ? v : "").replace(/[\u0000-
 function color(v) { return (typeof v === "string" && /^#[0-9a-fA-F]{3,8}$/.test(v)) ? v : "#D354A0"; }
 function unit(v) { v = +v; return isFinite(v) ? Math.max(0, Math.min(1, +v.toFixed(3))) : null; }
 
+/* ── the Applause-o-meter (the performer rewards track): when a song ends with someone performing it, everyone gets 6 s to
+   applaud. Each person's taps fill their share (36 taps = full, 60 at most counted); the meter is the average of the real people
+   in the room (not the performers). Bots clap too, by how much the performer played: they lift it to Loud at most (0.59).
+   The performer's own page turns the final level into XP. "Performing" = on stage, playing in at least half the song's
+   10-second windows (3 at least), the song 45 s or longer. ── */
+var CLAPAT = [0, 0.2, 0.4, 0.6, 0.8, 0.95];
+function clapLv(f) { var k = 0; for (var i = 0; i < CLAPAT.length; i++) if (f >= CLAPAT[i]) k = i; return k; }
+function stageAct(r, id, now) { if (!r.songAt) return; var a = r.sAct || (r.sAct = {}), o = a[id] || (a[id] = { n: 0, w: {} }); o.n++; o.w[Math.floor((now - r.songAt) / 10000)] = 1; }
+function applauseOpen(code) { var r = rooms[code]; if (!r || r.clap || !r.songAt) return; var now = Date.now(), len = now - r.songAt; if (len < 45000) return;
+  var nw = Math.max(1, Math.floor(len / 10000)), perf = [], act = 0;
+  Object.keys(r.sAct || {}).forEach(function(id) { var o = r.sAct[id]; if (r.viewers.has(id) && Object.keys(o.w).length >= Math.max(3, Math.ceil(nw / 2))) { perf.push(id); act = Math.max(act, Math.min(1, o.n / 150)); } });
+  if (!perf.length) return;
+  r.clap = { t0: now, end: now + 6000, taps: {}, perf: perf, act: act, timer: null };
+  broadcast(code, { type: "applause", ph: "open", ms: 6000, perf: perf, fill: 0 });
+  var tm = setInterval(function() { if (!rooms[code] || !rooms[code].clap) { clearInterval(tm); return; } applauseTick(code); }, 300); r.clap.timer = tm; }
+function clapFill(r) { var c = r.clap, sum = 0, n = 0, bots = 0;
+  r.viewers.forEach(function(v, id) { if (!v.ws || c.perf.indexOf(id) >= 0) return; if (v.ws.bot) { bots++; return; } n++; sum += Math.min(1, (c.taps[id] || 0) / 36); });
+  var real = n ? sum / n : 0, bf = bots ? Math.min(0.59, 0.18 + 0.41 * c.act) * Math.min(1, (Date.now() - c.t0) / 4500) : 0; return Math.max(real, bf); }
+function applauseTick(code) { var r = rooms[code], c = r && r.clap; if (!c) return; var f = clapFill(r);
+  if (Date.now() >= c.end) { clearInterval(c.timer); r.clap = null; broadcast(code, { type: "applause", ph: "done", fill: +f.toFixed(3), lv: clapLv(f), perf: c.perf }); return; }
+  broadcast(code, { type: "applause", ph: "live", fill: +f.toFixed(3), lv: clapLv(f) }); }
 function send(ws, msg) { try { ws.send(JSON.stringify(msg)); } catch (e) {} }
 
 /* real-time snapshots (positions, the Push state, the soccer ball) are replaced by the next one a moment later, so a
@@ -689,7 +710,7 @@ var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.660";
+var VERSION = "1.82.661";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);
@@ -1032,7 +1053,7 @@ function onMessage(ws, raw, isBinary) {
       if (["k", "s", "h", "b"].indexOf(msg.e) >= 0) { bo.e = msg.e; bo.i = (msg.i | 0) % 100000; bo.ms = Math.max(150, Math.min(2000, msg.ms | 0)); }
       broadcast(ws.room, bo, ws); return;
     }
-    if (msg.type === "song-on") { var so = rooms[ws.room]; so.songOn = !!msg.on; stageSend(ws.room, ""); return; }   /* songs no longer clear the stage: in jam anyone can play along */   /* a song starts: everyone off the stage */
+    if (msg.type === "song-on") { var so = rooms[ws.room]; if (msg.on) { so.songAt = Date.now(); so.sAct = {}; } else { if (so.songOn || so.songAt) applauseOpen(ws.room); so.songAt = 0; } so.songOn = !!msg.on; stageSend(ws.room, ""); return; }   /* a song that ends with someone performing it: the Applause-o-meter */   /* songs no longer clear the stage: in jam anyone can play along */   /* a song starts: everyone off the stage */
     if (msg.type === "state") rooms[ws.room].state = msg;
     if (msg.type === "video") { if (msg.action === "stop") rooms[ws.room].video = null; else { rooms[ws.room].video = msg; rooms[ws.room].videoAt = Date.now(); } }
     if (msg.type === "stream") rooms[ws.room].stream = msg.active ? msg : null;
@@ -1117,10 +1138,12 @@ function onMessage(ws, raw, isBinary) {
       var gm = +msg.midi, gi = str(msg.inst, 40) || "";
       if (msg.on && !(gm >= 0 && gm <= 127)) return;
       if (gi) sr5.stage[ws.viewerId].inst = gi;
+      if (msg.on) stageAct(sr5, ws.viewerId, Date.now());
       if (msg.poly && !(gm >= 0 && gm <= 127)) return;
       broadcast(ws.room, { type: "gnote", id: ws.viewerId, on: msg.on ? 1 : 0, midi: msg.on || msg.poly ? gm : 0, inst: gi, mode: str(msg.mode, 10) || "sustain", poly: msg.poly ? 1 : undefined }, ws);   /* poly: chords, each key on and off by its note */
       return;
     }
+    if (msg.type === "clap") { var cr = rooms[ws.room], cc = cr && cr.clap; if (!cc || !ws.viewerId || cc.perf.indexOf(ws.viewerId) >= 0) return; cc.taps[ws.viewerId] = Math.min(60, (cc.taps[ws.viewerId] || 0) + Math.max(0, Math.min(4, msg.n | 0))); return; }   /* applause taps, a few at a time */
     if (msg.type === "chat") {
       var text = str(msg.text, 300);
       if (!text || !allow(ws, "chat", 12, 3)) return;
