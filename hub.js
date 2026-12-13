@@ -23,8 +23,8 @@ var HUB=(function(){
      hi:"Step into a pod for Beat Battle: two teams of heroes battle to push the amp across the middle.",
      cards:[{id:"push",l:"Beat Battle",games:[G("push","Beat Battle","Pick a hero, use your skills and push the amp into their side. Hold the middle to win."),G("train","Training","Learn the heroes against practice bots.")]}]}];
   var ZB={};ZONES.forEach(function(z){ZB[z.id]=z;});
-  var ST={done:{},seen:{},cards:{}};
-  function load(){try{var d=JSON.parse(localStorage.getItem("uk_story_hub")||"null");if(d){ST.done=d.done||{};ST.seen=d.seen||{};ST.cards=d.cards||{};}}catch(e){}}
+  var ST={done:{},seen:{},cards:{},games:{}};
+  function load(){try{var d=JSON.parse(localStorage.getItem("uk_story_hub")||"null");if(d){ST.done=d.done||{};ST.seen=d.seen||{};ST.cards=d.cards||{};ST.games=d.games||{};}}catch(e){}}
   function save(){try{localStorage.setItem("uk_story_hub",JSON.stringify(ST));}catch(e){}}
   function zoneDone(z){return z.cards.every(function(cd){return ST.cards[z.id+":"+cd.id];});}
   function allDone(){return ZONES.every(function(z){return ST.done[z.id];});}
@@ -34,6 +34,14 @@ var HUB=(function(){
   function chk(R,x0,y0,w,h,a,b,t){t=t||16;for(var y=y0;y<y0+h;y+=t)for(var x=x0;x<x0+w;x+=t)R(x,y,Math.min(t,x0+w-x),Math.min(t,y0+h-y),(((x-x0)/t+(y-y0)/t)|0)%2?a:b);}
   function wallTop(R,w,c1,c2){R(0,0,w,40,c1);for(var x=0;x<w;x+=12)R(x,0,1,40,c2);R(0,38,w,2,"#000");}
   function label(g,R,t,x,y,c){try{var lw=t.length*6+8;R(x-lw/2,y,lw,12,"#0b0814");R(x-lw/2,y,lw,1,c);ART.pixText(g,t,x,y+3,1,c,"center");}catch(e){}}
+  function drawMachine(g,R,mc,now,hot){var played=ST.games&&ST.games[mc.game.m],c=mc.col,x=mc.x,y=mc.y;
+    if(mc.kind==="cab"){R(x-13,y-34,26,36,"#000");R(x-12,y-33,24,34,"#2a2440");R(x-12,y-33,24,3,c);R(x-9,y-28,18,13,hot?c:"#0b0814");R(x-8,y-27,16,11,"#0b0814");
+      for(var q=0;q<4;q++)R(x-6+q*4,y-19-((q*3+Math.floor(now/250)+x)%5),2,2,c);R(x-8,y-11,16,4,"#3a3458");R(x-5,y-10,2,2,"#E8505B");R(x+2,y-10,2,2,"#3DF2FF");R(x-9,y-4,18,3,"#1a1430");
+      R(x+8,y-31,3,3,played?"#4CC38A":"#3a3458");}
+    else if(mc.kind==="kart"){R(x-10,y-5,20,10,c);R(x-6,y-9,12,4,"#ffffff");R(x-12,y-7,4,4,"#14102a");R(x+8,y-7,4,4,"#14102a");R(x-12,y+3,4,4,"#14102a");R(x+8,y+3,4,4,"#14102a");if(hot){R(x-14,y+9,28,1,"#F5C518");}
+      if(played){R(x-3,y-16,6,6,"#4CC38A");}}
+    else if(mc.kind==="pod"){var glow=hot||Math.sin(now/400+x)>0;if(played)R(mc.x+16,mc.y-30,5,5,"#4CC38A");R(mc.x-6,mc.y-16,12,10,glow?"#B98CFF":"#6a3ad0");}
+    if(hot&&mc.kind!=="pod"){g.globalAlpha=0.25+0.15*Math.sin(now/150);R(x-15,y-36,30,40,"#F5C518");g.globalAlpha=1;}}
   var ROOMS={
     lobby:{w:340,h:250,title:"The Event Center",
       start:{x:170,y:212,dir:2},
@@ -45,22 +53,18 @@ var HUB=(function(){
         label(g,R,"< BEAT BATTLE VR",58,90,"#B98CFF");label(g,R,"RACEWAY >",296,90,"#F5C518");
         [40,260].forEach(function(fx){R(fx,170,40,30,"#3a3458");R(fx+4,174,32,22,"#2a6a9a");for(var w=0;w<4;w++)R(fx+6+((w*9+Math.floor(now/180))%28),176+w*5,4,1,"#7ab8e0");R(fx+18,162,4,14,"#9ad0f0");});R(150,60,40,176,"rgba(255,61,168,.08)");
         R(146,236,48,14,"#4a4658");for(var s=0;s<3;s++)R(146,238+s*4,48,1,"#6a6680");}},
-    arcade:{w:320,h:220,title:"The Arcade",zone:"arcade",
-      start:{x:160,y:190,dir:2},host:{x:160,y:118},
-      solids:[B(0,0,320,82)],
-      doors:[{x:136,y:206,w:48,h:14,to:"lobby"}],
-      floor:function(g,now,R){chk(R,0,40,320,180,"#1c1232","#241640");wallTop(R,320,"#160e2a","#20163a");
-        var cols=["#3DF2FF","#FF3DA8","#B6FF3D","#FFE83D","#FF8A3D","#B98CFF"],labs=["RHYTHM","DANCE","RIDE","WATER","PARTY","TEAM"],ids=["rhythm","dance","ride","water","party","team"];
-        for(var i=0;i<6;i++){var x0=11+i*51;R(x0,32,40,44,"#2a2440");R(x0+3,36,34,18,cols[i]);R(x0+4,37,32,16,"#0b0814");for(var q=0;q<7;q++)R(x0+6+q*4,49-((q*3+i+Math.floor(now/250))%6),2,3,cols[i]);R(x0,30,40,3,cols[i]);R(x0+10,62,20,4,"#3a3458");
-          var ok=ST.cards["arcade:"+ids[i]];try{ART.pixText(g,labs[i]+(ok?" *":""),x0+20,80,1,ok?"#4CC38A":cols[i],"center");}catch(e){}}
-        R(136,212,48,8,"#05030a");R(136,212,48,2,"#FF3DA8");label(g,R,"LOBBY",160,198,"#bdb3e6");}},
+    arcade:{w:380,h:360,title:"The Arcade",zone:"arcade",
+      start:{x:190,y:330,dir:2},host:{x:52,y:316},solids:[B(0,0,380,44)],
+      doors:[{x:166,y:346,w:48,h:14,to:"lobby"}],
+      floor:function(g,now,R){chk(R,0,40,380,320,"#1c1232","#241640");wallTop(R,380,"#160e2a","#20163a");
+        R(166,352,48,8,"#05030a");R(166,352,48,2,"#FF3DA8");label(g,R,"LOBBY",190,336,"#bdb3e6");}},
     race:{w:380,h:260,title:"The Raceway",zone:"race",
       start:{x:28,y:124,dir:1},host:{x:70,y:100},
       solids:[B(150,70,170,110),B(326,20,50,30)],
       doors:[{x:0,y:110,w:10,h:44,to:"lobby"}],
       floor:function(g,now,R){R(0,0,380,260,"#3a3a3a");for(var y=0;y<260;y+=20)for(var x=0;x<380;x+=40)R(x+((y/20)%2?20:0),y,2,2,"#454545");
         R(150,70,170,110,"#3a7a3a");R(148,68,174,2,"#fff");R(148,180,174,2,"#fff");for(var k=0;k<10;k++){R(148,70+k*11,2,6,k%2?"#E8505B":"#fff");R(320,70+k*11,2,6,k%2?"#fff":"#E8505B");}
-        for(var c=0;c<8;c++)R(200+c*5,50+(c%2)*3,5,3,c%2?"#14102a":"#fff");
+        for(var c=0;c<8;c++)R(200+c*5,50+(c%2)*3,5,3,c%2?"#14102a":"#fff");R(170,212,150,30,"#2e2e2e");for(var sl=0;sl<4;sl++)R(170+sl*50,212,2,30,"#fff");label(g,R,"PICK A KART",245,246,"#F5C518");
         [["#E8505B",0],["#3DB2FF",0.33],["#4CC38A",0.66]].forEach(function(kt){var u=(now/9000+kt[1])%1,L=2*(210+150),d=u*L,kx,ky;
           if(d<210){kx=130+d;ky=55;}else if(d<360){kx=340;ky=55+(d-210);}else if(d<570){kx=340-(d-360);ky=205;}else{kx=130;ky=205-(d-570);}
           R(kx-5,ky-3,10,6,kt[0]);R(kx-3,ky-5,6,2,"#fff");R(kx-6,ky-4,2,2,"#14102a");R(kx+4,ky-4,2,2,"#14102a");R(kx-6,ky+2,2,2,"#14102a");R(kx+4,ky+2,2,2,"#14102a");});
@@ -77,38 +81,65 @@ var HUB=(function(){
   function start(o){o=o||{};load();
     var names=o.names||{you:"You",partner:"Riley"},looks=o.looks||{},W=null,cur=null,ended=false;
     var hostLook={};ZONES.forEach(function(z,i){try{hostLook[z.id]=ART.looks.random(i*13+5);}catch(e){}});
-    function hudPaint(){if(W)W.hud("<b>Visit every zone</b><br>"+ZONES.map(function(z){return '<span class="'+(ST.done[z.id]?"ok":"")+'">'+(ST.done[z.id]?"&#10003; ":"&#9744; ")+z.l+"</span>";}).join(" &nbsp;"));}
+    /* the objective box: in the lobby every zone with its count; in a zone its groups as chips that fill in as you play them */
+    function cnt(z){return z.cards.filter(function(cd){return ST.cards[z.id+":"+cd.id];}).length;}
+    function chipH(t,col,ok){return '<span style="display:inline-block;margin:3px 4px 0 0;padding:2px 6px;border:2px solid '+(ok?"#4CC38A":col)+';background:'+(ok?"#4CC38A":"transparent")+';color:'+(ok?"#0b0814":col)+'">'+(ok?"&#10003; ":"")+t+'</span>';}
+    function hudPaint(){if(!W)return;var z=ROOMS[cur]&&ROOMS[cur].zone?ZB[ROOMS[cur].zone]:null;
+      if(!z){W.hud("<b>Tutorial: try every zone</b><br>"+ZONES.map(function(q){var n=cnt(q);return chipH(q.l+" "+n+"/"+q.cards.length,q.c,ST.done[q.id]);}).join(""));return;}
+      var n=cnt(z),COL={rhythm:"#3DF2FF",dance:"#FF3DA8",ride:"#B6FF3D",water:"#3DB2FF",party:"#FF8A3D",team:"#B98CFF"};
+      W.hud("<b>"+z.l+": "+n+"/"+z.cards.length+(ST.done[z.id]?" &#10003; done":"")+'</b><div style="height:5px;background:#2a2244;margin:4px 0 2px"><div style="height:5px;width:'+Math.round(n/z.cards.length*100)+'%;background:#4CC38A"></div></div>'+
+        z.cards.map(function(cd){return chipH(cd.l,COL[cd.id]||z.c,ST.cards[z.id+":"+cd.id]);}).join(""));}
     function p(text,ms){if(W)W.line(names.partner,text,ms);}
-    function openZone(z){var h='<h2 style="color:'+z.c+'">'+z.l+'</h2><p class="sub"><b style="color:#fff">'+z.host+':</b> '+z.hi+(z.cards.length>1?" Play one game from each group to finish here. Each is a quick 60 seconds.":" Give it a quick 60-second go.")+'</p>';
-      z.cards.forEach(function(cd){var ok=ST.cards[z.id+":"+cd.id];h+='<div style="border:2px solid '+(ok?"#4CC38A":"#2a2244")+';padding:10px;margin:0 0 10px;background:#110c20"><div style="font:13px Silkscreen,monospace;margin:0 0 6px">'+cd.l+(ok?' <span style="color:#4CC38A">&#10003; done</span>':'')+'</div>'+
-        cd.games.map(function(gm){return '<div style="display:flex;gap:8px;align-items:center;margin:6px 0"><div style="flex:1"><b style="color:#fff">'+gm.l+'</b><br>'+gm.how+'</div><a class="btn" href="venue.html?v=1.82.673&practice&try='+gm.m+'&zone='+z.id+'&card='+cd.id+'">Play &#9654;</a></div>';}).join("")+'</div>';});
+    /* the host: where you're at in this zone (playing happens at the machines) */
+    function openZone(z){var where={arcade:"Walk up to any machine to play it.",race:"Walk up to a kart to race it.",vr:"Step up to a pod to play."}[z.id];
+      var h='<h2 style="color:'+z.c+'">'+z.l+'</h2><p class="sub"><b style="color:#fff">'+z.host+':</b> '+z.hi+' '+where+(z.cards.length>1?" Play one from each group to finish here: each is a quick 60 seconds.":" A quick 60-second go finishes it.")+'</p>';
+      z.cards.forEach(function(cd){var ok=ST.cards[z.id+":"+cd.id];h+='<div style="display:flex;gap:10px;align-items:baseline;padding:8px 10px;margin:0 0 6px;background:#110c20;border:2px solid '+(ok?"#4CC38A":"#2a2244")+'"><b style="font:13px Silkscreen,monospace;color:'+(ok?"#4CC38A":"#fff")+';min-width:96px">'+(ok?"&#10003; ":"&#9744; ")+cd.l+'</b><span style="color:#bdb3e6">'+cd.games.map(function(gm){return (ST.games&&ST.games[gm.m]?"&#10003;":"")+gm.l;}).join(" &middot; ")+'</span></div>';});
       W.panel(h,{onClose:function(){checkZone(z);}});}
+    /* a machine (or kart, or pod): one game, how it plays, and Play */
+    function openGame(mc){var z=ZB[mc.zone],gm=mc.game,done=ST.games&&ST.games[gm.m];
+      W.panel('<h2 style="color:'+mc.col+'">'+gm.l+'</h2><p class="sub">'+mc.cardL+(done?' · <span style="color:#4CC38A">&#10003; played</span>':'')+'</p><p style="margin:0 0 14px">'+gm.how+'</p>'+
+        (window.ukTryGame?'<button data-a="play" style="background:#F5C518;font-size:14px;padding:14px 18px">&#9654; Play (60 s)</button>':'<a class="btn" style="background:#F5C518;font-size:14px;padding:14px 18px" href="venue.html?v=1.82.679&practice&hub=1&at='+z.id+'">&#9654; Play (60 s)</a>'),
+        {onClick:function(a){if(a!=="play")return;var o={game:gm.m,zone:z.id,card:mc.card};hide();window.ukTryGame(o);}});}   /* the game starts on this page, inside the tap, so its music plays straight away */
+    /* the event center steps aside while a game plays, and comes back at that room after */
+    function hide(){if(W){W.destroy();W=null;}}
+    window.ukHubShow=function(zone){load();enter(ROOMS[zone]?zone:"lobby",null,true);var z=ZB[zone];if(z&&!checkZone(z)){var left=z.cards.filter(function(cd){return !ST.cards[z.id+":"+cd.id];}).length;setTimeout(function(){if(W)W.line(z.host,left?"Nice one! "+left+" more group"+(left===1?"":"s")+" to go here.":"Welcome back!",3400,z.c);},400);}};
     function checkZone(z){if(!zoneDone(z)||ST.done[z.id])return false;ST.done[z.id]=1;save();hudPaint();
       var left=ZONES.filter(function(q){return !ST.done[q.id];});
       p(left.length?(left.length===2?"One down! ":"Two down! ")+"Next: the "+left.map(function(q){return q.l;}).join(" and ")+". Back through the lobby.":"That's all of them! Come here a sec, I want to ask you something.",4600);
       if(!left.length)setTimeout(finish,4700);return true;}
     function finish(){if(ended)return;ended=true;if(W)W.destroy();W=null;if(o.onDone)o.onDone();}
+    /* the machines in each room: one per game */
+    function machines(id){var out=[],z=ZB[id];if(!z)return out;
+      if(id==="arcade"){var COL={rhythm:"#3DF2FF",dance:"#FF3DA8",ride:"#B6FF3D",water:"#3DB2FF",party:"#FF8A3D",team:"#B98CFF"},rows=[["rhythm","dance"],["ride","water"],["party","team"]];
+        rows.forEach(function(rw,ri){var x=24,y=114+ri*84;rw.forEach(function(cid){var cd=z.cards.filter(function(c){return c.id===cid;})[0];cd.games.forEach(function(gm){out.push({kind:"cab",x:x+13,y:y,zone:id,card:cid,cardL:cd.l,game:gm,col:COL[cid],sign:null});x+=32;});
+          out.push({kind:"sign",x:x-cd.games.length*32/2-3,y:y-50,text:cd.l.toUpperCase(),col:COL[cid],card:cid});x+=22;});});}
+      else if(id==="race"){z.cards.forEach(function(cd,i){out.push({kind:"kart",x:190+i*60,y:226,zone:id,card:cd.id,cardL:cd.l,game:cd.games[0],col:["#E8505B","#3DB2FF","#4CC38A"][i]});});}
+      else if(id==="vr"){var P=[[40,70],[110,70],[40,170],[110,170]];P.forEach(function(pp,i){var cd=z.cards[0],gm=cd.games[i<2?0:1];out.push({kind:"pod",x:pp[0],y:pp[1],zone:id,card:cd.id,cardL:i<2?"Pod":"Training pod",game:gm,col:"#B98CFF"});});}
+      return out;}
     var LOBBY_AT={arcade:{x:170,y:58,dir:2},vr:{x:24,y:120,dir:1},race:{x:316,y:120,dir:3}};
     function enter(id,from,byHost){var rm=ROOMS[id];cur=id;if(W)W.destroy();
       var st=rm.start;if(id==="lobby"&&from&&LOBBY_AT[from])st=LOBBY_AT[from];if(byHost&&rm.host)st={x:rm.host.x,y:rm.host.y+26,dir:2};
       var z=rm.zone?ZB[rm.zone]:null,npcs=[],spots=[];
-      if(z){npcs.push({x:rm.host.x,y:rm.host.y,look:hostLook[z.id],dir:0,mark:function(){return !ST.done[z.id];}});spots.push({x:rm.host.x,y:rm.host.y,r:26,label:"Talk",zone:z});}
+      if(z){npcs.push({x:rm.host.x,y:rm.host.y,look:hostLook[z.id],dir:0,mark:function(){return !ST.done[z.id]&&!ST.seen["host_"+z.id];}});spots.push({x:rm.host.x,y:rm.host.y,r:26,label:"Talk",zone:z});}
+      var MC=machines(id),solids=rm.solids.slice();MC.forEach(function(mc){if(mc.kind==="sign")return;if(mc.kind==="cab")solids.push(B(mc.x-13,mc.y-34,26,36));if(mc.kind==="kart")solids.push(B(mc.x-10,mc.y-6,20,10));spots.push({x:mc.x,y:mc.y,r:mc.kind==="pod"?30:20,dy:mc.kind==="pod"?14:12,py:mc.kind==="cab"?50:30,label:mc.game.l,mc:mc});});
       W=WORLD.create({title:rm.title,actIdle:"Talk",w:rm.w,h:rm.h,start:st,look:looks.you,partner:{look:looks.partner,name:names.partner},npcs:npcs,spots:spots,doors:rm.doors,
-        solid:function(x,y){for(var i=0;i<rm.solids.length;i++)if(inB(rm.solids[i],x,y))return true;return false;},
-        floor:function(g,now,api){rm.floor(g,now,api.R);},
+        solid:function(x,y){for(var i=0;i<solids.length;i++)if(inB(solids[i],x,y))return true;return false;},
+        floor:function(g,now,api){rm.floor(g,now,api.R);MC.forEach(function(mc){if(mc.kind!=="sign")return;var ok=ST.cards[id+":"+mc.card],R=api.R;label(g,R,mc.text,mc.x,mc.y,ok?"#4CC38A":mc.col);
+          var bx=mc.x+mc.text.length*3+8;R(bx,mc.y+1,10,10,"#000");R(bx+1,mc.y+2,8,8,ok?"#4CC38A":"#2a2244");if(ok){R(bx+2,mc.y+6,2,2,"#fff");R(bx+4,mc.y+7,2,2,"#fff");R(bx+6,mc.y+3,2,4,"#fff");}});},
+        things:function(now,api){var R=api.R,nr=api.near();return MC.filter(function(mc){return mc.kind!=="sign";}).map(function(mc){return{y:mc.y,draw:function(g){drawMachine(g,R,mc,now,nr&&nr.mc===mc);}};});},
         back:{label:id==="lobby"?"Menu":"Lobby",go:function(){if(id==="lobby")location.href="venue.html";else W.fade(function(){enter("lobby",id);});}},
-        onAct:function(s){if(s.zone)openZone(s.zone);},
+        onAct:function(s){if(s.zone){ST.seen["host_"+s.zone.id]=1;save();openZone(s.zone);}else if(s.mc)openGame(s.mc);},
         onDoor:function(d){W.fade(function(){enter(d.to,id);});}});
       hudPaint();
       if(z&&!ST.seen[z.id]){ST.seen[z.id]=1;save();p({race:"Look at those karts go! Let's find the marshal.",arcade:"So many machines. The attendant can show us round.",vr:"VR pods! The guide's right there."}[z.id],3400);}
       if(id==="lobby"&&!ST.seen.start){ST.seen.start=1;save();setTimeout(function(){p("Three doors: Beat Battle VR on the left, the arcade ahead, the raceway on the right. Let's do them all!",5200);},500);}
       window.ukHub={room:function(){return cur;},me:W.me,go:W.go,near:function(){var s=W.near();return s&&s.zone&&s.zone.id;},open:function(zid){openZone(ZB[zid]);},close:W.closePanel,state:function(){return JSON.parse(JSON.stringify(ST));},enter:function(r){enter(r,cur);},finish:finish};}
     /* back from a game: in that zone's room, by its host */
-    var at=(new URLSearchParams(location.search)).get("at");try{if(at)history.replaceState(null,"",location.pathname+"?hub");}catch(e){}
+    var at=o.at||(new URLSearchParams(location.search)).get("at");
     if(at&&ROOMS[at]&&ZB[at]){enter(at,null,true);var z=ZB[at];if(!checkZone(z)){var left=z.cards.filter(function(cd){return !ST.cards[z.id+":"+cd.id];}).length;setTimeout(function(){if(W)W.line(z.host,left?"Nice one! "+left+" more group"+(left===1?"":"s")+" to go here.":"Welcome back!",3400,z.c);},400);}}
     else enter("lobby");
     if(allDone())setTimeout(finish,400);
   }
-  function reset(){try{localStorage.removeItem("uk_story_hub");}catch(e){}ST={done:{},seen:{},cards:{}};}
+  function reset(){try{localStorage.removeItem("uk_story_hub");}catch(e){}ST={done:{},seen:{},cards:{},games:{}};}
   return{start:start,reset:reset,ZONES:ZONES};
 })();

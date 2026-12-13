@@ -1688,6 +1688,28 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.679
+- No more "Tap to start": the event center now runs on the venue page (venue.html?practice&hub=1), so tapping Play on a machine starts the game right there, inside that tap, and the music plays straight away. When the 60 s are up (or you tap "Back to the arcade") the event center comes back at that room, no page loads.
+- (Why there was a tap: phones only let a page start sound from a tap on that same page. The old Play opened a new page, so the tap didn't count.)
+- New game → after the subway the story goes to the venue's event center; when every zone is done it comes back for the lounge gig (story.html?gig). Old story.html?hub links forward to the new place.
+
+## v1.82.678
+- Event center games are a hard 60 s: the show cut could stretch a window to the song's real ending (up to ~90 s, with a quiet tail where nothing happens). Now the song, notes and round all stop at 60 s.
+
+## v1.82.677
+- Event center games: a safety net. If the round hasn't ended 100 s after starting (60 s game + countdown + margin), it counts as played and takes you back to the room anyway. (The stall you saw was the silent-audio problem: with the sound blocked the song clock never ran, so the 60 s never passed. Tap to start in 676 fixes the cause.)
+
+## v1.82.676
+- Playing a machine from the event center on a phone: a big "Tap to start" first (phones only start sound from a tap; the round was starting silently). On a computer where sound is already allowed it still starts straight away.
+
+## v1.82.675
+- Playing a machine from the event center: just the game. No jam-mode buttons (Talk, Dance, Jump on stage, Heroes, Performer, Shop, Start game). The how-to card shows for 7 s then the song starts (Skip timer still there). Exit reads "Back to the arcade / raceway / VR room" and takes you back to that room.
+
+## v1.82.674
+- Event center: you play at the machines now. Arcade: a cabinet for every game, in rows under their group's sign. Raceway: a parked kart per kart game ("Pick a kart"). VR: pods (top two Beat Battle, bottom two Training). Walk up: its name shows, Use/A/E opens how it plays and Play (60 s).
+- The host is tracking only: each group ticked or not, the games in it (a tick on ones you've played).
+- Tracking on screen: in a zone the objective box shows "Arcade 2/6", a progress bar and a chip per group that turns green; the group signs over the machines go green with a ticked box; each machine's light goes green once played. In the lobby: a chip per zone with its count.
+
 ## v1.82.673
 **world.js: one foundation for every walkable place** (event center and shop now; the city, towns and cabin later)
 - Same everywhere: sharp pixels sized to the screen, arrows/WASD, controller stick/D-pad (A use, B back), the stick + a big Use/Talk/Look button on touch screens, tap to walk (tap a thing to walk up and use it), the same top bar (title, info chip, Back), speech box, toasts and panels.
