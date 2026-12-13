@@ -12,9 +12,13 @@ import sys,json
 from PIL import Image
 DIRS=[0,4,1,5,2,6,3,7]   # the game's facing numbers, in panel order
 GUIDE={(0xEB,0xC6,0xA5),(0xCF,0xA5,0x84),(0x0E,0x0A,0x17),(0x16,0x0F,0x21)}   # the head guide: never part of the hair
+# the brown drawing key: draw hair in these four exact browns (they look like real hair) or in magenta shades; both become the
+# player's hair colour. These four hashes are reserved: nothing else in the game uses them
+BROWN={(0xC6,0x8E,0x5A):"@h0.5",(0x8E,0x5B,0x32):"@h0",(0x6A,0x40,0x21):"@h-0.3",(0x45,0x28,0x13):"@h-0.6"}
 def tok(c):
   r,g,b,a=c
   if not a or (r,g,b) in GUIDE:return None
+  if (r,g,b) in BROWN:return BROWN[(r,g,b)]
   if (r,g,b) in((0,0,0),(18,13,30)) or max(r,g,b)<=12:return "#120d1e"   # near-black from soft brushes is outline too
   mx,mn=max(r,g,b)/255,min(r,g,b)/255;l=(mx+mn)/2
   if abs(r-b)<=80 and g<min(r,b)-40 or (abs(r-b)<=12 and g<r):   # a shade of magenta (near-magenta from the brush counts): the hair colour   # a shade of magenta: the hair colour, lighter or darker

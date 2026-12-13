@@ -31,7 +31,7 @@ canvas{image-rendering:pixelated}
 .pe-fs-p{min-height:0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;background:#17122a;border:1px solid #3a2f5e;padding:4px}
 .pe-fs-p canvas{flex:1;min-height:0;max-width:100%;aspect-ratio:20/22;object-fit:contain;image-rendering:pixelated;cursor:crosshair}
 </style>
-<script src="dlg.js?v=1.82.651"></script>
+<script src="dlg.js?v=1.82.652"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="supabase-config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -151,20 +151,28 @@ const HAIR8={"3": "03-long-8dir-1x.png", "4": "04-mohawk-8dir-1x.png", "5": "05-
 function hairImg(n){if(HIMG[n])return HIMG[n];const f=HAIR8[n],im=new Image();HIMG[n]=im;
   im.onload=()=>{delete THUMB["char-hair-"+n];if(secOn==="char")board();if(open==="char-hair-"+n)show(open,true);};
   im.onerror=()=>{if(!im.dataset.alt){im.dataset.alt="1";im.src="Assets/"+f;}};im.src="Assets/Hair/"+f;return im;}   /* in Assets/Hair, or still loose in Assets */
+/* the hair is drawn in four reserved browns (BROWN_KEY) so it looks like real hair while you draw; the game turns them into the
+   player's hair colour. Older files in magenta shades are shown (and touched up) in the browns too: each magenta shade becomes
+   the nearest of the four by brightness. tools/hair_strip.py reads both */
+const BROWN_KEY=[[0xc6,0x8e,0x5a],[0x8e,0x5b,0x32],[0x6a,0x40,0x21],[0x45,0x28,0x13]],MAG_L=[0.755,0.5,0.35,0.19];
+function toBrown(im){const w=im.naturalWidth||im.width,h=im.naturalHeight||im.height,[c,g]=cvs(w,h);g.drawImage(im,0,0);if(!w||!h)return c;const d=g.getImageData(0,0,w,h),p=d.data;
+  for(let i=0;i<p.length;i+=4){if(!p[i+3])continue;const r=p[i],gg=p[i+1],b=p[i+2];if(!(Math.abs(r-b)<=80&&gg<Math.min(r,b)-40||Math.abs(r-b)<=12&&gg<r&&r>12))continue;
+    const l=(Math.max(r,gg,b)+Math.min(r,gg,b))/510;let k=0,bd=9;MAG_L.forEach((m,j)=>{if(Math.abs(m-l)<bd){bd=Math.abs(m-l);k=j;}});p[i]=BROWN_KEY[k][0];p[i+1]=BROWN_KEY[k][1];p[i+2]=BROWN_KEY[k][2];}
+  g.putImageData(d,0,0);return c;}
 function hairRef(n,q,src,noGuide){const [c,g]=cvs(160*q,22*q);g.fillStyle="#2a2244";g.fillRect(0,0,c.width,c.height);
-  if(!noGuide&&GUIDE.complete&&GUIDE.naturalWidth)g.drawImage(GUIDE,0,0,160*q,22*q);const im=src||hairImg(n);if(im&&(im.width||im.naturalWidth))g.drawImage(im,0,0,160*q,22*q);
+  if(!noGuide&&GUIDE.complete&&GUIDE.naturalWidth)g.drawImage(GUIDE,0,0,160*q,22*q);const im=src||hairImg(n);if(im&&(im.width||im.naturalWidth))g.drawImage(toBrown(im),0,0,160*q,22*q);
   g.fillStyle="rgba(255,255,255,.18)";for(let i=1;i<8;i++)g.fillRect(i*20*q,0,Math.max(1,Math.round(q/4)),22*q);return c;}
 ITEMS.forEach(o=>{const m=/^char-hair-(\d+)$/.exec(o.k);if(!m)return;const n=+m[1];if(!HAIR8[n])return;
-  Object.assign(o,{w:160,h:22,frames:8,hair8:n,note:"160 × 22, eight 20 × 22 frames: front, front-right, right, back-right, back, back-left, left, front-left. Draw on a copy of the head guide (it's under the hair here, exactly where the game puts the head). Back views cover the back of the head down to the neck. Hard 1-pixel pencil, no soft edges. Shades of pure magenta #ff00ff take the player's hair colour; black #000000 is the outline.",
+  Object.assign(o,{w:160,h:22,frames:8,hair8:n,note:"160 × 22, eight 20 × 22 frames: front, front-right, right, back-right, back, back-left, left, front-left. Draw on a copy of the head guide (it's under the hair here, exactly where the game puts the head). Back views cover the back of the head down to the neck. Hard 1-pixel pencil, no soft edges. Draw the hair in the four reserved browns: light #c68e5a, hair #8e5b32, shade #6a4021, dark #452813 (shades of magenta still work too); the game swaps them for the player's hair colour. Black #000000 is the outline.",
     ref:q=>hairRef(n,q),tpl:()=>{const [c,g]=cvs(160,22);if(GUIDE.naturalWidth)g.drawImage(GUIDE,0,0);return c;}});});
 
 /* the touch-up editor: paint pixels on the 160x22 over the head guide, then download or submit it */
 function pixelEd(el,o){const n=o.hair8,W=160,H=22,Z=Math.max(4,Math.min(8,Math.floor((Math.min(innerWidth,900)-40)/W*2)/2|0)||6);
-  const PAL=[["#000000","Outline"],["#ff82ff","Light"],["#ff00ff","Hair"],["#b300b3","Shade"],["#600060","Dark"],[null,"Eraser"]];
+  const PAL=[["#000000","Outline"],["#c68e5a","Light"],["#8e5b32","Hair"],["#6a4021","Shade"],["#452813","Dark"],[null,"Eraser"]];
   el.innerHTML='<div class="pe-bar"></div><div class="pe-shift"><span class="spec">SHIFT</span><select class="pe-fr"><option value="-1">All 8 frames</option>'+["Front","Front-right","Right","Back-right","Back","Back-left","Left","Front-left"].map((t,i)=>'<option value="'+i+'">'+(i+1)+' · '+t+'</option>').join("")+'</select><button data-s="l" title="Left 1 px">&#8592;</button><button data-s="r" title="Right 1 px">&#8594;</button><button data-s="u" title="Up 1 px">&#8593;</button><button data-s="d" title="Down 1 px">&#8595;</button></div><div class="pe-wrap"><canvas class="pe-cv"></canvas></div><div class="btns pe-act"><button data-a="full" class="ok">&#x26F6; Full screen</button><button data-a="undo">Undo</button><button data-a="guide">Guide: on</button><button data-a="reset">Start over from the file</button><button data-a="dl">Download PNG</button>'+(canWrite?'<button data-a="sub" class="ok">Submit this</button>':'')+'</div><div class="spec">Tap or drag to paint; right-click erases. The face guide is only a guide: it isn\'t saved.</div><h3>YOUR EDIT ON THE HEAD</h3><div class="pe-prev"></div>';
   const [dc,dg]=cvs(W,H),cv=el.querySelector(".pe-cv"),cg=cv.getContext("2d");cv.width=W*Z;cv.height=H*Z;cv.style.width=W*Z+"px";cv.style.touchAction="none";
   let col=PAL[2][0],guide=true,hist=[],down=false,rub=false;   /* rub: right mouse button held = eraser */
-  function load(){dg.clearRect(0,0,W,H);const im=hairImg(n);if(im.naturalWidth)dg.drawImage(im,0,0);hist=[];draw();}
+  function load(){dg.clearRect(0,0,W,H);const im=hairImg(n);if(im.naturalWidth)dg.drawImage(toBrown(im),0,0);hist=[];draw();}
   function draw(){cg.imageSmoothingEnabled=false;cg.fillStyle="#2a2244";cg.fillRect(0,0,cv.width,cv.height);if(guide&&GUIDE.naturalWidth)cg.drawImage(GUIDE,0,0,W*Z,H*Z);cg.drawImage(dc,0,0,W*Z,H*Z);
     cg.fillStyle="rgba(255,255,255,.07)";for(let x=1;x<W;x++)cg.fillRect(x*Z,0,1,cv.height);for(let y=1;y<H;y++)cg.fillRect(0,y*Z,cv.width,1);cg.fillStyle="rgba(255,255,255,.45)";for(let i=1;i<8;i++)cg.fillRect(i*20*Z-1,0,2,cv.height);if(typeof fsDraw==="function")fsDraw();const sf=+(el.querySelector(".pe-fr")||{value:-1}).value;if(sf>=0){cg.strokeStyle="#FFE83D";cg.lineWidth=2;cg.strokeRect(sf*20*Z+1,1,20*Z-2,H*Z-2);}prev();}
   /* move the drawing one pixel at a time: one frame (it stays inside its own 20 x 22) or all eight together */
