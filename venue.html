@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Unholy Keys Play">
 <title>Unholy Keys — Live</title>
-<script src="dlg.js?v=1.82.656"></script>
+<script src="dlg.js?v=1.82.657"></script>
 <script>/* low detail mode: drawing at 1x instead of the screen's 2x is 4 times fewer pixels a frame, the biggest win on an
    older phone (pixel art barely changes). Turned on from the network readout, or by itself when a game keeps dropping frames */
 var UKLOW=false;try{UKLOW=localStorage.getItem("uk_low")==="1";}catch(e){}
@@ -89,25 +89,25 @@ body.tv-screen:not(.tv-embed) #couchJoin{display:block}#couchLayer.on~#couchJoin
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.656"></script>
-<script src="tune.js?v=1.82.656"></script>
-<script src="gfx.js?v=1.82.656"></script>
-<script src="chip.js?v=1.82.656"></script>
-<script src="assets.js?v=1.82.656"></script>
-<script src="art.js?v=1.82.656"></script>
-<script src="unholy.js?v=1.82.656"></script>
-<script src="osk.js?v=1.82.656"></script>
-<script src="kit.js?v=1.82.656"></script>
-<script src="hero.js?v=1.82.656"></script>
-<script src="supabase-config.js?v=1.82.656"></script>
-<script src="accounts.js?v=1.82.656"></script>
-<script src="slots-world.js?v=1.82.656"></script>
-<script src="chart2.js?v=1.82.656"></script>
-<script src="qr.js?v=1.82.656"></script>
-<script src="voice.js?v=1.82.656"></script>
-<script src="instruments.js?v=1.82.656"></script>
-<script src="kart.js?v=1.82.656"></script>
-<script src="explain.js?v=1.82.656"></script>
+<script src="px8.js?v=1.82.657"></script>
+<script src="tune.js?v=1.82.657"></script>
+<script src="gfx.js?v=1.82.657"></script>
+<script src="chip.js?v=1.82.657"></script>
+<script src="assets.js?v=1.82.657"></script>
+<script src="art.js?v=1.82.657"></script>
+<script src="unholy.js?v=1.82.657"></script>
+<script src="osk.js?v=1.82.657"></script>
+<script src="kit.js?v=1.82.657"></script>
+<script src="hero.js?v=1.82.657"></script>
+<script src="supabase-config.js?v=1.82.657"></script>
+<script src="accounts.js?v=1.82.657"></script>
+<script src="slots-world.js?v=1.82.657"></script>
+<script src="chart2.js?v=1.82.657"></script>
+<script src="qr.js?v=1.82.657"></script>
+<script src="voice.js?v=1.82.657"></script>
+<script src="instruments.js?v=1.82.657"></script>
+<script src="kart.js?v=1.82.657"></script>
+<script src="explain.js?v=1.82.657"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -10146,7 +10146,11 @@ var PUSHG=(function(){
     if(left>0&&left<=10000){var sec=Math.ceil(left/1000),fr=1-(left/1000-(sec-1)),pop=fr<0.18?1+(0.18-fr)*2.2:1,col=sec<=3?"#E8505B":"#F5C518";
       g.save();g.globalAlpha=sec<=3?1:0.85;ART.pixText(g,String(sec),Wc/2,Hc*0.2,Math.round(z*2.2*pop),col,"center","#000");g.restore();}
     else if(left<=0){var fl=Math.floor(now/260)%2;g.save();ART.pixText(g,"OVERTIME",Wc/2,Hc*0.17,Math.round(z*1.3),fl?"#F5C518":"#E8505B","center","#000");
-      var ot=st.ot,pt=P.OT,bk=ot?Math.max(0,1-(Date.now()-ot.last)/pt.grace):1;if(st.cart.s==="idle"||bk<0.8){ART.pixText(g,"GET ON THE AMP!",Wc/2,Hc*0.17+z*12,Math.max(2,Math.round(z*0.6)),"#fff","center","#000");}g.restore();}}
+      /* the 4 s bar: how long till the team ahead wins with nobody from the team behind on the amp (full and blue while they're on it) */
+      var ol=P.otLeft?P.otLeft(st,Date.now()):null;if(ol!==null){var bw=Math.min(Wc*0.6,z*70),bh=Math.max(6,z*2.4),bx=Math.round(Wc/2-bw/2),by=Math.round(Hc*0.17+z*8),k=ol<0?1:ol/P.OT.grace,behind=st.ot&&st.ot.t!==undefined?st.ot.t:(st.ot&&st.ot.lead0),tcol=behind===0?"#E8505B":behind===1?"#4D8BFF":"#F5C518";   /* the team ahead (the one about to win) */
+        g.fillStyle="#000";g.fillRect(bx-3,by-3,bw+6,bh+6);g.fillStyle="#2a2440";g.fillRect(bx,by,bw,bh);g.fillStyle=ol<0?"#3DF2FF":(k<0.35&&fl?"#fff":tcol);g.fillRect(bx,by,Math.round(bw*k),bh);
+        ART.pixText(g,ol<0?"CONTESTED · KEEP IT":"GET ON THE AMP! "+(ol/1000).toFixed(1)+"s",Wc/2,by+bh+z*5,Math.max(2,Math.round(z*0.6)),"#fff","center","#000");}
+      g.restore();}}
   function drawView(Wc,Hc,TOP,BOT){var now=performance.now(),dn=Date.now(),V=camFramed(Wc,Hc,TOP,BOT)||C.cam(I,Wc,Hc,TOP,BOT,me,false,LAB?LAB.zoom:window.ukGZ("push")*(Wc>Hc&&Hc<560?0.66:Wc<1000?1:1));if(LAB)labFrame(now);   /* phone sideways: further out, so more of the fight shows; upright: a little closer */var shk=now-shakeAt<320?(1-(now-shakeAt)/320)*V.s*0.12:0;if(shk){V.ox+=Math.round((Math.random()-0.5)*2*shk);V.oy+=Math.round((Math.random()-0.5)*2*shk);}   /* a bit further out than capture the flag: more of the fight in view */lastV=V;
     g.save();g.beginPath();g.rect(0,TOP,Wc,Hc-TOP-BOT);g.clip();
     C.draw(g,map,I,V,now,null);P.drawTrack(g,I,V,st,now);
@@ -13507,7 +13511,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a||document.body.classList.contains("watching"))return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill,start:start,get pos(){return a?a.currentTime:-1;}};
 })();window.ukMenuMusic=function(){return MENUMUSIC;};
-var PAGE_VERSION="1.82.656",SERVER_VERSION="";
+var PAGE_VERSION="1.82.657",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -15083,8 +15087,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.656"></script>
-<script src="keyquest.js?v=1.82.656"></script>
+<script src="lab.js?v=1.82.657"></script>
+<script src="keyquest.js?v=1.82.657"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and

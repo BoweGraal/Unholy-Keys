@@ -456,9 +456,9 @@ function share1000(list) {
   list.map(function(x, i) { return i; }).sort(function(a, b) { return (raw[b] - Math.floor(raw[b])) - (raw[a] - Math.floor(raw[a])); })
     .slice(0, 1000 - given).forEach(function(i) { list[i].pts++; });
 }
-/* Beat Battle overtime: the results wait until the amp game is decided (60 s at most) */
+/* Beat Battle overtime: the results wait until the amp game is decided (2 min at most) */
 function finishSettled(code) { var r = rooms[code], rd = r && r.round, c = rd && rd.push; if (!rd) return;
-  if (c && c.st && c.st.win < 0 && c.timer) { rd.otAt = rd.otAt || Date.now(); if (Date.now() - rd.otAt < 60000) { rd.timer = setTimeout(function() { finishSettled(code); }, 400); return; } }
+  if (c && c.st && c.st.win < 0 && c.timer) { rd.otAt = rd.otAt || Date.now(); if (Date.now() - rd.otAt < 125000) { rd.timer = setTimeout(function() { finishSettled(code); }, 400); return; } }
   roundFinish(code); }
 function roundFinish(code) {
   var r = rooms[code]; if (!r || !r.round) return;
@@ -689,7 +689,7 @@ var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.656";
+var VERSION = "1.82.657";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);

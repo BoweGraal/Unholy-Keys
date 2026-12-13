@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.657
+- **Beat Battle overtime reworked.** When time runs out and the team behind is on the amp, overtime runs for as long as they stay on it (up to 2 min). Under OVERTIME, a 4 s bar in the leading team's colour shows how long until they win if nobody from the team behind is on the amp; it shows full and cyan ("CONTESTED · KEEP IT") while they are. If they all die or step off and the bar runs out, the team ahead wins. If they push it over the middle, they win straight away. (Was: 0.7 s grace, 45 s max, and crossing the middle just flipped who had to get on.) Server waits up to 2 min for the result.
+
 ## v1.82.656
 - **Dungeon classes.** At the start of the dungeon you pick a class (tap, or 1-5): Sword (as before), Lance, Hammer, Bow, Mage. Remembered for next time. The attack stick per class:
   - Lance: up = poke (3 in a row is a combo, the 3rd lunges and hits double); down = shield, any time, held; left / right = a quick shuffle that way.
