@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Unholy Keys Play">
 <title>Unholy Keys — Live</title>
-<script src="dlg.js?v=1.82.654"></script>
+<script src="dlg.js?v=1.82.655"></script>
 <script>/* low detail mode: drawing at 1x instead of the screen's 2x is 4 times fewer pixels a frame, the biggest win on an
    older phone (pixel art barely changes). Turned on from the network readout, or by itself when a game keeps dropping frames */
 var UKLOW=false;try{UKLOW=localStorage.getItem("uk_low")==="1";}catch(e){}
@@ -89,25 +89,25 @@ body.tv-screen:not(.tv-embed) #couchJoin{display:block}#couchLayer.on~#couchJoin
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.654"></script>
-<script src="tune.js?v=1.82.654"></script>
-<script src="gfx.js?v=1.82.654"></script>
-<script src="chip.js?v=1.82.654"></script>
-<script src="assets.js?v=1.82.654"></script>
-<script src="art.js?v=1.82.654"></script>
-<script src="unholy.js?v=1.82.654"></script>
-<script src="osk.js?v=1.82.654"></script>
-<script src="kit.js?v=1.82.654"></script>
-<script src="hero.js?v=1.82.654"></script>
-<script src="supabase-config.js?v=1.82.654"></script>
-<script src="accounts.js?v=1.82.654"></script>
-<script src="slots-world.js?v=1.82.654"></script>
-<script src="chart2.js?v=1.82.654"></script>
-<script src="qr.js?v=1.82.654"></script>
-<script src="voice.js?v=1.82.654"></script>
-<script src="instruments.js?v=1.82.654"></script>
-<script src="kart.js?v=1.82.654"></script>
-<script src="explain.js?v=1.82.654"></script>
+<script src="px8.js?v=1.82.655"></script>
+<script src="tune.js?v=1.82.655"></script>
+<script src="gfx.js?v=1.82.655"></script>
+<script src="chip.js?v=1.82.655"></script>
+<script src="assets.js?v=1.82.655"></script>
+<script src="art.js?v=1.82.655"></script>
+<script src="unholy.js?v=1.82.655"></script>
+<script src="osk.js?v=1.82.655"></script>
+<script src="kit.js?v=1.82.655"></script>
+<script src="hero.js?v=1.82.655"></script>
+<script src="supabase-config.js?v=1.82.655"></script>
+<script src="accounts.js?v=1.82.655"></script>
+<script src="slots-world.js?v=1.82.655"></script>
+<script src="chart2.js?v=1.82.655"></script>
+<script src="qr.js?v=1.82.655"></script>
+<script src="voice.js?v=1.82.655"></script>
+<script src="instruments.js?v=1.82.655"></script>
+<script src="kart.js?v=1.82.655"></script>
+<script src="explain.js?v=1.82.655"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -1482,6 +1482,7 @@ select option,select optgroup{background:#1a1530;color:#fff}select option:checke
       <select id="prLevel"><option value="0.8">Easy</option><option value="1" selected>Normal</option><option value="1.2">Hard</option><option value="1.5">Expert</option></select>
       <label id="prVibeL" title="Beat Battle / Soccer Kart: the song drives the map (chorus, the drop, finale fireworks, lights)"><input type="checkbox" id="prVibe"> &#127878; Song effects</label>
       <select id="prBots"><option value="0">No other dancers</option><option value="1">1 practice dancer</option><option value="2">2 practice dancers</option><option value="3" selected>3 practice dancers</option><option value="4">4 practice dancers</option><option value="5">5 practice dancers</option><option value="6">6 practice dancers</option><option value="7">7 practice dancers</option><option value="8">8 practice dancers</option><option value="9">9 practice dancers</option></select>
+      <select id="prLen" title="How much of the song a game gets: in a show each game gets up to 90 s of the song"><option value="90" selected>Game length: 90 s, like a show</option><option value="0">Game length: the whole song</option></select>
       <select id="prKind" hidden style="display:none!important" aria-hidden="true"><option value="" selected>Normal round</option></select><select id="prPmap" style="display:none" title="Which Beat Battle map"><option value="">Maps take turns</option><option value="quarry">Quarry Run</option><option value="shaft">Deep Shaft (mine)</option></select><label id="prUnholyL" style="display:none;font-size:11px;align-items:center;gap:6px" title="Lets the Unholy heroes be picked (you and the bots). Off: they're hidden."><input type="checkbox" id="prUnholy"> Unholy heroes (test)</label>
       <button id="prGo" disabled>Start round</button>
       <button id="prChart" title="See the chart this song gets at each level (DDR Groove Radar), and copy it as a StepMania .sm file">&#128203; Chart</button>
@@ -5898,7 +5899,7 @@ var FISH=(function(){
   var LC=0.76,px=0.38,py=0.5,fy=0.5,drag=null,pvx=0,pvy=0,pxT=0.38,holdP=false,mouseX=null;   /* the reel box: the fish swims round the wide column; your paddle falls slowly, rises while you reel, bounces softly off the edges */   /* the reel box: the fish swims up and down the left (REEL) column; your paddle (px, py: 0-1 across / down the water) follows your drag */
   var from0=null,on=false,st="idle",stAt=0,ang=0.5,score=0,count=0,kind=0,zx=0,reeling=false,prog=0,ten=0,fx=0,fv=0,ftg=0,ftgAt=0,net=null,pops=[],lastT=0,biteAt=0,openAt=0,shadows=[],botF={},best=0,heldUp=false;
   function $(id){return document.getElementById(id);}
-  function fishOn(){return GAME.mode==="fish"||(typeof ROUND!=="undefined"&&ROUND.mode==="fish");}
+  function fishOn(){return GAME.mode?GAME.mode==="fish":(typeof ROUND!=="undefined"&&ROUND.mode==="fish");}
   function sc(){return Math.max(2,Math.round(Math.min(W/420,H/320)));}
   function songT(){var p=ROUND.pos();return p>-1e8?Math.max(0,p):0;}
   function input(){var x=(held.right?1:0)-(held.left?1:0),y=(held.down?1:0)-(held.up?1:0);if(joy.id!==null&&Math.hypot(joy.x,joy.y)>0.15){x=joy.x;y=joy.y;}return{x:Math.max(-1,Math.min(1,x)),y:Math.max(-1,Math.min(1,y))};}
@@ -6377,7 +6378,7 @@ var POND=(function(){
   var on=false,st="idle",stAt=0,ang=Math.PI/2,score=0,count=0,kind=0,zx=0,reeling=false,prog=0,fx=0,fv=0,ftg=0,ftgAt=0,net=null,pops=[],lastT=0,biteAt=0,openAt=0,shadows=[],botF={},best=0;
   var TOUCHF=!!(window.matchMedia&&matchMedia("(pointer:coarse)").matches);
   function $(id){return document.getElementById(id);}
-  function pondOn(){return GAME.mode==="pond"||(typeof ROUND!=="undefined"&&ROUND.mode==="pond");}
+  function pondOn(){return GAME.mode?GAME.mode==="pond":(typeof ROUND!=="undefined"&&ROUND.mode==="pond");}
   function sc(){return Math.max(2,Math.round(Math.min(W/420,H/320)));}
   function songT(){var p=ROUND.pos();return p>-1e8?Math.max(0,p):0;}
   function stick(){return joy.id!==null&&Math.hypot(joy.x,joy.y)>0.12?{x:joy.x,y:joy.y}:null;}
@@ -6574,7 +6575,7 @@ var DUNGEON=(function(){
   var swapped=false,reviveT=0,wp=null,GATHER=1000,WALKIN=700,on=false,room=1,mobs=[],st="idle",stAt=0,face=0,holding=false,hearts=3,downTo=0,invTo=0,score=0,pops=[],lastPh=0,lastT=0,clearAt=0,scrollAt=0,botS={},oth={},kills=0,hitSet=null,doorOpen=false,beatN=0,fallbackAt=0;
   var CODE={idle:0,swing:1,charge:2,spin:3,hurt:4,down:5,block:6,roll:7,stance:0,guard:6,bash:6},cmb=0,rev=false,queued=false,COMBO=420,GUARD=2000,BASH=260,BASHMIN=450,dodgeV=null,dodgeTo=0,DODGE=230,LUNGE=[0,8,10,18],LS={},pin=null,pinTo=0,rollAt=0,rollV=[0,0],blocking=false,clangs=[],crit=false;
   function $(id){return document.getElementById(id);}
-  function dunOn(){return GAME.mode==="dungeon"||(typeof ROUND!=="undefined"&&ROUND.mode==="dungeon");}
+  function dunOn(){return GAME.mode?GAME.mode==="dungeon":(typeof ROUND!=="undefined"&&ROUND.mode==="dungeon");}
   function sc(){return Math.max(2,Math.round(Math.min(W/420,H/320)));}
   function reach(){return sc()*17;}
   function me(){return myId&&viewers[myId];}
@@ -6891,7 +6892,7 @@ var SWEEP=(function(){
   function $(id){return document.getElementById(id);}
   /* everyone in a long-sleeved sweatshirt in their own shirt colour (the hoodie top: sleeves to the wrist, the front pocket) */
   function look(L){if(!L)return L;var c=LK&&LK.get(L);if(c)return c;c=Object.assign({},L,{top:2,held:0});if(LK)LK.set(L,c);return c;}
-  function sweepOn(){return GAME.mode==="sweep"||(typeof ROUND!=="undefined"&&ROUND.mode==="sweep");}
+  function sweepOn(){return GAME.mode?GAME.mode==="sweep":(typeof ROUND!=="undefined"&&ROUND.mode==="sweep");}
   function sc(){return Math.max(2,Math.round(Math.min(W/420,H/320)));}
   /* the host: at the front by the checkouts in his purple sweater, clapping you on, cheering every cart banked */
   var HOST={x:0.3,y:0.79},cheerAt=-1e9,cheerTxt="",CHEERS=["WHAT A SWEEP!","GO GO GO!","LOOK AT THAT CART!","KEEP SWEEPING!","FANTASTIC!"];
@@ -7401,7 +7402,7 @@ var BOATS=(function(){
   var on=false,u=0,v=0,vu=0,vv=0,hd=Math.PI/2,out=false,outAt=0,fallAt=0,boostAt=-1e9,score=0,pops=[],lastT=0,oth={},myHits={},seenOut={},survAt=0,lastBonus=false,splashes=[],dropAt=0,botB={},rivals=0;
   var tip=0,saves=0,saveAt=-1e9,graceTo=0,rnd=-1,edgeIn=false;   /* tip: how far over the lip you're leaning (1 = over you go); saves: earned by knock-offs */
   function $(id){return document.getElementById(id);}
-  function boatsOn(){return GAME.mode==="boats"||(typeof ROUND!=="undefined"&&ROUND.mode==="boats");}
+  function boatsOn(){return GAME.mode?GAME.mode==="boats":(typeof ROUND!=="undefined"&&ROUND.mode==="boats");}
   function T(k,d){try{var x=TUNE.v("bb."+k);return isFinite(x)?x:d;}catch(e){return d;}}
   function sc(){return Math.max(2,Math.round(Math.min(W/420,H/320)));}
   function input(){var x=(held.right?1:0)-(held.left?1:0),y=(held.down?1:0)-(held.up?1:0);if(joy.id!==null&&Math.hypot(joy.x,joy.y)>0.15){x=joy.x;y=joy.y;}var m=Math.hypot(x,y);if(m>1){x/=m;y/=m;}return{x:x,y:y};}
@@ -7607,7 +7608,7 @@ var SWIM=(function(){
   var flk={low:0,used:false};
   var on=false,px=0,py=0,vx=0,vy=0,hd=0,score=0,pops=[],lastT=0,dashAt=-1e9,dashOk=false,lastBeat=-1,coins=[],cKey=null,taken={},firstIdx=0,botS={},spl=[],hintT=0;
   function $(id){return document.getElementById(id);}
-  function swimOn(){return GAME.mode==="swim"||(typeof ROUND!=="undefined"&&ROUND.mode==="swim");}
+  function swimOn(){return GAME.mode?GAME.mode==="swim":(typeof ROUND!=="undefined"&&ROUND.mode==="swim");}
   function T(k,d){try{var x=TUNE.v("sw."+k);return isFinite(x)?x:d;}catch(e){return d;}}
   function sc(){return Math.max(2,Math.round(Math.min(W/420,H/320)));}
   function K(){return Math.min(W,H);}
@@ -7626,7 +7627,7 @@ var SWIM=(function(){
   function start(round){on=true;score=0;pops=[];spl=[];taken={};coins=[];botS={};dashAt=-1e9;lastBeat=-1;
     var me=myId&&viewers[myId],A=area();px=(me?+me.x:0.5)*W;py=Math.max(A.y0,Math.min(A.y1,me?+me.y:0.6))*H;vx=vy=0;hd=0;
     document.body.classList.add("gaming-swim");$("swimUI").classList.add("on");hud();banner("🐠 COIN DIVE");btn(0);}
-  function stop(){on=false;document.body.classList.remove("gaming-swim");$("swimUI").classList.remove("on");}
+  function stop(){on=false;document.body.classList.remove("gaming-swim");$("swimUI").classList.remove("on");try{ART.dry();}catch(e){}}
   function banner(t){var b=$("swBanner");if(!b)return;PXEMO.set(b,t);b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");}
   function hud(){var h=$("swScore");if(h)h.textContent=score.toLocaleString();}
   function add(n,txt,col,x,y){score+=n;GAME.moshPts(n);hud();pops.push({t:performance.now(),txt:txt+" +"+n,col:col||"#fff",x:x,y:y});}
@@ -7725,7 +7726,7 @@ var RUN=(function(){
   var on=false,cv=null,g=null,ui=null,lv=null,lag=0,jumpAt=-9,slideAt=-9,hurtAt=-9,score=0,combo=0,best=0,passed=0,lastB=0,pops=[],botS={},done=false,notesGot={},nextOb=0;
   var JD=0.92,JH=1.75,SD=0.85;
   function $(id){return document.getElementById(id);}
-  function runOn(){return GAME.mode==="run"||(typeof ROUND!=="undefined"&&ROUND.mode==="run");}
+  function runOn(){return GAME.mode?GAME.mode==="run":(typeof ROUND!=="undefined"&&ROUND.mode==="run");}
   function chart(){return ROUND.chart&&ROUND.chart();}
   function songPos(){var p=ROUND.pos();return p>-1e8?p:null;}
   function beatNow(){var c=chart(),p=songPos();if(c&&p!==null)return ART.PIPE.beatAt(c,p);return GAME.beatPos();}
@@ -7863,7 +7864,7 @@ var WALK=(function(){
   /* how long a full-speed run takes. In a show the host sends how long this game has (a slot of 60 to 90 s in the song), and the race is
      fitted to it so a typical finish lands just inside it; otherwise the tuning value. Same sum as server/bots.js wkTime. */
   function raceTime(){var c=ROUND.chart&&ROUND.chart(),g=c&&c.gameMs>0?c.gameMs:0;return g?Math.max(45,Math.min(90,(g/1000-6)*0.8)):T("time");}
-  function walkRound(){return GAME.mode==="walk"||(typeof ROUND!=="undefined"&&ROUND.mode==="walk");}
+  function walkRound(){return GAME.mode?GAME.mode==="walk":(typeof ROUND!=="undefined"&&ROUND.mode==="walk");}
   /* the song's beat, from the chart's beat times when there are some (the same on every screen) */
   function songPos(){var p=ROUND.pos();return p>-1e8?p:-1e9;}
   function beatAt(pos){
@@ -8035,7 +8036,7 @@ var PIPE=(function(){
   var keyLane=0,prevU=0,boostT=0,on=false,phi=0,A=0.3,lean=0,keyLean=0,air=null,r=0,score=0,combo=0,superK=0,bailUntil=0,lastT=0,lastBeat=-1,pressedBeat={},trick=0,stance=0,stanceT=0,stances={},pops=[],warp=0,warpAt=-1e9,wasRound=false,lane=0.6,grp=null,swipe=null,wasWin=false,lastJudgeT=0,bots={},rem={},tuck=false,charge=0,prX=0,prY=0,camC=0.5,myDir=1,lastXW=0.5,camT=0,grind=null,rs={x:0,y:0},prevRs={x:0,y:0},rsHoldT=0,rsHoldSign=0,kh={},padDown=false;
   function $(id){return document.getElementById(id);}
   function T(k){return TUNE.v("pp."+k);}
-  function pipeRound(){return GAME.mode==="pipe"||(typeof ROUND!=="undefined"&&ROUND.mode==="pipe");}
+  function pipeRound(){return GAME.mode?GAME.mode==="pipe":(typeof ROUND!=="undefined"&&ROUND.mode==="pipe");}
   function songPos(){var p=ROUND.pos();return p>-1e8?p:-1e9;}
   function beatAt(pos){return PP.beatAt(ROUND.chart&&ROUND.chart(),pos);}
   function wallPx(){return H*0.14*warp;}   /* lower walls than before: a wide, shallow pipe */
@@ -8371,7 +8372,7 @@ var SKI=(function(){
   var cv=null,g=null;
   function $(id){return document.getElementById(id);}
   function T(k){return TUNE.v("ski."+k);}
-  function skiRound(){return GAME.mode==="ski"||(typeof ROUND!=="undefined"&&ROUND.mode==="ski");}
+  function skiRound(){return GAME.mode?GAME.mode==="ski":(typeof ROUND!=="undefined"&&ROUND.mode==="ski");}
   function songPos(){var p=ROUND.pos();return p>-1e8?p:-1e9;}
   function beatAt(pos){return ART.PIPE.beatAt(ROUND.chart&&ROUND.chart(),pos);}
   function halfW(yy){return SK.halfW(yy);}
@@ -8781,7 +8782,7 @@ var CTFG=(function(){
   var sTight=false;   /* kart soccer: R1 held, a little slower, much sharper turning */
   var CW=null,sKw=0,soc=false,sZ=0,sVz=0,sBoostHeld=false,sFlipped=false,sHop=-1e9,sFlip=-1e9,sFlipA=0,sFlipK="f",sFlipS=0,REMFL={},sHeld=false,sBoost=1,sBoosting=false,sLastSrv=0,sBall=null,sPred=0,C=ART.CTF,kart=false,ka=0,ma=0,kv=0,nitroT=0,kfx=[],drift=false,dCharge=0,dDir=0,boostT=0,launchCd=0,hopT=0,sparks=[],spr={e:1,on:false},sprWant=false,on=false,map=null,I=null,st=null,me={x:0,y:0},push=[0,0],hold=0,lastT=0,team=0,others={},bots={},banT=0,roundN=0,face=0,cv=null,g=null,GO_BEAT=8;
   function $(id){return document.getElementById(id);}
-  function ctfRound(){return GAME.mode==="ctf"||(typeof ROUND!=="undefined"&&ROUND.mode==="ctf");}
+  function ctfRound(){return GAME.mode?GAME.mode==="ctf":(typeof ROUND!=="undefined"&&ROUND.mode==="ctf");}
   function songPos(){var p=ROUND.pos();return p>-1e8?p:-1e9;}
   function beat(){var p=songPos();return p>-1e8?ART.PIPE.beatAt(ROUND.chart&&ROUND.chart(),p):-99;}
   var goCnt=-1;
@@ -9121,7 +9122,7 @@ var PUSHG=(function(){
       shakeAt=-1e9,cmb=0,swEnd=0,wallOn=false,wantWall=false,dead=false,deadSeen=0,hudSig="",won=-1,lastTick=0,ptsSent=0,spect=false,WATCH=null;
   var COMBO=600,SWDUR=[0,320,240,420],COMBO_REST=380;   /* the breather after a 3rd hit (it was missing: the 3rd hit of the Bassist and Blade dancer combos threw an error and never went out) */
   function $(id){return document.getElementById(id);}
-  function pushRound(){return GAME.mode==="push"||(typeof ROUND!=="undefined"&&ROUND.mode==="push");}
+  function pushRound(){return GAME.mode?GAME.mode==="push":(typeof ROUND!=="undefined"&&ROUND.mode==="push");}
   function songPos(){var p=ROUND.pos();return p>-1e8?p:-1e9;}
   function beat(){var p=songPos();return p>-1e8?ART.PIPE.beatAt(ROUND.chart&&ROUND.chart(),p):-99;}
   function going(){return beat()>=GO_BEAT&&st&&st.win<0;}
@@ -12514,7 +12515,9 @@ var PRACTICE=(function(){
     n++;
     var go=function(c){
       if(my!==job)return;
+      if(!KQP&&c&&mode!=="push"&&+($("prLen")||{value:0}).value>0){var cdur=c.dur||0;if(cdur>100000)KQP={len:90000,lens:[90000],part:0,cap:1};}   /* like a show: the game gets up to 90 s of the song, round its big moment (the same cut the host makes) */
       if(KQP&&(KQP.seg||KQP.len)&&c)c=kqSlice(c,KQP);   /* Key Quest: half a song per minigame */
+      if(KQP&&KQP.cap&&c){c.gameMs=c.dur;}   /* the games that pace themselves to their length (the walk race, ski, boats) get the 90 s */
       chart=c;
       ROUND.onMsg({type:"round",phase:"countdown",n:n,mode:mode,ice:ice,kflag:kflag,ksoc:ksoc,battle:battle,title:title,chart:c,ms:secs*1000});
       document.body.classList.add("pr-count");
@@ -13407,7 +13410,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a||document.body.classList.contains("watching"))return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill,start:start,get pos(){return a?a.currentTime:-1;}};
 })();window.ukMenuMusic=function(){return MENUMUSIC;};
-var PAGE_VERSION="1.82.654",SERVER_VERSION="";
+var PAGE_VERSION="1.82.655",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -13442,7 +13445,7 @@ function showVersion(){var el=document.getElementById("verTag");if(!el)return;va
 showVersion();window.ukVersion=function(){showVersion();return document.getElementById("verTag").textContent;};
 var AVO=null,PERF_AT=null;   /* PERF_AT: where the performer is drawn this frame (for their speech bubble) */
 /* the roller rink is out while a skate round is on (or you're skating in practice) */
-function rinkOn(){return GAME.mode==="skate"||(typeof ROUND!=="undefined"&&ROUND.mode==="skate");}
+function rinkOn(){return GAME.mode?GAME.mode==="skate":(typeof ROUND!=="undefined"&&ROUND.mode==="skate");}
 /* the part of the song the performer's playing: a banner as each starts (the finale burns the dance games' border too) */
 var PART="";var PART_NAMES={intro:"🌅 INTRO",verse:"🎤 VERSE",chorus:"🔥 CHORUS",solo:"🎸 SOLO",bridge:"🌉 BRIDGE",breakdown:"🌑 BREAKDOWN",finale:"🎆 FINALE",outro:"🌙 OUTRO"};
 /* a little pixel speaker with sound waves, over someone talking on voice */
@@ -14330,7 +14333,7 @@ var DRAGON=(function(){
   function isOut(id,w){return id===myId?down:!!(w.sk&&w.sk.t===2);}
   return{seat:seat,isOut:isOut,maxY:maxY,spinning:spinning,start:start,stop:stop,tick:tick,msg:msg,hp:hp,over:over,enc:enc,isOutMe:isOutMe,wire:wire,under:under,draw:draw,hidePerf:hidePerf,perfPos:perfPos,get on(){return on;}};})();
 function LBOTS(){for(var k in viewers)if(k.indexOf("bot")===0)return true;return false;}   /* this screen's own practice dancers (the server's bots have normal ids) */
-function keepyOn(){return GAME.mode==="keepy"||(typeof ROUND!=="undefined"&&ROUND.mode==="keepy");}          /* set just before drawAvatar: {r: reaction pose, e: space / water pose} */
+function keepyOn(){return GAME.mode?GAME.mode==="keepy":(typeof ROUND!=="undefined"&&ROUND.mode==="keepy");}          /* set just before drawAvatar: {r: reaction pose, e: space / water pose} */
 var AVFLEX={},SKIPS=null;   /* SKIPS: how many in the room have pressed Skip timer this countdown */   /* per dancer: last arm angles, for the elbow follow-through */
 /* tests: draw one dancer onto a given canvas, facing dir, dancing fd {s,m,c} at beat bp (the audit of every dance in every direction) */
 window.ukDrawDancer=function(c2,x,y,sc,dir,fd,bp,look,color){var sv=ctx,sd=AVDIR,od=ART.dance;ctx=c2;AVDIR=dir;ART.dance=function(s0,m0,cc,b0){return od(s0,m0,cc,bp);};
@@ -14983,8 +14986,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.654"></script>
-<script src="keyquest.js?v=1.82.654"></script>
+<script src="lab.js?v=1.82.655"></script>
+<script src="keyquest.js?v=1.82.655"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and
