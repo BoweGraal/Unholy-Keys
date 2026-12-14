@@ -1688,6 +1688,14 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.709: Jumbotron controls on stage; key panel never behind the big screen
+- Stage controls (PC bar; ⋯ More on a phone) have two new menus:
+  - Screen: colour wash / starfield / dark / off (raised).
+  - Effects: Rings + EQ / Rings / Equaliser / Notes only.
+  - Your notes always show. In a room everyone sees your choice (server message stage-jt, needs the Render redeploy). It's remembered for next time.
+- The key panel (SPACE D E 3 + arrows) is placed from where the big screen actually is on the page, so it sits beside it, never behind it.
+- Check: on stage → Controls → Screen: starfield, Effects: Rings, then play. In a room, a second browser should see the same.
+
 ## v1.82.708: Jumbotron shows your notes and its own effects when you're on stage
 - Anyone on stage (you, or other players who jumped up) now drives the Jumbotron. It comes down (unless it's set to Up) and shows the note roll of what's being played. Before, it only did that for the room's performer.
 - With no video on it, the Jumbotron has its own show behind the notes: a slow colour wash in the colour of the latest note, rings out from each new note, twinkles, and an equaliser along the bottom that jumps with the notes.
