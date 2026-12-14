@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Unholy Keys">
 <title>Unholy Keys</title>
-<script src="dlg.js?v=1.82.700"></script>
-<script src="perf.js?v=1.82.700"></script>
+<script src="dlg.js?v=1.82.701"></script>
+<script src="perf.js?v=1.82.701"></script>
 <script>/* opening the site lands on the main menu (venue.html), on a PC as well as a phone. The studio (this page) opens with ?studio,
    or ?host, ?instrument, ?guest etc. (the main menu's Studio button, hosting, the phone instrument) */
 (function(){try{var q=location.search;
@@ -56,20 +56,20 @@
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="chip.js?v=1.82.700"></script>
-<script src="gfx.js?v=1.82.700"></script>
-<script src="px8.js?v=1.82.700"></script>
-<script src="assets.js?v=1.82.700"></script>
-<script src="art.js?v=1.82.700"></script>
-<script src="osk.js?v=1.82.700"></script>
-<script src="kit.js?v=1.82.700"></script>
-<script src="slots-world.js?v=1.82.700"></script>
-<script src="qr.js?v=1.82.700"></script>
-<script src="voice.js?v=1.82.700"></script>
-<script src="instruments.js?v=1.82.700"></script>
-<script src="world.js?v=1.82.700"></script>
-<script src="shop.js?v=1.82.700"></script>
-<script src="kart.js?v=1.82.700"></script>
+<script src="chip.js?v=1.82.701"></script>
+<script src="gfx.js?v=1.82.701"></script>
+<script src="px8.js?v=1.82.701"></script>
+<script src="assets.js?v=1.82.701"></script>
+<script src="art.js?v=1.82.701"></script>
+<script src="osk.js?v=1.82.701"></script>
+<script src="kit.js?v=1.82.701"></script>
+<script src="slots-world.js?v=1.82.701"></script>
+<script src="qr.js?v=1.82.701"></script>
+<script src="voice.js?v=1.82.701"></script>
+<script src="instruments.js?v=1.82.701"></script>
+<script src="world.js?v=1.82.701"></script>
+<script src="shop.js?v=1.82.701"></script>
+<script src="kart.js?v=1.82.701"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -1314,7 +1314,7 @@ var CATS=[
   {id:"woodwind",l:"Woodwinds",c:"#378ADD",ac:"a4",items:[
     {id:"flute",l:"Flute",key:null,t:"samp",n:{C4:"C4",E4:"E4",A4:"A4",C5:"C5",E5:"E5",A5:"A5",C6:"C6",E6:"E6",A6:"A6",C7:"C7"}},
     {id:"clarinet",l:"Clarinet",key:null,t:"samp",n:{D3:"D3",F3:"F3",D4:"D4",F4:"F4",D5:"D5",F5:"F5",D6:"D6"}},
-    {id:"bassoon",l:"Bassoon",key:null,t:"samp",n:{G2:"G2",A2:"A2",C3:"C3",G3:"G3",A3:"A3",C4:"C4",E4:"E4",G4:"G4",A4:"A4",C5:"C5"}},
+    {id:"bassoon",l:"Bassoon",key:null,t:"samp",gain:8,n:{G2:"G2",A2:"A2",C3:"C3",G3:"G3",A3:"A3",C4:"C4",E4:"E4",G4:"G4",A4:"A4",C5:"C5"}},
     {id:"saxophone",l:"Sax",key:null,t:"samp",n:{D3:"D3",E3:"E3",G3:"G3",C4:"C4",E4:"E4",A4:"A4",C5:"C5",E5:"E5",A5:"A5"}}
   ]},
   {id:"chip",l:"Chiptune / 8-bit",c:"#5DCB42",ac:"a2",items:[
@@ -2181,6 +2181,7 @@ document.getElementById("ytQ").addEventListener("keydown",function(e){if(e.key==
    The "Auto" box next to Octave turns this off. First matching rule wins. */
 var NAT_OCT_RULES=[
   [/graal-bassoon/,4],                                   /* custom samples sit higher than a real bassoon */
+  [/(^|[^a])bassoon/,4],                                 /* the bassoon: up an octave from the bass rule, where it carries (not the contrabassoon) */
   [/bass\+lead/,4],
   [/piccolo|glockenspiel|glock\b|tinkle|music ?box|whistle/,6],
   [/contra ?bass|double bass|upright bass|tuba|\bbass(oon)?\b.*guitar|bass guitar|bass-electric|electric bass|acoustic[ _-]bass|fretless|slap bass|finger bass|pick bass|synth[ _-]?bass|bass di|sub bass|mellow bass|acid|303|baritone|bari sax|bass clarinet|timpani|didgeridoo|\bcello|bassoon|half-speed brass/,3],
@@ -5311,7 +5312,7 @@ document.getElementById("liveStop").onclick=function(){endLive();};
 /* your own playing, for the lights that follow it (Show tab), in your previews and stage view */
 /* the version label at the bottom of the sidebar: this page's version, a warning if a cached script is older,
    and the server's version once you're live (so you can tell Render has the new build) */
-var PAGE_VERSION="1.82.700",SERVER_VERSION="";
+var PAGE_VERSION="1.82.701",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
