@@ -31,7 +31,7 @@ canvas{image-rendering:pixelated}
 .pe-fs-p{min-height:0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;background:#17122a;border:1px solid #3a2f5e;padding:4px}
 .pe-fs-p canvas{flex:1;min-height:0;max-width:100%;aspect-ratio:20/22;object-fit:contain;image-rendering:pixelated;cursor:crosshair}
 </style>
-<script src="dlg.js?v=1.82.710"></script>
+<script src="dlg.js?v=1.82.711"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="supabase-config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -129,7 +129,7 @@ function charStrip(look,q,ghost){const [c,g]=cvs(CW*VIEWS.length*q,CH*q);VIEWS.f
 const OPT=ART.looks.OPTS,PARTS=[["hair","Hair",{hat:0}],["hat","Hats",{}],["face","Faces",{}],["extra","Extras",{}],["top","Tops",{}],["bottom","Bottoms",{}],["shoes","Shoes",{}],["held","Held",{}]];
 add({k:"char-body",sec:"char",grp:"Base body",name:"Base body (all skin tones)",w:CW*4,h:CH,frames:4,note:"The bare character every part sits on: front, three-quarter, side, back, left to right. Skin in shades of one colour so each tone can be swapped in.",ref:q=>charStrip(Object.assign({},BASE,{hair:0,top:0}),q),tpl:()=>charStrip(Object.assign({},BASE,{hair:0}),1,true)});
 PARTS.forEach(([key,label,fix])=>{(OPT[key].names||[]).forEach((nm,i)=>{if(i===0&&/^(No|Nothing|Plain|Bald)/.test(nm))return;const L=Object.assign({},BASE,fix,{[key]:i});
-  add({k:"char-"+key+"-"+i,sec:"char",grp:label,name:nm,w:CW*4,h:CH,frames:4,note:"Draw the "+label.toLowerCase().replace(/s$/,"")+" only, over the faded body in the template: front, three-quarter, side, back. Clothes in shades of pure magenta #ff00ff so the colour picker can recolour them.",ref:q=>charStrip(L,q),tpl:()=>{const [c,g]=cvs(CW*4,CH);g.drawImage(charStrip(BASE,1,true),0,0);return c;}});});});
+  add({k:"char-"+key+"-"+i,sec:"char",grp:label,name:nm,w:CW*4,h:CH,frames:4,note:"Draw the "+label.toLowerCase().replace(/s$/,"")+" only, over the faded body in the template: front, three-quarter, side, back. Clothes in shades of pure magenta #ff00ff so the colour picker can recolour them.",look:L,ref:q=>charStrip(L,q),tpl:()=>{const [c,g]=cvs(CW*4,CH);g.drawImage(charStrip(BASE,1,true),0,0);return c;}});});});
 /* Beat Battle: the sixteen heroes in eight facings, then their held gear */
 const HW=40,HH=52,H8=[0,4,1,5,2,6,3,7];
 function heroStrip(k,q,ghost){const [c,g]=cvs(HW*8*q,HH*q);H8.forEach((d,i)=>{g.save();if(ghost)g.globalAlpha=0.3;try{ART.drawChar(g,(i*HW+20)*q,34*q,q,{hero:k,team:TEAM},{dir:d});}catch(e){}g.restore();});return c;}
@@ -159,11 +159,17 @@ function toBrown(im){const w=im.naturalWidth||im.width,h=im.naturalHeight||im.he
   for(let i=0;i<p.length;i+=4){if(!p[i+3])continue;const r=p[i],gg=p[i+1],b=p[i+2];if(!(Math.abs(r-b)<=80&&gg<Math.min(r,b)-40||Math.abs(r-b)<=12&&gg<r&&r>12))continue;
     const l=(Math.max(r,gg,b)+Math.min(r,gg,b))/510;let k=0,bd=9;MAG_L.forEach((m,j)=>{if(Math.abs(m-l)<bd){bd=Math.abs(m-l);k=j;}});p[i]=BROWN_KEY[k][0];p[i+1]=BROWN_KEY[k][1];p[i+2]=BROWN_KEY[k][2];}
   g.putImageData(d,0,0);return c;}
+const FACE8=[[0,0],[4,0],[1,0],[5,0],[2,0],[5,1],[1,1],[4,1]];   /* [view, mirrored] per panel */
+function aiHair8(look,q){const [c,g]=cvs(160*q,22*q);g.fillStyle="#2a2244";g.fillRect(0,0,c.width,c.height);
+  FACE8.forEach((f,i)=>{const [t,tg]=cvs(20,22);try{ART.drawChar(tg,10,23,1,look,{dir:f[0]});}catch(e){}g.imageSmoothingEnabled=false;g.save();if(f[1]){g.translate((i*20+20)*q,0);g.scale(-1,1);g.drawImage(t,0,0,20*q,22*q);}else g.drawImage(t,i*20*q,0,20*q,22*q);g.restore();});
+  g.fillStyle="rgba(255,255,255,.18)";for(let i=1;i<8;i++)g.fillRect(i*20*q,0,Math.max(1,Math.round(q/4)),22*q);return c;}
 function hairRef(n,q,src,noGuide){const [c,g]=cvs(160*q,22*q);g.fillStyle="#2a2244";g.fillRect(0,0,c.width,c.height);
   if(!noGuide&&GUIDE.complete&&GUIDE.naturalWidth)g.drawImage(GUIDE,0,0,160*q,22*q);const im=src||hairImg(n);if(im&&(im.width||im.naturalWidth))g.drawImage(toBrown(im),0,0,160*q,22*q);
   g.fillStyle="rgba(255,255,255,.18)";for(let i=1;i<8;i++)g.fillRect(i*20*q,0,Math.max(1,Math.round(q/4)),22*q);return c;}
 ITEMS.forEach(o=>{const m=/^char-hair-(\d+)$/.exec(o.k);if(!m)return;const n=+m[1];if(!HAIR8[n])return;
-  o.ref0=o.ref;   /* the AI-made version the game draws in code today: kept as a reference beside the drawn files */
+  /* the AI-made version the game draws in code today, as 8 panels the same size and order as the drawn files (20 x 22 each,
+     front, front-right, right, back-right, back, back-left, left, front-left), so the two strips line up panel for panel */
+  const L0=o.look;o.ref0=q=>aiHair8(L0,q);
   Object.assign(o,{w:160,h:22,frames:8,hair8:n,note:"160 × 22, eight 20 × 22 frames: front, front-right, right, back-right, back, back-left, left, front-left. Draw on a copy of the head guide (it's under the hair here, exactly where the game puts the head). Back views cover the back of the head down to the neck. Hard 1-pixel pencil, no soft edges. Draw the hair in the four reserved browns: light #c68e5a, hair #8e5b32, shade #6a4021, dark #452813 (shades of magenta still work too); the game swaps them for the player's hair colour. Black #000000 is the outline.",
     ref:q=>hairRef(n,q),tpl:()=>{const [c,g]=cvs(160,22);if(GUIDE.naturalWidth)g.drawImage(GUIDE,0,0);return c;}});});
 
@@ -260,7 +266,7 @@ function show(k,keep){const o=BYK[k];if(!o)return;open=k;const d=DOCS[k]||{},s=s
   h+='<h3>SUBMISSIONS · '+subs.length+'</h3><div id="subs">'+(subs.length?"":'<p class="spec">Nothing submitted yet.</p>')+'</div><h3>HISTORY</h3><div class="log" id="log">'+(log.length?"":'<div>Nothing yet.</div>')+'</div>';
   dr.innerHTML=h;dr.querySelector("h2").textContent=o.name;dr.querySelector(".note").textContent=o.note;if($("chgT"))$("chgT").textContent=chg.t||"";
   try{if(o.ref){const big=Math.max(o.w,o.h),r=o.ref(big>300?2:big>120?3:big>40?4:6);$("ref").appendChild(r);}else $("ref").innerHTML='<p class="spec" style="margin:20px">No picture yet: this one is drawn by hand in the game\'s code. Go by the size and notes.</p>';}catch(e){}
-  if(o.hair8&&o.ref0)try{const r0=o.ref0(6);r0.style.maxWidth="100%";$("ref0").appendChild(r0);$("dlRef0").onclick=()=>saveCanvas(o.ref0(1),o.k+"-ai-reference.png");}catch(e){$("ref0").innerHTML='<p class="spec" style="margin:20px">No AI picture for this one.</p>';}
+  if(o.hair8&&o.ref0)try{const r0=o.ref0(3);$("ref0").appendChild(r0);$("dlRef0").onclick=()=>saveCanvas(o.ref0(1),o.k+"-ai-reference.png");}catch(e){$("ref0").innerHTML='<p class="spec" style="margin:20px">No AI picture for this one.</p>';}
   if(o.hair8)try{pixelEd($("ped"),o);}catch(e){console.error(e);}
   subs.forEach((x,i)=>{const r=document.createElement("div");r.className="sub1";r.innerHTML='<div class="im"></div><div><b class="sk" style="font-size:11px"></b><div class="spec" style="margin:2px 0"></div><div class="nt"></div><div class="btns"></div></div>';
     if(urlOf(x)){const im=document.createElement("img");im.src=urlOf(x);im.alt="Submission";r.querySelector(".im").appendChild(im);}
