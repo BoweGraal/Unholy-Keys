@@ -1688,6 +1688,22 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.689
+**Kart soccer: a third pitch, Sky Chasm** (art.js + server: redeploy Render)
+- A bottomless pit across the middle (yellow-black hazard lips, sky and stars far below) with a ramp up to it on each side (lighter toward the drop, arrows pointing over).
+- Hit a ramp toward the pit with speed and it throws you over (the faster you go, the flatter the jump). Too slow, or touch down in the pit: "INTO THE CHASM!" and you're back at your spawn. Hop and boost-lift work over it too.
+- The ball floats over the pit at kick-off (and after every goal) until someone jumps up and hits it. If it drops into the pit: "THE BALL FELL! BACK TO THE MIDDLE" and it floats again.
+- Bots use the same ramps and fall in the same way. Pitches take turns: Disco, Reef, Sky (practice: venue.html?practice&socv=2).
+
+## v1.82.688
+**Kart soccer: a second pitch, Reef Arena** (art.js + server: redeploy Render)
+- Big curved corners like a stadium's: the ball runs round the curve (reflected off it, not stuck in a square corner) and rides up the bank a little; the karts meet the curve too.
+- Underwater skin: deep blue-green floor with light rippling across it, bubbles rising, kelp by the boards, coral on the walls, a smooth glowing edge round each curve.
+- Pitches take turns: in a room they alternate match by match (Disco Pitch, Reef Arena); in practice too (or venue.html?practice&socv=1 for the Reef).
+
+## v1.82.687
+- Beat Battle tutorial is one experience now (no separate match after it): Fairy lessons → swap to the tank → 2 v 2 on the amp for 30 s → it fills out to 5 v 5 (your waiting teammate joins, new bots walk in on both sides, balanced heroes) for 90 s → "Beat Battle complete!" and back to the VR room. The clock in the box counts each part down.
+
 ## v1.82.686
 **Pool fishing: the Pond King**
 - About 4 s before the song's big moment (the drop; or its first chorus / finale if it has no drop), "THE POND KING RISES!": a huge purple fish thrashes in the middle of the pool with pink ripples, and it takes everyone's line at once, whatever you were doing (unless you're holding up a catch).
