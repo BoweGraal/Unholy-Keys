@@ -1688,6 +1688,14 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.691: Phone instrument fits both ways up; swap, VOL and POW buttons; see-through on stage
+- Upright: the top bar has bank 1/2/3, Oct − / +, ⋯ (more) and ✕. Nothing runs off the edge now. The bottom row has ⇄ Swap instrument, VOL − / +, and POW − / +. The arrow keys are taller.
+- Sideways: the pitch stack (SPACE / D / S+D / E / 3) is back on the left edge, the stage is in the middle and the keys are on the right. Swap / VOL / POW join the top bar.
+- ⋯ shows the rest: Keys mode, Clip and Fullscreen. On stage it also shows key, scale, play mode, sound preset and Stage FX.
+- VOL and POW go up and down in steps of 10% and show a toast. Keyboard changes show up too.
+- On stage on a phone, the instrument is see-through, so the game shows behind it. Sideways it fills the screen with the game in the middle (the venue's menu key stays reachable at the top left). Upright it's the bottom half.
+- Checked: all 20 zone + arrow combos play the right note in both orientations.
+
 ## v1.82.690 — Sky Chasm in 3D, pick the pitch in practice, random ball spot
 - Practice → Kart soccer: new pitch picker (take turns / Disco Pitch / Reef Arena / Sky Chasm). It remembers your pick.
 - Sky Chasm: the ramps are raised wedges now (lighter as they rise, a side face, hazard stripes on the lip, moving arrows). Karts and the ball ride up the slope. The chasm darkens toward its middle.
