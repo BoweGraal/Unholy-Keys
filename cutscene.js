@@ -39,7 +39,17 @@ var UKCS=(function(){
     /* ---- input: tap, click, Enter/Space/Z, pad A advance; Esc or pad Start skips ---- */
     function press(){adv=true;}
     function key(e){if(e.code==="Escape"){finish();e.preventDefault();return;}if(e.code==="Enter"||e.code==="Space"||e.code==="KeyZ"||e.code==="KeyE"){press();e.preventDefault();}}
-    cv.addEventListener("pointerdown",function(e){var r=cv.getBoundingClientRect();if(e.clientX>r.right-90&&e.clientY<r.top+50){finish();return;}press();});
+    cv.addEventListener("pointerdown",function(){if(!upright())press();});
+    /* a real, thumb-sized Skip button (below the notch), not tiny text on the canvas */
+    var skipB=document.createElement("button");skipB.type="button";skipB.className="csSkip";skipB.textContent=(typeof UKPAD!=="undefined"&&UKPAD.on)?"Skip \u203A (Start)":"Skip \u203A";
+    skipB.style.cssText="position:fixed;z-index:"+((o.z||9000)+1)+";right:max(14px,env(safe-area-inset-right));top:max(14px,calc(env(safe-area-inset-top) + 10px));font:16px Silkscreen,Tiny5,monospace;color:#fff;background:rgba(20,15,40,.82);border:2px solid #e8e4ff;border-radius:10px;padding:12px 20px;min-width:96px;min-height:48px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent";
+    skipB.addEventListener("pointerdown",function(e){e.stopPropagation();e.preventDefault();finish();});document.body.appendChild(skipB);
+    /* landscape only on a phone: held upright, the scene pauses behind a "turn your phone" card (Android also tries to lock it) */
+    var rotD=document.createElement("div");rotD.className="csRot";rotD.style.cssText="position:fixed;inset:0;z-index:"+((o.z||9000)+2)+";display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(0,0,0,.94);color:#fff;font:16px Silkscreen,Tiny5,monospace;text-align:center;padding:24px";
+    rotD.innerHTML='<div style="width:38px;height:64px;border:5px solid #fff;border-radius:7px;box-shadow:0 0 0 3px #FF3DA8;animation:csRotA 1.6s ease-in-out infinite"></div><div>Turn your phone sideways</div><div style="font-size:12px;color:#a6a0c4">The story plays in landscape</div><style>@keyframes csRotA{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}</style>';
+    document.body.appendChild(rotD);
+    function upright(){var c=window.matchMedia&&matchMedia("(pointer:coarse)").matches;return c&&innerHeight>innerWidth&&!window.__csAllowPortrait;}
+    try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock("landscape").catch(function(){});}catch(e){}
     window.addEventListener("keydown",key,true);
     var padPrev=[];function pad(){var gp=navigator.getGamepads?navigator.getGamepads():[];for(var i=0;i<gp.length;i++){var p=gp[i];if(!p)continue;var a=p.buttons[0]&&p.buttons[0].pressed,st=p.buttons[9]&&p.buttons[9].pressed;
       if(a&&!padPrev[i*2])press();if(st&&!padPrev[i*2+1])finish();padPrev[i*2]=a;padPrev[i*2+1]=st;}}
@@ -120,12 +130,13 @@ var UKCS=(function(){
         g.font=fz+"px Tiny5,monospace";g.fillStyle="#fff";var shown=S.say.text.slice(0,Math.max(0,Math.floor((now-S.say.t0)/28))),maxw=bx+bw-tx-Math.round(8*U/2),words=shown.split(" "),line="",ly=by+fz*2+Math.round(8*U/2);
         words.forEach(function(wd){var tl=line?line+" "+wd:wd;if(g.measureText(tl).width>maxw&&line){g.fillText(line,tx,ly);line=wd;ly+=Math.round(fz*1.2);}else line=tl;});if(line)g.fillText(line,tx,ly);
         if(shown.length>=S.say.text.length&&Math.floor(now/400)%2){g.fillStyle="#F5C518";g.fillRect(bx+bw-Math.round(12*U/2),by+bhh-Math.round(10*U/2),Math.round(4*U/2),Math.round(4*U/2));}}
-      g.font=Math.max(11,Math.round(fz*0.8))+"px Tiny5,monospace";g.fillStyle="rgba(255,255,255,.45)";g.textAlign="right";g.fillText(typeof UKPAD!=="undefined"&&UKPAD.on?"Start: skip":"Skip ›",Wd-14,26);g.textAlign="left";}
+    }
     var cur=null;
-    function frame(t){if(done)return;now=t;pad();var dpr=Math.min(2,window.devicePixelRatio||1),Wd=Math.round(innerWidth*dpr),Hd=Math.round(innerHeight*dpr);if(cv.width!==Wd||cv.height!==Hd){cv.width=Wd;cv.height=Hd;}
+    var pausedMs=0,lastT=0;
+    function frame(t){if(done)return;var up=upright();rotD.style.display=up?"flex":"none";skipB.style.zIndex=up?(o.z||9000)+3:(o.z||9000)+1;if(up&&lastT)pausedMs+=t-lastT;lastT=t;if(up){raf=requestAnimationFrame(frame);return;}now=t-pausedMs;pad();var dpr=Math.min(2,window.devicePixelRatio||1),Wd=Math.round(innerWidth*dpr),Hd=Math.round(innerHeight*dpr);if(cv.width!==Wd||cv.height!==Hd){cv.width=Wd;cv.height=Hd;}
       while(!done){if(!cur){if(idx>=script.length){finish();return;}cur=begin(script[idx++]);}if(step(cur)){cur=null;continue;}break;}
       adv=false;drawWorld();drawUI();raf=requestAnimationFrame(frame);}
-    function finish(){if(done)return;done=true;cancelAnimationFrame(raf);window.removeEventListener("keydown",key,true);cv.remove();if(o.onDone)o.onDone();}
+    function finish(){if(done)return;done=true;cancelAnimationFrame(raf);window.removeEventListener("keydown",key,true);cv.remove();if(skipB.parentNode)skipB.remove();if(rotD.parentNode)rotD.remove();if(o.onDone)o.onDone();}
     var api={stop:finish,state:S,names:names,get index(){return idx;}};
     raf=requestAnimationFrame(frame);return api;}
   return{play:play,VW:VW,VH:VH};

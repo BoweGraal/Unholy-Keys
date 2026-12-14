@@ -1688,6 +1688,24 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.695: Beat Battle tutorial text out of the way
+- Each step's how-to shows in a smaller, see-through box for 6 s (3.5 s during the 2 v 2 and 5 v 5 fights). Then it shrinks to a slim one-line strip: step, title, time left.
+- The timer reads 1:28, not "0:88".
+- Check: play the tutorial on a phone. You should be able to see the amp and heroes while fighting.
+
+## v1.82.694: Guided tours: the host walks you over, explains, and launches the game
+- Talk to the attendant, marshal or VR guide once. They walk you to the next section, explain it (for example "Dance is all about moving and grooving"), and launch that section's game.
+- After each game you land back in the room and go straight to the next explainer, until the zone is done. The raceway runs Mars Rally → Kart flag → Kart soccer.
+- Arcade picks, one per section: Rhythm: Step dance, Dance: Free dance, Ride: Roller rink, Water: Coin dive, Party: The Big Sweep, Team: Capture the flag (6 games, was 5 with no Team).
+- Progress fix: tapping "Back" after more than 35 s of a game still counts it. Backing out sooner stops the chain, so you aren't looped back into the same game, and the host waits for you to talk again.
+- No Lobby button inside the zones. Walk off the edge instead: left edge anywhere (raceway), right edge (VR), bottom edge (arcade). In the lobby, the left and right edges go to VR and the raceway.
+- Check: talk to the marshal and play all 3 back to back without touching a menu. Walk off the left edge of the raceway.
+
+## v1.82.693: Story cutscenes: big Skip button, landscape only on phones
+- Skip is now a real button (thumb-sized, below the notch) instead of faint text in the corner. Esc and pad Start still skip.
+- On a phone held upright, the cutscene pauses behind a "Turn your phone sideways" card. Turn it and the scene picks up where it was. Skip still works on that card. Android also tries to lock to landscape.
+- Check: start a new story upright. You should get the card. Rotate and it should play. Tap Skip.
+
 ## v1.82.692: Never stuck on the phone instrument
 - The ✕ is always on screen now, even on small phones (320 wide). In v690 it ran off the right edge when the phone was upright, so you couldn't get out.
 - ✕ on the phone instrument takes you back to the page you came from (practice floor or main menu), not always the main menu.
