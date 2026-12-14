@@ -67,14 +67,14 @@ var UKSTORY=(function(){
     {say:"partner",text:"Okay. But they said any time you want to jump in and play a set, just let me know."},
     {fade:"out",ms:700}
   ];}
-  /* the lounge: in, backstage to pick the instrument and the style (the pickers come after this) */
+  /* the lounge: in, backstage to pick the instrument (the picker comes after this) */
   function lounge(){return[
     {scene:"bg_lounge"},{fade:"out",ms:1},
     {actor:"you",look:"you",x:30,y:150,dir:1},{actor:"partner",look:"partner",x:12,y:154,dir:1},
     {bars:true},{fade:"in",ms:800},
     {all:[{walk:"you",to:[170,128],speed:46},{walk:"partner",to:[150,136],speed:46}]},
     {face:"you",dir:3},{face:"partner",dir:1},
-    {say:"partner",text:"This is it. Pick your instrument and how you want it to sound, then go show them that song."},
+    {say:"partner",text:"This is it. Pick your instrument, then go show them that song."},
     {say:"you",text:"Five minutes. I can do five minutes."},
     {fade:"out",ms:600}
   ];}

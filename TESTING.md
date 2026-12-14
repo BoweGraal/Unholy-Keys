@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.700: No playing-style step; sustain is the default for every instrument
+- Lounge gig: just "Pick your instrument", then you're on. Your partner's line no longer mentions picking a sound.
+- Guitars, banjo and shamisen no longer auto-switch you to Impact. Every instrument plays in your mode, sustain by default. You can still change mode yourself.
+- Check: in the lounge gig, pick an instrument and it should go straight to performing. Pick a guitar in jam and the mode should stay Sustain.
+
 ## v1.82.699: Big Sweep: clear cart button, auto-walk to your cart, grab straight from pushing
 - The cart button is bigger and says what it does: GRAB CART (blue) or RELEASE CART (orange, while you're pushing).
 - GRAB CART from across the shop walks you to your cart and takes hold. Any stick input takes over, and it gives up after 6 s if a shelf is in the way.
