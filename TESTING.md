@@ -1688,6 +1688,20 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.686
+**Pool fishing: the Pond King**
+- About 4 s before the song's big moment (the drop; or its first chorus / finale if it has no drop), "THE POND KING RISES!": a huge purple fish thrashes in the middle of the pool with pink ripples, and it takes everyone's line at once, whatever you were doing (unless you're holding up a catch).
+- The fight: the reel box says "Legendary pond king". It's long (progress fills slower) but it shakes you off slower too. Land it, then net it (3 tries, a slower net). Worth 2,500. Banner "YOU LANDED THE POND KING!" or "The Pond King broke free!".
+- Bots fight it too: about half of them land it (+2,500, a pop says who).
+- It's timed off the song, so everyone in a room sees it rise together.
+
+## v1.82.685
+**Beat Battle tutorial, redone** (VR guide → Start the tutorial, or the TUTORIAL pod)
+- Straight in (no countdown card), and the lessons only start once the gates are open, so you can always move when it asks. No hero picker or swap pads in the way.
+- 1. You're the Fairy: walk.  2. Heal your tank (a teammate Bassist, hurt): phone: green harp stick at them; keyboard: Q for heal notes, aim, J.  3. Hit the enemy (red harp stick / Q again, J).  4. Swap into the tank: it swaps you to the Bassist.  5. 2 v 2 on the amp for 60 s: your tank and two enemies play for real (the other teammate waits back at base); the clock's in the box.
+- Then "Tutorial complete!" and straight on to a real Beat Battle match (the VR tour is now Tutorial → real match). The match runs its full length (no 60 s clock, no time limit).
+- Phone wording fixed: the attack is the BASS stick, skills are "tap it to ready, then tap the BASS stick".
+
 ## v1.82.684
 **Beat Battle tutorial** (event center → Beat Battle VR → the guide's tour, or the TUTORIAL pod)
 - Runs in the training area with the bots standing about as dummies. You're the Bassist (no hero picker, no swap pads). A box at the top walks you through 6 steps, each ticking off when you do it:
