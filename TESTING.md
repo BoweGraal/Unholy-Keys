@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.699: Big Sweep: clear cart button, auto-walk to your cart, grab straight from pushing
+- The cart button is bigger and says what it does: GRAB CART (blue) or RELEASE CART (orange, while you're pushing).
+- GRAB CART from across the shop walks you to your cart and takes hold. Any stick input takes over, and it gives up after 6 s if a shelf is in the way.
+- Pushing the cart and pressing GRAB next to food lets go of the cart and starts grabbing straight away, into the cart. Before, the first press only parked it.
+- Check: let go of the cart, walk away, and tap GRAB CART; you should walk back and start pushing. Push up to a shelf and tap GRAB; the item should go straight in.
+
 ## v1.82.698: Roller rink: let go of the trick wheel and you land clean
 - On touch, only the trick wheel does tricks in the air. Let go of it and you're back in the landing pose and land properly. Before, the move stick you were still holding counted as a trick, so you bailed.
 - Check on a phone: jump, hold SUPERMAN, let go, and you should land with "LANDED" or a combo. Keep holding the wheel as you land and you still bail.
