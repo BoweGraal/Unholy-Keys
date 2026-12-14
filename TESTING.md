@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.710: Art studio: AI reference on the 8-way hair pages too
+- Each 8-frame hair (Short, Spiky, Long…) now also shows "AI REFERENCE · THE GAME'S CODE-DRAWN VERSION": the hair the game draws today, on the body from front, three-quarter, side and back. It's between the 8 frames and Touch up, with a Download AI reference PNG button.
+- Check: art-studio.html → Spiky. The AI picture should sit under the 8 frames.
+
 ## v1.82.709: Jumbotron controls on stage; key panel never behind the big screen
 - Stage controls (PC bar; ⋯ More on a phone) have two new menus:
   - Screen: colour wash / starfield / dark / off (raised).
