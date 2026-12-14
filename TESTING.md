@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.697: Dungeon bow fires only on a swipe
+- Touch attack stick: pull back to draw (you aim the opposite way), then swipe forward through the middle to fire. Letting go no longer fires: it puts the arrow away.
+- Mouse and keys are unchanged: hold attack to draw, release to fire.
+- Check: pull back, let go, and nothing should fire. Pull back and swipe right, and the arrow should fly right.
+
 ## v1.82.696: Host farewell at the end of each zone tour
 - When a zone is done, the host signs off: "Nice job, you've finished the raceway tour! Go check out the arcade or Beat Battle VR next!" It names whichever zones are left.
 - After the last zone, the host says your partner wants a word. You fade to the middle of the lobby, your partner brings up the music show, and it moves on to the gig offer.
