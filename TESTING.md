@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.692: Never stuck on the phone instrument
+- The ✕ is always on screen now, even on small phones (320 wide). In v690 it ran off the right edge when the phone was upright, so you couldn't get out.
+- ✕ on the phone instrument takes you back to the page you came from (practice floor or main menu), not always the main menu.
+- On stage, which way up the phone is now comes from the phone, not the stage frame. Before, a short frame on an upright small phone got the sideways layout and overflowed.
+- Check: open the instrument upright and sideways, tap ✕, and you should land back where you started. Jump on stage, then ✕ or Leave stage.
+
 ## v1.82.691: Phone instrument fits both ways up; swap, VOL and POW buttons; see-through on stage
 - Upright: the top bar has bank 1/2/3, Oct − / +, ⋯ (more) and ✕. Nothing runs off the edge now. The bottom row has ⇄ Swap instrument, VOL − / +, and POW − / +. The arrow keys are taller.
 - Sideways: the pitch stack (SPACE / D / S+D / E / 3) is back on the left edge, the stage is in the middle and the keys are on the right. Swap / VOL / POW join the top bar.

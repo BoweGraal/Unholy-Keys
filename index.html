@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Unholy Keys">
 <title>Unholy Keys</title>
-<script src="dlg.js?v=1.82.691"></script>
-<script src="perf.js?v=1.82.691"></script>
+<script src="dlg.js?v=1.82.692"></script>
+<script src="perf.js?v=1.82.692"></script>
 <script>/* opening the site lands on the main menu (venue.html), on a PC as well as a phone. The studio (this page) opens with ?studio,
    or ?host, ?instrument, ?guest etc. (the main menu's Studio button, hosting, the phone instrument) */
 (function(){try{var q=location.search;
@@ -56,20 +56,20 @@
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="chip.js?v=1.82.691"></script>
-<script src="gfx.js?v=1.82.691"></script>
-<script src="px8.js?v=1.82.691"></script>
-<script src="assets.js?v=1.82.691"></script>
-<script src="art.js?v=1.82.691"></script>
-<script src="osk.js?v=1.82.691"></script>
-<script src="kit.js?v=1.82.691"></script>
-<script src="slots-world.js?v=1.82.691"></script>
-<script src="qr.js?v=1.82.691"></script>
-<script src="voice.js?v=1.82.691"></script>
-<script src="instruments.js?v=1.82.691"></script>
-<script src="world.js?v=1.82.691"></script>
-<script src="shop.js?v=1.82.691"></script>
-<script src="kart.js?v=1.82.691"></script>
+<script src="chip.js?v=1.82.692"></script>
+<script src="gfx.js?v=1.82.692"></script>
+<script src="px8.js?v=1.82.692"></script>
+<script src="assets.js?v=1.82.692"></script>
+<script src="art.js?v=1.82.692"></script>
+<script src="osk.js?v=1.82.692"></script>
+<script src="kit.js?v=1.82.692"></script>
+<script src="slots-world.js?v=1.82.692"></script>
+<script src="qr.js?v=1.82.692"></script>
+<script src="voice.js?v=1.82.692"></script>
+<script src="instruments.js?v=1.82.692"></script>
+<script src="world.js?v=1.82.692"></script>
+<script src="shop.js?v=1.82.692"></script>
+<script src="kart.js?v=1.82.692"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -590,7 +590,11 @@ html.guest .mb-seg:not(.on){background:rgba(22,16,48,.55)}
 html.guest .mb-k:not(.on){background:rgba(42,33,80,.6)}
 html.guest.gfxopen body,html.guest.gfxopen #mobileMode{background:#0b0818!important}
 html.guest:not(.gfxopen) #app,html.guest #jm,html.guest #rdFloat,html.guest #playOv,html.guest #danceOv{visibility:hidden!important}
-@media (orientation:landscape){html.guest #mobileMode #mb-play{grid-template-columns:auto minmax(0,1fr) auto!important;grid-template-rows:minmax(0,1fr)!important}html.guest #mobileMode #mb-zones{grid-column:1!important;grid-row:1!important;display:flex!important}html.guest #mobileMode #mb-padWrap{grid-column:3!important;grid-row:1!important;align-self:end;align-items:flex-end}html.guest #mb-top{padding-left:max(64px,env(safe-area-inset-left))}}   /* the venue's menu key sits top-left, over the stage */
+/* on stage the frame is only part of the screen, so "which way up" comes from the phone (the venue), not the frame: gland / gport */
+html.guest.gland #mobileMode #mb-play{grid-template-columns:auto minmax(0,1fr) auto!important;grid-template-rows:minmax(0,1fr)!important}html.guest.gland #mobileMode #mb-zones{grid-column:1!important;grid-row:1!important;display:flex!important}html.guest.gland #mobileMode #mb-padWrap{grid-column:3!important;grid-row:1!important;align-self:end;align-items:flex-end}html.guest.gland #mb-top{padding-left:max(64px,env(safe-area-inset-left))}
+html.guest.gport #mobileMode #mb-play{grid-template-columns:auto minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}html.guest.gport #mobileMode #mb-zones{grid-column:1!important;grid-row:1!important;display:flex!important}html.guest.gport #mobileMode #mb-padWrap{grid-column:2!important;grid-row:1!important;align-self:end;align-items:flex-end;justify-content:flex-end}
+html.guest #mb-slide{flex-direction:column-reverse!important;height:auto!important;width:clamp(56px,16vw,96px)!important;flex:1}html.guest #mb-slide .mb-seg span{display:none}html.guest #mb-slide .mb-seg b{font-size:12px}
+@media (max-width:360px){#mobileMode #mb-top{gap:4px;padding-left:8px;padding-right:8px}#mobileMode #mb-top button{padding:8px 8px}#mb-bank{margin:0 2px}#mobileMode #mb-bank button{padding:8px 9px}#mb-octLbl{min-width:36px;font-size:11px}#mobileMode .mb-step button{padding:8px 9px}}   /* the venue's menu key sits top-left, over the stage */
 
 /* a fullscreen button for the main page (top right) */
 #fsBtn{position:fixed;top:10px;right:12px;z-index:900;padding:6px 10px;font:600 12px system-ui;color:var(--tx2);background:var(--bg3);border:1px solid var(--bg4);border-radius:var(--r);cursor:pointer}
@@ -2091,7 +2095,9 @@ document.getElementById("bjam").onclick=function(){enterJam();};
 document.getElementById("jx").onclick=function(){exitJam();};
 /* Loop recorder UI removed - coming soon */
 document.getElementById("bMobile").onclick=function(){enterMobile();};
-document.getElementById("mb-exit").onclick=function(){exitMobile();if(GUEST){try{parent.postMessage({uk:"gleave"},"*");}catch(e){}return;}if(MBLINK)location.href="venue.html";};
+document.getElementById("mb-exit").onclick=function(){exitMobile();if(GUEST){try{parent.postMessage({uk:"gleave"},"*");}catch(e){}return;}if(MBLINK)mbBack();};
+/* ✕ on the phone instrument: back to the page you came from (the practice floor, the main menu), never a dead end */
+function mbBack(){var r="";try{var u=new URL(document.referrer);if(u.origin===location.origin&&/venue\.html$|story\.html$/.test(u.pathname))r=u.pathname.replace(/^.*\//,"")+u.search;}catch(e){}location.href=r||"venue.html";}
 /* GUEST MODE (index.html?guest): a viewer who jumped on stage plays here, inside the venue page (the bottom half on a phone, a panel
    on a PC: the arrows and D / Space / E / 3 work as on the jam screen). Just the play pad; each note goes up to the venue, which
    sends it to the room. The key follows the performer's */
@@ -2544,7 +2550,8 @@ function initMobileSlider(){
   window.ukMobile=function(){return{reg:mbReg(),dir:mbP.dir,oct:S.oct,note:activeNoteKey,midi:activeNoteKey?layout[activeNoteKey]:null,favsOpen:document.getElementById("mb-favs").classList.contains("on"),inst:S.eng};};
 }
 /* the circle as big as the space allows */
-function mbSize(){if(!mobileOn)return;var port=innerHeight>innerWidth,ctl=document.getElementById("mb-ctl"),bot=document.getElementById("mb-bottom"),top=document.getElementById("mb-top");
+function mbPort(){if(GUEST){try{var pw=parent.innerWidth,ph=parent.innerHeight;if(pw&&ph)return ph>pw;}catch(e){}}return innerHeight>innerWidth;}
+function mbSize(){if(!mobileOn)return;var port=mbPort(),de=document.documentElement;if(GUEST){de.classList.toggle("gport",port);de.classList.toggle("gland",!port);}var ctl=document.getElementById("mb-ctl"),bot=document.getElementById("mb-bottom"),top=document.getElementById("mb-top");
   if(ctl&&!document.documentElement.classList.contains("gcompact")){if(port){if(ctl.parentNode!==bot)bot.appendChild(ctl);bot.classList.add("ctl");}else{if(ctl.parentNode!==top)top.insertBefore(ctl,document.getElementById("mb-more"));bot.classList.remove("ctl");}}
   var play=document.getElementById("mb-play"),h=play.clientHeight-20,w=play.clientWidth;
   var gst=document.documentElement.classList.contains("guest"),sld=document.getElementById("mb-slide"),ah=gst&&!port?h-(sld?sld.offsetHeight:60)-12:h;   /* on stage there is no stage view: the keys go under the slider */
@@ -5304,7 +5311,7 @@ document.getElementById("liveStop").onclick=function(){endLive();};
 /* your own playing, for the lights that follow it (Show tab), in your previews and stage view */
 /* the version label at the bottom of the sidebar: this page's version, a warning if a cached script is older,
    and the server's version once you're live (so you can tell Render has the new build) */
-var PAGE_VERSION="1.82.691",SERVER_VERSION="";
+var PAGE_VERSION="1.82.692",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
