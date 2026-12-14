@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.696: Host farewell at the end of each zone tour
+- When a zone is done, the host signs off: "Nice job, you've finished the raceway tour! Go check out the arcade or Beat Battle VR next!" It names whichever zones are left.
+- After the last zone, the host says your partner wants a word. You fade to the middle of the lobby, your partner brings up the music show, and it moves on to the gig offer.
+- Check: finish one zone and read the farewell. Finish all three and you should end up in the lobby with your partner, then the gig scene.
+
 ## v1.82.695: Beat Battle tutorial text out of the way
 - Each step's how-to shows in a smaller, see-through box for 6 s (3.5 s during the 2 v 2 and 5 v 5 fights). Then it shrinks to a slim one-line strip: step, title, time left.
 - The timer reads 1:28, not "0:88".
