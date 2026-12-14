@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.705: Practice stage: you're centre stage, with the key panel on the wall
+- Practice, on stage: the stand-in performer at the piano is gone. You stand centre stage at full size, holding your instrument.
+- The key panel (SPACE / D / E / 3 + arrows) shows on the back wall while you're on stage in practice, and lights up with the keys you're playing, the same as for a live performer.
+- Check: practice → Jump on stage. You should be in the middle. Play and the wall panel should light the keys.
+
 ## v1.82.704: Studio Vocal is the default sound, every time
 - Every time you open the game (jam, studio, the phone instrument, on stage), Studio Vocal is switched on for every instrument. Pick another preset if you like; next visit starts on Studio Vocal again.
 - On stage, the sound list starts with Studio Vocal (selected), then Dry, then the presets for that instrument. The instrument picker's preset row starts with "Studio Vocal" and "Dry" (it used to say "Studio" for the dry one).
