@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.693: Story cutscenes: big Skip button, landscape only on phones
+- Skip is now a real button (thumb-sized, below the notch) instead of faint text in the corner. Esc and pad Start still skip.
+- On a phone held upright, the cutscene pauses behind a "Turn your phone sideways" card. Turn it and the scene picks up where it was. Skip still works on that card. Android also tries to lock to landscape.
+- Check: start a new story upright. You should get the card. Rotate and it should play. Tap Skip.
+
 ## v1.82.692: Never stuck on the phone instrument
 - The ✕ is always on screen now, even on small phones (320 wide). In v690 it ran off the right edge when the phone was upright, so you couldn't get out.
 - ✕ on the phone instrument takes you back to the page you came from (practice floor or main menu), not always the main menu.
