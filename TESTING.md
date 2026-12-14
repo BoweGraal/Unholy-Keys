@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.687
+- Beat Battle tutorial is one experience now (no separate match after it): Fairy lessons → swap to the tank → 2 v 2 on the amp for 30 s → it fills out to 5 v 5 (your waiting teammate joins, new bots walk in on both sides, balanced heroes) for 90 s → "Beat Battle complete!" and back to the VR room. The clock in the box counts each part down.
+
 ## v1.82.686
 **Pool fishing: the Pond King**
 - About 4 s before the song's big moment (the drop; or its first chorus / finale if it has no drop), "THE POND KING RISES!": a huge purple fish thrashes in the middle of the pool with pink ripples, and it takes everyone's line at once, whatever you were doing (unless you're holding up a catch).
