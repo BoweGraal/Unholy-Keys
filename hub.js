@@ -25,7 +25,12 @@ var HUB=(function(){
   var ZB={};ZONES.forEach(function(z){ZB[z.id]=z;});
   /* each zone's tutorial run: start it once at the host and it plays through these on autopilot (a 30 s how-to page, then
      a 60 s game, then the next) and brings you back when it's done. Arcade: one game from five of its groups. */
-  var RUNS={arcade:["step","free","skate","swim","sweep"],race:["kart","kflag","ksoc"],vr:["bbtut"]};
+  var RUNS={arcade:["step","free","skate","swim","sweep","ctf"],race:["kart","kflag","ksoc"],vr:["bbtut"]};   /* the arcade: one game per section, Brian's picks */
+  /* what the host says about each section when they walk you over to it */
+  var INTRO={rhythm:"Rhythm is all about timing: hit every arrow right on the beat.",dance:"Dance is all about moving and grooving: your arms and legs, your way.",
+    ride:"Ride is wheels, blades and boards: skate, glide and pull tricks to the music.",water:"Water's all splashing about: fishing, diving and bumper boats, all moving with the song.",
+    party:"Party games are chaos for everyone at once: grab, race and fly.",team:"Team games: pick a side and win it together.",
+    rally:"Racing! Round the track, drift the corners, grab the boxes.",kflag:"Capture the flag, but in karts.",ksoc:"Soccer with karts and a giant disco ball.",push:"This is Beat Battle: heroes, skills and an amp to push."};
   function gameOf(m){for(var i=0;i<ZONES.length;i++)for(var j=0;j<ZONES[i].cards.length;j++){var cd=ZONES[i].cards[j];for(var k=0;k<cd.games.length;k++)if(cd.games[k].m===m)return{z:ZONES[i],cd:cd,gm:cd.games[k]};}return null;}
   function runOf(z){return (RUNS[z.id]||[]).map(function(m){var f=gameOf(m);return{m:m,l:f.gm.l,card:f.cd.id,cardL:f.cd.l};});}
   function runLeft(z){return runOf(z).filter(function(r){return !ST.games[r.m];});}
@@ -56,7 +61,7 @@ var HUB=(function(){
     lobby:{w:340,h:250,title:"The Event Center",
       start:{x:170,y:212,dir:2},
       solids:[B(0,0,340,44),B(40,170,40,30),B(260,170,40,30)],
-      doors:[{x:146,y:36,w:48,h:14,to:"arcade"},{x:0,y:110,w:12,h:44,to:"vr"},{x:328,y:110,w:12,h:44,to:"race"}],
+      doors:[{x:146,y:36,w:48,h:14,to:"arcade"},{x:0,y:40,w:12,h:210,to:"vr"},{x:328,y:40,w:12,h:210,to:"race"}],   /* walk off the left / right edge anywhere */
       floor:function(g,now,R){chk(R,0,40,340,210,"#2a2440","#322a4c");wallTop(R,340,"#1a1430","#221a3c");
         R(144,6,52,36,"#000");R(146,8,48,34,"#05030a");R(146,8,48,2,"#FF3DA8");R(146,8,2,34,"#FF3DA8");R(192,8,2,34,"#FF3DA8");label(g,R,"ARCADE",170,-8+20,"#FF3DA8");
         R(0,108,8,48,"#05030a");R(6,108,2,48,"#B98CFF");R(332,108,8,48,"#05030a");R(332,108,2,48,"#F5C518");
@@ -65,13 +70,13 @@ var HUB=(function(){
         R(146,236,48,14,"#4a4658");for(var s=0;s<3;s++)R(146,238+s*4,48,1,"#6a6680");}},
     arcade:{w:380,h:360,title:"The Arcade",zone:"arcade",
       start:{x:190,y:330,dir:2},host:{x:52,y:316},solids:[B(0,0,380,44)],
-      doors:[{x:166,y:346,w:48,h:14,to:"lobby"}],
+      doors:[{x:0,y:346,w:380,h:14,to:"lobby"}],   /* walk off the bottom edge */
       floor:function(g,now,R){chk(R,0,40,380,320,"#1c1232","#241640");wallTop(R,380,"#160e2a","#20163a");
         R(166,352,48,8,"#05030a");R(166,352,48,2,"#FF3DA8");label(g,R,"LOBBY",190,336,"#bdb3e6");}},
     race:{w:380,h:260,title:"The Raceway",zone:"race",
       start:{x:28,y:124,dir:1},host:{x:70,y:100},
       solids:[B(150,70,170,110),B(326,20,50,30)],
-      doors:[{x:0,y:110,w:10,h:44,to:"lobby"}],
+      doors:[{x:0,y:0,w:12,h:260,to:"lobby"}],   /* walk off the left edge, anywhere along it */
       floor:function(g,now,R){R(0,0,380,260,"#3a3a3a");for(var y=0;y<260;y+=20)for(var x=0;x<380;x+=40)R(x+((y/20)%2?20:0),y,2,2,"#454545");
         R(150,70,170,110,"#3a7a3a");R(148,68,174,2,"#fff");R(148,180,174,2,"#fff");for(var k=0;k<10;k++){R(148,70+k*11,2,6,k%2?"#E8505B":"#fff");R(320,70+k*11,2,6,k%2?"#fff":"#E8505B");}
         for(var c=0;c<8;c++)R(200+c*5,50+(c%2)*3,5,3,c%2?"#14102a":"#fff");R(170,212,150,30,"#2e2e2e");for(var sl=0;sl<4;sl++)R(170+sl*50,212,2,30,"#fff");label(g,R,"PICK A KART",245,246,"#F5C518");
@@ -79,11 +84,11 @@ var HUB=(function(){
           if(d<210){kx=130+d;ky=55;}else if(d<360){kx=340;ky=55+(d-210);}else if(d<570){kx=340-(d-360);ky=205;}else{kx=130;ky=205-(d-570);}
           R(kx-5,ky-3,10,6,kt[0]);R(kx-3,ky-5,6,2,"#fff");R(kx-6,ky-4,2,2,"#14102a");R(kx+4,ky-4,2,2,"#14102a");R(kx-6,ky+2,2,2,"#14102a");R(kx+4,ky+2,2,2,"#14102a");});
         R(326,20,50,30,"#2a2440");R(326,20,50,5,"#F5C518");R(334,30,34,20,"#14102a");label(g,R,"GARAGE",351,6,"#F5C518");
-        R(0,108,8,48,"#05030a");R(6,108,2,48,"#F5C518");label(g,R,"< LOBBY",30,158,"#bdb3e6");}},
+        R(0,0,4,260,"#05030a");R(4,0,2,260,"#F5C518");label(g,R,"< LOBBY",30,60,"#bdb3e6");}},
     vr:{w:280,h:220,title:"Beat Battle VR",zone:"vr",
       start:{x:250,y:124,dir:3},host:{x:232,y:100},
       solids:[B(28,44,44,30),B(128,44,44,30),B(28,144,44,30),B(128,144,44,30)],
-      doors:[{x:270,y:110,w:10,h:44,to:"lobby"}],
+      doors:[{x:268,y:0,w:12,h:220,to:"lobby"}],
       floor:function(g,now,R){R(0,0,280,220,"#140e26");for(var y=0;y<220;y+=12)R(0,y,280,1,"#2a1a50");for(var x=0;x<280;x+=12)R(x,0,1,220,"#2a1a50");
         [[50,70],[150,70],[50,170],[150,170]].forEach(function(pp,i){var glow=Math.sin(now/400+i)>0;for(var yy=0;yy<22;yy++){var hw=Math.round(Math.sqrt(Math.max(0,484-(22-yy)*(22-yy))));R(pp[0]-hw,pp[1]-26+yy,hw*2,1,yy%4===0?"#8E5CF0":"#5a2ab0");}R(pp[0]-22,pp[1]-4,44,8,"#3a1a7a");R(pp[0]-6,pp[1]-16,12,10,glow?"#B98CFF":"#6a3ad0");});
         R(272,108,8,48,"#05030a");R(272,108,2,48,"#B98CFF");label(g,R,"LOBBY >",250,158,"#bdb3e6");}}};
@@ -106,14 +111,38 @@ var HUB=(function(){
       R.forEach(function(r,i){var ok=ST.games[r.m];h+='<div style="display:flex;gap:10px;align-items:baseline;padding:8px 10px;margin:0 0 6px;background:#110c20;border:2px solid '+(ok?"#4CC38A":"#2a2244")+'"><b style="font:13px Silkscreen,monospace;color:'+(ok?"#4CC38A":"#fff")+'">'+(ok?"&#10003; ":(i+1)+". ")+r.l+'</b><span style="color:#bdb3e6">'+r.cardL+'</span></div>';});
       if(left.length)h+='<button data-a="run" style="background:#F5C518;font-size:14px;padding:14px 18px;margin-top:6px">&#9654; '+(left.length<R.length?"Continue ("+left.length+" left)":z.id==="vr"?"Start the tutorial":"Start the tour")+'</button>';
       W.panel(h,{onClick:function(a){if(a!=="run")return;hide();window.ukTryGame({zone:z.id,run:left.map(function(r){return{game:r.m,card:r.card};})});},onClose:function(){checkZone(z);}});}
+    /* talking to the host: a little cutscene. They walk you over to the next section, tell you what it's about, and launch
+       its game. One section per talk; come back and talk again for the next */
+    var guiding=false,chain=null;
+    function guide(z,npc){var left=runLeft(z);if(guiding)return;
+      if(!left.length){W.line(z.host,"You've done the tour! Every machine here is free to play any time.",3200,z.c);return;}
+      try{if(window.ukUnlockAudio)window.ukUnlockAudio();}catch(e){}   /* inside the tap: the game a few seconds from now gets its sound */
+      var r=left[0],f=gameOf(r.m),MCs=machines(cur),mc=MCs.filter(function(m){return m.kind==="sign"&&m.card===r.card;})[0]||MCs.filter(function(m){return m.game&&m.game.m===r.m;})[0];
+      var tx=mc?mc.x:npc.x,ty=mc?(mc.kind==="sign"?mc.y+86:mc.kind==="kart"?mc.y-22:mc.y+30):npc.y;   /* stand in front of that section's machines */
+      if(mc&&mc.kind==="sign"){var gm0=MCs.filter(function(m){return m.game&&m.game.m===r.m;})[0];if(gm0)tx=gm0.x;}
+      ty=Math.min(ty,(ROOMS[cur].h||300)-30);
+      guiding=true;W.lock(true);var n0=left.length===runOf(z).length;
+      W.line(z.host,n0?"Come on, I'll show you round. This way!":"Right, next one. Follow me!",2400,z.c);
+      var arrived=0;function both(){if(++arrived<2)return;npc.dir=1;
+        var cardL=f?f.cd.l:r.cardL,how=f?f.gm.how:"";
+        W.line(z.host,(INTRO[r.card]||cardL+"!"),3400,z.c);
+        setTimeout(function(){if(!W)return;W.line(z.host,"Try "+r.l+": "+how,4200,z.c);},3500);
+        setTimeout(function(){if(!W)return;p(left.length>1?"Let's go!":"Last one, let's go!",1400);},7800);
+        setTimeout(function(){guiding=false;if(!W)return;W.lock(false);hide();chain=z.id;try{sessionStorage.setItem("uk_hub_chain",z.id);}catch(e){}window.ukTryGame({zone:z.id,run:[{game:r.m,card:r.card}]});},9200);}
+      W.npcTo(npc,tx-16,ty,both);setTimeout(function(){if(W)W.walk(tx+12,ty+4,both);},350);}
+    window.ukHubGuide=function(){var rm=ROOMS[cur],z=rm&&rm.zone?ZB[rm.zone]:null;if(z&&W&&W.__host)guide(z,W.__host);};
     /* a machine (or kart, or pod): one game, how it plays, and Play */
     function openGame(mc){var z=ZB[mc.zone],gm=mc.game,done=ST.games&&ST.games[gm.m];
       W.panel('<h2 style="color:'+mc.col+'">'+gm.l+'</h2><p class="sub">'+mc.cardL+(done?' · <span style="color:#4CC38A">&#10003; played</span>':'')+'</p><p style="margin:0 0 14px">'+gm.how+'</p>'+
-        (window.ukTryGame?'<button data-a="play" style="background:#F5C518;font-size:14px;padding:14px 18px">&#9654; Play (60 s)</button>':'<a class="btn" style="background:#F5C518;font-size:14px;padding:14px 18px" href="venue.html?v=1.82.693&practice&hub=1&at='+z.id+'">&#9654; Play (60 s)</a>'),
+        (window.ukTryGame?'<button data-a="play" style="background:#F5C518;font-size:14px;padding:14px 18px">&#9654; Play (60 s)</button>':'<a class="btn" style="background:#F5C518;font-size:14px;padding:14px 18px" href="venue.html?v=1.82.694&practice&hub=1&at='+z.id+'">&#9654; Play (60 s)</a>'),
         {onClick:function(a){if(a!=="play")return;hide();window.ukTryGame({zone:z.id,run:[{game:gm.m,card:mc.card}]});}});}   /* the game starts on this page, inside the tap, so its music plays straight away */
     /* the event center steps aside while a game plays, and comes back at that room after */
     function hide(){if(W){W.destroy();W=null;}}
-    window.ukHubShow=function(zone){load();enter(ROOMS[zone]?zone:"lobby",null,true);var z=ZB[zone];if(z&&!checkZone(z)){var left=runLeft(z).length;setTimeout(function(){if(W)W.line(z.host,left?"Nice! "+left+" more on the tour: talk to me to carry on.":"Welcome back!",3400,z.c);},400);}};
+    window.ukHubShow=function(zone){load();enter(ROOMS[zone]?zone:"lobby",null,true);var z=ZB[zone];
+      /* back from a guided game: straight on to the next explainer (no need to talk again), until the zone's done */
+      var ch=null;try{ch=sessionStorage.getItem("uk_hub_chain");}catch(e){}
+      if(z&&ch===z.id){if(runLeft(z).length){setTimeout(function(){if(W&&W.__host)guide(z,W.__host);},700);return;}try{sessionStorage.removeItem("uk_hub_chain");}catch(e){}}
+      if(z&&!checkZone(z)){var left=runLeft(z).length;setTimeout(function(){if(W)W.line(z.host,left?"Nice! "+left+" more on the tour: talk to me to carry on.":"Welcome back!",3400,z.c);},400);}};
     function checkZone(z){if(!zoneDone(z)||ST.done[z.id])return false;ST.done[z.id]=1;save();hudPaint();
       var left=ZONES.filter(function(q){return !ST.done[q.id];});
       p(left.length?(left.length===2?"One down! ":"Two down! ")+"Next: the "+left.map(function(q){return q.l;}).join(" and ")+". Back through the lobby.":"That's all of them! Come here a sec, I want to ask you something.",4600);
@@ -138,10 +167,10 @@ var HUB=(function(){
         floor:function(g,now,api){rm.floor(g,now,api.R);MC.forEach(function(mc){if(mc.kind!=="sign")return;var ok=ST.cards[id+":"+mc.card],R=api.R;label(g,R,mc.text,mc.x,mc.y,ok?"#4CC38A":mc.col);
           var bx=mc.x+mc.text.length*3+8;R(bx,mc.y+1,10,10,"#000");R(bx+1,mc.y+2,8,8,ok?"#4CC38A":"#2a2244");if(ok){R(bx+2,mc.y+6,2,2,"#fff");R(bx+4,mc.y+7,2,2,"#fff");R(bx+6,mc.y+3,2,4,"#fff");}});},
         things:function(now,api){var R=api.R,nr=api.near();return MC.filter(function(mc){return mc.kind!=="sign";}).map(function(mc){return{y:mc.y,draw:function(g){drawMachine(g,R,mc,now,nr&&nr.mc===mc);}};});},
-        back:{label:id==="lobby"?"Menu":"Lobby",go:function(){if(id==="lobby")location.href="venue.html";else W.fade(function(){enter("lobby",id);});}},
-        onAct:function(s){if(s.zone){ST.seen["host_"+s.zone.id]=1;save();openZone(s.zone);}else if(s.mc)openGame(s.mc);},
+        back:id==="lobby"?{label:"Menu",go:function(){location.href="venue.html";}}:null,   /* in a zone you walk back out (off the edge with the arrow); no Lobby button */
+        onAct:function(s){if(s.zone){ST.seen["host_"+s.zone.id]=1;save();guide(s.zone,npcs[0]);}else if(s.mc)openGame(s.mc);},
         onDoor:function(d){W.fade(function(){enter(d.to,id);});}});
-      hudPaint();
+      W.__host=npcs[0]||null;hudPaint();
       if(z&&!ST.seen[z.id]){ST.seen[z.id]=1;save();p({race:"Look at those karts go! Let's find the marshal.",arcade:"So many machines. The attendant can show us round.",vr:"VR pods! The guide's right there."}[z.id],3400);}
       if(id==="lobby"&&!ST.seen.start){ST.seen.start=1;save();setTimeout(function(){p("Three doors: Beat Battle VR on the left, the arcade ahead, the raceway on the right. Let's do them all!",5200);},500);}
       window.ukHub={room:function(){return cur;},me:W.me,go:W.go,near:function(){var s=W.near();return s&&s.zone&&s.zone.id;},open:function(zid){openZone(ZB[zid]);},close:W.closePanel,state:function(){return JSON.parse(JSON.stringify(ST));},enter:function(r){enter(r,cur);},finish:finish};}

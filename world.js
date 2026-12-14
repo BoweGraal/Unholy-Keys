@@ -46,13 +46,13 @@ var WORLD=(function(){
       '<div class="uw-joy"><i></i></div><button class="uw-act"></button><div class="uw-help">Walk: arrows / WASD / stick / click · Use: E · Back: Esc</div><div class="uw-pan"></div>';
     document.body.appendChild(root);
     var Q=function(s){return root.querySelector(s);},cv=Q("canvas"),g=cv.getContext("2d"),pan=Q(".uw-pan"),actB=Q(".uw-act"),joyEl=Q(".uw-joy"),say=Q(".uw-say"),toastEl=Q(".uw-toast");
-    Q(".uw-t").textContent=o.title||"";Q(".uw-back").innerHTML="&#9664; "+((o.back&&o.back.label)||"Back");
+    Q(".uw-t").textContent=o.title||"";Q(".uw-back").innerHTML="&#9664; "+((o.back&&o.back.label)||"Back");if(o.back===null)Q(".uw-back").style.display="none";
     if((window.matchMedia&&matchMedia("(pointer:coarse)").matches)||navigator.maxTouchPoints>0||"ontouchstart" in window)root.classList.add("touch");
     var VW=320,VH=180,PX=2,view=o.view||210,WW=o.w,WH=o.h;
     function fit(){var d=Math.min(3,window.devicePixelRatio||1),w=Math.round(innerWidth*d),h=Math.round(innerHeight*d);cv.width=w;cv.height=h;PX=Math.max(2,Math.round(Math.min(w,h)/view));VW=w/PX;VH=h/PX;}
     fit();addEventListener("resize",fit);
     var s0=o.start||{x:WW/2,y:WH-20,dir:2};
-    var me={x:s0.x,y:s0.y,w:{},dir:s0.dir|0},pal=o.partner?{x:s0.x+16,y:s0.y+8,w:{},dir:s0.dir|0}:null,trail=[],keys={},tgt=null,near=null,locked=false,dead=false,raf=0,sayT=0,toastT=0,panCb=null,doorArm=false,panAt=0;
+    var auto=null,me={x:s0.x,y:s0.y,w:{},dir:s0.dir|0},pal=o.partner?{x:s0.x+16,y:s0.y+8,w:{},dir:s0.dir|0}:null,trail=[],keys={},tgt=null,near=null,locked=false,dead=false,raf=0,sayT=0,toastT=0,panCb=null,doorArm=false,panAt=0;
     function solid(x,y){if(x<4||y<4||x>WW-4||y>WH-2)return true;return o.solid?!!o.solid(x,y):false;}
     /* ---- ui helpers ---- */
     function line(who,text,ms,col){say.innerHTML="<b style='color:"+(col||"#FF3DA8")+"'>"+who+"</b>"+text;say.style.borderColor=col||"#FF3DA8";say.style.display="block";sayT=performance.now()+(ms||3600);}
@@ -95,10 +95,12 @@ var WORLD=(function(){
     var last=performance.now();
     function frame(now){if(dead)return;raf=requestAnimationFrame(frame);var dt=Math.min(0.05,(now-last)/1000);last=now;
       var p=pad(),mx=(keys.r?1:0)-(keys.l?1:0)+p.x+joy.x,my=(keys.d?1:0)-(keys.u?1:0)+p.y+joy.y;if(mx||my)tgt=null;
+      if(auto){var adx=auto.x-me.x,ady=auto.y-me.y,ad=Math.hypot(adx,ady);if(ad<3||now-auto.t0>auto.ms){var ac=auto.cb;if(ad>=3){me.x=auto.x;me.y=auto.y;}auto=null;if(ac)setTimeout(ac,0);}else{mx=adx/ad;my=ady/ad;}}   /* a scripted walk (a cutscene): goes even while locked, and gets there even if something's in the way */
+      (o.npcs||[]).forEach(function(n){if(n.tx==null)return;var ndx=n.tx-n.x,ndy=n.ty-n.y,nd=Math.hypot(ndx,ndy);if(nd<2){n.x=n.tx;n.y=n.ty;n.tx=null;n.moving=false;if(n.tcb){var c2=n.tcb;n.tcb=null;setTimeout(c2,0);}return;}var ns=Math.min(nd,(o.speed||78)*0.9*dt);n.x+=ndx/nd*ns;n.y+=ndy/nd*ns;n.moving=true;n.w=n.w||{};});
       if(tgt&&!locked){var dx=tgt.x-me.x,dy=tgt.y-me.y,d=Math.hypot(dx,dy);if(d<3){var u=tgt.use;tgt=null;if(u&&o.onAct&&!pan.classList.contains("on"))o.onAct(u);}else{mx=dx/d;my=dy/d;}}
-      if(locked||pan.classList.contains("on"))mx=my=0;
-      var m=Math.hypot(mx,my);if(m>1){mx/=m;my/=m;}var sp=(o.speed||78)*dt,nx=me.x+mx*sp,ny=me.y+my*sp;
-      if(!solid(nx,ny+10)){me.x=nx;me.y=ny;}else if(!solid(nx,me.y+10))me.x=nx;else if(!solid(me.x,ny+10))me.y=ny;else if(tgt)tgt=null;
+      if((locked&&!auto)||pan.classList.contains("on"))mx=my=0;
+      var m=Math.hypot(mx,my);if(m>1){mx/=m;my/=m;}var sp=(o.speed||78)*dt*(auto?0.9:1),nx=me.x+mx*sp,ny=me.y+my*sp;
+      if(auto){me.x=nx;me.y=ny;}else if(!solid(nx,ny+10)){me.x=nx;me.y=ny;}else if(!solid(nx,me.y+10))me.x=nx;else if(!solid(me.x,ny+10))me.y=ny;else if(tgt)tgt=null;
       if(m>0.1){trail.push({x:me.x,y:me.y});if(trail.length>300)trail.shift();}
       if(pal){var bk=trail.length>14?trail[trail.length-14]:null;if(bk){var fx=bk.x-pal.x,fy=bk.y-pal.y,fd=Math.hypot(fx,fy);if(fd>1){var s2=Math.min(fd,Math.max(78,fd*4)*dt);pal.x+=fx/fd*s2;pal.y+=fy/fd*s2;}}}
       var nn=nearest();if(nn!==near){near=nn;if(o.onNear)o.onNear(near);}
@@ -114,7 +116,7 @@ var WORLD=(function(){
       if(o.floor)o.floor(g,now,api);
       var L=(o.things?o.things(now,api):[]).slice();
       L.push({y:me.y,draw:function(){person(o.look,me.x,me.y,me);}});if(pal)L.push({y:pal.y,draw:function(){person(o.partner.look,pal.x,pal.y,pal);}});
-      (o.npcs||[]).forEach(function(n){L.push({y:n.y,draw:function(){person(n.look,n.x,n.y,null,n.dir);if(n.mark&&n.mark()){var by=n.y-34+Math.round(Math.sin(now/250)*2);R(n.x-4,by,8,9,"#F5C518");R(n.x-1,by+1,2,4,"#14102a");R(n.x-1,by+6,2,2,"#14102a");}}});});
+      (o.npcs||[]).forEach(function(n){L.push({y:n.y,draw:function(){person(n.look,n.x,n.y,n.moving?n:null,n.dir);if(n.mark&&n.mark()){var by=n.y-34+Math.round(Math.sin(now/250)*2);R(n.x-4,by,8,9,"#F5C518");R(n.x-1,by+1,2,4,"#14102a");R(n.x-1,by+6,2,2,"#14102a");}}});});
       L.sort(function(a,b){return a.y-b.y;}).forEach(function(t){t.draw(g,now);});
       if(near&&!pan.classList.contains("on")&&!root.classList.contains("touch")){var lab=(near.label||"Use").toUpperCase()+"  E",w=lab.length*6+10,bx=s2x(near),by=near.y-(near.py||46);R(bx-w/2,by,w,12,"#0b0814");R(bx-w/2,by,w,1,"#F5C518");try{ART.pixText(g,lab,bx,by+3,1,"#fff","center");}catch(e){}}
       if(o.over)o.over(g,now,api);g.setTransform(1,0,0,1,0,0);}
@@ -122,6 +124,9 @@ var WORLD=(function(){
     var api={me:me,pal:pal,root:root,R:R,line:line,toast:toast,chip:chip,panel:panel,closePanel:closePanel,panelOpen:function(){return pan.classList.contains("on");},
       hud:function(h){Q(".uw-hud").innerHTML=h||"";},go:function(x,y){me.x=x;me.y=y;if(pal){pal.x=x+14;pal.y=y+6;}trail=[];},near:function(){return near;},
       lock:function(v){locked=!!v;keys={};tgt=null;},
+      /* cutscene moves: walk yourself (your partner follows) or someone in the room to a spot, then cb */
+      walk:function(x,y,cb){auto={x:x,y:y,cb:cb,t0:performance.now(),ms:9000};tgt=null;},
+      npcTo:function(n,x,y,cb){n.tx=x;n.ty=y;n.tcb=cb||null;},
       /* a fade to black and back, for going through a door */
       fade:function(cb){var f=document.createElement("div");f.style.cssText="position:fixed;inset:0;z-index:9000;background:#000;opacity:0;transition:opacity .28s";document.body.appendChild(f);locked=true;
         requestAnimationFrame(function(){f.style.opacity="1";});setTimeout(function(){cb();setTimeout(function(){f.style.opacity="0";setTimeout(function(){f.remove();},320);},60);},300);},destroy:destroy,touch:function(){return root.classList.contains("touch");},act:act};
