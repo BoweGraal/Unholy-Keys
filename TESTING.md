@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.707: One button to switch Arrows / White keys / All keys
+- On stage, one button cycles how you play: ⬆ Arrows → ♫ White keys (in your key) → 🎹 All keys (piano) → back to Arrows. It's the Arrows button in the controls bar, then the same button on the keys strip.
+- All keys on a computer keyboard: the black keys are on the row above (S D, G H J, L ; and 2, 4 5 6, 8 9).
+- Check: on stage → Controls, press the button three times and you should go through all three and back.
+
 ## v1.82.706: Stage keys on PC: bigger, and your computer keyboard plays them
 - On a PC, the stage Keys strip is tall (about 230 px instead of a thin bar) and shows 19 keys.
 - No MIDI keyboard needed: Z X C V B N M , . then Q W E R T Y U I O P play the strip left to right. In key goes up the scale; Piano plays the white keys. Each key shows its letter. Chords work, the keys light up, and - / = move the octave. While the strip is up those letters play notes instead of the game's own keys (E, etc.).
