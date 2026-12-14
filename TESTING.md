@@ -1688,6 +1688,21 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.704: Studio Vocal is the default sound, every time
+- Every time you open the game (jam, studio, the phone instrument, on stage), Studio Vocal is switched on for every instrument. Pick another preset if you like; next visit starts on Studio Vocal again.
+- On stage, the sound list starts with Studio Vocal (selected), then Dry, then the presets for that instrument. The instrument picker's preset row starts with "Studio Vocal" and "Dry" (it used to say "Studio" for the dry one).
+- Check: open jam and Performance presets should show Studio Vocal lit. Jump on stage and the sound menu should read Studio Vocal.
+
+## v1.82.703: Jumbotron back in the menu and jam background
+- Venue (menu, practice floor, between games): on Auto the Jumbotron is down, showing the UNHOLY KEYS logo. Before, it only came down for a video, visuals or a live performer. During games and on stage it behaves as before.
+- Jam: "Up" (hidden) no longer sticks between visits. It goes back to Auto (shown) each time you open the game.
+- Check: open the venue and you should see the big screen with the logo over the stage. Open jam and the Jumbotron should be down even if you'd set Up last time.
+
+## v1.82.702: No "Render server" badges; quiet Shift when Alt is off
+- The server badge is gone from the menu, the live panel, the venue and the version line. It only shows up as "Server not reachable" / "Server waking up…" when there's a problem.
+- Pressing Shift with Alt off no longer pops "Alt key is off: tick Alt to use it". It just does nothing.
+- Check: the main menu sidebar has no Render line, and the version line reads "Unholy Keys v1.82.702 · server v…".
+
 ## v1.82.701: Lounge gig: a 2-minute song, auto-tuned, with a crowd; bassoon up an octave and louder
 - The gig is now one 2-minute song. A backing track from the library plays, starting about 20 s in on long songs and fading out at 2:00. The bar shows the song's name and a countdown. If the browser held the sound back, a "Start your song" tap starts it.
 - Auto-tune: the stage instrument is set to the song's key from its analysis and follows its key changes, so every note fits.
