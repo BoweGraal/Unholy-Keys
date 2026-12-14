@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.698: Roller rink: let go of the trick wheel and you land clean
+- On touch, only the trick wheel does tricks in the air. Let go of it and you're back in the landing pose and land properly. Before, the move stick you were still holding counted as a trick, so you bailed.
+- Check on a phone: jump, hold SUPERMAN, let go, and you should land with "LANDED" or a combo. Keep holding the wheel as you land and you still bail.
+
 ## v1.82.697: Dungeon bow fires only on a swipe
 - Touch attack stick: pull back to draw (you aim the opposite way), then swipe forward through the middle to fire. Letting go no longer fires: it puts the arrow away.
 - Mouse and keys are unchanged: hold attack to draw, release to fire.
