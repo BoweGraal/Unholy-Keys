@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.695: Beat Battle tutorial text out of the way
+- Each step's how-to shows in a smaller, see-through box for 6 s (3.5 s during the 2 v 2 and 5 v 5 fights). Then it shrinks to a slim one-line strip: step, title, time left.
+- The timer reads 1:28, not "0:88".
+- Check: play the tutorial on a phone. You should be able to see the amp and heroes while fighting.
+
 ## v1.82.694: Guided tours: the host walks you over, explains, and launches the game
 - Talk to the attendant, marshal or VR guide once. They walk you to the next section, explain it (for example "Dance is all about moving and grooving"), and launch that section's game.
 - After each game you land back in the room and go straight to the next explainer, until the zone is done. The raceway runs Mars Rally → Kart flag → Kart soccer.
