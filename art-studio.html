@@ -26,12 +26,13 @@ canvas{image-rendering:pixelated}
 .pe-wrap{overflow:auto;max-width:100%;border:1px solid #fff2;background:#1b1630;-webkit-overflow-scrolling:touch}.pe-cv{display:block;image-rendering:pixelated;cursor:crosshair}.pe-prev canvas{max-width:100%;image-rendering:pixelated}
 .pe-fs{position:fixed;inset:0;z-index:9999;background:#0d0a18;display:flex;flex-direction:column;padding:10px;gap:10px}
 .pe-fs-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.pe-fs-pal{display:flex;flex-wrap:wrap;gap:6px}.pe-fs-top>button[data-f="close"]{margin-left:auto}
+.pe-save{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}.pe-dmsg{color:#4CC38A}
 .pe-fs-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:8px}
-@media (orientation:portrait){.pe-fs-grid{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(4,minmax(0,1fr))}}
+@media (orientation:portrait){.pe-fs-grid{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(4,minmax(0,1fr));grid-auto-flow:column}}
 .pe-fs-p{min-height:0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;background:#17122a;border:1px solid #3a2f5e;padding:4px}
 .pe-fs-p canvas{flex:1;min-height:0;max-width:100%;aspect-ratio:20/22;object-fit:contain;image-rendering:pixelated;cursor:crosshair}
 </style>
-<script src="dlg.js?v=1.82.710"></script>
+<script src="dlg.js?v=1.82.712"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="supabase-config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -129,7 +130,7 @@ function charStrip(look,q,ghost){const [c,g]=cvs(CW*VIEWS.length*q,CH*q);VIEWS.f
 const OPT=ART.looks.OPTS,PARTS=[["hair","Hair",{hat:0}],["hat","Hats",{}],["face","Faces",{}],["extra","Extras",{}],["top","Tops",{}],["bottom","Bottoms",{}],["shoes","Shoes",{}],["held","Held",{}]];
 add({k:"char-body",sec:"char",grp:"Base body",name:"Base body (all skin tones)",w:CW*4,h:CH,frames:4,note:"The bare character every part sits on: front, three-quarter, side, back, left to right. Skin in shades of one colour so each tone can be swapped in.",ref:q=>charStrip(Object.assign({},BASE,{hair:0,top:0}),q),tpl:()=>charStrip(Object.assign({},BASE,{hair:0}),1,true)});
 PARTS.forEach(([key,label,fix])=>{(OPT[key].names||[]).forEach((nm,i)=>{if(i===0&&/^(No|Nothing|Plain|Bald)/.test(nm))return;const L=Object.assign({},BASE,fix,{[key]:i});
-  add({k:"char-"+key+"-"+i,sec:"char",grp:label,name:nm,w:CW*4,h:CH,frames:4,note:"Draw the "+label.toLowerCase().replace(/s$/,"")+" only, over the faded body in the template: front, three-quarter, side, back. Clothes in shades of pure magenta #ff00ff so the colour picker can recolour them.",ref:q=>charStrip(L,q),tpl:()=>{const [c,g]=cvs(CW*4,CH);g.drawImage(charStrip(BASE,1,true),0,0);return c;}});});});
+  add({k:"char-"+key+"-"+i,sec:"char",grp:label,name:nm,w:CW*4,h:CH,frames:4,note:"Draw the "+label.toLowerCase().replace(/s$/,"")+" only, over the faded body in the template: front, three-quarter, side, back. Clothes in shades of pure magenta #ff00ff so the colour picker can recolour them.",look:L,ref:q=>charStrip(L,q),tpl:()=>{const [c,g]=cvs(CW*4,CH);g.drawImage(charStrip(BASE,1,true),0,0);return c;}});});});
 /* Beat Battle: the sixteen heroes in eight facings, then their held gear */
 const HW=40,HH=52,H8=[0,4,1,5,2,6,3,7];
 function heroStrip(k,q,ghost){const [c,g]=cvs(HW*8*q,HH*q);H8.forEach((d,i)=>{g.save();if(ghost)g.globalAlpha=0.3;try{ART.drawChar(g,(i*HW+20)*q,34*q,q,{hero:k,team:TEAM},{dir:d});}catch(e){}g.restore();});return c;}
@@ -159,21 +160,39 @@ function toBrown(im){const w=im.naturalWidth||im.width,h=im.naturalHeight||im.he
   for(let i=0;i<p.length;i+=4){if(!p[i+3])continue;const r=p[i],gg=p[i+1],b=p[i+2];if(!(Math.abs(r-b)<=80&&gg<Math.min(r,b)-40||Math.abs(r-b)<=12&&gg<r&&r>12))continue;
     const l=(Math.max(r,gg,b)+Math.min(r,gg,b))/510;let k=0,bd=9;MAG_L.forEach((m,j)=>{if(Math.abs(m-l)<bd){bd=Math.abs(m-l);k=j;}});p[i]=BROWN_KEY[k][0];p[i+1]=BROWN_KEY[k][1];p[i+2]=BROWN_KEY[k][2];}
   g.putImageData(d,0,0);return c;}
+const FACE8=[[0,0],[4,0],[1,0],[5,0],[2,0],[5,1],[1,1],[4,1]];   /* [view, mirrored] per panel */
+function aiHair8(look,q){const [c,g]=cvs(160*q,22*q);g.fillStyle="#2a2244";g.fillRect(0,0,c.width,c.height);
+  FACE8.forEach((f,i)=>{const [t,tg]=cvs(20,22);try{ART.drawChar(tg,10,23,1,look,{dir:f[0]});}catch(e){}g.imageSmoothingEnabled=false;g.save();if(f[1]){g.translate((i*20+20)*q,0);g.scale(-1,1);g.drawImage(t,0,0,20*q,22*q);}else g.drawImage(t,i*20*q,0,20*q,22*q);g.restore();});
+  g.fillStyle="rgba(255,255,255,.18)";for(let i=1;i<8;i++)g.fillRect(i*20*q,0,Math.max(1,Math.round(q/4)),22*q);return c;}
 function hairRef(n,q,src,noGuide){const [c,g]=cvs(160*q,22*q);g.fillStyle="#2a2244";g.fillRect(0,0,c.width,c.height);
   if(!noGuide&&GUIDE.complete&&GUIDE.naturalWidth)g.drawImage(GUIDE,0,0,160*q,22*q);const im=src||hairImg(n);if(im&&(im.width||im.naturalWidth))g.drawImage(toBrown(im),0,0,160*q,22*q);
   g.fillStyle="rgba(255,255,255,.18)";for(let i=1;i<8;i++)g.fillRect(i*20*q,0,Math.max(1,Math.round(q/4)),22*q);return c;}
 ITEMS.forEach(o=>{const m=/^char-hair-(\d+)$/.exec(o.k);if(!m)return;const n=+m[1];if(!HAIR8[n])return;
-  o.ref0=o.ref;   /* the AI-made version the game draws in code today: kept as a reference beside the drawn files */
+  /* the AI-made version the game draws in code today, as 8 panels the same size and order as the drawn files (20 x 22 each,
+     front, front-right, right, back-right, back, back-left, left, front-left), so the two strips line up panel for panel */
+  const L0=o.look;o.ref0=q=>aiHair8(L0,q);
   Object.assign(o,{w:160,h:22,frames:8,hair8:n,note:"160 × 22, eight 20 × 22 frames: front, front-right, right, back-right, back, back-left, left, front-left. Draw on a copy of the head guide (it's under the hair here, exactly where the game puts the head). Back views cover the back of the head down to the neck. Hard 1-pixel pencil, no soft edges. Draw the hair in the four reserved browns: light #c68e5a, hair #8e5b32, shade #6a4021, dark #452813 (shades of magenta still work too); the game swaps them for the player's hair colour. Black #000000 is the outline.",
     ref:q=>hairRef(n,q),tpl:()=>{const [c,g]=cvs(160,22);if(GUIDE.naturalWidth)g.drawImage(GUIDE,0,0);return c;}});});
 
 /* the touch-up editor: paint pixels on the 160x22 over the head guide, then download or submit it */
 function pixelEd(el,o){const n=o.hair8,W=160,H=22,Z=Math.max(4,Math.min(8,Math.floor((Math.min(innerWidth,900)-40)/W*2)/2|0)||6);
   const PAL=[["#000000","Outline"],["#c68e5a","Light"],["#8e5b32","Hair"],["#6a4021","Shade"],["#452813","Dark"],[null,"Eraser"]];
-  el.innerHTML='<div class="pe-bar"></div><div class="pe-shift"><span class="spec">SHIFT</span><select class="pe-fr"><option value="-1">All 8 frames</option>'+["Front","Front-right","Right","Back-right","Back","Back-left","Left","Front-left"].map((t,i)=>'<option value="'+i+'">'+(i+1)+' · '+t+'</option>').join("")+'</select><button data-s="l" title="Left 1 px">&#8592;</button><button data-s="r" title="Right 1 px">&#8594;</button><button data-s="u" title="Up 1 px">&#8593;</button><button data-s="d" title="Down 1 px">&#8595;</button></div><div class="pe-wrap"><canvas class="pe-cv"></canvas></div><div class="btns pe-act"><button data-a="full" class="ok">&#x26F6; Full screen</button><button data-a="undo">Undo</button><button data-a="guide">Guide: on</button><button data-a="reset">Start over from the file</button><button data-a="dl">Download PNG</button>'+(canWrite?'<button data-a="sub" class="ok">Submit this</button>':'')+'</div><div class="spec">Tap or drag to paint; right-click erases. The face guide is only a guide: it isn\'t saved.</div><h3>YOUR EDIT ON THE HEAD</h3><div class="pe-prev"></div>';
+  el.innerHTML='<div class="pe-save"><button data-a="draft">&#128190; Save draft</button><span class="spec">&#8250;</span>'+(canWrite?'<button data-a="sub" class="ok">Submit for approval</button>':'<span class="spec">Sign in to submit</span>')+'<span class="spec pe-dmsg"></span></div><div class="pe-bar"></div><div class="pe-shift"><span class="spec">SHIFT</span><select class="pe-fr"><option value="-1">All 8 frames</option>'+["Front","Front-right","Right","Back-right","Back","Back-left","Left","Front-left"].map((t,i)=>'<option value="'+i+'">'+(i+1)+' · '+t+'</option>').join("")+'</select><button data-s="l" title="Left 1 px">&#8592;</button><button data-s="r" title="Right 1 px">&#8594;</button><button data-s="u" title="Up 1 px">&#8593;</button><button data-s="d" title="Down 1 px">&#8595;</button></div><div class="pe-wrap"><canvas class="pe-cv"></canvas></div><div class="btns pe-act"><button data-a="full" class="ok">&#x26F6; Full screen</button><button data-a="undo">Undo</button><button data-a="guide">Guide: on</button><button data-a="reset">Start over from the file</button><button data-a="dl">Download PNG</button></div><div class="spec">Tap or drag to paint; right-click erases. The face guide is only a guide: it isn\'t saved.</div><h3>YOUR EDIT ON THE HEAD</h3><div class="pe-prev"></div>';
   const [dc,dg]=cvs(W,H),cv=el.querySelector(".pe-cv"),cg=cv.getContext("2d");cv.width=W*Z;cv.height=H*Z;cv.style.width=W*Z+"px";cv.style.touchAction="none";
-  let col=PAL[2][0],guide=true,hist=[],down=false,rub=false;   /* rub: right mouse button held = eraser */
-  function load(){dg.clearRect(0,0,W,H);const im=hairImg(n);if(im.naturalWidth)dg.drawImage(toBrown(im),0,0);hist=[];draw();}
+  let col=PAL[2][0],guide=true,hist=[],down=false,rub=false,mir=true;   /* rub: right mouse button held = eraser; mir: paint the opposite facing too */
+  const PAIR={1:7,7:1,2:6,6:2,3:5,5:3};   /* front-right / front-left, right / left, back-right / back-left: mirror images of each other */
+  function px(f,x,y){if(col&&!rub){dg.fillStyle=col;dg.fillRect(f*20+x,y,1,1);}else dg.clearRect(f*20+x,y,1,1);if(mir&&PAIR[f]!==undefined){const g2=PAIR[f];if(col&&!rub)dg.fillRect(g2*20+19-x,y,1,1);else dg.clearRect(g2*20+19-x,y,1,1);}}
+  /* copy one side's frames onto the other side, flipped, so each pair starts out as exact mirror images */
+  function mirrorAll(fromRight){hist.push(dg.getImageData(0,0,W,H));[[1,7],[2,6],[3,5]].forEach(([r,l])=>{const a=fromRight?r:l,b=fromRight?l:r,[tc,tg]=cvs(20,H);tg.drawImage(dc,a*20,0,20,H,0,0,20,H);dg.clearRect(b*20,0,20,H);dg.save();dg.translate(b*20+20,0);dg.scale(-1,1);dg.drawImage(tc,0,0);dg.restore();});draw();}
+  /* drafts: saved on this device, picked up next time you open this hair (Start over from the file throws it away) */
+  const DK="uk_hdraft_"+n;let dirty=false;
+  function dmsg(t){el.querySelectorAll(".pe-dmsg").forEach(x=>x.textContent=t);if(fs)fs.querySelectorAll(".pe-dmsg").forEach(x=>x.textContent=t);}
+  function saveDraft(){try{localStorage.setItem(DK,dc.toDataURL("image/png"));dirty=false;dmsg("Draft saved "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}));toast("Draft saved on this device");}catch(e){toast("Couldn't save the draft",true);}}
+  function submitIt(){if(!canWrite){toast("Sign in to submit",true);return;}saveDraft();dc.toBlob(b=>{if(b)submit(o,new File([b],HAIR8[n],{type:"image/png"}),"Touched up in the studio editor");},"image/png");}
+  function load(fromFile){dg.clearRect(0,0,W,H);hist=[];let dr=null;try{dr=fromFile?null:localStorage.getItem(DK);}catch(e){}
+    if(fromFile)try{localStorage.removeItem(DK);}catch(e){}
+    if(dr){const di=new Image();di.onload=()=>{dg.drawImage(di,0,0);draw();dmsg("Your draft");};di.src=dr;return;}
+    const im=hairImg(n);if(im.naturalWidth)dg.drawImage(toBrown(im),0,0);draw();dmsg("");}
   function draw(){cg.imageSmoothingEnabled=false;cg.fillStyle="#2a2244";cg.fillRect(0,0,cv.width,cv.height);if(guide&&GUIDE.naturalWidth)cg.drawImage(GUIDE,0,0,W*Z,H*Z);cg.drawImage(dc,0,0,W*Z,H*Z);
     cg.fillStyle="rgba(255,255,255,.07)";for(let x=1;x<W;x++)cg.fillRect(x*Z,0,1,cv.height);for(let y=1;y<H;y++)cg.fillRect(0,y*Z,cv.width,1);cg.fillStyle="rgba(255,255,255,.45)";for(let i=1;i<8;i++)cg.fillRect(i*20*Z-1,0,2,cv.height);if(typeof fsDraw==="function")fsDraw();const sf=+(el.querySelector(".pe-fr")||{value:-1}).value;if(sf>=0){cg.strokeStyle="#FFE83D";cg.lineWidth=2;cg.strokeRect(sf*20*Z+1,1,20*Z-2,H*Z-2);}prev();}
   /* move the drawing one pixel at a time: one frame (it stays inside its own 20 x 22) or all eight together */
@@ -183,28 +202,32 @@ function pixelEd(el,o){const n=o.hair8,W=160,H=22,Z=Math.max(4,Math.min(8,Math.f
   el.querySelector(".pe-fr").onchange=()=>draw();
   function prev(){const pv=el.querySelector(".pe-prev");pv.innerHTML="";pv.appendChild(hairRef(n,3,dc,false));}
   function at(e){const r=cv.getBoundingClientRect();return [Math.floor((e.clientX-r.left)/r.width*W),Math.floor((e.clientY-r.top)/r.height*H)];}
-  function put(e){const [x,y]=at(e);if(x<0||y<0||x>=W||y>=H)return;if(col&&!rub){dg.fillStyle=col;dg.fillRect(x,y,1,1);}else dg.clearRect(x,y,1,1);draw();}
+  function put(e){const [x,y]=at(e);if(x<0||y<0||x>=W||y>=H)return;px(Math.floor(x/20),x%20,y);draw();}
   cv.oncontextmenu=e=>e.preventDefault();cv.onpointerdown=e=>{e.preventDefault();rub=e.button===2;cv.setPointerCapture(e.pointerId);hist.push(dg.getImageData(0,0,W,H));if(hist.length>60)hist.shift();down=true;put(e);};
   cv.onpointermove=e=>{if(down)put(e);};cv.onpointerup=cv.onpointercancel=()=>{down=false;};
   const bar=el.querySelector(".pe-bar");PAL.forEach(([c,l])=>{const b=document.createElement("button");b.type="button";b.className="pe-sw"+(c===col?" on":"");b.title=l;b.innerHTML=c?'<i style="background:'+c+'"></i>'+l:'&#10005; '+l;b.onclick=()=>{col=c;bar.querySelectorAll(".pe-sw").forEach(x=>x.classList.remove("on"));b.classList.add("on");};bar.appendChild(b);});
   /* full screen: the eight frames as eight big panels, each over a see-through copy of the game's head. Paints the same drawing */
   const FN=["Front","Front-right","Right","Back-right","Back","Back-left","Left","Front-left"],FZ=16;let fs=null,gA=0.45;
-  function fsDraw(){if(!fs)return;fs.querySelectorAll("canvas").forEach((c,i)=>{const g=c.getContext("2d");g.imageSmoothingEnabled=false;g.fillStyle="#2a2244";g.fillRect(0,0,c.width,c.height);
+  function fsDraw(){if(!fs)return;fs.querySelectorAll("canvas").forEach(c=>{const i=+c.dataset.i,g=c.getContext("2d");g.imageSmoothingEnabled=false;g.fillStyle="#2a2244";g.fillRect(0,0,c.width,c.height);
       if(guide&&GUIDE.naturalWidth){g.globalAlpha=gA;g.drawImage(GUIDE,i*20,0,20,H,0,0,20*FZ,H*FZ);g.globalAlpha=1;}g.drawImage(dc,i*20,0,20,H,0,0,20*FZ,H*FZ);
       g.fillStyle="rgba(255,255,255,.09)";for(let x=1;x<20;x++)g.fillRect(x*FZ,0,1,c.height);for(let y=1;y<H;y++)g.fillRect(0,y*FZ,c.width,1);});}
   function fsOpen(){if(fs)return;fs=document.createElement("div");fs.className="pe-fs";
-    fs.innerHTML='<div class="pe-fs-top"><div class="pe-fs-pal"></div><button data-f="undo">Undo</button><button data-f="guide">Head: '+(guide?"on":"off")+'</button><label class="spec">See-through <input type="range" min="10" max="100" value="'+Math.round(gA*100)+'" class="pe-fs-a"></label><button data-f="close" class="ok">&#10005; Done</button></div><div class="pe-fs-grid">'+
-      FN.map((t,i)=>'<div class="pe-fs-p"><div class="spec">'+(i+1)+' · '+t+'</div><canvas width="'+20*FZ+'" height="'+H*FZ+'" data-i="'+i+'"></canvas></div>').join("")+'</div>';
+    fs.innerHTML='<div class="pe-fs-top"><div class="pe-fs-pal"></div><button data-f="undo">Undo</button><button data-f="mir" title="Paint a pixel in one facing and its mirror facing gets it too, flipped">Mirror pairs: '+(mir?"on":"off")+'</button><button data-f="mirR" title="Make the left-facing frames a flipped copy of the right-facing ones">Copy right &#8594; left</button><button data-f="mirL" title="Make the right-facing frames a flipped copy of the left-facing ones">Copy left &#8594; right</button><button data-f="guide">Head: '+(guide?"on":"off")+'</button><label class="spec">See-through <input type="range" min="10" max="100" value="'+Math.round(gA*100)+'" class="pe-fs-a"></label><button data-f="draft">&#128190; Save draft</button><span class="spec">&#8250;</span>'+(canWrite?'<button data-f="sub" class="ok">Submit for approval</button>':'')+'<span class="spec pe-dmsg"></span><button data-f="close">&#10005; Done</button></div><div class="pe-fs-grid">'+
+      [1,2,3,0,7,6,5,4].map(i=>'<div class="pe-fs-p"><div class="spec">'+(i+1)+' · '+FN[i]+(PAIR[i]!==undefined?' <span style="color:#7f77dd">&#8597; '+FN[PAIR[i]]+'</span>':'')+'</div><canvas width="'+20*FZ+'" height="'+H*FZ+'" data-i="'+i+'"></canvas></div>').join("")+'</div>';   /* each column: a facing over its mirror (front over back on the end) */
     document.body.appendChild(fs);document.body.style.overflow="hidden";
     const pal=fs.querySelector(".pe-fs-pal");PAL.forEach(([c,l])=>{const b=document.createElement("button");b.type="button";b.className="pe-sw"+(c===col?" on":"");b.title=l;b.innerHTML=c?'<i style="background:'+c+'"></i>'+l:'&#10005; '+l;
       b.onclick=()=>{col=c;fs.querySelectorAll(".pe-sw").forEach(x=>x.classList.remove("on"));b.classList.add("on");bar.querySelectorAll(".pe-sw").forEach((x,j)=>x.classList.toggle("on",PAL[j][0]===c));};pal.appendChild(b);});
     fs.querySelector(".pe-fs-a").oninput=e=>{gA=e.target.value/100;fsDraw();};
     fs.querySelector(".pe-fs-top").onclick=e=>{const f=e.target.dataset&&e.target.dataset.f;if(!f)return;
       if(f==="undo"){const h=hist.pop();if(h){dg.putImageData(h,0,0);draw();}}
+      else if(f==="draft")saveDraft();
+      else if(f==="sub")submitIt();
+      else if(f==="mir"){mir=!mir;e.target.textContent="Mirror pairs: "+(mir?"on":"off");}
+      else if(f==="mirR"||f==="mirL"){mirrorAll(f==="mirR");}
       else if(f==="guide"){guide=!guide;e.target.textContent="Head: "+(guide?"on":"off");el.querySelector('[data-a="guide"]').textContent="Guide: "+(guide?"on":"off");draw();}
       else if(f==="close"){fs.remove();fs=null;document.body.style.overflow="";draw();}};
     fs.querySelectorAll("canvas").forEach(c=>{const i=+c.dataset.i;let dn=false;c.style.touchAction="none";
-      let lp=null;const dot=(x,y)=>{if(x<0||y<0||x>=20||y>=H)return;if(col&&!rub){dg.fillStyle=col;dg.fillRect(i*20+x,y,1,1);}else dg.clearRect(i*20+x,y,1,1);};
+      let lp=null;const dot=(x,y)=>{if(x<0||y<0||x>=20||y>=H)return;px(i,x,y);};
       const put2=e=>{const r=c.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*20),y=Math.floor((e.clientY-r.top)/r.height*H);
         if(lp){const n2=Math.max(Math.abs(x-lp[0]),Math.abs(y-lp[1]));for(let k=1;k<=n2;k++)dot(Math.round(lp[0]+(x-lp[0])*k/n2),Math.round(lp[1]+(y-lp[1])*k/n2));}else dot(x,y);lp=[x,y];draw();};   /* a quick drag still makes a solid line */
       c.oncontextmenu=e=>e.preventDefault();c.onpointerdown=e=>{e.preventDefault();rub=e.button===2;c.setPointerCapture(e.pointerId);hist.push(dg.getImageData(0,0,W,H));if(hist.length>60)hist.shift();dn=true;put2(e);};
@@ -214,10 +237,11 @@ function pixelEd(el,o){const n=o.hair8,W=160,H=22,Z=Math.max(4,Math.min(8,Math.f
     if(a==="full")fsOpen();
     else if(a==="undo"){const h=hist.pop();if(h){dg.putImageData(h,0,0);draw();}}
     else if(a==="guide"){guide=!guide;e.target.textContent="Guide: "+(guide?"on":"off");draw();}
-    else if(a==="reset"){load();}
+    else if(a==="reset"){load(true);}
+    else if(a==="draft")saveDraft();
     else if(a==="dl")saveCanvas(dc,HAIR8[n]);
-    else if(a==="sub")dc.toBlob(b=>{if(b)submit(o,new File([b],HAIR8[n],{type:"image/png"}),"Touched up in the studio editor");},"image/png");};
-  const im=hairImg(n);if(im.naturalWidth)load();else im.addEventListener("load",load,{once:true});draw();}
+    else if(a==="sub")submitIt();};
+  const im=hairImg(n);if(im.naturalWidth)load();else im.addEventListener("load",()=>load(),{once:true});draw();}
 const BYK={};ITEMS.forEach(o=>BYK[o.k]=o);
 
 /* ===== shared state: who's signed in, the items' status (Supabase: supabase/studio.sql) ===== */
@@ -260,7 +284,7 @@ function show(k,keep){const o=BYK[k];if(!o)return;open=k;const d=DOCS[k]||{},s=s
   h+='<h3>SUBMISSIONS · '+subs.length+'</h3><div id="subs">'+(subs.length?"":'<p class="spec">Nothing submitted yet.</p>')+'</div><h3>HISTORY</h3><div class="log" id="log">'+(log.length?"":'<div>Nothing yet.</div>')+'</div>';
   dr.innerHTML=h;dr.querySelector("h2").textContent=o.name;dr.querySelector(".note").textContent=o.note;if($("chgT"))$("chgT").textContent=chg.t||"";
   try{if(o.ref){const big=Math.max(o.w,o.h),r=o.ref(big>300?2:big>120?3:big>40?4:6);$("ref").appendChild(r);}else $("ref").innerHTML='<p class="spec" style="margin:20px">No picture yet: this one is drawn by hand in the game\'s code. Go by the size and notes.</p>';}catch(e){}
-  if(o.hair8&&o.ref0)try{const r0=o.ref0(6);r0.style.maxWidth="100%";$("ref0").appendChild(r0);$("dlRef0").onclick=()=>saveCanvas(o.ref0(1),o.k+"-ai-reference.png");}catch(e){$("ref0").innerHTML='<p class="spec" style="margin:20px">No AI picture for this one.</p>';}
+  if(o.hair8&&o.ref0)try{const r0=o.ref0(3);$("ref0").appendChild(r0);$("dlRef0").onclick=()=>saveCanvas(o.ref0(1),o.k+"-ai-reference.png");}catch(e){$("ref0").innerHTML='<p class="spec" style="margin:20px">No AI picture for this one.</p>';}
   if(o.hair8)try{pixelEd($("ped"),o);}catch(e){console.error(e);}
   subs.forEach((x,i)=>{const r=document.createElement("div");r.className="sub1";r.innerHTML='<div class="im"></div><div><b class="sk" style="font-size:11px"></b><div class="spec" style="margin:2px 0"></div><div class="nt"></div><div class="btns"></div></div>';
     if(urlOf(x)){const im=document.createElement("img");im.src=urlOf(x);im.alt="Submission";r.querySelector(".im").appendChild(im);}

@@ -1688,6 +1688,16 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.712: Hair editor: mirror pairs, paired layout, Save draft › Submit for approval
+- Full screen lays the 8 frames out in mirror pairs: each column is a facing over its mirror (front-right over front-left, right over left, back-right over back-left), with front over back at the end. On a narrow screen the pairs sit side by side in rows.
+- Mirror pairs (on by default): paint or erase a pixel in one facing and its pair gets the same pixel, flipped. "Copy right → left" and "Copy left → right" make a whole side an exact flipped copy of the other.
+- 💾 Save draft › Submit for approval sits at the top, both in the drawer and in full screen. Drafts are saved on this device and come back the next time you open that hair. "Start over from the file" throws the draft away. Submit saves a draft first, then sends it for review (signed-in team only).
+- Check: Spiky → Full screen. Paint on Right and Left should get it flipped. Save draft, reload, open Spiky, and your draft should be there.
+
+## v1.82.711: Art studio AI reference as 8 panels matching the drawn strip
+- The AI reference on each 8-frame hair page is now the same 160 × 22 strip as the drawn file above it: eight 20 × 22 panels (front, front-right, right, back-right, back, back-left, left, front-left), at the same scale, lined up panel for panel. The left-facing panels are mirrored. Download AI reference PNG gives the 160 × 22 file.
+- Check: art-studio.html → Mohawk or Long. The two strips should line up column for column.
+
 ## v1.82.710: Art studio: AI reference on the 8-way hair pages too
 - Each 8-frame hair (Short, Spiky, Long…) now also shows "AI REFERENCE · THE GAME'S CODE-DRAWN VERSION": the hair the game draws today, on the body from front, three-quarter, side and back. It's between the 8 frames and Touch up, with a Download AI reference PNG button.
 - Check: art-studio.html → Spiky. The AI picture should sit under the 8 frames.
