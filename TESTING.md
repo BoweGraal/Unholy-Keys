@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.690 — Sky Chasm in 3D, pick the pitch in practice, random ball spot
+- Practice → Kart soccer: new pitch picker (take turns / Disco Pitch / Reef Arena / Sky Chasm). It remembers your pick.
+- Sky Chasm: the ramps are raised wedges now (lighter as they rise, a side face, hazard stripes on the lip, moving arrows). Karts and the ball ride up the slope. The chasm darkens toward its middle.
+- Ramps stop 4 tiles short of the top and bottom walls. Going round them means you need to hop the gap yourself.
+- Kick-off and pit respawn: the ball floats at one of 5 random spots along the middle line, not always dead centre.
+- Check: drive up a ramp at speed and launch off the lip. Score a few goals and watch the ball's spot change.
+
 ## v1.82.689
 **Kart soccer: a third pitch, Sky Chasm** (art.js + server: redeploy Render)
 - A bottomless pit across the middle (yellow-black hazard lips, sky and stars far below) with a ramp up to it on each side (lighter toward the drop, arrows pointing over).
