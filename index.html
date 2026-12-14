@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Unholy Keys">
 <title>Unholy Keys</title>
-<script src="dlg.js?v=1.82.702"></script>
-<script src="perf.js?v=1.82.702"></script>
+<script src="dlg.js?v=1.82.703"></script>
+<script src="perf.js?v=1.82.703"></script>
 <script>/* opening the site lands on the main menu (venue.html), on a PC as well as a phone. The studio (this page) opens with ?studio,
    or ?host, ?instrument, ?guest etc. (the main menu's Studio button, hosting, the phone instrument) */
 (function(){try{var q=location.search;
@@ -56,20 +56,20 @@
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="chip.js?v=1.82.702"></script>
-<script src="gfx.js?v=1.82.702"></script>
-<script src="px8.js?v=1.82.702"></script>
-<script src="assets.js?v=1.82.702"></script>
-<script src="art.js?v=1.82.702"></script>
-<script src="osk.js?v=1.82.702"></script>
-<script src="kit.js?v=1.82.702"></script>
-<script src="slots-world.js?v=1.82.702"></script>
-<script src="qr.js?v=1.82.702"></script>
-<script src="voice.js?v=1.82.702"></script>
-<script src="instruments.js?v=1.82.702"></script>
-<script src="world.js?v=1.82.702"></script>
-<script src="shop.js?v=1.82.702"></script>
-<script src="kart.js?v=1.82.702"></script>
+<script src="chip.js?v=1.82.703"></script>
+<script src="gfx.js?v=1.82.703"></script>
+<script src="px8.js?v=1.82.703"></script>
+<script src="assets.js?v=1.82.703"></script>
+<script src="art.js?v=1.82.703"></script>
+<script src="osk.js?v=1.82.703"></script>
+<script src="kit.js?v=1.82.703"></script>
+<script src="slots-world.js?v=1.82.703"></script>
+<script src="qr.js?v=1.82.703"></script>
+<script src="voice.js?v=1.82.703"></script>
+<script src="instruments.js?v=1.82.703"></script>
+<script src="world.js?v=1.82.703"></script>
+<script src="shop.js?v=1.82.703"></script>
+<script src="kart.js?v=1.82.703"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -5312,7 +5312,7 @@ document.getElementById("liveStop").onclick=function(){endLive();};
 /* your own playing, for the lights that follow it (Show tab), in your previews and stage view */
 /* the version label at the bottom of the sidebar: this page's version, a warning if a cached script is older,
    and the server's version once you're live (so you can tell Render has the new build) */
-var PAGE_VERSION="1.82.702",SERVER_VERSION="";
+var PAGE_VERSION="1.82.703",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -7168,6 +7168,7 @@ var STAGEFX=(function(){
   var fx=JSON.parse(JSON.stringify(ART.FX_DEFAULT)),raf=0,cv=null;
   var ONESHOT={burst:1,balloonT:1,confettiT:1,crowdT:1,crowd:1};      /* moments: never replayed from last time */
   try{var sv=JSON.parse(localStorage.getItem("uk_showfx")||"null");if(sv)for(var k in fx)if(sv[k]!==undefined&&!ONESHOT[k])fx[k]=sv[k];}catch(e){}
+  if(fx.jumbo==="up")fx.jumbo="auto";   /* "Up" (hidden) lasts for the session only: the Jumbotron's back every time you open the game */
   function $(id){return document.getElementById(id);}
   function send(fromMap){if(typeof GUEST!=="undefined"&&GUEST){try{parent.postMessage({uk:"gfx",fx:fx},"*");}catch(e){}}else liveSend({type:"show-fx",fx:fx});try{localStorage.setItem("uk_showfx",JSON.stringify(fx));}catch(e){}paint();
     if(!fromMap&&typeof SONGMAP!=="undefined")SONGMAP.logFx(fx);
