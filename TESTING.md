@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.706: Stage keys on PC: bigger, and your computer keyboard plays them
+- On a PC, the stage Keys strip is tall (about 230 px instead of a thin bar) and shows 19 keys.
+- No MIDI keyboard needed: Z X C V B N M , . then Q W E R T Y U I O P play the strip left to right. In key goes up the scale; Piano plays the white keys. Each key shows its letter. Chords work, the keys light up, and - / = move the octave. While the strip is up those letters play notes instead of the game's own keys (E, etc.).
+- Check: practice → Jump on stage → Controls → Keys. Press Z and Q together and you should get two lit keys and two notes.
+
 ## v1.82.705: Practice stage: you're centre stage, with the key panel on the wall
 - Practice, on stage: the stand-in performer at the piano is gone. You stand centre stage at full size, holding your instrument.
 - The key panel (SPACE / D / E / 3 + arrows) shows on the back wall while you're on stage in practice, and lights up with the keys you're playing, the same as for a live performer.
