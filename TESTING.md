@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.688
+**Kart soccer: a second pitch, Reef Arena** (art.js + server: redeploy Render)
+- Big curved corners like a stadium's: the ball runs round the curve (reflected off it, not stuck in a square corner) and rides up the bank a little; the karts meet the curve too.
+- Underwater skin: deep blue-green floor with light rippling across it, bubbles rising, kelp by the boards, coral on the walls, a smooth glowing edge round each curve.
+- Pitches take turns: in a room they alternate match by match (Disco Pitch, Reef Arena); in practice too (or venue.html?practice&socv=1 for the Reef).
+
 ## v1.82.687
 - Beat Battle tutorial is one experience now (no separate match after it): Fairy lessons → swap to the tank → 2 v 2 on the amp for 30 s → it fills out to 5 v 5 (your waiting teammate joins, new bots walk in on both sides, balanced heroes) for 90 s → "Beat Battle complete!" and back to the VR room. The clock in the box counts each part down.
 

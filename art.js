@@ -1032,7 +1032,7 @@ var ART=(function(){
     for(i=0;i<m.t.length;i++){var c=m.t[i],x=i%w+0.5,y=((i/w)|0)+0.5;if(c==="R"){base[0][0]+=x;base[0][1]+=y;base[0][2]++;}if(c==="B"){base[1][0]+=x;base[1][1]+=y;base[1][2]++;}if(c==="r")sp[0].push([x,y]);if(c==="b")sp[1].push([x,y]);if(c==="s")rf.push([x,y]);if(c==="p")bx.push([x,y]);}
     var bs=base.map(function(b){return b[2]?[b[0]/b[2],b[1]/b[2]]:[w/2,h/2];});
     [0,1].forEach(function(t){if(!sp[t].length)sp[t].push(bs[t].slice());});
-    var I={w:w,h:h,base:bs,spawn:sp,refills:rf,boxes:bx,
+    var I={w:w,h:h,base:bs,spawn:sp,refills:rf,boxes:bx,curve:m.curve||0,skin:m.skin||"",
       at:function(x,y){x=Math.floor(x);y=Math.floor(y);if(x<0||y<0||x>=w||y>=h)return "#";return m.t[y*w+x];},
       solid:function(x,y){if(I.at(x,y)==="#")return true;var RP=I.ropes;if(RP&&I.mt!==undefined){var tr=Date.now();for(var rj=0;rj<RP.length;rj++){var rp=RP[rj];if(rp.team!==I.mt&&rp.until>tr&&PUSH.yseg(x,y,rp.x,rp.y,rp.x2,rp.y2)<0.22)return true;}}var R=(this&&this.rings)||I.rings;if(R){var tn=Date.now();for(var ri=0;ri<R.length;ri++){var rg=R[ri];if(rg.until>tn&&Math.abs(Math.hypot(x-rg.x,y-rg.y)-rg.r)<0.42)return true;}}return false;},   /* rings: the Conductor's orchestra, a wall while it lasts */
       pad:function(x,y){var c=I.at(x,y);return c===">"?[1,0]:c==="<"?[-1,0]:c==="^"?[0,-1]:c==="v"?[0,1]:null;},
@@ -1050,12 +1050,19 @@ var ART=(function(){
      to BOOST. Drive under a dropping ball and it settles on your hood: a DRIBBLE until you hop, flip, swerve hard or get hit.
      Red defends the left goal (its R tiles sit inside it), blue the right. Units: tiles and seconds. */
   CTF.SOC={BALLSPD:0.9,AIRHEAD:4,AIRFLIPZ:1,WALL:0.7,FLOORB:0.66,POP:1,BOOSTX:1.75,BR:0.42,KR:0.62,FRIC:0.5,AIRF:0.06,G:7.5,REST:0.75,KICK:2.6,FLIP_V:18,FLIP_MS:420,FLIP_WIN:1300,FLIP_DZ:0.3,HOP_MS:520,HOP_Z:0.95,KG:16,KJUMP:6.5,KTHRUST:17.5,LIFT_V:3.4,LIFT_MAX:3,AIR_TURN:11,PAD_MS:10000,PAD_R:1.1,KO_MS:2600,MAXV:22,DRIB_MAX:10.5,TURN_DROP:5.5,MOUTH:3,HOOD_Z:0.95,HOOD_GRIP:6,GOAL_H:2.6};   /* AIRHEAD/AIRFLIPZ: aerial touches and aerial flips drive the ball on a flat line where you hit it (sims: aerial goals 0% -> ~20% on a touch, 18% -> ~49% on a flip); WALL 0.7 and a taller goal (2.6) cut random board goals ~20% */
-  CTF.socMap=function(){var w=52,h=30,G=[],x,y,cy=h/2;for(y=0;y<h;y++){G[y]=[];for(x=0;x<w;x++)G[y][x]=(x===0||y===0||x===w-1||y===h-1)?"#":".";}
+  /* the pitches: 0 Disco Pitch (square boards, the dance floor), 1 Reef Arena (big curved corners like a stadium's, an
+     underwater skin). CTF.SOCV lists them; the referee picks one per match and tells everyone (round.ksoc = variant + 1). */
+  CTF.SOCV=[{name:"Disco Pitch",skin:"disco",curve:0},{name:"Reef Arena",skin:"reef",curve:8}];
+  CTF.socMap=function(v){var V=CTF.SOCV[v|0]||CTF.SOCV[0],w=52,h=30,G=[],x,y,cy=h/2;for(y=0;y<h;y++){G[y]=[];for(x=0;x<w;x++)G[y][x]=(x===0||y===0||x===w-1||y===h-1)?"#":".";}
     function both(x0,y0,x1,y1,c){for(var yy=y0;yy<=y1;yy++)for(var xx=x0;xx<=x1;xx++){if(xx<=0||yy<=0||xx>=w-1||yy>=h-1)continue;G[yy][xx]=c;var mc=c==="R"?"B":c==="r"?"b":c;G[h-1-yy][w-1-xx]=mc;}}
     both(1,1,2,h-2,"#");both(1,cy-CTF.SOC.MOUTH,2,cy+CTF.SOC.MOUTH-1,"R");   /* the goals: a pocket in each end wall */
     both(3,1,3,1,"#");both(3,h-2,3,h-2,"#");both(4,1,4,1,"#");   /* rounded corners so nothing gets stuck in them */
     [[10,cy-6],[10,cy+5],[14,cy-2],[14,cy+1],[8,cy-1],[8,cy]].forEach(function(p){G[p[1]][p[0]]="r";G[h-1-p[1]][w-1-p[0]]="b";});
-    return{name:"Disco Pitch",w:w,h:h,t:G.map(function(r){return r.join("");}).join("")};};
+    if(V.curve){var R=V.curve;for(y=1;y<h-1;y++)for(x=3;x<w-3;x++)if(CTF.socOut({w:w,h:h,curve:R},x+0.5,y+0.5,0))G[y][x]="#";}   /* the curved corners: the karts meet them as tiles, the ball as a true curve */
+    return{name:V.name,w:w,h:h,curve:V.curve,skin:V.skin,t:G.map(function(r){return r.join("");}).join("")};};
+  /* a curved corner: is (x,y) in one of the four corner squares and further than R-pad from its centre? -> [cx,cy,dist] or null */
+  CTF.socCorner=function(I,x,y){var R=I.curve;if(!R)return null;var x0=3,x1=I.w-3,y0=1,y1=I.h-1,cx=x<x0+R?x0+R:x>x1-R?x1-R:null,cy=y<y0+R?y0+R:y>y1-R?y1-R:null;if(cx===null||cy===null)return null;return[cx,cy,Math.hypot(x-cx,y-cy)];};
+  CTF.socOut=function(I,x,y,pad){var c=CTF.socCorner(I,x,y);return !!c&&c[2]>I.curve-(pad||0);};
   /* the boost pick-ups: one in each corner of the pitch. Drive over a lit one to fill your boost; it comes back 10 s later */
   CTF.socPads=function(I){return[[6,3.5],[I.w-6,3.5],[6,I.h-3.5],[I.w-6,I.h-3.5]];};
   CTF.socInit=function(st,I,now){st.soc={pads:[0,0,0,0],b:{x:I.w/2,y:I.h/2,z:0,vx:0,vy:0,vz:0},score:[0,0],ko:(now||0)+1500,drib:null,last:null,hop:{},flip:{},vel:{},head:{},kz:{}};st.caps=st.soc.score;return st;};
@@ -1092,10 +1099,12 @@ var ART=(function(){
     /* the goals have a crossbar: a ball higher than it can't go in, it bounces off the top of the goal and back out */
     var gcy=I.h/2,inPk=function(x,y){return (x<3||x>I.w-3)&&Math.abs(y-gcy)<K.MOUTH;},high=b.z>K.GOAL_H-K.BR*0.3;
     if(inPk(b.x,b.y)&&b.z>K.GOAL_H-K.BR){b.z=K.GOAL_H-K.BR;if(b.vz>0)b.vz=-b.vz*0.3;}   /* inside the goal: the net's roof */
-    var n=Math.max(1,Math.ceil(Math.hypot(b.vx,b.vy)*dt/0.2)),r=K.BR,solid=function(x,y){return I.at(x,y)==="#"||(high&&inPk(x,y));};
+    var n=Math.max(1,Math.ceil(Math.hypot(b.vx,b.vy)*dt/0.2)),r=K.BR,solid=function(x,y){if(I.curve&&CTF.socCorner(I,x,y))return false;return I.at(x,y)==="#"||(high&&inPk(x,y));};   /* a curved corner is handled as a curve below */
     var bsp=K.BALLSPD||1;for(var s=0;s<n;s++){var nx=b.x+b.vx*bsp*dt/n,ny=b.y+b.vy*bsp*dt/n;   /* BALLSPD (tuning): how fast the ball travels across the pitch */
       if(solid(nx+(b.vx>0?r:-r),b.y-r*0.6)||solid(nx+(b.vx>0?r:-r),b.y+r*0.6)){if(Math.abs(b.vx)>4&&!pred)ev.push({k:"bank",x:+(b.x+(b.vx>0?r:-r)).toFixed(2),y:+b.y.toFixed(2)});b.vx=-b.vx*K.WALL;b.vz=Math.max(b.vz,Math.abs(b.vx)*0.12);}else b.x=nx;   /* off the boards like handball: bouncy, and it kicks up a little */
       if(solid(b.x-r*0.6,ny+(b.vy>0?r:-r))||solid(b.x+r*0.6,ny+(b.vy>0?r:-r))){if(Math.abs(b.vy)>4&&!pred)ev.push({k:"bank",x:+b.x.toFixed(2),y:+(b.y+(b.vy>0?r:-r)).toFixed(2)});b.vy=-b.vy*K.WALL;b.vz=Math.max(b.vz,Math.abs(b.vy)*0.12);}else b.y=ny;}
+      if(I.curve){var cc=CTF.socCorner(I,b.x,b.y);if(cc&&cc[2]>I.curve-r){var nx2=(b.x-cc[0])/(cc[2]||1),ny2=(b.y-cc[1])/(cc[2]||1),vn=b.vx*nx2+b.vy*ny2;b.x=cc[0]+nx2*(I.curve-r);b.y=cc[1]+ny2*(I.curve-r);
+        if(vn>0){b.vx-=(1+K.WALL)*vn*nx2;b.vy-=(1+K.WALL)*vn*ny2;b.vz=Math.max(b.vz,vn*0.3);if(vn>4&&!pred)ev.push({k:"bank",x:+b.x.toFixed(2),y:+b.y.toFixed(2)});}}}   /* off the curve: reflected round its normal, and it rides up the bank a little */
     /* karts */
     karts.forEach(function(k){var dx=b.x-k.x,dy=b.y-k.y,d=Math.hypot(dx,dy),kz=k.kz||0,fr=k.flip?0.3:0;
       /* on the hood: a ball sitting on top of a kart rides on it. Grip pulls the ball's speed toward the kart's, so drive
@@ -1190,25 +1199,34 @@ var ART=(function(){
   /* Kart soccer pictures: the pitch is a disco dance floor (panels that light up in patterns on the beat), white pitch
      lines, a net in each goal pocket with posts in the team colours; the ball is a mirror ball throwing light about */
   CTF.drawSoc=function(g,I,V,now,beat,st){var s=V.s,w=I.w,h=I.h,cy=h/2,K=CTF.SOC,P=Math.max(1,Math.round(s/16)),bt=Math.floor(beat||now/500),ph=(beat||now/500)%1;
-    var PAL=["#1e1238","#101d40","#331033","#0e2c34","#2a1f0c"],LIT=["#b04dff","#3d8bff","#ff4fb0","#2fe0c0","#ffc23d"];
+    var reef=I.skin==="reef",PAL=reef?["#0b3a55","#0d4466","#0a3550","#0f4a5e","#0c3d5c"]:["#1e1238","#101d40","#331033","#0e2c34","#2a1f0c"],LIT=reef?["#3df2ff","#6fe3ff","#2fe0c0","#9ff5ff","#5fd0ff"]:["#b04dff","#3d8bff","#ff4fb0","#2fe0c0","#ffc23d"];
+    var WC=reef?["#0a1a2a","#24405a","#356080","#0d2236","#19324c"]:["#0e0a1c","#2a2050","#3d3178","#17112e","#241c46"];   /* the boards: deep, top, padded top, face, face edge */
     var x0=Math.max(0,Math.floor((0-V.ox)/s)-1),x1=Math.min(w,Math.ceil((V.vw-V.ox)/s)+1),y0=Math.max(0,Math.floor((V.vt-V.oy)/s)-1),y1=Math.min(h,Math.ceil((V.vt+V.vh-V.oy)/s)+1);
     for(var y=y0;y<y1;y++)for(var x=x0;x<x1;x++){var c=I.at(x+0.5,y+0.5),X=Math.round(V.X(x)),Y=Math.round(V.Y(y)),S2=Math.round(V.X(x+1))-X;
+      if(I.curve&&x>=3&&x<w-3){var czn=CTF.socCorner(I,x+0.5,y+0.5);if(czn&&czn[2]>I.curve-0.2){g.fillStyle=WC[czn[2]>I.curve+1.2?0:1];g.fillRect(X,Y,S2,S2);continue;}}   /* behind a curved corner: wall (its edge is drawn as a smooth arc below) */
       if(c==="#"){var fl=function(dx,dy){var cc=I.at(x+0.5+dx,y+0.5+dy);return cc!=="#";},fD=fl(0,1),fU=fl(0,-1),fL=fl(-1,0),fR=fl(1,0),edge=fD||fU||fL||fR;
-        if(!edge){g.fillStyle="#0e0a1c";g.fillRect(X,Y,S2,S2);continue;}   /* deep in the wall: dark */
-        g.fillStyle="#2a2050";g.fillRect(X,Y,S2,S2);g.fillStyle="#3d3178";g.fillRect(X+P,Y+P,S2-P*2,S2-P*4);   /* the board's padded top */
-        if(fD){g.fillStyle="#17112e";g.fillRect(X,Y+S2-P*5,S2,P*5);g.fillStyle="#241c46";g.fillRect(X,Y+S2-P*5,S2,P);}   /* the face you can see, toward the bottom of the screen */
-        var ne=(Math.sin(now/300+x*0.4+y*0.4)+1)/2,nc=ne>0.5?"#3DF2FF":"#ff4fb0",T=Math.max(2,P*2);g.fillStyle=nc;g.globalAlpha=0.75+0.25*ne;   /* a neon strip along every edge that faces the pitch: you can see exactly where to bank it */
+        if(!edge){g.fillStyle=WC[0];g.fillRect(X,Y,S2,S2);continue;}   /* deep in the wall: dark */
+        g.fillStyle=WC[1];g.fillRect(X,Y,S2,S2);g.fillStyle=WC[2];g.fillRect(X+P,Y+P,S2-P*2,S2-P*4);   /* the board's padded top */
+        if(reef&&(x*7+y*3)%5===0){g.fillStyle=["#ff7a5c","#ff4fd8","#ffb02e"][(x+y)%3];g.fillRect(X+P*2,Y+P*2,P*3,P*2);g.fillRect(X+P*3,Y,P,P*2);}   /* coral on the reef's walls */
+        if(fD){g.fillStyle=WC[3];g.fillRect(X,Y+S2-P*5,S2,P*5);g.fillStyle=WC[4];g.fillRect(X,Y+S2-P*5,S2,P);}   /* the face you can see, toward the bottom of the screen */
+        var ne=(Math.sin(now/300+x*0.4+y*0.4)+1)/2,nc=ne>0.5?"#3DF2FF":(reef?"#ff7a5c":"#ff4fb0"),T=Math.max(2,P*2);g.fillStyle=nc;g.globalAlpha=0.75+0.25*ne;   /* a neon strip along every edge that faces the pitch: you can see exactly where to bank it */
         if(fD)g.fillRect(X,Y+S2-T,S2,T);if(fU)g.fillRect(X,Y,S2,T);if(fL)g.fillRect(X,Y,T,S2);if(fR)g.fillRect(X+S2-T,Y,T,S2);g.globalAlpha=1;continue;}
-      var inGoal=x<3||x>=w-3;if(inGoal){g.fillStyle=(x+y)%2?"#16122a":"#1b1632";g.fillRect(X,Y,S2,S2);continue;}
+      var inGoal=x<3||x>=w-3;if(inGoal){g.fillStyle=reef?((x+y)%2?"#08263a":"#0a2c44"):(x+y)%2?"#16122a":"#1b1632";g.fillRect(X,Y,S2,S2);continue;}
       var hsh=Math.sin(x*12.9898+y*78.233+bt*3.7)*43758.5453;hsh-=Math.floor(hsh);var pat=((x>>1)+(y>>1)+bt)%5,lit=hsh<0.1||(bt%4===0&&((x+y)%6===bt%6));   /* a pattern that changes every beat */
       var ci=(pat+((x+y)&1))%5;g.fillStyle=PAL[ci];g.fillRect(X,Y,S2,S2);
       if(lit){g.globalAlpha=0.55*(1-ph*0.7);g.fillStyle=LIT[ci];g.fillRect(X+P,Y+P,S2-P*2,S2-P*2);g.globalAlpha=1;}
       g.fillStyle="rgba(0,0,0,.35)";g.fillRect(X,Y+S2-P,S2,P);g.fillRect(X+S2-P,Y,P,S2);}   /* the seams between panels */
     /* the lines */
     var L=Math.max(2,P*2);g.fillStyle="rgba(255,255,255,.75)";var lx=function(xa,ya,xb,yb){g.fillRect(Math.round(V.X(xa))-L/2,Math.round(V.Y(ya))-L/2,Math.max(L,Math.round((xb-xa)*s)+L),Math.max(L,Math.round((yb-ya)*s)+L));};
-    lx(w/2,1,w/2,h-1);lx(3,1,3,h-1);lx(w-3,1,w-3,h-1);lx(3,1,w-3,1);lx(3,h-1,w-3,h-1);
+    var CR=I.curve||0;lx(w/2,1,w/2,h-1);lx(3,1+CR,3,h-1-CR);lx(w-3,1+CR,w-3,h-1-CR);lx(3+CR,1,w-3-CR,1);lx(3+CR,h-1,w-3-CR,h-1);
     lx(3,cy-7,9,cy-7);lx(3,cy+7,9,cy+7);lx(9,cy-7,9,cy+7);lx(w-9,cy-7,w-3,cy-7);lx(w-9,cy+7,w-3,cy+7);lx(w-9,cy-7,w-9,cy+7);   /* the boxes */
     g.strokeStyle="rgba(255,255,255,.75)";g.lineWidth=L;g.beginPath();g.arc(V.X(w/2),V.Y(cy),4*s,0,Math.PI*2);g.stroke();g.beginPath();g.arc(V.X(w/2),V.Y(cy),0.25*s,0,Math.PI*2);g.fillStyle="#fff";g.fill();
+    if(reef){   /* underwater: light rippling across the floor, bubbles rising, kelp swaying by the boards */
+      g.globalAlpha=0.12;g.fillStyle="#bff8ff";for(var ci2=0;ci2<14;ci2++){var cxw=(ci2*7.3+now/900*(ci2%2?1:-1))%(w-6),cyw=(ci2*4.1+Math.sin(now/1300+ci2)*2)%(h-2);if(cxw<0)cxw+=w-6;if(cyw<0)cyw+=h-2;g.beginPath();g.ellipse(V.X(3+cxw),V.Y(1+cyw),s*2.2,s*0.7,Math.sin(now/1500+ci2)*0.4,0,Math.PI*2);g.fill();}g.globalAlpha=1;
+      for(var bb=0;bb<18;bb++){var bxp=3+((bb*11.7)%(w-6)),byp=(h-1)-(((now/1000*(0.8+bb%3*0.3))+bb*1.7)%(h-2)),br=Math.max(P,Math.round(s*(0.1+bb%3*0.05)));g.strokeStyle="rgba(200,245,255,.55)";g.lineWidth=Math.max(1,P);g.beginPath();g.arc(V.X(bxp+Math.sin(now/400+bb)*0.3),V.Y(byp),br,0,Math.PI*2);g.stroke();}
+      [[4,3],[4,h-4],[w-5,3],[w-5,h-4],[w/2-8,1.6],[w/2+8,h-1.6]].forEach(function(k,i){var kx=V.X(k[0]),ky=V.Y(k[1]);for(var sg=0;sg<5;sg++){var sw=Math.sin(now/600+i+sg*0.6)*P*3*sg/4;g.fillStyle=sg%2?"#2fa36a":"#3fc47e";g.fillRect(Math.round(kx+sw),Math.round(ky-sg*P*4),P*3,P*4);}});}
+    if(I.curve){var RR=I.curve,cn=[[3+RR,1+RR,Math.PI,1.5*Math.PI],[w-3-RR,1+RR,1.5*Math.PI,2*Math.PI],[w-3-RR,h-1-RR,0,0.5*Math.PI],[3+RR,h-1-RR,0.5*Math.PI,Math.PI]];   /* the curved corners: a smooth glowing edge */
+      cn.forEach(function(q){var ne2=(Math.sin(now/300+q[0])+1)/2;g.strokeStyle=reef?(ne2>0.5?"#3DF2FF":"#ff7a5c"):(ne2>0.5?"#3DF2FF":"#ff4fb0");g.lineWidth=Math.max(3,P*3);g.beginPath();g.arc(V.X(q[0]),V.Y(q[1]),RR*s,q[2],q[3]);g.stroke();});}
     /* the boost pick-ups: a lit gold pad with a lightning bolt, bobbing; once taken, a dark pad with a ring that fills back up */
     var pads=st&&st.soc&&st.soc.pads||[0,0,0,0],dn=Date.now();CTF.socPads(I).forEach(function(p,i){var X=Math.round(V.X(p[0])),Y=Math.round(V.Y(p[1])),R=Math.round(K.PAD_R*s*0.8),left=(pads[i]||0)-dn,rdy=left<=0;
       g.fillStyle="rgba(0,0,0,.45)";g.beginPath();g.ellipse(X,Y+P*2,R,R*0.5,0,0,Math.PI*2);g.fill();
@@ -5131,6 +5149,6 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
   return{slice:kqSlice,windows:function(c,dur,per,lens){return kqWindows(c,dur,per,lens);}};
   })();
   return{KQ:KQ,neonKey:neonKey,NEON_KEYS:["#3DF2FF","#FF3DA8","#B6FF3D","#FFE83D","#B98CFF","#FF8A3D"],elbows:elbows,BALLSIM:BALLSIM,neonOf:function(L){return NEON?neonCol(L):null;},SWIM:SWIMX,RUN:RUNX,BAND:BANDX,emoteIcon:emoteIcon,EMOTES:["hearts","bigheart","clap","exclaim","confused","happy","excited","wow","omg","surprised"],UI:UI,PX:PX,MOSH:MOSHX,FIG:FIG,CTF:CTF,PUSH:PUSH,face8:face8,get neon(){return !!NEON;},dry:function(){env.water=0;},   /* the coin dive water goes at once when the game ends (a game with its own floor never draws the scene, so it would never drain) */
-    setForce:function(f){FORCE=f||null;var nw=performance.now();if(nw-(envT||0)>400)easeEnv(FORCE,nw);   /* a game that draws its own floor (the dungeon) skips the scene, so the water from coin dive drains here instead of staying */},get forcing(){return !!FORCE;},SKI:SK,PIPE:PP,KEEPY:{TYPES:KTYPES,make:keepyMake,advance:keepyAdvance,hit:keepyHit,draw:function(g,objs,P,sc,now){objs.forEach(function(o){withAdj("prop:"+o.type,g,function(){keepyDraw(g,[o],P,sc,now);});});}},rink:function(g,G0,now,k,ice){return withAdj(ice?"prop:ice":"prop:rink",g,function(){return rink(g,G0,now,k,ice);});},rinkGeom:rinkGeom,walkStep:walkStep,walkPose:walkPose,footShadow:footShadow,keyPad:keyPad,keyPadSpot:keyPadSpot,VERSION:"1.82.687",REACTS:REACTS,REACT_MS:REACT_MS,reactPose:reactPose,reactFx:reactFx,envPose:envPose,envFx:envFx,waterY:waterY,crowdPose:crowdPose,follower:follower,primeFx:primeFx,jumboFrame:jumboFrame,crowdFx:crowdFx,crowdLift:crowdLift,CROWD_MS:CROWD_MS,CROWD_KINDS:CROWD_KINDS,fxBack:fxBack,fxFront:fxFront,FX_DEFAULT:FX_DEFAULT,DANCES:DANCES,dance:dance,danceMove:danceMove,base:danceBase,DTWEAK:DTWEAK,maker:maker,drawChar:drawChar,wormPose:function(ph){return wPose(ph,0,0);},joints:joints,LIMB:LIMB,pixText:pixText,nameTag:nameTag,botIcon:botIcon,scene:scene,sceneP:sceneP,keyboard:function(g,x,y,p,l,c){return withAdj("prop:keyboard",g,function(){var r=PAINT.holes("keyboard",g,x,y,p,function(gg){return keyboard(PAINT.replaced("keyboard")?PAINT.dummy():gg,x,y,p,l,c);});PAINT.at(g,"keyboard",x,y,p);return r;});},micStand:function(g,x,y,p){return withAdj("prop:mic",g,function(){var r=PAINT.holes("mic",g,x,y,p,function(gg){return micStand(PAINT.replaced("mic")?PAINT.dummy():gg,x,y,p);});PAINT.at(g,"mic",x,y,p);return r;});},reloadAdj:adjLoad,paint:PAINT,isolate:function(p){ISO=p||null;},hideChars:function(b){HIDECHAR=!!b;},noAdj:function(b){NOADJ=!!b;},withAdj:withAdj,
+    setForce:function(f){FORCE=f||null;var nw=performance.now();if(nw-(envT||0)>400)easeEnv(FORCE,nw);   /* a game that draws its own floor (the dungeon) skips the scene, so the water from coin dive drains here instead of staying */},get forcing(){return !!FORCE;},SKI:SK,PIPE:PP,KEEPY:{TYPES:KTYPES,make:keepyMake,advance:keepyAdvance,hit:keepyHit,draw:function(g,objs,P,sc,now){objs.forEach(function(o){withAdj("prop:"+o.type,g,function(){keepyDraw(g,[o],P,sc,now);});});}},rink:function(g,G0,now,k,ice){return withAdj(ice?"prop:ice":"prop:rink",g,function(){return rink(g,G0,now,k,ice);});},rinkGeom:rinkGeom,walkStep:walkStep,walkPose:walkPose,footShadow:footShadow,keyPad:keyPad,keyPadSpot:keyPadSpot,VERSION:"1.82.688",REACTS:REACTS,REACT_MS:REACT_MS,reactPose:reactPose,reactFx:reactFx,envPose:envPose,envFx:envFx,waterY:waterY,crowdPose:crowdPose,follower:follower,primeFx:primeFx,jumboFrame:jumboFrame,crowdFx:crowdFx,crowdLift:crowdLift,CROWD_MS:CROWD_MS,CROWD_KINDS:CROWD_KINDS,fxBack:fxBack,fxFront:fxFront,FX_DEFAULT:FX_DEFAULT,DANCES:DANCES,dance:dance,danceMove:danceMove,base:danceBase,DTWEAK:DTWEAK,maker:maker,drawChar:drawChar,wormPose:function(ph){return wPose(ph,0,0);},joints:joints,LIMB:LIMB,pixText:pixText,nameTag:nameTag,botIcon:botIcon,scene:scene,sceneP:sceneP,keyboard:function(g,x,y,p,l,c){return withAdj("prop:keyboard",g,function(){var r=PAINT.holes("keyboard",g,x,y,p,function(gg){return keyboard(PAINT.replaced("keyboard")?PAINT.dummy():gg,x,y,p,l,c);});PAINT.at(g,"keyboard",x,y,p);return r;});},micStand:function(g,x,y,p){return withAdj("prop:mic",g,function(){var r=PAINT.holes("mic",g,x,y,p,function(gg){return micStand(PAINT.replaced("mic")?PAINT.dummy():gg,x,y,p);});PAINT.at(g,"mic",x,y,p);return r;});},reloadAdj:adjLoad,paint:PAINT,isolate:function(p){ISO=p||null;},hideChars:function(b){HIDECHAR=!!b;},noAdj:function(b){NOADJ=!!b;},withAdj:withAdj,
     looks:{OPTS:OPTS,KEYS:KEYS,count:count,pack:pack,unpack:unpack,random:random,fromColor:fromColor,topColor:topColor,colOf:colOf,SKIN:SKIN,HAIRCOL:HAIRCOL,CLOTH:CLOTH},shade:shade};
 })();
