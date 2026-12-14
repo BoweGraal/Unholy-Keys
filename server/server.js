@@ -710,7 +710,7 @@ var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.708";
+var VERSION = "1.82.709";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);
@@ -1135,6 +1135,11 @@ function onMessage(ws, raw, isBinary) {
     if (msg.type === "stage-fx") {   /* the host, up on stage, running the room's effects from the instrument (Stage FX) */
       var fr2 = rooms[ws.room]; if (!fr2 || !ws.viewerId || (fr2.hostVid !== ws.viewerId && fr2.perfHostId !== ws.viewerId) || !(fr2.stage && fr2.stage[ws.viewerId])) return;
       var sfx = showFx(msg.fx); if (!sfx) return; fr2.fx = sfx; broadcast(ws.room, { type: "show-fx", fx: sfx }); return;
+    }
+    if (msg.type === "stage-jt") {   /* a stage player sets the Jumbotron's look (background, effects): everyone in the room sees it */
+      var sr7 = rooms[ws.room]; if (!sr7 || !ws.viewerId || !(sr7.stage && sr7.stage[ws.viewerId])) return;
+      var B7 = { wash: 1, stars: 1, dark: 1, off: 1 }, F7 = { all: 1, rings: 1, eq: 1, none: 1 };
+      broadcast(ws.room, { type: "stage-jt", id: ws.viewerId, bg: B7[msg.bg] ? msg.bg : "wash", fx: F7[msg.fx] ? msg.fx : "all" }, ws); return;
     }
     if (msg.type === "stage-snd") {   /* a stage player's sound preset (reverb, chorus, distortion amounts): the room plays their notes through it */
       var sr6 = rooms[ws.room]; if (!sr6 || !ws.viewerId || !(sr6.stage && sr6.stage[ws.viewerId]) || !msg.fx || typeof msg.fx !== "object") return;
