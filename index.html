@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Unholy Keys">
 <title>Unholy Keys</title>
-<script src="dlg.js?v=1.82.679"></script>
-<script src="perf.js?v=1.82.679"></script>
+<script src="dlg.js?v=1.82.684"></script>
+<script src="perf.js?v=1.82.684"></script>
 <script>/* opening the site lands on the main menu (venue.html), on a PC as well as a phone. The studio (this page) opens with ?studio,
    or ?host, ?instrument, ?guest etc. (the main menu's Studio button, hosting, the phone instrument) */
 (function(){try{var q=location.search;
@@ -56,20 +56,20 @@
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="chip.js?v=1.82.679"></script>
-<script src="gfx.js?v=1.82.679"></script>
-<script src="px8.js?v=1.82.679"></script>
-<script src="assets.js?v=1.82.679"></script>
-<script src="art.js?v=1.82.679"></script>
-<script src="osk.js?v=1.82.679"></script>
-<script src="kit.js?v=1.82.679"></script>
-<script src="slots-world.js?v=1.82.679"></script>
-<script src="qr.js?v=1.82.679"></script>
-<script src="voice.js?v=1.82.679"></script>
-<script src="instruments.js?v=1.82.679"></script>
-<script src="world.js?v=1.82.679"></script>
-<script src="shop.js?v=1.82.679"></script>
-<script src="kart.js?v=1.82.679"></script>
+<script src="chip.js?v=1.82.684"></script>
+<script src="gfx.js?v=1.82.684"></script>
+<script src="px8.js?v=1.82.684"></script>
+<script src="assets.js?v=1.82.684"></script>
+<script src="art.js?v=1.82.684"></script>
+<script src="osk.js?v=1.82.684"></script>
+<script src="kit.js?v=1.82.684"></script>
+<script src="slots-world.js?v=1.82.684"></script>
+<script src="qr.js?v=1.82.684"></script>
+<script src="voice.js?v=1.82.684"></script>
+<script src="instruments.js?v=1.82.684"></script>
+<script src="world.js?v=1.82.684"></script>
+<script src="shop.js?v=1.82.684"></script>
+<script src="kart.js?v=1.82.684"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -5256,7 +5256,7 @@ document.getElementById("liveStop").onclick=function(){endLive();};
 /* your own playing, for the lights that follow it (Show tab), in your previews and stage view */
 /* the version label at the bottom of the sidebar: this page's version, a warning if a cached script is older,
    and the server's version once you're live (so you can tell Render has the new build) */
-var PAGE_VERSION="1.82.679",SERVER_VERSION="";
+var PAGE_VERSION="1.82.684",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -5320,6 +5320,55 @@ window.ukPerfKind=function(){return{id:S.eng,kind:perfKind(),band:PKIND.band,pla
 window.ukInstKinds=function(){var by={},ids={};allInst.forEach(function(i){var k=ART.INST.kindOf(i.id,i.l);(by[k]=by[k]||[]).push(i.l);if(!ids[k])ids[k]=i.id;});return{n:allInst.length,by:by,ids:ids};};      /* for testing: which art each instrument gets */
 window.ukSelInst=function(id){selInst(id);return S.eng;};
 /* what the instrument shop (shop.js) uses of this page */
+/* ============================================================
+   CLIP: record what you play as a vertical video (9:16, 720x1280) with the instrument's sound, ready to post.
+   The ⏺ Clip button (top bar on the phone instrument, top right of the jam stage). Up to 60 s; tap again to stop.
+   The frame: your character playing (the stage you see), the instrument's name, the note you're on, the game's name.
+   Sound: the instrument's own output (Tone's limiter) taken straight off, no microphone, so it's clean.
+   When it stops: the phone's share sheet (save to Photos, Instagram, TikTok...) or, where that's not offered, a download.
+   ============================================================ */
+var CLIP=(function(){
+  var on=false,rec=null,chunks=[],cv=null,g=null,raf=0,t0=0,dest=null,stopT=0,MAX=60000;
+  function src(){var m=document.getElementById("mobileMode");if(m&&m.classList.contains("on"))return document.getElementById("mb-canvas");return document.getElementById("jStage");}
+  function instName(){try{var ins=findInst(S.eng);return ins?ins.l.replace(/<[^>]+>/g,""):S.eng;}catch(e){return "";}}
+  function noteTxt(){var e=document.getElementById("mb-noteDisp");return e&&e.textContent&&e.textContent!=="\u2014"?e.textContent:"";}
+  function frame(){raf=requestAnimationFrame(frame);var W=720,H=1280,el=src(),now=performance.now();
+    var gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,"#1a1030");gr.addColorStop(1,"#0b0814");g.fillStyle=gr;g.fillRect(0,0,W,H);
+    g.imageSmoothingEnabled=false;
+    if(el&&el.width&&el.height){var sc=Math.min((W-40)/el.width,(H*0.62)/el.height),w=el.width*sc,h=el.height*sc;g.drawImage(el,(W-w)/2,(H-h)/2-20,w,h);}
+    g.textAlign="center";g.fillStyle="#FF3DA8";g.font="bold 64px Silkscreen, monospace";g.fillText("UNHOLY",W/2,120);g.fillStyle="#fff";g.fillText("KEYS",W/2,190);
+    g.font="bold 38px Silkscreen, monospace";g.fillStyle="#3DF2FF";g.fillText(instName().toUpperCase(),W/2,H-210);
+    var nt=noteTxt();if(nt){g.font="bold 56px Silkscreen, monospace";g.fillStyle="#FFE83D";g.fillText(nt,W/2,H-140);}
+    g.font="24px Silkscreen, monospace";g.fillStyle="#8a84a8";g.fillText("bowegraal.github.io/Unholy-Keys",W/2,H-60);
+    var left=Math.max(0,MAX-(now-t0));g.fillStyle="#E8505B";g.beginPath();g.arc(48,48,14,0,7);if(Math.floor(now/500)%2)g.fill();}
+  function btnPaint(){Array.prototype.forEach.call(document.querySelectorAll(".clipBtn"),function(b){b.textContent=on?"\u25A0 Stop":"\u23FA Clip";b.classList.toggle("rec",on);});}
+  function start(){if(on)return;if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){showJamToast("Recording isn't supported in this browser","#E8505B",3000);return;}
+    try{initAudio();}catch(e){}
+    cv=document.createElement("canvas");cv.width=720;cv.height=1280;g=cv.getContext("2d");
+    var vs=cv.captureStream(30),tracks=vs.getVideoTracks().slice();
+    try{var raw=Tone.getContext().rawContext;if(!dest){dest=raw.createMediaStreamDestination();lim.connect(dest);}dest.stream.getAudioTracks().forEach(function(t){tracks.push(t);});}catch(e){}
+    var types=["video/mp4;codecs=avc1,mp4a","video/mp4","video/webm;codecs=vp9,opus","video/webm"],type="";for(var i=0;i<types.length;i++)if(MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(types[i])){type=types[i];break;}
+    try{rec=new MediaRecorder(new MediaStream(tracks),type?{mimeType:type,videoBitsPerSecond:4000000}:undefined);}catch(e){showJamToast("Couldn't start recording","#E8505B",3000);return;}
+    chunks=[];rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data);};rec.onstop=done;
+    on=true;t0=performance.now();frame();rec.start(500);stopT=setTimeout(stop,MAX);btnPaint();showJamToast("\u23FA Recording: play! (up to 60 s)","#E8505B",2200);}
+  function stop(){if(!on)return;on=false;clearTimeout(stopT);try{rec.stop();}catch(e){}cancelAnimationFrame(raf);btnPaint();}
+  function done(){var type=(rec&&rec.mimeType)||"video/webm",ext=/mp4/.test(type)?"mp4":"webm",blob=new Blob(chunks,{type:type}),name="unholy-keys-"+instName().toLowerCase().replace(/[^a-z0-9]+/g,"-")+"."+ext;
+    var file=null;try{file=new File([blob],name,{type:type});}catch(e){}
+    var b=document.createElement("div");b.id="clipDone";b.style.cssText="position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:99999;display:flex;gap:8px;align-items:center;padding:10px 12px;background:#17122a;border:3px solid #3DF2FF;font:12px Silkscreen,monospace;color:#fff";
+    b.innerHTML='<span>Clip ready</span><button data-a="share" style="font:12px Silkscreen,monospace;padding:8px 10px;background:#3DF2FF;border:2px solid #000">Share / Save</button><button data-a="x" style="font:12px Silkscreen,monospace;padding:8px 10px;background:#E8505B;color:#fff;border:2px solid #000">\u2715</button>';
+    document.body.appendChild(b);
+    b.addEventListener("click",function(e){var a=e.target.getAttribute&&e.target.getAttribute("data-a");if(a==="x"){b.remove();return;}if(a!=="share")return;
+      if(file&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:"Unholy Keys"}).catch(function(){});}
+      else{var u=URL.createObjectURL(blob),l=document.createElement("a");l.href=u;l.download=name;document.body.appendChild(l);l.click();setTimeout(function(){URL.revokeObjectURL(u);l.remove();},4000);}});}
+  function toggle(){if(on)stop();else start();}
+  /* the buttons */
+  var st=document.createElement("style");st.textContent=".clipBtn.rec{background:#E8505B!important;color:#fff!important}#jmR .clipBtn{position:absolute;right:10px;top:10px;z-index:20;padding:6px 10px;font:12px Silkscreen,monospace;background:#17122a;color:#fff;border:2px solid #E8505B;cursor:pointer}";document.head.appendChild(st);
+  function add(){var mt=document.getElementById("mb-top"),fs=document.getElementById("mb-fs");if(mt&&!mt.querySelector(".clipBtn")){var b=document.createElement("button");b.className="clipBtn";b.title="Record a video clip of what you play";b.onclick=toggle;mt.insertBefore(b,fs||null);}
+    var jr=document.getElementById("jmR");if(jr&&!jr.querySelector(".clipBtn")){var b2=document.createElement("button");b2.className="clipBtn";b2.title="Record a video clip of what you play";b2.onclick=toggle;jr.appendChild(b2);}btnPaint();}
+  add();
+  return{start:start,stop:stop,toggle:toggle,on:function(){return on;},shot:function(){return cv&&cv.toDataURL();}};
+})();
+window.ukClip=CLIP;
 window.ukShopAPI={play:function(){try{enterMobile();}catch(e){}},playing:function(){return !!mobileOn;},cats:function(){return CATS;},find:function(id){return findInst(id);},sel:function(id,force){if(force)selInst.force=1;try{selInst(id);}finally{selInst.force=0;}},init:function(){try{initAudio();}catch(e){}},demo:function(done){try{pkDemo(true,done);}catch(e){if(done)done(false);}},stop:function(){try{pkStop();silenceNote();}catch(e){}},save:function(){try{saveSession();}catch(e){}},eng:function(){return S.eng;}};
 /* the instrument shop (shop.html) runs this page hidden for its sound: it asks for the catalogue, plays a taste of an
    instrument, and sets the one you pick to play */

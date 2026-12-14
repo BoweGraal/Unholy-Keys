@@ -1688,6 +1688,32 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.684
+**Beat Battle tutorial** (event center → Beat Battle VR → the guide's tour, or the TUTORIAL pod)
+- Runs in the training area with the bots standing about as dummies. You're the Bassist (no hero picker, no swap pads). A box at the top walks you through 6 steps, each ticking off when you do it:
+  1. Move (stick / WASD)  2. Bass hammer: 3 hits (J / click / attack button)  3. Cab slam: Q then J (touch: hold, aim, let go)  4. Sub drop: E then J  5. The Drop: super charged for you, R  6. Push the amp: the dummies wander off, stand by the amp and push it 4 steps their way.
+- Then "Tutorial complete!" and back to the VR room after 5 s (counts the VR zone). No 60 s clock and no time limit on the tutorial.
+- VR pods: TUTORIAL (top left), BEAT BATTLE (top right), TRAINING (bottom two).
+
+## v1.82.683
+**Event center tours (autopilot)**
+- Each zone has one start: talk to the host, tap "Start the tour" (or "Continue (n left)"). It plays through the zone's games back to back: a 30 s how-to page, then 60 s of play, then straight into the next, and back to the host when they're all done.
+- Arcade tour: Step dance, Free dance, Roller rink, Coin dive, The Big Sweep. Raceway: Mars Rally, Kart flag, Kart soccer. VR: Beat Battle.
+- The zone's box, the host's list and the lobby counts track the tour games. Any machine still plays on its own (counts if it's on the tour).
+
+## v1.82.682
+**Clip recording** (instrument)
+- ⏺ Clip button: in the phone instrument's top bar, and top right of the jam stage on a computer. Tap to record, tap ■ Stop (or it stops at 60 s).
+- The video is vertical 720x1280: UNHOLY KEYS at the top, your character playing on stage, the instrument's name, the note you're on, and the game's address at the bottom. Sound is the instrument straight from the game (no microphone).
+- When it stops: "Clip ready · Share / Save" opens the phone's share sheet (Save Video, Instagram, TikTok...); on a computer it downloads (.mp4 where the browser can, otherwise .webm).
+
+## v1.82.681
+- Event center games show a 60-second clock at the top centre, from when the song starts: green, yellow under 20 s, red under 10 s.
+
+## v1.82.680
+- Beat Battle VR: each pod is labelled underneath (BEAT BATTLE top two, TRAINING bottom two; the label turns green once played), pods spaced out so the labels fit.
+- A gold star bobs over every machine, kart and pod you've played (arcade, raceway and VR).
+
 ## v1.82.679
 - No more "Tap to start": the event center now runs on the venue page (venue.html?practice&hub=1), so tapping Play on a machine starts the game right there, inside that tap, and the music plays straight away. When the 60 s are up (or you tap "Back to the arcade") the event center comes back at that room, no page loads.
 - (Why there was a tap: phones only let a page start sound from a tap on that same page. The old Play opened a new page, so the tap didn't count.)
