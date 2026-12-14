@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.708: Jumbotron shows your notes and its own effects when you're on stage
+- Anyone on stage (you, or other players who jumped up) now drives the Jumbotron. It comes down (unless it's set to Up) and shows the note roll of what's being played. Before, it only did that for the room's performer.
+- With no video on it, the Jumbotron has its own show behind the notes: a slow colour wash in the colour of the latest note, rings out from each new note, twinkles, and an equaliser along the bottom that jumps with the notes.
+- Check: practice or a room → Jump on stage → play. The big screen should light up with your notes and the effects.
+
 ## v1.82.707: One button to switch Arrows / White keys / All keys
 - On stage, one button cycles how you play: ⬆ Arrows → ♫ White keys (in your key) → 🎹 All keys (piano) → back to Arrows. It's the Arrows button in the controls bar, then the same button on the keys strip.
 - All keys on a computer keyboard: the black keys are on the row above (S D, G H J, L ; and 2, 4 5 6, 8 9).
