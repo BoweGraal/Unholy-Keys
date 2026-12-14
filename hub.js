@@ -134,7 +134,7 @@ var HUB=(function(){
     /* a machine (or kart, or pod): one game, how it plays, and Play */
     function openGame(mc){var z=ZB[mc.zone],gm=mc.game,done=ST.games&&ST.games[gm.m];
       W.panel('<h2 style="color:'+mc.col+'">'+gm.l+'</h2><p class="sub">'+mc.cardL+(done?' · <span style="color:#4CC38A">&#10003; played</span>':'')+'</p><p style="margin:0 0 14px">'+gm.how+'</p>'+
-        (window.ukTryGame?'<button data-a="play" style="background:#F5C518;font-size:14px;padding:14px 18px">&#9654; Play (60 s)</button>':'<a class="btn" style="background:#F5C518;font-size:14px;padding:14px 18px" href="venue.html?v=1.82.695&practice&hub=1&at='+z.id+'">&#9654; Play (60 s)</a>'),
+        (window.ukTryGame?'<button data-a="play" style="background:#F5C518;font-size:14px;padding:14px 18px">&#9654; Play (60 s)</button>':'<a class="btn" style="background:#F5C518;font-size:14px;padding:14px 18px" href="venue.html?v=1.82.701&practice&hub=1&at='+z.id+'">&#9654; Play (60 s)</a>'),
         {onClick:function(a){if(a!=="play")return;hide();window.ukTryGame({zone:z.id,run:[{game:gm.m,card:mc.card}]});}});}   /* the game starts on this page, inside the tap, so its music plays straight away */
     /* the event center steps aside while a game plays, and comes back at that room after */
     function hide(){if(W){W.destroy();W=null;}}
@@ -144,9 +144,14 @@ var HUB=(function(){
       if(z&&ch===z.id){if(runLeft(z).length){setTimeout(function(){if(W&&W.__host)guide(z,W.__host);},700);return;}try{sessionStorage.removeItem("uk_hub_chain");}catch(e){}}
       if(z&&!checkZone(z)){var left=runLeft(z).length;setTimeout(function(){if(W)W.line(z.host,left?"Nice! "+left+" more on the tour: talk to me to carry on.":"Welcome back!",3400,z.c);},400);}};
     function checkZone(z){if(!zoneDone(z)||ST.done[z.id])return false;ST.done[z.id]=1;save();hudPaint();
-      var left=ZONES.filter(function(q){return !ST.done[q.id];});
-      p(left.length?(left.length===2?"One down! ":"Two down! ")+"Next: the "+left.map(function(q){return q.l;}).join(" and ")+". Back through the lobby.":"That's all of them! Come here a sec, I want to ask you something.",4600);
-      if(!left.length)setTimeout(finish,4700);return true;}
+      var left=ZONES.filter(function(q){return !ST.done[q.id];}),nm=function(q){return q.id==="vr"?"Beat Battle VR":"the "+q.l.toLowerCase();};
+      /* the host signs off, and points you at what's left; with everything done, your partner wants a word in the lobby */
+      var bye=left.length?"Nice job, you've finished the "+z.l.toLowerCase()+" tour! Go check out "+left.map(nm).join(" or ")+" next!":"Nice job, you've finished the tour! That's the whole event center. I think "+names.partner+" wants a word.";
+      setTimeout(function(){if(W)W.line(z.host,bye,4600,z.c);},500);
+      if(!left.length)setTimeout(function(){if(!W||ended)return;W.fade(function(){enter("lobby");W.lock(true);W.go(170,150);
+        setTimeout(function(){p("Hey, come here a sec. That was so much fun... I've got something to ask you about the music show.",4200);},500);
+        setTimeout(finish,4900);});},5400);
+      return true;}
     function finish(){if(ended)return;ended=true;if(W)W.destroy();W=null;if(o.onDone)o.onDone();}
     /* the machines in each room: one per game */
     function machines(id){var out=[],z=ZB[id];if(!z)return out;

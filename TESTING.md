@@ -1688,6 +1688,39 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.701: Lounge gig: a 2-minute song, auto-tuned, with a crowd; bassoon up an octave and louder
+- The gig is now one 2-minute song. A backing track from the library plays, starting about 20 s in on long songs and fading out at 2:00. The bar shows the song's name and a countdown. If the browser held the sound back, a "Start your song" tap starts it.
+- Auto-tune: the stage instrument is set to the song's key from its analysis and follows its key changes, so every note fits.
+- Crowd: 12 fans in two rows in front of the stage. They sway, throw their arms up while you're playing, and cheer now and then (woo!, 🔥, ♪).
+- Bassoon: starts an octave higher (octave 4) and plays about 8 dB louder. The contrabassoon is unchanged.
+- The story lines now say "two minutes" / "one song".
+- Check: play the lounge gig on a phone. You should hear the song, your notes should fit its key, the crowd should get going when you play, and it should end at 2:00.
+
+## v1.82.700: No playing-style step; sustain is the default for every instrument
+- Lounge gig: just "Pick your instrument", then you're on. Your partner's line no longer mentions picking a sound.
+- Guitars, banjo and shamisen no longer auto-switch you to Impact. Every instrument plays in your mode, sustain by default. You can still change mode yourself.
+- Check: in the lounge gig, pick an instrument and it should go straight to performing. Pick a guitar in jam and the mode should stay Sustain.
+
+## v1.82.699: Big Sweep: clear cart button, auto-walk to your cart, grab straight from pushing
+- The cart button is bigger and says what it does: GRAB CART (blue) or RELEASE CART (orange, while you're pushing).
+- GRAB CART from across the shop walks you to your cart and takes hold. Any stick input takes over, and it gives up after 6 s if a shelf is in the way.
+- Pushing the cart and pressing GRAB next to food lets go of the cart and starts grabbing straight away, into the cart. Before, the first press only parked it.
+- Check: let go of the cart, walk away, and tap GRAB CART; you should walk back and start pushing. Push up to a shelf and tap GRAB; the item should go straight in.
+
+## v1.82.698: Roller rink: let go of the trick wheel and you land clean
+- On touch, only the trick wheel does tricks in the air. Let go of it and you're back in the landing pose and land properly. Before, the move stick you were still holding counted as a trick, so you bailed.
+- Check on a phone: jump, hold SUPERMAN, let go, and you should land with "LANDED" or a combo. Keep holding the wheel as you land and you still bail.
+
+## v1.82.697: Dungeon bow fires only on a swipe
+- Touch attack stick: pull back to draw (you aim the opposite way), then swipe forward through the middle to fire. Letting go no longer fires: it puts the arrow away.
+- Mouse and keys are unchanged: hold attack to draw, release to fire.
+- Check: pull back, let go, and nothing should fire. Pull back and swipe right, and the arrow should fly right.
+
+## v1.82.696: Host farewell at the end of each zone tour
+- When a zone is done, the host signs off: "Nice job, you've finished the raceway tour! Go check out the arcade or Beat Battle VR next!" It names whichever zones are left.
+- After the last zone, the host says your partner wants a word. You fade to the middle of the lobby, your partner brings up the music show, and it moves on to the gig offer.
+- Check: finish one zone and read the farewell. Finish all three and you should end up in the lobby with your partner, then the gig scene.
+
 ## v1.82.695: Beat Battle tutorial text out of the way
 - Each step's how-to shows in a smaller, see-through box for 6 s (3.5 s during the 2 v 2 and 5 v 5 fights). Then it shrinks to a slim one-line strip: step, title, time left.
 - The timer reads 1:28, not "0:88".
