@@ -31,7 +31,7 @@ canvas{image-rendering:pixelated}
 .pe-fs-p{min-height:0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;background:#17122a;border:1px solid #3a2f5e;padding:4px}
 .pe-fs-p canvas{flex:1;min-height:0;max-width:100%;aspect-ratio:20/22;object-fit:contain;image-rendering:pixelated;cursor:crosshair}
 </style>
-<script src="dlg.js?v=1.82.709"></script>
+<script src="dlg.js?v=1.82.710"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="supabase-config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -163,6 +163,7 @@ function hairRef(n,q,src,noGuide){const [c,g]=cvs(160*q,22*q);g.fillStyle="#2a22
   if(!noGuide&&GUIDE.complete&&GUIDE.naturalWidth)g.drawImage(GUIDE,0,0,160*q,22*q);const im=src||hairImg(n);if(im&&(im.width||im.naturalWidth))g.drawImage(toBrown(im),0,0,160*q,22*q);
   g.fillStyle="rgba(255,255,255,.18)";for(let i=1;i<8;i++)g.fillRect(i*20*q,0,Math.max(1,Math.round(q/4)),22*q);return c;}
 ITEMS.forEach(o=>{const m=/^char-hair-(\d+)$/.exec(o.k);if(!m)return;const n=+m[1];if(!HAIR8[n])return;
+  o.ref0=o.ref;   /* the AI-made version the game draws in code today: kept as a reference beside the drawn files */
   Object.assign(o,{w:160,h:22,frames:8,hair8:n,note:"160 × 22, eight 20 × 22 frames: front, front-right, right, back-right, back, back-left, left, front-left. Draw on a copy of the head guide (it's under the hair here, exactly where the game puts the head). Back views cover the back of the head down to the neck. Hard 1-pixel pencil, no soft edges. Draw the hair in the four reserved browns: light #c68e5a, hair #8e5b32, shade #6a4021, dark #452813 (shades of magenta still work too); the game swaps them for the player's hair colour. Black #000000 is the outline.",
     ref:q=>hairRef(n,q),tpl:()=>{const [c,g]=cvs(160,22);if(GUIDE.naturalWidth)g.drawImage(GUIDE,0,0);return c;}});});
 
@@ -253,12 +254,13 @@ function show(k,keep){const o=BYK[k];if(!o)return;open=k;const d=DOCS[k]||{},s=s
   const subs=(d.subs||[]).slice().reverse(),log=(d.log||[]).slice().reverse();
   let h='<button class="x" id="dX" aria-label="Close">✕</button><h2></h2><div class="spec"><span class="pill st-'+s+'" style="position:static;display:inline-block">'+ST[s].toUpperCase()+'</span> · '+esc(o.grp)+' · <b>'+o.w+' × '+o.h+' px</b>'+(o.frames>1?' · '+o.frames+' frames side by side':'')+(o.slot?' · art slot <code>'+esc(o.k)+'</code>':'')+'</div><div class="note"></div>';
   const chg=log.find(x=>x.k==="chg");if(s==="chg"&&chg)h+='<div class="note" style="border-color:var(--red)"><b style="font:11px Silkscreen,monospace;color:var(--red)">CHANGES ASKED</b><br><span id="chgT"></span></div>';
-  if(o.hair8)h+='<h3>THE 8 FRAMES · ON THE GAME\'S HEAD</h3><div class="refbox" id="ref"></div><h3>TOUCH UP</h3><div id="ped"></div>';else h+='<h3>REFERENCE · IN THE GAME TODAY</h3><div class="refbox" id="ref"></div><div class="btns">'+(o.ref?'<button id="dlRef">Download reference PNG</button>':'')+(o.tpl?'<button id="dlTpl">Download template PNG</button>':'')+'</div>';
+  if(o.hair8)h+='<h3>THE 8 FRAMES · ON THE GAME\'S HEAD</h3><div class="refbox" id="ref"></div>'+(o.ref0?'<h3>AI REFERENCE · THE GAME\'S CODE-DRAWN VERSION</h3><div class="refbox" id="ref0"></div><div class="btns"><button id="dlRef0">Download AI reference PNG</button></div>':'')+'<h3>TOUCH UP</h3><div id="ped"></div>';else h+='<h3>REFERENCE · IN THE GAME TODAY</h3><div class="refbox" id="ref"></div><div class="btns">'+(o.ref?'<button id="dlRef">Download reference PNG</button>':'')+(o.tpl?'<button id="dlTpl">Download template PNG</button>':'')+'</div>';
   if(canWrite)h+='<h3>SUBMIT ART</h3><label class="drop" id="drop">Drop a PNG here, or <u>choose one</u><input type="file" id="fi" accept="image/png" hidden></label><textarea id="nt" rows="2" placeholder="A note for the reviewer (optional)"></textarea><div class="btns"><button class="go" id="subBtn" disabled>Submit</button>'+(s!=="ok"&&s!=="wip"?'<button id="wipBtn">I\'m working on it</button>':'')+'</div>';
   if(owner&&subs.length)h+='<h3>REVIEW</h3><textarea id="rv" rows="2" placeholder="What to change (needed to send it back)"></textarea><div class="btns"><button class="ok" id="okBtn">Approve the latest</button><button class="bad" id="chgBtn">Send back for changes</button></div>';
   h+='<h3>SUBMISSIONS · '+subs.length+'</h3><div id="subs">'+(subs.length?"":'<p class="spec">Nothing submitted yet.</p>')+'</div><h3>HISTORY</h3><div class="log" id="log">'+(log.length?"":'<div>Nothing yet.</div>')+'</div>';
   dr.innerHTML=h;dr.querySelector("h2").textContent=o.name;dr.querySelector(".note").textContent=o.note;if($("chgT"))$("chgT").textContent=chg.t||"";
   try{if(o.ref){const big=Math.max(o.w,o.h),r=o.ref(big>300?2:big>120?3:big>40?4:6);$("ref").appendChild(r);}else $("ref").innerHTML='<p class="spec" style="margin:20px">No picture yet: this one is drawn by hand in the game\'s code. Go by the size and notes.</p>';}catch(e){}
+  if(o.hair8&&o.ref0)try{const r0=o.ref0(6);r0.style.maxWidth="100%";$("ref0").appendChild(r0);$("dlRef0").onclick=()=>saveCanvas(o.ref0(1),o.k+"-ai-reference.png");}catch(e){$("ref0").innerHTML='<p class="spec" style="margin:20px">No AI picture for this one.</p>';}
   if(o.hair8)try{pixelEd($("ped"),o);}catch(e){console.error(e);}
   subs.forEach((x,i)=>{const r=document.createElement("div");r.className="sub1";r.innerHTML='<div class="im"></div><div><b class="sk" style="font-size:11px"></b><div class="spec" style="margin:2px 0"></div><div class="nt"></div><div class="btns"></div></div>';
     if(urlOf(x)){const im=document.createElement("img");im.src=urlOf(x);im.alt="Submission";r.querySelector(".im").appendChild(im);}
