@@ -199,10 +199,15 @@ var KQ=(function(){
     var L=standingsList(),w=L[0];S.cur=null;S.end={at:performance.now(),w:w};
     root.className="kq on end";push(true);endScreen(L);
   }
-  function endScreen(L){var w=L[0];
+  /* prize tokens for the board game (the event center prize counter): live games pay by place (3 / 2 / 1, everyone else
+     1); a practice game against bots pays 1 for a win */
+  function payTokens(L){if(!window.UKINV||!S.end||S.end.paid)return null;S.end.paid=1;var i=L.findIndex(function(p){return isMe(p);});if(i<0)return null;
+    var n=S.mode==="prac"?(i===0?1:0):(L.length<2?0:[3,2,1][i]||1);if(n>0)UKINV.add("token",n,"key quest");return n;}
+  function endScreen(L){var w=L[0],tk=payTokens(L);
+
     $("kqEnd").innerHTML='<div class="kq-title">'+(isMe(w)?"YOU WIN!":esc(w.name).toUpperCase()+" WINS!")+'</div>'+
       '<div class="kq-tbl">'+L.map(function(p,i){return '<div class="kq-tr'+(i===0?" win":"")+'"><b>'+(i+1)+'</b><span>'+esc(p.name)+'</span><em>🗝 '+p.keys+'</em><i>'+p.notes+'♪</i></div>';}).join("")+'</div>'+
-      '<div class="kq-row"><button class="kq-b" id="kqAgain">🎲 PLAY AGAIN</button><button class="kq-b alt" id="kqDone">EXIT</button></div>';
+      (tk?'<div class="kq-tk" style="text-align:center;color:#F5C518;margin:8px 0;font-weight:700">+'+tk+' prize token'+(tk===1?'':'s')+' 🎟</div>':'')+'<div class="kq-row"><button class="kq-b" id="kqAgain">🎲 PLAY AGAIN</button><button class="kq-b alt" id="kqDone">EXIT</button></div>';
     $("kqAgain").onclick=S.mode==="host"?lobbyBack:S.mode==="guest"?function(){root.className="kq on lobby";}:open;$("kqDone").onclick=close;
     if(S.mode==="guest"){$("kqAgain").textContent="LOBBY";}
   }

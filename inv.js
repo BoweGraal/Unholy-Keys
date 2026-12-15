@@ -34,7 +34,7 @@ window.UKINV=(function(){
     fedora:{l:"Fedora",cat:"dance",icon:["hat","#26222F","#fff"],desc:"Unlocks the MJ free dance: moonwalk, toe stand, lean, spin kick."},
     zombie_mask:{l:"Zombie mask",cat:"dance",icon:["mask","#7ab870","#E8505B"],desc:"Unlocks the Thriller free dance: zombie arms, claw walk, shoulder pop."},
     light_shoes:{l:"Light-up shoes",cat:"dance",icon:["shoes","#3DF2FF","#FF3DA8"],desc:"Unlocks the Shuffle free dance: running man, T-step, spin."},
-    token:{l:"Prize token",cat:"key",stack:999,icon:["coin","#F5C518","#FFE83D"],desc:"Won at the event center. Spend them at the prize counter in the lobby."},
+    token:{l:"Prize token",cat:"key",stack:999,icon:["coin","#F5C518","#FFE83D"],desc:"Won in Minigame Music Shows and Key Quest (3 for first, 2 for second, 1 for third or for playing). Spend them at the event center prize counter."},
     /* fishing */
     rod_basic:{l:"Basic rod",cat:"tool",icon:["rod","#8a5a2a","#bdb3e6"],desc:"A starter fishing rod."},
     bait_worm:{l:"Worm",cat:"fish",stack:99,icon:["worm","#E88AA0","#b85a70"],desc:"Bait. Fish love it."},
@@ -62,7 +62,7 @@ window.UKINV=(function(){
   var STACK=1;   /* things without a stack size: you keep one */
   function blank(){return{v:1,items:{},wear:{}};}
   function load(){var d=null;try{d=JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){}d=d&&d.items?d:blank();d.wear=d.wear||{};
-    /* the event center prize was first kept in uk_items (v1.82.727): move it in once */
+    /* the event center prize was first kept in uk_items (v1.82.728): move it in once */
     try{var old=JSON.parse(localStorage.getItem("uk_items")||"null");if(old){if(old.shirt_ec&&!d.items.shirt_ec)d.items.shirt_ec={n:1,first:Date.now()};if(old.tokens)d.items.token={n:((d.items.token&&d.items.token.n)|0)+(old.tokens|0),first:Date.now()};localStorage.removeItem("uk_items");save(d);}}catch(e){}
     return d;}
   function save(d){try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
