@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.727
+Prize previews.
+- Prize counter: every prize has a looping preview of your own character using it: the headset turning you into a hero and back, bouncing on the trampoline with an arcade-goer, the boombox, rope tricks, glow sticks, the toy car and helicopter going round you, the three of you on the couch. Dance unlocks play the real dance, cycling its moves with the name over the top.
+- Prizes not in stock yet show their name, description and preview, greyed out, with "In stock at performer level N".
+- Bag: picking a prize shows the same preview instead of the still icon.
+
 ## v1.82.726
 More prizes, and free dances to win.
 - Toy car (level 2): Drive. The controls move the car while you stand with the remote, and the camera follows it. It bumps into things and can't go more than about 170 px from you. E picks it up.
