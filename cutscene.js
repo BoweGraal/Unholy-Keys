@@ -43,7 +43,7 @@ var UKCS=(function(){
     /* a real, thumb-sized Skip button (below the notch), not tiny text on the canvas */
     var skipB=document.createElement("button");skipB.type="button";skipB.className="csSkip";skipB.textContent=(typeof UKPAD!=="undefined"&&UKPAD.on)?"Skip \u203A (Start)":"Skip \u203A";
     skipB.style.cssText="position:fixed;z-index:"+((o.z||9000)+1)+";right:max(14px,env(safe-area-inset-right));top:max(14px,calc(env(safe-area-inset-top) + 10px));font:16px Silkscreen,Tiny5,monospace;color:#fff;background:rgba(20,15,40,.82);border:2px solid #e8e4ff;border-radius:10px;padding:12px 20px;min-width:96px;min-height:48px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent";
-    skipB.addEventListener("pointerdown",function(e){e.stopPropagation();e.preventDefault();finish();});document.body.appendChild(skipB);setTimeout(function(){document.documentElement.classList.remove("uk-cover");},60);   /* the page was held black for us: the scene's up now */
+    skipB.addEventListener("pointerdown",function(e){e.stopPropagation();e.preventDefault();finish();});window.__csOn=true;document.body.appendChild(skipB);setTimeout(function(){document.documentElement.classList.remove("uk-cover");},60);   /* the page was held black for us: the scene's up now */
     /* landscape only on a phone: held upright, the scene pauses behind a "turn your phone" card (Android also tries to lock it) */
     var rotD=document.createElement("div");rotD.className="csRot";rotD.style.cssText="position:fixed;inset:0;z-index:"+((o.z||9000)+2)+";display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(0,0,0,.94);color:#fff;font:16px Silkscreen,Tiny5,monospace;text-align:center;padding:24px";
     rotD.innerHTML='<div style="width:38px;height:64px;border:5px solid #fff;border-radius:7px;box-shadow:0 0 0 3px #FF3DA8;animation:csRotA 1.6s ease-in-out infinite"></div><div>Turn your phone sideways</div><div style="font-size:12px;color:#a6a0c4">The story plays in landscape</div><style>@keyframes csRotA{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}</style>';
@@ -136,7 +136,7 @@ var UKCS=(function(){
     function frame(t){if(done)return;var up=upright();rotD.style.display=up?"flex":"none";skipB.style.zIndex=up?(o.z||9000)+3:(o.z||9000)+1;if(up&&lastT)pausedMs+=t-lastT;lastT=t;if(up){raf=requestAnimationFrame(frame);return;}now=t-pausedMs;pad();var dpr=Math.min(2,window.devicePixelRatio||1),Wd=Math.round(innerWidth*dpr),Hd=Math.round(innerHeight*dpr);if(cv.width!==Wd||cv.height!==Hd){cv.width=Wd;cv.height=Hd;}
       while(!done){if(!cur){if(idx>=script.length){finish();return;}cur=begin(script[idx++]);}if(step(cur)){cur=null;continue;}break;}
       adv=false;drawWorld();drawUI();raf=requestAnimationFrame(frame);}
-    function finish(){if(done)return;done=true;cancelAnimationFrame(raf);window.removeEventListener("keydown",key,true);cv.remove();if(skipB.parentNode)skipB.remove();if(rotD.parentNode)rotD.remove();if(o.onDone)o.onDone();}
+    function finish(){if(done)return;done=true;cancelAnimationFrame(raf);window.removeEventListener("keydown",key,true);cv.remove();if(skipB.parentNode)skipB.remove();window.__csOn=false;if(rotD.parentNode)rotD.remove();if(o.onDone)o.onDone();}
     var api={stop:finish,state:S,names:names,get index(){return idx;}};
     raf=requestAnimationFrame(frame);return api;}
   return{play:play,VW:VW,VH:VH};

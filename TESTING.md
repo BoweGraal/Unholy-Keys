@@ -1688,6 +1688,19 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.722: Story & rewards desk (art studio tab 7); character no longer changes during the story
+- New art studio tab: 7 · Story & rewards desk. It reads the words and numbers live from the game and lets you edit any of them:
+  - Storyline: every spoken line and title card, scene by scene (subway, gig offer, turning it down, lounge, cabin talk).
+  - Event center: the partner's and hosts' lines, each zone's welcome, each section's intro, every game's how-to (★ marks the tour games).
+  - Rewards track: XP to reach each of the 30 levels, what each unlocks, its kind, the Applause-o-meter payouts, and tour XP per game.
+  - A notes box per part, plus general notes, for new scenes and ideas.
+- Edits are kept on your device. Changed fields show yellow with "was: …" and an undo.
+- "Send revision N to Claude" copies a numbered WAS / NOW list plus your notes to the clipboard and saves it as unholy-keys-desk-rev-N.md. Paste or attach it in the chat.
+- Progress: once the game's text matches an edit, it's ticked "✓ in the game". The Revisions tab lists each revision sent, with its status (sent / x of y in the game / built into vX). desk-log.json in the repo records which revision went into which version.
+- The event center's spoken lines now come from one list in hub.js (HUB.LINES), so desk edits drop straight in.
+- Story fix: the character maker stopped listening once the story starts. Space, Q and the arrows used during cutscenes were secretly restyling or re-rolling your character, which is why you turned into someone else by the cabin. A character already changed needs re-making once in New story.
+- Check: art-studio.html#desk → edit a line → Send revision 1 → the text is on your clipboard and a .md file downloads.
+
 ## v1.82.721: Gig ends on its own at 2:00
 - When the two minutes are up, the song stops, you come off the stage (no more playing), and "Take a bow ▶" counts down 4…1 and carries on with the story by itself. Tapping it still goes straight away.
 - Check: let the gig run out. It should end and move on with no tap needed.

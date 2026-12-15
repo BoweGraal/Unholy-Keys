@@ -44,10 +44,26 @@ canvas{image-rendering:pixelated}
 .pe-fs.pe-touch .pe-fs-top label{font-size:10px;white-space:nowrap}.pe-fs.pe-touch .pe-fs-top input[type=range]{width:80px}
 .pe-fs.pe-touch .pe-fs-p .spec{font-size:11px}
 </style>
-<script src="dlg.js?v=1.82.721"></script>
+<script src="dlg.js?v=1.82.722"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="supabase-config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<style>/* the Story & rewards desk */
+body.desk-on #filters{display:none}
+.dk{max-width:1000px;margin:0 auto;padding:10px 4px 60px}.dk h2{font-size:20px}.dk-sub{color:var(--dim);font-size:14px}
+.dk-top{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;border-bottom:2px solid var(--line)}
+.dk-send{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.dk-cnt{font:12px Silkscreen,monospace;color:var(--yel)}
+.dk-msg{margin:10px 0;padding:8px 10px;border:2px solid var(--ok);color:var(--ok)}
+.dk-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.dk-tabs button.on{border-color:var(--pink);color:var(--pink)}.dk-tabs b{color:var(--yel)}
+.dk-g{background:var(--panel);border:2px solid var(--line);padding:10px 12px;margin:10px 0}.dk-g h3{font-size:13px;color:var(--cyan);margin-bottom:6px}
+.dk-f{padding:6px 0;border-top:1px dashed var(--line)}.dk-f:first-of-type{border-top:0}.dk-f.ch{background:rgba(255,232,61,.06)}
+.dk-l{font-size:13px;color:var(--dim);margin-bottom:3px}.dk-tag{font:10px Silkscreen,monospace;color:var(--yel);border:1px solid currentColor;padding:1px 5px;margin-left:6px}.dk-tag.ok{color:var(--ok)}
+.dk textarea,.dk input[type=number]{width:100%;box-sizing:border-box;background:var(--bg);color:var(--ink);border:2px solid var(--line);font:16px/1.4 Tiny5,ui-monospace,monospace;padding:6px 8px;resize:vertical}
+.dk input[type=number]{max-width:160px}.dk-f.ch textarea,.dk-f.ch input{border-color:var(--yel)}
+.dk-was{font-size:13px;color:var(--dim);margin-top:3px}.dk-undo{min-height:0;padding:2px 8px;font-size:10px;margin-left:6px}
+.dk-note{display:block;margin:12px 0;font:12px Silkscreen,monospace;color:var(--pink)}.dk-note textarea{margin-top:4px}
+.dk pre{white-space:pre-wrap;font:13px/1.4 ui-monospace,monospace;background:var(--bg);padding:8px;border:1px solid var(--line);max-height:320px;overflow:auto}
+</style>
 </head>
 <body>
 <style>
@@ -126,6 +142,10 @@ details.help{margin:18px 0 0;background:var(--panel);border:2px solid var(--line
 <script src="slots-world.js"></script>
 <script src="slots-town.js"></script>
 <script src="kart.js"></script>
+<script src="perf.js"></script>
+<script src="story-opening.js"></script>
+<script src="hub.js"></script>
+<script src="desk.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id),esc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -133,7 +153,7 @@ const TEAM="#E8505B",ST={todo:"Needed",wip:"In progress",sub:"Submitted",chg:"Ch
 function cvs(w,h){const c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d");g.imageSmoothingEnabled=false;return [c,g];}
 
 /* ===== the catalogue: every asset, in the order to draw them ===== */
-const SECS=[["char","1 · Character creator"],["push","2 · Beat Battle heroes"],["kart","3 · Soccer Kart"],["world","4 · City & town levels"],["items","5 · Tools & items"],["story","6 · Story extras"]];
+const SECS=[["char","1 · Character creator"],["push","2 · Beat Battle heroes"],["kart","3 · Soccer Kart"],["world","4 · City & town levels"],["items","5 · Tools & items"],["story","6 · Story extras"],["desk","7 · Story & rewards desk"]];
 const ITEMS=[];function add(o){ITEMS.push(o);}
 /* character creator: one entry per option, drawn on a plain base in four views */
 const BASE={skin:1,hair:1,hairCol:1,top:0,topCol:9,bottom:0,botCol:6,extra:0,shoes:0,hat:0,face:0,held:0};
@@ -279,11 +299,11 @@ function copy(c){const [d,g]=cvs(c.width,c.height);g.drawImage(c,0,0);return d;}
 function counts(list){const n={todo:0,wip:0,sub:0,chg:0,ok:0};list.forEach(o=>n[stOf(o.k)]++);return n;}
 function meter(el,n,tot){el.innerHTML=["ok","sub","chg","wip"].map(s=>'<i style="width:'+(n[s]/tot*100)+'%;background:'+STC[s]+'"></i>').join("");}
 function head(){const n=counts(ITEMS),tot=ITEMS.length;$("pct").textContent=Math.round(n.ok/tot*100)+"% · "+n.ok+" / "+tot+" approved";meter($("meter"),n,tot);
-  $("tabs").innerHTML=SECS.map(([k,l])=>{const L=ITEMS.filter(o=>o.sec===k),c=counts(L);return '<button data-s="'+k+'" class="'+(k===secOn?"on":"")+'">'+esc(l)+' <span style="color:var(--dim)">'+c.ok+'/'+L.length+'</span><span class="tm">'+["ok","sub","chg","wip"].map(s=>'<i style="width:'+(c[s]/L.length*120)+'px;background:'+STC[s]+'"></i>').join("")+'</span></button>';}).join("");
+  $("tabs").innerHTML=SECS.map(([k,l])=>{const L=ITEMS.filter(o=>o.sec===k),c=counts(L);if(k==="desk")return '<button data-s="desk" class="'+(k===secOn?"on":"")+'">'+esc(l)+' <span style="color:var(--dim)">words &amp; numbers</span></button>';return '<button data-s="'+k+'" class="'+(k===secOn?"on":"")+'">'+esc(l)+' <span style="color:var(--dim)">'+c.ok+'/'+L.length+'</span><span class="tm">'+["ok","sub","chg","wip"].map(s=>'<i style="width:'+(c[s]/L.length*120)+'px;background:'+STC[s]+'"></i>').join("")+'</span></button>';}).join("");
   const L=ITEMS.filter(o=>o.sec===secOn),c=counts(L);$("filters").innerHTML=[["all","All "+L.length],["todo","Needed "+c.todo],["wip","In progress "+c.wip],["sub","Submitted "+c.sub],["chg","Changes asked "+c.chg],["ok","Approved "+c.ok]].map(([k,l])=>'<button data-f="'+k+'" class="'+(stOn===k?"on":"")+'">'+l+'</button>').join("")+'<input id="q" placeholder="Search this section" value="'+esc(q)+'">';
   const qi=$("q");qi.oninput=()=>{q=qi.value;board();};
   const nq=ITEMS.filter(o=>stOf(o.k)==="sub").length;$("queueBtn").textContent="Review queue ("+nq+")";}
-function board(){const L=ITEMS.filter(o=>o.sec===secOn&&(stOn==="all"||stOf(o.k)===stOn)&&(!q||(o.name+" "+o.grp+" "+o.k).toLowerCase().includes(q.toLowerCase())));const m=$("main");m.innerHTML="";
+function board(){document.body.classList.toggle("desk-on",secOn==="desk");if(secOn==="desk"){try{DESK.render($("main"));}catch(e){$("main").innerHTML='<p class="empty">The desk couldn\'t load: '+esc(e.message)+'</p>';}return;}const L=ITEMS.filter(o=>o.sec===secOn&&(stOn==="all"||stOf(o.k)===stOn)&&(!q||(o.name+" "+o.grp+" "+o.k).toLowerCase().includes(q.toLowerCase())));const m=$("main");m.innerHTML="";
   if(!L.length){m.innerHTML='<p class="empty">Nothing here with that filter.</p>';return;}
   const groups=[];L.forEach(o=>{let g=groups.find(x=>x.n===o.grp);if(!g)groups.push(g={n:o.grp,l:[]});g.l.push(o);});
   groups.forEach(gp=>{const h=document.createElement("div");h.className="grp";h.innerHTML='<h2>'+esc(gp.n)+'</h2><span>'+gp.l.length+'</span>';m.appendChild(h);const gr=document.createElement("div");gr.className="grid";

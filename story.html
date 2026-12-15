@@ -63,15 +63,15 @@ a{color:var(--dim)}
   </div>
   <div class="panel p2" id="pB"></div>
 </div>
-<script src="dlg.js?v=1.82.721"></script>
-<script src="px8.js?v=1.82.721"></script>
-<script src="assets.js?v=1.82.721"></script>
-<script src="art.js?v=1.82.721"></script>
-<script src="slots-world.js?v=1.82.721"></script>
-<script src="cutscene.js?v=1.82.721"></script>
-<script src="story-opening.js?v=1.82.721"></script>
-<script src="world.js?v=1.82.721"></script>
-<script src="hub.js?v=1.82.721"></script>
+<script src="dlg.js?v=1.82.722"></script>
+<script src="px8.js?v=1.82.722"></script>
+<script src="assets.js?v=1.82.722"></script>
+<script src="art.js?v=1.82.722"></script>
+<script src="slots-world.js?v=1.82.722"></script>
+<script src="cutscene.js?v=1.82.722"></script>
+<script src="story-opening.js?v=1.82.722"></script>
+<script src="world.js?v=1.82.722"></script>
+<script src="hub.js?v=1.82.722"></script>
 <script>
 (function(){
   var LK=ART.looks,O=LK.OPTS;
@@ -149,13 +149,16 @@ a{color:var(--dim)}
     else if(act==="start"){if(C[0].ready&&C[1].ready)start();else{cu.r=ROWS.length-1;}}
     render();}
   var padUsed=false;
-  document.addEventListener("keydown",function(e){if(document.activeElement&&document.activeElement.tagName==="INPUT")return;var k=e.code,two=MODE===2,a=null,who=0;
+  /* the character maker only listens while it's on screen: never during a cutscene or the later story pages (Space / Q /
+     the arrows there used to restyle or re-roll your character behind the scenes) */
+  function makerOff(){return !!window.__csOn||/[?&](gig|cabin|hub)\b/.test(location.search)||!!window.__storyGo;}
+  document.addEventListener("keydown",function(e){if(makerOff())return;if(document.activeElement&&document.activeElement.tagName==="INPUT")return;var k=e.code,two=MODE===2,a=null,who=0;
     var P1={KeyW:"up",KeyS:"down",KeyA:"left",KeyD:"right",KeyE:"ok",Space:"ok",KeyQ:"rand"},P2={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right",Enter:"ok",ShiftRight:"rand",ShiftLeft:"rand"};
     if(two){if(P1[k]){a=P1[k];who=0;}else if(P2[k]){a=P2[k];who=1;}}else{a=P1[k]||P2[k]||(k==="KeyR"?"rand":k==="Tab"?"swap":k==="KeyV"?"view":null);}
     if(a){e.preventDefault();padUsed=false;nav(who,a);}});
   function padList(){var out=[],gp=navigator.getGamepads?navigator.getGamepads():[];for(var i=0;i<gp.length;i++)if(gp[i]&&gp[i].connected)out.push(gp[i]);return out;}
   var PREV=[{},{}],REP=[{},{}];
-  function pollPads(now){var pads=padList();pads.slice(0,2).forEach(function(p,i){var who=MODE===2?i:0,b=function(n){return p.buttons[n]&&p.buttons[n].pressed;},ax=p.axes||[];
+  function pollPads(now){if(makerOff()){try{requestAnimationFrame(pollPads);}catch(e){}return;}var pads=padList();pads.slice(0,2).forEach(function(p,i){var who=MODE===2?i:0,b=function(n){return p.buttons[n]&&p.buttons[n].pressed;},ax=p.axes||[];
       var st={up:b(12)||ax[1]<-0.55,down:b(13)||ax[1]>0.55,left:b(14)||ax[0]<-0.55,right:b(15)||ax[0]>0.55,ok:b(0),rand:b(3),swap:b(4)||b(5),start:b(9),view:b(2)};
       if(i===1&&MODE===1&&st.ok&&!PREV[i].ok){MODE=2;joined2=true;persist();render();}   /* a second controller pressing ✕ makes it a 2-player game */
       for(var k in st){var was=PREV[i][k];if(st[k]&&(!was||(["up","down","left","right"].indexOf(k)>=0&&now-REP[i][k]>(REP[i][k+"_n"]?110:380)))){if(was)REP[i][k+"_n"]=1;else REP[i][k+"_n"]=0;REP[i][k]=now;padUsed=true;nav(who,k);}}
@@ -174,14 +177,14 @@ a{color:var(--dim)}
     HP.forEach(function(r,y){for(var x=0;x<r.length;x++)if(r[x]==="X"){h.fillStyle=(x===1&&y===1)||(x===2&&y===1)?"#ffd0e0":beat?"#ff5d8f":"#e8406f";h.fillRect(x+(beat?0:0),y+1,1,1);}});
     requestAnimationFrame(frame);}
   document.addEventListener("click",function(e){var j=e.target.closest&&e.target.closest("[data-join]");if(!j)return;e.stopPropagation();MODE=j.getAttribute("data-join")==="1"?2:1;joined2=MODE===2;CUR[0].p=0;CUR[1].p=1;render();},true);   /* Join / leave for player 2 */
-  function start(){var c0=C[0],c1=C[1];ls("uk_name",c0.name||"You");persist();
+  function start(){window.__storyGo=1;var c0=C[0],c1=C[1];ls("uk_name",c0.name||"You");persist();
     try{HUB.reset();}catch(e){}
     UKCS.play(UKSTORY.opening(),csOpts(hub));}
   /* the story so far: the subway ride, then the event center (hub.js), then the talk about the cabin and the trip out */
   function csOpts(done){var c0=C[0],c1=C[1];return{names:{you:c0.name||"You",partner:c1.name||"Riley"},looks:{you:c0.look,partner:c1.look,youHair:LK.colOf(c0.look,"hair"),partnerHair:LK.colOf(c1.look,"hair")},onDone:done};}
   function back(){C[0].ready=C[1].ready=false;render();if(/[?&]hub/.test(location.search))try{history.replaceState(null,"",location.pathname);}catch(e){}}
   function cover(){var c=document.createElement("div");c.style.cssText="position:fixed;inset:0;background:#000;z-index:2147483647";document.body.appendChild(c);}   /* black from the cutscene's last frame to the next page: no flash of this page */
-  function hub(){cover();persist();location.href="venue.html?v=1.82.721&practice&hub=1";return;HUB.start({names:{you:C[0].name||"You",partner:C[1].name||"Riley"},looks:{you:C[0].look,partner:C[1].look},onDone:gig});}
+  function hub(){cover();persist();location.href="venue.html?v=1.82.722&practice&hub=1";return;HUB.start({names:{you:C[0].name||"You",partner:C[1].name||"Riley"},looks:{you:C[0].look,partner:C[1].look},onDone:gig});}
   function cabin(played){UKCS.play(UKSTORY.cabinTrip(played),csOpts(back));}
   /* the gig: the partner got you a two-minute spot at the lounge. Play it, or turn it down (you can always play later) */
   var GIG_INST=[["bassoon","Bassoon","Warm and woody"],["trumpet","Trumpet","Bright and bold"],["guitar-electric","Guitar","Electric, rings out"]],
@@ -201,8 +204,8 @@ a{color:var(--dim)}
     /* a new performer starts on the track (made before anything else is saved, so they aren't counted as an old player) */
     if(!ls("uk_perf"))ls("uk_perf",JSON.stringify({xp:0,songs:0,best:null,hist:[],stats:{},grand:0,test:0}));
     var se={};try{se=JSON.parse(ls("uk_session")||"{}")||{};}catch(e){}se.S=se.S||{};se.S.eng=inst;se.S.mode=mode;ls("uk_session",JSON.stringify(se));ls("uk_gig_inst",inst);
-    ls("uk_story_perf","gig");cover();location.href="venue.html?v=1.82.721&practice&perform=1";}
-  if(/[?&]hub/.test(location.search)){var atq=(location.search.match(/[?&]at=([a-z]+)/)||[])[1];location.replace("venue.html?v=1.82.721&practice&hub=1"+(atq?"&at="+atq:""));}   /* the event center runs in the venue (its games play there) */
+    ls("uk_story_perf","gig");cover();location.href="venue.html?v=1.82.722&practice&perform=1";}
+  if(/[?&]hub/.test(location.search)){var atq=(location.search.match(/[?&]at=([a-z]+)/)||[])[1];location.replace("venue.html?v=1.82.722&practice&hub=1"+(atq?"&at="+atq:""));}   /* the event center runs in the venue (its games play there) */
   if(/[?&]gig/.test(location.search))setTimeout(gig,50);   /* every zone done: the lounge gig */
   if(/[?&]cabin/.test(location.search))setTimeout(function(){cabin(ls("uk_story_perf")==="played");},50);   /* back from the gig */
   document.getElementById("start").onclick=start;window.__newgame={C:C,nav:nav,get mode(){return MODE;}};
