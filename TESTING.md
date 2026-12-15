@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.718: Roller rink: steering can't trip you
+- Tricks now come only from the trick controls: the trick wheel (touch), a controller's right stick, or the arrow keys. The move stick, WASD and the on-screen joystick only steer, so steering in the air never counts as a trick and never makes you bail.
+- You bail only if you're still holding a trick when you land. An arrow you were already holding to steer as you took off doesn't count until you let go of it.
+- The air hint says which controls do tricks, and the controller help says "R stick tricks in the air".
+- Check on PC: jump holding D or the joystick and land, and you should land clean. Jump, hold ↑ (SUPERMAN), let go before landing for a combo. Hold it through the landing and you bail.
+
 ## v1.82.717: Free dance on the tour: you get the spotlight, second
 - On the event center tour's 60 s free dance, the spotlight circle forms early. The first turn is at about 18 s, and you're always second, at about 37–52 s, so you get your 15 s in the middle. Normal practice and rooms are unchanged (random order, circle at about 30 s).
 - Check: tour → Free dance. One bot goes first, then the spotlight should be on you with time to spare.
