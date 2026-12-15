@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.714: Free dance on PC: sticks off your dancer, snappier WASD
+- With a mouse, the two dance sticks sit out at the sides (just inside the move and dance lists) instead of in the middle over your dancer. They're smaller and see-through until you hover or use one. The hand rings sit above each stick, and the move name sits under them.
+- WASD / arrows: a tap still sways you, but holding a key reaches the edge in about a quarter of a second (it was about 1.2 s), so walking starts almost straight away.
+- Check: free dance on PC in Near view. Your dancer should be clear, and holding D should walk you right almost at once.
+
 ## v1.82.713: Hair editor full screen works on iPhone and iPad
 - On a touch device: Save draft › Submit for approval and Done are on their own row at the top. The colours and tools are one slim row underneath that you swipe sideways (colour swatches only, no labels).
 - New pair tabs: Front ↔ / Side ↔ / Back ↔ / Front · Back / All 8. On a phone it opens on one mirror pair at a time, as big as the screen allows: stacked upright, side by side when sideways. A tablet or computer opens on All 8.
