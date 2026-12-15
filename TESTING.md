@@ -1689,7 +1689,7 @@ Needs a Render redeploy (server.js changed).
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
 ## v1.82.729
-Tokens: 1 for getting to the end of a show or Key Quest game, 1 more for winning (replaces the 3 / 2 / 1 payout below).
+Prize tokens: 1 for getting to the end of a Minigame Music Show or Key Quest game, 1 more for winning it.
 
 ## v1.82.728
 Prize tokens from shows and Key Quest.
