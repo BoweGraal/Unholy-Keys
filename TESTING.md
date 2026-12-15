@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.720: Gig fixes: one song, your instrument, no flashes
+- Lounge gig: only your song plays. The menu music is off on the gig page, and the song can't start twice.
+- You're on stage with the instrument you picked backstage (trumpet, bassoon or guitar), not whatever you used last.
+- No flashes into or out of the gig talk: the venue goes black before leaving for the story, and the story page stays black until the cutscene is up (?gig / ?cabin / ?hub).
+- Plaza scenes (gig offer, turning it down, the cabin talk): you two stand clear of the lamp post and above the black bar.
+- Check: finish the tour, and the gig talk should come in cleanly. Pick Trumpet; you should be on stage holding the trumpet with just one song playing.
+
 ## v1.82.719: Big Sweep: slower walking
 - In the Big Sweep you walk (and push the cart) at 60% of normal speed, so it's easier to line up with a shelf in the close-up shop. "Grab cart" auto-walk is slowed to match.
 - Check: Big Sweep on PC and phone. Movement should feel controlled; tell me if it wants to be faster or slower.

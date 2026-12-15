@@ -54,7 +54,7 @@ var UKSTORY=(function(){
   /* after every zone: the partner got you a two-minute spot at the lounge (the choice comes after this) */
   function gigOffer(){return[
     {scene:"bg_event_plaza"},{fade:"out",ms:1},
-    {actor:"you",look:"you",x:150,y:150,dir:1},{actor:"partner",look:"partner",x:172,y:150,dir:3},
+    {actor:"you",look:"you",x:118,y:138,dir:1},{actor:"partner",look:"partner",x:140,y:138,dir:3},
     {bars:true},{fade:"in",ms:800},
     {emote:"partner",icon:"excited",ms:1300},{wait:400},
     {say:"partner",text:"That's every zone. Okay, I've been sitting on this all night..."},
@@ -62,7 +62,7 @@ var UKSTORY=(function(){
   ];}
   function gigDeclined(){return[
     {scene:"bg_event_plaza"},{fade:"out",ms:1},
-    {actor:"you",look:"you",x:150,y:150,dir:1},{actor:"partner",look:"partner",x:172,y:150,dir:3},{bars:true},{fade:"in",ms:500},
+    {actor:"you",look:"you",x:118,y:138,dir:1},{actor:"partner",look:"partner",x:140,y:138,dir:3},{bars:true},{fade:"in",ms:500},
     {emote:"partner",icon:"confused",ms:1100},
     {say:"partner",text:"Okay. But they said any time you want to jump in and play a set, just let me know."},
     {fade:"out",ms:700}
@@ -82,7 +82,7 @@ var UKSTORY=(function(){
   /* part 2: after you've been round every zone: the talk about the cabin, then the trip out */
   function cabinTrip(played){return[
     {scene:"bg_event_plaza"},{fade:"out",ms:1},
-    {actor:"you",look:"you",x:150,y:150,dir:1},{actor:"partner",look:"partner",x:172,y:150,dir:3},
+    {actor:"you",look:"you",x:118,y:138,dir:1},{actor:"partner",look:"partner",x:140,y:138,dir:3},
     {bars:true},{fade:"in",ms:900},
     {emote:"partner",icon:"excited",ms:1400},{wait:500},
     {say:"partner",text:played?"You were amazing up there. Best night in ages.":"Best night in ages."},
