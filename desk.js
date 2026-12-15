@@ -27,7 +27,8 @@ var DESK=(function(){
         if(st.say){n++;add("story",sc[1],"story:"+sc[0]+":"+i,"Line "+n+" · "+st.say+(part?" · "+part:""),st.text,{who:st.say});}
         if(st.title){add("story",sc[1],"story:"+sc[0]+":"+i+":t","Title card",st.title,{who:"title"});if(st.sub)add("story",sc[1],"story:"+sc[0]+":"+i+":s","Title card, small line",st.sub,{who:"title"});}});});}
     /* the event center: the partner's and hosts' lines, each zone's welcome, section intros, game how-tos */
-    if(window.HUB&&HUB.LINES){var LN={lobby1:"Partner, first time in the lobby",lobby2:"Partner, then",tourDone:"Host, tour already done",follow1:"Host, starting the tour",followN:"Host, the next section",letsGo:"Partner, before a game",lastGo:"Partner, before the last game",backMore:"Host, back from a game ({left} = games left)",backWelcome:"Host, back with nothing left",byeLeft:"Host, zone done ({zone}, {left} = zones left)",byeAll:"Host, all zones done ({partner})",partnerAsk:"Partner, all done: the show"};
+    if(window.HUB&&HUB.LINES){var LN={lobby1:"Partner, first time in the lobby",lobby2:"Partner, then",tourDone:"Host, tour already done",follow1:"Host, starting the tour",followN:"Host, the next section",letsGo:"Partner, before a game",lastGo:"Partner, before the last game",backMore:"Host, back from a game ({left} = games left)",backWelcome:"Host, back with nothing left",byeLeft:"Host, zone done ({zone}, {left} = zones left)",byeAll:"Host, all zones done ({partner})",partnerAsk:"Partner, all done: the show",hostHi:"Lobby host, first talk",hostYou:"You, answering the host",hostPartner:"Partner, then",hostAgain:"Lobby host, talking again",hostDone:"Lobby host, all three beaten",reward:"The prize message (shirt + token)"};
+      for(var ci=1;ci<=30;ci++)LN["chat"+ci]="Arcade-goer chat "+ci+" (walking about; leave empty to drop it)";
       Object.keys(HUB.LINES).forEach(function(k){add("hub","Lines",'hub:line:'+k,LN[k]||k,HUB.LINES[k]);});
       (HUB.ZONES||[]).forEach(function(z){add("hub",z.l,"hub:hi:"+z.id,z.host+": welcome",z.hi);
         z.cards.forEach(function(c){if(HUB.INTRO&&HUB.INTRO[c.id]!==undefined)add("hub",z.l,"hub:intro:"+c.id,c.l+": the host's intro",HUB.INTRO[c.id]);
@@ -38,9 +39,13 @@ var DESK=(function(){
       add("perf","General XP","perf:tourxp","XP per new game on the tour (doubled on opening weekend)",150,{kind:"num"});}
     return F;}
 
-  function cur(f){var e=D.e[f.k];return e&&e.v!==undefined?e.v:f.val;}
+  function cur(f){var e=D.e[f.k];return e&&!e.inGame&&e.v!==undefined?e.v:f.val;}
   /* an edit the game now matches: it's in, tick it off */
-  function sweep(F){var done=0;F.forEach(function(f){var e=D.e[f.k];if(e&&e.v===f.val&&e.was!==f.val){e.inGame=Date.now();done++;}});save(D);return done;}
+  /* ticked off when the game's text matches, or when desk-log.json says that revision was built (lines Claude moved or split
+     won't match word for word) */
+  function sweep(F){var done=0,built={};(LOG||[]).forEach(function(x){if(x.status==="built")built[x.rev]=1;});
+    F.forEach(function(f){var e=D.e[f.k];if(e&&!e.inGame&&e.v===f.val&&e.was!==f.val){e.inGame=Date.now();done++;}});
+    Object.keys(D.e).forEach(function(k){var e=D.e[k];if(e&&!e.inGame&&e.rev&&built[e.rev]){e.inGame=Date.now();done++;}});save(D);return done;}
   function pending(F){return F.filter(function(f){var e=D.e[f.k];return e&&!e.inGame&&e.v!==f.val;});}
   function cntTxt(P){var nw=P.filter(function(f){return !D.e[f.k].rev;}).length,sent=P.length-nw;return(nw?nw+" new change"+(nw===1?"":"s"):"No new changes")+(sent?" · "+sent+" sent, not in the game yet":"");}
   function notesOf(){return Object.keys(D.notes).filter(function(k){return String(D.notes[k]||"").trim();});}
@@ -61,7 +66,7 @@ var DESK=(function(){
     try{navigator.clipboard.writeText(txt).then(function(){done(true);},function(){done(false);});}catch(e){done(false);}}
 
   var host=null;function msg(t){var m=host&&host.querySelector(".dk-msg");if(m){m.textContent=t;m.style.display="block";}}
-  function fetchLog(){if(LOG)return;LOG=[];fetch("desk-log.json?t="+Date.now()).then(function(r){return r.ok?r.json():[];}).then(function(j){LOG=Array.isArray(j)?j:[];if(tab==="revs")render();}).catch(function(){});}
+  function fetchLog(){if(LOG)return;LOG=[];fetch("desk-log.json?t="+Date.now()).then(function(r){return r.ok?r.json():[];}).then(function(j){LOG=Array.isArray(j)?j:[];render();}).catch(function(){});}
 
   function render(el){if(el)host=el;if(!host)return;fetchLog();var F=fields(),swept=sweep(F),P=pending(F),R=revs();
     var TABS=[["story","Storyline"],["hub","Event center"],["perf","Rewards track"],["revs","Revisions"]];

@@ -15,7 +15,7 @@
      bg, floor(g,now): the ground and anything always behind people, solid(x,y): true where feet can't go,
      start:{x,y,dir}, look: your look, partner:{look,name} (optional),
      things(now) -> [{y, draw(g,now)}]: sprites sorted in with the people by y,
-     npcs: [{x,y,look,dir,mark}] people standing about (mark: a "!" over them), spots: [{x,y,r,label,...}],
+     npcs: [{x,y,look,dir,mark,spd}] people about (mark: a "!" over them; spd: walk speed, 0.9 = yours), spots: [{x,y,r,label,npc,...}] (npc: the spot moves with them),
      onAct(spot), onNear(spot|null), over(g,now): drawn on top in world space
    ============================================================ */
 var WORLD=(function(){
@@ -96,13 +96,14 @@ var WORLD=(function(){
     function frame(now){if(dead)return;raf=requestAnimationFrame(frame);var dt=Math.min(0.05,(now-last)/1000);last=now;
       var p=pad(),mx=(keys.r?1:0)-(keys.l?1:0)+p.x+joy.x,my=(keys.d?1:0)-(keys.u?1:0)+p.y+joy.y;if(mx||my)tgt=null;
       if(auto){var adx=auto.x-me.x,ady=auto.y-me.y,ad=Math.hypot(adx,ady);if(ad<3||now-auto.t0>auto.ms){var ac=auto.cb;if(ad>=3){me.x=auto.x;me.y=auto.y;}auto=null;if(ac)setTimeout(ac,0);}else{mx=adx/ad;my=ady/ad;}}   /* a scripted walk (a cutscene): goes even while locked, and gets there even if something's in the way */
-      (o.npcs||[]).forEach(function(n){if(n.tx==null)return;var ndx=n.tx-n.x,ndy=n.ty-n.y,nd=Math.hypot(ndx,ndy);if(nd<2){n.x=n.tx;n.y=n.ty;n.tx=null;n.moving=false;if(n.tcb){var c2=n.tcb;n.tcb=null;setTimeout(c2,0);}return;}var ns=Math.min(nd,(o.speed||78)*0.9*dt);n.x+=ndx/nd*ns;n.y+=ndy/nd*ns;n.moving=true;n.w=n.w||{};});
+      (o.npcs||[]).forEach(function(n){if(n.tx==null)return;var ndx=n.tx-n.x,ndy=n.ty-n.y,nd=Math.hypot(ndx,ndy);if(nd<2){n.x=n.tx;n.y=n.ty;n.tx=null;n.moving=false;if(n.tcb){var c2=n.tcb;n.tcb=null;setTimeout(c2,0);}return;}var ns=Math.min(nd,(o.speed||78)*(n.spd||0.9)*dt);n.x+=ndx/nd*ns;n.y+=ndy/nd*ns;n.moving=true;n.w=n.w||{};});
       if(tgt&&!locked){var dx=tgt.x-me.x,dy=tgt.y-me.y,d=Math.hypot(dx,dy);if(d<3){var u=tgt.use;tgt=null;if(u&&o.onAct&&!pan.classList.contains("on"))o.onAct(u);}else{mx=dx/d;my=dy/d;}}
       if((locked&&!auto)||pan.classList.contains("on"))mx=my=0;
       var m=Math.hypot(mx,my);if(m>1){mx/=m;my/=m;}var sp=(o.speed||78)*dt*(auto?0.9:1),nx=me.x+mx*sp,ny=me.y+my*sp;
       if(auto){me.x=nx;me.y=ny;}else if(!solid(nx,ny+10)){me.x=nx;me.y=ny;}else if(!solid(nx,me.y+10))me.x=nx;else if(!solid(me.x,ny+10))me.y=ny;else if(tgt)tgt=null;
       if(m>0.1){trail.push({x:me.x,y:me.y});if(trail.length>300)trail.shift();}
       if(pal){var bk=trail.length>14?trail[trail.length-14]:null;if(bk){var fx=bk.x-pal.x,fy=bk.y-pal.y,fd=Math.hypot(fx,fy);if(fd>1){var s2=Math.min(fd,Math.max(78,fd*4)*dt);pal.x+=fx/fd*s2;pal.y+=fy/fd*s2;}}}
+      (o.spots||[]).forEach(function(sp){if(sp.npc){sp.x=sp.npc.x;sp.y=sp.npc.y;}});   /* a spot on someone walking about goes with them */
       var nn=nearest();if(nn!==near){near=nn;if(o.onNear)o.onNear(near);}
       /* doors: walking into one takes you through (only once you've stepped clear of the one you came in by) */
       var dr=(o.doors||[]).filter(function(d){return me.x>=d.x&&me.x<d.x+d.w&&me.y+10>=d.y&&me.y+10<d.y+d.h;})[0];if(!dr)doorArm=true;else if(doorArm&&!locked&&o.onDoor){doorArm=false;tgt=null;o.onDoor(dr);}

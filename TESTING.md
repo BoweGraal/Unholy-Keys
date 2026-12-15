@@ -1688,6 +1688,16 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.723
+Story desk revision 1.
+- Subway: the new longer talk (excited partner, the arcade that syncs to your music, bring your songs).
+- The plaza: up to the doors, title card, the doors open and you walk in yourself.
+- Lobby: a host in the middle ("!" over them). First talk: the raceway / arcade / VR line with the shirt + prize token, then "Alright, where to first?" and "Whatever you think." Talking again gives a short reminder.
+- Arcade-goers pace about the lobby, arcade, raceway and VR room; walk up and Talk for a line (chat1..chat8, editable on the desk).
+- Beat all three zones: toast for the Event Center shirt + 1 prize token (kept in uk_items).
+- Desk: revision 1 shows as built; ticked-off lines show the game's text. New event center lines are on the Event center tab.
+- Art studio: no more "permission denied for table studio_items" toast. Run supabase/studio.sql again in Supabase to fix the tracker itself.
+
 ## v1.82.722: Story & rewards desk (art studio tab 7); character no longer changes during the story
 - New art studio tab: 7 · Story & rewards desk. It reads the words and numbers live from the game and lets you edit any of them:
   - Storyline: every spoken line and title card, scene by scene (subway, gig offer, turning it down, lounge, cabin talk).
