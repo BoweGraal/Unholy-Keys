@@ -1688,6 +1688,14 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.726
+More prizes, and free dances to win.
+- Toy car (level 2): Drive. The controls move the car while you stand with the remote, and the camera follows it. It bumps into things and can't go more than about 170 px from you. E picks it up.
+- Toy helicopter (level 6): Fly. It goes over everything, with a shadow on the floor and the rotor spinning. E lands it.
+- Portable couch (level 4): Put down. You sit in the middle, your partner on the left, and the nearest arcade-goer walks over for the right seat. Walk to get up; E next to it sits you back down. Use it again to pack it up. (Walkable places only for now, not the show floor.)
+- Free dances to win, in a new Dances tab in the bag: Lighter → Lighters up (level 0), Fedora → MJ (level 4), Zombie mask → Thriller (level 7), Light-up shoes → Shuffle (level 10). Until you own the item, the dance button is greyed with a lock and tapping it says where to win it. The game's random dance picks skip locked ones. Players with everything open (free) keep them all.
+- Prize counter: in stock first, then "coming soon" in level order.
+
 ## v1.82.725
 The prize counter (event center lobby, top right) and five prizes. Each costs 1 prize token; use them from the Bag while walking about.
 - VR headset (stock from the start): Put on. You turn into a random Beat Battle hero for 10 seconds, with a poof at the start and the end. Reusable.

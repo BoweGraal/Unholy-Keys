@@ -125,7 +125,7 @@ var HUB=(function(){
         R(272,108,8,48,"#05030a");R(272,108,2,48,"#B98CFF");label(g,R,"LOBBY >",250,158,"#bdb3e6");}}};
 
   /* the prize counter: what's on the shelf and what it costs in prize tokens (edited from the desk) */
-  var PRIZES=[{id:"vr_headset",cost:1,lv:0},{id:"trampoline",cost:1,lv:0},{id:"boombox",cost:1,lv:3},{id:"jump_rope",cost:1,lv:5},{id:"glow_sticks",cost:1,lv:8}];   /* lv: the performer level it comes into stock at (the free dance ones come in over time) */
+  var PRIZES=[{id:"vr_headset",cost:1,lv:0},{id:"trampoline",cost:1,lv:0},{id:"boombox",cost:1,lv:3},{id:"toy_car",cost:1,lv:2},{id:"couch",cost:1,lv:4},{id:"jump_rope",cost:1,lv:5},{id:"toy_heli",cost:1,lv:6},{id:"glow_sticks",cost:1,lv:8},{id:"lighter",cost:1,lv:0},{id:"fedora",cost:1,lv:4},{id:"zombie_mask",cost:1,lv:7},{id:"light_shoes",cost:1,lv:10}];   /* lv: the performer level it comes into stock at (the free dance ones come in over time) */
   /* the other arcade-goers: where each one paces back and forth in each room */
   var CROWD={lobby:[[[60,96],[128,96]],[[212,96],[290,96]],[[110,150],[236,150]],[[118,226],[226,226]]],
     arcade:[[[70,60],[330,60]],[[90,142],[320,142]],[[120,310],[330,310]]],
@@ -176,7 +176,7 @@ var HUB=(function(){
     /* a machine (or kart, or pod): one game, how it plays, and Play */
     function openGame(mc){var z=ZB[mc.zone],gm=mc.game,done=ST.games&&ST.games[gm.m];
       W.panel('<h2 style="color:'+mc.col+'">'+gm.l+'</h2><p class="sub">'+mc.cardL+(done?' · <span style="color:#4CC38A">&#10003; played</span>':'')+'</p><p style="margin:0 0 14px">'+gm.how+'</p>'+
-        (window.ukTryGame?'<button data-a="play" style="background:#F5C518;font-size:14px;padding:14px 18px">&#9654; Play (60 s)</button>':'<a class="btn" style="background:#F5C518;font-size:14px;padding:14px 18px" href="venue.html?v=1.82.725&practice&hub=1&at='+z.id+'">&#9654; Play (60 s)</a>'),
+        (window.ukTryGame?'<button data-a="play" style="background:#F5C518;font-size:14px;padding:14px 18px">&#9654; Play (60 s)</button>':'<a class="btn" style="background:#F5C518;font-size:14px;padding:14px 18px" href="venue.html?v=1.82.726&practice&hub=1&at='+z.id+'">&#9654; Play (60 s)</a>'),
         {onClick:function(a){if(a!=="play")return;hide();window.ukTryGame({zone:z.id,run:[{game:gm.m,card:mc.card}]});}});}   /* the game starts on this page, inside the tap, so its music plays straight away */
     /* the event center steps aside while a game plays, and comes back at that room after */
     function hide(){if(W){W.destroy();W=null;}}
@@ -220,7 +220,7 @@ var HUB=(function(){
         W.line(n.name,LINES[K[chatN++%K.length]],3600,"#3DF2FF");clearTimeout(n.bt);n.bt=setTimeout(function(){n.busy=false;pace(n);},3800);}
       function prizeCounter(msg){if(!window.UKINV){W.line("Prizes","The counter's closed right now.",2400,"#F5C518");return;}var tk=UKINV.count("token");
         W.panel('<h2 style="color:#F5C518">Prize counter</h2><p class="sub">'+(msg||TL("prizeHi"))+'</p><p style="margin:0 0 10px;color:#FFE83D">You have '+tk+' prize token'+(tk===1?'':'s')+'</p>'+
-          PRIZES.filter(function(q){return UKINV.ITEMS[q.id];}).map(function(q){var it=UKINV.ITEMS[q.id],n=UKINV.count(q.id),lv=0;try{lv=UKPERF.state().level;}catch(e){}
+          PRIZES.filter(function(q){return UKINV.ITEMS[q.id];}).slice().sort(function(a,b){return (a.lv|0)-(b.lv|0);}).map(function(q){var it=UKINV.ITEMS[q.id],n=UKINV.count(q.id),lv=0;try{lv=UKPERF.state().level;}catch(e){}
             if((q.lv|0)>lv)return '<div style="display:flex;gap:10px;align-items:center;margin:0 0 10px;padding:8px;border:2px dashed #2a2244;opacity:.6"><div style="width:48px;height:48px;background:#0b0814;flex:none;display:flex;align-items:center;justify-content:center;font:20px Silkscreen,monospace;color:#3a3458">?</div><div style="flex:1"><b style="font:12px Silkscreen,monospace;color:#bdb3e6">Coming soon</b><div>In stock at performer level '+q.lv+'.</div></div></div>';
             return '<div style="display:flex;gap:10px;align-items:center;margin:0 0 10px;padding:8px;border:2px solid #2a2244"><canvas data-pi="'+q.id+'" style="position:static;inset:auto;width:48px;height:48px;image-rendering:pixelated;background:#0b0814;flex:none"></canvas><div style="flex:1"><b style="font:12px Silkscreen,monospace;color:#fff">'+it.l+'</b>'+(n?' <span style="color:#4CC38A;font:10px Silkscreen,monospace">have '+n+'</span>':'')+'<div>'+it.desc+'</div></div>'+
               '<button data-a="buy:'+q.id+'"'+(tk<q.cost?' disabled':'')+' style="background:#F5C518;flex:none">'+q.cost+' token'+(q.cost===1?'':'s')+'</button></div>';}).join("")+

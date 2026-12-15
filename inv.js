@@ -16,7 +16,7 @@
 window.UKINV=(function(){
   var KEY="uk_inv";
   /* the tabs */
-  var CATS=[["inst","Instruments"],["wear","Clothes"],["fish","Fishing"],["wood","Lumber"],["mine","Mining"],["tool","Tools"],["use","Items"],["key","Tokens & keys"]];
+  var CATS=[["inst","Instruments"],["dance","Dances"],["wear","Clothes"],["fish","Fishing"],["wood","Lumber"],["mine","Mining"],["tool","Tools"],["use","Items"],["key","Tokens & keys"]];
   /* the catalog. icon: one of the pixel icons below, with colours. wear: the slot it goes on.
      Most of the fishing / lumber / mining things can't be got yet: they're here so those parts slot straight in. */
   var ITEMS={
@@ -26,6 +26,14 @@ window.UKINV=(function(){
     jump_rope:{l:"Jump rope",cat:"use",icon:["rope","#E8505B","#F5C518"],use:"Skip / put away",desc:"From the prize counter. Skip rope anywhere you can walk: it runs through its own routine of tricks. Use it again to put it away."},
     glow_sticks:{l:"Glow sticks",cat:"use",icon:["glow","#9cff4a","#FF3DA8"],use:"Rave / put away",desc:"From the prize counter. Crack them and rave: windmills, butterflies, figure eights, tracers. Use them again to put them away."},
     boombox:{l:"Boombox",cat:"use",icon:["boom","#8a8a96","#FF3DA8"],use:"Rock out / put down",desc:"From the prize counter. Hold it up over your head and rock out to the beat. Use it again to put it down."},
+    toy_car:{l:"Toy car",cat:"use",icon:["car","#E8505B","#3DF2FF"],use:"Drive / pick up",desc:"From the prize counter. A remote control car: drive it round the floor while you stand with the remote."},
+    toy_heli:{l:"Toy helicopter",cat:"use",icon:["heli","#F5C518","#3DF2FF"],use:"Fly / land",desc:"From the prize counter. A remote control helicopter: fly it over everything while you stand with the remote."},
+    couch:{l:"Portable couch",cat:"use",icon:["couch","#a84080","#c05090"],use:"Put down / pack up",desc:"From the prize counter. Put it down anywhere and take a seat: room for you, your partner and one more."},
+    /* free dance unlocks: owning one opens that free dance (venue.html UK_DANCE_ITEM) */
+    lighter:{l:"Lighter",cat:"dance",icon:["lighter","#E8505B","#F5C518"],desc:"Unlocks the Lighters up free dance: sway it, phone light, wave it, both hands."},
+    fedora:{l:"Fedora",cat:"dance",icon:["hat","#26222F","#fff"],desc:"Unlocks the MJ free dance: moonwalk, toe stand, lean, spin kick."},
+    zombie_mask:{l:"Zombie mask",cat:"dance",icon:["mask","#7ab870","#E8505B"],desc:"Unlocks the Thriller free dance: zombie arms, claw walk, shoulder pop."},
+    light_shoes:{l:"Light-up shoes",cat:"dance",icon:["shoes","#3DF2FF","#FF3DA8"],desc:"Unlocks the Shuffle free dance: running man, T-step, spin."},
     token:{l:"Prize token",cat:"key",stack:999,icon:["coin","#F5C518","#FFE83D"],desc:"Won at the event center. Spend them at the prize counter in the lobby."},
     /* fishing */
     rod_basic:{l:"Basic rod",cat:"tool",icon:["rod","#8a5a2a","#bdb3e6"],desc:"A starter fishing rod."},
@@ -54,7 +62,7 @@ window.UKINV=(function(){
   var STACK=1;   /* things without a stack size: you keep one */
   function blank(){return{v:1,items:{},wear:{}};}
   function load(){var d=null;try{d=JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){}d=d&&d.items?d:blank();d.wear=d.wear||{};
-    /* the event center prize was first kept in uk_items (v1.82.725): move it in once */
+    /* the event center prize was first kept in uk_items (v1.82.726): move it in once */
     try{var old=JSON.parse(localStorage.getItem("uk_items")||"null");if(old){if(old.shirt_ec&&!d.items.shirt_ec)d.items.shirt_ec={n:1,first:Date.now()};if(old.tokens)d.items.token={n:((d.items.token&&d.items.token.n)|0)+(old.tokens|0),first:Date.now()};localStorage.removeItem("uk_items");save(d);}}catch(e){}
     return d;}
   function save(d){try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
@@ -99,6 +107,13 @@ window.UKINV=(function(){
     rope:["..kk....kk..",".kbbk..kbbk.",".kbbk..kbbk.","..ka....ak..","..ka....ak..","...a....a...","...a....a...","....a..a....",".....aa.....","............"],
     glow:["..a.......b.","..a......b..","..a.....b...","..a....b....","..a...b.....","..a..b......","..kk.kk.....","..kk.kk.....","............"],
     boom:["....kkkk....","....k..k....",".kkkkkkkkkk.","kaaaaaaaaaak","kakkkaakkkak","kakbkawkbkak","kakkkaakkkak","kaaaaaaaaaak",".kkkkkkkkkk."],
+    car:["............","........k...","........k...","..kkkkkkkk..",".kaaaaaaaak.","kaabbbbbbaak","kaaaaaaaaaak",".kkkaaaakkk.",".kwk....kwk.","..k......k.."],
+    heli:["kkkkkkkkkkkk","....kk......","..kkkkkk....",".kaaabbak...","kaaaabbakkkk","kaaaaaaakaak",".kaaaaak..k.","..kkkkk.....","..k...k.....",".kkkkkkk...."],
+    couch:["............","..kkkkkkkk..",".kbaaaaaabk.",".kbaaaaaabk.","kkkkkkkkkkkk","kbkaaaaaakbk","kbkbbbbbbkbk","kkkkkkkkkkkk",".k........k."],
+    lighter:[".....b......","....bab.....","....bab.....",".....b......","...kkkkk....","...kaaak....","...kaaak....","...kakak....","...kaaak....","...kaaak....","...kkkkk...."],
+    hat:["............","....kkkk....","...kaaaak...","...kaaaak...","...kbbbbk...","kkkkkkkkkkkk",".kaaaaaaaak.","..kkkkkkkk.."],
+    mask:["..kkkkkkkk..",".kaaaaaaaak.","kaakkaakkaak","kaakbaakbaak","kaaaaaaaaaak","kaaaakkaaaak",".kaaaaaaaak.",".kakbkbkbak.","..kaaaaaak..","...kkkkkk..."],
+    shoes:["............","............","kkkk..kkkk..","kaak..kaak..","kaakkkkaakkk","kaaaaakaaaak","kbbbbbkbbbbk","kkkkkkkkkkkk"],
     note:["......kkkk..","......kaak..","......kakk..","......kak...","......kak...","......kak...","...kkkkak...","..kaaaaak...","..kaaaaak...","...kkkkk...."]};
   function icon(cv,ic,px){var g=cv.getContext("2d"),m=ICONS[ic[0]]||ICONS.coin,P=px||3,h=m.length,w=12;cv.width=w*P;cv.height=12*P;g.clearRect(0,0,cv.width,cv.height);var oy=Math.floor((12-h)/2);
     m.forEach(function(row,y){for(var x=0;x<row.length;x++){var c=row[x],col=c==="a"?ic[1]:c==="b"?ic[2]:c==="k"?"#0b0814":c==="w"?"#fff":null;if(col){g.fillStyle=col;g.fillRect(x*P,(y+oy)*P,P,P);}}});}

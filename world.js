@@ -66,7 +66,7 @@ var WORLD=(function(){
     function bag(){if(!window.UKINV||o.bag===false)return;if(bagOpen()){UKINV.close();return;}keys={};tgt=null;UKINV.open();}
     function goBack(){if(bagOpen()){UKINV.close();return;}if(pan.classList.contains("on")){closePanel();return;}if(o.back&&o.back.go)o.back.go();}
     Q(".uw-back").onclick=function(e){e.preventDefault();goBack();};
-    function act(){if(locked||bagOpen())return;if(pan.classList.contains("on"))return;if(near&&o.onAct)o.onAct(near);}
+    function act(){if(locked||bagOpen())return;if(couch&&!couch.me&&Math.hypot(me.x-couch.x,me.y-couch.y)<26&&!near){sitMe();return;}if(rc){toast(rc.kind==="heli"?"Landed: back in the bag":"Picked it up",1200);rc=null;return;}if(pan.classList.contains("on"))return;if(near&&o.onAct)o.onAct(near);}
     /* ---- input ---- */
     var KM={ArrowUp:"u",KeyW:"u",ArrowDown:"d",KeyS:"d",ArrowLeft:"l",KeyA:"l",ArrowRight:"r",KeyD:"r"};
     function kd(e){if(dead)return;var t=e.target;if(t&&/INPUT|TEXTAREA|SELECT/.test(t.tagName))return;e.stopImmediatePropagation();   /* the place has the keys: nothing underneath (the venue) acts on them */
@@ -94,11 +94,13 @@ var WORLD=(function(){
       var bt=function(i){return !!(p.buttons[i]&&p.buttons[i].pressed);},a=bt(0),b=bt(1);if(a&&!padA){if(pan.classList.contains("on")){var f=pan.querySelector("button:not(.x):not(:disabled),a.btn");if(f)f.click();}else act();}if(b&&!padB)goBack();padA=a;padB=b;
       var x=p.axes[0]||0,y=p.axes[1]||0;if(bt(14))x=-1;if(bt(15))x=1;if(bt(12))y=-1;if(bt(13))y=1;return Math.hypot(x,y)<0.25?{x:0,y:0}:{x:x,y:y};}
     /* ---- the loop ---- */
-    function cam(){function cl(v,vw,ww){return vw>=ww?ww/2:Math.max(vw/2,Math.min(ww-vw/2,v));}return{x:cl(me.x,VW,WW),y:cl(me.y-10,VH,WH)};}
+    function cam(){function cl(v,vw,ww){return vw>=ww?ww/2:Math.max(vw/2,Math.min(ww-vw/2,v));}var fx=rc?rc.x:me.x,fy=rc?rc.y:me.y-10;return{x:cl(fx,VW,WW),y:cl(fy,VH,WH)};}
     function nearest(){var best=null,bd=1e9;(o.spots||[]).forEach(function(s){var d=Math.hypot(me.x-s2x(s),me.y-(s.y+(s.dy==null?14:s.dy)));if(d<(s.r||24)&&d<bd){bd=d;best=s;}});return best;}
     var last=performance.now();
     function frame(now){if(dead)return;raf=requestAnimationFrame(frame);var dt=Math.min(0.05,(now-last)/1000);last=now;
       var p=pad(),mx=(keys.r?1:0)-(keys.l?1:0)+p.x+joy.x,my=(keys.d?1:0)-(keys.u?1:0)+p.y+joy.y;if(mx||my)tgt=null;
+      if(rc&&!locked&&!pan.classList.contains("on")&&!bagOpen()){driveRc(mx,my,dt,now);mx=my=0;tgt=null;}
+      if(couch&&couch.me&&(Math.abs(mx)>0.2||Math.abs(my)>0.2||tgt)){couch.me=false;me.y=couch.y+8;}   /* walking off: you get up */   /* the remote has the controls: you stand still */
       if(auto){var adx=auto.x-me.x,ady=auto.y-me.y,ad=Math.hypot(adx,ady);if(ad<3||now-auto.t0>auto.ms){var ac=auto.cb;if(ad>=3){me.x=auto.x;me.y=auto.y;}auto=null;if(ac)setTimeout(ac,0);}else{mx=adx/ad;my=ady/ad;}}   /* a scripted walk (a cutscene): goes even while locked, and gets there even if something's in the way */
       (o.npcs||[]).forEach(function(n){if(n.tx==null)return;var ndx=n.tx-n.x,ndy=n.ty-n.y,nd=Math.hypot(ndx,ndy);if(nd<2){n.x=n.tx;n.y=n.ty;n.tx=null;n.moving=false;if(n.tcb){var c2=n.tcb;n.tcb=null;setTimeout(c2,0);}return;}var ns=Math.min(nd,(o.speed||78)*(n.spd||0.9)*dt);n.x+=ndx/nd*ns;n.y+=ndy/nd*ns;n.moving=true;n.w=n.w||{};});
       if(tgt&&!locked){var dx=tgt.x-me.x,dy=tgt.y-me.y,d=Math.hypot(dx,dy);if(d<3){var u=tgt.use;tgt=null;if(u&&o.onAct&&!pan.classList.contains("on"))o.onAct(u);}else{mx=dx/d;my=dy/d;}}
@@ -106,7 +108,7 @@ var WORLD=(function(){
       var m=Math.hypot(mx,my);if(m>1){mx/=m;my/=m;}var sp=(o.speed||78)*dt*(auto?0.9:1),nx=me.x+mx*sp,ny=me.y+my*sp;
       if(auto){me.x=nx;me.y=ny;}else if(!solid(nx,ny+10)){me.x=nx;me.y=ny;}else if(!solid(nx,me.y+10))me.x=nx;else if(!solid(me.x,ny+10))me.y=ny;else if(tgt)tgt=null;
       if(m>0.1){trail.push({x:me.x,y:me.y});if(trail.length>300)trail.shift();}
-      if(pal){var bk=trail.length>14?trail[trail.length-14]:null;if(bk){var fx=bk.x-pal.x,fy=bk.y-pal.y,fd=Math.hypot(fx,fy);if(fd>1){var s2=Math.min(fd,Math.max(78,fd*4)*dt);pal.x+=fx/fd*s2;pal.y+=fy/fd*s2;}}}
+      if(pal&&couch&&couch.me){pal.x=couch.x-16;pal.y=couch.y;pal.dir=0;}else if(pal){var bk=trail.length>14?trail[trail.length-14]:null;if(bk){var fx=bk.x-pal.x,fy=bk.y-pal.y,fd=Math.hypot(fx,fy);if(fd>1){var s2=Math.min(fd,Math.max(78,fd*4)*dt);pal.x+=fx/fd*s2;pal.y+=fy/fd*s2;}}}
       (o.spots||[]).forEach(function(sp){if(sp.npc){sp.x=sp.npc.x;sp.y=sp.npc.y;}});   /* a spot on someone walking about goes with them */
       var nn=nearest();if(nn!==near){near=nn;if(o.onNear)o.onNear(near);}
       /* doors: walking into one takes you through (only once you've stepped clear of the one you came in by) */
@@ -115,7 +117,7 @@ var WORLD=(function(){
       if(sayT&&now>sayT){say.style.display="none";sayT=0;}if(toastT&&now>toastT){toastEl.style.display="none";toastT=0;}
       draw(now);}
     function R(x,y,w,h,c){g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h);}
-    function person(L,x,y,obj,dir,ph,extra){var hp=Math.max(hop(x,y,performance.now(),ph),extra||0);var stt={dir:dir|0};if(obj){var wk=ART.walkStep(obj.w,x,y,performance.now(),1);if(wk){var wp=ART.walkPose(wk);stt={dir:wk.face|0,legL:wp.legL,legR:wp.legR,legLenL:wp.legLenL,legLenR:wp.legLenR,armL:wp.armL,armR:wp.armR,lenL:wp.lenL,lenR:wp.lenR,bob:wp.bob};obj.dir=wk.face|0;}else stt={dir:obj.dir|0};}
+    function person(L,x,y,obj,dir,ph,extra){var hp=Math.max(hop(x,y,performance.now(),ph),extra||0);if(couch&&Math.abs(y-couch.y)<1&&Math.abs(x-couch.x)<20){hp+=5;obj=null;dir=0;}var stt={dir:dir|0};if(obj){var wk=ART.walkStep(obj.w,x,y,performance.now(),1);if(wk){var wp=ART.walkPose(wk);stt={dir:wk.face|0,legL:wp.legL,legR:wp.legR,legLenL:wp.legLenL,legLenR:wp.legLenR,armL:wp.armL,armR:wp.armR,lenL:wp.lenL,lenR:wp.lenR,bob:wp.bob};obj.dir=wk.face|0;}else stt={dir:obj.dir|0};}
       try{if(ART.footShadow)ART.footShadow(g,x,y,1,0);ART.drawChar(g,x,y-2-hp,1,L,stt);}catch(e){}}
     /* the VR headset (inv.js): you're a random Beat Battle hero for 10 seconds */
     var dis=null,poof=[];
@@ -163,22 +165,57 @@ var WORLD=(function(){
         var H=gsAt(i,t,sd,k);g.globalAlpha=0.22;R(cx+H[0]-4,cy+H[1]-4,8,8,C[sd]);g.globalAlpha=1;}}
     /* the boombox: held up over your head, you rock out to the beat (120 bpm), speakers thumping and notes flying out */
     var bb=null;
-    function boom(on){if(on===undefined)on=!bb;if(!on){bb=null;toast("Boombox down",1200);return true;}jr=null;gs=null;bb={t0:performance.now()};toast("Rock out! Use it again to put it down",2200);return true;}
+    function boom(on){if(on===undefined)on=!bb;if(!on){bb=null;toast("Boombox down",1200);return true;}jr=null;gs=null;rc=null;bb={t0:performance.now()};toast("Rock out! Use it again to put it down",2200);return true;}
     function drawBoom(x,y,now){if(!bb)return;var k=dis?1.6:1,t=now-bb.t0,beat=(t%500)/500,hit=beat<0.18,sw=Math.round(Math.sin(t/1000*Math.PI*2)*3),bx=Math.round(x+sw-12),by=Math.round(y-Math.round(34*k)-(hit?2:0));
       R(bx+3,by+12,2,Math.round(8*k),"#26222F");R(bx+19,by+12,2,Math.round(8*k),"#26222F");   /* arms up */
       R(bx-1,by-1,26,14,"#0b0814");R(bx,by,24,12,"#8a8a96");R(bx,by,24,2,"#bdb3e6");R(bx+6,by-4,12,2,"#0b0814");R(bx+6,by-4,2,4,"#0b0814");R(bx+16,by-4,2,4,"#0b0814");   /* body and handle */
       [[bx+5,by+6],[bx+19,by+6]].forEach(function(c){var r=hit?4:3;R(c[0]-r,c[1]-r,r*2,r*2,"#0b0814");R(c[0]-1,c[1]-1,2,2,hit?"#FF3DA8":"#3a3458");});
       R(bx+10,by+3,4,3,"#3DF2FF");R(bx+10,by+8,4,1,(Math.floor(t/250)%2)?"#F5C518":"#E8505B");
       for(var n=0;n<3;n++){var u=((t/1500)+n/3)%1,nx=bx+12+Math.sin(u*7+n)*14,ny=by-4-u*22;g.globalAlpha=1-u;R(nx,ny,2,4,"#F5C518");R(nx-2,ny+3,3,2,"#F5C518");R(nx+2,ny,2,1,"#F5C518");g.globalAlpha=1;}}
+    /* remote control toys: the car drives round the floor (bumping into things), the helicopter flies over everything. The
+       controls drive the toy while you stand with the remote; the camera follows it; it can't go further than 170 from you.
+       Use it again (or E / the action button) to bring it back */
+    var rc=null;
+    function toy(kind){if(rc&&rc.kind===kind){rc=null;toast("Toy back in the bag",1200);return true;}jr=null;gs=null;bb=null;var now=performance.now();
+      rc={kind:kind,x:me.x+12,y:me.y+(kind==="heli"?0:12),vx:0,vy:0,face:1,alt:kind==="heli"?0:0,t0:now};toast(kind==="heli"?"Lift off! E to land it":"Vroom! E to pick it up",2200);return true;}
+    function driveRc(mx,my,dt,now){var m=Math.hypot(mx,my);if(m>1){mx/=m;my/=m;}var heli=rc.kind==="heli",acc=heli?5:9,top=heli?95:125;
+      rc.vx+=(mx*top-rc.vx)*Math.min(1,acc*dt);rc.vy+=(my*top-rc.vy)*Math.min(1,acc*dt);var nx=rc.x+rc.vx*dt,ny=rc.y+rc.vy*dt;
+      if(Math.hypot(nx-me.x,ny-me.y)>170){rc.vx*=-0.3;rc.vy*=-0.3;return;}
+      if(heli){rc.x=Math.max(6,Math.min(WW-6,nx));rc.y=Math.max(8,Math.min(WH-4,ny));rc.alt=Math.min(18,rc.alt+30*dt);}
+      else{if(!solid(nx,ny))rc.x=nx;else rc.vx*=-0.5;if(!solid(rc.x,ny))rc.y=ny;else rc.vy*=-0.5;}
+      if(Math.abs(rc.vx)>8||Math.abs(rc.vy)>8)rc.face=Math.abs(rc.vx)>Math.abs(rc.vy)?(rc.vx>0?1:3):(rc.vy>0?2:0);}
+    function drawRc(now){if(!rc)return;var x=Math.round(rc.x),y=Math.round(rc.y),f=rc.face;
+      if(rc.kind==="car"){var side=f===1||f===3,w=side?12:8,h=side?7:10;R(x-w/2+1,y-h/2+2,w,h,"rgba(0,0,0,.35)");
+        R(x-w/2-1,y-h/2-1,w+2,h+2,"#0b0814");R(x-w/2,y-h/2,w,h,"#E8505B");R(x-w/2+2,y-h/2+2,w-4,h-4,"#3DF2FF");
+        (side?[[x-w/2,y-h/2-1],[x+w/2-3,y-h/2-1],[x-w/2,y+h/2-2],[x+w/2-3,y+h/2-2]]:[[x-w/2-1,y-h/2],[x+w/2-2,y-h/2],[x-w/2-1,y+h/2-3],[x+w/2-2,y+h/2-3]]).forEach(function(q){R(q[0],q[1],3,3,"#14102a");});
+        R(x+(f===3?2:-3),y-h/2-5,1,5,"#bdb3e6");R(x+(f===3?2:-3),y-h/2-6,1,1,"#F5C518");}
+      else{var a=rc.alt+Math.round(Math.sin(now/180)*1.5),yy=y-a;R(x-5,y-1,10,3,"rgba(0,0,0,.35)");
+        var dx=f===3?-1:1;R(x-5,yy-3,10,6,"#0b0814");R(x-4,yy-2,8,4,"#F5C518");R(x+dx*2-1,yy-2,3,2,"#3DF2FF");R(x-dx*5-(dx<0?-1:3),yy-1,4,2,"#0b0814");R(x-dx*9-(dx<0?0:1),yy-3,2,4,"#F5C518");
+        R(x-4,yy+3,1,2,"#0b0814");R(x+3,yy+3,1,2,"#0b0814");R(x-5,yy+5,10,1,"#0b0814");
+        var sp=Math.floor(now/40)%3,rw=[16,10,4][sp];R(x-rw/2,yy-6,rw,1,"#bdb3e6");R(x,yy-5,1,2,"#0b0814");}}
+    /* the portable couch: put down where you stand, three seats. You sit in the middle, your partner next to you, and
+       someone walking about comes over for the last seat. Walk off to get up; E on it sits back down; use it again to pack it up */
+    var couch=null;
+    function couchOn(){if(couch){var c=couch;couch=null;(o.npcs||[]).forEach(function(n){if(n.busy==="couch"){n.busy=false;n.sit=false;n.tx=null;if(n.resume)n.resume();}});toast("Couch packed up",1200);return true;}
+      jr=null;gs=null;bb=null;rc=null;couch={x:Math.round(me.x),y:Math.round(me.y+4),me:true};sitMe();
+      var best=null,bd=170;(o.npcs||[]).forEach(function(n){if(!n.crowd||n.busy)return;var d=Math.hypot(n.x-me.x,n.y-me.y);if(d<bd){bd=d;best=n;}});
+      if(best){best.busy="couch";clearTimeout(best.wt);best.tx=null;api.npcTo(best,couch.x+16,couch.y,function(){if(couch&&best.busy==="couch"){best.sit=true;best.dir=0;}});}
+      toast("Have a seat! Walk off to get up",2200);return true;}
+    function sitMe(){if(!couch)return;couch.me=true;me.x=couch.x;me.y=couch.y;me.dir=0;if(pal){pal.x=couch.x-16;pal.y=couch.y;pal.dir=0;}trail=[];}
+    function drawCouch(front){if(!couch)return;var x=couch.x,y=couch.y;
+      if(!front){R(x-27,y-24,54,4,"#0b0814");R(x-26,y-23,52,14,"#7a2a5a");R(x-26,y-23,52,2,"#a84080");for(var i=-1;i<=1;i++)R(x+i*16-1,y-20,2,10,"#5a1a42");return;}
+      R(x-30,y-12,6,16,"#0b0814");R(x+24,y-12,6,16,"#0b0814");R(x-29,y-11,4,14,"#a84080");R(x+25,y-11,4,14,"#a84080");   /* arms */
+      R(x-25,y-6,50,10,"#0b0814");R(x-24,y-5,48,8,"#8a3068");R(x-24,y-5,48,2,"#c05090");R(x-8,y-5,1,8,"#5a1a42");R(x+8,y-5,1,8,"#5a1a42");
+      R(x-24,y+3,3,3,"#3a2a1a");R(x+21,y+3,3,3,"#3a2a1a");}
     var unUse=window.UKINV&&UKINV.onUse?UKINV.onUse(function(id){if(dead)return false;
       if(id==="vr_headset"){var nm=disguise(10);return nm?"You're "+nm+"!":false;}
-      if(id==="trampoline")return throwTramp(20);if(id==="jump_rope"){gs=null;bb=null;return rope();}if(id==="glow_sticks"){bb=null;return glow();}if(id==="boombox")return boom();return false;}):null;
+      if(id==="trampoline")return throwTramp(20);if(id==="jump_rope"){gs=null;bb=null;rc=null;return rope();}if(id==="glow_sticks"){bb=null;rc=null;return glow();}if(id==="boombox")return boom();if(id==="couch")return couchOn();if(id==="toy_car")return toy("car");if(id==="toy_heli")return toy("heli");return false;}):null;
     function draw(now){var c=cam(),ox=Math.round(VW/2-c.x),oy=Math.round(VH/2-c.y);g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;g.fillStyle=o.bg||"#0b0814";g.fillRect(0,0,cv.width,cv.height);g.setTransform(PX,0,0,PX,ox*PX,oy*PX);
       if(o.floor)o.floor(g,now,api);
       if(tramp&&now>tramp.end){tramp=null;burst(now);(o.npcs||[]).forEach(function(n){if(n.busy==="tramp"){n.busy=false;n.tx=null;if(n.resume)n.resume();}});}drawTramp(now);
       var L=(o.things?o.things(now,api):[]).slice();
       if(dis&&now>dis.end){dis=null;burst(now);toast("Headset off",1400);}
-      var J=jrState(now);if(gs&&!J)J={hop:Math.round(Math.abs(Math.sin((now-gs.t0)/350*Math.PI))*2),p:0,none:1};if(bb&&!J){var bt=((now-bb.t0)%500)/500;J={hop:bt<0.2?3:bt<0.4?1:0,p:0,none:1};}L.push({y:me.y,draw:function(){var jh=J?J.hop:0;drawRope(me.x,me.y-2-jh,J,false);person(dis?dis.L:o.look,me.x,me.y,me,0,0,jh);drawRope(me.x,me.y-2-jh,J,true);drawGlow(me.x,me.y-2-jh,now);drawBoom(me.x,me.y-2-jh,now);}});if(pal)L.push({y:pal.y,draw:function(){person(o.partner.look,pal.x,pal.y,pal,0,1.3);}});
+      if(couch){L.push({y:couch.y-30,draw:function(){drawCouch(false);}});L.push({y:couch.y+1,draw:function(){drawCouch(true);}});}if(rc)L.push({y:rc.y+(rc.kind==="heli"?40:0),draw:function(){drawRc(now);}});var J=jrState(now);if(gs&&!J)J={hop:Math.round(Math.abs(Math.sin((now-gs.t0)/350*Math.PI))*2),p:0,none:1};if(bb&&!J){var bt=((now-bb.t0)%500)/500;J={hop:bt<0.2?3:bt<0.4?1:0,p:0,none:1};}L.push({y:me.y,draw:function(){var jh=J?J.hop:0;drawRope(me.x,me.y-2-jh,J,false);person(dis?dis.L:o.look,me.x,me.y,me,0,0,jh);drawRope(me.x,me.y-2-jh,J,true);drawGlow(me.x,me.y-2-jh,now);drawBoom(me.x,me.y-2-jh,now);}});if(pal)L.push({y:pal.y,draw:function(){person(o.partner.look,pal.x,pal.y,pal,0,1.3);}});
       (o.npcs||[]).forEach(function(n){L.push({y:n.y,draw:function(){person(n.look,n.x,n.y,n.moving?n:null,n.dir,n.x*0.07);if(n.mark&&n.mark()){var by=n.y-34+Math.round(Math.sin(now/250)*2);R(n.x-4,by,8,9,"#F5C518");R(n.x-1,by+1,2,4,"#14102a");R(n.x-1,by+6,2,2,"#14102a");}}});});
       L.sort(function(a,b){return a.y-b.y;}).forEach(function(t){t.draw(g,now);});
       if(near&&!pan.classList.contains("on")&&!root.classList.contains("touch")){var lab=(near.label||"Use").toUpperCase()+"  E",w=lab.length*6+10,bx=s2x(near),by=near.y-(near.py||46);R(bx-w/2,by,w,12,"#0b0814");R(bx-w/2,by,w,1,"#F5C518");try{ART.pixText(g,lab,bx,by+3,1,"#fff","center");}catch(e){}}
@@ -193,7 +230,7 @@ var WORLD=(function(){
       npcTo:function(n,x,y,cb){n.tx=x;n.ty=y;n.tcb=cb||null;},
       /* a fade to black and back, for going through a door */
       fade:function(cb){var f=document.createElement("div");f.style.cssText="position:fixed;inset:0;z-index:9000;background:#000;opacity:0;transition:opacity .28s";document.body.appendChild(f);locked=true;
-        requestAnimationFrame(function(){f.style.opacity="1";});setTimeout(function(){cb();setTimeout(function(){f.style.opacity="0";setTimeout(function(){f.remove();},320);},60);},300);},disguise:disguise,tramp:throwTramp,rope:rope,glow:glow,boom:boom,destroy:destroy,touch:function(){return root.classList.contains("touch");},act:act};
+        requestAnimationFrame(function(){f.style.opacity="1";});setTimeout(function(){cb();setTimeout(function(){f.style.opacity="0";setTimeout(function(){f.remove();},320);},60);},300);},disguise:disguise,tramp:throwTramp,rope:rope,glow:glow,boom:boom,toy:toy,couch:couchOn,destroy:destroy,touch:function(){return root.classList.contains("touch");},act:act};
     chip();raf=requestAnimationFrame(frame);
     return api;}
   return{create:create};
