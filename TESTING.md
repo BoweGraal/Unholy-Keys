@@ -1688,6 +1688,59 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.722: Story & rewards desk (art studio tab 7); character no longer changes during the story
+- New art studio tab: 7 · Story & rewards desk. It reads the words and numbers live from the game and lets you edit any of them:
+  - Storyline: every spoken line and title card, scene by scene (subway, gig offer, turning it down, lounge, cabin talk).
+  - Event center: the partner's and hosts' lines, each zone's welcome, each section's intro, every game's how-to (★ marks the tour games).
+  - Rewards track: XP to reach each of the 30 levels, what each unlocks, its kind, the Applause-o-meter payouts, and tour XP per game.
+  - A notes box per part, plus general notes, for new scenes and ideas.
+- Edits are kept on your device. Changed fields show yellow with "was: …" and an undo.
+- "Send revision N to Claude" copies a numbered WAS / NOW list plus your notes to the clipboard and saves it as unholy-keys-desk-rev-N.md. Paste or attach it in the chat.
+- Progress: once the game's text matches an edit, it's ticked "✓ in the game". The Revisions tab lists each revision sent, with its status (sent / x of y in the game / built into vX). desk-log.json in the repo records which revision went into which version.
+- The event center's spoken lines now come from one list in hub.js (HUB.LINES), so desk edits drop straight in.
+- Story fix: the character maker stopped listening once the story starts. Space, Q and the arrows used during cutscenes were secretly restyling or re-rolling your character, which is why you turned into someone else by the cabin. A character already changed needs re-making once in New story.
+- Check: art-studio.html#desk → edit a line → Send revision 1 → the text is on your clipboard and a .md file downloads.
+
+## v1.82.721: Gig ends on its own at 2:00
+- When the two minutes are up, the song stops, you come off the stage (no more playing), and "Take a bow ▶" counts down 4…1 and carries on with the story by itself. Tapping it still goes straight away.
+- Check: let the gig run out. It should end and move on with no tap needed.
+
+## v1.82.720: Gig fixes: one song, your instrument, no flashes
+- Lounge gig: only your song plays. The menu music is off on the gig page, and the song can't start twice.
+- You're on stage with the instrument you picked backstage (trumpet, bassoon or guitar), not whatever you used last.
+- No flashes into or out of the gig talk: the venue goes black before leaving for the story, and the story page stays black until the cutscene is up (?gig / ?cabin / ?hub).
+- Plaza scenes (gig offer, turning it down, the cabin talk): you two stand clear of the lamp post and above the black bar.
+- Check: finish the tour, and the gig talk should come in cleanly. Pick Trumpet; you should be on stage holding the trumpet with just one song playing.
+
+## v1.82.719: Big Sweep: slower walking
+- In the Big Sweep you walk (and push the cart) at 60% of normal speed, so it's easier to line up with a shelf in the close-up shop. "Grab cart" auto-walk is slowed to match.
+- Check: Big Sweep on PC and phone. Movement should feel controlled; tell me if it wants to be faster or slower.
+
+## v1.82.718: Roller rink: steering can't trip you
+- Tricks now come only from the trick controls: the trick wheel (touch), a controller's right stick, or the arrow keys. The move stick, WASD and the on-screen joystick only steer, so steering in the air never counts as a trick and never makes you bail.
+- You bail only if you're still holding a trick when you land. An arrow you were already holding to steer as you took off doesn't count until you let go of it.
+- The air hint says which controls do tricks, and the controller help says "R stick tricks in the air".
+- Check on PC: jump holding D or the joystick and land, and you should land clean. Jump, hold ↑ (SUPERMAN), let go before landing for a combo. Hold it through the landing and you bail.
+
+## v1.82.717: Free dance on the tour: you get the spotlight, second
+- On the event center tour's 60 s free dance, the spotlight circle forms early. The first turn is at about 18 s, and you're always second, at about 37–52 s, so you get your 15 s in the middle. Normal practice and rooms are unchanged (random order, circle at about 30 s).
+- Check: tour → Free dance. One bot goes first, then the spotlight should be on you with time to spare.
+
+## v1.82.716: Event center: "double experience" intro, XP from every tour game
+- First time in the lobby, your partner says: "This is that new arcade I told you about! They're giving double experience during opening weekend, let's go check it out!" Then she points out the three doors.
+- Every new game you play on the tour gives 150 XP, doubled to 300 while it's opening weekend (until all three zones are done). It goes on the same level track as performing, so you unlock things as you go: level 1 Spotlight and Party lights, the extra golden notes, the Solo button at 4, and so on.
+- Back in the room after a game: a "+300 XP (2× opening weekend)" toast, then "LEVEL n! Unlocked: …" for each level you went up. The tour panel shows your level, XP and the 2× XP badge.
+- Check: new story → lobby (the line plays) → play Mars Rally → back at the raceway you should get +300 XP and "LEVEL 1! Unlocked: Spotlight and Party lights".
+
+## v1.82.715: No flashing between the story cutscene and the event center
+- When the opening cutscene ends, the screen goes black straight away and stays black while the next page loads. The venue page stays black (no main menu or practice floor showing through) until the event center is drawn, then shows it. The same for the lounge gig: black until you're on stage.
+- Check: play the opening through to the end. It should be one cut from the cutscene to the event center, with no flashes.
+
+## v1.82.714: Free dance on PC: sticks off your dancer, snappier WASD
+- With a mouse, the two dance sticks sit out at the sides (just inside the move and dance lists) instead of in the middle over your dancer. They're smaller and see-through until you hover or use one. The hand rings sit above each stick, and the move name sits under them.
+- WASD / arrows: a tap still sways you, but holding a key reaches the edge in about a quarter of a second (it was about 1.2 s), so walking starts almost straight away.
+- Check: free dance on PC in Near view. Your dancer should be clear, and holding D should walk you right almost at once.
+
 ## v1.82.713: Hair editor full screen works on iPhone and iPad
 - On a touch device: Save draft › Submit for approval and Done are on their own row at the top. The colours and tools are one slim row underneath that you swipe sideways (colour swatches only, no labels).
 - New pair tabs: Front ↔ / Side ↔ / Back ↔ / Front · Back / All 8. On a phone it opens on one mirror pair at a time, as big as the screen allows: stacked upright, side by side when sideways. A tablet or computer opens on All 8.
