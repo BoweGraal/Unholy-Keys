@@ -125,7 +125,7 @@ var HUB=(function(){
   var CNAMES=["Jess","Marco","Tam","Dee","Kofi","Lin","Rosa","Max","Ivy","Sol"];
   function chatKeys(){return Object.keys(LINES).filter(function(k){return /^chat\d+$/.test(k)&&LINES[k];});}
   /* the prize for beating all three zones */
-  function giveReward(){try{var it=JSON.parse(localStorage.getItem("uk_items")||"{}")||{};if(it.shirt_ec)return false;it.shirt_ec=1;it.tokens=(it.tokens|0)+1;localStorage.setItem("uk_items",JSON.stringify(it));return true;}catch(e){return false;}}
+  function giveReward(){if(!window.UKINV||UKINV.has("shirt_ec"))return false;UKINV.add("shirt_ec",1,"event center");UKINV.add("token",1,"event center");return true;}
   function start(o){o=o||{};load();
     var names=o.names||{you:"You",partner:"Riley"},looks=o.looks||{},W=null,cur=null,ended=false;
     var hostLook={};ZONES.forEach(function(z,i){try{hostLook[z.id]=ART.looks.random(i*13+5);}catch(e){}});try{hostLook.lobby=ART.looks.random(77);}catch(e){}var chatN=0;
@@ -168,7 +168,7 @@ var HUB=(function(){
     /* a machine (or kart, or pod): one game, how it plays, and Play */
     function openGame(mc){var z=ZB[mc.zone],gm=mc.game,done=ST.games&&ST.games[gm.m];
       W.panel('<h2 style="color:'+mc.col+'">'+gm.l+'</h2><p class="sub">'+mc.cardL+(done?' · <span style="color:#4CC38A">&#10003; played</span>':'')+'</p><p style="margin:0 0 14px">'+gm.how+'</p>'+
-        (window.ukTryGame?'<button data-a="play" style="background:#F5C518;font-size:14px;padding:14px 18px">&#9654; Play (60 s)</button>':'<a class="btn" style="background:#F5C518;font-size:14px;padding:14px 18px" href="venue.html?v=1.82.723&practice&hub=1&at='+z.id+'">&#9654; Play (60 s)</a>'),
+        (window.ukTryGame?'<button data-a="play" style="background:#F5C518;font-size:14px;padding:14px 18px">&#9654; Play (60 s)</button>':'<a class="btn" style="background:#F5C518;font-size:14px;padding:14px 18px" href="venue.html?v=1.82.724&practice&hub=1&at='+z.id+'">&#9654; Play (60 s)</a>'),
         {onClick:function(a){if(a!=="play")return;hide();window.ukTryGame({zone:z.id,run:[{game:gm.m,card:mc.card}]});}});}   /* the game starts on this page, inside the tap, so its music plays straight away */
     /* the event center steps aside while a game plays, and comes back at that room after */
     function hide(){if(W){W.destroy();W=null;}}

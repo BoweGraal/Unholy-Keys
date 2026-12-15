@@ -1688,6 +1688,17 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.724
+The bag (inventory), new inv.js.
+- Event center, instrument shop, anywhere you walk about: a Bag button top right, or I. Esc / I / B closes it; you can't walk while it's open.
+- Venue menu: new Bag button next to Shop.
+- Tabs: Instruments (what you bought at the shop), Clothes, Fishing, Lumber, Mining, Tools, Items, Tokens & keys. Tap a slot for its picture and description; counts show on stacks.
+- The event center prize (shirt + prize token) now goes in the bag. Anything from the old v723 save moves over by itself.
+- Clothes: Wear / Take off (only marked for now, not drawn on your character yet).
+- Fishing, lumber and mining items are in the catalog ready for those parts of the game. Test: UKINV.add('fish_bass',3) in the console.
+- The bag syncs with your account. Fixed: signing in on a new device was also losing the higher main-level XP and the merged hero unlocks.
+- Desk: new Items tab to rename items and edit their descriptions.
+
 ## v1.82.723
 Story desk revision 1.
 - Subway: the new longer talk (excited partner, the arcade that syncs to your music, bring your songs).

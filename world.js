@@ -8,6 +8,7 @@
    - using things: walk up to a spot and a prompt shows over it; E / Enter / Space, the controller's A, the big
      button bottom right on a touch screen (its label is the spot's, "Talk", "Look"...), or tapping it
    - back: the Back button top right, Esc, or the controller's B (B / Esc close an open panel first)
+   - the bag (inv.js, if the page loads it): the Bag button top right or I; o.bag:false hides it
    - the same top bar (title, an info chip, Back), speech box, toasts, panels and objective box everywhere
    - your character walks with the real walk cycle; your partner (optional) follows a few steps behind
    WORLD.create(o) -> the place's api. o:
@@ -24,7 +25,7 @@ var WORLD=(function(){
     "#uw .uw-top{position:absolute;left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));display:flex;align-items:center;gap:8px;pointer-events:none;z-index:3}"+
     "#uw .uw-top>*{pointer-events:auto}#uw .uw-t{font:900 15px Silkscreen,ui-monospace,monospace;color:#F5C518;text-shadow:2px 2px 0 #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"+
     "#uw .uw-chip{padding:4px 8px;background:#2a1f0a;border:2px solid #F5C518;font:700 12px Silkscreen,ui-monospace,monospace;color:#FFE83D;white-space:nowrap}#uw .uw-chip:empty{display:none}"+
-    "#uw .uw-back{margin-left:auto;padding:7px 11px;background:#E8505B;color:#fff;border:3px solid #000;font:900 11px Silkscreen,ui-monospace,monospace;box-shadow:2px 2px 0 #000;cursor:pointer;white-space:nowrap}"+
+    "#uw .uw-bag{margin-left:auto;padding:7px 10px;background:#2a2244;color:#F5C518;border:3px solid #000;font:900 11px Silkscreen,ui-monospace,monospace;box-shadow:2px 2px 0 #000;cursor:pointer;white-space:nowrap}#uw .uw-bag+.uw-back{margin-left:0}#uw .uw-back{margin-left:auto;padding:7px 11px;background:#E8505B;color:#fff;border:3px solid #000;font:900 11px Silkscreen,ui-monospace,monospace;box-shadow:2px 2px 0 #000;cursor:pointer;white-space:nowrap}"+
     "#uw .uw-hud{position:absolute;left:max(8px,env(safe-area-inset-left));top:calc(max(8px,env(safe-area-inset-top)) + 40px);z-index:2;font:12px Silkscreen,monospace;background:rgba(11,8,20,.82);border:2px solid #2a2244;padding:6px 8px;pointer-events:none;max-width:72vw}#uw .uw-hud:empty{display:none}#uw .uw-hud b{color:#F5C518}#uw .uw-hud .ok{color:#4CC38A}"+
     "#uw .uw-say{position:absolute;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4;font:13px Tiny5,monospace;color:#fff;background:#17122a;border:3px solid #FF3DA8;padding:8px 12px;width:max-content;max-width:min(560px,90vw);display:none}#uw .uw-say b{font:11px Silkscreen,monospace;display:block}"+
     "#uw .uw-toast{position:absolute;left:50%;top:calc(max(8px,env(safe-area-inset-top)) + 44px);transform:translateX(-50%);z-index:5;padding:6px 12px;background:#000;border:2px solid #F5C518;font:700 12px Silkscreen,monospace;color:#FFE83D;display:none;white-space:nowrap}"+
@@ -42,11 +43,11 @@ var WORLD=(function(){
   function create(o){
     var st=document.createElement("style");st.textContent=CSS;document.head.appendChild(st);
     var root=document.createElement("div");root.id="uw";
-    root.innerHTML='<canvas></canvas><div class="uw-top"><span class="uw-t"></span><span class="uw-chip"></span><button class="uw-back"></button></div><div class="uw-hud"></div><div class="uw-toast"></div><div class="uw-say"></div>'+
-      '<div class="uw-joy"><i></i></div><button class="uw-act"></button><div class="uw-help">Walk: arrows / WASD / stick / click · Use: E · Back: Esc</div><div class="uw-pan"></div>';
+    root.innerHTML='<canvas></canvas><div class="uw-top"><span class="uw-t"></span><span class="uw-chip"></span><button class="uw-bag">&#127890; Bag</button><button class="uw-back"></button></div><div class="uw-hud"></div><div class="uw-toast"></div><div class="uw-say"></div>'+
+      '<div class="uw-joy"><i></i></div><button class="uw-act"></button><div class="uw-help">Walk: arrows / WASD / stick / click · Use: E · Bag: I · Back: Esc</div><div class="uw-pan"></div>';
     document.body.appendChild(root);
     var Q=function(s){return root.querySelector(s);},cv=Q("canvas"),g=cv.getContext("2d"),pan=Q(".uw-pan"),actB=Q(".uw-act"),joyEl=Q(".uw-joy"),say=Q(".uw-say"),toastEl=Q(".uw-toast");
-    Q(".uw-t").textContent=o.title||"";Q(".uw-back").innerHTML="&#9664; "+((o.back&&o.back.label)||"Back");if(o.back===null)Q(".uw-back").style.display="none";
+    Q(".uw-t").textContent=o.title||"";Q(".uw-back").innerHTML="&#9664; "+((o.back&&o.back.label)||"Back");if(o.back===null)Q(".uw-back").style.display="none";if(!window.UKINV||o.bag===false)Q(".uw-bag").style.display="none";Q(".uw-bag").onclick=function(e){e.preventDefault();bag();};
     if((window.matchMedia&&matchMedia("(pointer:coarse)").matches)||navigator.maxTouchPoints>0||"ontouchstart" in window)root.classList.add("touch");
     var VW=320,VH=180,PX=2,view=o.view||210,WW=o.w,WH=o.h;
     function fit(){var d=Math.min(3,window.devicePixelRatio||1),w=Math.round(innerWidth*d),h=Math.round(innerHeight*d);cv.width=w;cv.height=h;PX=Math.max(2,Math.round(Math.min(w,h)/view));VW=w/PX;VH=h/PX;}
@@ -61,13 +62,16 @@ var WORLD=(function(){
     function panel(html,opt){opt=opt||{};pan.innerHTML='<div class="in"><button class="x" data-uw="close">Close</button>'+html+'</div>';pan.classList.add("on");panCb=opt;keys={};tgt=null;panAt=performance.now();pan.style.pointerEvents="none";setTimeout(function(){pan.style.pointerEvents="";},380);}   /* the tap that opened it can't land on a button in it */
     function closePanel(){if(!pan.classList.contains("on"))return;pan.classList.remove("on");var cb=panCb;panCb=null;if(cb&&cb.onClose)cb.onClose();}
     pan.addEventListener("click",function(e){if(performance.now()-panAt<380){e.preventDefault();return;}var b=e.target.closest&&e.target.closest("[data-uw],[data-a]");if(!b)return;if(b.getAttribute("data-uw")==="close"){closePanel();return;}if(panCb&&panCb.onClick)panCb.onClick(b.getAttribute("data-a"),b,e);});
-    function goBack(){if(pan.classList.contains("on")){closePanel();return;}if(o.back&&o.back.go)o.back.go();}
+    function bagOpen(){return !!(window.UKINV&&UKINV.isOpen());}
+    function bag(){if(!window.UKINV||o.bag===false)return;if(bagOpen()){UKINV.close();return;}keys={};tgt=null;UKINV.open();}
+    function goBack(){if(bagOpen()){UKINV.close();return;}if(pan.classList.contains("on")){closePanel();return;}if(o.back&&o.back.go)o.back.go();}
     Q(".uw-back").onclick=function(e){e.preventDefault();goBack();};
-    function act(){if(locked)return;if(pan.classList.contains("on"))return;if(near&&o.onAct)o.onAct(near);}
+    function act(){if(locked||bagOpen())return;if(pan.classList.contains("on"))return;if(near&&o.onAct)o.onAct(near);}
     /* ---- input ---- */
     var KM={ArrowUp:"u",KeyW:"u",ArrowDown:"d",KeyS:"d",ArrowLeft:"l",KeyA:"l",ArrowRight:"r",KeyD:"r"};
     function kd(e){if(dead)return;var t=e.target;if(t&&/INPUT|TEXTAREA|SELECT/.test(t.tagName))return;e.stopImmediatePropagation();   /* the place has the keys: nothing underneath (the venue) acts on them */
-      if(e.code==="Escape"){goBack();e.preventDefault();return;}if(pan.classList.contains("on")||locked)return;
+      if(bagOpen()){if(e.code==="Escape"||e.code==="KeyI"){UKINV.close();e.preventDefault();}return;}
+      if(e.code==="Escape"){goBack();e.preventDefault();return;}if(e.code==="KeyI"&&!e.repeat&&!pan.classList.contains("on")&&!locked){bag();e.preventDefault();return;}if(pan.classList.contains("on")||locked)return;
       if(KM[e.code]){keys[KM[e.code]]=1;tgt=null;e.preventDefault();}if(!e.repeat&&(e.code==="KeyE"||e.code==="Enter"||e.code==="Space")){act();e.preventDefault();}}
     function ku(e){if(dead)return;e.stopImmediatePropagation();if(KM[e.code])keys[KM[e.code]]=0;}
     addEventListener("keydown",kd,true);addEventListener("keyup",ku,true);
@@ -98,7 +102,7 @@ var WORLD=(function(){
       if(auto){var adx=auto.x-me.x,ady=auto.y-me.y,ad=Math.hypot(adx,ady);if(ad<3||now-auto.t0>auto.ms){var ac=auto.cb;if(ad>=3){me.x=auto.x;me.y=auto.y;}auto=null;if(ac)setTimeout(ac,0);}else{mx=adx/ad;my=ady/ad;}}   /* a scripted walk (a cutscene): goes even while locked, and gets there even if something's in the way */
       (o.npcs||[]).forEach(function(n){if(n.tx==null)return;var ndx=n.tx-n.x,ndy=n.ty-n.y,nd=Math.hypot(ndx,ndy);if(nd<2){n.x=n.tx;n.y=n.ty;n.tx=null;n.moving=false;if(n.tcb){var c2=n.tcb;n.tcb=null;setTimeout(c2,0);}return;}var ns=Math.min(nd,(o.speed||78)*(n.spd||0.9)*dt);n.x+=ndx/nd*ns;n.y+=ndy/nd*ns;n.moving=true;n.w=n.w||{};});
       if(tgt&&!locked){var dx=tgt.x-me.x,dy=tgt.y-me.y,d=Math.hypot(dx,dy);if(d<3){var u=tgt.use;tgt=null;if(u&&o.onAct&&!pan.classList.contains("on"))o.onAct(u);}else{mx=dx/d;my=dy/d;}}
-      if((locked&&!auto)||pan.classList.contains("on"))mx=my=0;
+      if((locked&&!auto)||pan.classList.contains("on")||bagOpen())mx=my=0;
       var m=Math.hypot(mx,my);if(m>1){mx/=m;my/=m;}var sp=(o.speed||78)*dt*(auto?0.9:1),nx=me.x+mx*sp,ny=me.y+my*sp;
       if(auto){me.x=nx;me.y=ny;}else if(!solid(nx,ny+10)){me.x=nx;me.y=ny;}else if(!solid(nx,me.y+10))me.x=nx;else if(!solid(me.x,ny+10))me.y=ny;else if(tgt)tgt=null;
       if(m>0.1){trail.push({x:me.x,y:me.y});if(trail.length>300)trail.shift();}

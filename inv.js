@@ -1,0 +1,136 @@
+/* ============================================================
+   UKINV: the inventory. One bag for everything you own, on every page:
+   - instruments: read from UKPERF (the shop's golden-note purchases stay there; the bag just shows them)
+   - everything else lives here: clothes, prize tokens, and (as those parts of the game get built) fishing, lumber,
+     mining, tools and things to use
+   Saved on this device as uk_inv {v, items:{id:{n, first}}, wear:{slot:id}} and synced to your account (accounts.js).
+   API:
+     UKINV.ITEMS            the catalog: id -> {l, cat, desc, stack, icon, wear}
+     UKINV.CATS             the bag's tabs, in order
+     UKINV.add(id,n,why)    -> {ok, n, isNew}    UKINV.take(id,n) -> bool
+     UKINV.count(id) / has(id)                    UKINV.list(cat) -> [{id, item, n}]
+     UKINV.wear(id) / unwear(slot) / worn(slot)   UKINV.open(opt) the bag screen (opt.cat: a tab to start on)
+     UKINV.on(fn)           called after any change (also fires the window event "ukinv")
+   ============================================================ */
+window.UKINV=(function(){
+  var KEY="uk_inv";
+  /* the tabs */
+  var CATS=[["inst","Instruments"],["wear","Clothes"],["fish","Fishing"],["wood","Lumber"],["mine","Mining"],["tool","Tools"],["use","Items"],["key","Tokens & keys"]];
+  /* the catalog. icon: one of the pixel icons below, with colours. wear: the slot it goes on.
+     Most of the fishing / lumber / mining things can't be got yet: they're here so those parts slot straight in. */
+  var ITEMS={
+    shirt_ec:{l:"Event Center shirt",cat:"wear",wear:"top",icon:["shirt","#FF3DA8","#F5C518"],desc:"For beating all three zones at the event center on opening weekend."},
+    token:{l:"Prize token",cat:"key",stack:999,icon:["coin","#F5C518","#FFE83D"],desc:"Won at the event center. Spend them at the prize counter (coming soon)."},
+    /* fishing */
+    rod_basic:{l:"Basic rod",cat:"tool",icon:["rod","#8a5a2a","#bdb3e6"],desc:"A starter fishing rod."},
+    bait_worm:{l:"Worm",cat:"fish",stack:99,icon:["worm","#E88AA0","#b85a70"],desc:"Bait. Fish love it."},
+    fish_minnow:{l:"Minnow",cat:"fish",stack:99,icon:["fish","#bdb3e6","#7d74a8"],desc:"Tiny. Good bait for bigger fish."},
+    fish_sunfish:{l:"Sunfish",cat:"fish",stack:99,icon:["fish","#F5C518","#3DB2FF"],desc:"A bright little lake fish."},
+    fish_perch:{l:"Perch",cat:"fish",stack:99,icon:["fish","#9cff4a","#3a7a3a"],desc:"Striped and common in the lake."},
+    fish_trout:{l:"Trout",cat:"fish",stack:99,icon:["fish","#E8505B","#7ab8e0"],desc:"Likes cold, fast water."},
+    fish_bass:{l:"Bass",cat:"fish",stack:99,icon:["fish","#4CC38A","#2a6a3a"],desc:"A fighter. Lives near weeds and logs."},
+    fish_catfish:{l:"Catfish",cat:"fish",stack:99,icon:["fish","#8a7a6a","#4a3a2a"],desc:"Bottom feeder. Bites at night."},
+    junk_boot:{l:"Old boot",cat:"fish",stack:99,icon:["boot","#6a5040","#3a2a20"],desc:"Not a fish."},
+    /* lumber */
+    axe:{l:"Axe",cat:"tool",icon:["axe","#bdb3e6","#8a5a2a"],desc:"For chopping trees."},
+    log_pine:{l:"Pine log",cat:"wood",stack:99,icon:["log","#8a5a2a","#d8b080"],desc:"Soft and quick to cut."},
+    log_oak:{l:"Oak log",cat:"wood",stack:99,icon:["log","#6a4020","#c89a60"],desc:"Hard, strong wood."},
+    log_birch:{l:"Birch log",cat:"wood",stack:99,icon:["log","#e8e4d8","#c8b890"],desc:"Pale bark, light wood."},
+    plank:{l:"Plank",cat:"wood",stack:99,icon:["plank","#c89a60","#8a5a2a"],desc:"Cut from logs. For building and fixing."},
+    /* mining */
+    pickaxe:{l:"Pickaxe",cat:"tool",icon:["pick","#bdb3e6","#8a5a2a"],desc:"For breaking rock."},
+    stone:{l:"Stone",cat:"mine",stack:99,icon:["rock","#8a8a96","#5a5a66"],desc:"Plain rock."},
+    ore_copper:{l:"Copper ore",cat:"mine",stack:99,icon:["ore","#8a8a96","#E8803D"],desc:"Melts down into copper."},
+    ore_iron:{l:"Iron ore",cat:"mine",stack:99,icon:["ore","#8a8a96","#c8b0a0"],desc:"Melts down into iron."},
+    ore_gold:{l:"Gold ore",cat:"mine",stack:99,icon:["ore","#8a8a96","#F5C518"],desc:"Shiny and rare."},
+    gem_amethyst:{l:"Amethyst",cat:"mine",stack:99,icon:["gem","#B98CFF","#e8d8ff"],desc:"A purple gem."}
+  };
+  var STACK=1;   /* things without a stack size: you keep one */
+  function blank(){return{v:1,items:{},wear:{}};}
+  function load(){var d=null;try{d=JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){}d=d&&d.items?d:blank();d.wear=d.wear||{};
+    /* the event center prize was first kept in uk_items (v1.82.724): move it in once */
+    try{var old=JSON.parse(localStorage.getItem("uk_items")||"null");if(old){if(old.shirt_ec&&!d.items.shirt_ec)d.items.shirt_ec={n:1,first:Date.now()};if(old.tokens)d.items.token={n:((d.items.token&&d.items.token.n)|0)+(old.tokens|0),first:Date.now()};localStorage.removeItem("uk_items");save(d);}}catch(e){}
+    return d;}
+  function save(d){try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
+  var fns=[];function fire(){fns.forEach(function(f){try{f();}catch(e){}});try{window.dispatchEvent(new CustomEvent("ukinv"));}catch(e){}}
+  window.addEventListener("storage",function(e){if(e.key===KEY)fire();});
+  function cap(id){var it=ITEMS[id];return it&&it.stack?it.stack:STACK;}
+  function count(id){var d=load();return d.items[id]?d.items[id].n|0:0;}
+  function add(id,n,why){if(!ITEMS[id])return{ok:false,why:"unknown"};n=Math.max(1,n|0||1);var d=load(),r=d.items[id],had=r?r.n|0:0,to=Math.min(cap(id),had+n);
+    if(to===had)return{ok:false,why:"full",n:had};d.items[id]={n:to,first:r?r.first:Date.now()};save(d);fire();return{ok:true,n:to,isNew:!had,why:why||""};}
+  function take(id,n){n=Math.max(1,n|0||1);var d=load(),r=d.items[id];if(!r||(r.n|0)<n)return false;r.n-=n;if(r.n<=0){delete d.items[id];for(var s in d.wear)if(d.wear[s]===id)delete d.wear[s];}save(d);fire();return true;}
+  /* instruments: what the shop says you own, one entry per instrument (every version of it comes with it) */
+  function instList(){if(!window.UKPERF||!window.ukShopAPI&&!UKPERF.state)return[];var st=UKPERF.state(),seen={},out=[];
+    (st.own||[]).forEach(function(b){if(seen[b])return;seen[b]=1;out.push({id:"inst:"+b,item:{l:b.replace(/(^| )\w/g,function(c){return c.toUpperCase();}),cat:"inst",icon:["note","#3DF2FF","#FF3DA8"],desc:"Bought with a golden note. Every version of it is yours."},n:1});});
+    if(st.free)out.unshift({id:"inst:all",item:{l:"Every instrument",cat:"inst",icon:["note","#F5C518","#FFE83D"],desc:"You have them all."},n:1});
+    return out;}
+  function list(cat){if(cat==="inst")return instList();var d=load();return Object.keys(d.items).filter(function(id){return ITEMS[id]&&(!cat||ITEMS[id].cat===cat)&&d.items[id].n>0;})
+    .sort(function(a,b){return Object.keys(ITEMS).indexOf(a)-Object.keys(ITEMS).indexOf(b);}).map(function(id){return{id:id,item:ITEMS[id],n:d.items[id].n};});}
+  function wear(id){var it=ITEMS[id];if(!it||!it.wear||!count(id))return false;var d=load();d.wear[it.wear]=id;save(d);fire();return true;}
+  function unwear(slot){var d=load();delete d.wear[slot];save(d);fire();}
+  function worn(slot){var d=load();return d.wear[slot]||null;}
+
+  /* ---- pixel icons, 12 x 12, drawn from little maps: a = colour 1, b = colour 2, k = outline, w = white ---- */
+  var ICONS={
+    shirt:["..kk....kk..",".kaakkkkaak.","kaaaabbaaaak","kaaaaaaaaaak",".kkaaaaaakk.","..kaaaaaak..","..kaabbaak..","..kaaaaaak..","..kaaaaaak..","..kkkkkkkk.."],
+    coin:["...kkkkkk...","..kbbbbbbk..",".kbaaaaaabk.",".kbaawwaabk.",".kbaawaaabk.",".kbaawwaabk.",".kbaaawaabk.",".kbaawwaabk.",".kbaaaaaabk.","..kbbbbbbk..","...kkkkkk..."],
+    fish:["............","........kk..","...kkkkkabk.","..kaaaaaabbk",".kawaaaaaabk","kaaaaabaakbk",".kaaaaaaakk.","..kbbbbbbk..","...kkkkkk...","............"],
+    worm:["............","....kkk.....","...kaaak....","..kak.kak...","..kak..kak..","..kak...kak.","...k....kaak",".........kk."],
+    boot:["..kkkkk.....","..kaaak.....","..kaaak.....","..kaaak.....","..kaaakkkk..","..kaaaaaaak.","..kaaaaaaaak","..kbbbbbbbbk","..kkkkkkkkkk"],
+    log:["............","..kkkkkkkkk.",".kaaaaaaaakbk","kaaaaaaaakbbk","kaaaaaaaakbwk","kaaaaaaaakbbk",".kaaaaaaaakbk","..kkkkkkkkk."],
+    plank:["............","kkkkkkkkkkkk","kaaaaaaaaaak","kabaaaaabaak","kaaaaaaaaaak","kkkkkkkkkkkk"],
+    rock:["............","....kkkk....","..kkaaaakk..",".kaaaaawaak.",".kaaaaaaaak.","kaabaaaaaaak","kaaaaaabaaak",".kkkkkkkkkk."],
+    ore:["............","....kkkk....","..kkaaaakk..",".kabbaaaaak.",".kaaaaabbak.","kaaaaaabbaak","kabbaaaaaaak",".kkkkkkkkkk."],
+    gem:["............","...kkkkkk...","..kbbaaaak..",".kbbaaaaaak.","kkkkkkkkkkkk",".kaaaaaaaak.","..kaaaaaak..","...kaaaak...","....kaak....",".....kk....."],
+    rod:["..........kk",".........kbk","........kbk.",".......kbk..","......kak...",".....kak....","...kkak.....","..kwkak.....","..kkak......",".kaak.......","kaak........","kkk........."],
+    axe:["...kkkk.....","..kaaaakk...","..kaaaaabk..","..kaaaakk...","...kkkbk....",".....kbk....",".....kbk....",".....kbk....",".....kbk....",".....kbk....",".....kkk...."],
+    pick:[".kkkkkkkkk..","kaaaaaaaaak.","kakkkbkkkak.","kk..kbk..kk.","....kbk.....","....kbk.....","....kbk.....","....kbk.....","....kbk.....","....kkk....."],
+    note:["......kkkk..","......kaak..","......kakk..","......kak...","......kak...","......kak...","...kkkkak...","..kaaaaak...","..kaaaaak...","...kkkkk...."]};
+  function icon(cv,ic,px){var g=cv.getContext("2d"),m=ICONS[ic[0]]||ICONS.coin,P=px||3,h=m.length,w=12;cv.width=w*P;cv.height=12*P;g.clearRect(0,0,cv.width,cv.height);var oy=Math.floor((12-h)/2);
+    m.forEach(function(row,y){for(var x=0;x<row.length;x++){var c=row[x],col=c==="a"?ic[1]:c==="b"?ic[2]:c==="k"?"#0b0814":c==="w"?"#fff":null;if(col){g.fillStyle=col;g.fillRect(x*P,(y+oy)*P,P,P);}}});}
+
+  /* ---- the bag screen ---- */
+  var CSS="#ukinv{position:fixed;inset:0;z-index:9600;background:rgba(6,4,12,.9);font-family:Silkscreen,ui-monospace,monospace;color:#e8e4ff;display:flex;align-items:center;justify-content:center;touch-action:pan-y}"+
+    "#ukinv .bx{width:min(720px,calc(100% - 20px));max-height:calc(100% - 24px);display:flex;flex-direction:column;background:#17122a;border:3px solid #F5C518;box-shadow:4px 4px 0 #000}"+
+    "#ukinv .hd{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:2px solid #2a2244}#ukinv .hd h2{margin:0;font-size:16px;color:#F5C518;flex:1}"+
+    "#ukinv button{font:900 11px Silkscreen,monospace;border:3px solid #000;box-shadow:2px 2px 0 #000;cursor:pointer;padding:8px 10px;background:#3DF2FF;color:#000}#ukinv .x{background:#E8505B;color:#fff}"+
+    "#ukinv .tb{display:flex;gap:4px;overflow-x:auto;padding:8px 10px;border-bottom:2px solid #2a2244;flex:none}#ukinv .tb button{background:#2a2244;color:#bdb3e6;box-shadow:none;border-width:2px;white-space:nowrap;padding:6px 8px}#ukinv .tb button.on{background:#F5C518;color:#000}#ukinv .tb b{color:#4CC38A}"+
+    "#ukinv .bd{display:flex;gap:10px;padding:10px;overflow:auto;min-height:0;flex:1}#ukinv .gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;flex:1;align-content:start}"+
+    "#ukinv .sl{position:relative;aspect-ratio:1;background:#0b0814;border:2px solid #2a2244;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:none}#ukinv .sl.on{border-color:#F5C518}#ukinv .sl.worn{border-color:#4CC38A}"+
+    "#ukinv .sl canvas{width:36px;height:36px;image-rendering:pixelated}#ukinv .sl i{position:absolute;right:3px;bottom:2px;font:700 10px Silkscreen,monospace;font-style:normal;color:#fff;text-shadow:1px 1px 0 #000}"+
+    "#ukinv .sl.empty{cursor:default;opacity:.45}#ukinv .dt{width:200px;flex:none;font:13px Tiny5,monospace}#ukinv .dt h3{font:13px Silkscreen,monospace;color:#fff;margin:6px 0}#ukinv .dt canvas{width:72px;height:72px;image-rendering:pixelated;background:#0b0814;border:2px solid #2a2244}"+
+    "#ukinv .dt .c{color:#bdb3e6;font:10px Silkscreen,monospace}#ukinv .none{color:#7d74a8;font:13px Tiny5,monospace;padding:20px 4px}"+
+    "@media (max-width:560px){#ukinv .bd{flex-direction:column}#ukinv .dt{width:auto;display:grid;grid-template-columns:72px 1fr;gap:4px 10px}#ukinv .dt canvas{grid-row:span 3}}";
+  var el=null,tab="inst",pick=null;
+  function catOf(c){return CATS.filter(function(x){return x[0]===c;})[0];}
+  function open(opt){opt=opt||{};if(!document.getElementById("ukinvcss")){var s=document.createElement("style");s.id="ukinvcss";s.textContent=CSS;document.head.appendChild(s);}
+    if(el)el.remove();el=document.createElement("div");el.id="ukinv";document.body.appendChild(el);if(opt.cat)tab=opt.cat;else{var first=CATS.filter(function(c){return list(c[0]).length;})[0];tab=first?first[0]:"inst";}pick=null;
+    el.addEventListener("click",function(e){var b=e.target.closest("button");if(e.target===el){close();return;}if(!b)return;
+      if(b.dataset.t){tab=b.dataset.t;pick=null;paint();}else if(b.dataset.i){pick=b.dataset.i;paint();}else if(b.dataset.a==="x")close();
+      else if(b.dataset.a==="wear"){wear(pick);paint();}else if(b.dataset.a==="off"){unwear(ITEMS[pick].wear);paint();}});
+    el.addEventListener("keydown",function(e){e.stopPropagation();if(e.key==="Escape")close();},true);
+    kd=function(e){if(e.key==="Escape"||e.key==="i"||e.key==="I"){e.stopImmediatePropagation();e.preventDefault();close();}};addEventListener("keydown",kd,true);
+    open.cb=opt.onClose||null;paint();}
+  var kd=null;
+  function close(){if(!el)return;el.remove();el=null;if(kd)removeEventListener("keydown",kd,true);kd=null;var cb=open.cb;open.cb=null;if(cb)cb();}
+  function paint(){if(!el)return;var L=list(tab);if(pick&&!L.some(function(x){return x.id===pick;}))pick=null;if(!pick&&L.length)pick=L[0].id;
+    var cur=L.filter(function(x){return x.id===pick;})[0],slots=Math.max(L.length,tab==="inst"?0:12);
+    var h='<div class="bx"><div class="hd"><h2>&#127890; Bag</h2><button class="x" data-a="x">Close</button></div><div class="tb">'+
+      CATS.map(function(c){var n=list(c[0]).length;return'<button data-t="'+c[0]+'" class="'+(c[0]===tab?'on':'')+'">'+c[1]+(n?' <b>'+n+'</b>':'')+'</button>';}).join("")+'</div><div class="bd"><div class="gr">';
+    if(!L.length&&tab==="inst")h+='<div class="none">No instruments bought yet. Level up for golden notes and spend them at the instrument shop.</div>';
+    for(var i=0;i<slots;i++){var x=L[i];h+=x?'<button class="sl'+(x.id===pick?' on':'')+(x.item.wear&&worn(x.item.wear)===x.id?' worn':'')+'" data-i="'+x.id+'" title="'+x.item.l+'"><canvas data-ic="'+i+'"></canvas>'+(x.n>1?'<i>'+x.n+'</i>':'')+'</button>':'<div class="sl empty"></div>';}
+    h+='</div>';
+    if(cur){var it=cur.item,w=it.wear&&worn(it.wear)===cur.id;h+='<div class="dt"><canvas class="big"></canvas><h3>'+it.l+(cur.n>1?' &times;'+cur.n:'')+'</h3><div class="c">'+(catOf(it.cat)||["",""])[1]+(w?' · worn (shows on your character soon)':'')+'</div><div>'+(it.desc||"")+'</div>'+
+      (it.wear?'<div>'+(w?'<button data-a="off">Take off</button>':'<button data-a="wear">Wear</button>')+'</div>':'')+'</div>';}
+    else if(tab!=="inst")h+='<div class="dt"><div class="none">Nothing here yet.</div></div>';
+    el.innerHTML=h+'</div></div>';
+    el.querySelectorAll("canvas[data-ic]").forEach(function(c){icon(c,L[+c.dataset.ic].item.icon,3);});var bg=el.querySelector("canvas.big");if(bg&&cur)icon(bg,cur.item.icon,6);}
+  window.addEventListener("ukinv",function(){if(el)paint();});
+  /* I opens the bag anywhere it's loaded, unless you're typing or something else has the keys */
+  addEventListener("keydown",function(e){if(el||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;if(e.code!=="KeyI")return;var t=e.target;if(t&&/INPUT|TEXTAREA|SELECT/.test(t.tagName)||t&&t.isContentEditable)return;if(!document.getElementById("uw"))return;e.preventDefault();open();});
+
+  load();
+  return{KEY:KEY,ITEMS:ITEMS,CATS:CATS,add:add,take:take,count:count,has:function(id){return count(id)>0;},list:list,wear:wear,unwear:unwear,worn:worn,open:open,close:close,isOpen:function(){return !!el;},icon:icon,on:function(f){fns.push(f);},
+    /* tests and the owner */
+    reset:function(){try{localStorage.removeItem(KEY);}catch(e){}fire();}};
+})();

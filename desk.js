@@ -37,6 +37,8 @@ var DESK=(function(){
     if(window.UKPERF){var P=UKPERF;P.TRACK.forEach(function(r,i){var g="Level "+(i+1)+" · "+r[1];add("perf",g,"perf:xp:"+i,"XP to reach it",P.XPT[i],{kind:"num"});add("perf",g,"perf:lab:"+i,"Unlock",r[0]);add("perf",g,"perf:kind:"+i,"Kind",r[1]);});
       P.CLAP.forEach(function(c,i){add("perf","Applause-o-meter (XP per song)","perf:clap:"+i,c.n,c.xp,{kind:"num"});});
       add("perf","General XP","perf:tourxp","XP per new game on the tour (doubled on opening weekend)",150,{kind:"num"});}
+    /* the bag: every item's name and description */
+    if(window.UKINV){var CN={};UKINV.CATS.forEach(function(c){CN[c[0]]=c[1];});Object.keys(UKINV.ITEMS).forEach(function(id){var it=UKINV.ITEMS[id];add("inv",CN[it.cat]||it.cat,"inv:l:"+id,id+" · name",it.l);add("inv",CN[it.cat]||it.cat,"inv:d:"+id,id+" · description",it.desc);});}
     return F;}
 
   function cur(f){var e=D.e[f.k];return e&&!e.inGame&&e.v!==undefined?e.v:f.val;}
@@ -51,8 +53,8 @@ var DESK=(function(){
   function notesOf(){return Object.keys(D.notes).filter(function(k){return String(D.notes[k]||"").trim();});}
 
   function revText(F,n){var P=pending(F),out=["UNHOLY KEYS · STORY & REWARDS DESK · REVISION "+n,"Game version "+(window.PAGE_VERSION||document.title.match(/\d+\.\d+\.\d+/)||"")+" · "+new Date().toLocaleString(),""];
-    var bySec={story:"STORYLINE",hub:"EVENT CENTER",perf:"REWARDS TRACK"};
-    ["story","hub","perf"].forEach(function(sec){var L=P.filter(function(f){return f.sec===sec;});var nt=String(D.notes[sec]||"").trim();if(!L.length&&!nt)return;out.push("## "+bySec[sec]);
+    var bySec={story:"STORYLINE",hub:"EVENT CENTER",perf:"REWARDS TRACK",inv:"ITEMS"};
+    ["story","hub","perf","inv"].forEach(function(sec){var L=P.filter(function(f){return f.sec===sec;});var nt=String(D.notes[sec]||"").trim();if(!L.length&&!nt)return;out.push("## "+bySec[sec]);
       L.forEach(function(f){out.push("• "+f.grp+" › "+f.label+"  ["+f.k+"]");out.push("  WAS: "+f.val);out.push("  NOW: "+D.e[f.k].v);});
       if(nt){out.push("  Notes: "+nt.replace(/\n/g,"\n  "));}out.push("");});
     var g=String(D.notes.general||"").trim();if(g){out.push("## GENERAL NOTES");out.push(g);out.push("");}
@@ -69,7 +71,7 @@ var DESK=(function(){
   function fetchLog(){if(LOG)return;LOG=[];fetch("desk-log.json?t="+Date.now()).then(function(r){return r.ok?r.json():[];}).then(function(j){LOG=Array.isArray(j)?j:[];render();}).catch(function(){});}
 
   function render(el){if(el)host=el;if(!host)return;fetchLog();var F=fields(),swept=sweep(F),P=pending(F),R=revs();
-    var TABS=[["story","Storyline"],["hub","Event center"],["perf","Rewards track"],["revs","Revisions"]];
+    var TABS=[["story","Storyline"],["hub","Event center"],["perf","Rewards track"],["inv","Items"],["revs","Revisions"]];
     var h='<div class="dk"><div class="dk-top"><div><h2>Story &amp; rewards desk</h2><div class="dk-sub">Edit any line, level or unlock. Your changes stay on this device until they’re in the game.</div></div>'+
       '<div class="dk-send"><span class="dk-cnt">'+cntTxt(P)+'</span><button class="ok" data-a="send">&#128228; Send revision '+((R.length?R[0].n:0)+1)+' to Claude</button></div></div>'+
       '<div class="dk-msg"'+(swept?'':' style="display:none"')+'>'+(swept?swept+' of your changes are in the game now: ticked off.':'')+'</div>'+
