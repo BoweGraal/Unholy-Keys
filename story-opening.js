@@ -21,12 +21,16 @@ var UKSTORY=(function(){
     {prop:"notes",hide:true},{shake:700,amt:2},{wait:500},   /* the song cuts out as the train brakes */
     {emote:"partner",icon:"exclaim",ms:1000},
     {face:"partner",dir:3},
-    {say:"partner",text:"{you}! This is our stop!"},
+    {say:"partner",text:"{you}! I'm so excited! This is our stop!"},
     {prop:"buds",hide:true},
     {all:[{walk:"partner",to:[163,118],speed:60},{wait:300}]},   /* grabs you */
     {face:"you",dir:1},
-    {say:"you",text:"The song wasn't even over!"},
-    {say:"partner",text:"Then finish it on the big screen. Come on, the doors!"},
+    {say:"you",text:"Already? The song isn't even over!"},
+    {say:"partner",text:"Then let's finish it in the arcade. This new place is so cool, every game syncs to the music!"},
+    {say:"you",text:"Really? What do you mean?"},
+    {say:"partner",text:"Just bring those songs with you, we can add them to the playlist and I'll show you."},
+    {say:"you",text:"Really? I've been looking for a way to play some of my music, alright let's do it."},
+    {say:"partner",text:"We'll do much more than that, let's go!"},
     {prop:"seat",hide:true},
     {all:[{walk:"partner",to:[-20,150],speed:70},{walk:"you",to:[-10,146],speed:66},{fade:"out",ms:1600}]},
 
@@ -37,18 +41,14 @@ var UKSTORY=(function(){
     {all:[{walk:"partner",to:[222,104],speed:72},{walk:"you",to:[206,110],speed:68}]},
     {all:[{walk:"partner",to:[290,24],speed:60},{walk:"you",to:[276,30],speed:58},{fade:"out",ms:1500}]},
 
-    /* ---- 3. the event center ---- */
+    /* ---- 3. the event center: up to the doors, they open, and you walk in yourself (the event center, hub.js, takes over) ---- */
     {scene:"bg_event_plaza"},
     {actor:"you",look:"you",x:150,y:176,dir:2},{actor:"partner",look:"partner",x:172,y:176,dir:2},
     {fade:"in",ms:900},
     {all:[{walk:"you",to:[150,150],speed:40},{walk:"partner",to:[172,150],speed:40}]},
     {title:"The Event Center",ms:2000},
-    {face:"partner",dir:3},
-    {say:"partner",text:"The raceway's on the right, the arcade's straight ahead, and Beat Battle VR is on the left."},
-    {face:"you",dir:1},
-    {say:"you",text:"Where first?"},
-    {say:"partner",text:"All of it. Let's check out every zone."},
-    {fade:"out",ms:900}
+    {shake:300,amt:1},{wait:300},   /* the doors slide open */
+    {all:[{walk:"you",to:[150,120],speed:36},{walk:"partner",to:[172,120],speed:36},{fade:"out",ms:900}]}
   ];}
 
   /* after every zone: the partner got you a two-minute spot at the lounge (the choice comes after this) */

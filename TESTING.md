@@ -1688,6 +1688,61 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.729
+Prize tokens: 1 for getting to the end of a Minigame Music Show or Key Quest game, 1 more for winning it.
+
+## v1.82.728
+Prize tokens from shows and Key Quest.
+- Minigame Music Show: when a show of 2+ songs finishes, you get 1 token for getting to the end and 1 more for winning, with a toast. It needs 2+ players in the standings. Not tested end to end (needs a real show).
+- Key Quest: the end screen shows "+N prize tokens". 1 for getting to the end, 1 more for winning (practice against bots too). Paid once per game.
+- Token and prize counter text now say where tokens come from.
+
+## v1.82.727
+Prize previews.
+- Prize counter: every prize has a looping preview of your own character using it: the headset turning you into a hero and back, bouncing on the trampoline with an arcade-goer, the boombox, rope tricks, glow sticks, the toy car and helicopter going round you, the three of you on the couch. Dance unlocks play the real dance, cycling its moves with the name over the top.
+- Prizes not in stock yet show their name, description and preview, greyed out, with "In stock at performer level N".
+- Bag: picking a prize shows the same preview instead of the still icon.
+
+## v1.82.726
+More prizes, and free dances to win.
+- Toy car (level 2): Drive. The controls move the car while you stand with the remote, and the camera follows it. It bumps into things and can't go more than about 170 px from you. E picks it up.
+- Toy helicopter (level 6): Fly. It goes over everything, with a shadow on the floor and the rotor spinning. E lands it.
+- Portable couch (level 4): Put down. You sit in the middle, your partner on the left, and the nearest arcade-goer walks over for the right seat. Walk to get up; E next to it sits you back down. Use it again to pack it up. (Walkable places only for now, not the show floor.)
+- Free dances to win, in a new Dances tab in the bag: Lighter → Lighters up (level 0), Fedora → MJ (level 4), Zombie mask → Thriller (level 7), Light-up shoes → Shuffle (level 10). Until you own the item, the dance button is greyed with a lock and tapping it says where to win it. The game's random dance picks skip locked ones. Players with everything open (free) keep them all.
+- Prize counter: in stock first, then "coming soon" in level order.
+
+## v1.82.725
+The prize counter (event center lobby, top right) and five prizes. Each costs 1 prize token; use them from the Bag while walking about.
+- VR headset (stock from the start): Put on. You turn into a random Beat Battle hero for 10 seconds, with a poof at the start and the end. Reusable.
+- Trampoline (from the start): Throw down. It lands under you, and anyone standing on it bounces for 20 seconds. Nearby arcade-goers run over and jump too, then go back to pacing. It blinks before it vanishes, and is used up.
+- Boombox (level 3): held over your head, you rock out at 120 bpm. The speakers thump and notes fly out. Use it again to put it down.
+- Jump rope (level 5): a skipping routine (skip, criss-cross, double under, side swing, run and skip). The rope goes over your head and under your feet; you can walk while skipping.
+- Glow sticks (level 8): a rave routine (windmill, butterfly, figure eight, tracers, fan) with light trails.
+- Holding one of the boombox, rope or glow sticks puts the others away.
+- Prizes above your level show as "Coming soon · in stock at level N".
+- Desk Items tab: each prize's token cost and stock level, plus the counter's three lines.
+
+## v1.82.724
+The bag (inventory), new inv.js.
+- Event center, instrument shop, anywhere you walk about: a Bag button top right, or I. Esc / I / B closes it; you can't walk while it's open.
+- Venue menu: new Bag button next to Shop.
+- Tabs: Instruments (what you bought at the shop), Clothes, Fishing, Lumber, Mining, Tools, Items, Tokens & keys. Tap a slot for its picture and description; counts show on stacks.
+- The event center prize (shirt + prize token) now goes in the bag. Anything from the old v723 save moves over by itself.
+- Clothes: Wear / Take off (only marked for now, not drawn on your character yet).
+- Fishing, lumber and mining items are in the catalog ready for those parts of the game. Test: UKINV.add('fish_bass',3) in the console.
+- The bag syncs with your account. Fixed: signing in on a new device was also losing the higher main-level XP and the merged hero unlocks.
+- Desk: new Items tab to rename items and edit their descriptions.
+
+## v1.82.723
+Story desk revision 1.
+- Subway: the new longer talk (excited partner, the arcade that syncs to your music, bring your songs).
+- The plaza: up to the doors, title card, the doors open and you walk in yourself.
+- Lobby: a host in the middle ("!" over them). First talk: the raceway / arcade / VR line with the shirt + prize token, then "Alright, where to first?" and "Whatever you think." Talking again gives a short reminder.
+- Arcade-goers pace about the lobby, arcade, raceway and VR room; walk up and Talk for a line (chat1..chat8, editable on the desk).
+- Beat all three zones: toast for the Event Center shirt + 1 prize token (kept in uk_items).
+- Desk: revision 1 shows as built; ticked-off lines show the game's text. New event center lines are on the Event center tab.
+- Art studio: no more "permission denied for table studio_items" toast. Run supabase/studio.sql again in Supabase to fix the tracker itself.
+
 ## v1.82.722: Story & rewards desk (art studio tab 7); character no longer changes during the story
 - New art studio tab: 7 · Story & rewards desk. It reads the words and numbers live from the game and lets you edit any of them:
   - Storyline: every spoken line and title card, scene by scene (subway, gig offer, turning it down, lounge, cabin talk).

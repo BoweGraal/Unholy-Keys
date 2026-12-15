@@ -44,7 +44,7 @@ canvas{image-rendering:pixelated}
 .pe-fs.pe-touch .pe-fs-top label{font-size:10px;white-space:nowrap}.pe-fs.pe-touch .pe-fs-top input[type=range]{width:80px}
 .pe-fs.pe-touch .pe-fs-p .spec{font-size:11px}
 </style>
-<script src="dlg.js?v=1.82.722"></script>
+<script src="dlg.js?v=1.82.729"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="supabase-config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -143,6 +143,7 @@ details.help{margin:18px 0 0;background:var(--panel);border:2px solid var(--line
 <script src="slots-town.js"></script>
 <script src="kart.js"></script>
 <script src="perf.js"></script>
+<script src="inv.js"></script>
 <script src="story-opening.js"></script>
 <script src="hub.js"></script>
 <script src="desk.js"></script>
@@ -369,7 +370,7 @@ async function load(){if(!SB||!me)return;if(loading)return loading;loading=(asyn
     const err=it.error||su.error||lg.error;if(err)throw err;const o={},get=k=>o[k]||(o[k]={st:"todo",subs:[],log:[]});
     it.data.forEach(r=>get(r.key).st=r.st);su.data.forEach(r=>get(r.key).subs.push({path:r.path,by:r.by_name,at:Date.parse(r.at),n:r.note,w:r.w,h:r.h}));lg.data.forEach(r=>get(r.key).log.push({by:r.by_name,at:Date.parse(r.at),k:r.kind,t:r.note}));
     const need=su.data.map(r=>r.path).filter(p=>!URLS[p]);for(let i=0;i<need.length;i+=200){const r=await SB.storage.from("studio").createSignedUrls(need.slice(i,i+200),6*3600);(r.data||[]).forEach(x=>{if(x.signedUrl)URLS[x.path]=x.signedUrl;});}
-    DOCS=o;paint();}catch(e){toast("Couldn't load the tracker: "+(e&&e.message||""),1);}finally{loading=null;}})();return loading;}
+    DOCS=o;paint();}catch(e){{var m=String(e&&e.message||"");if(/permission denied for table/.test(m)){if(!window.__trkWarned){window.__trkWarned=1;console.warn("tracker: run supabase/studio.sql again to grant table access",m);}}else toast("Couldn't load the tracker: "+m,1);}}finally{loading=null;}})();return loading;}
 let liveT=null;function live(){if(!SB)return;SB.channel("studio").on("postgres_changes",{event:"*",schema:"public",table:"studio_items"},()=>{clearTimeout(liveT);liveT=setTimeout(load,400);}).on("postgres_changes",{event:"*",schema:"public",table:"studio_subs"},()=>{clearTimeout(liveT);liveT=setTimeout(load,400);}).subscribe();
   setInterval(()=>{if(document.visibilityState==="visible")load();},60000);}   /* (and a check every minute, in case live updates aren't on) */
 

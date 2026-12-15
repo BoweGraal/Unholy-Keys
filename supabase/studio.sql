@@ -95,6 +95,9 @@ end $$;
 
 revoke all on function studio_submit(text, text, text, int, int), studio_mark(text, text, text), studio_set_member(text, text, text) from public, anon;
 grant execute on function studio_submit(text, text, text, int, int), studio_mark(text, text, text), studio_set_member(text, text, text), studio_me(), studio_role() to authenticated;
+-- the tables themselves: newer Supabase projects don't grant these by default ("permission denied for table studio_items"); RLS above still decides who sees what
+grant usage on schema public to authenticated;
+grant select on studio_members, studio_items, studio_subs, studio_log to authenticated;
 
 -- live updates on the page
 do $$ begin

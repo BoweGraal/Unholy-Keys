@@ -27,7 +27,8 @@ var DESK=(function(){
         if(st.say){n++;add("story",sc[1],"story:"+sc[0]+":"+i,"Line "+n+" · "+st.say+(part?" · "+part:""),st.text,{who:st.say});}
         if(st.title){add("story",sc[1],"story:"+sc[0]+":"+i+":t","Title card",st.title,{who:"title"});if(st.sub)add("story",sc[1],"story:"+sc[0]+":"+i+":s","Title card, small line",st.sub,{who:"title"});}});});}
     /* the event center: the partner's and hosts' lines, each zone's welcome, section intros, game how-tos */
-    if(window.HUB&&HUB.LINES){var LN={lobby1:"Partner, first time in the lobby",lobby2:"Partner, then",tourDone:"Host, tour already done",follow1:"Host, starting the tour",followN:"Host, the next section",letsGo:"Partner, before a game",lastGo:"Partner, before the last game",backMore:"Host, back from a game ({left} = games left)",backWelcome:"Host, back with nothing left",byeLeft:"Host, zone done ({zone}, {left} = zones left)",byeAll:"Host, all zones done ({partner})",partnerAsk:"Partner, all done: the show"};
+    if(window.HUB&&HUB.LINES){var LN={lobby1:"Partner, first time in the lobby",lobby2:"Partner, then",tourDone:"Host, tour already done",follow1:"Host, starting the tour",followN:"Host, the next section",letsGo:"Partner, before a game",lastGo:"Partner, before the last game",backMore:"Host, back from a game ({left} = games left)",backWelcome:"Host, back with nothing left",byeLeft:"Host, zone done ({zone}, {left} = zones left)",byeAll:"Host, all zones done ({partner})",partnerAsk:"Partner, all done: the show",hostHi:"Lobby host, first talk",hostYou:"You, answering the host",hostPartner:"Partner, then",hostAgain:"Lobby host, talking again",hostDone:"Lobby host, all three beaten",reward:"The prize message (shirt + token)",prizeHi:"Prize counter, hello",prizeGot:"Prize counter, after you buy",prizeBroke:"Prize counter, not enough tokens"};
+      for(var ci=1;ci<=30;ci++)LN["chat"+ci]="Arcade-goer chat "+ci+" (walking about; leave empty to drop it)";
       Object.keys(HUB.LINES).forEach(function(k){add("hub","Lines",'hub:line:'+k,LN[k]||k,HUB.LINES[k]);});
       (HUB.ZONES||[]).forEach(function(z){add("hub",z.l,"hub:hi:"+z.id,z.host+": welcome",z.hi);
         z.cards.forEach(function(c){if(HUB.INTRO&&HUB.INTRO[c.id]!==undefined)add("hub",z.l,"hub:intro:"+c.id,c.l+": the host's intro",HUB.INTRO[c.id]);
@@ -36,18 +37,25 @@ var DESK=(function(){
     if(window.UKPERF){var P=UKPERF;P.TRACK.forEach(function(r,i){var g="Level "+(i+1)+" · "+r[1];add("perf",g,"perf:xp:"+i,"XP to reach it",P.XPT[i],{kind:"num"});add("perf",g,"perf:lab:"+i,"Unlock",r[0]);add("perf",g,"perf:kind:"+i,"Kind",r[1]);});
       P.CLAP.forEach(function(c,i){add("perf","Applause-o-meter (XP per song)","perf:clap:"+i,c.n,c.xp,{kind:"num"});});
       add("perf","General XP","perf:tourxp","XP per new game on the tour (doubled on opening weekend)",150,{kind:"num"});}
+    if(window.HUB&&HUB.PRIZES)HUB.PRIZES.forEach(function(q){add("inv","Prize counter (token prices)","inv:cost:"+q.id,q.id+" · costs (tokens)",q.cost,{kind:"num"});add("inv","Prize counter (token prices)","inv:lv:"+q.id,q.id+" · in stock at level",q.lv|0,{kind:"num"});});
+    /* the bag: every item's name and description */
+    if(window.UKINV){var CN={};UKINV.CATS.forEach(function(c){CN[c[0]]=c[1];});Object.keys(UKINV.ITEMS).forEach(function(id){var it=UKINV.ITEMS[id];add("inv",CN[it.cat]||it.cat,"inv:l:"+id,id+" · name",it.l);add("inv",CN[it.cat]||it.cat,"inv:d:"+id,id+" · description",it.desc);});}
     return F;}
 
-  function cur(f){var e=D.e[f.k];return e&&e.v!==undefined?e.v:f.val;}
+  function cur(f){var e=D.e[f.k];return e&&!e.inGame&&e.v!==undefined?e.v:f.val;}
   /* an edit the game now matches: it's in, tick it off */
-  function sweep(F){var done=0;F.forEach(function(f){var e=D.e[f.k];if(e&&e.v===f.val&&e.was!==f.val){e.inGame=Date.now();done++;}});save(D);return done;}
+  /* ticked off when the game's text matches, or when desk-log.json says that revision was built (lines Claude moved or split
+     won't match word for word) */
+  function sweep(F){var done=0,built={};(LOG||[]).forEach(function(x){if(x.status==="built")built[x.rev]=1;});
+    F.forEach(function(f){var e=D.e[f.k];if(e&&!e.inGame&&e.v===f.val&&e.was!==f.val){e.inGame=Date.now();done++;}});
+    Object.keys(D.e).forEach(function(k){var e=D.e[k];if(e&&!e.inGame&&e.rev&&built[e.rev]){e.inGame=Date.now();done++;}});save(D);return done;}
   function pending(F){return F.filter(function(f){var e=D.e[f.k];return e&&!e.inGame&&e.v!==f.val;});}
   function cntTxt(P){var nw=P.filter(function(f){return !D.e[f.k].rev;}).length,sent=P.length-nw;return(nw?nw+" new change"+(nw===1?"":"s"):"No new changes")+(sent?" · "+sent+" sent, not in the game yet":"");}
   function notesOf(){return Object.keys(D.notes).filter(function(k){return String(D.notes[k]||"").trim();});}
 
   function revText(F,n){var P=pending(F),out=["UNHOLY KEYS · STORY & REWARDS DESK · REVISION "+n,"Game version "+(window.PAGE_VERSION||document.title.match(/\d+\.\d+\.\d+/)||"")+" · "+new Date().toLocaleString(),""];
-    var bySec={story:"STORYLINE",hub:"EVENT CENTER",perf:"REWARDS TRACK"};
-    ["story","hub","perf"].forEach(function(sec){var L=P.filter(function(f){return f.sec===sec;});var nt=String(D.notes[sec]||"").trim();if(!L.length&&!nt)return;out.push("## "+bySec[sec]);
+    var bySec={story:"STORYLINE",hub:"EVENT CENTER",perf:"REWARDS TRACK",inv:"ITEMS"};
+    ["story","hub","perf","inv"].forEach(function(sec){var L=P.filter(function(f){return f.sec===sec;});var nt=String(D.notes[sec]||"").trim();if(!L.length&&!nt)return;out.push("## "+bySec[sec]);
       L.forEach(function(f){out.push("• "+f.grp+" › "+f.label+"  ["+f.k+"]");out.push("  WAS: "+f.val);out.push("  NOW: "+D.e[f.k].v);});
       if(nt){out.push("  Notes: "+nt.replace(/\n/g,"\n  "));}out.push("");});
     var g=String(D.notes.general||"").trim();if(g){out.push("## GENERAL NOTES");out.push(g);out.push("");}
@@ -61,10 +69,10 @@ var DESK=(function(){
     try{navigator.clipboard.writeText(txt).then(function(){done(true);},function(){done(false);});}catch(e){done(false);}}
 
   var host=null;function msg(t){var m=host&&host.querySelector(".dk-msg");if(m){m.textContent=t;m.style.display="block";}}
-  function fetchLog(){if(LOG)return;LOG=[];fetch("desk-log.json?t="+Date.now()).then(function(r){return r.ok?r.json():[];}).then(function(j){LOG=Array.isArray(j)?j:[];if(tab==="revs")render();}).catch(function(){});}
+  function fetchLog(){if(LOG)return;LOG=[];fetch("desk-log.json?t="+Date.now()).then(function(r){return r.ok?r.json():[];}).then(function(j){LOG=Array.isArray(j)?j:[];render();}).catch(function(){});}
 
   function render(el){if(el)host=el;if(!host)return;fetchLog();var F=fields(),swept=sweep(F),P=pending(F),R=revs();
-    var TABS=[["story","Storyline"],["hub","Event center"],["perf","Rewards track"],["revs","Revisions"]];
+    var TABS=[["story","Storyline"],["hub","Event center"],["perf","Rewards track"],["inv","Items"],["revs","Revisions"]];
     var h='<div class="dk"><div class="dk-top"><div><h2>Story &amp; rewards desk</h2><div class="dk-sub">Edit any line, level or unlock. Your changes stay on this device until they’re in the game.</div></div>'+
       '<div class="dk-send"><span class="dk-cnt">'+cntTxt(P)+'</span><button class="ok" data-a="send">&#128228; Send revision '+((R.length?R[0].n:0)+1)+' to Claude</button></div></div>'+
       '<div class="dk-msg"'+(swept?'':' style="display:none"')+'>'+(swept?swept+' of your changes are in the game now: ticked off.':'')+'</div>'+
