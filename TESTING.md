@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.713: Hair editor full screen works on iPhone and iPad
+- On a touch device: Save draft › Submit for approval and Done are on their own row at the top. The colours and tools are one slim row underneath that you swipe sideways (colour swatches only, no labels).
+- New pair tabs: Front ↔ / Side ↔ / Back ↔ / Front · Back / All 8. On a phone it opens on one mirror pair at a time, as big as the screen allows: stacked upright, side by side when sideways. A tablet or computer opens on All 8.
+- Each panel is sized to fill its box, keeping the 20 × 22 shape, and resizes when you rotate. Drawing doesn't scroll the page.
+- Check: iPhone → art studio → a hair → Full screen. You should get big panels you can paint with a finger. Try the tabs and rotating, and the same on an iPad.
+
 ## v1.82.712: Hair editor: mirror pairs, paired layout, Save draft › Submit for approval
 - Full screen lays the 8 frames out in mirror pairs: each column is a facing over its mirror (front-right over front-left, right over left, back-right over back-left), with front over back at the end. On a narrow screen the pairs sit side by side in rows.
 - Mirror pairs (on by default): paint or erase a pixel in one facing and its pair gets the same pixel, flipped. "Copy right → left" and "Copy left → right" make a whole side an exact flipped copy of the other.
