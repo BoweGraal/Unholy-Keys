@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.715: No flashing between the story cutscene and the event center
+- When the opening cutscene ends, the screen goes black straight away and stays black while the next page loads. The venue page stays black (no main menu or practice floor showing through) until the event center is drawn, then shows it. The same for the lounge gig: black until you're on stage.
+- Check: play the opening through to the end. It should be one cut from the cutscene to the event center, with no flashes.
+
 ## v1.82.714: Free dance on PC: sticks off your dancer, snappier WASD
 - With a mouse, the two dance sticks sit out at the sides (just inside the move and dance lists) instead of in the middle over your dancer. They're smaller and see-through until you hover or use one. The hand rings sit above each stick, and the move name sits under them.
 - WASD / arrows: a tap still sways you, but holding a key reaches the edge in about a quarter of a second (it was about 1.2 s), so walking starts almost straight away.
