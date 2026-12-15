@@ -1688,10 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.729
+Tokens: 1 for getting to the end of a show or Key Quest game, 1 more for winning (replaces the 3 / 2 / 1 payout below).
+
 ## v1.82.728
 Prize tokens from shows and Key Quest.
-- Minigame Music Show: when a show of 2+ songs finishes, you get tokens by your place in the show standings (1st 3, 2nd 2, 3rd 1, anyone else who scored 1). There's a toast. It needs 2+ players in the standings. Not tested end to end (needs a real show).
-- Key Quest: the end screen shows "+N prize tokens". Live games pay 3 / 2 / 1 / 1 by place (2+ players); a practice game against bots pays 1 for a win. Paid once per game.
+- Minigame Music Show: when a show of 2+ songs finishes, you get 1 token for getting to the end and 1 more for winning, with a toast. It needs 2+ players in the standings. Not tested end to end (needs a real show).
+- Key Quest: the end screen shows "+N prize tokens". 1 for getting to the end, 1 more for winning (practice against bots too). Paid once per game.
 - Token and prize counter text now say where tokens come from.
 
 ## v1.82.727
