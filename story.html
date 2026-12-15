@@ -63,16 +63,17 @@ a{color:var(--dim)}
   </div>
   <div class="panel p2" id="pB"></div>
 </div>
-<script src="dlg.js?v=1.82.724"></script>
-<script src="px8.js?v=1.82.724"></script>
-<script src="assets.js?v=1.82.724"></script>
-<script src="art.js?v=1.82.724"></script>
-<script src="slots-world.js?v=1.82.724"></script>
-<script src="cutscene.js?v=1.82.724"></script>
-<script src="story-opening.js?v=1.82.724"></script>
-<script src="inv.js?v=1.82.724"></script>
-<script src="world.js?v=1.82.724"></script>
-<script src="hub.js?v=1.82.724"></script>
+<script src="dlg.js?v=1.82.725"></script>
+<script src="px8.js?v=1.82.725"></script>
+<script src="assets.js?v=1.82.725"></script>
+<script src="art.js?v=1.82.725"></script>
+<script src="slots-world.js?v=1.82.725"></script>
+<script src="cutscene.js?v=1.82.725"></script>
+<script src="story-opening.js?v=1.82.725"></script>
+<script src="hero.js?v=1.82.725"></script>
+<script src="inv.js?v=1.82.725"></script>
+<script src="world.js?v=1.82.725"></script>
+<script src="hub.js?v=1.82.725"></script>
 <script>
 (function(){
   var LK=ART.looks,O=LK.OPTS;
@@ -185,7 +186,7 @@ a{color:var(--dim)}
   function csOpts(done){var c0=C[0],c1=C[1];return{names:{you:c0.name||"You",partner:c1.name||"Riley"},looks:{you:c0.look,partner:c1.look,youHair:LK.colOf(c0.look,"hair"),partnerHair:LK.colOf(c1.look,"hair")},onDone:done};}
   function back(){C[0].ready=C[1].ready=false;render();if(/[?&]hub/.test(location.search))try{history.replaceState(null,"",location.pathname);}catch(e){}}
   function cover(){var c=document.createElement("div");c.style.cssText="position:fixed;inset:0;background:#000;z-index:2147483647";document.body.appendChild(c);}   /* black from the cutscene's last frame to the next page: no flash of this page */
-  function hub(){cover();persist();location.href="venue.html?v=1.82.724&practice&hub=1";return;HUB.start({names:{you:C[0].name||"You",partner:C[1].name||"Riley"},looks:{you:C[0].look,partner:C[1].look},onDone:gig});}
+  function hub(){cover();persist();location.href="venue.html?v=1.82.725&practice&hub=1";return;HUB.start({names:{you:C[0].name||"You",partner:C[1].name||"Riley"},looks:{you:C[0].look,partner:C[1].look},onDone:gig});}
   function cabin(played){UKCS.play(UKSTORY.cabinTrip(played),csOpts(back));}
   /* the gig: the partner got you a two-minute spot at the lounge. Play it, or turn it down (you can always play later) */
   var GIG_INST=[["bassoon","Bassoon","Warm and woody"],["trumpet","Trumpet","Bright and bold"],["guitar-electric","Guitar","Electric, rings out"]],
@@ -205,8 +206,8 @@ a{color:var(--dim)}
     /* a new performer starts on the track (made before anything else is saved, so they aren't counted as an old player) */
     if(!ls("uk_perf"))ls("uk_perf",JSON.stringify({xp:0,songs:0,best:null,hist:[],stats:{},grand:0,test:0}));
     var se={};try{se=JSON.parse(ls("uk_session")||"{}")||{};}catch(e){}se.S=se.S||{};se.S.eng=inst;se.S.mode=mode;ls("uk_session",JSON.stringify(se));ls("uk_gig_inst",inst);
-    ls("uk_story_perf","gig");cover();location.href="venue.html?v=1.82.724&practice&perform=1";}
-  if(/[?&]hub/.test(location.search)){var atq=(location.search.match(/[?&]at=([a-z]+)/)||[])[1];location.replace("venue.html?v=1.82.724&practice&hub=1"+(atq?"&at="+atq:""));}   /* the event center runs in the venue (its games play there) */
+    ls("uk_story_perf","gig");cover();location.href="venue.html?v=1.82.725&practice&perform=1";}
+  if(/[?&]hub/.test(location.search)){var atq=(location.search.match(/[?&]at=([a-z]+)/)||[])[1];location.replace("venue.html?v=1.82.725&practice&hub=1"+(atq?"&at="+atq:""));}   /* the event center runs in the venue (its games play there) */
   if(/[?&]gig/.test(location.search))setTimeout(gig,50);   /* every zone done: the lounge gig */
   if(/[?&]cabin/.test(location.search))setTimeout(function(){cabin(ls("uk_story_perf")==="played");},50);   /* back from the gig */
   document.getElementById("start").onclick=start;window.__newgame={C:C,nav:nav,get mode(){return MODE;}};

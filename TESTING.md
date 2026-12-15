@@ -1688,6 +1688,17 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.725
+The prize counter (event center lobby, top right) and five prizes. Each costs 1 prize token; use them from the Bag while walking about.
+- VR headset (stock from the start): Put on. You turn into a random Beat Battle hero for 10 seconds, with a poof at the start and the end. Reusable.
+- Trampoline (from the start): Throw down. It lands under you, and anyone standing on it bounces for 20 seconds. Nearby arcade-goers run over and jump too, then go back to pacing. It blinks before it vanishes, and is used up.
+- Boombox (level 3): held over your head, you rock out at 120 bpm. The speakers thump and notes fly out. Use it again to put it down.
+- Jump rope (level 5): a skipping routine (skip, criss-cross, double under, side swing, run and skip). The rope goes over your head and under your feet; you can walk while skipping.
+- Glow sticks (level 8): a rave routine (windmill, butterfly, figure eight, tracers, fan) with light trails.
+- Holding one of the boombox, rope or glow sticks puts the others away.
+- Prizes above your level show as "Coming soon · in stock at level N".
+- Desk Items tab: each prize's token cost and stock level, plus the counter's three lines.
+
 ## v1.82.724
 The bag (inventory), new inv.js.
 - Event center, instrument shop, anywhere you walk about: a Bag button top right, or I. Esc / I / B closes it; you can't walk while it's open.

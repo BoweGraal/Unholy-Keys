@@ -115,17 +115,76 @@ var WORLD=(function(){
       if(sayT&&now>sayT){say.style.display="none";sayT=0;}if(toastT&&now>toastT){toastEl.style.display="none";toastT=0;}
       draw(now);}
     function R(x,y,w,h,c){g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h);}
-    function person(L,x,y,obj,dir){var stt={dir:dir|0};if(obj){var wk=ART.walkStep(obj.w,x,y,performance.now(),1);if(wk){var wp=ART.walkPose(wk);stt={dir:wk.face|0,legL:wp.legL,legR:wp.legR,legLenL:wp.legLenL,legLenR:wp.legLenR,armL:wp.armL,armR:wp.armR,lenL:wp.lenL,lenR:wp.lenR,bob:wp.bob};obj.dir=wk.face|0;}else stt={dir:obj.dir|0};}
-      try{if(ART.footShadow)ART.footShadow(g,x,y,1,0);ART.drawChar(g,x,y-2,1,L,stt);}catch(e){}}
+    function person(L,x,y,obj,dir,ph,extra){var hp=Math.max(hop(x,y,performance.now(),ph),extra||0);var stt={dir:dir|0};if(obj){var wk=ART.walkStep(obj.w,x,y,performance.now(),1);if(wk){var wp=ART.walkPose(wk);stt={dir:wk.face|0,legL:wp.legL,legR:wp.legR,legLenL:wp.legLenL,legLenR:wp.legLenR,armL:wp.armL,armR:wp.armR,lenL:wp.lenL,lenR:wp.lenR,bob:wp.bob};obj.dir=wk.face|0;}else stt={dir:obj.dir|0};}
+      try{if(ART.footShadow)ART.footShadow(g,x,y,1,0);ART.drawChar(g,x,y-2-hp,1,L,stt);}catch(e){}}
+    /* the VR headset (inv.js): you're a random Beat Battle hero for 10 seconds */
+    var dis=null,poof=[];
+    function heroKeys(){try{return Object.keys(UKHERO.CAST);}catch(e){return[];}}
+    function burst(now){for(var i=0;i<14;i++){var a=i/14*Math.PI*2;poof.push({x:me.x,y:me.y-14,vx:Math.cos(a)*40,vy:Math.sin(a)*40-10,t0:now,c:i%2?"#B98CFF":"#3DF2FF"});}}
+    function disguise(sec){var K=heroKeys();if(!K.length)return false;var k=K[Math.floor(Math.random()*K.length)];if(dis&&K.length>1)while(k===dis.k)k=K[Math.floor(Math.random()*K.length)];
+      var now=performance.now();dis={k:k,L:{hero:k,team:"#3DF2FF"},end:now+(sec||10)*1000};burst(now);var nm=(UKHERO.CAST[k]&&UKHERO.CAST[k].name)||k;toast("🥽 You're "+nm+"! 10 seconds",2600);return nm;}
+    /* the trampoline: thrown down under you, anyone standing on it bounces, gone after 20 seconds */
+    var tramp=null;
+    function throwTramp(sec){var now=performance.now();tramp={x:Math.round(me.x),y:Math.round(me.y+10),end:now+(sec||20)*1000,t0:now};
+      /* anyone about who's free (people walking about: n.crowd) comes over for a go, then back to what they were doing (n.resume) */
+      (o.npcs||[]).forEach(function(n,i){if(!n.crowd||n.busy||Math.hypot(n.x-me.x,n.y-me.y)>160)return;n.busy="tramp";clearTimeout(n.wt);var a=(i*2.4)%(Math.PI*2);n.tx=null;
+        setTimeout(function(){if(dead||!tramp)return;api.npcTo(n,tramp.x+Math.cos(a)*12,tramp.y-10+Math.sin(a)*4);},200+i*250);});burst(now);toast("Boing! 20 seconds",2200);return true;}
+    function onTramp(x,y){if(!tramp)return false;var dx=(x-tramp.x)/22,dy=(y+10-tramp.y)/9;return dx*dx+dy*dy<=1;}
+    function hop(x,y,now,ph){if(!onTramp(x,y))return 0;return Math.round(Math.abs(Math.sin((now-tramp.t0)/230+(ph||0)))*16);}
+    function drawTramp(now){if(!tramp)return;var x=tramp.x,y=tramp.y,left=tramp.end-now,blink=left<3000&&Math.floor(now/150)%2;if(blink)return;
+      R(x-21,y+1,2,6,"#0b0814");R(x+19,y+1,2,6,"#0b0814");R(x-12,y+3,2,6,"#0b0814");R(x+10,y+3,2,6,"#0b0814");   /* legs */
+      for(var r=0;r<9;r++){var w=Math.round(22*Math.sqrt(1-Math.pow((r-4)/4.5,2)));R(x-w,y-4+r,w*2,1,r===0||r===8?"#FF3DA8":"#26222F");R(x-w,y-4+r,2,1,"#FF3DA8");R(x+w-2,y-4+r,2,1,"#FF3DA8");}
+      R(x-14,y-1,28,3,"#3DF2FF");}
+    /* the jump rope: you skip while you walk about, through a little routine (plain skips, criss-cross, double unders, side
+       swings), the rope going over your head and under your feet; use it again to put it away */
+    var jr=null,JRSEQ=[["Skip",8,1],["Criss-cross",6,1],["Double under",4,2],["Side swing",4,0],["Run and skip",6,1]];
+    function rope(on){if(on===undefined)on=!jr;if(!on){jr=null;toast("Rope away",1200);return true;}jr={t0:performance.now(),step:-1};toast("Skipping! Use it again to stop",2200);return true;}
+    function jrState(now){if(!jr)return null;var per=560,t=now-jr.t0,n=Math.floor(t/per),tot=0,i=0;for(var k=0;k<JRSEQ.length;k++)tot+=JRSEQ[k][1];var m=n%tot,acc=0;for(i=0;i<JRSEQ.length;i++){if(m<acc+JRSEQ[i][1])break;acc+=JRSEQ[i][1];}
+      var tr=JRSEQ[i];if(i!==jr.step){jr.step=i;if(n>0)toast("🪢 "+tr[0]+"!",1100);}var u=(t%per)/per,turns=tr[2]||1,p=u*Math.PI*2*turns;
+      return{tr:tr,p:p,u:u,side:tr[2]===0,cross:tr[0]==="Criss-cross"&&(n%2===1),hop:tr[2]===0?2:Math.round(Math.max(0,Math.sin(u*Math.PI))*(turns>1?14:8))};}
+    function drawRope(x,y,J,front){if(!J||J.none)return;var k=dis?1.6:1,hy=y-Math.round(14*k),hl=x-Math.round(8*k),hr=x+Math.round(8*k),c=J.cross?"#F5C518":"#E8505B";
+      R(hl-1,hy-1,3,4,"#F5C518");R(hr-1,hy-1,3,4,"#F5C518");   /* handles */
+      if(J.side){if(!front)return;var a=J.p;for(var i=0;i<=12;i++){var v=i/12,rx=x+(v-0.5)*16+Math.cos(a)*10*Math.sin(v*Math.PI),ry=hy+Math.sin(a)*8*Math.sin(v*Math.PI);R(rx,ry,1,1,c);}return;}
+      var cp=Math.cos(J.p),inFront=Math.sin(J.p)<0;if(inFront!==front)return;var depth=cp>0?hy-26*k*cp:hy-(14*k+3)*cp;   /* over the head (cos 1) ... under the feet */
+      if(J.cross){var mx=x;for(var i2=0;i2<=12;i2++){var v2=i2/12;R(hl+(hr-hl)*v2,hy+(depth-hy)*Math.sin(v2*Math.PI)-(v2<0.5?2:-2)*Math.sin(v2*Math.PI*2),1,1,c);}}
+      for(var i3=0;i3<=16;i3++){var v3=i3/16;R(hl+(hr-hl)*v3,hy+(depth-hy)*Math.sin(v3*Math.PI),1,1,c);}}
+    /* glow sticks: a rave routine, two sticks swinging round you leaving light trails */
+    var gs=null,GSSEQ=["Windmill","Butterfly","Figure eight","Tracers","Fan"];
+    function glow(on){if(on===undefined)on=!gs;if(!on){gs=null;toast("Glow sticks away",1200);return true;}jr=null;gs={t0:performance.now(),pat:-1};toast("Rave! Use them again to stop",2200);return true;}
+    function gsAt(i,t,side,k){var a=t/700*Math.PI*2,sg=side?1:-1,r=14*k;
+      if(i===0){var b=a+(side?Math.PI:0);return[Math.cos(b)*r,Math.sin(b)*r];}
+      if(i===1){var c=side?Math.PI-a:a;return[sg*5*k+Math.cos(c)*r*0.8,Math.sin(c)*r*0.8];}
+      if(i===2){return[sg*Math.sin(a)*r,Math.sin(2*a)*6*k];}
+      if(i===3){return[sg*7*k,Math.sin(a*1.4+(side?Math.PI:0))*12*k];}
+      var f=-Math.PI/2+sg*(0.5+0.5*Math.sin(a))*1.3;return[Math.cos(f)*r*1.3,Math.sin(f)*r*1.3];}
+    function drawGlow(x,y,now){if(!gs)return;var t=now-gs.t0,i=Math.floor(t/4000)%GSSEQ.length;if(i!==gs.pat){gs.pat=i;if(t>100)toast("✨ "+GSSEQ[i]+"!",1100);}
+      var k=dis?1.6:1,cx=x,cy=y-Math.round(18*k),C=["#9cff4a","#FF3DA8"];
+      for(var sd=0;sd<2;sd++){for(var q=10;q>=0;q--){var P=gsAt(i,t-q*22,sd,k);g.globalAlpha=q?0.55*(1-q/11):1;R(cx+P[0]-1,cy+P[1]-1,q?2:3,q?2:3,q?C[sd]:"#fff");}
+        var H=gsAt(i,t,sd,k);g.globalAlpha=0.22;R(cx+H[0]-4,cy+H[1]-4,8,8,C[sd]);g.globalAlpha=1;}}
+    /* the boombox: held up over your head, you rock out to the beat (120 bpm), speakers thumping and notes flying out */
+    var bb=null;
+    function boom(on){if(on===undefined)on=!bb;if(!on){bb=null;toast("Boombox down",1200);return true;}jr=null;gs=null;bb={t0:performance.now()};toast("Rock out! Use it again to put it down",2200);return true;}
+    function drawBoom(x,y,now){if(!bb)return;var k=dis?1.6:1,t=now-bb.t0,beat=(t%500)/500,hit=beat<0.18,sw=Math.round(Math.sin(t/1000*Math.PI*2)*3),bx=Math.round(x+sw-12),by=Math.round(y-Math.round(34*k)-(hit?2:0));
+      R(bx+3,by+12,2,Math.round(8*k),"#26222F");R(bx+19,by+12,2,Math.round(8*k),"#26222F");   /* arms up */
+      R(bx-1,by-1,26,14,"#0b0814");R(bx,by,24,12,"#8a8a96");R(bx,by,24,2,"#bdb3e6");R(bx+6,by-4,12,2,"#0b0814");R(bx+6,by-4,2,4,"#0b0814");R(bx+16,by-4,2,4,"#0b0814");   /* body and handle */
+      [[bx+5,by+6],[bx+19,by+6]].forEach(function(c){var r=hit?4:3;R(c[0]-r,c[1]-r,r*2,r*2,"#0b0814");R(c[0]-1,c[1]-1,2,2,hit?"#FF3DA8":"#3a3458");});
+      R(bx+10,by+3,4,3,"#3DF2FF");R(bx+10,by+8,4,1,(Math.floor(t/250)%2)?"#F5C518":"#E8505B");
+      for(var n=0;n<3;n++){var u=((t/1500)+n/3)%1,nx=bx+12+Math.sin(u*7+n)*14,ny=by-4-u*22;g.globalAlpha=1-u;R(nx,ny,2,4,"#F5C518");R(nx-2,ny+3,3,2,"#F5C518");R(nx+2,ny,2,1,"#F5C518");g.globalAlpha=1;}}
+    var unUse=window.UKINV&&UKINV.onUse?UKINV.onUse(function(id){if(dead)return false;
+      if(id==="vr_headset"){var nm=disguise(10);return nm?"You're "+nm+"!":false;}
+      if(id==="trampoline")return throwTramp(20);if(id==="jump_rope"){gs=null;bb=null;return rope();}if(id==="glow_sticks"){bb=null;return glow();}if(id==="boombox")return boom();return false;}):null;
     function draw(now){var c=cam(),ox=Math.round(VW/2-c.x),oy=Math.round(VH/2-c.y);g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;g.fillStyle=o.bg||"#0b0814";g.fillRect(0,0,cv.width,cv.height);g.setTransform(PX,0,0,PX,ox*PX,oy*PX);
       if(o.floor)o.floor(g,now,api);
+      if(tramp&&now>tramp.end){tramp=null;burst(now);(o.npcs||[]).forEach(function(n){if(n.busy==="tramp"){n.busy=false;n.tx=null;if(n.resume)n.resume();}});}drawTramp(now);
       var L=(o.things?o.things(now,api):[]).slice();
-      L.push({y:me.y,draw:function(){person(o.look,me.x,me.y,me);}});if(pal)L.push({y:pal.y,draw:function(){person(o.partner.look,pal.x,pal.y,pal);}});
-      (o.npcs||[]).forEach(function(n){L.push({y:n.y,draw:function(){person(n.look,n.x,n.y,n.moving?n:null,n.dir);if(n.mark&&n.mark()){var by=n.y-34+Math.round(Math.sin(now/250)*2);R(n.x-4,by,8,9,"#F5C518");R(n.x-1,by+1,2,4,"#14102a");R(n.x-1,by+6,2,2,"#14102a");}}});});
+      if(dis&&now>dis.end){dis=null;burst(now);toast("Headset off",1400);}
+      var J=jrState(now);if(gs&&!J)J={hop:Math.round(Math.abs(Math.sin((now-gs.t0)/350*Math.PI))*2),p:0,none:1};if(bb&&!J){var bt=((now-bb.t0)%500)/500;J={hop:bt<0.2?3:bt<0.4?1:0,p:0,none:1};}L.push({y:me.y,draw:function(){var jh=J?J.hop:0;drawRope(me.x,me.y-2-jh,J,false);person(dis?dis.L:o.look,me.x,me.y,me,0,0,jh);drawRope(me.x,me.y-2-jh,J,true);drawGlow(me.x,me.y-2-jh,now);drawBoom(me.x,me.y-2-jh,now);}});if(pal)L.push({y:pal.y,draw:function(){person(o.partner.look,pal.x,pal.y,pal,0,1.3);}});
+      (o.npcs||[]).forEach(function(n){L.push({y:n.y,draw:function(){person(n.look,n.x,n.y,n.moving?n:null,n.dir,n.x*0.07);if(n.mark&&n.mark()){var by=n.y-34+Math.round(Math.sin(now/250)*2);R(n.x-4,by,8,9,"#F5C518");R(n.x-1,by+1,2,4,"#14102a");R(n.x-1,by+6,2,2,"#14102a");}}});});
       L.sort(function(a,b){return a.y-b.y;}).forEach(function(t){t.draw(g,now);});
       if(near&&!pan.classList.contains("on")&&!root.classList.contains("touch")){var lab=(near.label||"Use").toUpperCase()+"  E",w=lab.length*6+10,bx=s2x(near),by=near.y-(near.py||46);R(bx-w/2,by,w,12,"#0b0814");R(bx-w/2,by,w,1,"#F5C518");try{ART.pixText(g,lab,bx,by+3,1,"#fff","center");}catch(e){}}
+      poof=poof.filter(function(q){var t=(now-q.t0)/1000;if(t>0.5)return false;R(q.x+q.vx*t,q.y+q.vy*t,2,2,q.c);return true;});
       if(o.over)o.over(g,now,api);g.setTransform(1,0,0,1,0,0);}
-    function destroy(){dead=true;cancelAnimationFrame(raf);removeEventListener("resize",fit);removeEventListener("keydown",kd,true);removeEventListener("keyup",ku,true);try{root.remove();st.remove();}catch(e){}}
+    function destroy(){dead=true;if(unUse)unUse();cancelAnimationFrame(raf);removeEventListener("resize",fit);removeEventListener("keydown",kd,true);removeEventListener("keyup",ku,true);try{root.remove();st.remove();}catch(e){}}
     var api={me:me,pal:pal,root:root,R:R,line:line,toast:toast,chip:chip,panel:panel,closePanel:closePanel,panelOpen:function(){return pan.classList.contains("on");},
       hud:function(h){Q(".uw-hud").innerHTML=h||"";},go:function(x,y){me.x=x;me.y=y;if(pal){pal.x=x+14;pal.y=y+6;}trail=[];},near:function(){return near;},
       lock:function(v){locked=!!v;keys={};tgt=null;},
@@ -134,7 +193,7 @@ var WORLD=(function(){
       npcTo:function(n,x,y,cb){n.tx=x;n.ty=y;n.tcb=cb||null;},
       /* a fade to black and back, for going through a door */
       fade:function(cb){var f=document.createElement("div");f.style.cssText="position:fixed;inset:0;z-index:9000;background:#000;opacity:0;transition:opacity .28s";document.body.appendChild(f);locked=true;
-        requestAnimationFrame(function(){f.style.opacity="1";});setTimeout(function(){cb();setTimeout(function(){f.style.opacity="0";setTimeout(function(){f.remove();},320);},60);},300);},destroy:destroy,touch:function(){return root.classList.contains("touch");},act:act};
+        requestAnimationFrame(function(){f.style.opacity="1";});setTimeout(function(){cb();setTimeout(function(){f.style.opacity="0";setTimeout(function(){f.remove();},320);},60);},300);},disguise:disguise,tramp:throwTramp,rope:rope,glow:glow,boom:boom,destroy:destroy,touch:function(){return root.classList.contains("touch");},act:act};
     chip();raf=requestAnimationFrame(frame);
     return api;}
   return{create:create};

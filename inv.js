@@ -10,6 +10,7 @@
      UKINV.add(id,n,why)    -> {ok, n, isNew}    UKINV.take(id,n) -> bool
      UKINV.count(id) / has(id)                    UKINV.list(cat) -> [{id, item, n}]
      UKINV.wear(id) / unwear(slot) / worn(slot)   UKINV.open(opt) the bag screen (opt.cat: a tab to start on)
+     UKINV.use(id) / onUse(fn(id) -> message | false)   using a thing; the page that can (world.js) handles it
      UKINV.on(fn)           called after any change (also fires the window event "ukinv")
    ============================================================ */
 window.UKINV=(function(){
@@ -20,7 +21,12 @@ window.UKINV=(function(){
      Most of the fishing / lumber / mining things can't be got yet: they're here so those parts slot straight in. */
   var ITEMS={
     shirt_ec:{l:"Event Center shirt",cat:"wear",wear:"top",icon:["shirt","#FF3DA8","#F5C518"],desc:"For beating all three zones at the event center on opening weekend."},
-    token:{l:"Prize token",cat:"key",stack:999,icon:["coin","#F5C518","#FFE83D"],desc:"Won at the event center. Spend them at the prize counter (coming soon)."},
+    vr_headset:{l:"VR headset",cat:"use",icon:["vr","#26222F","#B98CFF"],use:"Put on",desc:"From the prize counter. Put it on and you turn into a random Beat Battle hero for 10 seconds."},
+    trampoline:{l:"Trampoline",cat:"use",stack:9,icon:["tramp","#3DF2FF","#FF3DA8"],use:"Throw down",used:1,desc:"From the prize counter. Throw it down and everyone can bounce on it for 20 seconds. Used up when thrown."},
+    jump_rope:{l:"Jump rope",cat:"use",icon:["rope","#E8505B","#F5C518"],use:"Skip / put away",desc:"From the prize counter. Skip rope anywhere you can walk: it runs through its own routine of tricks. Use it again to put it away."},
+    glow_sticks:{l:"Glow sticks",cat:"use",icon:["glow","#9cff4a","#FF3DA8"],use:"Rave / put away",desc:"From the prize counter. Crack them and rave: windmills, butterflies, figure eights, tracers. Use them again to put them away."},
+    boombox:{l:"Boombox",cat:"use",icon:["boom","#8a8a96","#FF3DA8"],use:"Rock out / put down",desc:"From the prize counter. Hold it up over your head and rock out to the beat. Use it again to put it down."},
+    token:{l:"Prize token",cat:"key",stack:999,icon:["coin","#F5C518","#FFE83D"],desc:"Won at the event center. Spend them at the prize counter in the lobby."},
     /* fishing */
     rod_basic:{l:"Basic rod",cat:"tool",icon:["rod","#8a5a2a","#bdb3e6"],desc:"A starter fishing rod."},
     bait_worm:{l:"Worm",cat:"fish",stack:99,icon:["worm","#E88AA0","#b85a70"],desc:"Bait. Fish love it."},
@@ -48,10 +54,13 @@ window.UKINV=(function(){
   var STACK=1;   /* things without a stack size: you keep one */
   function blank(){return{v:1,items:{},wear:{}};}
   function load(){var d=null;try{d=JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){}d=d&&d.items?d:blank();d.wear=d.wear||{};
-    /* the event center prize was first kept in uk_items (v1.82.724): move it in once */
+    /* the event center prize was first kept in uk_items (v1.82.725): move it in once */
     try{var old=JSON.parse(localStorage.getItem("uk_items")||"null");if(old){if(old.shirt_ec&&!d.items.shirt_ec)d.items.shirt_ec={n:1,first:Date.now()};if(old.tokens)d.items.token={n:((d.items.token&&d.items.token.n)|0)+(old.tokens|0),first:Date.now()};localStorage.removeItem("uk_items");save(d);}}catch(e){}
     return d;}
   function save(d){try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
+  /* using a thing (Put on...): the page that can do it registers a handler, fn(id) -> a message, or false if it can't here */
+  var users=[];function useIt(id){if(!count(id))return{ok:false,msg:"You don't have that."};for(var i=users.length-1;i>=0;i--){var r=users[i](id);if(r){if(ITEMS[id]&&ITEMS[id].used)take(id,1);return{ok:true,msg:r===true?"":r};}}
+    return{ok:false,msg:"You can use that when you're walking about: the event center, the instrument shop..."};}
   var fns=[];function fire(){fns.forEach(function(f){try{f();}catch(e){}});try{window.dispatchEvent(new CustomEvent("ukinv"));}catch(e){}}
   window.addEventListener("storage",function(e){if(e.key===KEY)fire();});
   function cap(id){var it=ITEMS[id];return it&&it.stack?it.stack:STACK;}
@@ -85,6 +94,11 @@ window.UKINV=(function(){
     rod:["..........kk",".........kbk","........kbk.",".......kbk..","......kak...",".....kak....","...kkak.....","..kwkak.....","..kkak......",".kaak.......","kaak........","kkk........."],
     axe:["...kkkk.....","..kaaaakk...","..kaaaaabk..","..kaaaakk...","...kkkbk....",".....kbk....",".....kbk....",".....kbk....",".....kbk....",".....kbk....",".....kkk...."],
     pick:[".kkkkkkkkk..","kaaaaaaaaak.","kakkkbkkkak.","kk..kbk..kk.","....kbk.....","....kbk.....","....kbk.....","....kbk.....","....kbk.....","....kkk....."],
+    vr:["............","............","..kkkkkkkk..",".kaaaaaaaak.","kabbbaabbbak","kabwbaabwbak","kabbbaabbbak",".kaaakkaaak.","..kkk..kkk..","............"],
+    tramp:["............","............","...kkkkkk...",".kkbbbbbbkk.","kbaaaaaaaabk","kbaaaaaaaabk",".kkbbbbbbkk.",".k.kkkkkk.k.",".k........k.",".k........k."],
+    rope:["..kk....kk..",".kbbk..kbbk.",".kbbk..kbbk.","..ka....ak..","..ka....ak..","...a....a...","...a....a...","....a..a....",".....aa.....","............"],
+    glow:["..a.......b.","..a......b..","..a.....b...","..a....b....","..a...b.....","..a..b......","..kk.kk.....","..kk.kk.....","............"],
+    boom:["....kkkk....","....k..k....",".kkkkkkkkkk.","kaaaaaaaaaak","kakkkaakkkak","kakbkawkbkak","kakkkaakkkak","kaaaaaaaaaak",".kkkkkkkkkk."],
     note:["......kkkk..","......kaak..","......kakk..","......kak...","......kak...","......kak...","...kkkkak...","..kaaaaak...","..kaaaaak...","...kkkkk...."]};
   function icon(cv,ic,px){var g=cv.getContext("2d"),m=ICONS[ic[0]]||ICONS.coin,P=px||3,h=m.length,w=12;cv.width=w*P;cv.height=12*P;g.clearRect(0,0,cv.width,cv.height);var oy=Math.floor((12-h)/2);
     m.forEach(function(row,y){for(var x=0;x<row.length;x++){var c=row[x],col=c==="a"?ic[1]:c==="b"?ic[2]:c==="k"?"#0b0814":c==="w"?"#fff":null;if(col){g.fillStyle=col;g.fillRect(x*P,(y+oy)*P,P,P);}}});}
@@ -107,7 +121,7 @@ window.UKINV=(function(){
     if(el)el.remove();el=document.createElement("div");el.id="ukinv";document.body.appendChild(el);if(opt.cat)tab=opt.cat;else{var first=CATS.filter(function(c){return list(c[0]).length;})[0];tab=first?first[0]:"inst";}pick=null;
     el.addEventListener("click",function(e){var b=e.target.closest("button");if(e.target===el){close();return;}if(!b)return;
       if(b.dataset.t){tab=b.dataset.t;pick=null;paint();}else if(b.dataset.i){pick=b.dataset.i;paint();}else if(b.dataset.a==="x")close();
-      else if(b.dataset.a==="wear"){wear(pick);paint();}else if(b.dataset.a==="off"){unwear(ITEMS[pick].wear);paint();}});
+      else if(b.dataset.a==="wear"){wear(pick);paint();}else if(b.dataset.a==="off"){unwear(ITEMS[pick].wear);paint();}else if(b.dataset.a==="use"){var r=useIt(pick);if(r.ok)close();else{paint.um=r.msg;paint();paint.um="";}}});
     el.addEventListener("keydown",function(e){e.stopPropagation();if(e.key==="Escape")close();},true);
     kd=function(e){if(e.key==="Escape"||e.key==="i"||e.key==="I"){e.stopImmediatePropagation();e.preventDefault();close();}};addEventListener("keydown",kd,true);
     open.cb=opt.onClose||null;paint();}
@@ -121,6 +135,7 @@ window.UKINV=(function(){
     for(var i=0;i<slots;i++){var x=L[i];h+=x?'<button class="sl'+(x.id===pick?' on':'')+(x.item.wear&&worn(x.item.wear)===x.id?' worn':'')+'" data-i="'+x.id+'" title="'+x.item.l+'"><canvas data-ic="'+i+'"></canvas>'+(x.n>1?'<i>'+x.n+'</i>':'')+'</button>':'<div class="sl empty"></div>';}
     h+='</div>';
     if(cur){var it=cur.item,w=it.wear&&worn(it.wear)===cur.id;h+='<div class="dt"><canvas class="big"></canvas><h3>'+it.l+(cur.n>1?' &times;'+cur.n:'')+'</h3><div class="c">'+(catOf(it.cat)||["",""])[1]+(w?' · worn (shows on your character soon)':'')+'</div><div>'+(it.desc||"")+'</div>'+
+      (it.use?'<div><button data-a="use">'+it.use+'</button></div><div class="um" style="color:#F5C518;font:11px Silkscreen,monospace;margin-top:6px">'+(paint.um||"")+'</div>':'')+
       (it.wear?'<div>'+(w?'<button data-a="off">Take off</button>':'<button data-a="wear">Wear</button>')+'</div>':'')+'</div>';}
     else if(tab!=="inst")h+='<div class="dt"><div class="none">Nothing here yet.</div></div>';
     el.innerHTML=h+'</div></div>';
@@ -130,7 +145,7 @@ window.UKINV=(function(){
   addEventListener("keydown",function(e){if(el||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;if(e.code!=="KeyI")return;var t=e.target;if(t&&/INPUT|TEXTAREA|SELECT/.test(t.tagName)||t&&t.isContentEditable)return;if(!document.getElementById("uw"))return;e.preventDefault();open();});
 
   load();
-  return{KEY:KEY,ITEMS:ITEMS,CATS:CATS,add:add,take:take,count:count,has:function(id){return count(id)>0;},list:list,wear:wear,unwear:unwear,worn:worn,open:open,close:close,isOpen:function(){return !!el;},icon:icon,on:function(f){fns.push(f);},
+  return{KEY:KEY,ITEMS:ITEMS,CATS:CATS,add:add,take:take,count:count,has:function(id){return count(id)>0;},list:list,wear:wear,unwear:unwear,worn:worn,open:open,close:close,use:useIt,onUse:function(f){users.push(f);return function(){var i=users.indexOf(f);if(i>=0)users.splice(i,1);};},isOpen:function(){return !!el;},icon:icon,on:function(f){fns.push(f);},
     /* tests and the owner */
     reset:function(){try{localStorage.removeItem(KEY);}catch(e){}fire();}};
 })();
