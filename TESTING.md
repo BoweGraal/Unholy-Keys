@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.717: Free dance on the tour: you get the spotlight, second
+- On the event center tour's 60 s free dance, the spotlight circle forms early. The first turn is at about 18 s, and you're always second, at about 37–52 s, so you get your 15 s in the middle. Normal practice and rooms are unchanged (random order, circle at about 30 s).
+- Check: tour → Free dance. One bot goes first, then the spotlight should be on you with time to spare.
+
 ## v1.82.716: Event center: "double experience" intro, XP from every tour game
 - First time in the lobby, your partner says: "This is that new arcade I told you about! They're giving double experience during opening weekend, let's go check it out!" Then she points out the three doors.
 - Every new game you play on the tour gives 150 XP, doubled to 300 while it's opening weekend (until all three zones are done). It goes on the same level track as performing, so you unlock things as you go: level 1 Spotlight and Party lights, the extra golden notes, the Solo button at 4, and so on.
