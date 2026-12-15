@@ -101,6 +101,11 @@ window.UKPERF=(function(){
       if(o.inst){S.inst=S.inst||{};S.inst[o.inst]=(S.inst[o.inst]||0)+1;}
       var rec={t:Date.now(),title:String(o.title||"").slice(0,60),clap:cl,xp:gained,inst:o.inst||""};d.hist.unshift(rec);d.hist=d.hist.slice(0,20);if(!d.best||gained>d.best.xp)d.best=rec;
       save(d);var after=level(d.xp),ups=[];for(var l=before+1;l<=after;l++)ups.push(l);fire();return{gained:gained,clapXp:CLAP[cl].xp,powers:pw,reacts:rx,before:before,after:after,ups:ups,xp:d.xp};},
+    /* general XP: playing anything (the event center tour's games, ...) also moves you up the same track. Opening weekend doubles it.
+       -> {gained, before, after, ups:[levels], xp} */
+    addXp:function(n,why){var d=load(),before=level(d.xp),g=Math.max(0,Math.round(+n||0))*(api.double()?2:1);d.xp+=g;d.gen=(d.gen||0)+g;save(d);var after=level(d.xp),ups=[];for(var l=before+1;l<=after;l++)ups.push(l);fire();return{gained:g,double:api.double(),before:before,after:after,ups:ups,xp:d.xp,why:why||""};},
+    /* double XP: the event center's opening weekend (the story's first visit, until the tour's done) */
+    double:function(){try{var h=JSON.parse(localStorage.getItem("uk_story_hub")||"{}")||{};var d=h.done||{};return !(d.arcade&&d.race&&d.vr);}catch(e){return false;}},
     /* tests and the owner: set the XP outright */
     setXp:function(x){var d=load();d.xp=Math.max(0,+x||0);save(d);fire();},
     reset:function(){var d=load();try{localStorage.setItem(KEY,JSON.stringify({xp:0,songs:0,hist:[],stats:{},grand:d.grand,test:d.test,own:[]}));}catch(e){}fire();},

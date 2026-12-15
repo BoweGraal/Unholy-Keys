@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.716: Event center: "double experience" intro, XP from every tour game
+- First time in the lobby, your partner says: "This is that new arcade I told you about! They're giving double experience during opening weekend, let's go check it out!" Then she points out the three doors.
+- Every new game you play on the tour gives 150 XP, doubled to 300 while it's opening weekend (until all three zones are done). It goes on the same level track as performing, so you unlock things as you go: level 1 Spotlight and Party lights, the extra golden notes, the Solo button at 4, and so on.
+- Back in the room after a game: a "+300 XP (2× opening weekend)" toast, then "LEVEL n! Unlocked: …" for each level you went up. The tour panel shows your level, XP and the 2× XP badge.
+- Check: new story → lobby (the line plays) → play Mars Rally → back at the raceway you should get +300 XP and "LEVEL 1! Unlocked: Spotlight and Party lights".
+
 ## v1.82.715: No flashing between the story cutscene and the event center
 - When the opening cutscene ends, the screen goes black straight away and stays black while the next page loads. The venue page stays black (no main menu or practice floor showing through) until the event center is drawn, then shows it. The same for the lounge gig: black until you're on stage.
 - Check: play the opening through to the end. It should be one cut from the cutscene to the event center, with no flashes.
