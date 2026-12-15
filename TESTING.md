@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.730
+WonderPixel in the art studio.
+- Hair editor: new purple "Edit in WonderPixel" button.
+- Until WonderPixel is built into the wonderpixel/ folder, the button says it isn't installed yet. Build steps are in tools/wonderpixel-bridge/README.md.
+- Once it's there, the strip opens full screen in WonderPixel. Export › Send to Unholy Keys brings it back as one 160×22 picture or 8 frames of 20×22. It lands as a change you can undo and is saved as a draft; then Submit for approval as usual. Close leaves without changing anything.
+- Tested with a stand-in editor that speaks the same messages; the real WonderPixel build hasn't been tested yet.
+
 ## v1.82.729
 Prize tokens: 1 for getting to the end of a Minigame Music Show or Key Quest game, 1 more for winning it.
 

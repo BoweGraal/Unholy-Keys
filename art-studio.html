@@ -28,6 +28,7 @@ canvas{image-rendering:pixelated}
 .pe-fs-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.pe-fs-pal{display:flex;flex-wrap:wrap;gap:6px}.pe-fs-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;order:1}.pe-fs-act{display:flex;gap:6px;align-items:center;order:2;margin-left:auto}
 .pe-fs.pe-touch .pe-fs-act{order:0;flex:1 1 100%;margin:0}.pe-fs.pe-touch .pe-fs-act button[data-f="close"]{margin-left:auto}
 .pe-fs.pe-touch .pe-fs-tools{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}.pe-fs.pe-touch .pe-fs-tools>*{flex:none}
+.wp-ov{position:fixed;inset:0;z-index:9990;background:#110c17;display:flex;flex-direction:column}.wp-top{display:flex;gap:10px;align-items:center;padding:6px 10px;border-bottom:2px solid #2a2244;flex-wrap:wrap}.wp-top b{color:#F5C518}.wp-top button{margin-left:auto}.wp-ov iframe{flex:1;border:0;width:100%;background:#110c17}.pe-wpb{background:#B98CFF!important;color:#000!important}
 .pe-save{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}.pe-dmsg{color:#4CC38A}
 .pe-fs-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:8px}
 @media (orientation:portrait){.pe-fs-grid{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(4,minmax(0,1fr));grid-auto-flow:column}}
@@ -44,7 +45,7 @@ canvas{image-rendering:pixelated}
 .pe-fs.pe-touch .pe-fs-top label{font-size:10px;white-space:nowrap}.pe-fs.pe-touch .pe-fs-top input[type=range]{width:80px}
 .pe-fs.pe-touch .pe-fs-p .spec{font-size:11px}
 </style>
-<script src="dlg.js?v=1.82.729"></script>
+<script src="dlg.js?v=1.82.730"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="supabase-config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -208,9 +209,28 @@ ITEMS.forEach(o=>{const m=/^char-hair-(\d+)$/.exec(o.k);if(!m)return;const n=+m[
     ref:q=>hairRef(n,q),tpl:()=>{const [c,g]=cvs(160,22);if(GUIDE.naturalWidth)g.drawImage(GUIDE,0,0);return c;}});});
 
 /* the touch-up editor: paint pixels on the 160x22 over the head guide, then download or submit it */
+/* ===== WonderPixel (the full pixel editor, built into ./wonderpixel/ with the Unholy Keys bridge: tools/wonderpixel-bridge)
+   wpOpen({name, png, w, h, onFrames(frames) -> true to close}). Talks over postMessage, same site only:
+     editor -> us  {uk:"wp-ready"}                 us -> editor {uk:"wp-open", name, png (ArrayBuffer)}
+     editor -> us  {uk:"wp-publish", name, frames:[{width,height,data}], durations, tags}   us -> editor {uk:"wp-done", ok, msg} */
+function wpOpen(o){
+  const url="wonderpixel/index.html?uk=1";
+  fetch(url,{method:"HEAD",cache:"no-store"}).then(r=>{if(!r.ok)throw 0;start();}).catch(()=>{
+    toast("WonderPixel isn't installed on the site yet: build it with the Unholy Keys bridge (tools/wonderpixel-bridge/README.md) and put it in the wonderpixel folder",true);});
+  function start(){const ov=document.createElement("div");ov.className="wp-ov";
+    ov.innerHTML='<div class="wp-top"><b>WonderPixel</b><span class="spec">Draw, then Export \u203a Send to Unholy Keys. Nothing changes here until you send it.</span><button data-x>Close</button></div><iframe allow="clipboard-read; clipboard-write" src="'+url+'"></iframe>';
+    document.body.appendChild(ov);const fr=ov.querySelector("iframe");let sent=false;
+    function close(){removeEventListener("message",on);ov.remove();}
+    ov.querySelector("[data-x]").onclick=()=>{if(!sent||confirm("Close WonderPixel? Anything you haven't sent stays in WonderPixel's own unsaved work."))close();};
+    function on(e){if(e.source!==fr.contentWindow||e.origin!==location.origin)return;const m=e.data||{};
+      if(m.uk==="wp-ready"&&!sent){sent=true;fr.contentWindow.postMessage({uk:"wp-open",name:o.name,png:o.png},location.origin);}
+      else if(m.uk==="wp-publish"){let ok=false;try{ok=o.onFrames(Array.isArray(m.frames)?m.frames:[],m)!==false;}catch(err){console.warn(err);}
+        fr.contentWindow.postMessage({uk:"wp-done",ok:ok,msg:ok?"Sent to Unholy Keys":"Unholy Keys couldn't use that: check the size"},location.origin);if(ok)setTimeout(close,700);}}
+    addEventListener("message",on);}
+}
 function pixelEd(el,o){const n=o.hair8,W=160,H=22,Z=Math.max(4,Math.min(8,Math.floor((Math.min(innerWidth,900)-40)/W*2)/2|0)||6);
   const PAL=[["#000000","Outline"],["#c68e5a","Light"],["#8e5b32","Hair"],["#6a4021","Shade"],["#452813","Dark"],[null,"Eraser"]];
-  el.innerHTML='<div class="pe-save"><button data-a="draft">&#128190; Save draft</button><span class="spec">&#8250;</span>'+(canWrite?'<button data-a="sub" class="ok">Submit for approval</button>':'<span class="spec">Sign in to submit</span>')+'<span class="spec pe-dmsg"></span></div><div class="pe-bar"></div><div class="pe-shift"><span class="spec">SHIFT</span><select class="pe-fr"><option value="-1">All 8 frames</option>'+["Front","Front-right","Right","Back-right","Back","Back-left","Left","Front-left"].map((t,i)=>'<option value="'+i+'">'+(i+1)+' · '+t+'</option>').join("")+'</select><button data-s="l" title="Left 1 px">&#8592;</button><button data-s="r" title="Right 1 px">&#8594;</button><button data-s="u" title="Up 1 px">&#8593;</button><button data-s="d" title="Down 1 px">&#8595;</button></div><div class="pe-wrap"><canvas class="pe-cv"></canvas></div><div class="btns pe-act"><button data-a="full" class="ok">&#x26F6; Full screen</button><button data-a="undo">Undo</button><button data-a="guide">Guide: on</button><button data-a="reset">Start over from the file</button><button data-a="dl">Download PNG</button></div><div class="spec">Tap or drag to paint; right-click erases. The face guide is only a guide: it isn\'t saved.</div><h3>YOUR EDIT ON THE HEAD</h3><div class="pe-prev"></div>';
+  el.innerHTML='<div class="pe-save"><button data-a="wp" class="pe-wpb" title="Open this strip in WonderPixel, the full pixel editor; Send to Unholy Keys brings it back here">&#127912; Edit in WonderPixel</button><button data-a="draft">&#128190; Save draft</button><span class="spec">&#8250;</span>'+(canWrite?'<button data-a="sub" class="ok">Submit for approval</button>':'<span class="spec">Sign in to submit</span>')+'<span class="spec pe-dmsg"></span></div><div class="pe-bar"></div><div class="pe-shift"><span class="spec">SHIFT</span><select class="pe-fr"><option value="-1">All 8 frames</option>'+["Front","Front-right","Right","Back-right","Back","Back-left","Left","Front-left"].map((t,i)=>'<option value="'+i+'">'+(i+1)+' · '+t+'</option>').join("")+'</select><button data-s="l" title="Left 1 px">&#8592;</button><button data-s="r" title="Right 1 px">&#8594;</button><button data-s="u" title="Up 1 px">&#8593;</button><button data-s="d" title="Down 1 px">&#8595;</button></div><div class="pe-wrap"><canvas class="pe-cv"></canvas></div><div class="btns pe-act"><button data-a="full" class="ok">&#x26F6; Full screen</button><button data-a="undo">Undo</button><button data-a="guide">Guide: on</button><button data-a="reset">Start over from the file</button><button data-a="dl">Download PNG</button></div><div class="spec">Tap or drag to paint; right-click erases. The face guide is only a guide: it isn\'t saved.</div><h3>YOUR EDIT ON THE HEAD</h3><div class="pe-prev"></div>';
   const [dc,dg]=cvs(W,H),cv=el.querySelector(".pe-cv"),cg=cv.getContext("2d");cv.width=W*Z;cv.height=H*Z;cv.style.width=W*Z+"px";cv.style.touchAction="none";
   let col=PAL[2][0],guide=true,hist=[],down=false,rub=false,mir=true;   /* rub: right mouse button held = eraser; mir: paint the opposite facing too */
   const PAIR={1:7,7:1,2:6,6:2,3:5,5:3};   /* front-right / front-left, right / left, back-right / back-left: mirror images of each other */
@@ -283,6 +303,15 @@ function pixelEd(el,o){const n=o.hair8,W=160,H=22,Z=Math.max(4,Math.min(8,Math.f
     else if(a==="draft")saveDraft();
     else if(a==="dl")saveCanvas(dc,HAIR8[n]);
     else if(a==="sub")submitIt();};
+  /* WonderPixel: the strip goes over as a PNG, comes back as the frames Ygor sends (one 160 x 22 picture, or 8 frames of
+     20 x 22 that get laid side by side); it lands here as a change you can undo, then Save draft / Submit as usual */
+  el.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-a="wp"]');if(!b)return;e.stopPropagation();
+    dc.toBlob(bl=>{if(!bl)return;bl.arrayBuffer().then(buf=>wpOpen({name:HAIR8[n].replace(/\.png$/i,"")+".png",png:buf,w:W,h:H,
+      onFrames:(F)=>{const ok8=F.length>=8&&F.every(f=>f.width===20&&f.height===H),ok1=F[0]&&F[0].width===W&&F[0].height===H;
+        if(!ok1&&!ok8){toast("WonderPixel sent "+(F[0]?F[0].width+" x "+F[0].height:"nothing")+": the strip needs 160 x 22, or 8 frames of 20 x 22",true);return false;}
+        hist.push(dg.getImageData(0,0,W,H));if(hist.length>60)hist.shift();
+        if(ok1)dg.putImageData(new ImageData(new Uint8ClampedArray(F[0].data),W,H),0,0);else for(let i=0;i<8;i++)dg.putImageData(new ImageData(new Uint8ClampedArray(F[i].data),20,H),i*20,0);
+        dirty=true;draw();prev();if(typeof fsDraw==="function")fsDraw();saveDraft();toast("Back from WonderPixel and saved as a draft. Submit for approval when it's ready");return true;}}));},"image/png");},true);
   const im=hairImg(n);if(im.naturalWidth)load();else im.addEventListener("load",()=>load(),{once:true});draw();}
 const BYK={};ITEMS.forEach(o=>BYK[o.k]=o);
 
