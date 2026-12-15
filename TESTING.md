@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.721: Gig ends on its own at 2:00
+- When the two minutes are up, the song stops, you come off the stage (no more playing), and "Take a bow ▶" counts down 4…1 and carries on with the story by itself. Tapping it still goes straight away.
+- Check: let the gig run out. It should end and move on with no tap needed.
+
 ## v1.82.720: Gig fixes: one song, your instrument, no flashes
 - Lounge gig: only your song plays. The menu music is off on the gig page, and the song can't start twice.
 - You're on stage with the instrument you picked backstage (trumpet, bassoon or guitar), not whatever you used last.
