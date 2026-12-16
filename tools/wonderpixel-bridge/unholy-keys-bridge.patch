@@ -1,0 +1,146 @@
+diff -ruN a/ui/src/components/ImageEditor.tsx b/ui/src/components/ImageEditor.tsx
+--- a/ui/src/components/ImageEditor.tsx	2026-12-15 16:09:18.775738967 -0500
++++ b/ui/src/components/ImageEditor.tsx	2026-12-15 16:09:18.794415579 -0500
+@@ -56,7 +56,7 @@
+ import { readPaletteFile, streamDeflate, streamInflate, writePaletteFile } from "../pixel/aseprite";
+ import { applyPxOp, type DocJson } from "../pixel/imgpatch";
+ import { blankDoc, blankPx, celOf, copyPx, docFromFrames, layersIn, newId, newLayer, restore, shiftTags, snapBytes, snapshot, type Doc, type Snapshot, type Tag } from "./image/doc";
+-import { pixelPublisher } from "../wonderland/publishhook";
++import { pixelPublisher, pixelPublisherLabel } from "../wonderland/publishhook";
+ import { clipboardReadPx, clipboardWritePx, decodeStill, download, gifBytes, loadFrames, pickFile, pngBytes } from "./image/io";
+ import { AskDialog, NumField, ShortcutsOverlay, TimelinePanel, type AskSpec, type Onion } from "./image/panels";
+ import { LayerTreePanel, refPickOn } from "./image/layertree";
+@@ -4503,7 +4503,7 @@
+     "-",
+     { label: "Export…", icon: Icon.download(14), hint: GRAAL ? "sheet+JSON, WebP, 1–8×, gani from tags" : "sheet+JSON, WebP, 1–8×", onClick: () => (commitFloat(), setExportOpen(true)) },
+     // Wonderland Studio: the image (flattened frames) to its publish tray as a sprite, prop or actor
+-    ...(pixelPublisher() ? ["-" as const, { label: "Add to publish…", icon: Icon.send(14), hint: "Wonderland: sprite, prop or actor", onClick: () => { commitFloat(); const d = D(); pixelPublisher()?.({ name: baseName, frames: d.frames.map((_, i) => flatFrame(i)), durations: d.frames.map((fr) => fr.duration), frame: fRef.current, tags: (d.tags ?? []).map((t) => ({ name: t.name, from: t.from, to: t.to })) }); } }] : []),
++    ...(pixelPublisher() ? ["-" as const, { label: pixelPublisherLabel().label, icon: Icon.send(14), hint: pixelPublisherLabel().hint, onClick: () => { commitFloat(); const d = D(); pixelPublisher()?.({ name: baseName, frames: d.frames.map((_, i) => flatFrame(i)), durations: d.frames.map((fr) => fr.duration), frame: fRef.current, tags: (d.tags ?? []).map((t) => ({ name: t.name, from: t.from, to: t.to })) }); } }] : []),
+   ];
+ 
+   const imagePane = d && (
+diff -ruN a/ui/src/wonderland/publishhook.ts b/ui/src/wonderland/publishhook.ts
+--- a/ui/src/wonderland/publishhook.ts	2026-12-15 16:09:18.774476764 -0500
++++ b/ui/src/wonderland/publishhook.ts	2026-12-15 16:09:18.792903141 -0500
+@@ -18,9 +18,14 @@
+ export type PixelPublisher = (doc: PixelDoc) => void;
+ 
+ let publisher: PixelPublisher | null = null;
++/** How the Export menu names it; Wonderland Studio's wording unless the publisher says otherwise (the Unholy Keys bridge). */
++let label: { label: string; hint: string } = { label: "Add to publish…", hint: "Wonderland: sprite, prop or actor" };
+ 
+-export function setPixelPublisher(fn: PixelPublisher | null): void {
++export function setPixelPublisher(fn: PixelPublisher | null, as?: { label: string; hint: string }): void {
+   publisher = fn;
++  label = as ?? { label: "Add to publish…", hint: "Wonderland: sprite, prop or actor" };
+ }
+ 
++export const pixelPublisherLabel = (): { label: string; hint: string } => label;
++
+ export const pixelPublisher = (): PixelPublisher | null => publisher;
+diff -ruN a/ui/src/wonderpixel/WonderPixel.tsx b/ui/src/wonderpixel/WonderPixel.tsx
+--- a/ui/src/wonderpixel/WonderPixel.tsx	2026-12-15 16:09:18.777113229 -0500
++++ b/ui/src/wonderpixel/WonderPixel.tsx	2026-12-15 16:09:18.794722707 -0500
+@@ -26,6 +26,8 @@
+ import { SendCard, SendSheet } from "./sendunrc";
+ import { activate, closeDoc, emptyLayout, openDoc, type Layout } from "./layout";
+ import { Workspace } from "./workspace";
++import { ukOpener } from "./ukbridge";
++import { openDropped } from "./files";
+ 
+ type Preset = { label: string; w: number; h: number; frames?: number; note?: string };
+ // Graal sheet sizes, or plain sizes without the Graal tools
+@@ -136,6 +138,8 @@
+   const editing = useRef(false);
+   editing.current = docs.length > 0 && adding === null;
+   // shortcuts, dropped files, and in the Windows app the title, double-clicked files and closing
++  // Unholy Keys (./ukbridge.ts): a picture the game's art studio hands over opens as a tab, like a dropped file
++  useEffect(() => ukOpener((name, bytes) => void openDropped(new File([bytes as BlobPart], name, { type: "image/png" })).then((f) => addDoc(f.id, null)).catch((e) => showToast((e as Error).message ?? String(e), true))), []);
+   const shell = useShell({
+     editing: docs.length > 0 && adding === null,
+     openId: (id) => addDoc(id, null),
+diff -ruN a/ui/src/wonderpixel/main.tsx b/ui/src/wonderpixel/main.tsx
+--- a/ui/src/wonderpixel/main.tsx	2026-12-15 16:09:18.777141862 -0500
++++ b/ui/src/wonderpixel/main.tsx	2026-12-15 16:09:18.794838069 -0500
+@@ -15,6 +15,7 @@
+ import { wheelStore } from "../components/image/zoomnav";
+ import { TooltipHost } from "../ui/Tooltip";
+ import { WonderPixel } from "./WonderPixel";
++import { startUkBridge } from "./ukbridge";
+ 
+ applyPrefs();
+ // the mouse wheel zooms like Aseprite unless changed in Settings (UN RC's editor scrolls)
+@@ -25,6 +26,8 @@
+ for (const t of ["gesturestart", "gesturechange"]) document.addEventListener(t, (e) => e.preventDefault(), { passive: false });
+ // SpriteFX (the FX panel) is bundled next to the app instead of served by the core
+ setSpriteFxIndex("spritefx/index.html");
++// opened inside Unholy Keys' art studio (?uk=1 in a frame on the same site): talk to it
++startUkBridge();
+ 
+ createRoot(document.getElementById("root")!).render(
+   <>
+diff -ruN a/ui/src/wonderpixel/ukbridge.ts b/ui/src/wonderpixel/ukbridge.ts
+--- a/ui/src/wonderpixel/ukbridge.ts	1969-12-31 19:00:00.000000000 -0500
++++ b/ui/src/wonderpixel/ukbridge.ts	2026-12-15 16:09:18.795287851 -0500
+@@ -0,0 +1,61 @@
++// The Unholy Keys bridge: WonderPixel opened inside the Unholy Keys art studio (art-studio.html, wpOpen) as
++// wonderpixel/index.html?uk=1 in a frame on the same site. Off everywhere else.
++//
++//   us -> studio  {uk:"wp-ready"}                         when the editor is up
++//   studio -> us  {uk:"wp-open", name, png: ArrayBuffer}  opens it as a tab (WonderPixel.tsx calls ukOpener)
++//   us -> studio  {uk:"wp-publish", name, frames: Px[], durations, tags}   Export › Send to Unholy Keys
++//   studio -> us  {uk:"wp-done", ok, msg}                 shown as a toast-like note
++//
++// Frames go over as plain {width, height, data: RGBA} (every frame flattened, visible layers), so the game reads
++// them without decoding anything. Messages from any other window or site are ignored.
++import { setPixelPublisher } from "../wonderland/publishhook";
++
++type Opener = (name: string, bytes: Uint8Array) => void;
++let opener: Opener | null = null;
++const waiting: { name: string; bytes: Uint8Array }[] = [];
++
++export const ukActive = (): boolean => {
++  try {
++    return window.parent !== window && new URLSearchParams(location.search).get("uk") === "1";
++  } catch {
++    return false;
++  }
++};
++
++const toStudio = (m: unknown) => window.parent.postMessage(m, location.origin);
++
++function note(text: string, bad: boolean) {
++  const d = document.createElement("div");
++  d.textContent = text;
++  d.style.cssText = `position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;padding:10px 16px;border-radius:8px;font:600 14px system-ui,sans-serif;color:#fff;background:${bad ? "#b3261e" : "#2e7d32"};box-shadow:0 4px 16px #0008`;
++  document.body.appendChild(d);
++  setTimeout(() => d.remove(), 3500);
++}
++
++/** WonderPixel.tsx registers how to open a picture as a tab; anything that came before it opens now. Returns the cleanup. */
++export function ukOpener(fn: Opener): () => void {
++  opener = fn;
++  waiting.splice(0).forEach((w) => fn(w.name, w.bytes));
++  return () => {
++    if (opener === fn) opener = null;
++  };
++}
++
++export function startUkBridge(): void {
++  if (!ukActive()) return;
++  setPixelPublisher(
++    (doc) => toStudio({ uk: "wp-publish", name: doc.name, frames: doc.frames.map((f) => ({ width: f.width, height: f.height, data: f.data })), durations: doc.durations, tags: doc.tags }),
++    { label: "Send to Unholy Keys", hint: "Back to the art studio (8 frames of 20×22 or one 160×22 strip for hair)" },
++  );
++  addEventListener("message", (e: MessageEvent) => {
++    if (e.source !== window.parent || e.origin !== location.origin) return;
++    const m = (e.data ?? {}) as { uk?: string; name?: string; png?: ArrayBuffer; ok?: boolean; msg?: string };
++    if (m.uk === "wp-open" && m.png instanceof ArrayBuffer) {
++      const name = String(m.name || "unholy-keys.png").replace(/[\\/]/g, "_");
++      const bytes = new Uint8Array(m.png);
++      if (opener) opener(name, bytes);
++      else waiting.push({ name, bytes });
++    } else if (m.uk === "wp-done") note(String(m.msg ?? (m.ok ? "Sent" : "Not sent")), !m.ok);
++  });
++  toStudio({ uk: "wp-ready" });
++}
