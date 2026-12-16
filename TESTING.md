@@ -1688,6 +1688,17 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.737
+Road Warrior changes (Brian's notes):
+- Stop sign: one tap and it's up straight away for 3 s, aimed where you aim, then it drops by itself (8 s cooldown). No holding.
+  - It gives a small shield (60) for the same 3 s.
+  - Hits from the front land on the sign and half the damage goes back to whoever hit him.
+  - Shots (bolts, records, glow sticks and so on) bounce straight back at the shooter.
+- Stage dive: a long run (1.5 s) the way you aim, faster than walking and slower than the old charge, lance out in front. You can steer a little. Everyone he runs into takes 28 and gets knocked aside (once each).
+  - Press attack mid-run for a big thrust: 44, long reach.
+- Mic-stand thrust: the stand now shoves out forward on every poke, further on the lunge.
+- The carried sign (when it's not up) sits on his arm at his side.
+
 ## v1.82.736
 Bag: your character and a quick slot. **Render redeploy needed** (server.js: the new "item" message, so others in the room see your trampoline).
 - The bag now opens with your character at the top and an "Edit character" button. In a room it opens the character editor over the floor; Back or Save returns you straight to the floor.
