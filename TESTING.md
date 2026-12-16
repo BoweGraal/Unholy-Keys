@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.741
+- After Soccer Kart / Capture the flag, the round result shows the final score and who won ("Red wins · Red 3 – 1 Blue", "Your team won!") instead of "Nobody danced this round." Other non-dance games with no scores say "Nobody scored this round."
+
 ## v1.82.740
 - Controller on stage with an instrument: Y no longer blacks the screen out (it went fullscreen inside the stage frame). On stage A, B, X and Y now play the four arrow notes (Y = up), the same as the instrument page.
 
