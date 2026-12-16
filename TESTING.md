@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.738
+Beat Battle overtime fixed in practice.
+- Before, the match ended the moment the song's audio finished, even with the losing team on the amp. Now the round waits while overtime is on (up to 2 min).
+- Overtime bar (near the top): full while anyone from the losing team is on the amp. If they all die or step off, it drains to zero in 3 s (was 4 s), then the team ahead wins.
+- Pushing the amp over the middle in overtime still wins it for the comeback team.
+- Shows (rooms): the wait for overtime now also lasts up to 2 min (was 1 min). **Render redeploy needed** (art.js changed).
+
 ## v1.82.737
 Road Warrior changes (Brian's notes):
 - Stop sign: one tap and it's up straight away for 3 s, aimed where you aim, then it drops by itself (8 s cooldown). No holding.
