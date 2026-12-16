@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.735
+The menu folds away.
+- In practice and at shows, the right-hand button stack is now one "Menu" button at the bottom right.
+- Tap it and the list (Free dance, Jump on stage, Heroes, Performer, Bag, Shop, Start game, Watch bots, Leave practice) pops open above it. The button becomes "Close".
+- The menu folds away again when you pick something, tap anywhere else, or press Esc.
+- During free dance the Dance/Stop button stays out. In games, the games' own controls show as before.
+
 ## v1.82.734
 New healer for testing: Pulse (Raver), plus role names for all three.
 - Role names: Road Warrior is the Punk, Pulse the Raver, Bassline the Resonator.
