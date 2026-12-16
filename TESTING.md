@@ -1688,6 +1688,39 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.738
+Beat Battle overtime fixed in practice.
+- Before, the match ended the moment the song's audio finished, even with the losing team on the amp. Now the round waits while overtime is on (up to 2 min).
+- Overtime bar (near the top): full while anyone from the losing team is on the amp. If they all die or step off, it drains to zero in 3 s (was 4 s), then the team ahead wins.
+- Pushing the amp over the middle in overtime still wins it for the comeback team.
+- Shows (rooms): the wait for overtime now also lasts up to 2 min (was 1 min). **Render redeploy needed** (art.js changed).
+
+## v1.82.737
+Road Warrior changes (Brian's notes):
+- Stop sign: one tap and it's up straight away for 3 s, aimed where you aim, then it drops by itself (8 s cooldown). No holding.
+  - It gives a small shield (60) for the same 3 s.
+  - Hits from the front land on the sign and half the damage goes back to whoever hit him.
+  - Shots (bolts, records, glow sticks and so on) bounce straight back at the shooter.
+- Stage dive: a long run (1.5 s) the way you aim, faster than walking and slower than the old charge, lance out in front. You can steer a little. Everyone he runs into takes 28 and gets knocked aside (once each).
+  - Press attack mid-run for a big thrust: 44, long reach.
+- Mic-stand thrust: the stand now shoves out forward on every poke, further on the lunge.
+- The carried sign (when it's not up) sits on his arm at his side.
+
+## v1.82.736
+Bag: your character and a quick slot. **Render redeploy needed** (server.js: the new "item" message, so others in the room see your trampoline).
+- The bag now opens with your character at the top and an "Edit character" button. In a room it opens the character editor over the floor; Back or Save returns you straight to the floor.
+- Quick slot: pick a usable item and tap "Quick slot". It shows in the dashed box at the top; "Take out" empties it.
+- Jam floor: a yellow button with the quick-slot item sits above Menu. Tap it to use the item.
+- Trampoline on the jam floor: it lands under you and lasts 20 s, blinking before it goes. Anyone standing on it bounces, and others in the room see it (after the Render redeploy). It's used up.
+- Other items in the quick slot still work only where you can walk about (event center); on the jam floor the button says so.
+
+## v1.82.735
+The menu folds away.
+- In practice and at shows, the right-hand button stack is now one "Menu" button at the bottom right.
+- Tap it and the list (Free dance, Jump on stage, Heroes, Performer, Bag, Shop, Start game, Watch bots, Leave practice) pops open above it. The button becomes "Close".
+- The menu folds away again when you pick something, tap anywhere else, or press Esc.
+- During free dance the Dance/Stop button stays out. In games, the games' own controls show as before.
+
 ## v1.82.734
 New healer for testing: Pulse (Raver), plus role names for all three.
 - Role names: Road Warrior is the Punk, Pulse the Raver, Bassline the Resonator.
