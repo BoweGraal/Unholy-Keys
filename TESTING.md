@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.742
+- Performer mode + Beat Battle: you ride the amp cart. The camera follows the cart with you drawn on top, no fighter controls, and your instrument bar stays up so you keep playing. The server no longer gives the performing host a fighter on a team (Render redeploy needed).
+- Controller on stage during Beat Battle: the face buttons stay notes (Y no longer sends the ultimate / fullscreen key).
+
 ## v1.82.741
 - After Soccer Kart / Capture the flag, the round result shows the final score and who won ("Red wins · Red 3 – 1 Blue", "Your team won!") instead of "Nobody danced this round." Other non-dance games with no scores say "Nobody scored this round."
 
