@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.747
+- In any game (Key Quest mini games, show rounds, practice), the menu's buttons (Stage, Bag, Heroes, Performer, Shop) no longer show at the bottom. Games like the Roller rink aren't counted as "gaming" by the old rule, so "Stage closed (game on)" and "Bag" were showing there. Tested skate, step and mosh on a phone-sized screen: all hidden.
+
 ## v1.82.746
 - Beat Battle: the amp cart's ring is twice as large (CART_R 2.5 → 5 tiles). Pushing, contesting, the push points and the overtime check all use it, so you can push or contest from twice as far. Bots use it too. Needs the Render redeploy (art.js).
 
