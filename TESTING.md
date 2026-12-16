@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.748
+- **Every mini game ends with a leaderboard, and your row is marked.** The result box shows the top 5, then a ⋯ and your own row wherever you finished. Your row is gold, outlined, says YOU, and has a bouncing ◀ arrow. If you didn't score, you're still listed at the bottom as "no score". The performer and TVs don't get a YOU row.
+  - Team games (CTF, Kart flag, Soccer Kart) now list every player's own points from the match under the team result.
+  - The server sends every player's place (up to 40, was 10), so you show even in big rooms. Needs the Render redeploy.
+- Tested in practice: a dance round, Roller rink and Soccer Kart.
+
 ## v1.82.747
 - In any game (Key Quest mini games, show rounds, practice), the menu's buttons (Stage, Bag, Heroes, Performer, Shop) no longer show at the bottom. Games like the Roller rink aren't counted as "gaming" by the old rule, so "Stage closed (game on)" and "Bag" were showing there. Tested skate, step and mosh on a phone-sized screen: all hidden.
 
