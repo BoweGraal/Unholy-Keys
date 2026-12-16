@@ -1688,6 +1688,53 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.749
+- **Nightly sweep (tools/sweep/).** One command plays every mini game with bots on a desktop and a phone screen, checks the performer's view online for every game, runs the hero balance sim and bot matches, and writes a report with contact sheets. See tools/sweep/README.md.
+- tools/dps-sim.js no longer crashes on the newer heroes (Punk, Resonator, Raver): it assumes a 450 ms attack and marks them as guessed.
+- Found by the first sweep: the Big Sweep winner screen stayed over the next game if a new round started within 13 s. It now closes when any other game starts.
+
+## v1.82.748
+- **Every mini game ends with a leaderboard, and your row is marked.** The result box shows the top 5, then a ⋯ and your own row wherever you finished. Your row is gold, outlined, says YOU, and has a bouncing ◀ arrow. If you didn't score, you're still listed at the bottom as "no score". The performer and TVs don't get a YOU row.
+  - Team games (CTF, Kart flag, Soccer Kart) now list every player's own points from the match under the team result.
+  - The server sends every player's place (up to 40, was 10), so you show even in big rooms. Needs the Render redeploy.
+- Tested in practice: a dance round, Roller rink and Soccer Kart.
+
+## v1.82.747
+- In any game (Key Quest mini games, show rounds, practice), the menu's buttons (Stage, Bag, Heroes, Performer, Shop) no longer show at the bottom. Games like the Roller rink aren't counted as "gaming" by the old rule, so "Stage closed (game on)" and "Bag" were showing there. Tested skate, step and mosh on a phone-sized screen: all hidden.
+
+## v1.82.746
+- Beat Battle: the amp cart's ring is twice as large (CART_R 2.5 → 5 tiles). Pushing, contesting, the push points and the overtime check all use it, so you can push or contest from twice as far. Bots use it too. Needs the Render redeploy (art.js).
+
+## v1.82.745
+- **Live board on the performer's game view and TVs** (every scored round; not free dance, CTF / kart games or Beat Battle). A slim strip on the right edge:
+  - **Top 3:** each one's character dancing, name and live score. In Step dance and the 4-key highway, four little arrows light up in the colour of each hit (PERFECT / GREAT / GOOD / MISS) with their combo. Only the current top 3 send their hits, and only TVs and the performer get them. Bots don't send hits, so a bot's arrows light at random when its score goes up.
+  - **Full standings** under it, scores counting up live; rows slide when places change, and a row flashes green when it moves up.
+  - **Passes:** a green line pops up at the top, e.g. "▲ Sable passes Nyx · 1st".
+  - The old top-left mini board is hidden in these views.
+- Tested online against a local server: performer on stage, Step dance, two scripted players trading the lead; board, hits and pass lines showed. Needs the Render redeploy (the server relays the hits).
+
+## v1.82.744
+- **Performer ON (on stage in the venue): you now see every game.** Before, the host's own venue page stayed on the jam room during games (v1.82.658 kept you out of the game but showed nothing). Now the room's game view (the same view a TV gets) fills the screen behind your stage bar for every game round, and goes away when the round ends. Beat Battle keeps its own amp-cart ride (v1.82.742).
+  - Tested online against a local server, performer host on stage, all 25 modes: step, aim, keys, keys4, mosh, skate, keepy, kart, walk, pipe, ski, ctf, kflag, fish, pond, dungeon, sweep, boats, swim, run, ball, dragon (game view shown), push (amp ride).
+- **Stage bar on a computer:** with the controls shut it's a small box in the bottom-right corner (ON STAGE · Controls · Leave stage). Controls opens it as before.
+
+## v1.82.743
+- Host panel (Beat Battle match setup and the other game pages): the top bar with "← Games" and ✕ stays pinned while you scroll, so you can always get back to the game list. Switching games starts the panel at the top.
+
+## v1.82.742
+- Performer mode + Beat Battle: you ride the amp cart. The camera follows the cart with you drawn on top, no fighter controls, and your instrument bar stays up so you keep playing. The server no longer gives the performing host a fighter on a team (Render redeploy needed).
+- Controller on stage during Beat Battle: the face buttons stay notes (Y no longer sends the ultimate / fullscreen key).
+
+## v1.82.741
+- After Soccer Kart / Capture the flag, the round result shows the final score and who won ("Red wins · Red 3 – 1 Blue", "Your team won!") instead of "Nobody danced this round." Other non-dance games with no scores say "Nobody scored this round."
+
+## v1.82.740
+- Controller on stage with an instrument: Y no longer blacks the screen out (it went fullscreen inside the stage frame). On stage A, B, X and Y now play the four arrow notes (Y = up), the same as the instrument page.
+
+## v1.82.739
+- Menu: when it's open it's solid (no see-through buttons, no fading with the rest of the controls).
+- Free dance with a controller: the Back / Select button stops dancing. While you're on a controller the Stop button reads "STOP · BACK". B and Y still change the moves.
+
 ## v1.82.738
 Beat Battle overtime fixed in practice.
 - Before, the match ended the moment the song's audio finished, even with the losing team on the amp. Now the round waits while overtime is on (up to 2 min).
