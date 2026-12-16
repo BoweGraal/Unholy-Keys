@@ -23,7 +23,7 @@ var HEALRUN=false;function place(st,dist,now){st.pos.me=[SPOT[0],SPOT[1],now];st
 function count(evs,acc){evs.forEach(function(e){if(e.k==="hit"&&e.by==="me"&&e.id==="dum")acc.dmg+=e.d;else if(e.k==="heal"&&e.by==="me"&&e.id!=="me")acc.heal+=e.d;else if(e.k==="heal"&&e.by==="me"&&e.id==="me")acc.self+=e.d;});}
 function keepAlive(st){st.hp.dum=P.maxHp(st,"dum");delete st.dead.dum;var am=P.maxHp(st,"ally");st.hp.ally=HEALRUN?Math.round(am*0.4):am;delete st.dead.ally;st.hp.me=Math.max(st.hp.me,P.maxHp(st,"me")*0.5);delete st.stun.me;}
 /* weapon: ms of continuous attacking; heal = aim the heal side at the teammate */
-function weapon(cls,dist,ms,healSide,maxRate){HEALRUN=!!healSide;var sent=0,took=0;var st=setup(cls,dist),t0=1e12,now=t0,acc={dmg:0,heal:0,self:0},c=CAD[cls],next=now,n=0,chStart=null;place(st,dist,now);
+function weapon(cls,dist,ms,healSide,maxRate){HEALRUN=!!healSide;var sent=0,took=0;var st=setup(cls,dist),t0=1e12,now=t0,acc={dmg:0,heal:0,self:0},c=CAD[cls]||{kind:"auto",cd:(P.CLASSES[cls]&&P.CLASSES[cls].cd)||450,guess:1},next=now,n=0,chStart=null;place(st,dist,now);
   var aim=healSide?Math.atan2(0.6,dist*0.85):0;
   if(cls==="bard"&&healSide)count(P.act(st,I,"me","heal",now,{a:aim})||[],{dmg:0,heal:0,self:0});   /* the Fairy's heal mode is a toggle */
   for(;now<t0+ms;now+=STEP){place(st,dist,now);keepAlive(st);
@@ -52,5 +52,5 @@ var out={};Object.keys(P.CLASSES).forEach(function(cls){var C=P.CLASSES[cls],r={
   var best=null;[1.2,2,3.5,5.5].forEach(function(d){var w=weapon(cls,d,20000,false);if(!best||w.dps>best.dps){best=w;best.dist=d;}});r.weapon=best;r.weaponMax=weapon(cls,best.dist,20000,false,true);
   var bh=null;[1.2,2,3.5,5.5].forEach(function(d){var w=weapon(cls,d,20000,true);if(!bh||w.hps>bh.hps){bh=w;bh.dist=d;}});r.weaponHeal=bh;
   C.kit.forEach(function(m){if(m.k==="atk"||m.k==="pas")return;var bs=null;[1.5,3,5].forEach(function(d){var s=skill(cls,m.k,d);if(!bs||s.dmg+s.heal>bs.dmg+bs.heal){bs=s;bs.dist=d;}});r.kit[m.k]={n:m.n,d:m.d,res:bs};});
-  out[cls]=r;});
+  r.guessCad=!CAD[cls];out[cls]=r;});   /* guessCad: no button cadence listed for this hero yet (a newer hero): 450 ms is assumed */
 console.log(JSON.stringify(out,null,1));
