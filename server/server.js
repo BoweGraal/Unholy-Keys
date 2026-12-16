@@ -710,7 +710,7 @@ var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.744";
+var VERSION = "1.82.745";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);
@@ -1342,6 +1342,11 @@ function onMessage(ws, raw, isBinary) {
       if (msg.sk && typeof msg.sk === "object") pm.sk = { h: intIn(msg.sk.h, 0, 60, 0), f: intIn(msg.sk.f === true ? 1 : msg.sk.f, 0, 7, 0), t: intIn(msg.sk.t, 0, 19, 0), c: intIn(msg.sk.c, 0, 4, 0), hp: intIn(msg.sk.hp, 0, 5, 0), a: intIn(msg.sk.a, -9, 9, 0), d: intIn(msg.sk.d, 0, 11, 7), cx: intIn(msg.sk.cx, 0, 1000, 0), cy: intIn(msg.sk.cy, 0, 1000, 0), cf: intIn(msg.sk.cf, 0, 7, 0) };   /* the supermarket: where a parked cart is; f: a flag, or which way you face (the dungeon); hp: hearts (the dungeon); t up to 19: the dungeon classes' moves; c: the dungeon class (0 sword, 1 lance, 2 hammer, 3 bow, 4 mage) */
       broadcast(ws.room, pm, ws);
       return;
+    }
+    if (msg.type === "lane") {   /* a top-three dancer's hit (lane, judgment, combo): only TVs and the performer draw it */
+      var lr = rooms[ws.room], lrd = lr && lr.round; if (!lrd || (lrd.mode !== "step" && lrd.mode !== "keys4") || lrd.phase !== "play" || !ws.viewerId || !allow(ws, "lane", 24, 16)) return;
+      var lm = JSON.stringify({ type: "lane", id: ws.viewerId, l: intIn(msg.l, 0, 3, 0), j: intIn(msg.j, 0, 5, 3), c: intIn(msg.c, 0, 99999, 0) });
+      if (lr.performer) sendTo(lr.performer, lm, true); if (lr.screens) lr.screens.forEach(function(sw) { sendTo(sw, lm, true); }); return;
     }
     if (msg.type === "score") {
       // a dancer's own running score for the current step or target round

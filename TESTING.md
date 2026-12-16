@@ -1688,6 +1688,14 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.745
+- **Live board on the performer's game view and TVs** (every scored round; not free dance, CTF / kart games or Beat Battle). A slim strip on the right edge:
+  - **Top 3:** each one's character dancing, name and live score. In Step dance and the 4-key highway, four little arrows light up in the colour of each hit (PERFECT / GREAT / GOOD / MISS) with their combo. Only the current top 3 send their hits, and only TVs and the performer get them. Bots don't send hits, so a bot's arrows light at random when its score goes up.
+  - **Full standings** under it, scores counting up live; rows slide when places change, and a row flashes green when it moves up.
+  - **Passes:** a green line pops up at the top, e.g. "▲ Sable passes Nyx · 1st".
+  - The old top-left mini board is hidden in these views.
+- Tested online against a local server: performer on stage, Step dance, two scripted players trading the lead; board, hits and pass lines showed. Needs the Render redeploy (the server relays the hits).
+
 ## v1.82.744
 - **Performer ON (on stage in the venue): you now see every game.** Before, the host's own venue page stayed on the jam room during games (v1.82.658 kept you out of the game but showed nothing). Now the room's game view (the same view a TV gets) fills the screen behind your stage bar for every game round, and goes away when the round ends. Beat Battle keeps its own amp-cart ride (v1.82.742).
   - Tested online against a local server, performer host on stage, all 25 modes: step, aim, keys, keys4, mosh, skate, keepy, kart, walk, pipe, ski, ctf, kflag, fish, pond, dungeon, sweep, boats, swim, run, ball, dragon (game view shown), push (amp ride).
