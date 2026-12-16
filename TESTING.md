@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.739
+- Menu: when it's open it's solid (no see-through buttons, no fading with the rest of the controls).
+- Free dance with a controller: the Back / Select button stops dancing. While you're on a controller the Stop button reads "STOP · BACK". B and Y still change the moves.
+
 ## v1.82.738
 Beat Battle overtime fixed in practice.
 - Before, the match ended the moment the song's audio finished, even with the losing team on the amp. Now the round waits while overtime is on (up to 2 min).
