@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.740
+- Controller on stage with an instrument: Y no longer blacks the screen out (it went fullscreen inside the stage frame). On stage A, B, X and Y now play the four arrow notes (Y = up), the same as the instrument page.
+
 ## v1.82.739
 - Menu: when it's open it's solid (no see-through buttons, no fading with the rest of the controls).
 - Free dance with a controller: the Back / Select button stops dancing. While you're on a controller the Stop button reads "STOP · BACK". B and Y still change the moves.
