@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.744
+- **Performer ON (on stage in the venue): you now see every game.** Before, the host's own venue page stayed on the jam room during games (v1.82.658 kept you out of the game but showed nothing). Now the room's game view (the same view a TV gets) fills the screen behind your stage bar for every game round, and goes away when the round ends. Beat Battle keeps its own amp-cart ride (v1.82.742).
+  - Tested online against a local server, performer host on stage, all 25 modes: step, aim, keys, keys4, mosh, skate, keepy, kart, walk, pipe, ski, ctf, kflag, fish, pond, dungeon, sweep, boats, swim, run, ball, dragon (game view shown), push (amp ride).
+- **Stage bar on a computer:** with the controls shut it's a small box in the bottom-right corner (ON STAGE · Controls · Leave stage). Controls opens it as before.
+
 ## v1.82.743
 - Host panel (Beat Battle match setup and the other game pages): the top bar with "← Games" and ✕ stays pinned while you scroll, so you can always get back to the game list. Switching games starts the panel at the top.
 
