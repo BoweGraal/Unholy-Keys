@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.731
+The Unholy five are no longer heroes: Cinder tortoise, Obsidian lancer, Ashcaller, Ashmender, Kilncaller.
+- Gone from Your heroes, the Beat Battle hero pick, bots' picks, the rewards screen and the lab. The "Unholy heroes (test)" checkboxes are gone too (show setup, practice, watch).
+- Kept as single-player elites and enemies: ART.PUSH.ELITES has their kits, and unholy.js still has their sprites.
+- Art studio › Beat Battle: they're in their own group, "Elites & enemies (single player)", now drawn with their real sprites. Same keys, so any art status carries over.
+
 ## v1.82.730
 WonderPixel in the art studio.
 - Hair editor: new purple "Edit in WonderPixel" button.

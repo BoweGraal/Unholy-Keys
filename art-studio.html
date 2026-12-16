@@ -45,7 +45,7 @@ canvas{image-rendering:pixelated}
 .pe-fs.pe-touch .pe-fs-top label{font-size:10px;white-space:nowrap}.pe-fs.pe-touch .pe-fs-top input[type=range]{width:80px}
 .pe-fs.pe-touch .pe-fs-p .spec{font-size:11px}
 </style>
-<script src="dlg.js?v=1.82.730"></script>
+<script src="dlg.js?v=1.82.731"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="supabase-config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -140,6 +140,7 @@ details.help{margin:18px 0 0;background:var(--panel);border:2px solid var(--line
 <script src="assets.js"></script>
 <script src="art.js"></script>
 <script src="hero.js"></script>
+<script src="unholy.js"></script>
 <script src="slots-world.js"></script>
 <script src="slots-town.js"></script>
 <script src="kart.js"></script>
@@ -167,9 +168,10 @@ PARTS.forEach(([key,label,fix])=>{(OPT[key].names||[]).forEach((nm,i)=>{if(i===0
   add({k:"char-"+key+"-"+i,sec:"char",grp:label,name:nm,w:CW*4,h:CH,frames:4,note:"Draw the "+label.toLowerCase().replace(/s$/,"")+" only, over the faded body in the template: front, three-quarter, side, back. Clothes in shades of pure magenta #ff00ff so the colour picker can recolour them.",look:L,ref:q=>charStrip(L,q),tpl:()=>{const [c,g]=cvs(CW*4,CH);g.drawImage(charStrip(BASE,1,true),0,0);return c;}});});});
 /* Beat Battle: the sixteen heroes in eight facings, then their held gear */
 const HW=40,HH=52,H8=[0,4,1,5,2,6,3,7];
-function heroStrip(k,q,ghost){const [c,g]=cvs(HW*8*q,HH*q);H8.forEach((d,i)=>{g.save();if(ghost)g.globalAlpha=0.3;try{ART.drawChar(g,(i*HW+20)*q,34*q,q,{hero:k,team:TEAM},{dir:d});}catch(e){}g.restore();});return c;}
-Object.keys(ART.PUSH.CLASSES).forEach(k=>{const C=ART.PUSH.CLASSES[k],role=(ART.PUSH.ROLE&&ART.PUSH.ROLE[k])||"";
-  add({k:"hero-"+k,sec:"push",grp:"Heroes",name:C.name,w:HW*8,h:HH,frames:8,note:"Eight facings, left to right: front, front-right, right, back-right, back, back-left, left, front-left (the lefts can be the rights flipped). Team colour in shades of pure magenta. "+(role?"Role: "+role+". ":"")+C.hp+" HP.",ref:q=>heroStrip(k,q),tpl:()=>heroStrip(k,1,true)});});
+function heroStrip(k,q,ghost){const [c,g]=cvs(HW*8*q,HH*q);H8.forEach((d,i)=>{g.save();if(ghost)g.globalAlpha=0.3;try{if(window.UNHOLY&&k==="tort")UNHOLY.drawTort(g,(i*HW+20)*q,48*q,16*q,{f:i,now:0});else if(window.UNHOLY&&UNHOLY.HOODED[k])UNHOLY.drawHood(g,(i*HW+20)*q,48*q,16*q,{cls:k,f:i,now:0});else ART.drawChar(g,(i*HW+20)*q,34*q,q,{hero:k,team:TEAM},{dir:d});}catch(e){}g.restore();});return c;}
+/* heroes, then the Unholy five: not heroes any more but kept as single-player elites and enemies (ART.PUSH.ELITES); same keys, so their art carries over */
+Object.keys(ART.PUSH.CLASSES).concat(Object.keys(ART.PUSH.ELITES||{})).forEach(k=>{const C=ART.PUSH.CLASSES[k]||ART.PUSH.ELITES[k],el=!ART.PUSH.CLASSES[k],role=(ART.PUSH.ROLE&&ART.PUSH.ROLE[k])||"";
+  add({k:"hero-"+k,sec:"push",grp:el?"Elites & enemies (single player)":"Heroes",name:C.name,w:HW*8,h:HH,frames:8,note:"Eight facings, left to right: front, front-right, right, back-right, back, back-left, left, front-left (the lefts can be the rights flipped). Team colour in shades of pure magenta. "+(role?"Role: "+role+". ":"")+C.hp+" HP.",ref:q=>heroStrip(k,q),tpl:()=>heroStrip(k,1,true)});});
 /* every art slot, sorted into its section */
 const SLOTSEC=g=>/held gear/.test(g)?"push":/^World|ground tiles|Story: props|Story: buildings/.test(g)?"world":/items/.test(g)?"items":"story";
 UKA.slots().forEach(m=>{add({k:m.id,slot:1,sec:SLOTSEC(m.group||""),grp:(m.group||"Other").replace(/^(Story|World|Beat Battle): /,""),name:m.id.replace(/^(tile|prop|bld|item|gear|bg|portrait)_/,"").replace(/_/g," "),w:m.w*m.frames,h:m.h,frames:m.frames,tint:m.tint,
