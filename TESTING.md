@@ -1688,6 +1688,14 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.736
+Bag: your character and a quick slot. **Render redeploy needed** (server.js: the new "item" message, so others in the room see your trampoline).
+- The bag now opens with your character at the top and an "Edit character" button. In a room it opens the character editor over the floor; Back or Save returns you straight to the floor.
+- Quick slot: pick a usable item and tap "Quick slot". It shows in the dashed box at the top; "Take out" empties it.
+- Jam floor: a yellow button with the quick-slot item sits above Menu. Tap it to use the item.
+- Trampoline on the jam floor: it lands under you and lasts 20 s, blinking before it goes. Anyone standing on it bounces, and others in the room see it (after the Render redeploy). It's used up.
+- Other items in the quick slot still work only where you can walk about (event center); on the jam floor the button says so.
+
 ## v1.82.735
 The menu folds away.
 - In practice and at shows, the right-hand button stack is now one "Menu" button at the bottom right.

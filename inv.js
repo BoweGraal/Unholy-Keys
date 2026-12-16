@@ -11,6 +11,7 @@
      UKINV.count(id) / has(id)                    UKINV.list(cat) -> [{id, item, n}]
      UKINV.wear(id) / unwear(slot) / worn(slot)   UKINV.open(opt) the bag screen (opt.cat: a tab to start on)
      UKINV.use(id) / onUse(fn(id) -> message | false)   using a thing; the page that can (world.js) handles it
+     UKINV.quick() / setQuick(id|null)   the quick slot: one usable thing with its own button on the jam floor
      UKINV.on(fn)           called after any change (also fires the window event "ukinv")
    ============================================================ */
 window.UKINV=(function(){
@@ -62,7 +63,7 @@ window.UKINV=(function(){
   var STACK=1;   /* things without a stack size: you keep one */
   function blank(){return{v:1,items:{},wear:{}};}
   function load(){var d=null;try{d=JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){}d=d&&d.items?d:blank();d.wear=d.wear||{};
-    /* the event center prize was first kept in uk_items (v1.82.735): move it in once */
+    /* the event center prize was first kept in uk_items (v1.82.736): move it in once */
     try{var old=JSON.parse(localStorage.getItem("uk_items")||"null");if(old){if(old.shirt_ec&&!d.items.shirt_ec)d.items.shirt_ec={n:1,first:Date.now()};if(old.tokens)d.items.token={n:((d.items.token&&d.items.token.n)|0)+(old.tokens|0),first:Date.now()};localStorage.removeItem("uk_items");save(d);}}catch(e){}
     return d;}
   function save(d){try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
@@ -83,6 +84,9 @@ window.UKINV=(function(){
     return out;}
   function list(cat){if(cat==="inst")return instList();var d=load();return Object.keys(d.items).filter(function(id){return ITEMS[id]&&(!cat||ITEMS[id].cat===cat)&&d.items[id].n>0;})
     .sort(function(a,b){return Object.keys(ITEMS).indexOf(a)-Object.keys(ITEMS).indexOf(b);}).map(function(id){return{id:id,item:ITEMS[id],n:d.items[id].n};});}
+  /* the quick slot (Brian, Dec 15): one usable thing you carry ready, with its own button on the jam floor */
+  function quick(){var d=load();return d.quick&&count(d.quick)?d.quick:null;}
+  function setQuick(id){var d=load();if(id&&(!ITEMS[id]||!ITEMS[id].use||!count(id)))return false;if(id)d.quick=id;else delete d.quick;save(d);fire();return true;}
   function wear(id){var it=ITEMS[id];if(!it||!it.wear||!count(id))return false;var d=load();d.wear[it.wear]=id;save(d);fire();return true;}
   function unwear(slot){var d=load();delete d.wear[slot];save(d);fire();}
   function worn(slot){var d=load();return d.wear[slot]||null;}
@@ -171,15 +175,17 @@ window.UKINV=(function(){
     "#ukinv .sl{position:relative;aspect-ratio:1;background:#0b0814;border:2px solid #2a2244;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:none}#ukinv .sl.on{border-color:#F5C518}#ukinv .sl.worn{border-color:#4CC38A}"+
     "#ukinv .sl canvas{width:36px;height:36px;image-rendering:pixelated}#ukinv .sl i{position:absolute;right:3px;bottom:2px;font:700 10px Silkscreen,monospace;font-style:normal;color:#fff;text-shadow:1px 1px 0 #000}"+
     "#ukinv .sl.empty{cursor:default;opacity:.45}#ukinv .dt{width:200px;flex:none;font:13px Tiny5,monospace}#ukinv .dt h3{font:13px Silkscreen,monospace;color:#fff;margin:6px 0}#ukinv .dt canvas{width:72px;height:72px;image-rendering:pixelated;background:#0b0814;border:2px solid #2a2244}"+
+    "#ukinv .me{display:flex;gap:12px;align-items:center;padding:10px 12px;border-bottom:2px solid #2a2244;flex:none}#ukinv .mecv{width:80px;height:100px;image-rendering:pixelated;background:#0b0814;border:2px solid #2a2244;flex:none}#ukinv .mei{display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}"+
+    "#ukinv .qs{border:2px dashed #F5C518;padding:6px 8px}#ukinv .qsl{font:10px Silkscreen,monospace;color:#F5C518;margin-bottom:4px}#ukinv .qsb{display:flex;align-items:center;gap:8px;font:13px Tiny5,monospace;min-height:28px}#ukinv .qsb canvas{width:24px;height:24px;image-rendering:pixelated}#ukinv .qse{color:#7d74a8}#ukinv button.sm{padding:5px 8px;font-size:10px;background:#2a2244;color:#F5C518}"+
     "#ukinv .dt .c{color:#bdb3e6;font:10px Silkscreen,monospace}#ukinv .none{color:#7d74a8;font:13px Tiny5,monospace;padding:20px 4px}"+
-    "@media (max-width:560px){#ukinv .bd{flex-direction:column}#ukinv .dt{width:auto;display:grid;grid-template-columns:72px 1fr;gap:4px 10px}#ukinv .dt canvas{grid-row:span 3}}";
+    "@media (max-width:560px){#ukinv .bd{flex-direction:column}#ukinv .dt{width:auto;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:start}#ukinv .dt canvas{grid-row:span 4}#ukinv .dt canvas.big[style*=\"144px\"]{grid-column:1/-1;grid-row:auto;justify-self:center}}";
   var el=null,tab="inst",pick=null;
   function catOf(c){return CATS.filter(function(x){return x[0]===c;})[0];}
   function open(opt){opt=opt||{};if(!document.getElementById("ukinvcss")){var s=document.createElement("style");s.id="ukinvcss";s.textContent=CSS;document.head.appendChild(s);}
     if(el)el.remove();el=document.createElement("div");el.id="ukinv";document.body.appendChild(el);if(opt.cat)tab=opt.cat;else{var first=CATS.filter(function(c){return list(c[0]).length;})[0];tab=first?first[0]:"inst";}pick=null;
     el.addEventListener("click",function(e){var b=e.target.closest("button");if(e.target===el){close();return;}if(!b)return;
       if(b.dataset.t){tab=b.dataset.t;pick=null;paint();}else if(b.dataset.i){pick=b.dataset.i;paint();}else if(b.dataset.a==="x")close();
-      else if(b.dataset.a==="wear"){wear(pick);paint();}else if(b.dataset.a==="off"){unwear(ITEMS[pick].wear);paint();}else if(b.dataset.a==="use"){var r=useIt(pick);if(r.ok)close();else{paint.um=r.msg;paint();paint.um="";}}});
+      else if(b.dataset.a==="wear"){wear(pick);paint();}else if(b.dataset.a==="off"){unwear(ITEMS[pick].wear);paint();}else if(b.dataset.a==="q"){setQuick(pick);paint();}else if(b.dataset.a==="unq"){setQuick(null);paint();}else if(b.dataset.a==="look"){close();if(window.ukEditLook)ukEditLook();}else if(b.dataset.a==="use"){var r=useIt(pick);if(r.ok)close();else{paint.um=r.msg;paint();paint.um="";}}});
     el.addEventListener("keydown",function(e){e.stopPropagation();if(e.key==="Escape")close();},true);
     kd=function(e){if(e.key==="Escape"||e.key==="i"||e.key==="I"){e.stopImmediatePropagation();e.preventDefault();close();}};addEventListener("keydown",kd,true);
     open.cb=opt.onClose||null;paint();}
@@ -187,23 +193,26 @@ window.UKINV=(function(){
   function close(){if(!el)return;el.remove();el=null;if(kd)removeEventListener("keydown",kd,true);kd=null;var cb=open.cb;open.cb=null;if(cb)cb();}
   function paint(){if(!el)return;var L=list(tab);if(pick&&!L.some(function(x){return x.id===pick;}))pick=null;if(!pick&&L.length)pick=L[0].id;
     var cur=L.filter(function(x){return x.id===pick;})[0],slots=Math.max(L.length,tab==="inst"?0:12);
-    var h='<div class="bx"><div class="hd"><h2>&#127890; Bag</h2><button class="x" data-a="x">Close</button></div><div class="tb">'+
+    var qk=quick(),qi=qk&&ITEMS[qk];
+    var h='<div class="bx"><div class="hd"><h2>&#127890; Bag</h2><button class="x" data-a="x">Close</button></div>'+
+      '<div class="me"><canvas class="mecv"></canvas><div class="mei">'+(window.ukEditLook?'<button data-a="look">&#9999;&#65039; Edit character</button>':'')+
+      '<div class="qs"><div class="qsl">QUICK SLOT</div><div class="qsb">'+(qi?'<canvas class="qic"></canvas><span>'+qi.l+'</span><button data-a="unq" class="sm">Take out</button>':'<span class="qse">Empty · pick something usable below and tap <b>Quick slot</b></span>')+'</div></div></div></div><div class="tb">'+
       CATS.map(function(c){var n=list(c[0]).length;return'<button data-t="'+c[0]+'" class="'+(c[0]===tab?'on':'')+'">'+c[1]+(n?' <b>'+n+'</b>':'')+'</button>';}).join("")+'</div><div class="bd"><div class="gr">';
     if(!L.length&&tab==="inst")h+='<div class="none">No instruments bought yet. Level up for golden notes and spend them at the instrument shop.</div>';
     for(var i=0;i<slots;i++){var x=L[i];h+=x?'<button class="sl'+(x.id===pick?' on':'')+(x.item.wear&&worn(x.item.wear)===x.id?' worn':'')+'" data-i="'+x.id+'" title="'+x.item.l+'"><canvas data-ic="'+i+'"></canvas>'+(x.n>1?'<i>'+x.n+'</i>':'')+'</button>':'<div class="sl empty"></div>';}
     h+='</div>';
     if(cur){var it=cur.item,w=it.wear&&worn(it.wear)===cur.id;h+='<div class="dt"><canvas class="big"></canvas><h3>'+it.l+(cur.n>1?' &times;'+cur.n:'')+'</h3><div class="c">'+(catOf(it.cat)||["",""])[1]+(w?' · worn (shows on your character soon)':'')+'</div><div>'+(it.desc||"")+'</div>'+
-      (it.use?'<div><button data-a="use">'+it.use+'</button></div><div class="um" style="color:#F5C518;font:11px Silkscreen,monospace;margin-top:6px">'+(paint.um||"")+'</div>':'')+
+      (it.use?'<div><button data-a="use">'+it.use+'</button> '+(quick()===cur.id?'<button data-a="unq" class="sm">In quick slot ✓</button>':'<button data-a="q" class="sm">Quick slot</button>')+'</div><div class="um" style="color:#F5C518;font:11px Silkscreen,monospace;margin-top:6px">'+(paint.um||"")+'</div>':'')+
       (it.wear?'<div>'+(w?'<button data-a="off">Take off</button>':'<button data-a="wear">Wear</button>')+'</div>':'')+'</div>';}
     else if(tab!=="inst")h+='<div class="dt"><div class="none">Nothing here yet.</div></div>';
     el.innerHTML=h+'</div></div>';
-    el.querySelectorAll("canvas[data-ic]").forEach(function(c){icon(c,L[+c.dataset.ic].item.icon,3);});var bg=el.querySelector("canvas.big");if(bg&&cur){if(hasPreview(cur.id)){bg.style.width="144px";bg.style.height="108px";preview(bg,cur.id);}else icon(bg,cur.item.icon,6);}}
+    el.querySelectorAll("canvas[data-ic]").forEach(function(c){icon(c,L[+c.dataset.ic].item.icon,3);});var mc=el.querySelector("canvas.mecv");if(mc){var ml=myLook();mc.width=40;mc.height=50;var mg=mc.getContext("2d");mg.imageSmoothingEnabled=false;try{if(ART.footShadow)ART.footShadow(mg,20,46,1,0);ART.drawChar(mg,20,44,1,ml,{dir:0});}catch(e){}}var qc=el.querySelector("canvas.qic");if(qc&&qi)icon(qc,qi.icon,2);var bg=el.querySelector("canvas.big");if(bg&&cur){if(hasPreview(cur.id)){bg.style.width="144px";bg.style.height="108px";preview(bg,cur.id);}else icon(bg,cur.item.icon,6);}}
   window.addEventListener("ukinv",function(){if(el)paint();});
   /* I opens the bag anywhere it's loaded, unless you're typing or something else has the keys */
   addEventListener("keydown",function(e){if(el||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;if(e.code!=="KeyI")return;var t=e.target;if(t&&/INPUT|TEXTAREA|SELECT/.test(t.tagName)||t&&t.isContentEditable)return;if(!document.getElementById("uw"))return;e.preventDefault();open();});
 
   load();
-  return{KEY:KEY,ITEMS:ITEMS,CATS:CATS,add:add,take:take,count:count,has:function(id){return count(id)>0;},list:list,wear:wear,unwear:unwear,worn:worn,open:open,close:close,preview:preview,hasPreview:hasPreview,use:useIt,onUse:function(f){users.push(f);return function(){var i=users.indexOf(f);if(i>=0)users.splice(i,1);};},isOpen:function(){return !!el;},icon:icon,on:function(f){fns.push(f);},
+  return{KEY:KEY,ITEMS:ITEMS,CATS:CATS,add:add,take:take,count:count,has:function(id){return count(id)>0;},list:list,wear:wear,unwear:unwear,worn:worn,open:open,close:close,quick:quick,setQuick:setQuick,preview:preview,hasPreview:hasPreview,use:useIt,onUse:function(f){users.push(f);return function(){var i=users.indexOf(f);if(i>=0)users.splice(i,1);};},isOpen:function(){return !!el;},icon:icon,on:function(f){fns.push(f);},
     /* tests and the owner */
     reset:function(){try{localStorage.removeItem(KEY);}catch(e){}fire();}};
 })();
