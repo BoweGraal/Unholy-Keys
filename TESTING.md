@@ -1688,6 +1688,33 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.734
+New healer for testing: Pulse (Raver), plus role names for all three.
+- Role names: Road Warrior is the Punk, Pulse the Raver, Bassline the Resonator.
+- Pulse is the fastest hero, on rollerblades: she eases into turns and glides on a little after you let go.
+- Glow toss: heals the first teammate it hits (24) or hurts an enemy (14), and bounces off one wall.
+- Light trail: 3 s of extra speed and a glowing trail behind her. Teammates on the trail heal and speed up.
+- Glow ring: tap, aim at a teammate, let go (nobody there means it goes on her). It gives a slow constant heal (6 a second). A dotted tether runs back to Pulse and goes red near 7 tiles; past that the ring breaks. It can be moved again after 8 s.
+- Rave (super): a 6 s flashing strobe floor round her. Teammates heal and speed up; enemies are slowed.
+
+## v1.82.733
+New damage hero for testing: Bassline (the Synth Fork).
+- Resonant swing: hold attack for constant swipes, alternating over one shoulder and down, then back the other way. Every swipe rings pink or cyan. Swinging on the beat crits.
+- Tune up: one huge swing with a big ring and knockback. On the beat it crits.
+- Frequency dash: tap, aim, let go. He dashes up to 4 tiles and hits everyone he passes.
+- Resonance (super): 5 shockwaves grow out from where he stood. The last one stuns.
+- Damage numbers to tune: swipe 22 (every 0.3 s), Tune up 70, dash 40, Resonance 30 x 5.
+
+## v1.82.732
+New tank for testing: Road Warrior. (Bassline and Pulse are coming next.)
+- Pick him in Beat Battle. He's a punk with a cyan mohawk and a studded denim vest; he holds a mic stand like a lance and carries a chrome stop sign.
+- Kit (the Obsidian lancer's, reskinned):
+  - Mic-stand thrust: poke, poke, lunge.
+  - Stop sign: hold it up and it blocks the front.
+  - Stage dive: charge where you aim.
+  - Feedback (super): a line of pink and cyan blasts; the first one hit is stunned.
+- Bots can play him too.
+
 ## v1.82.731
 The Unholy five are no longer heroes: Cinder tortoise, Obsidian lancer, Ashcaller, Ashmender, Kilncaller.
 - Gone from Your heroes, the Beat Battle hero pick, bots' picks, the rewards screen and the lab. The "Unholy heroes (test)" checkboxes are gone too (show setup, practice, watch).

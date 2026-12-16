@@ -94,6 +94,12 @@ var UKHERO=(function(){
     glasses:function(R,G,c){R(G.cx-4,G.eyeY-1,3,3,OUT);R(G.cx+1,G.eyeY-1,3,3,OUT);R(G.cx-3,G.eyeY,1,1,"#bfe8ff");R(G.cx+2,G.eyeY,1,1,"#bfe8ff");R(G.cx-1,G.eyeY,2,1,OUT);},
     lips:function(R,G,c){R(G.cx-1,G.eyeY+3,2,1,"#c0306a");}};
   var EXTRA={
+    /* the fifth of each (Dec 15 2026): Road Warrior's studded denim vest, Bassline's open jacket, Pulse's fishnet sleeves and kandi */
+    skates:function(R,G,c){var fy=G.foot;[G.cx-6,G.cx+1].forEach(function(x){R(x,fy-4,6,4,"#26222F");R(x,fy-4,6,1,"#3a3448");R(x-1,fy,8,1,"#120e1e");[0,3,6].forEach(function(d){R(x-1+d,fy+1,2,1,c.acc||"#B98CFF");});});},   /* Pulse's rollerblades: black boots, glowing wheels */
+    denim:function(R,G,c){var w=G.B.sw;for(var y=G.torsoTop;y<G.legTop;y++){R(G.cx-Math.floor(w/2),y,3,1,c.gear);R(G.cx+Math.ceil(w/2)-3,y,3,1,c.gear);}R(G.cx-Math.floor(w/2)+1,G.torsoTop+3,2,2,sh(c.gear,1.3));},
+    jacket:function(R,G,c){var w=G.B.sw;for(var y=G.torsoTop;y<G.legTop;y++){R(G.cx-Math.floor(w/2),y,4,1,c.gear);R(G.cx+Math.ceil(w/2)-4,y,4,1,c.gear);}R(G.cx-Math.floor(w/2)+3,G.torsoTop,1,6,sh(c.gear,1.4));R(G.cx+Math.ceil(w/2)-4,G.torsoTop,1,6,sh(c.gear,1.4));},
+    fishnet:function(R,G,c){var w=G.B.sw;for(var y=G.torsoTop+1;y<G.torsoTop+G.B.al;y+=2){R(G.cx-Math.floor(w/2)-G.B.aw+(y%4?0:1),y,1,1,"#26222F");R(G.cx+Math.ceil(w/2)+(y%4?1:0),y,1,1,"#26222F");}},
+    kandi:function(R,G,c){R(G.cx-Math.floor(G.B.sw/2)-2,G.handY-2,3,1,"#3DF2FF");R(G.cx+Math.floor(G.B.sw/2),G.handY-2,3,1,"#FF3DA8");},
     harness:function(R,G,c){var w=rowW(G,G.torsoTop),x0=G.cx-Math.floor(w/2);for(var i=0;i<G.B.th;i++){R(x0+1+Math.round(i*(w-3)/G.B.th),G.torsoTop+i,2,1,"#2a2236");R(x0+w-3-Math.round(i*(w-3)/G.B.th),G.torsoTop+i,2,1,"#2a2236");}R(G.cx-1,G.torsoTop+Math.floor(G.B.th/2)-1,3,3,"#C9CED8");},   /* drum harness: crossed straps with a buckle */
     frogging:function(R,G,c){for(var y=G.torsoTop+2;y<G.legTop-2;y+=2){var w=rowW(G,y);R(G.cx-Math.floor(w/2)+2,y,w-4,1,"#F5C518");}R(G.cx,G.torsoTop,1,G.legTop-G.torsoTop,"#F5C518");},   /* marching jacket braid */
     fur:function(R,G,c){var w=rowW(G,G.torsoTop),x0=G.cx-Math.floor(w/2);R(x0-2,G.torsoTop-1,w+4,4,"#8a6a4a");for(var x=x0-2;x<x0+w+2;x+=2)R(x,G.torsoTop+3,1,1,"#6a4a2a");R(x0-2,G.torsoTop-1,w+4,1,"#b08a60");},   /* a fur collar over the shoulders */
@@ -153,6 +159,10 @@ var UKHERO=(function(){
     bnc:  D("Big Lou","heavy","buzz","cap",["beard"],["hivis"],{skin:S2,hair:"#3a2a1e",top:"#26222F",bot:"#2a2a34",shoe:"#1a1a24",gear:"#1a1a24"},{sleeve:"short",boots:"big"}),
     lute: D("Lyric","slim","ponytail","feather",["stache"],["sash","pouch"],{skin:S2,hair:"#3a2a1e",top:"#9B2A3A",bot:"#26222F",shoe:"#4A2E18",gear:"#26222F",acc:"#F5C518",cape:"#5e1020"},{sleeve:"long",boots:"big"},["cape"]),   /* a deep crimson cape (Brian, Dec 5) */
     pyro: D("Blaze","slim","ponytail","phones",[],["flames"],{skin:S1,hair:"#FF8A1F",top:"#1a1a24",bot:"#1a1a24",shoe:"#26222F",gear:"#26222F",acc:"#F5D03C"},{sleeve:"long",boots:"big",coat:1}),
+    /* the fifth of each (Brian's picks, Dec 15 2026) */
+    rwar: D("Road Warrior","broad","mohawk",null,["scar"],["spikes","chain","denim"],{skin:S2,hair:"#3DF2FF",top:"#26222F",bot:"#4a4458",shoe:"#1a1a24",gear:"#2D4E9B",acc:"#E8505B"},{sleeve:"none",boots:"big"}),   /* Original+ look, the chrome stop sign */
+    pulse:D("Pulse","slim","swoop","visor",["paint"],["fishnet","kandi","skates"],{skin:S4,hair:"#1E1A24",top:"#7a3ad8",bot:"#26222F",shoe:"#26222F",acc:"#B98CFF"},{sleeve:"long"}),   /* Ultraviolet: rollerblades drawn by the game */
+    bline:D("Bassline","slim","buzz","phones",[],["jacket"],{skin:"#5e3a24",hair:"#1a1410",top:"#EDEDF5",bot:"#26222F",shoe:"#EDEDF5",gear:"#26222F",acc:"#3DF2FF"},{sleeve:"long"}),   /* Original+, the Synth Fork */
     light:D("Strobe","small","wild","goggles",[],["hivis"],{skin:S3,hair:"#9B7FE0",top:"#26222F",bot:"#2a2a34",shoe:"#EDEDF5",gear:"#3DF2FF",glove:"#26222F"},{sleeve:"long",boots:"big"})};
 
   /* ---------- skins (unlocked on each hero's rewards track): "shred~2" is Static in Midnight. Recolours of the clothes, never the body ---------- */
