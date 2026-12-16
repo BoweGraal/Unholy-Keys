@@ -95,6 +95,7 @@ var UKHERO=(function(){
     lips:function(R,G,c){R(G.cx-1,G.eyeY+3,2,1,"#c0306a");}};
   var EXTRA={
     /* the fifth of each (Dec 15 2026): Road Warrior's studded denim vest, Bassline's open jacket, Pulse's fishnet sleeves and kandi */
+    skates:function(R,G,c){var fy=G.foot;[G.cx-6,G.cx+1].forEach(function(x){R(x,fy-4,6,4,"#26222F");R(x,fy-4,6,1,"#3a3448");R(x-1,fy,8,1,"#120e1e");[0,3,6].forEach(function(d){R(x-1+d,fy+1,2,1,c.acc||"#B98CFF");});});},   /* Pulse's rollerblades: black boots, glowing wheels */
     denim:function(R,G,c){var w=G.B.sw;for(var y=G.torsoTop;y<G.legTop;y++){R(G.cx-Math.floor(w/2),y,3,1,c.gear);R(G.cx+Math.ceil(w/2)-3,y,3,1,c.gear);}R(G.cx-Math.floor(w/2)+1,G.torsoTop+3,2,2,sh(c.gear,1.3));},
     jacket:function(R,G,c){var w=G.B.sw;for(var y=G.torsoTop;y<G.legTop;y++){R(G.cx-Math.floor(w/2),y,4,1,c.gear);R(G.cx+Math.ceil(w/2)-4,y,4,1,c.gear);}R(G.cx-Math.floor(w/2)+3,G.torsoTop,1,6,sh(c.gear,1.4));R(G.cx+Math.ceil(w/2)-4,G.torsoTop,1,6,sh(c.gear,1.4));},
     fishnet:function(R,G,c){var w=G.B.sw;for(var y=G.torsoTop+1;y<G.torsoTop+G.B.al;y+=2){R(G.cx-Math.floor(w/2)-G.B.aw+(y%4?0:1),y,1,1,"#26222F");R(G.cx+Math.ceil(w/2)+(y%4?1:0),y,1,1,"#26222F");}},
@@ -160,7 +161,7 @@ var UKHERO=(function(){
     pyro: D("Blaze","slim","ponytail","phones",[],["flames"],{skin:S1,hair:"#FF8A1F",top:"#1a1a24",bot:"#1a1a24",shoe:"#26222F",gear:"#26222F",acc:"#F5D03C"},{sleeve:"long",boots:"big",coat:1}),
     /* the fifth of each (Brian's picks, Dec 15 2026) */
     rwar: D("Road Warrior","broad","mohawk",null,["scar"],["spikes","chain","denim"],{skin:S2,hair:"#3DF2FF",top:"#26222F",bot:"#4a4458",shoe:"#1a1a24",gear:"#2D4E9B",acc:"#E8505B"},{sleeve:"none",boots:"big"}),   /* Original+ look, the chrome stop sign */
-    pulse:D("Pulse","slim","swoop","visor",["paint"],["fishnet","kandi"],{skin:S4,hair:"#1E1A24",top:"#7a3ad8",bot:"#26222F",shoe:"#26222F",acc:"#B98CFF"},{sleeve:"long"}),   /* Ultraviolet: rollerblades drawn by the game */
+    pulse:D("Pulse","slim","swoop","visor",["paint"],["fishnet","kandi","skates"],{skin:S4,hair:"#1E1A24",top:"#7a3ad8",bot:"#26222F",shoe:"#26222F",acc:"#B98CFF"},{sleeve:"long"}),   /* Ultraviolet: rollerblades drawn by the game */
     bline:D("Bassline","slim","buzz","phones",[],["jacket"],{skin:"#5e3a24",hair:"#1a1410",top:"#EDEDF5",bot:"#26222F",shoe:"#EDEDF5",gear:"#26222F",acc:"#3DF2FF"},{sleeve:"long"}),   /* Original+, the Synth Fork */
     light:D("Strobe","small","wild","goggles",[],["hivis"],{skin:S3,hair:"#9B7FE0",top:"#26222F",bot:"#2a2a34",shoe:"#EDEDF5",gear:"#3DF2FF",glove:"#26222F"},{sleeve:"long",boots:"big"})};
 

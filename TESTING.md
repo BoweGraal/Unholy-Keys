@@ -1688,6 +1688,15 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.734
+New healer for testing: Pulse (Raver), plus role names for all three.
+- Role names: Road Warrior is the Punk, Pulse the Raver, Bassline the Resonator.
+- Pulse is the fastest hero, on rollerblades: she eases into turns and glides on a little after you let go.
+- Glow toss: heals the first teammate it hits (24) or hurts an enemy (14), and bounces off one wall.
+- Light trail: 3 s of extra speed and a glowing trail behind her. Teammates on the trail heal and speed up.
+- Glow ring: tap, aim at a teammate, let go (nobody there means it goes on her). It gives a slow constant heal (6 a second). A dotted tether runs back to Pulse and goes red near 7 tiles; past that the ring breaks. It can be moved again after 8 s.
+- Rave (super): a 6 s flashing strobe floor round her. Teammates heal and speed up; enemies are slowed.
+
 ## v1.82.733
 New damage hero for testing: Bassline (the Synth Fork).
 - Resonant swing: hold attack for constant swipes, alternating over one shoulder and down, then back the other way. Every swipe rings pink or cyan. Swinging on the beat crits.
