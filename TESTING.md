@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.746
+- Beat Battle: the amp cart's ring is twice as large (CART_R 2.5 → 5 tiles). Pushing, contesting, the push points and the overtime check all use it, so you can push or contest from twice as far. Bots use it too. Needs the Render redeploy (art.js).
+
 ## v1.82.745
 - **Live board on the performer's game view and TVs** (every scored round; not free dance, CTF / kart games or Beat Battle). A slim strip on the right edge:
   - **Top 3:** each one's character dancing, name and live score. In Step dance and the 4-key highway, four little arrows light up in the colour of each hit (PERFECT / GREAT / GOOD / MISS) with their combo. Only the current top 3 send their hits, and only TVs and the performer get them. Bots don't send hits, so a bot's arrows light at random when its score goes up.
