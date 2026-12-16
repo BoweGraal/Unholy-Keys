@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.743
+- Host panel (Beat Battle match setup and the other game pages): the top bar with "← Games" and ✕ stays pinned while you scroll, so you can always get back to the game list. Switching games starts the panel at the top.
+
 ## v1.82.742
 - Performer mode + Beat Battle: you ride the amp cart. The camera follows the cart with you drawn on top, no fighter controls, and your instrument bar stays up so you keep playing. The server no longer gives the performing host a fighter on a team (Render redeploy needed).
 - Controller on stage during Beat Battle: the face buttons stay notes (Y no longer sends the ultimate / fullscreen key).
