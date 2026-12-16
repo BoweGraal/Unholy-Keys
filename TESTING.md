@@ -1688,6 +1688,16 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.732
+New tank for testing: Road Warrior. (Bassline and Pulse are coming next.)
+- Pick him in Beat Battle. He's a punk with a cyan mohawk and a studded denim vest; he holds a mic stand like a lance and carries a chrome stop sign.
+- Kit (the Obsidian lancer's, reskinned):
+  - Mic-stand thrust: poke, poke, lunge.
+  - Stop sign: hold it up and it blocks the front.
+  - Stage dive: charge where you aim.
+  - Feedback (super): a line of pink and cyan blasts; the first one hit is stunned.
+- Bots can play him too.
+
 ## v1.82.731
 The Unholy five are no longer heroes: Cinder tortoise, Obsidian lancer, Ashcaller, Ashmender, Kilncaller.
 - Gone from Your heroes, the Beat Battle hero pick, bots' picks, the rewards screen and the lab. The "Unholy heroes (test)" checkboxes are gone too (show setup, practice, watch).
