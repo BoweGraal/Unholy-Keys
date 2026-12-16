@@ -1688,6 +1688,14 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.733
+New damage hero for testing: Bassline (the Synth Fork).
+- Resonant swing: hold attack for constant swipes, alternating over one shoulder and down, then back the other way. Every swipe rings pink or cyan. Swinging on the beat crits.
+- Tune up: one huge swing with a big ring and knockback. On the beat it crits.
+- Frequency dash: tap, aim, let go. He dashes up to 4 tiles and hits everyone he passes.
+- Resonance (super): 5 shockwaves grow out from where he stood. The last one stuns.
+- Damage numbers to tune: swipe 22 (every 0.3 s), Tune up 70, dash 40, Resonance 30 x 5.
+
 ## v1.82.732
 New tank for testing: Road Warrior. (Bassline and Pulse are coming next.)
 - Pick him in Beat Battle. He's a punk with a cyan mohawk and a studded denim vest; he holds a mic stand like a lance and carries a chrome stop sign.
