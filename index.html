@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Unholy Keys">
 <title>Unholy Keys</title>
-<script src="dlg.js?v=1.82.755"></script>
-<script src="perf.js?v=1.82.755"></script>
+<script src="dlg.js?v=1.82.756"></script>
+<script src="perf.js?v=1.82.756"></script>
 <script>/* opening the site lands on the main menu (venue.html), on a PC as well as a phone. The studio (this page) opens with ?studio,
    or ?host, ?instrument, ?guest etc. (the main menu's Studio button, hosting, the phone instrument) */
 (function(){try{var q=location.search;
@@ -57,22 +57,22 @@
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="chip.js?v=1.82.755"></script>
-<script src="gfx.js?v=1.82.755"></script>
-<script src="px8.js?v=1.82.755"></script>
-<script src="assets.js?v=1.82.755"></script>
-<script src="art.js?v=1.82.755"></script>
-<script src="osk.js?v=1.82.755"></script>
-<script src="kit.js?v=1.82.755"></script>
-<script src="slots-world.js?v=1.82.755"></script>
-<script src="qr.js?v=1.82.755"></script>
-<script src="voice.js?v=1.82.755"></script>
-<script src="instruments.js?v=1.82.755"></script>
-<script src="hero.js?v=1.82.755"></script>
-<script src="inv.js?v=1.82.755"></script>
-<script src="world.js?v=1.82.755"></script>
-<script src="shop.js?v=1.82.755"></script>
-<script src="kart.js?v=1.82.755"></script>
+<script src="chip.js?v=1.82.756"></script>
+<script src="gfx.js?v=1.82.756"></script>
+<script src="px8.js?v=1.82.756"></script>
+<script src="assets.js?v=1.82.756"></script>
+<script src="art.js?v=1.82.756"></script>
+<script src="osk.js?v=1.82.756"></script>
+<script src="kit.js?v=1.82.756"></script>
+<script src="slots-world.js?v=1.82.756"></script>
+<script src="qr.js?v=1.82.756"></script>
+<script src="voice.js?v=1.82.756"></script>
+<script src="instruments.js?v=1.82.756"></script>
+<script src="hero.js?v=1.82.756"></script>
+<script src="inv.js?v=1.82.756"></script>
+<script src="world.js?v=1.82.756"></script>
+<script src="shop.js?v=1.82.756"></script>
+<script src="kart.js?v=1.82.756"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -5324,7 +5324,7 @@ document.getElementById("liveStop").onclick=function(){endLive();};
 /* your own playing, for the lights that follow it (Show tab), in your previews and stage view */
 /* the version label at the bottom of the sidebar: this page's version, a warning if a cached script is older,
    and the server's version once you're live (so you can tell Render has the new build) */
-var PAGE_VERSION="1.82.755",SERVER_VERSION="";
+var PAGE_VERSION="1.82.756",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -6208,8 +6208,15 @@ var LSET=(function(){
     if(PARTY_ON){var plFirst=setInterval(function(){if(typeof liveOn!=="undefined"&&liveOn&&LIVERC.room){clearInterval(plFirst);plState();}},300);}   /* as soon as the room is up: everyone knows it's a party (the video goes to the TV) */
     /* PUSH IT match music: the playlist plays back to back as background music, no games of its own (the server runs the match) */
     var mWas=null;
-    function musicStart(){if(mWas||!queue.length)return false;mWas={auto:cfg.auto,vote:cfg.vote,voteGame:cfg.voteGame,game:game,games:games.slice()};cfg.auto=true;cfg.vote=false;cfg.voteGame=false;game="off";games=[];playItem(queue[0],500);return true;}
-    function musicStop(){if(!mWas)return;var w=mWas;mWas=null;cfg.auto=w.auto;cfg.vote=w.vote;cfg.voteGame=w.voteGame;game=w.game;games=w.games;try{if(cur)end(false);}catch(e){}}
+    /* a random song from the site's library: match music when the queue's empty or runs out */
+    function randomTrack(){return fetch("songs/list.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(names){var a=(names||[]).filter(function(n){return /\.(mp3|ogg|m4a|wav|flac|aac|opus)$/i.test(n);});if(!a.length)throw 0;
+      var lastK=window.__ukRndLast||"",n=a[Math.floor(Math.random()*a.length)];if(a.length>1&&"r:"+n===lastK)n=a[(a.indexOf(n)+1)%a.length];window.__ukRndLast="r:"+n;return{key:"r:"+n,kind:"track",title:clean(n),f:{name:clean(n),filename:n,url:"songs/"+encodeURIComponent(n)}};});}
+    function musicNext(delay){if(queue.length){playItem(queue[0],delay);return;}randomTrack().then(function(it){if(mWas)playItem(it,delay);}).catch(function(){});}
+    function musicStart(){if(mWas)return false;mWas={auto:cfg.auto,vote:cfg.vote,voteGame:cfg.voteGame,game:game,games:games.slice()};cfg.auto=true;cfg.vote=false;cfg.voteGame=false;game="off";games=[];musicNext(500);return true;}   /* the queue first, then random songs */
+    function musicStop(){if(!mWas)return;var w=mWas;mWas=null;cfg.auto=w.auto;cfg.vote=w.vote;cfg.voteGame=w.voteGame;game=w.game;games=w.games;
+      /* the final whistle: the song fades out over 2 s instead of cutting off */
+      var au=typeof backingAudio!=="undefined"&&backingAudio&&cur?backingAudio:null,gn=typeof backingGain!=="undefined"&&backingGain&&backingGain.gain?backingGain.gain:null;if(au&&!au.paused){var v0=au.volume,g0=gn?gn.value:1,t0=Date.now(),fi=setInterval(function(){var k=Math.min(1,(Date.now()-t0)/2000);try{au.volume=Math.max(0,v0*(1-k));if(gn)gn.value=Math.max(0,g0*(1-k));}catch(e){}if(k>=1){if(gn)setTimeout(function(){try{gn.value=g0;}catch(e){}},400);clearInterval(fi);try{if(cur&&!mWas)end(false);}catch(e){}}},60);return;}
+      try{if(cur)end(false);}catch(e){}}
     /* one game on every song (the room's Start game picked it, e.g. Soccer Kart): a show with no game vote */
     var fixWas=null;function fixedStart(mode,n,quick){if(!queue.length)return false;window.__ukQuick=!!quick;cfgWas=cfgWas||{auto:cfg.auto,vote:cfg.vote,voteGame:cfg.voteGame};fixWas=fixWas||{game:game,games:games.slice()};cfg.auto=true;cfg.vote=false;cfg.voteGame=false;game=mode;games=[mode];
       show={on:true,n:Math.max(1,Math.min(n|0||queue.length,queue.length)),i:0,now:""};plState();showJamToast((mode==="ksoc"?"\u26BD MATCH ON: ":"\u25B6 GAME ON: ")+show.n+" SONG"+(show.n>1?"S":""),"#F5C518",2600);playItem(queue[0],1500);return true;}
@@ -6247,7 +6254,7 @@ var LSET=(function(){
     /* a song that won't load or won't start: say so (on the host's own screen too), drop it, and keep the show going with the
        next song, or end it when there are none left. Before, the show just sat on "song 1 of 2" forever */
     var failN=0;function songFail(it,msg){showJamToast(msg,"#ff8a8a",2800);hostSay("\u26A0 "+msg+(it&&it.title?": "+it.title:""));var ix=queue.indexOf(it);if(ix>=0){queue.splice(ix,1);save();}if(pendingIt===it)pendingIt=null;render2();
-      if(!show.on&&!mWas)return;if(queue.length&&++failN<4){playItem(queue[0],800);return;}failN=0;if(mWas){musicStop();return;}hostSay("No songs left that will play: the game is over");showHalt();}
+      if(!show.on&&!mWas)return;if(queue.length&&++failN<4){playItem(queue[0],800);return;}if(mWas&&++failN<4){musicNext(800);return;}failN=0;if(mWas){musicStop();return;}hostSay("No songs left that will play: the game is over");showHalt();}
     function hostSay(t){if(PARTY_ON)try{parent.postMessage({uk:"htoast",t:t},"*");}catch(e){}}
     /* the watchdog: a song picked for the show must actually start within 25 s (a video that never loads, a stuck file) */
     var wdIt=null,wdAt=0;setInterval(function(){if(!show.on||!pendingIt){wdIt=null;return;}if(pendingIt!==wdIt){wdIt=pendingIt;wdAt=Date.now();return;}if(cur&&cur.started){wdIt=null;return;}if(Date.now()-wdAt>25000){var it=pendingIt;wdIt=null;try{if(cur)end(false);}catch(e){}songFail(it,"That song wouldn't start");}},1000);
@@ -6259,6 +6266,7 @@ var LSET=(function(){
     /* the song ended: the crowd picks the next from the queue (and the game), or the next one just plays */
     var sv2=null;
     function ended(natural){if(show.on&&(show.i>=show.n||!queue.length)){showStop();return false;}   /* the last song of the show */
+      if(mWas&&natural&&!queue.length){musicNext(1500);return true;}   /* match music ran out of queued songs: a random one */
       if(!natural||!cfg.auto||!queue.length)return false;
       if(cfg.vote&&liveOn&&queue.length>=2){sv2={items:queue.slice(0,4),done:false};liveSend({type:"svote-open",opts:sv2.items.map(function(x){return x.title;}),ms:20000});showJamToast("VOTE: NEXT SONG","#D354A0",1600);sv=sv2;return true;}
       playItem(queue[0],4000);return true;}
