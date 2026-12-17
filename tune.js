@@ -7,7 +7,7 @@ var TUNE=(function(){
   {id:"walk",name:"Walking",icon:"🚶",mode:"free",cat:"Dance",
    about:"How you move around the floor outside the skating and mosh games. Arrow keys, WASD, the joystick and tap-to-walk all use the same speed.",
    vars:[
-    V("walk.speed","Walk speed",0.33,0.1,1,0.01,"Fraction of the room width crossed per second. 0.33 is about 3 seconds to cross the room.","room/s"),
+    V("walk.speed","Walk speed",0.14,0.1,1,0.01,"Fraction of the room width crossed per second. 0.14 is about 7 seconds to cross the room.","room/s"),
     V("walk.moshBoost","Mosh pit speed boost",1.45,1,3,0.05,"Walking is this many times faster while the mosh pit is on.","×"),
     V("walk.ease","Avatar catch-up",0.35,0.05,1,0.05,"How tightly the drawn avatar follows where you are heading. 1 is instant, small is floaty.","")]},
   {id:"step",name:"Step & Target dance",icon:"⬆️",mode:"step",cat:"Rhythm",
