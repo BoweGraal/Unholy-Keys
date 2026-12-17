@@ -44,6 +44,15 @@ select{font:11px Silkscreen,monospace;background:#221a3a;color:var(--ink);border
 body.party #camBox{width:20%;max-width:180px}body.party #msg{right:calc(20% + 20px);top:10px}
 body.party nav{flex-wrap:nowrap;padding:6px 8px;gap:6px}body.party nav button,body.party nav select{min-height:36px;padding:6px 8px}
 @media (orientation:landscape) and (max-height:500px){body.party header{display:none}body.party #camBox{width:18%}}
+body.party nav button{flex:1 1 0;min-width:0}body.party nav select{flex:0 1 auto;max-width:30%;min-width:0}   /* the camera list can't push Party off the end */
+/* Party with the phone on its side but the screen locked upright: the page turns itself (side90 / side-90), and the camera picture
+   stays the way the camera sees it */
+body.side90 #app,body.side-90 #app{inset:auto;left:50%;top:50%;width:100vh;width:100dvh;height:100vw;padding:0}
+body.side90 #app{transform:translate(-50%,-50%) rotate(90deg)}body.side-90 #app{transform:translate(-50%,-50%) rotate(-90deg)}
+body.side90 header,body.side-90 header{display:none}
+body.side90 #camBox,body.side-90 #camBox{aspect-ratio:1;width:18%}
+body.side90 #camBox video,body.side90 #camBox canvas{transform:rotate(-90deg) scaleX(var(--mx,1))}body.side-90 #camBox video,body.side-90 #camBox canvas{transform:rotate(90deg) scaleX(var(--mx,1))}
+body.side90 #camBox.mir,body.side-90 #camBox.mir{--mx:-1}
 </style>
 </head>
 <body>
@@ -84,7 +93,7 @@ body.party nav{flex-wrap:nowrap;padding:6px 8px;gap:6px}body.party nav button,bo
 <script src="assets.js"></script>
 <script src="art.js"></script>
 <script src="hero.js"></script>
-<script src="mocap-core.js?v=1.82.800"></script>
+<script src="mocap-core.js?v=1.82.802"></script>
 <script>
 (function(){
 "use strict";
@@ -380,7 +389,7 @@ var REF=(function(){var on=false,cur=null,ready=false,TGT=null;const box=$("refB
   return{target:function(){var t=TGT;TGT=null;return t;},peek:function(){return TGT;},list:list,view:view};})();
 
 /* ---------- drawing ---------- */
-function fit(){var r=cv.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);
+function fit(){var r={width:cv.clientWidth,height:cv.clientHeight},dpr=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);   /* layout size, not the on-screen box: Party can turn the whole page */
   ov.width=camBox.clientWidth;ov.height=camBox.clientHeight;}
 window.addEventListener("resize",fit);fit();
 (function(){var rb=$("refBox"),fr=rb.querySelector("iframe");function sc(){fr.style.transform="scale("+(rb.clientWidth/600)+")";}try{new ResizeObserver(sc).observe(rb);}catch(e){addEventListener("resize",sc);}sc();})();   /* the game window: the game drawn at 600 x 450, shrunk to fit the box */
@@ -406,23 +415,33 @@ function drawSkel(L,keep){if(!keep)og.clearRect(0,0,ov.width,ov.height);if(!L)re
    where their hips are */
 var PARTY=false,PT=[],ptN=0;
 function partyLook(){var L=null;try{L=ART.looks.random();}catch(e){}return L;}
-async function partyOn(on){PARTY=!!on;document.body.classList.toggle("party",PARTY);setTimeout(fit,30);$("bParty").classList.toggle("on",PARTY);$("bRec").style.display=PARTY?"none":"";["bPick","bMoves","sWho","sProp","sTimer","bUse"].forEach(function(id){var e=$(id);if(e)e.style.display=PARTY?"none":"";});
+async function partyOn(on){PARTY=!!on;document.body.classList.toggle("party",PARTY);sideCheck();setTimeout(fit,30);$("bParty").classList.toggle("on",PARTY);$("bRec").style.display=PARTY?"none":"";["bPick","bMoves","sWho","sProp","sTimer","bUse"].forEach(function(id){var e=$(id);if(e)e.style.display=PARTY?"none":"";});
   PT=[];og.clearRect(0,0,ov.width,ov.height);
   if(PARTY&&!camOn)await camStart();
   try{if(landmarker)await landmarker.setOptions({numPoses:PARTY?4:1});}catch(e){}
   if(!PARTY){sm={};cal={leg:0,arm:0,hipY:null,hipX:null,e0:null,r0:null};P=null;}
   say(PARTY?"Party: everyone in view gets a character. Step back so the camera sees all of you, feet too.":"");}
-$("bParty").onclick=function(){partyOn(!PARTY);};
-window.ukPartyTest=function(stub){landmarker=stub;camOn=true;partyOn(true);};   /* tests: a fake pose model */
+$("bParty").onclick=function(){askMotion();partyOn(!PARTY);};
+window.ukPartyTest=function(stub){landmarker=stub;camOn=true;partyOn(true);};window.ukSideTest=function(g,b){GAM=g;BET=b;sideCheck();return SIDE;};   /* tests: a fake pose model */
+var SIDE=0,GAM=null,BET=null;   /* SIDE: how far the page is turned (90 / -90), from the motion sensor when the screen doesn't turn itself */
+function sideCheck(){var want=0;
+  if(PARTY&&GAM!=null&&innerHeight>innerWidth&&Math.abs(GAM)>55&&Math.abs(BET)<40)want=GAM<0?90:-90;   /* top of the phone to the left -> turn the page clockwise */
+  if(want!==SIDE){SIDE=want;document.body.classList.toggle("side90",SIDE===90);document.body.classList.toggle("side-90",SIDE===-90);setTimeout(fit,30);}}
+window.addEventListener("deviceorientation",function(e){if(e.gamma==null)return;GAM=e.gamma;BET=e.beta;sideCheck();});
+window.addEventListener("resize",function(){sideCheck();});
+function askMotion(){try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==="function")DeviceOrientationEvent.requestPermission().catch(function(){});}catch(e){}}   /* iPhone: asks once, from the tap */
+/* the camera picture turned upright for the body tracker, when the phone is on its side and the picture isn't */
+var rotC=null;function upright(){if(!SIDE)return{src:vid,w:vid.videoWidth,h:vid.videoHeight};var w=vid.videoWidth,h=vid.videoHeight;rotC=rotC||document.createElement("canvas");if(rotC.width!==h||rotC.height!==w){rotC.width=h;rotC.height=w;}
+  var c=rotC.getContext("2d");c.save();if(SIDE===90){c.translate(0,w);c.rotate(-Math.PI/2);}else{c.translate(h,0);c.rotate(Math.PI/2);}c.drawImage(vid,0,0,w,h);c.restore();return{src:rotC,w:h,h:w};}
 function partyFrame(now,W,H,q,cy){
   if(camOn&&landmarker&&vid.readyState>=2){var ts=Math.max(lastTs+1,Math.round(now));lastTs=ts;
-    try{var res=landmarker.detectForVideo(vid,ts),all=(res&&res.landmarks)||[];og.clearRect(0,0,ov.width,ov.height);
+    try{var U=upright(),res=landmarker.detectForVideo(U.src,ts),all=(res&&res.landmarks)||[];og.clearRect(0,0,ov.width,ov.height);
       var seen=all.map(function(raw){var hx=(raw[23].x+raw[24].x)/2,fy=Math.max(raw[27].y,raw[28].y,raw[29]?raw[29].y:0);return{raw:raw,x:FRONT?1-hx:hx,fy:fy};});
       /* match each person to the nearest character from last frame */
       var used={};seen.sort(function(a,b){return a.x-b.x;}).forEach(function(o){var best=null,bd=0.25;PT.forEach(function(t){if(used[t.id])return;var d=Math.abs(t.x-o.x);if(d<bd){bd=d;best=t;}});
         if(!best){best={id:++ptN,look:partyLook(),sm:{},cal:{leg:0,arm:0,hipY:null,hipX:null,e0:null,r0:null},x:o.x,fy:o.fy,born:now};PT.push(best);}
-        used[best.id]=1;var s0=sm,c0=cal;sm=best.sm;cal=best.cal;try{var np=toPose(lmk(o.raw,vid.videoWidth,vid.videoHeight));if(np)best.pose=np;}catch(e){}sm=s0;cal=c0;
-        best.x+=(o.x-best.x)*0.5;best.fy+=(Math.min(1,o.fy)-best.fy)*0.3;best.seen=now;drawSkel(o.raw,true);});
+        used[best.id]=1;var s0=sm,c0=cal;sm=best.sm;cal=best.cal;try{var np=toPose(lmk(o.raw,U.w,U.h));if(np)best.pose=np;}catch(e){}sm=s0;cal=c0;
+        best.x+=(o.x-best.x)*0.5;best.fy+=(Math.min(1,o.fy)-best.fy)*0.3;best.seen=now;if(!SIDE)drawSkel(o.raw,true);});
       PT=PT.filter(function(t){return now-(t.seen||t.born)<1200;});   /* gone for over a second: their character leaves */
       say(PT.length?"Party: "+PT.length+(PT.length===1?" person":" people")+" dancing":"Party: step into the camera's view");
     }catch(e){}}
@@ -440,7 +459,11 @@ function stOf(show,q){var st={lean:(show.dir===1||show.dir===3)?0:(show.lean||0)
   if((st.dir===2||st.dir===5||st.dir===6)&&show.arm){var A=show.arm;st.armL=-A[3];st.bendL=-A[4];st.lenL=A[5];st.armR=-A[0];st.bendR=-A[1];st.lenR=A[2];var t0=st.legL;st.legL=-st.legR;st.legR=-t0;t0=st.legLenL;st.legLenL=st.legLenR;st.legLenR=t0;st.kneeL=st.kneeR=undefined;}
   return st;}
 var walkT=0;
-function frame(now){requestAnimationFrame(frame);var W=cv.width,H=cv.height,q=Math.max(2,Math.floor(Math.min(W/44,H/50))),cx=Math.round(W/2),cy=Math.round(H-16*q);
+function frame(now){requestAnimationFrame(frame);
+  /* turning the phone (Brian, Dec 17): iPhone reports the new size a moment after the resize event, so the room kept the old shape
+     and came out stretched; check the size every frame instead */
+  var dpr0=Math.min(2,window.devicePixelRatio||1);if(Math.abs(cv.width-Math.round(cv.clientWidth*dpr0))>1||Math.abs(cv.height-Math.round(cv.clientHeight*dpr0))>1||ov.width!==camBox.clientWidth||ov.height!==camBox.clientHeight)fit();
+  var W=cv.width,H=cv.height,q=Math.max(2,Math.floor(Math.min(W/44,H/50))),cx=Math.round(W/2),cy=Math.round(H-16*q);
   if(PARTY){partyFrame(now,W,H,q,cy);return;}
   if(camOn&&landmarker&&vid.readyState>=2){var ts=Math.max(lastTs+1,Math.round(now));lastTs=ts;
     try{var res=landmarker.detectForVideo(vid,ts),raw=res&&res.landmarks&&res.landmarks[0];
