@@ -1,0 +1,93 @@
+/* ============================================================
+   MOCAP CORE: the phone camera watches you and turns your body into the game's character pose (MediaPipe pose landmarker,
+   loaded from jsdelivr on first use). Used live in the venue (Camera dance: your character copies you in the jam room, and
+   everyone sees it). mocap.html (the recording studio) has its own copy of the same maths.
+     UKMOCAP.start({video, front}) -> Promise   UKMOCAP.stop()   UKMOCAP.flip()   UKMOCAP.on()
+     UKMOCAP.pose()        the latest pose (null when nobody is seen), UKMOCAP.raw() the landmarks (for drawing a skeleton)
+     UKMOCAP.state(P)      a pose -> ART.drawChar fields (dir, arms with elbows, legs with knees, head, bob/dx in art pixels)
+     UKMOCAP.pack(P) / unpack(a)   a pose as 18 numbers, for the network
+     UKMOCAP.feed(raw,w,h) tests: push landmarks without a camera
+   ============================================================ */
+var UKMOCAP=(function(){
+"use strict";
+var FRONT=true,stream=null,landmarker=null,camOn=false,lastTs=-1,vid=null,P=null,RAW=null,lastSeen=0,loopOn=false,lastDet=0,msg="";
+var cal={leg:0,arm:0,hipY:null,hipX:null,e0:null,r0:null},sm={};
+var clamp=function(v,a,b){return Math.max(a,Math.min(b,v));};
+function lmk(raw,w,h){      /* to display pixels (mirrored for the selfie camera), smoothed */
+  var out=[];for(var i=0;i<raw.length;i++){var r=raw[i],x=(FRONT?1-r.x:r.x)*w,y=r.y*h,z=(r.z||0)*w,v=r.visibility==null?1:r.visibility,o=sm[i];
+    if(!o||Math.hypot(o.x-x,o.y-y)>w*0.25)o=sm[i]={x:x,y:y,z:z,v:v};else{var kk=i<=10?0.8:0.55;o.x+=(x-o.x)*kk;o.y+=(y-o.y)*kk;o.z+=(z-o.z)*0.5;o.v+=(v-o.v)*0.5;}out.push(o);}return out;}
+function mid(a,b){return{x:(a.x+b.x)/2,y:(a.y+b.y)/2};}
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y);}
+var clamp=function(v,a,b){return Math.max(a,Math.min(b,v));};
+
+function toPose(L){
+  var s1=L[11],s2=L[12],h1=L[23],h2=L[24];if(!s1||!h1)return null;
+  /* the arm and leg on the left of the screen drive the character's left-of-screen limbs (a mirror) */
+  var leftFirst=s1.x<=s2.x,SL=leftFirst?[11,13,15,23,25,27]:[12,14,16,24,26,28],SR=leftFirst?[12,14,16,24,26,28]:[11,13,15,23,25,27];
+  var sh=mid(s1,s2),hp=mid(h1,h2),torso=Math.max(1,dist(sh,hp)),sw=dist(s1,s2);
+  var armLen=(dist(L[SL[0]],L[SL[1]])+dist(L[SL[1]],L[SL[2]])+dist(L[SR[0]],L[SR[1]])+dist(L[SR[1]],L[SR[2]]))/2;
+  cal.arm=cal.arm?Math.max(cal.arm*0.995,armLen):armLen;
+  var legLen=(dist(L[SL[3]],L[SL[5]])+dist(L[SR[3]],L[SR[5]]))/2;cal.leg=cal.leg?Math.max(cal.leg*0.997,legLen):legLen;
+  /* facing: shoulders narrow next to the torso = side on; nose hidden = back */
+  /* which of the 8 ways you're facing: the shoulder line turned in depth (z: nearer the camera is smaller), and the nose to tell
+     front from back. a = 0 facing the camera, + turning to face screen-right, ±PI your back. Sticky near the edges, so it doesn't flicker */
+  var nose=L[0],lsh=L[11],rsh=L[12],sxR=(rsh.x-lsh.x)*(FRONT?-1:1),szv=(rsh.z||0)-(lsh.z||0),fxR=-szv,fx=FRONT?-fxR:fxR;   /* facing = the shoulder line turned 90 degrees (worked out in the camera's own picture, then mirrored for the selfie view) */
+  var toward=-sxR;if(nose&&nose.v>0.45){var nzb=(nose.z||0)-((lsh.z||0)+(rsh.z||0))/2;if(Math.abs(toward)<sw*0.2)toward=nzb<0?Math.abs(toward)+1:-Math.abs(toward)-1;else if((toward<0)!==(nzb>0))toward=-toward;}
+  else if(nose&&nose.v<0.2)toward=-Math.abs(toward)-1;   /* no face: your back */
+  var yaw=Math.atan2(fx,toward),sec=Math.round(yaw/(Math.PI/4)),secNow=cal.sec;if(secNow!=null){var cen=secNow*Math.PI/4,dd=Math.atan2(Math.sin(yaw-cen),Math.cos(yaw-cen));if(Math.abs(dd)<Math.PI/4*0.72)sec=secNow;}cal.sec=sec;
+  var dir=({"0":0,"1":4,"2":1,"3":5,"4":2,"-4":2,"-3":6,"-2":3,"-1":7})[String(((sec+4)%8+8)%8-4)];if(dir===undefined)dir=0;
+  var k=9/Math.max(1,cal.arm);   /* arm pixels -> character art pixels (a full arm = 9) */
+  function hand(ids,side){var S=L[ids[0]],W=L[ids[2]],sx=dir===0||dir===2?side*6.5:0;
+    var x=sx+(W.x-S.x)*k,y=-4.5+(W.y-S.y)*k,dx=x-sx,dy=y+4.5,n=Math.hypot(dx,dy);if(n>11){x=sx+dx*11/n;y=-4.5+dy*11/n;}return[x,y];}
+  function leg(ids){var H=L[ids[3]],A=L[ids[5]],dx=A.x-H.x,dy=A.y-H.y;return{a:clamp(Math.atan2(-dx,Math.max(1,dy)),-1.4,1.4),n:clamp(7*Math.hypot(dx,dy)/Math.max(1,cal.leg),3,7)};}
+  /* the arm with its elbow: the upper arm's angle, then how far the forearm turns from it (the game's armL / bendL), and how long the arm
+     looks (shorter when it points at the camera). The game's angles: 0 hangs straight down, and a limb runs along (-sin a, cos a). */
+  function arm(ids){var S=L[ids[0]],E=L[ids[1]],W=L[ids[2]],au=Math.atan2(-(E.x-S.x),E.y-S.y),af=Math.atan2(-(W.x-E.x),W.y-E.y),b=af-au;
+    while(b>Math.PI)b-=2*Math.PI;while(b<-Math.PI)b+=2*Math.PI;var n=clamp(9*(dist(S,E)+dist(E,W))/Math.max(1,cal.arm),4,9);
+    if(dist(E,W)<cal.arm*0.12)b=0;   /* forearm pointing straight at the camera: no reliable bend */
+    return{a:au,b:clamp(b,-2.6,2.6),n:n};}
+  var aL=arm(SL),aR=arm(SR);
+  var lL=leg(SL),lR=leg(SR),kl=7/Math.max(1,cal.leg);
+  /* the knees, placed where yours are (hip to knee, in the character's leg pixels): bent knees, knee lifts, kicks */
+  var knee=function(ids){var H=L[ids[3]],K=L[ids[4]];return[+((K.x-H.x)*kl).toFixed(2),+((K.y-H.y)*kl).toFixed(2)];},kL=knee(SL),kR=knee(SR);
+  if(cal.hipY===null){cal.hipY=hp.y;cal.hipX=hp.x;}
+  /* the standing hip height drifts slowly (stepping closer or back), so jumps and squats read against it */
+  cal.hipY+=(hp.y-cal.hipY)*(hp.y>cal.hipY?0.02:0.004);cal.hipX+=(hp.x-cal.hipX)*0.01;
+  /* the head nodding / banging: how far the nose sits below the ears, against your own upright head (learned as you go) */
+  var e7=L[7],e8=L[8],head=0;if(nose&&e7&&e8&&Math.min(e7.v,e8.v,nose.v)>0.3){var em=mid(e7,e8),hs=Math.max(4,dist(e7,e8),torso*0.25),e=(nose.y-em.y)/hs;
+    if(cal.e0==null)cal.e0=e;cal.e0+=(e-cal.e0)*(e<cal.e0?0.05:0.004);head=clamp((e-cal.e0)/0.55,-0.6,1);}
+  else if(nose&&nose.v>0.3){var r=(sh.y-nose.y)/torso;if(cal.r0==null)cal.r0=r;cal.r0+=(r-cal.r0)*(r>cal.r0?0.05:0.004);head=clamp((cal.r0-r)/(cal.r0*0.45||1),-0.6,1);}   /* no ears seen: the nose dropping towards the shoulders */
+  var feetDown=Math.max(L[27].y,L[28].y);
+  return{reach:[hand(SL,-1),hand(SR,1)],legL:lL.a,legR:lR.a,legLenL:lL.n,legLenR:lR.n,bob:clamp((hp.y-cal.hipY)*kl,-14,8),dx:clamp((hp.x-cal.hipX)*kl,-30,30),dir:dir,head:head,arm:[aL.a,aL.b,aL.n,aR.a,aR.b,aR.n],knee:[kL,kR],
+    vis:Math.min(L[27].v,L[28].v,L[15].v,L[16].v),feet:feetDown};
+}
+
+
+function reset(){sm={};cal={leg:0,arm:0,hipY:null,hipX:null,e0:null,r0:null};P=null;RAW=null;}
+async function loadModel(){if(landmarker)return landmarker;msg="Loading the body tracker...";
+  var V=await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs");
+  var fs=await V.FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
+  var mk=function(dlg){return V.PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",delegate:dlg},runningMode:"VIDEO",numPoses:1});};
+  try{landmarker=await mk("GPU");}catch(e){landmarker=await mk("CPU");}return landmarker;}
+function loop(now){if(!loopOn)return;requestAnimationFrame(loop);if(!camOn||!landmarker||!vid||vid.readyState<2)return;if(now-lastDet<50)return;lastDet=now;   /* 20 a second is plenty, and leaves the phone room to draw the game */
+  var ts=Math.max(lastTs+1,Math.round(now));lastTs=ts;
+  try{var res=landmarker.detectForVideo(vid,ts),raw=res&&res.landmarks&&res.landmarks[0];
+    if(raw){RAW=raw;var np=toPose(lmk(raw,vid.videoWidth,vid.videoHeight));if(np){P=np;lastSeen=now;msg=np.vis<0.4?"Step back: I can't see your hands and feet":"";}}
+    else{RAW=null;if(now-lastSeen>600)P=null;msg="Step into the camera's view";}}catch(e){}}
+async function start(o){o=o||{};vid=o.video||vid;if(o.front!==undefined)FRONT=!!o.front;
+  if(stream)stream.getTracks().forEach(function(t){t.stop();});
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:FRONT?"user":"environment",width:{ideal:640},height:{ideal:480}},audio:false});
+  vid.srcObject=stream;vid.muted=true;vid.setAttribute("playsinline","");await vid.play();await loadModel();reset();camOn=true;msg="Step back until your whole body fits, feet too";
+  if(!loopOn){loopOn=true;requestAnimationFrame(loop);}}
+function stop(){camOn=false;loopOn=false;if(stream)stream.getTracks().forEach(function(t){t.stop();});stream=null;if(vid)vid.srcObject=null;reset();}
+/* the pose -> drawChar fields (as mocap.html draws it), lengths in the character's art pixels */
+function state(S){if(!S)return null;var st={dir:S.dir|0,armL:S.arm[0],bendL:S.arm[1],lenL:S.arm[2],armR:S.arm[3],bendR:S.arm[4],lenR:S.arm[5],kneeL:S.knee[0],kneeR:S.knee[1],legL:S.legL,legR:S.legR,legLenL:S.legLenL,legLenR:S.legLenR,bob:S.bob,dx:S.dx,head:S.head||0,mouth:(S.head||0)>0.5};
+  if(st.dir===2||st.dir===5||st.dir===6){var A=S.arm;st.armL=-A[3];st.bendL=-A[4];st.lenL=A[5];st.armR=-A[0];st.bendR=-A[1];st.lenR=A[2];var t0=st.legL;st.legL=-st.legR;st.legR=-t0;t0=st.legLenL;st.legLenL=st.legLenR;st.legLenR=t0;st.kneeL=st.kneeR=undefined;}   /* your back to the camera */
+  return st;}
+var r2=function(v){return Math.round((+v||0)*100)/100;};
+function pack(S){if(!S)return null;return[S.dir|0].concat(S.arm.map(r2),[r2(S.legL),r2(S.legR),r2(S.legLenL),r2(S.legLenR),r2(S.knee[0][0]),r2(S.knee[0][1]),r2(S.knee[1][0]),r2(S.knee[1][1]),r2(S.bob),r2(S.dx),r2(S.head)]);}
+function unpack(a){if(!Array.isArray(a)||a.length<18)return null;var n=a.map(function(v){v=+v;return isFinite(v)?Math.max(-40,Math.min(40,v)):0;});
+  return{dir:((n[0]|0)%8+8)%8,arm:n.slice(1,7),legL:n[7],legR:n[8],legLenL:clamp(n[9],3,7),legLenR:clamp(n[10],3,7),knee:[[n[11],n[12]],[n[13],n[14]]],bob:n[15],dx:n[16],head:n[17]};}
+return{start:start,stop:stop,on:function(){return camOn;},flip:function(){FRONT=!FRONT;if(camOn)return start({});},front:function(){return FRONT;},pose:function(){return P;},raw:function(){return RAW;},msg:function(){return msg;},
+  state:state,pack:pack,unpack:unpack,feed:function(raw,w,h){var np=toPose(lmk(raw,w||640,h||480));if(np){P=np;RAW=raw;}return np;},reset:reset,loading:function(){return !!stream&&!landmarker;}};
+})();
