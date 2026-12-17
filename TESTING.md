@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.776 · Music guard: never two songs at once
+- music-guard.js (venue, instrument page, charts): watches every song player (audio / video elements and Web Audio songs 25 s or longer, in the page and in game pages framed inside it). If two play at once it stops one: the higher priority wins (menu music lowest, a round's song highest), between equals the newest. A small toast says what it stopped; UKMUSIC.log / UKMUSIC.list() in the console for details.
+- The menu music doesn't come back while another song plays.
+- Sound effects, notes and voice chat never count.
+- Check: start a practice song with the menu music playing → only the song. Start a second song somewhere → the first stops, with a toast.
+
 ## v1.82.775 · Mocap: Detect prop, View, melee attacks are swings
 - 🎯 Detect prop (was Pick prop colour): a 5 s countdown with a yellow box in the middle of the camera; hold your object in it; it locks onto the most common bright colour there (skin left out). The button gets a stripe of that colour. Tapping the object in the camera view still works.
 - ▶ View (was Use/Throw) next to the prop: plays the game's own animation of that move in the window top-left (tap again to hide).
