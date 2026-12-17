@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.792 — Couch players leave with Start
+- Practice Beat Battle with a 2nd controller joined: on P2's pad press Start → their panel shows RESUME / LEAVE GAME (up/down or stick, A picks, B or Start closes). The game ignores their buttons while it's open.
+- LEAVE GAME: back to one screen, "P2 LEFT · A BOT TAKES OVER", and a bot (BOT P2) carries on with P2's fighter from where they stood, same team, so the teams stay even.
+- The join box says "START: LEAVE" (holding View no longer does anything).
+
 ## v1.82.791 — Four note colours + the Stage shop
 - Menu → Shop: the top line shows golden / pink / blue / purple notes. Four shops: Instrument shop, **Stage shop** (new), Arcade, Garage.
 - **Golden** (performer levels, music only): instruments + the Stage shop. Each level now just pays golden notes (2 on "extra" levels); the level-up card says LEVEL N! + the notes.
