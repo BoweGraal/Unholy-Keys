@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.793 — Handheld console: smaller, turned round
+- Play any Chiptune instrument on stage / in the venue: the handheld is about hand-sized (the shirt shows around it) and the crowd sees its back (grey shell, cartridge on top, battery cover), since the screen faces the player.
+- While notes play the top edge glows green and the cartridge label lights, and the thumbs pump.
+
 ## v1.82.792 — Couch players leave with Start
 - Practice Beat Battle with a 2nd controller joined: on P2's pad press Start → their panel shows RESUME / LEAVE GAME (up/down or stick, A picks, B or Start closes). The game ignores their buttons while it's open.
 - LEAVE GAME: back to one screen, "P2 LEFT · A BOT TAKES OVER", and a bot (BOT P2) carries on with P2's fighter from where they stood, same team, so the teams stay even.
