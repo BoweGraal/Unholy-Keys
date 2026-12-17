@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.764 · Camera dance (live motion capture in the jam room)
+- Menu → 📷 Camera dance → Turn the camera on. Prop the phone up, screen facing you, step back 2–3 m until your whole body fits.
+- Your character copies your body live (arms with elbows, knees, head, turning all 8 ways); the view zooms in on you. A small camera box (top-left) shows your skeleton; ↻ flips the camera, ⇱ makes the box bigger, ■ Stop ends it.
+- Everyone in the room (other phones, TV, performer) sees you dance (pose sent ~12/s). Only between games.
+- Check: two phones in one room, one camera dancing: the other sees the same moves within a beat. Stop → the character goes back to normal for everyone.
+- Needs Render redeploy (server relays "mc").
+
 ## v1.82.763 · Jam room gear
 - Menu → ✨ Gear (or Bag → Gear tab → Use): wear one piece while hanging out in the jam room or free dancing. Everyone sees it (live, and anyone who joins later). Hidden during minigames.
 - Laser hands (beams from your hands, arms up when idle, follow your dance), Glow sticks (one per hand, light trails), Roller blades (wheel sparks), Skateboard (ride it, stand on it while moving), Disco ring (neon ring at the waist), Boombox (held over your head), Spark trail, Note halo.
