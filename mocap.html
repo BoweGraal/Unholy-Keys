@@ -104,7 +104,16 @@ function toPose(L){
   function hand(ids,side){var S=L[ids[0]],W=L[ids[2]],sx=dir===0||dir===2?side*6.5:0;
     var x=sx+(W.x-S.x)*k,y=-4.5+(W.y-S.y)*k,dx=x-sx,dy=y+4.5,n=Math.hypot(dx,dy);if(n>11){x=sx+dx*11/n;y=-4.5+dy*11/n;}return[x,y];}
   function leg(ids){var H=L[ids[3]],A=L[ids[5]],dx=A.x-H.x,dy=A.y-H.y;return{a:clamp(Math.atan2(-dx,Math.max(1,dy)),-1.4,1.4),n:clamp(7*Math.hypot(dx,dy)/Math.max(1,cal.leg),3,7)};}
+  /* the arm with its elbow: the upper arm's angle, then how far the forearm turns from it (the game's armL / bendL), and how long the arm
+     looks (shorter when it points at the camera). The game's angles: 0 hangs straight down, and a limb runs along (-sin a, cos a). */
+  function arm(ids){var S=L[ids[0]],E=L[ids[1]],W=L[ids[2]],au=Math.atan2(-(E.x-S.x),E.y-S.y),af=Math.atan2(-(W.x-E.x),W.y-E.y),b=af-au;
+    while(b>Math.PI)b-=2*Math.PI;while(b<-Math.PI)b+=2*Math.PI;var n=clamp(9*(dist(S,E)+dist(E,W))/Math.max(1,cal.arm),4,9);
+    if(dist(E,W)<cal.arm*0.12)b=0;   /* forearm pointing straight at the camera: no reliable bend */
+    return{a:au,b:clamp(b,-2.6,2.6),n:n};}
+  var aL=arm(SL),aR=arm(SR);
   var lL=leg(SL),lR=leg(SR),kl=7/Math.max(1,cal.leg);
+  /* the knees, placed where yours are (hip to knee, in the character's leg pixels): bent knees, knee lifts, kicks */
+  var knee=function(ids){var H=L[ids[3]],K=L[ids[4]];return[+((K.x-H.x)*kl).toFixed(2),+((K.y-H.y)*kl).toFixed(2)];},kL=knee(SL),kR=knee(SR);
   if(cal.hipY===null){cal.hipY=hp.y;cal.hipX=hp.x;}
   /* the standing hip height drifts slowly (stepping closer or back), so jumps and squats read against it */
   cal.hipY+=(hp.y-cal.hipY)*(hp.y>cal.hipY?0.02:0.004);cal.hipX+=(hp.x-cal.hipX)*0.01;
@@ -113,7 +122,7 @@ function toPose(L){
     if(cal.e0==null)cal.e0=e;cal.e0+=(e-cal.e0)*(e<cal.e0?0.05:0.004);head=clamp((e-cal.e0)/0.55,-0.6,1);}
   else if(nose&&nose.v>0.3){var r=(sh.y-nose.y)/torso;if(cal.r0==null)cal.r0=r;cal.r0+=(r-cal.r0)*(r>cal.r0?0.05:0.004);head=clamp((cal.r0-r)/(cal.r0*0.45||1),-0.6,1);}   /* no ears seen: the nose dropping towards the shoulders */
   var feetDown=Math.max(L[27].y,L[28].y);
-  return{reach:[hand(SL,-1),hand(SR,1)],legL:lL.a,legR:lR.a,legLenL:lL.n,legLenR:lR.n,bob:clamp((hp.y-cal.hipY)*kl,-14,8),dx:clamp((hp.x-cal.hipX)*kl,-30,30),dir:dir,head:head,
+  return{reach:[hand(SL,-1),hand(SR,1)],legL:lL.a,legR:lR.a,legLenL:lL.n,legLenR:lR.n,bob:clamp((hp.y-cal.hipY)*kl,-14,8),dx:clamp((hp.x-cal.hipX)*kl,-30,30),dir:dir,head:head,arm:[aL.a,aL.b,aL.n,aR.a,aR.b,aR.n],knee:[kL,kR],
     vis:Math.min(L[27].v,L[28].v,L[15].v,L[16].v),feet:feetDown};
 }
 
@@ -160,8 +169,8 @@ $("sProp").onchange=function(){PROP.type=this.value;if(this.value&&PROP.hue===nu
 /* ---------- recording: a countdown to get into position (you stay live on screen), then up to 20 s ---------- */
 var REC=null,TAKE=null,PLAY=null,FPS=20,MAXS=20,CD=null,AC=null;
 function beep(f,ms){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),gn=AC.createGain();o.frequency.value=f;gn.gain.value=0.12;o.connect(gn);gn.connect(AC.destination);o.start();o.stop(AC.currentTime+ms/1000);}catch(e){}}
-function snap(p){return[+p.reach[0][0].toFixed(1),+p.reach[0][1].toFixed(1),+p.reach[1][0].toFixed(1),+p.reach[1][1].toFixed(1),+p.legL.toFixed(2),+p.legR.toFixed(2),+p.legLenL.toFixed(1),+p.legLenR.toFixed(1),+p.bob.toFixed(1),+p.dx.toFixed(1),p.dir,p.prop?+p.prop[0].toFixed(1):null,p.prop?+p.prop[1].toFixed(1):null,+(p.head||0).toFixed(2)];}
-function unsnap(f){return{reach:[[f[0],f[1]],[f[2],f[3]]],legL:f[4],legR:f[5],legLenL:f[6],legLenR:f[7],bob:f[8],dx:f[9],dir:f[10],prop:f[11]==null?null:[f[11],f[12]],head:f[13]||0};}
+function snap(p){return[+p.reach[0][0].toFixed(1),+p.reach[0][1].toFixed(1),+p.reach[1][0].toFixed(1),+p.reach[1][1].toFixed(1),+p.legL.toFixed(2),+p.legR.toFixed(2),+p.legLenL.toFixed(1),+p.legLenR.toFixed(1),+p.bob.toFixed(1),+p.dx.toFixed(1),p.dir,p.prop?+p.prop[0].toFixed(1):null,p.prop?+p.prop[1].toFixed(1):null,+(p.head||0).toFixed(2)].concat(p.arm?p.arm.map(function(v){return +v.toFixed(2);}):[]).concat(p.arm&&p.knee?[p.knee[0][0],p.knee[0][1],p.knee[1][0],p.knee[1][1]]:[]);}
+function unsnap(f){return{reach:[[f[0],f[1]],[f[2],f[3]]],legL:f[4],legR:f[5],legLenL:f[6],legLenR:f[7],bob:f[8],dx:f[9],dir:f[10],prop:f[11]==null?null:[f[11],f[12]],head:f[13]||0,arm:f.length>=20?f.slice(14,20):null,knee:f.length>=24?[[f[20],f[21]],[f[22],f[23]]]:null};}
 $("bRec").onclick=function(){
   if(REC){stopRec();return;}
   if(CD){clearInterval(CD);CD=null;$("count").innerHTML="";$("bRec").innerHTML="&#9679; Record";say("");return;}   /* tap again during the countdown: cancel */
@@ -181,7 +190,7 @@ function edUi(){if(!ED)return;$("tPos").textContent=ft(ED.i);$("tIn").textConten
   var c=$("tl"),w=c.width=c.clientWidth*(window.devicePixelRatio||1),h=c.height=26*(window.devicePixelRatio||1),x=c.getContext("2d"),n=Math.max(1,TAKE.frames.length-1);
   x.fillStyle="#221a3a";x.fillRect(0,0,w,h);
   /* how much is moving, frame by frame: so you can spot where the action is */
-  for(var k=1;k<=n;k++){var f0=TAKE.frames[k-1],f1=TAKE.frames[k],mv=0;for(var q=0;q<10;q++)mv+=Math.abs((f1[q]||0)-(f0[q]||0));mv+=Math.abs((f1[13]||0)-(f0[13]||0))*6;var bh=Math.min(h,mv*h/8);x.fillStyle="#4a3a78";x.fillRect((k-1)/n*w,h-bh,Math.max(1,w/n),bh);}
+  for(var k=1;k<=n;k++){var f0=TAKE.frames[k-1],f1=TAKE.frames[k],mv=0;for(var q=0;q<10;q++)mv+=Math.abs((f1[q]||0)-(f0[q]||0));mv+=Math.abs((f1[13]||0)-(f0[13]||0))*6;for(var q2=14;q2<20&&q2<f1.length;q2++)mv+=Math.abs((f1[q2]||0)-(f0[q2]||0))*2;var bh=Math.min(h,mv*h/8);x.fillStyle="#4a3a78";x.fillRect((k-1)/n*w,h-bh,Math.max(1,w/n),bh);}
   x.fillStyle="rgba(255,61,168,.28)";x.fillRect(ED.a/n*w,0,(ED.b-ED.a)/n*w,h);x.fillStyle="#FF3DA8";x.fillRect(ED.a/n*w-1,0,3,h);x.fillRect(ED.b/n*w-2,0,3,h);
   x.fillStyle="#FFE83D";x.fillRect(ED.i/n*w-1,0,2,h);}
 $("rPos").oninput=function(){if(!ED)return;PLAY=null;$("bPlay").innerHTML="&#9654; Play cut";ED.i=+this.value;edUi();};
@@ -207,7 +216,7 @@ function list(){var box=$("moves");box.innerHTML="";moves().forEach(function(m,i
     if(a==="play"){openEdit({fps:m.fps||FPS,frames:m.frames,prop:m.prop||"",name:m.name});say("\""+m.name+"\": cut it shorter and save the cut as a new move if you like.");}
     else if(a==="ren"){var nm=(prompt("New name:",m.name)||"").trim().slice(0,30);if(nm){all[i].name=nm;setMoves(all);list();}}
     else if(a==="del"){if(confirm("Delete \""+m.name+"\"?")){all.splice(i,1);setMoves(all);list();}}
-    else if(a==="exp"){var bl=new Blob([JSON.stringify({unholyKeysMove:1,name:m.name,fps:m.fps,prop:m.prop,format:"reachLx,reachLy,reachRx,reachRy,legL,legR,legLenL,legLenR,bob,dx,dir,propX,propY,head",frames:m.frames})],{type:"application/json"});
+    else if(a==="exp"){var bl=new Blob([JSON.stringify({unholyKeysMove:1,name:m.name,fps:m.fps,prop:m.prop,format:"reachLx,reachLy,reachRx,reachRy,legL,legR,legLenL,legLenR,bob,dx,dir,propX,propY,head,armL,bendL,lenL,armR,bendR,lenR,kneeLx,kneeLy,kneeRx,kneeRy",frames:m.frames})],{type:"application/json"});
       var fn=(m.name.replace(/[^\w\- ]+/g,"")||"move")+".ukmove.json",file=null;try{file=new File([bl],fn,{type:"application/json"});}catch(e){}
       /* on a phone: the share sheet (send it straight to Claude, Messages, Drive...); elsewhere a download */
       if(file&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:m.name}).catch(function(){});return;}
@@ -252,7 +261,7 @@ function frame(now){requestAnimationFrame(frame);var W=cv.width,H=cv.height,q=Ma
   g.fillStyle="rgba(0,0,0,.35)";g.beginPath();g.ellipse(cx,cy+12*q,8*q,2*q,0,0,7);g.fill();
   if(!LOOK)return;
   if(!show){walkT+=0.05;var sw=Math.sin(walkT);ART.drawChar(g,cx,cy,q,LOOK,{dir:0,armL:0.2+sw*0.1,armR:-0.2-sw*0.1});return;}
-  var st={dir:show.dir|0,reach:show.reach,legL:show.legL,legR:show.legR,legLenL:show.legLenL,legLenR:show.legLenR,bob:Math.round(show.bob*q),dx:Math.round(show.dx*q),head:show.head||0,mouth:(show.head||0)>0.7};
+  var st={dir:show.dir|0,reach:show.arm?null:show.reach,armL:show.arm?show.arm[0]:undefined,bendL:show.arm?show.arm[1]:0,lenL:show.arm?show.arm[2]:undefined,armR:show.arm?show.arm[3]:undefined,bendR:show.arm?show.arm[4]:0,lenR:show.arm?show.arm[5]:undefined,kneeL:show.knee?show.knee[0]:undefined,kneeR:show.knee?show.knee[1]:undefined,legL:show.legL,legR:show.legR,legLenL:show.legLenL,legLenR:show.legLenR,bob:Math.round(show.bob*q),dx:Math.round(show.dx*q),head:show.head||0,mouth:(show.head||0)>0.7};
   try{ART.drawChar(g,cx,cy,q,LOOK,st);}catch(e){}
   drawProp(g,cx,cy,q,show);}
 requestAnimationFrame(frame);

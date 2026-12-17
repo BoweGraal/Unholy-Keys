@@ -1688,6 +1688,14 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.753
+- Motion capture: **elbows and knees bend.**
+  - Arms follow your upper arm and forearm separately (flexing, hands on hips, arms bent up), and look shorter when pointed at the camera. They use the elbow bend the game already had (armL + bendL).
+  - Legs: your knees are placed where yours are, so squats, knee lifts and kicks bend at the knee.
+  - New in art.js: `st.kneeL` / `st.kneeR` = [x, y], the knee's spot from the hip in art pixels. The leg is drawn as thigh + shin to that knee, with the foot where legL / legLenL put it. Front and three-quarter views; mirrored for the left-facing ones. Free dances can use it too.
+  - Saved moves now include the elbows and knees. Older moves play as before.
+- Tested with fake positions: flex, hands on hips, knee up, deep squat, T-pose, arms up, jump, side-on. Not tested with a real camera.
+
 ## v1.82.752
 - Motion capture tracks your **head**: nodding or headbanging bows your character's head (the same head drop and hair the Headbang free dance uses), with the mouth open at the bottom of a bang. Throwing it back tips it back (shows side-on). It learns your upright head in the first second or so. It's recorded in moves (older saved moves play with the head still).
 - Tested with fake positions: upright 0.00, bowed 0.84, thrown back −0.36. Not tested with a real camera.
