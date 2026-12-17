@@ -83,8 +83,8 @@ var P=null;                 /* current character pose: {reach:[[x,y],[x,y]],legL
 var cal={leg:0,arm:0,hipY:null,hipX:null,e0:null,r0:null};   /* running sizes: full leg, full arm (pixels), standing hip height */
 var sm={};                  /* smoothed landmarks */
 function lmk(raw,w,h){      /* to display pixels (mirrored for the selfie camera), smoothed */
-  var out=[];for(var i=0;i<raw.length;i++){var r=raw[i],x=(FRONT?1-r.x:r.x)*w,y=r.y*h,v=r.visibility==null?1:r.visibility,o=sm[i];
-    if(!o||Math.hypot(o.x-x,o.y-y)>w*0.25)o=sm[i]={x:x,y:y,v:v};else{var kk=i<=10?0.8:0.55;o.x+=(x-o.x)*kk;o.y+=(y-o.y)*kk;o.v+=(v-o.v)*0.5;}out.push(o);}return out;}
+  var out=[];for(var i=0;i<raw.length;i++){var r=raw[i],x=(FRONT?1-r.x:r.x)*w,y=r.y*h,z=(r.z||0)*w,v=r.visibility==null?1:r.visibility,o=sm[i];
+    if(!o||Math.hypot(o.x-x,o.y-y)>w*0.25)o=sm[i]={x:x,y:y,z:z,v:v};else{var kk=i<=10?0.8:0.55;o.x+=(x-o.x)*kk;o.y+=(y-o.y)*kk;o.z+=(z-o.z)*0.5;o.v+=(v-o.v)*0.5;}out.push(o);}return out;}
 function mid(a,b){return{x:(a.x+b.x)/2,y:(a.y+b.y)/2};}
 function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y);}
 var clamp=function(v,a,b){return Math.max(a,Math.min(b,v));};
@@ -99,7 +99,13 @@ function toPose(L){
   cal.arm=cal.arm?Math.max(cal.arm*0.995,armLen):armLen;
   var legLen=(dist(L[SL[3]],L[SL[5]])+dist(L[SR[3]],L[SR[5]]))/2;cal.leg=cal.leg?Math.max(cal.leg*0.997,legLen):legLen;
   /* facing: shoulders narrow next to the torso = side on; nose hidden = back */
-  var nose=L[0],dir=0;if(sw<torso*0.38)dir=nose&&nose.x>sh.x?1:3;else if(nose&&nose.v<0.25)dir=2;
+  /* which of the 8 ways you're facing: the shoulder line turned in depth (z: nearer the camera is smaller), and the nose to tell
+     front from back. a = 0 facing the camera, + turning to face screen-right, ±PI your back. Sticky near the edges, so it doesn't flicker */
+  var nose=L[0],lsh=L[11],rsh=L[12],sxR=(rsh.x-lsh.x)*(FRONT?-1:1),szv=(rsh.z||0)-(lsh.z||0),fxR=-szv,fx=FRONT?-fxR:fxR;   /* facing = the shoulder line turned 90 degrees (worked out in the camera's own picture, then mirrored for the selfie view) */
+  var toward=-sxR;if(nose&&nose.v>0.45){var nzb=(nose.z||0)-((lsh.z||0)+(rsh.z||0))/2;if(Math.abs(toward)<sw*0.2)toward=nzb<0?Math.abs(toward)+1:-Math.abs(toward)-1;else if((toward<0)!==(nzb>0))toward=-toward;}
+  else if(nose&&nose.v<0.2)toward=-Math.abs(toward)-1;   /* no face: your back */
+  var yaw=Math.atan2(fx,toward),sec=Math.round(yaw/(Math.PI/4)),secNow=cal.sec;if(secNow!=null){var cen=secNow*Math.PI/4,dd=Math.atan2(Math.sin(yaw-cen),Math.cos(yaw-cen));if(Math.abs(dd)<Math.PI/4*0.72)sec=secNow;}cal.sec=sec;
+  var dir=({"0":0,"1":4,"2":1,"3":5,"4":2,"-4":2,"-3":6,"-2":3,"-1":7})[String(((sec+4)%8+8)%8-4)];if(dir===undefined)dir=0;
   var k=9/Math.max(1,cal.arm);   /* arm pixels -> character art pixels (a full arm = 9) */
   function hand(ids,side){var S=L[ids[0]],W=L[ids[2]],sx=dir===0||dir===2?side*6.5:0;
     var x=sx+(W.x-S.x)*k,y=-4.5+(W.y-S.y)*k,dx=x-sx,dy=y+4.5,n=Math.hypot(dx,dy);if(n>11){x=sx+dx*11/n;y=-4.5+dy*11/n;}return[x,y];}
@@ -262,6 +268,8 @@ function frame(now){requestAnimationFrame(frame);var W=cv.width,H=cv.height,q=Ma
   if(!LOOK)return;
   if(!show){walkT+=0.05;var sw=Math.sin(walkT);ART.drawChar(g,cx,cy,q,LOOK,{dir:0,armL:0.2+sw*0.1,armR:-0.2-sw*0.1});return;}
   var st={dir:show.dir|0,reach:show.arm?null:show.reach,armL:show.arm?show.arm[0]:undefined,bendL:show.arm?show.arm[1]:0,lenL:show.arm?show.arm[2]:undefined,armR:show.arm?show.arm[3]:undefined,bendR:show.arm?show.arm[4]:0,lenR:show.arm?show.arm[5]:undefined,kneeL:show.knee?show.knee[0]:undefined,kneeR:show.knee?show.knee[1]:undefined,legL:show.legL,legR:show.legR,legLenL:show.legLenL,legLenR:show.legLenR,bob:Math.round(show.bob*q),dx:Math.round(show.dx*q),head:show.head||0,mouth:(show.head||0)>0.7};
+  if((st.dir===2||st.dir===5||st.dir===6)&&show.arm){   /* your back to the camera: the character's own left arm is the one on the right of the screen */
+    var A=show.arm;st.armL=-A[3];st.bendL=-A[4];st.lenL=A[5];st.armR=-A[0];st.bendR=-A[1];st.lenR=A[2];var t0=st.legL;st.legL=-st.legR;st.legR=-t0;t0=st.legLenL;st.legLenL=st.legLenR;st.legLenR=t0;st.kneeL=st.kneeR=undefined;}
   try{ART.drawChar(g,cx,cy,q,LOOK,st);}catch(e){}
   drawProp(g,cx,cy,q,show);}
 requestAnimationFrame(frame);

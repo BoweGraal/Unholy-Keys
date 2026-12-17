@@ -1688,6 +1688,34 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.756
+- **Beat Battle length is set by the clock, not the song:** Tug of war 4:00, Escort 5:00 (two halves of 2:15 + the 30 s sudden death). In a match, the host's 3 / 4 / 5 min sets the Tug of war length and Escort gets a minute more.
+  - Match music: the queued songs play back to back, then random songs from the site's library when the queue runs out (or if there's none). At the final whistle the song fades out over 2 s. Host panel: "Play these, then random songs" / "Random songs from the library" / "No music".
+  - The finale fireworks come in the clock's last 30 s, whatever song is on. The other song effects (chorus, drop) still follow the music.
+  - Practice: the game runs 4 or 5 min and the song loops under it.
+- **Every map plays both modes, chosen by vote.** Before each game of a match (and before a practice Beat Battle), a **VOTE: NEXT GAME** screen shows 3 cards for 12 s: a map preview, its name, TUG OF WAR or ESCORT with a one-line how-to, and the votes so far. Most votes wins; a tie or no votes picks among the leaders at random. It ends early once every player has voted. Right now the 3 cards are the 3 maps, each with a random mode.
+- Tested in practice: the vote screen, picking Escort, and the escort game starting on the voted map with a 5-minute clock. The online vote (server) is not tested yet. **Needs the Render redeploy.**
+
+## v1.82.755
+- Motion capture: your character **turns all 8 ways** as you turn: front, front-left/right, side, back-left/right and back. It reads how your shoulders turn in depth, and uses your nose to tell front from back. It's sticky near the edges between two ways so it doesn't flicker. With your back to the camera, your arms and legs land on the right sides. Saved moves record the facing too.
+- Tested with a fake 3D body turned through all 8 angles: each landed on the right way, and a raised arm stayed on the correct side of the screen. Side-on, the far arm hides behind the body. Not tested with a real camera.
+
+## v1.82.754
+- **New Beat Battle map: Sunken Reef** (underwater, 60 × 44, on the diagonal). RED's dome is top-left, BLUE's bottom-right.
+  - Elevation: each base sits on a high terrace, and the reef steps down two rock cliffs to the deep trench in the middle (a wreck lies there). The sand gets darker the deeper it goes. Cliffs are solid with a face that drops to the level below; ramps have steps cut in. Each side has the track's lane plus four more ramps.
+  - Coral heads for cover, kelp swaying, bubbles from vents, light rippling through the water.
+  - Maps take turns in a match (Quarry Run → Deep Shaft → Sunken Reef). In practice, `?pmap=reef` picks it.
+  - Diagonal track: the rails and sleepers draw along any angle now. Before, a slanted leg drew as a big grey box.
+- **Escort rules (Sunken Reef): a true push map, not a tug of war.**
+  - Half 1: RED attacks and pushes the amp from its own end all the way down the line; BLUE defends. Defenders on the amp only stop it (HELD), they can't push it back. Then everyone respawns fresh and they swap: BLUE attacks from its end.
+  - Each half's clock is (game length − 35 s) ÷ 2, between 45 s and 2:30. 4-minute game: about 1:42 each. Past the clock the attackers keep it going while they're on the amp (3 s to get back on, up to 60 s more).
+  - Both delivered it: **SUDDEN DEATH**. Everyone fresh, 30 s of tug of war, with the amp starting 75% of the way into the slower team's half (the faster team's head start; a dead heat starts in the middle). Push it into their end to win, or have it on their side when the 30 s run out.
+  - Only one delivered it: they win. Neither: whoever got it further wins (equal: sudden death from the middle).
+  - HUD: who's attacking, PUSH IT / DEFEND, the half's clock, the score to beat in half 2 (their time, or how far they got, marked on the bar). Banners for delivered, stopped, switch and sudden death. The rails light up behind the amp in the attackers' colour.
+  - The song ending doesn't end an escort game: its own clocks do.
+- **Swap zone bigger:** you can switch fighter anywhere in your base within 2.2 tiles of the pad (was 1 tile), shown as the base's floor lit in your team colour. It stops at the base's walls.
+- Tested: rules simulated (both deliver → sudden death; one delivers → they win; neither → further wins), and a practice game on the reef with bots. **Needs the Render redeploy** (art.js + server).
+
 ## v1.82.753
 - Motion capture: **elbows and knees bend.**
   - Arms follow your upper arm and forearm separately (flexing, hands on hips, arms bent up), and look shorter when pointed at the camera. They use the elbow bend the game already had (armL + bendL).
