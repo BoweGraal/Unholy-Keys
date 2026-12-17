@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.760
+- Raver's **Glow ring** is now a neon disco ring spinning round the ringed player's waist: rainbow segments chasing round it, a white flash running round the front, the back of it dimmer, sparkles flung off. It replaces the small glow sticks, so it's obvious who it's on. The tether back to the Raver is unchanged.
+
 ## v1.82.759
 - Motion capture: a **who copies you** menu (bottom bar): You, or any Beat Battle hero (by name, A–Z). It remembers your last pick, and saved moves record who was used.
 - Heroes' arms now bend at the elbow too (drawHero), so mocap and dances can bend them. Heroes' legs still bend the old way (no knee placement on the hero rig yet).
