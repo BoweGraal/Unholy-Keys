@@ -27,7 +27,10 @@ function toPose(L){
   var sh=mid(s1,s2),hp=mid(h1,h2),torso=Math.max(1,dist(sh,hp)),sw=dist(s1,s2);
   var armLen=(dist(L[SL[0]],L[SL[1]])+dist(L[SL[1]],L[SL[2]])+dist(L[SR[0]],L[SR[1]])+dist(L[SR[1]],L[SR[2]]))/2;
   cal.arm=cal.arm?Math.max(cal.arm*0.995,armLen):armLen;
-  var legLen=(dist(L[SL[3]],L[SL[5]])+dist(L[SR[3]],L[SR[5]]))/2;cal.leg=cal.leg?Math.max(cal.leg*0.997,legLen):legLen;
+  /* legs the camera can't see (feet off the bottom of the picture, Brian Dec 17): its guesses come out short and tangled, so a hidden leg
+     stands straight under the hip, and only legs it can see count towards how long your legs are */
+  var legSeen=function(ids){return Math.min(L[ids[4]].v==null?1:L[ids[4]].v,L[ids[5]].v==null?1:L[ids[5]].v)>=0.5;},seenL=legSeen(SL),seenR=legSeen(SR);
+  var legLen=(dist(L[SL[3]],L[SL[5]])+dist(L[SR[3]],L[SR[5]]))/2;if(seenL&&seenR||!cal.leg)cal.leg=cal.leg?Math.max(cal.leg*0.997,legLen):Math.max(legLen,torso*1.6);
   /* facing: shoulders narrow next to the torso = side on; nose hidden = back */
   /* which of the 8 ways you're facing: the shoulder line turned in depth (z: nearer the camera is smaller), and the nose to tell
      front from back. a = 0 facing the camera, + turning to face screen-right, ±PI your back. Sticky near the edges, so it doesn't flicker */
@@ -47,9 +50,9 @@ function toPose(L){
     if(dist(E,W)<cal.arm*0.12)b=0;   /* forearm pointing straight at the camera: no reliable bend */
     return{a:au,b:clamp(b,-2.6,2.6),n:n};}
   var aL=arm(SL),aR=arm(SR);
-  var lL=leg(SL),lR=leg(SR),kl=7/Math.max(1,cal.leg);
+  var lL=seenL?leg(SL):{a:0,n:7},lR=seenR?leg(SR):{a:0,n:7},kl=7/Math.max(1,cal.leg);
   /* the knees, placed where yours are (hip to knee, in the character's leg pixels): bent knees, knee lifts, kicks */
-  var knee=function(ids){var H=L[ids[3]],K=L[ids[4]];return[+((K.x-H.x)*kl).toFixed(2),+((K.y-H.y)*kl).toFixed(2)];},kL=knee(SL),kR=knee(SR);
+  var knee=function(ids){var H=L[ids[3]],K=L[ids[4]];return[+((K.x-H.x)*kl).toFixed(2),+((K.y-H.y)*kl).toFixed(2)];},kL=seenL?knee(SL):[0,3.5],kR=seenR?knee(SR):[0,3.5];
   if(cal.hipY===null){cal.hipY=hp.y;cal.hipX=hp.x;}
   /* the standing hip height drifts slowly (stepping closer or back), so jumps and squats read against it */
   cal.hipY+=(hp.y-cal.hipY)*(hp.y>cal.hipY?0.02:0.004);cal.hipX+=(hp.x-cal.hipX)*0.01;
@@ -77,7 +80,13 @@ function loop(now){if(!loopOn)return;requestAnimationFrame(loop);if(!camOn||!lan
     else{RAW=null;if(now-lastSeen>600)P=null;msg="Step into the camera's view";}}catch(e){}}
 /* the camera, zoomed out to 0.5x when the phone has it (Brian, Dec 17): the ultra-wide lens on an iPhone's back (its own camera in the
    list, named once you've allowed the camera), or the lowest zoom the camera allows (Android). Returns {stream, wide: got it} */
-async function openCam(front,wide){var base={width:{ideal:640},height:{ideal:480}},md=navigator.mediaDevices;
+/* laptops and PCs (Brian, Dec 17): the built-in camera works as the "front" one; with more than one (a USB webcam) pick it by id */
+function listCams(){if(!(navigator.mediaDevices&&navigator.mediaDevices.enumerateDevices))return Promise.resolve([]);return navigator.mediaDevices.enumerateDevices().then(function(L){return L.filter(function(d){return d.kind==="videoinput";}).map(function(d,i){return{id:d.deviceId,label:d.label||("Camera "+(i+1))};});}).catch(function(){return[];});}
+var CAMID="";try{CAMID=localStorage.getItem("uk_cam")||"";}catch(e){}
+async function openCam(front,wide,devId){var base={width:{ideal:640},height:{ideal:480}},md=navigator.mediaDevices;devId=devId===undefined?CAMID:devId;
+  if(devId){try{var sd=await md.getUserMedia({video:Object.assign({deviceId:{exact:devId}},base),audio:false}),gw=false;
+      if(wide){try{var t0=sd.getVideoTracks()[0],c0=t0.getCapabilities&&t0.getCapabilities();if(c0&&c0.zoom&&c0.zoom.min<1){await t0.applyConstraints({advanced:[{zoom:c0.zoom.min}]});gw=true;}}catch(e){}}
+      return{stream:sd,wide:gw};}catch(e){CAMID="";try{localStorage.removeItem("uk_cam");}catch(x){}}}   /* that camera's gone (unplugged): the usual one */
   function uw(){return md.enumerateDevices().then(function(L){return L.filter(function(d){return d.kind==="videoinput"&&/ultra ?wide|0[.,]5/i.test(d.label||"");})[0]||null;}).catch(function(){return null;});}
   var st=null,got=false,dev=wide&&!front?await uw():null;
   if(dev){try{st=await md.getUserMedia({video:Object.assign({deviceId:{exact:dev.deviceId}},base),audio:false});got=true;}catch(e){st=null;}}
@@ -101,6 +110,8 @@ var r2=function(v){return Math.round((+v||0)*100)/100;};
 function pack(S){if(!S)return null;return[S.dir|0].concat(S.arm.map(r2),[r2(S.legL),r2(S.legR),r2(S.legLenL),r2(S.legLenR),r2(S.knee[0][0]),r2(S.knee[0][1]),r2(S.knee[1][0]),r2(S.knee[1][1]),r2(S.bob),r2(S.dx),r2(S.head),r2(S.lean)]);}
 function unpack(a){if(!Array.isArray(a)||a.length<18)return null;var n=a.map(function(v){v=+v;return isFinite(v)?Math.max(-40,Math.min(40,v)):0;});
   return{dir:((n[0]|0)%8+8)%8,arm:n.slice(1,7),legL:n[7],legR:n[8],legLenL:clamp(n[9],3,7),legLenR:clamp(n[10],3,7),knee:[[n[11],n[12]],[n[13],n[14]]],bob:n[15],dx:n[16],head:n[17],lean:n.length>18?Math.max(-4,Math.min(4,n[18])):0};}
-return{openCam:openCam,wide:function(){return wideGot;},setWide:function(w){WIDE=!!w;if(camOn)return start({});},wantWide:function(){return WIDE;},start:start,stop:stop,on:function(){return camOn;},flip:function(){FRONT=!FRONT;if(camOn)return start({});},front:function(){return FRONT;},pose:function(){return P;},raw:function(){return RAW;},msg:function(){return msg;},
+function setCam(id){CAMID=id||"";try{if(CAMID)localStorage.setItem("uk_cam",CAMID);else localStorage.removeItem("uk_cam");}catch(e){}if(camOn)return start({});}
+function nextCam(){return listCams().then(function(L){if(L.length<2)return null;var i=L.findIndex(function(c){return c.id===CAMID;});return setCam(L[(i+1)%L.length].id);});}
+return{listCams:listCams,setCam:setCam,nextCam:nextCam,camId:function(){return CAMID;},openCam:openCam,wide:function(){return wideGot;},setWide:function(w){WIDE=!!w;if(camOn)return start({});},wantWide:function(){return WIDE;},start:start,stop:stop,on:function(){return camOn;},flip:function(){FRONT=!FRONT;if(camOn)return start({});},front:function(){return FRONT;},pose:function(){return P;},raw:function(){return RAW;},msg:function(){return msg;},
   state:state,pack:pack,unpack:unpack,feed:function(raw,w,h){var np=toPose(lmk(raw,w||640,h||480));if(np){P=np;RAW=raw;}return np;},reset:reset,loading:function(){return !!stream&&!landmarker;}};
 })();
