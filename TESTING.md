@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.759
+- Motion capture: a **who copies you** menu (bottom bar): You, or any Beat Battle hero (by name, A–Z). It remembers your last pick, and saved moves record who was used.
+- Heroes' arms now bend at the elbow too (drawHero), so mocap and dances can bend them. Heroes' legs still bend the old way (no knee placement on the hero rig yet).
+- Tested with fake poses on the Bassist: flex, hands on hips, arms out.
+
 ## v1.82.758
 - **Bots for the three newest heroes actually fight now.** Resonator and Raver bots had no moves at all (they walked around doing nothing), so a team with them felt like 1v1. Bot runs on a dummy: before → after.
   - **Resonator:** the 2-swipe loop up close, Tune up when someone's right there, Synth dash to close a gap, Resonance when 2+ are near. 0 → 19 swings.
