@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.801 — Party turns sideways even with rotation lock on
+- iPhone with rotation lock on: Motion capture → 👥 Party (allow "Motion & Orientation" if asked), then turn the phone on its side either way: the room, the buttons and the camera picture turn to stand upright, and the body tracker reads the turned picture, so people standing up are tracked properly (no more phantom extra person).
+- Turn it back upright: the page goes back to normal.
+- With rotation lock off the phone turns the page itself, as before.
+- The 👥 Party button stays on screen even with the long camera name in the button row.
+
 ## v1.82.800 — Party mode sideways
 - Motion capture → 👥 Party with the phone on its side: the title bar hides, the camera picture is small and landscape-shaped in the corner, one row of buttons (Camera, Flip, 0.5×, Party), and the dance floor fills the rest. Characters are sized to the floor, feet never under the buttons.
 - Upright still works (small camera picture, bigger floor than before).
