@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.804 — Blade dancer holds twin blades
+- Motion capture → Blade dancer's weapon: a dagger in each hand. The one in your object's hand turns with your object; the other points along that forearm (down by your side, out, overhead).
+- Beat Battle as the Blade dancer: two daggers too (one per hand), matching her "Twin blades" attack.
+
 ## v1.82.803 — Knees bend when you squat facing the camera
 - Motion capture / Party / camera dance: face the camera and bend your knees or squat: your character's knees bow outwards (more the lower you go) instead of the legs just getting shorter and straight.
 - Side on, knees still bend forward the way yours do (unchanged). Heroes with legs do the same; robes stay robes.
