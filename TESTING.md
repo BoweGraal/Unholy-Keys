@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.767 · CTF arena designer: taps land on the right row
+- The map area changed height when the toolbar or the notes under it wrapped to more/fewer lines (no window resize), so the drawing got stretched and taps landed rows off (worse near the bottom). It now redraws at its real size.
+- Check: paint along the bottom rows, the tile appears exactly under your finger.
+
 ## v1.82.766 · Walk speed default 0.14
 - Default walk speed is now 0.14 room/s (was 0.33), Brian's tuned value. Tuning panel shows "Default 0.14".
 

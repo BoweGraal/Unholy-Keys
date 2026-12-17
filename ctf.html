@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>Capture the flag &amp; Kart flag designer · Unholy Keys</title>
-<script src="dlg.js?v=1.82.766"></script>
-<script src="px8.js?v=1.82.766"></script>
-<script src="assets.js?v=1.82.766"></script>
-<script src="art.js?v=1.82.766"></script>
-<script src="slots-world.js?v=1.82.766"></script>
+<script src="dlg.js?v=1.82.767"></script>
+<script src="px8.js?v=1.82.767"></script>
+<script src="assets.js?v=1.82.767"></script>
+<script src="art.js?v=1.82.767"></script>
+<script src="slots-world.js?v=1.82.767"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#07041a;color:#e8e4f4;font-family:system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
@@ -84,7 +84,7 @@ button.on{background:#7F77DD;border-color:#b9b2ff}
   function mirrorOf(c){return c==="R"?"B":c==="B"?"R":c==="r"?"b":c==="b"?"r":c===">"?"<":c==="<"?">":c;}
   function paint(x,y,c){if(x<=0||y<=0||x>=map.w-1||y>=map.h-1)return;var G=grid();G[y*map.w+x]=c;if(mirror){var mx=map.w-1-x;G[y*map.w+mx]=mirrorOf(c);}map={name:map.name,w:map.w,h:map.h,t:G.join("")};}   /* a fresh object each time, so the arena's worked-out details are redone */
   function view(){return C.fit(C.info(map),W,H,16,16);}
-  function cellAt(e){var r=cv.getBoundingClientRect(),V=view(),x=Math.floor((e.clientX-r.left-V.ox)/V.s),y=Math.floor((e.clientY-r.top-V.oy)/V.s);return x>=0&&y>=0&&x<map.w&&y<map.h?[x,y]:null;}
+  function cellAt(e){var r=cv.getBoundingClientRect();if(Math.abs(r.width-W)>1||Math.abs(r.height-H)>1)size();var V=view(),x=Math.floor((e.clientX-r.left-V.ox)/V.s),y=Math.floor((e.clientY-r.top-V.oy)/V.s);return x>=0&&y>=0&&x<map.w&&y<map.h?[x,y]:null;}
   function toolChar(e){return e&&e.button===2?".":tool==="pad"?padDir:tool;}
   cv.addEventListener("contextmenu",function(e){e.preventDefault();});
   cv.addEventListener("pointerdown",function(e){var c=cellAt(e);if(!c)return;push();painting=toolChar(e);lastCell=c;paint(c[0],c[1],painting);try{cv.setPointerCapture(e.pointerId);}catch(x){}draw();});
@@ -115,7 +115,7 @@ button.on{background:#7F77DD;border-color:#b9b2ff}
     var st=C.newState(I,[],true);C.draw(g,map,I,V,performance.now(),st);
     /* a faint line down the middle while mirroring */
     if(mirror){g.fillStyle="rgba(255,255,255,.12)";for(var y=V.oy;y<V.oy+V.s*map.h;y+=8)g.fillRect(Math.round(V.ox+V.s*map.w/2)-1,y,2,4);}}
-  window.addEventListener("resize",size);setInterval(draw,120);size();status();
+  window.addEventListener("resize",size);try{new ResizeObserver(function(){if(cv.clientWidth!==W||cv.clientHeight!==H)size();}).observe(cv);}catch(e){}setInterval(draw,120);size();status();   /* the toolbar or the notes under the map wrapping to more or fewer lines changes the map area without a window resize: redraw at the new size, or taps land rows off (Brian, Dec 17) */
   $("which").value=KEY;$("which").onchange=function(){KEY=this.value;try{localStorage.setItem("uk_ctf_which",KEY);}catch(e){}hist=[];load();$("name").value=map.name;$("size").value=map.w+"x"+map.h;save();draw();};
   window.ukCtfMap=function(){return map;};
 })();
