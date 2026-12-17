@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.784 · Phone instrument: count fingers
+- ⋯ row → "☝ Slide" / "✋ Count" (remembered). Count: the number of fingers on the left column picks the notes: 1 = the zone it's on (Space or D), 2 = Space+D, 3 = Space+E, 4 = Space+3. E and 3 hide; D and Space fill the column. Slide works as before.
+
 ## v1.82.783 · Picker keeps its place
 - Instrument picker: tapping a version (or a sound, or a filter on the same list) keeps you where you were scrolled instead of jumping to the top. Prev / Next and going into another instrument still start at the top.
 
