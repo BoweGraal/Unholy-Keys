@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.771 · Mocap: hips sway / torso lean
+- Motion capture + Camera dance: the upper body now shifts over the hips (up to 4 px each way) when your shoulders move over your hips, the legs stay planted: hip sways, leans, body rolls show. Not in side-on views.
+- Saved in takes (25th number, "lean") and sent in Camera dance (19 numbers; old 18 still accepted).
+- Needs Render redeploy (server accepts the 19-number pose).
+
 ## v1.82.770 · Art studio: draw / edit every asset (full screen too)
 - Every asset in the art studio now has DRAW / EDIT under its reference (before, only the hair strips did): the base body, clothes, heroes, kart, tiles, items...
 - Starts from your draft, else the latest submission, else what the game draws today. Pencil, fill (stays inside its frame), pick colour, any colour, eraser (or right-click); the art's own colours as a palette plus magenta team shades; undo; guide = the template underneath.

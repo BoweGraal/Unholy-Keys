@@ -5,7 +5,7 @@
      UKMOCAP.start({video, front}) -> Promise   UKMOCAP.stop()   UKMOCAP.flip()   UKMOCAP.on()
      UKMOCAP.pose()        the latest pose (null when nobody is seen), UKMOCAP.raw() the landmarks (for drawing a skeleton)
      UKMOCAP.state(P)      a pose -> ART.drawChar fields (dir, arms with elbows, legs with knees, head, bob/dx in art pixels)
-     UKMOCAP.pack(P) / unpack(a)   a pose as 18 numbers, for the network
+     UKMOCAP.pack(P) / unpack(a)   a pose as 19 numbers (18 before the lean), for the network
      UKMOCAP.feed(raw,w,h) tests: push landmarks without a camera
    ============================================================ */
 var UKMOCAP=(function(){
@@ -58,7 +58,8 @@ function toPose(L){
     if(cal.e0==null)cal.e0=e;cal.e0+=(e-cal.e0)*(e<cal.e0?0.05:0.004);head=clamp((e-cal.e0)/0.55,-0.6,1);}
   else if(nose&&nose.v>0.3){var r=(sh.y-nose.y)/torso;if(cal.r0==null)cal.r0=r;cal.r0+=(r-cal.r0)*(r>cal.r0?0.05:0.004);head=clamp((cal.r0-r)/(cal.r0*0.45||1),-0.6,1);}   /* no ears seen: the nose dropping towards the shoulders */
   var feetDown=Math.max(L[27].y,L[28].y);
-  return{reach:[hand(SL,-1),hand(SR,1)],legL:lL.a,legR:lR.a,legLenL:lL.n,legLenR:lR.n,bob:clamp((hp.y-cal.hipY)*kl,-14,8),dx:clamp((hp.x-cal.hipX)*kl,-30,30),dir:dir,head:head,arm:[aL.a,aL.b,aL.n,aR.a,aR.b,aR.n],knee:[kL,kR],
+  var lean=clamp((sh.x-hp.x)/torso*9,-4,4);   /* the shoulders over the hips: a lean / hip sway, in the character's pixels (its torso is about 9 tall) */
+  return{lean:lean,reach:[hand(SL,-1),hand(SR,1)],legL:lL.a,legR:lR.a,legLenL:lL.n,legLenR:lR.n,bob:clamp((hp.y-cal.hipY)*kl,-14,8),dx:clamp((hp.x-cal.hipX)*kl,-30,30),dir:dir,head:head,arm:[aL.a,aL.b,aL.n,aR.a,aR.b,aR.n],knee:[kL,kR],
     vis:Math.min(L[27].v,L[28].v,L[15].v,L[16].v),feet:feetDown};
 }
 
@@ -92,13 +93,14 @@ async function start(o){o=o||{};vid=o.video||vid;if(o.front!==undefined)FRONT=!!
   if(!loopOn){loopOn=true;requestAnimationFrame(loop);}}
 function stop(){camOn=false;loopOn=false;if(stream)stream.getTracks().forEach(function(t){t.stop();});stream=null;if(vid)vid.srcObject=null;reset();}
 /* the pose -> drawChar fields (as mocap.html draws it), lengths in the character's art pixels */
-function state(S){if(!S)return null;var st={dir:S.dir|0,armL:S.arm[0],bendL:S.arm[1],lenL:S.arm[2],armR:S.arm[3],bendR:S.arm[4],lenR:S.arm[5],kneeL:S.knee[0],kneeR:S.knee[1],legL:S.legL,legR:S.legR,legLenL:S.legLenL,legLenR:S.legLenR,bob:S.bob,dx:S.dx,head:S.head||0,mouth:(S.head||0)>0.5};
+function state(S){if(!S)return null;var st={dir:S.dir|0,armL:S.arm[0],bendL:S.arm[1],lenL:S.arm[2],armR:S.arm[3],bendR:S.arm[4],lenR:S.arm[5],kneeL:S.knee[0],kneeR:S.knee[1],legL:S.legL,legR:S.legR,legLenL:S.legLenL,legLenR:S.legLenR,bob:S.bob,dx:S.dx,head:S.head||0,mouth:(S.head||0)>0.5,lean:S.lean||0};
+  if(st.dir===1||st.dir===3)st.lean=0;   /* side on: shoulders over hips is a forward bend, not a sway */
   if(st.dir===2||st.dir===5||st.dir===6){var A=S.arm;st.armL=-A[3];st.bendL=-A[4];st.lenL=A[5];st.armR=-A[0];st.bendR=-A[1];st.lenR=A[2];var t0=st.legL;st.legL=-st.legR;st.legR=-t0;t0=st.legLenL;st.legLenL=st.legLenR;st.legLenR=t0;st.kneeL=st.kneeR=undefined;}   /* your back to the camera */
   return st;}
 var r2=function(v){return Math.round((+v||0)*100)/100;};
-function pack(S){if(!S)return null;return[S.dir|0].concat(S.arm.map(r2),[r2(S.legL),r2(S.legR),r2(S.legLenL),r2(S.legLenR),r2(S.knee[0][0]),r2(S.knee[0][1]),r2(S.knee[1][0]),r2(S.knee[1][1]),r2(S.bob),r2(S.dx),r2(S.head)]);}
+function pack(S){if(!S)return null;return[S.dir|0].concat(S.arm.map(r2),[r2(S.legL),r2(S.legR),r2(S.legLenL),r2(S.legLenR),r2(S.knee[0][0]),r2(S.knee[0][1]),r2(S.knee[1][0]),r2(S.knee[1][1]),r2(S.bob),r2(S.dx),r2(S.head),r2(S.lean)]);}
 function unpack(a){if(!Array.isArray(a)||a.length<18)return null;var n=a.map(function(v){v=+v;return isFinite(v)?Math.max(-40,Math.min(40,v)):0;});
-  return{dir:((n[0]|0)%8+8)%8,arm:n.slice(1,7),legL:n[7],legR:n[8],legLenL:clamp(n[9],3,7),legLenR:clamp(n[10],3,7),knee:[[n[11],n[12]],[n[13],n[14]]],bob:n[15],dx:n[16],head:n[17]};}
+  return{dir:((n[0]|0)%8+8)%8,arm:n.slice(1,7),legL:n[7],legR:n[8],legLenL:clamp(n[9],3,7),legLenR:clamp(n[10],3,7),knee:[[n[11],n[12]],[n[13],n[14]]],bob:n[15],dx:n[16],head:n[17],lean:n.length>18?Math.max(-4,Math.min(4,n[18])):0};}
 return{openCam:openCam,wide:function(){return wideGot;},setWide:function(w){WIDE=!!w;if(camOn)return start({});},wantWide:function(){return WIDE;},start:start,stop:stop,on:function(){return camOn;},flip:function(){FRONT=!FRONT;if(camOn)return start({});},front:function(){return FRONT;},pose:function(){return P;},raw:function(){return RAW;},msg:function(){return msg;},
   state:state,pack:pack,unpack:unpack,feed:function(raw,w,h){var np=toPose(lmk(raw,w||640,h||480));if(np){P=np;RAW=raw;}return np;},reset:reset,loading:function(){return !!stream&&!landmarker;}};
 })();
