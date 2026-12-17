@@ -9,9 +9,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Unholy Keys">
 <title>Unholy Keys</title>
-<script src="dlg.js?v=1.82.777"></script>
-<script src="music-guard.js?v=1.82.777"></script>
-<script src="perf.js?v=1.82.777"></script>
+<script src="dlg.js?v=1.82.778"></script>
+<script src="music-guard.js?v=1.82.778"></script>
+<script src="perf.js?v=1.82.778"></script>
 <script>/* opening the site lands on the main menu (venue.html), on a PC as well as a phone. The studio (this page) opens with ?studio,
    or ?host, ?instrument, ?guest etc. (the main menu's Studio button, hosting, the phone instrument) */
 (function(){try{var q=location.search;
@@ -58,22 +58,22 @@
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="chip.js?v=1.82.777"></script>
-<script src="gfx.js?v=1.82.777"></script>
-<script src="px8.js?v=1.82.777"></script>
-<script src="assets.js?v=1.82.777"></script>
-<script src="art.js?v=1.82.777"></script>
-<script src="osk.js?v=1.82.777"></script>
-<script src="kit.js?v=1.82.777"></script>
-<script src="slots-world.js?v=1.82.777"></script>
-<script src="qr.js?v=1.82.777"></script>
-<script src="voice.js?v=1.82.777"></script>
-<script src="instruments.js?v=1.82.777"></script>
-<script src="hero.js?v=1.82.777"></script>
-<script src="inv.js?v=1.82.777"></script>
-<script src="world.js?v=1.82.777"></script>
-<script src="shop.js?v=1.82.777"></script>
-<script src="kart.js?v=1.82.777"></script>
+<script src="chip.js?v=1.82.778"></script>
+<script src="gfx.js?v=1.82.778"></script>
+<script src="px8.js?v=1.82.778"></script>
+<script src="assets.js?v=1.82.778"></script>
+<script src="art.js?v=1.82.778"></script>
+<script src="osk.js?v=1.82.778"></script>
+<script src="kit.js?v=1.82.778"></script>
+<script src="slots-world.js?v=1.82.778"></script>
+<script src="qr.js?v=1.82.778"></script>
+<script src="voice.js?v=1.82.778"></script>
+<script src="instruments.js?v=1.82.778"></script>
+<script src="hero.js?v=1.82.778"></script>
+<script src="inv.js?v=1.82.778"></script>
+<script src="world.js?v=1.82.778"></script>
+<script src="shop.js?v=1.82.778"></script>
+<script src="kart.js?v=1.82.778"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -1860,6 +1860,8 @@ var instCol="all";try{var _ic=localStorage.getItem("uk_inst_col");if(_ic&&COLS.s
 var allInst=[],keyMap={};
 CATS.forEach(function(cat){cat.items.forEach(function(ins){ins.cat=cat.id;ins.catC=cat.c;ins.acC=cat.ac;allInst.push(ins);if(ins.key)keyMap[ins.key]=ins.id;});});
 function findInst(id){for(var i=0;i<allInst.length;i++)if(allInst[i].id===id)return allInst[i];return null;}
+/* an instrument by its id, or by its name in the bag / shop ("violin", "electric guitar"): the first version of it */
+function instByBase(b){if(!b)return null;if(findInst(b))return b;if(!window.UKPERF||!UKPERF.baseOf)return null;for(var i=0;i<allInst.length;i++)if(UKPERF.baseOf(allInst[i].id,allInst[i].l)===b)return allInst[i].id;return null;}
 
 var S={root:0,scale:"Major",oct:4,map:"linear",vol:.5,tempo:600,mode:"sustain",eng:"violin",fxR:0,fxC:0,fxDi:0,pdWah:0,pdDly:0,pdTre:0,pdCrush:0,power:0.6};
 var altRoot=0,altScale="Natural minor",altOct=4,onAlt=false,altOn=false,altAuto=false;   /* altAuto: Alt was ticked for you by a two-key song name (untick again for the next song that has one key) */   /* altOn: the alt key is off until you tick "Alt"; then Shift swaps to it */
@@ -2170,7 +2172,7 @@ if(GUEST)(function(){var q=new URLSearchParams(location.search),rt=+q.get("root"
      another page (a hall reverb, an echo) carried over while the picker still said Studio */
   function cleanFx(){var idx=activePerfPreset>=0&&PERF_PRESETS[activePerfPreset]?activePerfPreset:DEF_PRESET(),pr=PERF_PRESETS[idx],pd=pr.pd||{};
     S.fxR=pr.rv.wet;S.fxC=pr.ch.wet;S.fxDi=pr.dt.wet;S.pdWah=pd.wah||0;S.pdDly=pd.dly||0;S.pdTre=pd.tre||0;S.pdCrush=pd.crush||0;try{applyPerfPreset(idx);}catch(e){}}
-  function go(){audible();cleanFx();GUEST_FS=false;if(ins&&findInst(ins))try{selInst(ins);}catch(e){}try{enterMobile();}catch(e){}key(rt,sc);topBtns();}
+  function go(){audible();cleanFx();GUEST_FS=false;var insId=instByBase(ins);if(insId)try{selInst(insId);}catch(e){}try{enterMobile();}catch(e){}key(rt,sc);topBtns();}
   if(document.readyState!=="loading")setTimeout(go,0);else document.addEventListener("DOMContentLoaded",function(){setTimeout(go,0);});})();   /* once the whole page script has run */
 var GUEST_FS=true;
 document.addEventListener("DOMContentLoaded",function(){if(window.UKOSK){var sn=document.getElementById("stageName");if(sn)UKOSK.attach(sn,{go:"DONE"});}});
@@ -2185,7 +2187,7 @@ if(MBLINK)(function(){var o=document.createElement("div");o.id="mbStart";
     "#mbStartBtn{width:100%;padding:18px;border:0;color:#fff;background:#c8407e;font:700 20px Silkscreen,ui-monospace,monospace;cursor:pointer;box-shadow:inset -4px -4px 0 #8d2a58,inset 4px 4px 0 #e46aa1;clip-path:polygon(4px 0,calc(100% - 4px) 0,100% 4px,100% calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,0 calc(100% - 4px),0 4px)}"+
     "#mbStartBtn:active{transform:translateY(2px)}#mbStart small{color:#a6a0c4;font:600 13px system-ui}#mbStart a{color:#a6a0c4;font:700 12px Silkscreen,ui-monospace,monospace;text-decoration:none}";
   document.head.appendChild(st);
-  function go(){document.body.appendChild(o);document.getElementById("mbStartBtn").onclick=function(){o.remove();enterMobile();};}
+  function go(){document.body.appendChild(o);document.getElementById("mbStartBtn").onclick=function(){o.remove();var q=new URLSearchParams(location.search),bi=instByBase(q.get("inst"));if(bi)try{selInst(bi);}catch(e){}enterMobile();if(q.has("pick"))setTimeout(function(){try{pkOpen();}catch(e){}},300);};}   /* from the bag: &inst=<instrument> plays it, &pick opens the picker of every instrument */
   if(document.body)go();else document.addEventListener("DOMContentLoaded",go);})();
 document.getElementById("ytQ").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();YT.search();}});
 
@@ -5342,7 +5344,7 @@ document.getElementById("liveStop").onclick=function(){endLive();};
 /* your own playing, for the lights that follow it (Show tab), in your previews and stage view */
 /* the version label at the bottom of the sidebar: this page's version, a warning if a cached script is older,
    and the server's version once you're live (so you can tell Render has the new build) */
-var PAGE_VERSION="1.82.777",SERVER_VERSION="";
+var PAGE_VERSION="1.82.778",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or

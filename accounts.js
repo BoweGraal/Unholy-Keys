@@ -30,7 +30,10 @@ var ACCOUNT=(function(){
     document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"&&pushT){push(true);}});}
   function load(cb){if(window.supabase&&window.supabase.createClient)return cb();var s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js";s.onload=cb;s.onerror=function(){console.warn("[account] couldn't load Supabase");};document.head.appendChild(s);}
   function start(){if(!ON)return;load(function(){try{sb=window.supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});}catch(e){console.warn("[account]",e);return;}
-      sb.auth.onAuthStateChange(function(ev,ses){var was=user&&user.id;user=ses&&ses.user||null;ready=true;emit();if(user&&user.id!==was)syncIn();});
+      /* the owner (the art studio's owner in studio_members): everything unlocked for testing (perf.js UKOWNER). Checked on every sign-in, cleared on sign-out */
+      var ownerCheck=function(){if(!user||user.is_anonymous){try{if(localStorage.getItem("uk_owner")){localStorage.removeItem("uk_owner");window.dispatchEvent(new Event("ukowner"));}}catch(e){}return;}
+        sb.rpc("studio_role").then(function(r){var on=r&&!r.error&&r.data==="owner";try{var was=localStorage.getItem("uk_owner")==="1";if(on)localStorage.setItem("uk_owner","1");else localStorage.removeItem("uk_owner");if(was!==on){window.dispatchEvent(new Event("ukowner"));try{window.dispatchEvent(new Event("ukperf"));}catch(x){}}}catch(e){}});};
+      sb.auth.onAuthStateChange(function(ev,ses){var was=user&&user.id;user=ses&&ses.user||null;ready=true;emit();if(user&&user.id!==was)syncIn();ownerCheck();});
       sb.auth.getSession().then(function(r){var ses=r&&r.data&&r.data.session;if(ses){user=ses.user;ready=true;emit();syncIn();return;}
         sb.auth.signInAnonymously().then(function(r2){if(r2&&r2.error){console.warn("[account] guest",r2.error.message);ready=true;emit();}});});   /* a silent guest account */
       watchSaves();});}

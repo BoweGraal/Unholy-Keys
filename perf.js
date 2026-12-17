@@ -54,8 +54,13 @@ window.UKPERF=(function(){
     if(!d||typeof d!=="object"){var old=false;try{old=!!(localStorage.getItem("uk_session")||localStorage.getItem("uk_hero_xp"));}catch(e){}d={xp:0,songs:0,best:null,hist:[],stats:{},grand:old?1:0,test:0};save(d);}   /* here before the track: everything stays unlocked */
     d.xp=Math.max(0,+d.xp||0);d.hist=Array.isArray(d.hist)?d.hist:[];d.stats=d.stats&&typeof d.stats==="object"?d.stats:{};return d;}
   function save(d){try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
-  function level(xp){var l=0;while(l<XPT.length&&xp>=XPT[l])l++;return l;}
-  function freeAll(d){return d.grand&&!d.test;}
+  function level(xp){if(owner())return XPT.length;var l=0;while(l<XPT.length&&xp>=XPT[l])l++;return l;}
+  /* the owner (Brian, Dec 17): signed in to the account the art studio lists as its owner (supabase studio_members, checked by
+     accounts.js), everything's unlocked for testing: every instrument, top level, free golden-note buys, every item. Nothing is
+     written into the save for it, so it never spreads into the real progress */
+  function owner(){try{return localStorage.getItem("uk_owner")==="1";}catch(e){return false;}}
+  if(typeof window!=="undefined")window.UKOWNER=owner;
+  function freeAll(d){return owner()||d.grand&&!d.test;}
   function lvOfKey(k){return LV[k]||0;}
   function fxKey(k){return "fx:"+k;}
   /* golden notes: one per level reached, one more on each "extra" level; each bought instrument spends one */
@@ -77,7 +82,7 @@ window.UKPERF=(function(){
     ["synth pad",/pad|haze|dream|warm/],["synth lead",/lead|saw|square|sine|triangle|fm|am synth|acid|trance|daft|deadmau5|strobe|pluck|calliope|chiff|charang|fifths|synth/]];
   function baseOf(id,label){var t=(String(label||"")+" "+String(id||"")).toLowerCase();for(var i=0;i<BASES.length;i++)if(BASES[i][1].test(t))return BASES[i][0];return String(label||id).toLowerCase();}
   var START_BASE={bassoon:1,trumpet:1,"electric guitar":1};
-  function instOwned(d,id,label){var b=baseOf(id,label);return !!START_INST[id]||!!START_BASE[b]||own(d).indexOf(b)>=0||own(d).indexOf(id)>=0;}
+  function instOwned(d,id,label){if(owner())return true;var b=baseOf(id,label);return !!START_INST[id]||!!START_BASE[b]||own(d).indexOf(b)>=0||own(d).indexOf(id)>=0;}
   function open(lv){var d=load();return freeAll(d)||level(d.xp)>=lv;}
   var api={
     XPT:XPT,TRACK:TRACK,CLAP:CLAP,clapLv:clapLv,START_INST:START_INST,
@@ -88,8 +93,9 @@ window.UKPERF=(function(){
     owned:function(id,label){return instOwned(load(),id,label);},
     notes:function(){var d=load();return notesEarned(level(d.xp))-own(d).length-spent(d);},
     /* buy something else with golden notes (an arcade counter prize, a garage part): kept by key, so it's bought once */
-    has:function(key){var d=load();return !!(d.spent&&d.spent[key]);},
-    spend:function(key,cost){var d=load();key=String(key||"");cost=Math.max(1,cost|0);if(!key)return{ok:false,why:"key"};d.spent=d.spent&&typeof d.spent==="object"?d.spent:{};if(d.spent[key])return{ok:false,why:"owned"};
+    has:function(key){if(owner())return true;var d=load();return !!(d.spent&&d.spent[key]);},
+    bases:function(){var seen={},o=[];BASES.forEach(function(b){if(!seen[b[0]]){seen[b[0]]=1;o.push(b[0]);}});return o;},owner:owner,
+    spend:function(key,cost){if(owner())return{ok:true};var d=load();key=String(key||"");cost=Math.max(1,cost|0);if(!key)return{ok:false,why:"key"};d.spent=d.spent&&typeof d.spent==="object"?d.spent:{};if(d.spent[key])return{ok:false,why:"owned"};
       if(!freeAll(d)&&notesEarned(level(d.xp))-own(d).length-spent(d)<cost)return{ok:false,why:"notes"};d.spent[key]=freeAll(d)?0.5:cost;save(d);fire();return{ok:true};},
     notesEarned:function(l){return notesEarned(l==null?level(load().xp):l);},
     /* the instrument shop: one golden note buys one instrument for good */

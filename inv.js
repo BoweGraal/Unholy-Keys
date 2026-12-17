@@ -70,7 +70,7 @@ window.UKINV=(function(){
   var STACK=1;   /* things without a stack size: you keep one */
   function blank(){return{v:1,items:{},wear:{}};}
   function load(){var d=null;try{d=JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){}d=d&&d.items?d:blank();d.wear=d.wear||{};
-    /* the event center prize was first kept in uk_items (v1.82.777): move it in once */
+    /* the event center prize was first kept in uk_items (v1.82.778): move it in once */
     try{var old=JSON.parse(localStorage.getItem("uk_items")||"null");if(old){if(old.shirt_ec&&!d.items.shirt_ec)d.items.shirt_ec={n:1,first:Date.now()};if(old.tokens)d.items.token={n:((d.items.token&&d.items.token.n)|0)+(old.tokens|0),first:Date.now()};localStorage.removeItem("uk_items");save(d);}}catch(e){}
     return d;}
   function save(d){try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
@@ -80,20 +80,25 @@ window.UKINV=(function(){
   var fns=[];function fire(){fns.forEach(function(f){try{f();}catch(e){}});try{window.dispatchEvent(new CustomEvent("ukinv"));}catch(e){}}
   window.addEventListener("storage",function(e){if(e.key===KEY)fire();});
   function cap(id){var it=ITEMS[id];return it&&it.stack?it.stack:STACK;}
-  function count(id){var d=load();return d.items[id]?d.items[id].n|0:0;}
+  function isOwner(){return typeof window!=="undefined"&&window.UKOWNER&&window.UKOWNER();}
+  /* instruments are bag items too (Brian, Dec 17): "inst:<instrument>" (one per instrument, every version of it) and "inst:all" (opens the picker of every instrument) */
+  function cap1(w){return w.replace(/(^| )\w/g,function(c){return c.toUpperCase();});}
+  function instItem(id){if(id==="inst:all")return{l:"All",cat:"inst",icon:["note","#F5C518","#FFE83D"],use:"Open the picker",desc:"Every instrument in the game: pick one to play."};var b=id.slice(5);return{l:cap1(b),cat:"inst",icon:["note","#3DF2FF","#FF3DA8"],use:"Play it on stage",desc:"Every version of it is yours. Play it on stage, or keep it in your quick slot."};}
+  function itemOf(id){return id&&id.indexOf("inst:")===0?instItem(id):ITEMS[id];}
+  function count(id){if(id&&id.indexOf("inst:")===0){if(id==="inst:all")return 1;if(isOwner())return 1;var st=window.UKPERF&&UKPERF.state&&UKPERF.state();return st&&(st.free||(st.own||[]).indexOf(id.slice(5))>=0)?1:0;}
+    var d=load(),n=d.items[id]?d.items[id].n|0:0;if(isOwner()&&ITEMS[id])return Math.max(n,(ITEMS[id].stack|0)>1?9:1);return n;}   /* the owner: one of everything (a stack of 9) */
   function add(id,n,why){if(!ITEMS[id])return{ok:false,why:"unknown"};n=Math.max(1,n|0||1);var d=load(),r=d.items[id],had=r?r.n|0:0,to=Math.min(cap(id),had+n);
     if(to===had)return{ok:false,why:"full",n:had};d.items[id]={n:to,first:r?r.first:Date.now()};save(d);fire();return{ok:true,n:to,isNew:!had,why:why||""};}
   function take(id,n){n=Math.max(1,n|0||1);var d=load(),r=d.items[id];if(!r||(r.n|0)<n)return false;r.n-=n;if(r.n<=0){delete d.items[id];for(var s in d.wear)if(d.wear[s]===id)delete d.wear[s];}save(d);fire();return true;}
   /* instruments: what the shop says you own, one entry per instrument (every version of it comes with it) */
-  function instList(){if(!window.UKPERF||!window.ukShopAPI&&!UKPERF.state)return[];var st=UKPERF.state(),seen={},out=[];
-    (st.own||[]).forEach(function(b){if(seen[b])return;seen[b]=1;out.push({id:"inst:"+b,item:{l:b.replace(/(^| )\w/g,function(c){return c.toUpperCase();}),cat:"inst",icon:["note","#3DF2FF","#FF3DA8"],desc:"Bought with a golden note. Every version of it is yours."},n:1});});
-    if(st.free)out.unshift({id:"inst:all",item:{l:"Every instrument",cat:"inst",icon:["note","#F5C518","#FFE83D"],desc:"You have them all."},n:1});
-    return out;}
-  function list(cat){if(cat==="inst")return instList();var d=load();return Object.keys(d.items).filter(function(id){return ITEMS[id]&&(!cat||ITEMS[id].cat===cat)&&d.items[id].n>0;})
-    .sort(function(a,b){return Object.keys(ITEMS).indexOf(a)-Object.keys(ITEMS).indexOf(b);}).map(function(id){return{id:id,item:ITEMS[id],n:d.items[id].n};});}
+  function instList(){if(!window.UKPERF||!UKPERF.state)return[];var st=UKPERF.state(),seen={},out=[{id:"inst:all",item:instItem("inst:all"),n:1}];
+    var mine=st.free||isOwner()?(UKPERF.bases?UKPERF.bases():[]):(st.own||[]);   /* everything unlocked: every instrument listed */
+    mine.forEach(function(b){if(seen[b])return;seen[b]=1;out.push({id:"inst:"+b,item:instItem("inst:"+b),n:1});});return out;}
+  function list(cat){if(cat==="inst")return instList();var d=load(),own=isOwner();return (own?Object.keys(ITEMS):Object.keys(d.items)).filter(function(id){return ITEMS[id]&&(!cat||ITEMS[id].cat===cat)&&count(id)>0;})
+    .sort(function(a,b){return Object.keys(ITEMS).indexOf(a)-Object.keys(ITEMS).indexOf(b);}).map(function(id){return{id:id,item:ITEMS[id],n:count(id)};});}
   /* the quick slot (Brian, Dec 15): one usable thing you carry ready, with its own button on the jam floor */
   function quick(){var d=load();return d.quick&&count(d.quick)?d.quick:null;}
-  function setQuick(id){var d=load();if(id&&(!ITEMS[id]||!ITEMS[id].use||!count(id)))return false;if(id)d.quick=id;else delete d.quick;save(d);fire();return true;}
+  function setQuick(id){var d=load(),it=itemOf(id);if(id&&(!it||!it.use||!count(id)||id==="inst:all"))return false;if(id)d.quick=id;else delete d.quick;save(d);fire();return true;}
   function wear(id){var it=ITEMS[id];if(!it||!it.wear||!count(id))return false;var d=load();d.wear[it.wear]=id;save(d);fire();return true;}
   function unwear(slot){var d=load();delete d.wear[slot];save(d);fire();}
   function worn(slot){var d=load();return d.wear[slot]||null;}
@@ -188,7 +193,7 @@ window.UKINV=(function(){
     "#ukinv .tb{display:flex;gap:4px;overflow-x:auto;padding:8px 10px;border-bottom:2px solid #2a2244;flex:none}#ukinv .tb button{background:#2a2244;color:#bdb3e6;box-shadow:none;border-width:2px;white-space:nowrap;padding:6px 8px}#ukinv .tb button.on{background:#F5C518;color:#000}#ukinv .tb b{color:#4CC38A}"+
     "#ukinv .bd{display:flex;gap:10px;padding:10px;overflow:auto;min-height:0;flex:1}#ukinv .gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;flex:1;align-content:start}"+
     "#ukinv .sl{position:relative;aspect-ratio:1;background:#0b0814;border:2px solid #2a2244;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:none}#ukinv .sl.on{border-color:#F5C518}#ukinv .sl.worn{border-color:#4CC38A}"+
-    "#ukinv .sl canvas{width:36px;height:36px;image-rendering:pixelated}#ukinv .sl i{position:absolute;right:3px;bottom:2px;font:700 10px Silkscreen,monospace;font-style:normal;color:#fff;text-shadow:1px 1px 0 #000}"+
+    "#ukinv .sl .inm{position:absolute;left:1px;right:1px;bottom:2px;font:8px/1.05 Silkscreen,monospace;font-style:normal;color:#d8d0f0;text-align:center;overflow:hidden;max-height:18px;pointer-events:none}#ukinv .sl:has(.inm) canvas{margin-bottom:14px}#ukinv .sl canvas{width:36px;height:36px;image-rendering:pixelated}#ukinv .sl i{position:absolute;right:3px;bottom:2px;font:700 10px Silkscreen,monospace;font-style:normal;color:#fff;text-shadow:1px 1px 0 #000}"+
     "#ukinv .sl.empty{cursor:default;opacity:.45}#ukinv .dt{width:200px;flex:none;font:13px Tiny5,monospace}#ukinv .dt h3{font:13px Silkscreen,monospace;color:#fff;margin:6px 0}#ukinv .dt canvas{width:72px;height:72px;image-rendering:pixelated;background:#0b0814;border:2px solid #2a2244}"+
     "#ukinv .me{display:flex;gap:12px;align-items:center;padding:10px 12px;border-bottom:2px solid #2a2244;flex:none}#ukinv .mecv{width:80px;height:100px;image-rendering:pixelated;background:#0b0814;border:2px solid #2a2244;flex:none}#ukinv .mei{display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}"+
     "#ukinv .qs{border:2px dashed #F5C518;padding:6px 8px}#ukinv .qsl{font:10px Silkscreen,monospace;color:#F5C518;margin-bottom:4px}#ukinv .qsb{display:flex;align-items:center;gap:8px;font:13px Tiny5,monospace;min-height:28px}#ukinv .qsb canvas{width:24px;height:24px;image-rendering:pixelated}#ukinv .qse{color:#7d74a8}#ukinv button.sm{padding:5px 8px;font-size:10px;background:#2a2244;color:#F5C518}"+
@@ -208,16 +213,16 @@ window.UKINV=(function(){
   function close(){if(!el)return;el.remove();el=null;if(kd)removeEventListener("keydown",kd,true);kd=null;var cb=open.cb;open.cb=null;if(cb)cb();}
   function paint(){if(!el)return;var L=list(tab);if(pick&&!L.some(function(x){return x.id===pick;}))pick=null;if(!pick&&L.length)pick=L[0].id;
     var cur=L.filter(function(x){return x.id===pick;})[0],slots=Math.max(L.length,tab==="inst"?0:12);
-    var qk=quick(),qi=qk&&ITEMS[qk];
+    var qk=quick(),qi=qk&&itemOf(qk);
     var h='<div class="bx"><div class="hd"><h2>&#127890; Bag</h2><button class="x" data-a="x">Close</button></div>'+
       '<div class="me"><canvas class="mecv"></canvas><div class="mei">'+(window.ukEditLook?'<button data-a="look">&#9999;&#65039; Edit character</button>':'')+
       '<div class="qs"><div class="qsl">QUICK SLOT</div><div class="qsb">'+(qi?'<canvas class="qic"></canvas><span>'+qi.l+'</span><button data-a="unq" class="sm">Take out</button>':'<span class="qse">Empty · pick something usable below and tap <b>Quick slot</b></span>')+'</div></div></div></div><div class="tb">'+
       CATS.map(function(c){var n=list(c[0]).length;return'<button data-t="'+c[0]+'" class="'+(c[0]===tab?'on':'')+'">'+c[1]+(n?' <b>'+n+'</b>':'')+'</button>';}).join("")+'</div><div class="bd"><div class="gr">';
     if(!L.length&&tab==="inst")h+='<div class="none">No instruments bought yet. Level up for golden notes and spend them at the instrument shop.</div>';
-    for(var i=0;i<slots;i++){var x=L[i];h+=x?'<button class="sl'+(x.id===pick?' on':'')+(x.item.wear&&worn(x.item.wear)===x.id?' worn':'')+'" data-i="'+x.id+'" title="'+x.item.l+'"><canvas data-ic="'+i+'"></canvas>'+(x.n>1?'<i>'+x.n+'</i>':'')+'</button>':'<div class="sl empty"></div>';}
+    for(var i=0;i<slots;i++){var x=L[i];h+=x?'<button class="sl'+(x.id===pick?' on':'')+(x.item.wear&&worn(x.item.wear)===x.id?' worn':'')+'" data-i="'+x.id+'" title="'+x.item.l+'"><canvas data-ic="'+i+'"></canvas>'+(tab==="inst"?'<em class="inm">'+x.item.l+'</em>':'')+(x.n>1?'<i>'+x.n+'</i>':'')+'</button>':'<div class="sl empty"></div>';}
     h+='</div>';
     if(cur){var it=cur.item,w=it.wear&&worn(it.wear)===cur.id;h+='<div class="dt"><canvas class="big"></canvas><h3>'+it.l+(cur.n>1?' &times;'+cur.n:'')+'</h3><div class="c">'+(catOf(it.cat)||["",""])[1]+(w?' · worn (shows on your character soon)':'')+'</div><div>'+(it.desc||"")+'</div>'+
-      (it.use?'<div><button data-a="use">'+(it.cat==="gear"||cur.id==="glow_sticks"||cur.id==="boombox"?gearUse(cur.id,it.use):it.use)+'</button> '+(quick()===cur.id?'<button data-a="unq" class="sm">In quick slot ✓</button>':'<button data-a="q" class="sm">Quick slot</button>')+'</div><div class="um" style="color:#F5C518;font:11px Silkscreen,monospace;margin-top:6px">'+(paint.um||"")+'</div>':'')+
+      (it.use?'<div><button data-a="use">'+(it.cat==="gear"||cur.id==="glow_sticks"||cur.id==="boombox"?gearUse(cur.id,it.use):it.use)+'</button> '+(cur.id==="inst:all"?'':quick()===cur.id?'<button data-a="unq" class="sm">In quick slot ✓</button>':'<button data-a="q" class="sm">Quick slot</button>')+'</div><div class="um" style="color:#F5C518;font:11px Silkscreen,monospace;margin-top:6px">'+(paint.um||"")+'</div>':'')+
       (it.wear?'<div>'+(w?'<button data-a="off">Take off</button>':'<button data-a="wear">Wear</button>')+'</div>':'')+'</div>';}
     else if(tab!=="inst")h+='<div class="dt"><div class="none">Nothing here yet.</div></div>';
     el.innerHTML=h+'</div></div>';
@@ -227,7 +232,7 @@ window.UKINV=(function(){
   addEventListener("keydown",function(e){if(el||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;if(e.code!=="KeyI")return;var t=e.target;if(t&&/INPUT|TEXTAREA|SELECT/.test(t.tagName)||t&&t.isContentEditable)return;if(!document.getElementById("uw"))return;e.preventDefault();open();});
 
   load();
-  return{KEY:KEY,ITEMS:ITEMS,CATS:CATS,add:add,take:take,count:count,has:function(id){return count(id)>0;},list:list,wear:wear,unwear:unwear,worn:worn,open:open,close:close,quick:quick,setQuick:setQuick,preview:preview,hasPreview:hasPreview,use:useIt,onUse:function(f){users.push(f);return function(){var i=users.indexOf(f);if(i>=0)users.splice(i,1);};},isOpen:function(){return !!el;},icon:icon,on:function(f){fns.push(f);},
+  return{KEY:KEY,ITEMS:ITEMS,CATS:CATS,item:itemOf,add:add,take:take,count:count,has:function(id){return count(id)>0;},list:list,wear:wear,unwear:unwear,worn:worn,open:open,close:close,quick:quick,setQuick:setQuick,preview:preview,hasPreview:hasPreview,use:useIt,onUse:function(f){users.push(f);return function(){var i=users.indexOf(f);if(i>=0)users.splice(i,1);};},isOpen:function(){return !!el;},icon:icon,on:function(f){fns.push(f);},
     /* tests and the owner */
     reset:function(){try{localStorage.removeItem(KEY);}catch(e){}fire();}};
 })();
