@@ -21,8 +21,8 @@ header h1{font-size:13px;margin:0;flex:1;color:var(--pink)}header a{color:var(--
 #camBox.mir video,#camBox.mir canvas{transform:scaleX(-1)}
 #camBox.big{width:62%;max-width:420px}
 #camHint{position:absolute;left:0;right:0;bottom:0;background:#000a;font-size:9px;padding:3px;text-align:center;pointer-events:none}
-#msg{position:absolute;left:10px;right:10px;bottom:10px;text-align:center;font-size:12px;color:var(--yel);text-shadow:0 2px 0 #000;pointer-events:none}
-#count{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:90px;color:var(--pink);text-shadow:0 6px 0 #000;pointer-events:none}
+#msg{position:absolute;left:10px;right:calc(30% + 20px);top:40px;text-align:left;font-size:12px;color:var(--yel);text-shadow:0 2px 0 #000;pointer-events:none}
+#count{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:90px;color:var(--pink);text-shadow:0 6px 0 #000;pointer-events:none}
 #rec{position:absolute;left:10px;top:10px;display:none;color:#fff;background:var(--red);padding:4px 8px;font-size:12px}
 #rec.on{display:block;animation:bl 1s steps(2) infinite}@keyframes bl{50%{opacity:.5}}
 nav{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;border-top:2px solid var(--line);background:var(--panel)}
@@ -31,6 +31,10 @@ button:disabled{opacity:.4}button.on{border-color:var(--yel);color:var(--yel)}bu
 #moves{max-height:30vh;overflow:auto;padding:0 10px 8px;background:var(--panel)}
 #moves:empty{display:none}
 .mv{display:flex;gap:6px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}.mv b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mv span{color:var(--dim);font-size:10px}.mv button{flex:none;min-height:34px;padding:6px 8px}
+#edit{display:none;padding:8px 10px;background:#120d22;border-top:2px solid var(--line)}#edit.on{display:block}
+#edit .row{display:flex;gap:6px;align-items:center;margin:4px 0}#edit .row label{width:58px;color:var(--dim);font-size:10px}#edit input[type=range]{flex:1;accent-color:var(--pink);height:30px}#edit .t{width:52px;text-align:right;font-size:10px}
+#tl{width:100%;height:26px;display:block;margin:2px 0 6px;touch-action:none}
+#count small{display:block;font-size:14px;color:var(--yel);text-align:center;margin-top:-6px}
 select{font:11px Silkscreen,monospace;background:#221a3a;color:var(--ink);border:2px solid var(--line);min-height:40px;padding:0 6px}
 </style>
 </head>
@@ -44,12 +48,18 @@ select{font:11px Silkscreen,monospace;background:#221a3a;color:var(--ink);border
     <div id="count"></div>
     <div id="msg">Turn the camera on, prop the phone up and step back until your whole body fits.</div>
   </div>
+  <div id="edit">
+    <canvas id="tl"></canvas>
+    <div class="row"><label>Play</label><input type="range" id="rPos" min="0" max="1" value="0"><span class="t" id="tPos">0.0s</span></div>
+    <div class="row"><label>Start</label><input type="range" id="rIn" min="0" max="1" value="0"><span class="t" id="tIn">0.0s</span></div>
+    <div class="row"><label>End</label><input type="range" id="rOut" min="0" max="1" value="1"><span class="t" id="tOut">0.0s</span></div>
+    <div class="row"><button id="bPlay">&#9654; Play cut</button><button id="bIn">[ Start here</button><button id="bOut">End here ]</button><button id="bSave" class="go">&#128190; Save cut</button><button id="bClose">&#10005;</button></div>
+  </div>
   <nav>
     <button id="bCam" class="go">&#127909; Camera on</button>
     <button id="bFlip" disabled>&#8644; Flip</button>
+    <select id="sTimer" title="Time to get into position before recording starts"><option value="3">3 s</option><option value="5">5 s</option><option value="10" selected>10 s</option><option value="15">15 s</option></select>
     <button id="bRec" class="rec" disabled>&#9679; Record</button>
-    <button id="bPlay" disabled>&#9654; Play take</button>
-    <button id="bSave" disabled>&#128190; Save</button>
     <select id="sProp" title="The prop drawn where your coloured object is"><option value="">No prop</option><option value="sword">Sword</option><option value="orb">Orb</option><option value="stick">Glow stick</option><option value="mic">Mic</option></select>
     <button id="bPick" disabled title="Tap your coloured object in the camera view">&#127919; Pick prop colour</button>
   </nav>
@@ -143,30 +153,61 @@ $("bFlip").onclick=function(){FRONT=!FRONT;camStart();};
 $("bPick").onclick=function(){PICKING=!PICKING;this.classList.toggle("on",PICKING);camBox.classList.toggle("big",PICKING);say(PICKING?"Hold your coloured object up and tap it in the camera view.":"");};
 $("sProp").onchange=function(){PROP.type=this.value;if(this.value&&PROP.hue===null)say("Now pick the prop colour: tap Pick prop colour, then tap your object in the camera view.");};
 
-/* ---------- recording ---------- */
-var REC=null,TAKE=null,PLAY=null,FPS=20,MAXS=20;
+/* ---------- recording: a countdown to get into position (you stay live on screen), then up to 20 s ---------- */
+var REC=null,TAKE=null,PLAY=null,FPS=20,MAXS=20,CD=null,AC=null;
+function beep(f,ms){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),gn=AC.createGain();o.frequency.value=f;gn.gain.value=0.12;o.connect(gn);gn.connect(AC.destination);o.start();o.stop(AC.currentTime+ms/1000);}catch(e){}}
 function snap(p){return[+p.reach[0][0].toFixed(1),+p.reach[0][1].toFixed(1),+p.reach[1][0].toFixed(1),+p.reach[1][1].toFixed(1),+p.legL.toFixed(2),+p.legR.toFixed(2),+p.legLenL.toFixed(1),+p.legLenR.toFixed(1),+p.bob.toFixed(1),+p.dx.toFixed(1),p.dir,p.prop?+p.prop[0].toFixed(1):null,p.prop?+p.prop[1].toFixed(1):null];}
 function unsnap(f){return{reach:[[f[0],f[1]],[f[2],f[3]]],legL:f[4],legR:f[5],legLenL:f[6],legLenR:f[7],bob:f[8],dx:f[9],dir:f[10],prop:f[11]==null?null:[f[11],f[12]]};}
-$("bRec").onclick=function(){if(REC){stopRec();return;}PLAY=null;var n=3;$("count").textContent=n;var iv=setInterval(function(){n--;if(n>0){$("count").textContent=n;return;}clearInterval(iv);$("count").textContent="";
-  REC={t0:performance.now(),frames:[],last:0};$("rec").classList.add("on");$("bRec").textContent="■ Stop";},800);};
-function stopRec(){if(!REC)return;var fr=REC.frames;REC=null;$("rec").classList.remove("on");$("bRec").innerHTML="&#9679; Record";
-  if(fr.length<4){say("That take was too short.");return;}TAKE={fps:FPS,frames:fr,prop:PROP.type||""};$("bPlay").disabled=false;$("bSave").disabled=false;say("Got it: "+(fr.length/FPS).toFixed(1)+" s. Play it back, or Save it.");}
-$("bPlay").onclick=function(){if(!TAKE)return;PLAY=PLAY?null:{m:TAKE,t0:performance.now()};this.innerHTML=PLAY?"■ Stop":"&#9654; Play take";};
+$("bRec").onclick=function(){
+  if(REC){stopRec();return;}
+  if(CD){clearInterval(CD);CD=null;$("count").innerHTML="";$("bRec").innerHTML="&#9679; Record";say("");return;}   /* tap again during the countdown: cancel */
+  closeEdit();var n=+$("sTimer").value||10,show=function(){$("count").innerHTML=n+"<small>get into position</small>";};show();beep(660,90);$("bRec").textContent="✕ Cancel";
+  CD=setInterval(function(){n--;if(n>0){show();if(n<=3)beep(660,90);return;}clearInterval(CD);CD=null;$("count").innerHTML="";beep(990,250);
+    REC={t0:performance.now(),frames:[],last:0};$("rec").classList.add("on");$("bRec").textContent="■ Stop";},1000);};
+function stopRec(){if(!REC)return;var fr=REC.frames;REC=null;$("rec").classList.remove("on");$("bRec").innerHTML="&#9679; Record";beep(520,200);
+  if(fr.length<4){say("That take was too short.");return;}openEdit({fps:FPS,frames:fr,prop:PROP.type||"",name:""});say("Got it: "+(fr.length/FPS).toFixed(1)+" s. Drag Start and End to cut out the part you want, then Save cut. You can save several cuts from one take.");}
+
+/* ---------- the cutter: scrub through a take, set a start and an end, save that part as a move ---------- */
+var ED=null;
+function openEdit(m){TAKE=m;var n=m.frames.length-1;ED={i:0,a:0,b:n};["rPos","rIn","rOut"].forEach(function(id){$(id).max=n;});$("rPos").value=0;$("rIn").value=0;$("rOut").value=n;
+  $("edit").classList.add("on");PLAY={m:m,t0:performance.now()};$("bPlay").textContent="■ Pause";fit();edUi();}
+function closeEdit(){ED=null;PLAY=null;$("edit").classList.remove("on");fit();}
+function ft(i){return(i/((TAKE&&TAKE.fps)||FPS)).toFixed(1)+"s";}
+function edUi(){if(!ED)return;$("tPos").textContent=ft(ED.i);$("tIn").textContent=ft(ED.a);$("tOut").textContent=ft(ED.b);$("rPos").value=ED.i;$("rIn").value=ED.a;$("rOut").value=ED.b;
+  var c=$("tl"),w=c.width=c.clientWidth*(window.devicePixelRatio||1),h=c.height=26*(window.devicePixelRatio||1),x=c.getContext("2d"),n=Math.max(1,TAKE.frames.length-1);
+  x.fillStyle="#221a3a";x.fillRect(0,0,w,h);
+  /* how much is moving, frame by frame: so you can spot where the action is */
+  for(var k=1;k<=n;k++){var f0=TAKE.frames[k-1],f1=TAKE.frames[k],mv=0;for(var q=0;q<10;q++)mv+=Math.abs((f1[q]||0)-(f0[q]||0));var bh=Math.min(h,mv*h/8);x.fillStyle="#4a3a78";x.fillRect((k-1)/n*w,h-bh,Math.max(1,w/n),bh);}
+  x.fillStyle="rgba(255,61,168,.28)";x.fillRect(ED.a/n*w,0,(ED.b-ED.a)/n*w,h);x.fillStyle="#FF3DA8";x.fillRect(ED.a/n*w-1,0,3,h);x.fillRect(ED.b/n*w-2,0,3,h);
+  x.fillStyle="#FFE83D";x.fillRect(ED.i/n*w-1,0,2,h);}
+$("rPos").oninput=function(){if(!ED)return;PLAY=null;$("bPlay").innerHTML="&#9654; Play cut";ED.i=+this.value;edUi();};
+$("rIn").oninput=function(){if(!ED)return;ED.a=Math.min(+this.value,ED.b-2);ED.i=ED.a;PLAY=null;$("bPlay").innerHTML="&#9654; Play cut";edUi();};
+$("rOut").oninput=function(){if(!ED)return;ED.b=Math.max(+this.value,ED.a+2);ED.i=ED.b;PLAY=null;$("bPlay").innerHTML="&#9654; Play cut";edUi();};
+$("bIn").onclick=function(){if(ED){ED.a=Math.min(ED.i,ED.b-2);edUi();}};
+$("bOut").onclick=function(){if(ED){ED.b=Math.max(ED.i,ED.a+2);edUi();}};
+$("bPlay").onclick=function(){if(!ED)return;if(PLAY){PLAY=null;this.innerHTML="&#9654; Play cut";}else{PLAY={m:TAKE,t0:performance.now()-((ED.i-ED.a)/TAKE.fps)*1000};this.textContent="■ Pause";}};
+$("bClose").onclick=function(){closeEdit();say("");};
+(function(){var tl=$("tl"),drag=function(ev){if(!ED)return;var r=tl.getBoundingClientRect(),n=TAKE.frames.length-1;ED.i=Math.round(Math.max(0,Math.min(1,(ev.clientX-r.left)/r.width))*n);PLAY=null;$("bPlay").innerHTML="&#9654; Play cut";edUi();};
+  tl.addEventListener("pointerdown",function(ev){tl.setPointerCapture(ev.pointerId);drag(ev);});tl.addEventListener("pointermove",function(ev){if(ev.buttons)drag(ev);});})();
 
 /* ---------- saved moves (this device; Export to share) ---------- */
 function moves(){try{return JSON.parse(localStorage.getItem("uk_moves")||"[]")||[];}catch(e){return[];}}
 function setMoves(a){try{localStorage.setItem("uk_moves",JSON.stringify(a));}catch(e){say("Couldn't save: the phone's storage for this site is full. Delete or export an old move.");return false;}return true;}
-$("bSave").onclick=function(){if(!TAKE)return;var nm=(prompt("Name this move:","My move "+(moves().length+1))||"").trim().slice(0,30);if(!nm)return;
-  var a=moves();a.unshift({id:"mv"+Date.now().toString(36),name:nm,fps:TAKE.fps,prop:TAKE.prop,frames:TAKE.frames,at:Date.now()});if(setMoves(a)){say("Saved \""+nm+"\".");list();}};
+$("bSave").onclick=function(){if(!ED)return;var nm=(prompt("Name this move:",TAKE.name?TAKE.name+" cut":"My move "+(moves().length+1))||"").trim().slice(0,30);if(!nm)return;
+  var fr=TAKE.frames.slice(ED.a,ED.b+1),a=moves();a.unshift({id:"mv"+Date.now().toString(36),name:nm,fps:TAKE.fps,prop:TAKE.prop,frames:fr,at:Date.now()});
+  if(setMoves(a)){say("Saved \""+nm+"\" ("+(fr.length/TAKE.fps).toFixed(1)+" s). Cut another part, or close.");list();}};
 function list(){var box=$("moves");box.innerHTML="";moves().forEach(function(m,i){var r=document.createElement("div");r.className="mv";
-  r.innerHTML='<b></b><span></span><button data-a="play">&#9654;</button><button data-a="ren">&#9998;</button><button data-a="exp">&#11015;</button><button data-a="del">&#10005;</button>';
+  r.innerHTML='<b></b><span></span><button data-a="play" title="Play / cut">&#9654;</button><button data-a="ren">&#9998;</button><button data-a="exp" title="Share / export">&#11014;</button><button data-a="del">&#10005;</button>';
   r.querySelector("b").textContent=m.name;r.querySelector("span").textContent=(m.frames.length/(m.fps||FPS)).toFixed(1)+"s";
   r.onclick=function(ev){var a=ev.target.getAttribute("data-a");if(!a)return;var all=moves();
-    if(a==="play"){TAKE={fps:m.fps,frames:m.frames,prop:m.prop||""};PLAY={m:TAKE,t0:performance.now()};$("bPlay").disabled=false;$("bPlay").textContent="■ Stop";say("Playing \""+m.name+"\".");}
+    if(a==="play"){openEdit({fps:m.fps||FPS,frames:m.frames,prop:m.prop||"",name:m.name});say("\""+m.name+"\": cut it shorter and save the cut as a new move if you like.");}
     else if(a==="ren"){var nm=(prompt("New name:",m.name)||"").trim().slice(0,30);if(nm){all[i].name=nm;setMoves(all);list();}}
     else if(a==="del"){if(confirm("Delete \""+m.name+"\"?")){all.splice(i,1);setMoves(all);list();}}
     else if(a==="exp"){var bl=new Blob([JSON.stringify({unholyKeysMove:1,name:m.name,fps:m.fps,prop:m.prop,format:"reachLx,reachLy,reachRx,reachRy,legL,legR,legLenL,legLenR,bob,dx,dir,propX,propY",frames:m.frames})],{type:"application/json"});
-      var u=URL.createObjectURL(bl),aa=document.createElement("a");aa.href=u;aa.download=m.name.replace(/[^\w\- ]+/g,"")+".ukmove.json";document.body.appendChild(aa);aa.click();aa.remove();setTimeout(function(){URL.revokeObjectURL(u);},2000);}};
+      var fn=(m.name.replace(/[^\w\- ]+/g,"")||"move")+".ukmove.json",file=null;try{file=new File([bl],fn,{type:"application/json"});}catch(e){}
+      /* on a phone: the share sheet (send it straight to Claude, Messages, Drive...); elsewhere a download */
+      if(file&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:m.name}).catch(function(){});return;}
+      var u=URL.createObjectURL(bl),aa=document.createElement("a");aa.href=u;aa.download=fn;document.body.appendChild(aa);aa.click();aa.remove();setTimeout(function(){URL.revokeObjectURL(u);},2000);}};
   box.appendChild(r);});}
 list();
 
@@ -175,7 +216,7 @@ function fit(){var r=cv.getBoundingClientRect(),dpr=Math.min(2,window.devicePixe
   ov.width=camBox.clientWidth;ov.height=camBox.clientHeight;}
 window.addEventListener("resize",fit);fit();
 function handPos(p,i){/* the hand, from the reach target, clamped like the game does (arm reach 11) */return p.reach[i];}
-function drawProp(g2,cx,cy,q,p){if(!p.prop||!PROP.type&&!(PLAY&&PLAY.m.prop))return;var type=PLAY?PLAY.m.prop:PROP.type;if(!type)return;
+function drawProp(g2,cx,cy,q,p){var type=ED?TAKE.prop:PROP.type;if(!p.prop||!type)return;
   var px=cx+(p.prop[0]+(p.dx||0))*q,py=cy+(p.prop[1]+(p.bob||0))*q,h0=p.reach[0],h1=p.reach[1],d0=Math.hypot(h0[0]-p.prop[0],h0[1]-p.prop[1]),d1=Math.hypot(h1[0]-p.prop[0],h1[1]-p.prop[1]),h=d0<d1?h0:h1,hx=cx+(h[0]+(p.dx||0))*q,hy=cy+(h[1]+(p.bob||0))*q;
   g2.save();g2.lineCap="round";
   if(type==="sword"){var ang=Math.atan2(py-hy,px-hx),L2=Math.max(14*q,Math.hypot(px-hx,py-hy));g2.strokeStyle="#5a3a1a";g2.lineWidth=2.2*q;g2.beginPath();g2.moveTo(hx-Math.cos(ang)*3*q,hy-Math.sin(ang)*3*q);g2.lineTo(hx,hy);g2.stroke();
@@ -191,17 +232,17 @@ function drawSkel(L){og.clearRect(0,0,ov.width,ov.height);if(!L)return;var w=ov.
   og.strokeStyle="#3DF2FF";og.lineWidth=2;E.forEach(function(e){var a=pt(L[e[0]]),b=pt(L[e[1]]);og.beginPath();og.moveTo(a[0],a[1]);og.lineTo(b[0],b[1]);og.stroke();});
   if(PROP.pt){var fx=FRONT?1-PROP.pt.x:PROP.pt.x;og.strokeStyle="#FFE83D";og.lineWidth=2;og.beginPath();og.arc(fx*vw*sc-ox,PROP.pt.y*vh*sc-oy,8,0,7);og.stroke();}}
 var walkT=0;
-function frame(now){requestAnimationFrame(frame);var W=cv.width,H=cv.height,q=Math.max(2,Math.floor(Math.min(W/44,H/46))),cx=Math.round(W/2),cy=Math.round(H*0.62);
+function frame(now){requestAnimationFrame(frame);var W=cv.width,H=cv.height,q=Math.max(2,Math.floor(Math.min(W/44,H/50))),cx=Math.round(W/2),cy=Math.round(H-16*q);
   if(camOn&&landmarker&&vid.readyState>=2){var ts=Math.max(lastTs+1,Math.round(now));lastTs=ts;
     try{var res=landmarker.detectForVideo(vid,ts),raw=res&&res.landmarks&&res.landmarks[0];
       if(raw){var L=lmk(raw,vid.videoWidth,vid.videoHeight);var np=toPose(L);
         PROP.pt=findProp();if(np&&PROP.pt){var k=9/Math.max(1,cal.arm),pX=PROP.pt.x*vid.videoWidth,pY=PROP.pt.y*vid.videoHeight;var shm=mid(L[11],L[12]);np.prop=[(pX-shm.x)*k,-4.5+(pY-shm.y)*k];}   /* art pixels from the body centre, the same frame as the hands */
-        if(np){P=np;if(!PLAY)say(np.vis<0.4?"Step back: I can't see your hands and feet.":"");}
-        drawSkel(raw);}else{og.clearRect(0,0,ov.width,ov.height);if(!PLAY)say("I can't see you. Step into the camera's view.");}
+        if(np){P=np;if(!ED&&!REC)say(np.vis<0.4?"Step back: I can't see your hands and feet.":"");}
+        drawSkel(raw);}else{og.clearRect(0,0,ov.width,ov.height);if(!ED&&!REC)say("I can't see you. Step into the camera's view.");}
     }catch(e){}}
   var show=P;
   if(REC&&P){var el=(now-REC.t0)/1000;$("recT").textContent=el.toFixed(1);if(now-REC.last>=1000/FPS-2){REC.frames.push(snap(P));REC.last=now;}if(el>=MAXS)stopRec();}
-  if(PLAY){var fr=PLAY.m.frames,i=Math.floor((now-PLAY.t0)/1000*(PLAY.m.fps||FPS))%fr.length;show=unsnap(fr[i]);}
+  if(ED){if(PLAY){var a0=ED.a,len=ED.b-ED.a+1;ED.i=a0+Math.floor((now-PLAY.t0)/1000*(TAKE.fps||FPS))%len;if(!(Math.floor(now/100)%2))edUi();}show=unsnap(TAKE.frames[Math.max(0,Math.min(TAKE.frames.length-1,ED.i))]);}   /* editing: the cut, or the frame under the play slider */
   /* the room */
   g.clearRect(0,0,W,H);g.fillStyle="#2a1844";g.fillRect(0,cy+12*q,W,H);for(var x=0;x<W;x+=8*q){g.fillStyle=(x/(8*q))%2?"#331e52":"#2a1844";g.fillRect(x,cy+12*q,8*q,H);}
   g.fillStyle="rgba(0,0,0,.35)";g.beginPath();g.ellipse(cx,cy+12*q,8*q,2*q,0,0,7);g.fill();

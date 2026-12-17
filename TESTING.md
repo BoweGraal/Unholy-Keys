@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.751
+- Motion capture:
+  - **Get-into-position timer** before recording: 3, 5, 10 (default) or 15 s. Your character keeps copying you live the whole time, so you can line up. It beeps on the last 3 seconds and when recording starts. Tap again to cancel.
+  - **Cutter:** after a take (or ▶ on a saved move), a timeline shows where the movement is. Drag **Play** to scrub, **Start** and **End** to pick the part you want, or tap **[ Start here** / **End here ]** at the play point. **Play cut** loops just that part. **Save cut** stores it as a named move, and you can save several cuts from one take.
+  - **⬆ Share** on a saved move opens the phone's share sheet, so you can send the .ukmove.json straight to Claude (or download it on a computer).
+- Tested with fake body positions: countdown, record, cut 0.5–2.0 s, save (31 frames). Not tested with a real camera yet.
+
 ## v1.82.750
 - **Motion capture (mocap.html, Menu → 🎥 Motion capture; opens in its own tab).**
   - Camera on: your phone camera watches you, and your character copies you live like a mirror (arms, legs, squats, jumps, stepping side to side, turning side-on or your back). A small camera view in the corner shows the tracked skeleton.
