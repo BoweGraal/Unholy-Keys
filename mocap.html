@@ -58,10 +58,12 @@ select{font:11px Silkscreen,monospace;background:#221a3a;color:var(--ink);border
   <nav>
     <button id="bCam" class="go">&#127909; Camera on</button>
     <button id="bFlip" disabled>&#8644; Flip</button>
+    <button id="bWide" class="on" title="Zoom out to 0.5x when the camera has it (on iPhone: the back camera)">0.5&times;</button>
     <select id="sTimer" title="Time to get into position before recording starts"><option value="3">3 s</option><option value="5">5 s</option><option value="10" selected>10 s</option><option value="15">15 s</option></select>
     <button id="bRec" class="rec" disabled>&#9679; Record</button>
     <select id="sWho" title="Who copies you: your own character or any hero"></select>
     <select id="sProp" title="The prop drawn where your coloured object is"><option value="">No prop</option><option value="sword">Sword</option><option value="orb">Orb</option><option value="stick">Glow stick</option><option value="mic">Mic</option></select>
+    <button id="bUse" style="display:none" title="Throw / use the move in her hand (or just flick that hand fast)">&#129330; Throw</button>
     <button id="bPick" disabled title="Tap your coloured object in the camera view">&#127919; Pick prop colour</button>
   </nav>
   <div id="moves"></div>
@@ -69,6 +71,7 @@ select{font:11px Silkscreen,monospace;background:#221a3a;color:var(--ink);border
 <script src="assets.js"></script>
 <script src="art.js"></script>
 <script src="hero.js"></script>
+<script src="mocap-core.js?v=1.82.765"></script>
 <script>
 (function(){
 "use strict";
@@ -84,7 +87,7 @@ var MYLOOK=LOOK;(function(){var sel=$("sWho"),C=(window.UKHERO&&UKHERO.CAST)||{}
   var apply=function(){var v=sel.value;LOOK=v?{hero:v,team:"#E8505B"}:MYLOOK;try{localStorage.setItem("uk_mocap_who",v);}catch(e){}};apply();sel.onchange=apply;})();
 
 /* ---------- the pose, smoothed ---------- */
-var FRONT=true,stream=null,landmarker=null,camOn=false,lastTs=-1;
+var WIDE=true,WIDEGOT=false,FRONT=true,stream=null,landmarker=null,camOn=false,lastTs=-1;
 var P=null;                 /* current character pose: {reach:[[x,y],[x,y]],legL,legR,legLenL,legLenR,bob,dx,dir,prop:[x,y]|null} */
 var cal={leg:0,arm:0,hipY:null,hipX:null,e0:null,r0:null};   /* running sizes: full leg, full arm (pixels), standing hip height */
 var sm={};                  /* smoothed landmarks */
@@ -167,7 +170,7 @@ async function loadModel(){if(landmarker)return landmarker;say("Loading the body
   try{landmarker=await mk("GPU");}catch(e){landmarker=await mk("CPU");}return landmarker;}
 async function camStart(){
   try{if(stream)stream.getTracks().forEach(function(t){t.stop();});
-    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:FRONT?"user":"environment",width:{ideal:640},height:{ideal:480}},audio:false});
+    var oc=await UKMOCAP.openCam(FRONT,WIDE);stream=oc.stream;WIDEGOT=oc.wide;$("bWide").classList.toggle("on",WIDE&&WIDEGOT);
     vid.srcObject=stream;await vid.play();camBox.classList.toggle("mir",FRONT);$("camHint").textContent="Tap here to pick a prop colour";
     await loadModel();camOn=true;$("bCam").textContent="■ Camera off";$("bCam").classList.remove("go");["bFlip","bRec","bPick"].forEach(function(b){$(b).disabled=false;});
     say("Step back until your whole body fits, feet too.");sm={};cal={leg:0,arm:0,hipY:null,hipX:null,e0:null,r0:null};
@@ -175,8 +178,9 @@ async function camStart(){
 function camStop(){camOn=false;if(stream)stream.getTracks().forEach(function(t){t.stop();});stream=null;vid.srcObject=null;$("bCam").innerHTML="&#127909; Camera on";$("bCam").classList.add("go");$("camHint").textContent="Camera off";["bFlip","bRec","bPick"].forEach(function(b){$(b).disabled=true;});og.clearRect(0,0,ov.width,ov.height);}
 $("bCam").onclick=function(){camOn||stream?camStop():camStart();};
 $("bFlip").onclick=function(){FRONT=!FRONT;camStart();};
+$("bWide").onclick=function(){WIDE=!WIDE;if(stream)camStart().then(function(){say(WIDE?(WIDEGOT?"0.5x: zoomed out for more room.":(FRONT?"No 0.5x on the front camera of this phone: Flip to the back camera for it.":"This camera has no 0.5x.")):"Back to 1x.");});else this.classList.toggle("on",WIDE);};
 $("bPick").onclick=function(){PICKING=!PICKING;this.classList.toggle("on",PICKING);camBox.classList.toggle("big",PICKING);say(PICKING?"Hold your coloured object up and tap it in the camera view.":"");};
-$("sProp").onchange=function(){PROP.type=this.value;if(this.value&&PROP.hue===null)say("Now pick the prop colour: tap Pick prop colour, then tap your object in the camera view.");};
+$("sProp").onchange=function(){PROP.type=this.value;if(this.value&&this.value.charAt(0)==="h"){say(this.value==="hg"?"In her hand. It follows your hand.":"In her hand: flick that hand hard to throw / use it (or tap the button).");return;}if(this.value&&PROP.hue===null)say("Now pick the prop colour: tap Pick prop colour, then tap your object in the camera view.");};
 
 /* ---------- recording: a countdown to get into position (you stay live on screen), then up to 20 s ---------- */
 var REC=null,TAKE=null,PLAY=null,FPS=20,MAXS=20,CD=null,AC=null;
@@ -188,13 +192,13 @@ $("bRec").onclick=function(){
   if(CD){clearInterval(CD);CD=null;$("count").innerHTML="";$("bRec").innerHTML="&#9679; Record";say("");return;}   /* tap again during the countdown: cancel */
   closeEdit();var n=+$("sTimer").value||10,show=function(){$("count").innerHTML=n+"<small>get into position</small>";};show();beep(660,90);$("bRec").textContent="✕ Cancel";
   CD=setInterval(function(){n--;if(n>0){show();if(n<=3)beep(660,90);return;}clearInterval(CD);CD=null;$("count").innerHTML="";beep(990,250);
-    REC={t0:performance.now(),frames:[],last:0};$("rec").classList.add("on");$("bRec").textContent="■ Stop";},1000);};
-function stopRec(){if(!REC)return;var fr=REC.frames;REC=null;$("rec").classList.remove("on");$("bRec").innerHTML="&#9679; Record";beep(520,200);
-  if(fr.length<4){say("That take was too short.");return;}openEdit({fps:FPS,frames:fr,prop:PROP.type||"",name:""});say("Got it: "+(fr.length/FPS).toFixed(1)+" s. Drag Start and End to cut out the part you want, then Save cut. You can save several cuts from one take.");}
+    REC={t0:performance.now(),frames:[],last:0,ev:[]};$("rec").classList.add("on");$("bRec").textContent="■ Stop";},1000);};
+function stopRec(){if(!REC)return;var fr=REC.frames,ev=REC.ev||[];REC=null;$("rec").classList.remove("on");$("bRec").innerHTML="&#9679; Record";beep(520,200);
+  if(fr.length<4){say("That take was too short.");return;}openEdit({fps:FPS,frames:fr,prop:PROP.type||"",name:"",ev:ev,who:$("sWho").value||""});say("Got it: "+(fr.length/FPS).toFixed(1)+" s. Drag Start and End to cut out the part you want, then Save cut. You can save several cuts from one take.");}
 
 /* ---------- the cutter: scrub through a take, set a start and an end, save that part as a move ---------- */
 var ED=null;
-function openEdit(m){TAKE=m;var n=m.frames.length-1;ED={i:0,a:0,b:n};["rPos","rIn","rOut"].forEach(function(id){$(id).max=n;});$("rPos").value=0;$("rIn").value=0;$("rOut").value=n;
+function openEdit(m){TAKE=m;MV.resetPlay();var n=m.frames.length-1;ED={i:0,a:0,b:n};["rPos","rIn","rOut"].forEach(function(id){$(id).max=n;});$("rPos").value=0;$("rIn").value=0;$("rOut").value=n;
   $("edit").classList.add("on");PLAY={m:m,t0:performance.now()};$("bPlay").textContent="■ Pause";fit();edUi();}
 function closeEdit(){ED=null;PLAY=null;$("edit").classList.remove("on");fit();}
 function ft(i){return(i/((TAKE&&TAKE.fps)||FPS)).toFixed(1)+"s";}
@@ -219,22 +223,81 @@ $("bClose").onclick=function(){closeEdit();say("");};
 function moves(){try{return JSON.parse(localStorage.getItem("uk_moves")||"[]")||[];}catch(e){return[];}}
 function setMoves(a){try{localStorage.setItem("uk_moves",JSON.stringify(a));}catch(e){say("Couldn't save: the phone's storage for this site is full. Delete or export an old move.");return false;}return true;}
 $("bSave").onclick=function(){if(!ED)return;var nm=(prompt("Name this move:",TAKE.name?TAKE.name+" cut":"My move "+(moves().length+1))||"").trim().slice(0,30);if(!nm)return;
-  var fr=TAKE.frames.slice(ED.a,ED.b+1),a=moves();a.unshift({id:"mv"+Date.now().toString(36),name:nm,fps:TAKE.fps,prop:TAKE.prop,who:$("sWho").value||"",frames:fr,at:Date.now()});
+  var fr=TAKE.frames.slice(ED.a,ED.b+1),a=moves();var evc=(TAKE.ev||[]).filter(function(e){return e.f>=ED.a&&e.f<=ED.b;}).map(function(e){return Object.assign({},e,{f:e.f-ED.a});});
+  a.unshift({id:"mv"+Date.now().toString(36),name:nm,fps:TAKE.fps,prop:TAKE.prop,who:TAKE.who!==undefined?TAKE.who:($("sWho").value||""),frames:fr,ev:evc,at:Date.now()});
   if(setMoves(a)){say("Saved \""+nm+"\" ("+(fr.length/TAKE.fps).toFixed(1)+" s). Cut another part, or close.");list();}};
 function list(){var box=$("moves");box.innerHTML="";moves().forEach(function(m,i){var r=document.createElement("div");r.className="mv";
   r.innerHTML='<b></b><span></span><button data-a="play" title="Play / cut">&#9654;</button><button data-a="ren">&#9998;</button><button data-a="exp" title="Share / export">&#11014;</button><button data-a="del">&#10005;</button>';
   r.querySelector("b").textContent=m.name;r.querySelector("span").textContent=(m.frames.length/(m.fps||FPS)).toFixed(1)+"s";
   r.onclick=function(ev){var a=ev.target.getAttribute("data-a");if(!a)return;var all=moves();
-    if(a==="play"){openEdit({fps:m.fps||FPS,frames:m.frames,prop:m.prop||"",name:m.name});say("\""+m.name+"\": cut it shorter and save the cut as a new move if you like.");}
+    if(a==="play"){openEdit({fps:m.fps||FPS,frames:m.frames,prop:m.prop||"",name:m.name,ev:m.ev||[],who:m.who||""});say("\""+m.name+"\": cut it shorter and save the cut as a new move if you like.");}
     else if(a==="ren"){var nm=(prompt("New name:",m.name)||"").trim().slice(0,30);if(nm){all[i].name=nm;setMoves(all);list();}}
     else if(a==="del"){if(confirm("Delete \""+m.name+"\"?")){all.splice(i,1);setMoves(all);list();}}
-    else if(a==="exp"){var bl=new Blob([JSON.stringify({unholyKeysMove:1,name:m.name,fps:m.fps,prop:m.prop,format:"reachLx,reachLy,reachRx,reachRy,legL,legR,legLenL,legLenR,bob,dx,dir,propX,propY,head,armL,bendL,lenL,armR,bendR,lenR,kneeLx,kneeLy,kneeRx,kneeRy",frames:m.frames})],{type:"application/json"});
+    else if(a==="exp"){var bl=new Blob([JSON.stringify({unholyKeysMove:1,name:m.name,fps:m.fps,prop:m.prop,who:m.who||"",ev:m.ev||[],evFormat:"f = frame, v = the move (hg gear, h:atk / h:sp1 / h:sp2 / h:sup), x,y = the hand (art pixels from the body centre), dx,dy = which way it went",format:"reachLx,reachLy,reachRx,reachRy,legL,legR,legLenL,legLenR,bob,dx,dir,propX,propY,head,armL,bendL,lenL,armR,bendR,lenR,kneeLx,kneeLy,kneeRx,kneeRy",frames:m.frames})],{type:"application/json"});
       var fn=(m.name.replace(/[^\w\- ]+/g,"")||"move")+".ukmove.json",file=null;try{file=new File([bl],fn,{type:"application/json"});}catch(e){}
       /* on a phone: the share sheet (send it straight to Claude, Messages, Drive...); elsewhere a download */
       if(file&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:m.name}).catch(function(){});return;}
       var u=URL.createObjectURL(bl),aa=document.createElement("a");aa.href=u;aa.download=fn;document.body.appendChild(aa);aa.click();aa.remove();setTimeout(function(){URL.revokeObjectURL(u);},2000);}};
   box.appendChild(r);});}
 list();
+
+/* ---------- the hero's own moveset as props (Brian, Dec 17): hold her gear, throw her records, drop her turntable...
+   Pick a hero, then pick one of her moves in the prop list. It sits in her real right hand (no coloured object needed). Throw it by
+   flicking that hand fast (or tap Throw): it flies off the way your hand was going. A drop lands at her feet, a cast bursts round her.
+   Throws are saved in the take with the frame they happened on, so the cut plays them back and the export carries them (ev). ---------- */
+var MV=(function(){
+  var PROJ={dj:{atk:"disc"},drum:{atk:"stick"},pulse:{atk:"gtoss"},key:{atk:"kbolt",sp1:"kbolt"},light:{atk:"lbolt"},ashc:{atk:"fball"},pit:{atk:"amp",sp1:"hook"}};
+  var ZONEK={dj:{sp1:"table"},light:{sp2:"strobe"},pulse:{sup:"rave"},pyro:{sp2:"smoke"}};
+  var COLP=[["sword","Sword"],["orb","Orb"],["stick","Glow stick"],["mic","Mic"]];
+  var FX=[],last=null,cdT=0,lastEdI=-1,TEAM="#E8505B";
+  function cls(){return $("sWho").value||"";}
+  function C(c){return ART.PUSH&&ART.PUSH.CLASSES&&ART.PUSH.CLASSES[c];}
+  function items(c){var K=C(c),out=[];if(!K)return out;out.push({v:"hg",l:K.name+"'s gear (hold)",kind:"hold"});
+    (K.kit||[]).forEach(function(k){var pj=(PROJ[c]||{})[k.k],zn=(ZONEK[c]||{})[k.k];out.push({v:"h:"+k.k,l:k.n+(pj?" (throw)":zn?" (drop)":" (use)"),kind:pj?"throw":zn?"drop":"cast",pk:pj,zk:zn,n:k.n});});return out;}
+  function item(v,c){if(!v||v.indexOf("h")!==0)return null;var L=items(c===undefined?cls():c);for(var i=0;i<L.length;i++)if(L[i].v===v)return L[i];return null;}
+  function build(){var sel=$("sProp"),cur=sel.value,c=cls(),L=items(c),h='<option value="">No prop</option>';
+    if(L.length)h+='<optgroup label="'+(C(c).name)+'\u2019s moves">'+L.map(function(o){return'<option value="'+o.v+'">'+o.l+'</option>';}).join("")+'</optgroup><optgroup label="Coloured object">';
+    h+=COLP.map(function(o){return'<option value="'+o[0]+'">'+o[1]+'</option>';}).join("")+(L.length?'</optgroup>':'');sel.innerHTML=h;
+    sel.value=[].some.call(sel.options,function(o){return o.value===cur;})?cur:"";PROP.type=sel.value;ui();}
+  function ui(){var it=item(PROP.type);$("bUse").style.display=it&&it.kind!=="hold"?"":"none";if(it)$("bUse").innerHTML=it.kind==="throw"?"&#129330; Throw":it.kind==="drop"?"&#11015; Drop":"&#10024; Use";}
+  /* before the character is drawn: what's in the hand */
+  function pre(st,type,c){var it=item(type,c);if(!it)return;if(it.kind==="hold"){var a=last&&last.h?Math.atan2(last.h[1]-last.sy,last.h[0]-last.sx):-0.6;st.prop="gear";st.gear={cls:c,a:a,col:TEAM};}else st.prop="hands";}
+  function heldDraw(g,it,c,X,Y,s,now){var P=ART.PUSH;try{
+    if(it.kind==="throw"){if(it.pk==="disc")P.drawDisc(g,X,Y,s,now,0);else if(it.pk==="stick")P.drawStick(g,X,Y,s,now,0);else if(it.pk==="gtoss")P.drawGtoss(g,X,Y,s,0,-1,now,TEAM,0);else if(it.pk==="kbolt")P.drawKbolt(g,X,Y,s,0,-1,0,0);
+      else if(it.pk==="lbolt")P.drawLbolt(g,X,Y,s,0,-1,0,0);else if(it.pk==="fball")P.drawFball(g,X,Y,s,0,-1,0,0,now);else if(it.pk==="amp")P.drawAmpShot(g,X,Y,s,0,-1,0);else if(it.pk==="hook")P.drawHook(g,X,Y,s,0,-s*0.3,-1.57);}
+    else{var r=s*0.12*(1+0.2*Math.sin(now/120));g.save();g.globalAlpha=0.85;g.fillStyle=it.kind==="drop"?"#F5C518":"#3DF2FF";g.shadowColor=g.fillStyle;g.shadowBlur=s*0.4;g.beginPath();g.arc(X,Y,r,0,7);g.fill();g.restore();}}catch(e){}}
+  /* fire it: from (x,y) art pixels off the body centre, going (dx,dy) */
+  function fire(it,c,x,y,dx,dy,now){var d=Math.hypot(dx,dy)||1;FX.push({it:it,c:c,x:x,y:y,vx:dx/d,vy:dy/d,t0:now,bn:0});if(FX.length>12)FX.shift();cdT=now+650;try{beep(it.kind==="throw"?880:it.kind==="drop"?300:660,60);}catch(e){}}
+  function drawFx(g,cx,cy,q,now){var s=16*q,P=ART.PUSH;FX=FX.filter(function(f){var age=(now-f.t0)/1000,it=f.it,W=g.canvas.width,H=g.canvas.height;
+    if(it.kind==="throw"){var life=1.6;if(age>life)return false;var sp=170*q;   /* art pixels a second, on screen */
+      if(f.px===undefined){f.px=cx+f.x*q;f.py=cy+f.y*q;f.tl=now;}var dt=Math.min(0.05,(now-f.tl)/1000);f.tl=now;f.px+=f.vx*sp*dt;f.py+=f.vy*sp*dt;
+      if(it.pk==="disc"||it.pk==="gtoss"){if((f.px<s*0.3&&f.vx<0)||(f.px>W-s*0.3&&f.vx>0)){if(f.bn<2){f.vx=-f.vx;f.bn++;}}if((f.py<s*0.3&&f.vy<0)||(f.py>cy+12*q&&f.vy>0)){if(f.bn<2){f.vy=-f.vy;f.bn++;}}}   /* records bounce, twice, like in Beat Battle */
+      g.globalAlpha=Math.min(1,(life-age)/0.3);try{if(it.pk==="disc")P.drawDisc(g,f.px,f.py,s,now,0);else if(it.pk==="stick")P.drawStick(g,f.px,f.py,s,now,0);else if(it.pk==="gtoss")P.drawGtoss(g,f.px,f.py,s,f.vx,f.vy,now,TEAM,0);else if(it.pk==="kbolt")P.drawKbolt(g,f.px,f.py,s,f.vx,f.vy,0,0);
+        else if(it.pk==="lbolt")P.drawLbolt(g,f.px,f.py,s,f.vx,f.vy,0,0);else if(it.pk==="fball")P.drawFball(g,f.px,f.py,s,f.vx,f.vy,0,0,now);else if(it.pk==="amp")P.drawAmpShot(g,f.px,f.py,s,f.vx,f.vy,0);else if(it.pk==="hook")P.drawHook(g,f.px,f.py,s,0,0,Math.atan2(f.vy,f.vx));}catch(e){}g.globalAlpha=1;return true;}
+    if(it.kind==="drop"){var life2=2.6;if(age>life2)return false;var zx=cx+(f.vx>0?14:f.vx<0?-14:0)*q,zy=cy+12*q;try{P.drawZone(g,{k:it.zk,r:1.1,until:f.t0+life2*1000,i:1,t0:f.t0},zx,zy,s*0.7,now,TEAM);}catch(e){}
+      g.globalAlpha=Math.min(1,(life2-age)/0.4);g.fillStyle="#fff";g.font="bold "+Math.max(10,4*q)+"px Silkscreen,monospace";g.textAlign="center";g.fillText(it.n.toUpperCase(),zx,zy-16*q);g.globalAlpha=1;return true;}
+    var life3=1.1;if(age>life3)return false;var u=age/life3,bx=cx,by=cy-4*q;g.save();g.globalAlpha=1-u;g.strokeStyle="#3DF2FF";g.lineWidth=Math.max(2,q);g.shadowColor="#3DF2FF";g.shadowBlur=3*q;g.beginPath();g.ellipse(bx,by,(6+u*28)*q,(5+u*22)*q,0,0,7);g.stroke();
+    g.fillStyle="#fff";g.shadowBlur=0;g.font="bold "+Math.max(10,4*q)+"px Silkscreen,monospace";g.textAlign="center";g.fillText(it.n.toUpperCase(),bx,cy-26*q-u*6*q);g.restore();return true;});}   /* a cast: a ring bursting out, the move's name */
+  /* after the character is drawn: the item in the hand, a flick of that hand throws it, the effects in flight */
+  function post(g,cx,cy,q,show,now,type,c,live){var it=item(type,c),H=window.__ukHands;window.__ukHands=null;
+    if(it&&H){var ri=H[2]===0?0:1,h=H[ri],ax=(h[0]-cx)/q,ay=(h[1]-cy)/q,sx=cx+((ri?6.5:-6.5)+(show.dx||0))*q,sy=cy+(-4.5+(show.bob||0))*q;
+      if(live&&!ED){if(last&&last.t&&now-last.t<200){var dt=(now-last.t)/1000,vx=(ax-last.ax)/dt,vy=(ay-last.ay)/dt,spd=Math.hypot(vx,vy);
+          if(it.kind!=="hold"&&now>cdT&&spd>130){fire(it,c,ax,ay,vx,vy,now);if(REC)REC.ev.push({f:REC.frames.length,v:type,x:+ax.toFixed(1),y:+ay.toFixed(1),dx:+vx.toFixed(0),dy:+vy.toFixed(0)});}}}   /* a hard flick of the hand */
+      last={t:now,ax:ax,ay:ay,h:h,sx:sx,sy:sy};
+      if(it.kind!=="hold"&&now>cdT-250)heldDraw(g,it,c,h[0],h[1],16*q,now);}   /* back in the hand a moment after the throw */
+    drawFx(g,cx,cy,q,now);}
+  /* the Throw button: the way the hand is pointing (or straight out) */
+  function useNow(){var it=item(PROP.type);if(!it||it.kind==="hold"||!last)return;var now=performance.now(),dx=last.ax-(last.sx-0)/1,dy=0;
+    var ux=last.h[0]-last.sx,uy=last.h[1]-last.sy;if(Math.hypot(ux,uy)<1){ux=1;uy=-0.3;}fire(it,cls(),last.ax,last.ay,ux,uy,now);if(REC)REC.ev.push({f:REC.frames.length,v:PROP.type,x:+last.ax.toFixed(1),y:+last.ay.toFixed(1),dx:+ux.toFixed(1),dy:+uy.toFixed(1)});}
+  /* playing a cut back: the throws that happened between the last frame shown and this one */
+  function play(i,take){if(i<lastEdI)FX=[];var evs=take&&take.ev||[];evs.forEach(function(e){if(e.f>lastEdI&&e.f<=i){var it=item(e.v,take.who!==undefined?take.who:cls());if(it)fire(it,cls(),e.x,e.y,e.dx,e.dy,performance.now());}});lastEdI=i;}
+  function resetPlay(){lastEdI=-1;FX=[];}
+  return{build:build,ui:ui,pre:pre,post:post,useNow:useNow,play:play,resetPlay:resetPlay,item:item};
+})();
+$("sWho").addEventListener("change",function(){MV.build();});
+$("sProp").addEventListener("change",function(){MV.ui();});
+$("bUse").onclick=function(){MV.useNow();};
+MV.build();
 
 /* ---------- drawing ---------- */
 function fit(){var r=cv.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);
@@ -267,7 +330,7 @@ function frame(now){requestAnimationFrame(frame);var W=cv.width,H=cv.height,q=Ma
     }catch(e){}}
   var show=P;
   if(REC&&P){var el=(now-REC.t0)/1000;$("recT").textContent=el.toFixed(1);if(now-REC.last>=1000/FPS-2){REC.frames.push(snap(P));REC.last=now;}if(el>=MAXS)stopRec();}
-  if(ED){if(PLAY){var a0=ED.a,len=ED.b-ED.a+1;ED.i=a0+Math.floor((now-PLAY.t0)/1000*(TAKE.fps||FPS))%len;if(!(Math.floor(now/100)%2))edUi();}show=unsnap(TAKE.frames[Math.max(0,Math.min(TAKE.frames.length-1,ED.i))]);}   /* editing: the cut, or the frame under the play slider */
+  if(ED){if(PLAY){var a0=ED.a,len=ED.b-ED.a+1;ED.i=a0+Math.floor((now-PLAY.t0)/1000*(TAKE.fps||FPS))%len;if(!(Math.floor(now/100)%2))edUi();}show=unsnap(TAKE.frames[Math.max(0,Math.min(TAKE.frames.length-1,ED.i))]);MV.play(ED.i,TAKE);}   /* editing: the cut, or the frame under the play slider */
   /* the room */
   g.clearRect(0,0,W,H);g.fillStyle="#2a1844";g.fillRect(0,cy+12*q,W,H);for(var x=0;x<W;x+=8*q){g.fillStyle=(x/(8*q))%2?"#331e52":"#2a1844";g.fillRect(x,cy+12*q,8*q,H);}
   g.fillStyle="rgba(0,0,0,.35)";g.beginPath();g.ellipse(cx,cy+12*q,8*q,2*q,0,0,7);g.fill();
@@ -276,8 +339,10 @@ function frame(now){requestAnimationFrame(frame);var W=cv.width,H=cv.height,q=Ma
   var st={dir:show.dir|0,reach:show.arm?null:show.reach,armL:show.arm?show.arm[0]:undefined,bendL:show.arm?show.arm[1]:0,lenL:show.arm?show.arm[2]:undefined,armR:show.arm?show.arm[3]:undefined,bendR:show.arm?show.arm[4]:0,lenR:show.arm?show.arm[5]:undefined,kneeL:show.knee?show.knee[0]:undefined,kneeR:show.knee?show.knee[1]:undefined,legL:show.legL,legR:show.legR,legLenL:show.legLenL,legLenR:show.legLenR,bob:Math.round(show.bob*q),dx:Math.round(show.dx*q),head:show.head||0,mouth:(show.head||0)>0.7};
   if((st.dir===2||st.dir===5||st.dir===6)&&show.arm){   /* your back to the camera: the character's own left arm is the one on the right of the screen */
     var A=show.arm;st.armL=-A[3];st.bendL=-A[4];st.lenL=A[5];st.armR=-A[0];st.bendR=-A[1];st.lenR=A[2];var t0=st.legL;st.legL=-st.legR;st.legR=-t0;t0=st.legLenL;st.legLenL=st.legLenR;st.legLenR=t0;st.kneeL=st.kneeR=undefined;}
+  var mvT=ED?TAKE.prop:PROP.type,mvC=ED&&TAKE.who!==undefined?TAKE.who:$("sWho").value||"";MV.pre(st,mvT,mvC);
   try{ART.drawChar(g,cx,cy,q,LOOK,st);}catch(e){}
-  drawProp(g,cx,cy,q,show);}
+  MV.post(g,cx,cy,q,show,now,mvT,mvC,!!P&&!ED);
+  if(!MV.item(mvT,mvC))drawProp(g,cx,cy,q,show);}
 requestAnimationFrame(frame);
 /* tests: feed a pose (33 landmarks, 0..1 like MediaPipe) without a camera */
 window.ukMocapFeed=function(raw,w,h){var L=lmk(raw,w||640,h||480);var np=toPose(L);if(np){P=np;}return np;};
