@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.797 — Performer, garage and story saves follow your account
+- Signed in: level up as a performer / buy something in the Stage shop / change your kart rims on one device, then open the game signed in on another: it's all there (performer level, golden / pink / blue notes, owned instruments, shop and garage buys, kart kit, story progress, stage name and performer look).
+- Each device reloads once after this update while it merges with the account (no progress lost: the higher level and everything bought on either device are kept).
+
 ## v1.82.796 — One walking pace and personal space on every screen
 - Walk the venue floor on a PC and on a phone (landscape and portrait): you cover the same distance for your character's size, about 67 of their pixels a second (test: 135 character pixels in 2 s on 1440×800, 844×390 and 390×844). Phones no longer walk slower.
 - Personal space is about a body's width on every screen.
