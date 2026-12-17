@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.758
+- **Bots for the three newest heroes actually fight now.** Resonator and Raver bots had no moves at all (they walked around doing nothing), so a team with them felt like 1v1. Bot runs on a dummy: before → after.
+  - **Resonator:** the 2-swipe loop up close, Tune up when someone's right there, Synth dash to close a gap, Resonance when 2+ are near. 0 → 19 swings.
+  - **Raver:** keeps the Glow ring on the most hurt teammate in reach (or the tank), tosses glow sticks at hurt teammates (heal) or enemies (damage), Light trail when the team pushes in, Rave when it's busy or someone's low. 0 → 25 tosses, plus ring swaps.
+  - Punk already had a bot (it fights once it reaches you).
+- Every other hero's bot was checked the same way: all attack and use spells.
+
 ## v1.82.757
 - **Beat Battle map editor (bbmap.html).** Linked from the host panel's Beat Battle page.
   - Tiles: wall, floor, red / blue base, red / blue spawns. Drag to paint.
