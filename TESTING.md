@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.779 · Phone instrument: Space + D with two fingers
+- The S+D zone is gone. Hold D and SPACE at the same time (thumb + finger) for the Space+D notes; both light up. Lift one and it's that one alone.
+- D and SPACE are the big zones now (about 1.8× the height of E and 3).
+- Any number of fingers on the zones work; otherwise the zone touched last wins.
+
 ## v1.82.778 · Bag instruments + owner unlock
 - Bag → Instruments: "All" (opens the picker of every instrument on the phone instrument) then each instrument you have, named. Each one: "Play it on stage" (jumps on stage with it) and "Quick slot" (the quick slot button plays it on stage).
 - Owner unlock: signed in (not as a guest) to the account the art studio lists as owner, everything's unlocked for testing on that device: top performer level, free golden-note buys (garage, arcade, shop), every hero at the top of its rewards track, Beat Battle level 50, every bag item (stackables ×9), every instrument. Read-only: nothing is written into the save, so it never syncs into real progress. Signing out (or a guest) turns it off.
