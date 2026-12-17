@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.794 — Bag: your character fits its box
+- Open the Bag / Inventory: the character in the top-left box shows head to feet (the feet used to be cut off), hats and crowns too.
+
 ## v1.82.793 — Handheld console: smaller, turned round
 - Play any Chiptune instrument on stage / in the venue: the handheld is about hand-sized (the shirt shows around it) and the crowd sees its back (grey shell, cartridge on top, battery cover), since the screen faces the player.
 - While notes play the top edge glows green and the cartridge label lights, and the thumbs pump.
