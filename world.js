@@ -20,7 +20,7 @@
      onAct(spot), onNear(spot|null), over(g,now): drawn on top in world space
    ============================================================ */
 var WORLD=(function(){
-  var CSS="#uw{position:fixed;inset:0;z-index:8000;background:#0b0814;font-family:Silkscreen,ui-monospace,monospace;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}"+
+  var CSS="html.uw-on,html.uw-on body{overflow:hidden!important;overscroll-behavior:none;touch-action:none}#uw{position:fixed;inset:0;z-index:8000;background:#0b0814;font-family:Silkscreen,ui-monospace,monospace;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}"+
     "#uw canvas{position:absolute;inset:0;width:100%;height:100%}"+
     "#uw .uw-top{position:absolute;left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));display:flex;align-items:center;gap:8px;pointer-events:none;z-index:3}"+
     "#uw .uw-top>*{pointer-events:auto}#uw .uw-t{font:900 15px Silkscreen,ui-monospace,monospace;color:#F5C518;text-shadow:2px 2px 0 #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"+
@@ -52,6 +52,12 @@ var WORLD=(function(){
     var VW=320,VH=180,PX=2,view=o.view||210,WW=o.w,WH=o.h;
     function fit(){var d=Math.min(3,window.devicePixelRatio||1),w=Math.round(innerWidth*d),h=Math.round(innerHeight*d);cv.width=w;cv.height=h;PX=Math.max(2,Math.round(Math.min(w,h)/view));VW=w/PX;VH=h/PX;}
     fit();addEventListener("resize",fit);
+    /* a phone that got zoomed in or scrolled (a stray double tap, the page behind being long) would push the top bar with the way out off
+       screen: the room always sits exactly on the part of the page you can see, and the page behind can't scroll (Brian, Dec 16) */
+    document.documentElement.classList.add("uw-on");var VV=window.visualViewport;
+    function vvFit(){try{if(window.scrollY||window.scrollX)scrollTo(0,0);if(!VV)return;var zoomed=VV.scale>1.01||VV.offsetTop>1||VV.offsetLeft>1;
+      root.style.cssText=zoomed?"top:"+VV.offsetTop+"px;left:"+VV.offsetLeft+"px;width:"+VV.width+"px;height:"+VV.height+"px;right:auto;bottom:auto":"";}catch(e){}}
+    vvFit();if(VV){VV.addEventListener("resize",vvFit);VV.addEventListener("scroll",vvFit);}addEventListener("scroll",vvFit);var vvT=setInterval(vvFit,1500);
     var s0=o.start||{x:WW/2,y:WH-20,dir:2};
     var auto=null,me={x:s0.x,y:s0.y,w:{},dir:s0.dir|0},pal=o.partner?{x:s0.x+16,y:s0.y+8,w:{},dir:s0.dir|0}:null,trail=[],keys={},tgt=null,near=null,locked=false,dead=false,raf=0,sayT=0,toastT=0,panCb=null,doorArm=false,panAt=0;
     function solid(x,y){if(x<4||y<4||x>WW-4||y>WH-2)return true;return o.solid?!!o.solid(x,y):false;}
@@ -221,7 +227,7 @@ var WORLD=(function(){
       if(near&&!pan.classList.contains("on")&&!root.classList.contains("touch")){var lab=(near.label||"Use").toUpperCase()+"  E",w=lab.length*6+10,bx=s2x(near),by=near.y-(near.py||46);R(bx-w/2,by,w,12,"#0b0814");R(bx-w/2,by,w,1,"#F5C518");try{ART.pixText(g,lab,bx,by+3,1,"#fff","center");}catch(e){}}
       poof=poof.filter(function(q){var t=(now-q.t0)/1000;if(t>0.5)return false;R(q.x+q.vx*t,q.y+q.vy*t,2,2,q.c);return true;});
       if(o.over)o.over(g,now,api);g.setTransform(1,0,0,1,0,0);}
-    function destroy(){dead=true;if(unUse)unUse();cancelAnimationFrame(raf);removeEventListener("resize",fit);removeEventListener("keydown",kd,true);removeEventListener("keyup",ku,true);try{root.remove();st.remove();}catch(e){}}
+    function destroy(){dead=true;clearInterval(vvT);if(VV){VV.removeEventListener("resize",vvFit);VV.removeEventListener("scroll",vvFit);}removeEventListener("scroll",vvFit);document.documentElement.classList.remove("uw-on");if(unUse)unUse();cancelAnimationFrame(raf);removeEventListener("resize",fit);removeEventListener("keydown",kd,true);removeEventListener("keyup",ku,true);try{root.remove();st.remove();}catch(e){}}
     var api={me:me,pal:pal,root:root,R:R,line:line,toast:toast,chip:chip,panel:panel,closePanel:closePanel,panelOpen:function(){return pan.classList.contains("on");},
       hud:function(h){Q(".uw-hud").innerHTML=h||"";},go:function(x,y){me.x=x;me.y=y;if(pal){pal.x=x+14;pal.y=y+6;}trail=[];},near:function(){return near;},
       lock:function(v){locked=!!v;keys={};tgt=null;},

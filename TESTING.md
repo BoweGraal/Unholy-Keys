@@ -1688,6 +1688,16 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.762 · Shop: can't get stuck off-screen
+- Walkable rooms (instrument shop, arcade, garage, story rooms) now stay pinned to the visible screen even if the phone zoomed in or the page scrolled; the page behind can't scroll.
+- Check on iPhone: open the instrument shop, double-tap / pinch around: the top bar (◀ Venue, Bag) stays visible.
+
+## v1.82.761 · Shops: Arcade + Garage
+- Menu → Shop opens a picker: Instrument shop / Arcade / Garage.
+- **Arcade** (walk around): Capsule machine (1 prize token → crank turns, a ball rolls out and pops open with a random prize item; more prizes unlock with performer level). Prize counter sells the dance unlocks (lighter, fedora, zombie mask, light-up shoes) for 1 golden note each.
+- **Garage**: Paint booth / Rim rack / Exhaust bench. 1 golden note per look, then swap freely. Your kart sits on the lift showing what's on. Others see your rims, trail and paint in Mars Rally (team games keep team paint).
+- Check: no tokens → crank disabled. Buying spends a note (count drops). Kit shows on other players' karts (needs Render redeploy).
+
 ## v1.82.760
 - Raver's **Glow ring** is now a neon disco ring spinning round the ringed player's waist: rainbow segments chasing round it, a white flash running round the front, the back of it dimmer, sparkles flung off. It replaces the small glow sticks, so it's obvious who it's on. The tether back to the Raver is unchanged.
 
