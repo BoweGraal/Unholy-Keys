@@ -1688,6 +1688,20 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.757
+- **Beat Battle map editor (bbmap.html).** Linked from the host panel's Beat Battle page.
+  - Tiles: wall, floor, red / blue base, red / blue spawns. Drag to paint.
+  - Track: tap to add points (RED's end first), drag to move, double-tap to delete. **↻ Mirror track** keeps RED's half and adds BLUE's turned round. The track's lane is cleared of walls automatically.
+  - Height: paint low / middle / high ground and mark ramps, then **⛰ Build cliffs** walls off every edge between heights except the ramps and the track.
+  - Items: health packs, each team's swap pad (it picks one if you don't). Scenery: lamps (Mine look), kelp and bubble vents (Underwater look).
+  - Look: Arena, Mine or Underwater. Size 16–90 × 12–70, Resize keeps what fits.
+  - **Mirror ON** (default): everything you paint or place is copied to the other half turned round, with the team colours swapped, so the map is fair.
+  - Undo (Ctrl+Z), zoom. **✓ Check** lists what's missing (bases, spawns, a track of 12+ tiles starting at RED's end, BLUE reachable from RED, every track point reachable) and shows the push time.
+  - **Open:** the 3 built-in maps (as a copy to change), yours, and everyone's published ones.
+  - **Save** keeps it on this device. **▶ Play it** opens a practice Beat Battle whose vote offers your map in Tug of war and Escort. **🌐 Publish** puts it in everyone's map vote, automatically. Run **supabase/push_maps.sql** once in Supabase first.
+- The match vote's 3 cards now come from the built-in maps plus up to 10 custom ones: the host's own saved maps and the 20 newest published. The server checks every custom map before it's used (PUSH.clean).
+- Tested: the editor (new map, painting, opening Sunken Reef, the height tools, the checks), and Play it → the vote showed the test map → an Escort game on it. Publishing and the online vote with custom maps are not tested (they need the SQL and the redeploy).
+
 ## v1.82.756
 - **Beat Battle length is set by the clock, not the song:** Tug of war 4:00, Escort 5:00 (two halves of 2:15 + the 30 s sudden death). In a match, the host's 3 / 4 / 5 min sets the Tug of war length and Escort gets a minute more.
   - Match music: the queued songs play back to back, then random songs from the site's library when the queue runs out (or if there's none). At the final whistle the song fades out over 2 s. Host panel: "Play these, then random songs" / "Random songs from the library" / "No music".
