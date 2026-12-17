@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.775 · Mocap: Detect prop, View, melee attacks are swings
+- 🎯 Detect prop (was Pick prop colour): a 5 s countdown with a yellow box in the middle of the camera; hold your object in it; it locks onto the most common bright colour there (skin left out). The button gets a stripe of that colour. Tapping the object in the camera view still works.
+- ▶ View (was Use/Throw) next to the prop: plays the game's own animation of that move in the window top-left (tap again to hide).
+- Melee attacks (Bard's Axe-lute etc.) are now "(swing)": the weapon in her hand, you swing it, instead of a "use" burst.
+
 ## v1.82.774 · Phone instrument: key signature picker
 - Phone instrument: tap ⋯ then the key button (e.g. "C Maj"): pick any of the 12 roots and any scale (Major, minors, modes, blues, pentatonics, whole tone, chromatic). Same setting as the desktop Key / Scale menus; saved; the arrows re-map at once.
 - The button follows the key when a song sets it.

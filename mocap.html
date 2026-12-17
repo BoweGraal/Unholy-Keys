@@ -16,12 +16,12 @@ header{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:2p
 header h1{font-size:13px;margin:0;flex:1;color:var(--pink)}header a{color:var(--dim);text-decoration:none;font-size:11px}
 #stage{position:relative;flex:1;min-height:0;background:radial-gradient(ellipse at 50% 85%,#3a1d52 0,#140d24 60%,#0d0918 100%)}
 #char{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
-#refBox{position:absolute;left:8px;top:8px;width:40%;max-width:300px;aspect-ratio:4/3;border:2px solid var(--pink);background:#07041a;overflow:hidden;display:none;z-index:3}#refBox.on{display:block}#refBox iframe{width:600px;height:450px;border:0;transform-origin:0 0;pointer-events:none}#refBox b{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);color:#FFE83D;font:10px Silkscreen,monospace;padding:3px 5px;text-align:center}
+#refBox{position:absolute;left:8px;top:8px;width:52%;max-width:420px;aspect-ratio:4/3;border:2px solid var(--pink);background:#07041a;overflow:hidden;display:none;z-index:3}#refBox.on{display:block}#refBox iframe{width:600px;height:450px;border:0;transform-origin:0 0;pointer-events:none}#refBox b{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);color:#FFE83D;font:10px Silkscreen,monospace;padding:3px 5px;text-align:center}
 #movesP{display:none;padding:8px 10px;background:#120d22;border-top:2px solid var(--line);max-height:42vh;overflow:auto}#movesP.on{display:block}#movesP .mrow{display:flex;gap:6px;align-items:center;padding:5px 0;border-bottom:1px solid #ffffff12}#movesP .mrow b{flex:1;font:11px Silkscreen,monospace;color:#e8e4ff}#movesP .mrow small{display:block;font:10px Tiny5,monospace;color:#9d93c4}#movesP .mrow.on b{color:#FFE83D}#movesP .mrow .done{color:#B6FF3D;font:10px Silkscreen,monospace}
 #camBox{position:absolute;right:8px;top:8px;width:30%;max-width:220px;aspect-ratio:3/4;border:2px solid var(--cyan);background:#000;overflow:hidden;touch-action:none}
 #camBox video,#camBox canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #camBox.mir video,#camBox.mir canvas{transform:scaleX(-1)}
-#camBox.big{width:62%;max-width:420px}
+#camBox.big{width:62%;max-width:420px}#tgtBox{position:absolute;left:32%;top:32%;width:36%;height:36%;border:3px dashed #FFE83D;box-shadow:0 0 0 999px rgba(0,0,0,.35);display:none;pointer-events:none;z-index:2}#camBox.det #tgtBox{display:block}
 #camHint{position:absolute;left:0;right:0;bottom:0;background:#000a;font-size:9px;padding:3px;text-align:center;pointer-events:none}
 #msg{position:absolute;left:10px;right:calc(30% + 20px);top:40px;text-align:left;font-size:12px;color:var(--yel);text-shadow:0 2px 0 #000;pointer-events:none}
 #count{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:90px;color:var(--pink);text-shadow:0 6px 0 #000;pointer-events:none}
@@ -46,7 +46,7 @@ select{font:11px Silkscreen,monospace;background:#221a3a;color:var(--ink);border
   <div id="stage">
     <canvas id="char"></canvas>
     <div id="refBox"><iframe title="The game's version of the move"></iframe><b></b></div>
-    <div id="camBox" class="mir"><video id="vid" playsinline muted autoplay></video><canvas id="ov"></canvas><div id="camHint">Camera off</div></div>
+    <div id="camBox" class="mir"><video id="vid" playsinline muted autoplay></video><canvas id="ov"></canvas><div id="tgtBox"></div><div id="camHint">Camera off</div></div>
     <div id="rec">&#9679; REC <span id="recT">0.0</span>s</div>
     <div id="count"></div>
     <div id="msg">Turn the camera on, prop the phone up and step back until your whole body fits.</div>
@@ -68,16 +68,16 @@ select{font:11px Silkscreen,monospace;background:#221a3a;color:var(--ink);border
     <button id="bRec" class="rec" disabled>&#9679; Record</button>
     <select id="sWho" title="Who copies you: your own character or any hero"></select>
     <select id="sProp" title="The prop drawn where your coloured object is"><option value="">No prop</option><option value="sword">Sword</option><option value="orb">Orb</option><option value="stick">Glow stick</option><option value="mic">Mic</option></select>
-    <button id="bUse" style="display:none" title="Throw / use the move in her hand (or just flick that hand fast)">&#129330; Throw</button>
+    <button id="bUse" style="display:none" title="Watch the game's animation of this move before you record yours">&#9654; View</button>
     <button id="bMoves" title="Every swing, slash and ability: watch the game's version, then record yours">&#128214; Moves</button>
-    <button id="bPick" disabled title="Tap your coloured object in the camera view">&#127919; Pick prop colour</button>
+    <button id="bPick" disabled title="5 seconds to hold your object in the middle box, then it locks onto it">&#127919; Detect prop</button>
   </nav>
   <div id="moves"></div>
 </div>
 <script src="assets.js"></script>
 <script src="art.js"></script>
 <script src="hero.js"></script>
-<script src="mocap-core.js?v=1.82.774"></script>
+<script src="mocap-core.js?v=1.82.775"></script>
 <script>
 (function(){
 "use strict";
@@ -175,7 +175,7 @@ function pickAt(ev){if(!PICKING)return;var r=camBox.getBoundingClientRect(),fx=(
   for(var y=cy-2;y<=cy+2;y++)for(var x=cx-2;x<=cx+2;x++){if(x<0||y<0||x>=pc.width||y>=pc.height)continue;var dd=pg.getImageData(x,y,1,1).data;acc[0]+=dd[0];acc[1]+=dd[1];acc[2]+=dd[2];m++;}
   var hsv=rgbHsv(acc[0]/m,acc[1]/m,acc[2]/m);PICKING=false;$("bPick").classList.remove("on");camBox.classList.remove("big");
   if(hsv[1]<0.3){say("That colour is too pale to track. Use something bright: a neon ball, a coloured stick.");return;}
-  PROP.hue=hsv[0];PROP.sat=hsv[1];PROP.val=hsv[2];if(!$("sProp").value){$("sProp").value="sword";PROP.type="sword";}
+  PROP.hue=hsv[0];PROP.sat=hsv[1];PROP.val=hsv[2];$("bPick").style.boxShadow="inset 0 -4px 0 hsl("+Math.round(hsv[0])+",90%,55%)";if(!$("sProp").value){$("sProp").value="sword";PROP.type="sword";}
   say("Prop colour picked. Move it around: it shows as a "+($("sProp").selectedOptions[0].text.toLowerCase())+".");}
 var PICKING=false;camBox.addEventListener("pointerdown",pickAt);
 
@@ -189,7 +189,7 @@ async function loadModel(){if(landmarker)return landmarker;say("Loading the body
 async function camStart(){
   try{if(stream)stream.getTracks().forEach(function(t){t.stop();});
     var oc=await UKMOCAP.openCam(FRONT,WIDE);stream=oc.stream;setTimeout(camList,300);WIDEGOT=oc.wide;$("bWide").classList.toggle("on",WIDE&&WIDEGOT);
-    vid.srcObject=stream;await vid.play();camBox.classList.toggle("mir",FRONT);$("camHint").textContent="Tap here to pick a prop colour";
+    vid.srcObject=stream;await vid.play();camBox.classList.toggle("mir",FRONT);$("camHint").textContent="Tap your object, or Detect prop";
     await loadModel();camOn=true;$("bCam").textContent="■ Camera off";$("bCam").classList.remove("go");["bFlip","bRec","bPick"].forEach(function(b){$(b).disabled=false;});
     say("Step back until your whole body fits, feet too.");sm={};cal={leg:0,arm:0,hipY:null,hipX:null,e0:null,r0:null};
   }catch(e){say("Couldn't start the camera: "+(e&&e.message||e)+". Allow camera access for this site and try again.");camStop();}}
@@ -201,8 +201,26 @@ function camList(){UKMOCAP.listCams().then(function(L){var sel=$("sCam");if(L.le
 $("sCam").onchange=function(){UKMOCAP.setCam(this.value);if(stream)camStart();};
 try{navigator.mediaDevices.addEventListener("devicechange",camList);}catch(e){}
 $("bWide").onclick=function(){WIDE=!WIDE;if(stream)camStart().then(function(){say(WIDE?(WIDEGOT?"0.5x: zoomed out for more room.":(FRONT?"No 0.5x on the front camera of this phone: Flip to the back camera for it.":"This camera has no 0.5x.")):"Back to 1x.");});else this.classList.toggle("on",WIDE);};
-$("bPick").onclick=function(){PICKING=!PICKING;this.classList.toggle("on",PICKING);camBox.classList.toggle("big",PICKING);say(PICKING?"Hold your coloured object up and tap it in the camera view.":"");};
-$("sProp").onchange=function(){PROP.type=this.value;if(this.value==="sh"||this.value.indexOf("w:")===0){say((this.value==="sh"?"Shield in her other hand.":"In her hand.")+(PROP.hue===null?" To make your own object drive it: tap Pick prop colour, then tap the object (a stick, a book) in the camera view.":" It follows your object: swing it."));return;}if(this.value&&this.value.charAt(0)==="h"){say(this.value==="hg"?"In her hand."+(PROP.hue===null?" Tap Pick prop colour, then your stick in the camera view, and it swings the way your stick does.":" It swings the way your object does."):"In her hand: flick that hand hard to throw / use it (or tap the button).");return;}if(this.value&&PROP.hue===null)say("Now pick the prop colour: tap Pick prop colour, then tap your object in the camera view.");};
+/* Detect prop (Brian, Dec 17): 5 seconds to hold your object in the middle box, then the most common bright colour in the box (skin
+   left out) is what it follows. Tapping the object in the camera view still works too */
+var DET=null;
+function detectNow(){pg.drawImage(vid,0,0,pc.width,pc.height);var x0=Math.round(pc.width*0.32),y0=Math.round(pc.height*0.32),w=Math.round(pc.width*0.36),h=Math.round(pc.height*0.36),d=pg.getImageData(x0,y0,w,h).data,B=[],tot=0;
+  for(var i=0;i<24;i++)B.push({n:0,sx:0,sy:0,s:0,v:0});
+  for(var j=0;j<d.length;j+=4){tot++;var hv=rgbHsv(d[j],d[j+1],d[j+2]);if(hv[1]<0.4||hv[2]<0.28)continue;if(hv[0]<45&&hv[1]<0.6)continue;   /* skin and wood-ish browns: not the prop */
+    var b=B[Math.floor(hv[0]/15)%24],a=hv[0]/180*Math.PI;b.n++;b.sx+=Math.cos(a);b.sy+=Math.sin(a);b.s+=hv[1];b.v+=hv[2];}
+  var bi=0;for(var k=1;k<24;k++)if(B[k].n+(B[(k+23)%24].n+B[(k+1)%24].n)*0.5>B[bi].n+(B[(bi+23)%24].n+B[(bi+1)%24].n)*0.5)bi=k;
+  var G=[B[(bi+23)%24],B[bi],B[(bi+1)%24]],n=0,sx=0,sy=0,ss=0,vv=0;G.forEach(function(b){n+=b.n;sx+=b.sx;sy+=b.sy;ss+=b.s;vv+=b.v;});
+  if(n<tot*0.04)return null;var hue=Math.atan2(sy,sx)*180/Math.PI;if(hue<0)hue+=360;return[hue,ss/n,vv/n];}
+$("bPick").onclick=function(){if(!camOn){say("Turn the camera on first.");return;}
+  if(DET){clearInterval(DET);DET=null;camBox.classList.remove("big","det");$("count").innerHTML="";this.innerHTML="&#127919; Detect prop";say("");return;}
+  var n=5,b=this,show=function(){$("count").innerHTML=n+"<small>hold your object in the yellow box</small>";};camBox.classList.add("big","det");b.textContent="✕ Cancel";show();beep(660,90);
+  DET=setInterval(function(){n--;if(n>0){show();beep(660,90);return;}clearInterval(DET);DET=null;$("count").innerHTML="";camBox.classList.remove("big","det");b.innerHTML="&#127919; Detect prop";
+    var hsv=detectNow();if(!hsv){beep(220,300);say("Couldn't find a bright object in the box. Try something more colourful (neon, a coloured cover), or tap it in the camera view.");return;}
+    PROP.hue=hsv[0];PROP.sat=hsv[1];PROP.val=hsv[2];beep(990,200);
+    if(!$("sProp").value){var hero=$("sWho").value;$("sProp").value=hero&&MV.item("hg",hero)?"hg":"sword";PROP.type=$("sProp").value;try{MV.ui();}catch(e){}}
+    $("bPick").style.boxShadow="inset 0 -4px 0 hsl("+Math.round(hsv[0])+",90%,55%)";say("Locked on. Move it around: it shows as "+$("sProp").selectedOptions[0].text.toLowerCase()+".");},1000);};
+camBox.addEventListener("pointerdown",function(ev){if(!PICKING&&camOn&&PROP.hue===null&&!DET){PICKING=true;pickAt(ev);}});   /* a tap on the object still picks it */
+$("sProp").onchange=function(){PROP.type=this.value;if(this.value==="sh"||this.value.indexOf("w:")===0){say((this.value==="sh"?"Shield in her other hand.":"In her hand.")+(PROP.hue===null?" To make your own object drive it: tap Detect prop and hold it (a stick, a book) in the middle box.":" It follows your object: swing it."));return;}if(this.value&&this.value.charAt(0)==="h"){say(this.value==="hg"?"In her hand."+(PROP.hue===null?" Tap Detect prop and hold your stick in the middle box: it swings the way your stick does.":" It swings the way your object does."):"In her hand: flick that hand hard to throw / use it. ▶ View shows the game's version.");return;}if(this.value&&PROP.hue===null)say("Now tap Detect prop and hold your object in the middle box.");};
 
 /* ---------- recording: a countdown to get into position (you stay live on screen), then up to 20 s ---------- */
 var REC=null,TAKE=null,PLAY=null,FPS=20,MAXS=20,CD=null,AC=null;
@@ -278,14 +296,15 @@ var MV=(function(){
   /* every hero's weapon, for any character: it sits in the hand and points the way your object points (Brian, Dec 17) */
   function weapons(){var G=ART.PUSH&&ART.PUSH.GEARS?ART.PUSH.GEARS():[];return G.filter(function(k){return C(k);}).sort(function(a,b){return C(a).name.localeCompare(C(b).name);}).map(function(k){return{v:"w:"+k,l:C(k).name+"\u2019s weapon",kind:"hold",cls:k};});}
   function items(c){var K=C(c),out=[];if(!K)return out;out.push({v:"hg",l:K.name+"'s gear (hold)",kind:"hold"});
-    (K.kit||[]).forEach(function(k){var pj=(PROJ[c]||{})[k.k],zn=(ZONEK[c]||{})[k.k];out.push({v:"h:"+k.k,l:k.n+(pj?" (throw)":zn?" (drop)":" (use)"),kind:pj?"throw":zn?"drop":"cast",pk:pj,zk:zn,n:k.n});});return out;}
+    (K.kit||[]).forEach(function(k){var pj=(PROJ[c]||{})[k.k],zn=(ZONEK[c]||{})[k.k],melee=k.k==="atk"&&!pj;   /* a melee attack (the Bard's axe-lute): the weapon in the hand, you swing it */
+      out.push({v:"h:"+k.k,l:k.n+(pj?" (throw)":zn?" (drop)":melee?" (swing)":" (use)"),kind:pj?"throw":zn?"drop":melee?"hold":"cast",pk:pj,zk:zn,n:k.n});});return out;}
   function item(v,c){if(v==="sh")return{v:"sh",l:"Shield",kind:"shield"};if(v&&v.indexOf("w:")===0){var wk=v.slice(2);return C(wk)?{v:v,l:C(wk).name+"\u2019s weapon",kind:"hold",cls:wk}:null;}if(!v||v.indexOf("h")!==0)return null;var L=items(c===undefined?cls():c);for(var i=0;i<L.length;i++)if(L[i].v===v)return L[i];return null;}
   function build(){var sel=$("sProp"),cur=sel.value,c=cls(),L=items(c),h='<option value="">No prop</option>';
     if(L.length)h+='<optgroup label="'+(C(c).name)+'\u2019s moves">'+L.map(function(o){return'<option value="'+o.v+'">'+o.l+'</option>';}).join("")+'</optgroup><optgroup label="Coloured object">';
     h+=COLP.map(function(o){return'<option value="'+o[0]+'">'+o[1]+'</option>';}).join("")+(L.length?'</optgroup>':'');
     h+='<optgroup label="Shield (a book, a board: whatever you hold)"><option value="sh">Shield</option></optgroup><optgroup label="Any hero\u2019s weapon (a stick becomes it)">'+weapons().map(function(o){return'<option value="'+o.v+'">'+o.l+'</option>';}).join("")+'</optgroup>';sel.innerHTML=h;
     sel.value=[].some.call(sel.options,function(o){return o.value===cur;})?cur:"";PROP.type=sel.value;ui();}
-  function ui(){var it=item(PROP.type);$("bUse").style.display=it&&it.kind!=="hold"&&it.kind!=="shield"?"":"none";if(it)$("bUse").innerHTML=it.kind==="throw"?"&#129330; Throw":it.kind==="drop"?"&#11015; Drop":"&#10024; Use";}
+  function ui(){var t=PROP.type||"",c=cls(),k=t==="hg"?"atk":t.indexOf("h:")===0?t.slice(2):t.indexOf("w:")===0?"atk":"",hc=t.indexOf("w:")===0?t.slice(2):c;$("bUse").style.display=k&&C(hc)?"":"none";$("bUse").innerHTML="&#9654; View";$("bUse").dataset.c=hc;$("bUse").dataset.k=k;}   /* View: the game's own animation of this move, to copy */
   /* before the character is drawn: what's in the hand */
   function pre(st,type,c,show){var it=item(type,c);if(!it)return;
     var hnd=show&&show.prop&&show.propHand!==undefined?(show.propHand?"R":"L"):undefined;
@@ -317,7 +336,7 @@ var MV=(function(){
       if(it.kind!=="hold"&&it.kind!=="shield"&&now>cdT-250)heldDraw(g,it,c,h[0],h[1],16*q,now);}   /* back in the hand a moment after the throw */
     drawFx(g,cx,cy,q,now);}
   /* the Throw button: the way the hand is pointing (or straight out) */
-  function useNow(){var it=item(PROP.type);if(!it||it.kind==="hold"||!last)return;var now=performance.now(),dx=last.ax-(last.sx-0)/1,dy=0;
+  function useNow(){var it=item(PROP.type);if(!it||it.kind==="hold"||it.kind==="shield")return;if(!last)last={t:0,ax:6,ay:-4,h:[0,0],sx:0,sy:0};   /* not seen a hand yet: from the right side of the body */var now=performance.now(),dx=last.ax-(last.sx-0)/1,dy=0;
     var ux=last.h[0]-last.sx,uy=last.h[1]-last.sy;if(Math.hypot(ux,uy)<1){ux=1;uy=-0.3;}fire(it,cls(),last.ax,last.ay,ux,uy,now);if(REC)REC.ev.push({f:REC.frames.length,v:PROP.type,x:+last.ax.toFixed(1),y:+last.ay.toFixed(1),dx:+ux.toFixed(1),dy:+uy.toFixed(1)});}
   /* playing a cut back: the throws that happened between the last frame shown and this one */
   function play(i,take){if(i<lastEdI)FX=[];var evs=take&&take.ev||[];evs.forEach(function(e){if(e.f>lastEdI&&e.f<=i){var it=item(e.v,take.who!==undefined?take.who:cls());if(it)fire(it,cls(),e.x,e.y,e.dx,e.dy,performance.now());}});lastEdI=i;}
@@ -326,7 +345,7 @@ var MV=(function(){
 })();
 $("sWho").addEventListener("change",function(){MV.build();});
 $("sProp").addEventListener("change",function(){MV.ui();});
-$("bUse").onclick=function(){MV.useNow();};
+$("bUse").onclick=function(){var c=this.dataset.c,k=this.dataset.k;if(c&&k)REF.view(c,k);};
 MV.build();
 
 /* ---------- moves to copy (Brian, Dec 17): every hero's swings, slashes and abilities, played by the game itself (the Animation lab,
@@ -350,7 +369,8 @@ var REF=(function(){var on=false,cur=null,ready=false,TGT=null;const box=$("refB
   $("bRefHide").onclick=function(){box.classList.toggle("on");this.textContent=box.classList.contains("on")?"Hide video":"Show video";};
   $("movesL").onclick=function(e){var b=e.target.closest("button"),r=e.target.closest(".mrow");if(!b||!r)return;var c=whoSel(),k=r.dataset.k;watch(c,k);
     if(b.dataset.a==="rec"){if($("bRec").disabled){say("Turn the camera on first, then tap Record mine.");return;}if($("sWho").value!==c&&C(c)){$("sWho").value=c;$("sWho").dispatchEvent(new Event("change"));}TGT={t:c+"."+k,name:C(c).name+" · "+(moveList(c).filter(function(m){return m.k===k;})[0]||{n:k}).n};if(!REC&&!CD)$("bRec").click();say("Recording your "+TGT.name+": get into position.");}};
-  return{target:function(){var t=TGT;TGT=null;return t;},peek:function(){return TGT;},list:list};})();
+  function view(c,k){var t=c+"."+k;if(cur===t&&box.classList.contains("on")){box.classList.remove("on");return;}var s1=$("sRefWho");whoSel();if(C(c))s1.value=c;watch(c,k);}
+  return{target:function(){var t=TGT;TGT=null;return t;},peek:function(){return TGT;},list:list,view:view};})();
 
 /* ---------- drawing ---------- */
 function fit(){var r=cv.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);
@@ -404,6 +424,7 @@ function frame(now){requestAnimationFrame(frame);var W=cv.width,H=cv.height,q=Ma
 requestAnimationFrame(frame);
 /* tests: feed a pose (33 landmarks, 0..1 like MediaPipe) without a camera */
 window.ukMocapFeed=function(raw,w,h){var L=lmk(raw,w||640,h||480);var np=toPose(L);if(np){P=np;}return np;};
+window.ukMocapDetect=function(){return detectNow();};
 window.ukMocapReset=function(){sm={};cal={leg:0,arm:0,hipY:null,hipX:null,e0:null,r0:null};P=null;};
 window.ukMocapProp=function(type,pt,pang){PROP.type=type;PROP.hue=PROP.hue==null?120:PROP.hue;if(P&&pt){P.prop=pt;var h0=P.reach[0],h1=P.reach[1];P.propHand=Math.hypot(h0[0]-pt[0],h0[1]-pt[1])<Math.hypot(h1[0]-pt[0],h1[1]-pt[1])?0:1;}if(P&&pang!==undefined)P.pang=pang;};
 })();
