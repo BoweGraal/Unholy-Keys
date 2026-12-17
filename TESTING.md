@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.798 — Back on the floor after Beat Battle
+- Finish a Beat Battle (or any minigame) near the top or edge of its map: back in the jam room you land on the dance floor, not up on the stage wall (same for everyone else in the room).
+
 ## v1.82.797 — Performer, garage and story saves follow your account
 - Signed in: level up as a performer / buy something in the Stage shop / change your kart rims on one device, then open the game signed in on another: it's all there (performer level, golden / pink / blue notes, owned instruments, shop and garage buys, kart kit, story progress, stage name and performer look).
 - Each device reloads once after this update while it merges with the account (no progress lost: the higher level and everything bought on either device are kept).
