@@ -45,7 +45,7 @@ canvas{image-rendering:pixelated}
 .pe-fs.pe-touch .pe-fs-top label{font-size:10px;white-space:nowrap}.pe-fs.pe-touch .pe-fs-top input[type=range]{width:80px}
 .pe-fs.pe-touch .pe-fs-p .spec{font-size:11px}
 </style>
-<script src="dlg.js?v=1.82.769"></script>
+<script src="dlg.js?v=1.82.770"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="supabase-config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -315,6 +315,95 @@ function pixelEd(el,o){const n=o.hair8,W=160,H=22,Z=Math.max(4,Math.min(8,Math.f
         if(ok1)dg.putImageData(new ImageData(new Uint8ClampedArray(F[0].data),W,H),0,0);else for(let i=0;i<8;i++)dg.putImageData(new ImageData(new Uint8ClampedArray(F[i].data),20,H),i*20,0);
         dirty=true;draw();prev();if(typeof fsDraw==="function")fsDraw();saveDraft();toast("Back from WonderPixel and saved as a draft. Submit for approval when it's ready");return true;}}));},"image/png");},true);
   const im=hairImg(n);if(im.naturalWidth)load();else im.addEventListener("load",()=>load(),{once:true});draw();}
+/* ===== the editor for every other asset (Brian, Dec 17): the same idea as the hair touch-up, for any size. Starts from your draft,
+   else the latest submission, else what the game draws today (or the template). Pencil, fill, colour picker, eraser; the colours
+   already in the art as a palette plus any colour; undo; a guide layer (the template: the faded body under clothes, etc.);
+   full screen with each frame as a big panel; save draft (this device), download, submit, Edit in WonderPixel ===== */
+function assetEd(el,o,subs){const W=o.w,H=o.h,N=Math.max(1,o.frames||1),FW=Math.max(1,Math.round(W/N));
+  const Z=Math.max(1,Math.min(12,Math.floor(((el.clientWidth||600)-6)/W)))||2;
+  el.innerHTML='<div class="pe-save"><button data-a="wp" class="pe-wpb" title="Open this in WonderPixel, the full pixel editor; Send to Unholy Keys brings it back here">&#127912; Edit in WonderPixel</button><button data-a="draft">&#128190; Save draft</button><span class="spec">&#8250;</span>'+(canWrite?'<button data-a="sub" class="ok">Submit for approval</button>':'<span class="spec">Sign in to submit</span>')+'<span class="spec pe-dmsg"></span></div>'+
+    '<div class="pe-bar"></div><div class="pe-tools btns"><button data-t="pen" class="on">&#9998; Pencil</button><button data-t="fill">&#129699; Fill</button><button data-t="pick">&#128167; Pick colour</button><label class="spec" style="display:flex;gap:6px;align-items:center">Any colour <input type="color" class="pe-any" value="#ff00ff"></label></div>'+
+    '<div class="pe-wrap"><canvas class="pe-cv"></canvas></div><div class="btns pe-act"><button data-a="full" class="ok">&#x26F6; Full screen</button><button data-a="undo">Undo</button>'+(o.tpl?'<button data-a="guide">Guide: on</button>':'')+'<select class="pe-from" title="Start over from"><option value="">Start over from…</option><option value="game">What the game draws today</option>'+(o.tpl?'<option value="tpl">The template</option>':'')+(subs&&subs.length?'<option value="sub">The latest submission</option>':'')+'<option value="blank">Blank</option></select><button data-a="dl">Download PNG</button></div><div class="spec">Tap or drag to paint; right-click erases. '+(o.tpl?'The guide (the template) is only shown, not saved. ':'')+(N>1?N+' frames of '+FW+' × '+H+'.':'')+'</div>';
+  const [dc,dg]=cvs(W,H),cv=el.querySelector(".pe-cv"),cg=cv.getContext("2d");cv.width=W*Z;cv.height=H*Z;cv.style.touchAction="none";
+  let GUIDE2=null;try{GUIDE2=o.tpl?o.tpl():null;}catch(e){}
+  let col="#000000",tool="pen",guide=!!GUIDE2,gA=0.35,hist=[],rub=false,fs=null;const DK="uk_adraft_"+o.k;
+  function snap(){hist.push(dg.getImageData(0,0,W,H));if(hist.length>60)hist.shift();}
+  function dmsg(t){el.querySelectorAll(".pe-dmsg").forEach(x=>x.textContent=t);if(fs)fs.querySelectorAll(".pe-dmsg").forEach(x=>x.textContent=t);}
+  function hex(r,g,b){return"#"+[r,g,b].map(v=>v.toString(16).padStart(2,"0")).join("");}
+  /* the palette: black, the colours already in the art (most used first, up to 18), the magenta shades for team colour, the eraser */
+  function palette(){const d=dg.getImageData(0,0,W,H).data,cnt={};for(let i=0;i<d.length;i+=4){if(d[i+3]<128)continue;const k=hex(d[i],d[i+1],d[i+2]);cnt[k]=(cnt[k]||0)+1;}
+    const L=["#000000"].concat(Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).filter(k=>k!=="#000000").slice(0,18));["#ff00ff","#c000c0","#800080"].forEach(m=>{if(L.indexOf(m)<0)L.push(m);});return L;}
+  function bars(){const L=palette();[el.querySelector(".pe-bar")].concat(fs?[fs.querySelector(".pe-fs-pal")]:[]).forEach(bar=>{if(!bar)return;bar.innerHTML="";
+    L.concat([null]).forEach(c=>{const b=document.createElement("button");b.type="button";b.className="pe-sw"+(c===col?" on":"");b.title=c||"Eraser";b.innerHTML=c?'<i style="background:'+c+'"></i>':'&#10005; Eraser';
+      b.onclick=()=>{col=c;if(tool==="pick"||tool==="fill"&&!c)setTool("pen");bars();};bar.appendChild(b);});});}
+  function setTool(t){tool=t;[el].concat(fs?[fs]:[]).forEach(r=>r.querySelectorAll("[data-t]").forEach(b=>b.classList.toggle("on",b.dataset.t===t)));}
+  function paintTo(g,c,x0,y0,w,h,z){g.imageSmoothingEnabled=false;g.fillStyle="#2a2244";g.fillRect(0,0,c.width,c.height);
+    if(guide&&GUIDE2){g.globalAlpha=gA;g.drawImage(GUIDE2,x0,y0,w,h,0,0,w*z,h*z);g.globalAlpha=1;}g.drawImage(dc,x0,y0,w,h,0,0,w*z,h*z);
+    if(z>=4){g.fillStyle="rgba(255,255,255,.07)";for(let x=1;x<w;x++)g.fillRect(x*z,0,1,c.height);for(let y=1;y<h;y++)g.fillRect(0,y*z,c.width,1);}}
+  function draw(){paintTo(cg,cv,0,0,W,H,Z);if(N>1){cg.fillStyle="rgba(255,255,255,.45)";for(let i=1;i<N;i++)cg.fillRect(i*FW*Z-1,0,2,cv.height);}fsDraw();}
+  function fill(x,y){const im=dg.getImageData(0,0,W,H),d=im.data,i0=(y*W+x)*4,t=[d[i0],d[i0+1],d[i0+2],d[i0+3]],f0=Math.floor(x/FW),nc=col?[parseInt(col.slice(1,3),16),parseInt(col.slice(3,5),16),parseInt(col.slice(5,7),16),255]:[0,0,0,0];
+    if(t.every((v,k)=>v===nc[k]))return;const same=j=>d[j]===t[0]&&d[j+1]===t[1]&&d[j+2]===t[2]&&d[j+3]===t[3],st=[[x,y]];
+    while(st.length){const [a,b]=st.pop();if(a<f0*FW||a>=Math.min(W,(f0+1)*FW)||b<0||b>=H)continue;const j=(b*W+a)*4;if(!same(j))continue;d[j]=nc[0];d[j+1]=nc[1];d[j+2]=nc[2];d[j+3]=nc[3];st.push([a+1,b],[a-1,b],[a,b+1],[a,b-1]);}   /* stays inside its own frame */
+    dg.putImageData(im,0,0);}
+  function dot(x,y,erase){if(x<0||y<0||x>=W||y>=H)return;if(erase||!col)dg.clearRect(x,y,1,1);else{dg.fillStyle=col;dg.fillRect(x,y,1,1);}}
+  /* painting on a canvas that shows frames x0..x0+w of the art */
+  function hook(c,x0,w){let dn=false,lp=null;c.style.touchAction="none";c.oncontextmenu=e=>e.preventDefault();
+    const at=e=>{const r=c.getBoundingClientRect();return[x0+Math.floor((e.clientX-r.left)/r.width*w),Math.floor((e.clientY-r.top)/r.height*H)];};
+    c.onpointerdown=e=>{e.preventDefault();const [x,y]=at(e);rub=e.button===2;
+      if(tool==="pick"){const d=dg.getImageData(Math.max(0,Math.min(W-1,x)),Math.max(0,Math.min(H-1,y)),1,1).data;if(d[3]>=128){col=hex(d[0],d[1],d[2]);el.querySelector(".pe-any").value=col;}setTool("pen");bars();return;}
+      snap();if(tool==="fill"&&!rub){if(x>=0&&y>=0&&x<W&&y<H)fill(x,y);draw();dirty();return;}
+      c.setPointerCapture(e.pointerId);dn=true;lp=null;move(e);};
+    const move=e=>{if(!dn)return;const [x,y]=at(e);if(lp){const n2=Math.max(Math.abs(x-lp[0]),Math.abs(y-lp[1]));for(let k=1;k<=n2;k++)dot(Math.round(lp[0]+(x-lp[0])*k/n2),Math.round(lp[1]+(y-lp[1])*k/n2),rub);}else dot(x,y,rub);lp=[x,y];draw();};
+    c.onpointermove=move;c.onpointerup=c.onpointercancel=()=>{if(dn){dn=false;lp=null;dirty();bars();}};}
+  let isDirty=false;function dirty(){isDirty=true;dmsg("Not saved yet");}
+  function saveDraft(){try{localStorage.setItem(DK,dc.toDataURL("image/png"));isDirty=false;dmsg("Draft saved "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}));toast("Draft saved on this device");}catch(e){toast("Couldn't save the draft",true);}}
+  function submitIt(){if(!canWrite){toast("Sign in to submit",true);return;}saveDraft();dc.toBlob(b=>{if(b)submit(o,new File([b],o.k+".png",{type:"image/png"}),"Drawn in the studio editor");},"image/png");}
+  function put(src){dg.clearRect(0,0,W,H);if(src)dg.drawImage(src,0,0,W,H);draw();bars();}
+  function from(k){snap();
+    if(k==="game"){let r=null;try{r=o.ref?o.ref(1):null;}catch(e){}put(r&&r.width===W&&r.height===H?r:null);if(!(r&&r.width===W&&r.height===H))toast("The game's picture isn't this size: starting blank",true);}
+    else if(k==="tpl")put(GUIDE2);else if(k==="blank")put(null);
+    else if(k==="sub"){const u=urlOf(subs[0]);if(!u){toast("Couldn't load the submission",true);return;}const im=new Image();im.crossOrigin="anonymous";im.onload=()=>{put(im);try{dg.getImageData(0,0,1,1);}catch(e){put(null);toast("That picture can't be edited here: download it and send it back in",true);}};im.onerror=()=>toast("Couldn't load the submission",true);im.src=u;}}
+  function start(){let dr=null;try{dr=localStorage.getItem(DK);}catch(e){}
+    if(dr){const di=new Image();di.onload=()=>{dg.drawImage(di,0,0);draw();bars();dmsg("Your draft");};di.src=dr;return;}
+    if(subs&&subs.length&&urlOf(subs[0])){hist=[];from("sub");hist=[];return;}
+    let r=null;try{r=o.ref?o.ref(1):null;}catch(e){}if(r&&r.width===W&&r.height===H)put(r);else put(null);}
+  /* full screen: each frame as a big panel (all of them, or one at a time on a phone) */
+  let fsOne=null;
+  function fsDraw(){if(!fs)return;fs.querySelectorAll("canvas[data-i]").forEach(c=>{const i=+c.dataset.i;paintTo(c.getContext("2d"),c,i*FW,0,FW,H,c.width/FW);});}
+  function fsFit(){if(!fs)return;const ps=[...fs.querySelectorAll(".pe-fs-p")].filter(p=>p.style.display!=="none");ps.forEach(p=>{const c=p.querySelector("canvas"),lab=p.querySelector(".spec"),w=p.clientWidth-10,h=p.clientHeight-(lab?lab.offsetHeight:0)-12,k=Math.max(1,Math.min(w/FW,h/H));c.style.width=Math.floor(FW*k)+"px";c.style.height=Math.floor(H*k)+"px";});}
+  function fsShow(){const small=Math.min(innerWidth,innerHeight)<700;if(fsOne===null)fsOne=small&&N>1?0:-1;fs.querySelectorAll(".pe-fs-p").forEach(p=>p.style.display=fsOne<0||+p.dataset.i===fsOne?"":"none");
+    fs.querySelectorAll(".pe-fs-tabs button").forEach(b=>b.classList.toggle("on",String(fsOne)===b.dataset.one));fsFit();}
+  function fsOpen(){if(fs)return;fs=document.createElement("div");fs.className="pe-fs";const FZ=Math.max(2,Math.min(24,Math.floor(320/Math.max(FW,H))));
+    fs.innerHTML='<div class="pe-fs-top"><div class="pe-fs-act"><b style="font:12px Silkscreen,monospace;color:#F5C518;margin-right:6px"></b><button data-f="draft">&#128190; Save draft</button>'+(canWrite?'<button data-f="sub" class="ok">Submit for approval</button>':'')+'<span class="spec pe-dmsg"></span><button data-f="close">&#10005; Done</button></div>'+
+      '<div class="pe-fs-tools"><button data-t="pen" class="on">&#9998; Pencil</button><button data-t="fill">&#129699; Fill</button><button data-t="pick">&#128167; Pick</button><button data-f="undo">Undo</button>'+(GUIDE2?'<button data-f="guide">Guide: '+(guide?"on":"off")+'</button><label class="spec">Guide <input type="range" class="pe-fs-a" min="0" max="100" value="'+Math.round(gA*100)+'"></label>':'')+'</div><div class="pe-fs-pal"></div></div>'+
+      (N>1?'<div class="pe-fs-tabs">'+Array.from({length:N},(_,i)=>'<button data-one="'+i+'">'+(i+1)+'</button>').join("")+'<button data-one="-1">All '+N+'</button></div>':'')+
+      '<div class="pe-fs-grid" style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(auto-fit,minmax('+Math.min(260,FW*4)+'px,1fr));gap:10px;overflow:auto">'+Array.from({length:N},(_,i)=>'<div class="pe-fs-p" data-i="'+i+'" style="display:flex;flex-direction:column;align-items:center;min-height:'+(N>1?260:400)+'px"><div class="spec">'+(N>1?"Frame "+(i+1):"")+'</div><canvas width="'+FW*FZ+'" height="'+H*FZ+'" data-i="'+i+'" style="image-rendering:pixelated;cursor:crosshair"></canvas></div>').join("")+'</div>';
+    fs.querySelector(".pe-fs-act b").textContent=o.name;document.body.appendChild(fs);document.body.style.overflow="hidden";
+    if(matchMedia("(pointer:coarse)").matches||navigator.maxTouchPoints>1)fs.classList.add("pe-touch");
+    fs.querySelectorAll("canvas[data-i]").forEach(c=>hook(c,+c.dataset.i*FW,FW));
+    const tb=fs.querySelector(".pe-fs-tabs");if(tb)tb.onclick=e=>{const v=e.target.dataset&&e.target.dataset.one;if(v===undefined)return;fsOne=+v;fsShow();};
+    fs._rs=()=>fsShow();addEventListener("resize",fs._rs);setTimeout(fsShow,0);
+    const ga=fs.querySelector(".pe-fs-a");if(ga)ga.oninput=e=>{gA=e.target.value/100;draw();};
+    fs.querySelector(".pe-fs-top").onclick=e=>{const t=e.target.closest&&e.target.closest("[data-t]");if(t){setTool(t.dataset.t);return;}const f=e.target.dataset&&e.target.dataset.f;if(!f)return;
+      if(f==="undo"){const h=hist.pop();if(h){dg.putImageData(h,0,0);draw();bars();}}else if(f==="draft")saveDraft();else if(f==="sub")submitIt();
+      else if(f==="guide"){guide=!guide;e.target.textContent="Guide: "+(guide?"on":"off");draw();}
+      else if(f==="close"){removeEventListener("resize",fs._rs);fs.remove();fs=null;document.body.style.overflow="";draw();}};
+    bars();setTool(tool);dmsg(isDirty?"Not saved yet":"");fsDraw();}
+  hook(cv,0,W);
+  el.querySelector(".pe-tools").onclick=e=>{const t=e.target.closest&&e.target.closest("[data-t]");if(t)setTool(t.dataset.t);};
+  el.querySelector(".pe-any").oninput=e=>{col=e.target.value;if(tool==="pick")setTool("pen");bars();};
+  el.querySelector(".pe-from").onchange=e=>{const v=e.target.value;e.target.value="";if(v&&(!isDirty||confirm("Start over? Undo can bring it back.")))from(v);};
+  el.onclick=e=>{const b=e.target.closest&&e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;
+    if(a==="full")fsOpen();else if(a==="undo"){const h=hist.pop();if(h){dg.putImageData(h,0,0);draw();bars();}}
+    else if(a==="guide"){guide=!guide;b.textContent="Guide: "+(guide?"on":"off");draw();}
+    else if(a==="draft")saveDraft();else if(a==="dl")saveCanvas(dc,o.k+".png");else if(a==="sub")submitIt();
+    else if(a==="wp")dc.toBlob(bl=>{if(!bl)return;bl.arrayBuffer().then(buf=>wpOpen({name:o.k+".png",png:buf,w:W,h:H,
+      onFrames:F=>{const okN=N>1&&F.length>=N&&F.every(f=>f.width===FW&&f.height===H),ok1=F[0]&&F[0].width===W&&F[0].height===H;
+        if(!ok1&&!okN){toast("WonderPixel sent "+(F[0]?F[0].width+" x "+F[0].height:"nothing")+": this needs "+W+" x "+H+(N>1?", or "+N+" frames of "+FW+" x "+H:""),true);return false;}
+        snap();if(ok1)dg.putImageData(new ImageData(new Uint8ClampedArray(F[0].data),W,H),0,0);else for(let i=0;i<N;i++)dg.putImageData(new ImageData(new Uint8ClampedArray(F[i].data),FW,H),i*FW,0);
+        draw();bars();saveDraft();toast("Back from WonderPixel and saved as a draft. Submit for approval when it's ready");return true;}}));},"image/png");};
+  window.ukAssetEd={dc:dc,fs:()=>fs,open:fsOpen};   /* tests */
+  start();}
 const BYK={};ITEMS.forEach(o=>BYK[o.k]=o);
 
 /* ===== shared state: who's signed in, the items' status (Supabase: supabase/studio.sql) ===== */
@@ -351,14 +440,14 @@ function show(k,keep){const o=BYK[k];if(!o)return;open=k;const d=DOCS[k]||{},s=s
   const subs=(d.subs||[]).slice().reverse(),log=(d.log||[]).slice().reverse();
   let h='<button class="x" id="dX" aria-label="Close">✕</button><h2></h2><div class="spec"><span class="pill st-'+s+'" style="position:static;display:inline-block">'+ST[s].toUpperCase()+'</span> · '+esc(o.grp)+' · <b>'+o.w+' × '+o.h+' px</b>'+(o.frames>1?' · '+o.frames+' frames side by side':'')+(o.slot?' · art slot <code>'+esc(o.k)+'</code>':'')+'</div><div class="note"></div>';
   const chg=log.find(x=>x.k==="chg");if(s==="chg"&&chg)h+='<div class="note" style="border-color:var(--red)"><b style="font:11px Silkscreen,monospace;color:var(--red)">CHANGES ASKED</b><br><span id="chgT"></span></div>';
-  if(o.hair8)h+='<h3>THE 8 FRAMES · ON THE GAME\'S HEAD</h3><div class="refbox" id="ref"></div>'+(o.ref0?'<h3>AI REFERENCE · THE GAME\'S CODE-DRAWN VERSION</h3><div class="refbox" id="ref0"></div><div class="btns"><button id="dlRef0">Download AI reference PNG</button></div>':'')+'<h3>TOUCH UP</h3><div id="ped"></div>';else h+='<h3>REFERENCE · IN THE GAME TODAY</h3><div class="refbox" id="ref"></div><div class="btns">'+(o.ref?'<button id="dlRef">Download reference PNG</button>':'')+(o.tpl?'<button id="dlTpl">Download template PNG</button>':'')+'</div>';
+  if(o.hair8)h+='<h3>THE 8 FRAMES · ON THE GAME\'S HEAD</h3><div class="refbox" id="ref"></div>'+(o.ref0?'<h3>AI REFERENCE · THE GAME\'S CODE-DRAWN VERSION</h3><div class="refbox" id="ref0"></div><div class="btns"><button id="dlRef0">Download AI reference PNG</button></div>':'')+'<h3>TOUCH UP</h3><div id="ped"></div>';else h+='<h3>REFERENCE · IN THE GAME TODAY</h3><div class="refbox" id="ref"></div><div class="btns">'+(o.ref?'<button id="dlRef">Download reference PNG</button>':'')+(o.tpl?'<button id="dlTpl">Download template PNG</button>':'')+'</div><h3>DRAW / EDIT</h3><div id="ped"></div>';
   if(canWrite)h+='<h3>SUBMIT ART</h3><label class="drop" id="drop">Drop a PNG here, or <u>choose one</u><input type="file" id="fi" accept="image/png" hidden></label><textarea id="nt" rows="2" placeholder="A note for the reviewer (optional)"></textarea><div class="btns"><button class="go" id="subBtn" disabled>Submit</button>'+(s!=="ok"&&s!=="wip"?'<button id="wipBtn">I\'m working on it</button>':'')+'</div>';
   if(owner&&subs.length)h+='<h3>REVIEW</h3><textarea id="rv" rows="2" placeholder="What to change (needed to send it back)"></textarea><div class="btns"><button class="ok" id="okBtn">Approve the latest</button><button class="bad" id="chgBtn">Send back for changes</button></div>';
   h+='<h3>SUBMISSIONS · '+subs.length+'</h3><div id="subs">'+(subs.length?"":'<p class="spec">Nothing submitted yet.</p>')+'</div><h3>HISTORY</h3><div class="log" id="log">'+(log.length?"":'<div>Nothing yet.</div>')+'</div>';
   dr.innerHTML=h;dr.querySelector("h2").textContent=o.name;dr.querySelector(".note").textContent=o.note;if($("chgT"))$("chgT").textContent=chg.t||"";
   try{if(o.ref){const big=Math.max(o.w,o.h),r=o.ref(big>300?2:big>120?3:big>40?4:6);$("ref").appendChild(r);}else $("ref").innerHTML='<p class="spec" style="margin:20px">No picture yet: this one is drawn by hand in the game\'s code. Go by the size and notes.</p>';}catch(e){}
   if(o.hair8&&o.ref0)try{const r0=o.ref0(3);$("ref0").appendChild(r0);$("dlRef0").onclick=()=>saveCanvas(o.ref0(1),o.k+"-ai-reference.png");}catch(e){$("ref0").innerHTML='<p class="spec" style="margin:20px">No AI picture for this one.</p>';}
-  if(o.hair8)try{pixelEd($("ped"),o);}catch(e){console.error(e);}
+  if(o.hair8)try{pixelEd($("ped"),o);}catch(e){console.error(e);}else try{assetEd($("ped"),o,subs);}catch(e){console.error(e);}
   subs.forEach((x,i)=>{const r=document.createElement("div");r.className="sub1";r.innerHTML='<div class="im"></div><div><b class="sk" style="font-size:11px"></b><div class="spec" style="margin:2px 0"></div><div class="nt"></div><div class="btns"></div></div>';
     if(urlOf(x)){const im=document.createElement("img");im.src=urlOf(x);im.alt="Submission";r.querySelector(".im").appendChild(im);}
     r.querySelector("b").textContent=(i===0?"LATEST · ":"")+(x.w&&x.h?x.w+"×"+x.h:"");r.querySelector(".spec").textContent=nameOf(x.by)+" · "+new Date(x.at).toLocaleString();r.querySelector(".nt").textContent=x.n||"";
