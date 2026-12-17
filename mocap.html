@@ -80,11 +80,11 @@ if(LOOK){LOOK=Object.assign({},LOOK);LOOK.held=0;}   /* no instrument on the bac
 /* ---------- the pose, smoothed ---------- */
 var FRONT=true,stream=null,landmarker=null,camOn=false,lastTs=-1;
 var P=null;                 /* current character pose: {reach:[[x,y],[x,y]],legL,legR,legLenL,legLenR,bob,dx,dir,prop:[x,y]|null} */
-var cal={leg:0,arm:0,hipY:null,hipX:null};   /* running sizes: full leg, full arm (pixels), standing hip height */
+var cal={leg:0,arm:0,hipY:null,hipX:null,e0:null,r0:null};   /* running sizes: full leg, full arm (pixels), standing hip height */
 var sm={};                  /* smoothed landmarks */
 function lmk(raw,w,h){      /* to display pixels (mirrored for the selfie camera), smoothed */
   var out=[];for(var i=0;i<raw.length;i++){var r=raw[i],x=(FRONT?1-r.x:r.x)*w,y=r.y*h,v=r.visibility==null?1:r.visibility,o=sm[i];
-    if(!o||Math.hypot(o.x-x,o.y-y)>w*0.25)o=sm[i]={x:x,y:y,v:v};else{o.x+=(x-o.x)*0.55;o.y+=(y-o.y)*0.55;o.v+=(v-o.v)*0.5;}out.push(o);}return out;}
+    if(!o||Math.hypot(o.x-x,o.y-y)>w*0.25)o=sm[i]={x:x,y:y,v:v};else{var kk=i<=10?0.8:0.55;o.x+=(x-o.x)*kk;o.y+=(y-o.y)*kk;o.v+=(v-o.v)*0.5;}out.push(o);}return out;}
 function mid(a,b){return{x:(a.x+b.x)/2,y:(a.y+b.y)/2};}
 function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y);}
 var clamp=function(v,a,b){return Math.max(a,Math.min(b,v));};
@@ -108,8 +108,12 @@ function toPose(L){
   if(cal.hipY===null){cal.hipY=hp.y;cal.hipX=hp.x;}
   /* the standing hip height drifts slowly (stepping closer or back), so jumps and squats read against it */
   cal.hipY+=(hp.y-cal.hipY)*(hp.y>cal.hipY?0.02:0.004);cal.hipX+=(hp.x-cal.hipX)*0.01;
+  /* the head nodding / banging: how far the nose sits below the ears, against your own upright head (learned as you go) */
+  var e7=L[7],e8=L[8],head=0;if(nose&&e7&&e8&&Math.min(e7.v,e8.v,nose.v)>0.3){var em=mid(e7,e8),hs=Math.max(4,dist(e7,e8),torso*0.25),e=(nose.y-em.y)/hs;
+    if(cal.e0==null)cal.e0=e;cal.e0+=(e-cal.e0)*(e<cal.e0?0.05:0.004);head=clamp((e-cal.e0)/0.55,-0.6,1);}
+  else if(nose&&nose.v>0.3){var r=(sh.y-nose.y)/torso;if(cal.r0==null)cal.r0=r;cal.r0+=(r-cal.r0)*(r>cal.r0?0.05:0.004);head=clamp((cal.r0-r)/(cal.r0*0.45||1),-0.6,1);}   /* no ears seen: the nose dropping towards the shoulders */
   var feetDown=Math.max(L[27].y,L[28].y);
-  return{reach:[hand(SL,-1),hand(SR,1)],legL:lL.a,legR:lR.a,legLenL:lL.n,legLenR:lR.n,bob:clamp((hp.y-cal.hipY)*kl,-14,8),dx:clamp((hp.x-cal.hipX)*kl,-30,30),dir:dir,
+  return{reach:[hand(SL,-1),hand(SR,1)],legL:lL.a,legR:lR.a,legLenL:lL.n,legLenR:lR.n,bob:clamp((hp.y-cal.hipY)*kl,-14,8),dx:clamp((hp.x-cal.hipX)*kl,-30,30),dir:dir,head:head,
     vis:Math.min(L[27].v,L[28].v,L[15].v,L[16].v),feet:feetDown};
 }
 
@@ -145,7 +149,7 @@ async function camStart(){
     stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:FRONT?"user":"environment",width:{ideal:640},height:{ideal:480}},audio:false});
     vid.srcObject=stream;await vid.play();camBox.classList.toggle("mir",FRONT);$("camHint").textContent="Tap here to pick a prop colour";
     await loadModel();camOn=true;$("bCam").textContent="■ Camera off";$("bCam").classList.remove("go");["bFlip","bRec","bPick"].forEach(function(b){$(b).disabled=false;});
-    say("Step back until your whole body fits, feet too.");sm={};cal={leg:0,arm:0,hipY:null,hipX:null};
+    say("Step back until your whole body fits, feet too.");sm={};cal={leg:0,arm:0,hipY:null,hipX:null,e0:null,r0:null};
   }catch(e){say("Couldn't start the camera: "+(e&&e.message||e)+". Allow camera access for this site and try again.");camStop();}}
 function camStop(){camOn=false;if(stream)stream.getTracks().forEach(function(t){t.stop();});stream=null;vid.srcObject=null;$("bCam").innerHTML="&#127909; Camera on";$("bCam").classList.add("go");$("camHint").textContent="Camera off";["bFlip","bRec","bPick"].forEach(function(b){$(b).disabled=true;});og.clearRect(0,0,ov.width,ov.height);}
 $("bCam").onclick=function(){camOn||stream?camStop():camStart();};
@@ -156,8 +160,8 @@ $("sProp").onchange=function(){PROP.type=this.value;if(this.value&&PROP.hue===nu
 /* ---------- recording: a countdown to get into position (you stay live on screen), then up to 20 s ---------- */
 var REC=null,TAKE=null,PLAY=null,FPS=20,MAXS=20,CD=null,AC=null;
 function beep(f,ms){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),gn=AC.createGain();o.frequency.value=f;gn.gain.value=0.12;o.connect(gn);gn.connect(AC.destination);o.start();o.stop(AC.currentTime+ms/1000);}catch(e){}}
-function snap(p){return[+p.reach[0][0].toFixed(1),+p.reach[0][1].toFixed(1),+p.reach[1][0].toFixed(1),+p.reach[1][1].toFixed(1),+p.legL.toFixed(2),+p.legR.toFixed(2),+p.legLenL.toFixed(1),+p.legLenR.toFixed(1),+p.bob.toFixed(1),+p.dx.toFixed(1),p.dir,p.prop?+p.prop[0].toFixed(1):null,p.prop?+p.prop[1].toFixed(1):null];}
-function unsnap(f){return{reach:[[f[0],f[1]],[f[2],f[3]]],legL:f[4],legR:f[5],legLenL:f[6],legLenR:f[7],bob:f[8],dx:f[9],dir:f[10],prop:f[11]==null?null:[f[11],f[12]]};}
+function snap(p){return[+p.reach[0][0].toFixed(1),+p.reach[0][1].toFixed(1),+p.reach[1][0].toFixed(1),+p.reach[1][1].toFixed(1),+p.legL.toFixed(2),+p.legR.toFixed(2),+p.legLenL.toFixed(1),+p.legLenR.toFixed(1),+p.bob.toFixed(1),+p.dx.toFixed(1),p.dir,p.prop?+p.prop[0].toFixed(1):null,p.prop?+p.prop[1].toFixed(1):null,+(p.head||0).toFixed(2)];}
+function unsnap(f){return{reach:[[f[0],f[1]],[f[2],f[3]]],legL:f[4],legR:f[5],legLenL:f[6],legLenR:f[7],bob:f[8],dx:f[9],dir:f[10],prop:f[11]==null?null:[f[11],f[12]],head:f[13]||0};}
 $("bRec").onclick=function(){
   if(REC){stopRec();return;}
   if(CD){clearInterval(CD);CD=null;$("count").innerHTML="";$("bRec").innerHTML="&#9679; Record";say("");return;}   /* tap again during the countdown: cancel */
@@ -177,7 +181,7 @@ function edUi(){if(!ED)return;$("tPos").textContent=ft(ED.i);$("tIn").textConten
   var c=$("tl"),w=c.width=c.clientWidth*(window.devicePixelRatio||1),h=c.height=26*(window.devicePixelRatio||1),x=c.getContext("2d"),n=Math.max(1,TAKE.frames.length-1);
   x.fillStyle="#221a3a";x.fillRect(0,0,w,h);
   /* how much is moving, frame by frame: so you can spot where the action is */
-  for(var k=1;k<=n;k++){var f0=TAKE.frames[k-1],f1=TAKE.frames[k],mv=0;for(var q=0;q<10;q++)mv+=Math.abs((f1[q]||0)-(f0[q]||0));var bh=Math.min(h,mv*h/8);x.fillStyle="#4a3a78";x.fillRect((k-1)/n*w,h-bh,Math.max(1,w/n),bh);}
+  for(var k=1;k<=n;k++){var f0=TAKE.frames[k-1],f1=TAKE.frames[k],mv=0;for(var q=0;q<10;q++)mv+=Math.abs((f1[q]||0)-(f0[q]||0));mv+=Math.abs((f1[13]||0)-(f0[13]||0))*6;var bh=Math.min(h,mv*h/8);x.fillStyle="#4a3a78";x.fillRect((k-1)/n*w,h-bh,Math.max(1,w/n),bh);}
   x.fillStyle="rgba(255,61,168,.28)";x.fillRect(ED.a/n*w,0,(ED.b-ED.a)/n*w,h);x.fillStyle="#FF3DA8";x.fillRect(ED.a/n*w-1,0,3,h);x.fillRect(ED.b/n*w-2,0,3,h);
   x.fillStyle="#FFE83D";x.fillRect(ED.i/n*w-1,0,2,h);}
 $("rPos").oninput=function(){if(!ED)return;PLAY=null;$("bPlay").innerHTML="&#9654; Play cut";ED.i=+this.value;edUi();};
@@ -203,7 +207,7 @@ function list(){var box=$("moves");box.innerHTML="";moves().forEach(function(m,i
     if(a==="play"){openEdit({fps:m.fps||FPS,frames:m.frames,prop:m.prop||"",name:m.name});say("\""+m.name+"\": cut it shorter and save the cut as a new move if you like.");}
     else if(a==="ren"){var nm=(prompt("New name:",m.name)||"").trim().slice(0,30);if(nm){all[i].name=nm;setMoves(all);list();}}
     else if(a==="del"){if(confirm("Delete \""+m.name+"\"?")){all.splice(i,1);setMoves(all);list();}}
-    else if(a==="exp"){var bl=new Blob([JSON.stringify({unholyKeysMove:1,name:m.name,fps:m.fps,prop:m.prop,format:"reachLx,reachLy,reachRx,reachRy,legL,legR,legLenL,legLenR,bob,dx,dir,propX,propY",frames:m.frames})],{type:"application/json"});
+    else if(a==="exp"){var bl=new Blob([JSON.stringify({unholyKeysMove:1,name:m.name,fps:m.fps,prop:m.prop,format:"reachLx,reachLy,reachRx,reachRy,legL,legR,legLenL,legLenR,bob,dx,dir,propX,propY,head",frames:m.frames})],{type:"application/json"});
       var fn=(m.name.replace(/[^\w\- ]+/g,"")||"move")+".ukmove.json",file=null;try{file=new File([bl],fn,{type:"application/json"});}catch(e){}
       /* on a phone: the share sheet (send it straight to Claude, Messages, Drive...); elsewhere a download */
       if(file&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:m.name}).catch(function(){});return;}
@@ -248,13 +252,13 @@ function frame(now){requestAnimationFrame(frame);var W=cv.width,H=cv.height,q=Ma
   g.fillStyle="rgba(0,0,0,.35)";g.beginPath();g.ellipse(cx,cy+12*q,8*q,2*q,0,0,7);g.fill();
   if(!LOOK)return;
   if(!show){walkT+=0.05;var sw=Math.sin(walkT);ART.drawChar(g,cx,cy,q,LOOK,{dir:0,armL:0.2+sw*0.1,armR:-0.2-sw*0.1});return;}
-  var st={dir:show.dir|0,reach:show.reach,legL:show.legL,legR:show.legR,legLenL:show.legLenL,legLenR:show.legLenR,bob:Math.round(show.bob*q),dx:Math.round(show.dx*q)};
+  var st={dir:show.dir|0,reach:show.reach,legL:show.legL,legR:show.legR,legLenL:show.legLenL,legLenR:show.legLenR,bob:Math.round(show.bob*q),dx:Math.round(show.dx*q),head:show.head||0,mouth:(show.head||0)>0.7};
   try{ART.drawChar(g,cx,cy,q,LOOK,st);}catch(e){}
   drawProp(g,cx,cy,q,show);}
 requestAnimationFrame(frame);
 /* tests: feed a pose (33 landmarks, 0..1 like MediaPipe) without a camera */
 window.ukMocapFeed=function(raw,w,h){var L=lmk(raw,w||640,h||480);var np=toPose(L);if(np){P=np;}return np;};
-window.ukMocapReset=function(){sm={};cal={leg:0,arm:0,hipY:null,hipX:null};P=null;};
+window.ukMocapReset=function(){sm={};cal={leg:0,arm:0,hipY:null,hipX:null,e0:null,r0:null};P=null;};
 window.ukMocapProp=function(type,pt){PROP.type=type;PROP.hue=PROP.hue==null?120:PROP.hue;if(P&&pt)P.prop=pt;};
 })();
 </script>

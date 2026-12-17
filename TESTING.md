@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.752
+- Motion capture tracks your **head**: nodding or headbanging bows your character's head (the same head drop and hair the Headbang free dance uses), with the mouth open at the bottom of a bang. Throwing it back tips it back (shows side-on). It learns your upright head in the first second or so. It's recorded in moves (older saved moves play with the head still).
+- Tested with fake positions: upright 0.00, bowed 0.84, thrown back −0.36. Not tested with a real camera.
+
 ## v1.82.751
 - Motion capture:
   - **Get-into-position timer** before recording: 3, 5, 10 (default) or 15 s. Your character keeps copying you live the whole time, so you can line up. It beeps on the last 3 seconds and when recording starts. Tap again to cancel.
