@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Unholy Keys">
 <title>Unholy Keys</title>
-<script src="dlg.js?v=1.82.773"></script>
-<script src="perf.js?v=1.82.773"></script>
+<script src="dlg.js?v=1.82.774"></script>
+<script src="perf.js?v=1.82.774"></script>
 <script>/* opening the site lands on the main menu (venue.html), on a PC as well as a phone. The studio (this page) opens with ?studio,
    or ?host, ?instrument, ?guest etc. (the main menu's Studio button, hosting, the phone instrument) */
 (function(){try{var q=location.search;
@@ -57,22 +57,22 @@
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="chip.js?v=1.82.773"></script>
-<script src="gfx.js?v=1.82.773"></script>
-<script src="px8.js?v=1.82.773"></script>
-<script src="assets.js?v=1.82.773"></script>
-<script src="art.js?v=1.82.773"></script>
-<script src="osk.js?v=1.82.773"></script>
-<script src="kit.js?v=1.82.773"></script>
-<script src="slots-world.js?v=1.82.773"></script>
-<script src="qr.js?v=1.82.773"></script>
-<script src="voice.js?v=1.82.773"></script>
-<script src="instruments.js?v=1.82.773"></script>
-<script src="hero.js?v=1.82.773"></script>
-<script src="inv.js?v=1.82.773"></script>
-<script src="world.js?v=1.82.773"></script>
-<script src="shop.js?v=1.82.773"></script>
-<script src="kart.js?v=1.82.773"></script>
+<script src="chip.js?v=1.82.774"></script>
+<script src="gfx.js?v=1.82.774"></script>
+<script src="px8.js?v=1.82.774"></script>
+<script src="assets.js?v=1.82.774"></script>
+<script src="art.js?v=1.82.774"></script>
+<script src="osk.js?v=1.82.774"></script>
+<script src="kit.js?v=1.82.774"></script>
+<script src="slots-world.js?v=1.82.774"></script>
+<script src="qr.js?v=1.82.774"></script>
+<script src="voice.js?v=1.82.774"></script>
+<script src="instruments.js?v=1.82.774"></script>
+<script src="hero.js?v=1.82.774"></script>
+<script src="inv.js?v=1.82.774"></script>
+<script src="world.js?v=1.82.774"></script>
+<script src="shop.js?v=1.82.774"></script>
+<script src="kart.js?v=1.82.774"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -466,6 +466,10 @@ body.tvmode.tvidle #jBotBar,body.tvmode.tvidle #jSetupBtn,body.tvmode.tvidle #jF
 #mobileMode button:active{background:#c8407e;transform:translateY(2px);box-shadow:inset -3px -3px 0 #8d2a58,inset 3px 3px 0 #e46aa1}
 #mb-octUp{background:#c8407e!important;box-shadow:inset -3px -3px 0 #8d2a58,inset 3px 3px 0 #e46aa1!important;padding:10px 14px!important}
 #mb-octDn{padding:10px 11px!important}
+#mb-keyBtn{background:#3a2f70!important;color:#FFE83D!important;font:700 11px var(--pxf)!important;white-space:nowrap}
+#mbKeyPick{touch-action:pan-y;position:absolute;inset:0;z-index:50;background:rgba(10,7,20,.94);display:flex;flex-direction:column;gap:10px;padding:14px;overflow:auto;font-family:var(--pxf)}
+#mbKeyPick h3{margin:4px 0 0;color:#F5C518;font:700 13px var(--pxf);letter-spacing:1px}#mbKeyPick .kg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#mbKeyPick .sg{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+#mbKeyPick button{font:700 12px var(--pxf);color:#fff;background:#221a40;border:2px solid #5a4fa0;padding:12px 6px;cursor:pointer}#mbKeyPick button.on{background:#c8407e;border-color:#e46aa1}#mbKeyPick .kx{align-self:center;background:#2a2244;padding:12px 26px}
 #mb-octLbl{font:700 12px var(--pxf);color:#a6a0c4;min-width:48px;text-align:center;text-shadow:1px 1px 0 #000}
 #mb-instBtn{max-width:34vw;overflow:hidden;text-overflow:ellipsis}
 #mb-bank{display:flex;gap:3px;margin:0 4px}#mobileMode #mb-bank button{padding:10px 11px;background:#1d1740}#mobileMode #mb-bank button.on{background:#c8407e;box-shadow:inset -3px -3px 0 #8d2a58,inset 3px 3px 0 #e46aa1}
@@ -1219,6 +1223,7 @@ select option,select optgroup{background:#1a1530;color:#fff}select option:checke
   <div id="mb-top"><div id="mb-title"><b>Unholy</b> Keys</div>
     <span id="mb-bank" title="Preset bank 1 / 2 / 3"><button data-b="0">1</button><button data-b="1">2</button><button data-b="2">3</button></span>
     <button id="mb-octDn" title="Down an octave">&#8722;</button><span id="mb-octLbl">Oct 4</span><button id="mb-octUp" title="Up an octave">Oct +</button>
+    <button id="mb-keyBtn" title="Key signature: the root note and the scale the arrows play">C Maj</button>
     <button id="mb-wkBtn" title="Playing with: arrow keys. Click for white keys, again for all keys">&#11014; Arrows</button>
     <button id="mb-instBtn" title="Swap instrument (your 9 favourites, or browse them all)">&#8644; Violin</button>
     <button id="mb-fs" title="Fullscreen">&#9974;</button>
@@ -2472,7 +2477,7 @@ function mbWedge(c){if(MB_WEDGE[c])return MB_WEDGE[c];var N=40,cv=document.creat
 function mbSortSlide(){var sl=document.getElementById("mb-slide");if(!sl)return;var segs=Array.prototype.slice.call(sl.querySelectorAll(".mb-seg")),k=function(z){var m=layout[z.getAttribute("data-reg")+"-up"];return m===undefined?999:m;};
   var srt=segs.slice().sort(function(a,b){return k(a)-k(b);});if(srt.some(function(z,i){return z!==segs[i];}))srt.forEach(function(z){sl.appendChild(z);});}
 function mbNoteName(reg,dir){var m=layout[reg+"-"+dir];return m===undefined?"":m2n(m);}
-function mbPaint(){
+function mbPaint(){if(window.mbKeyLbl)try{mbKeyLbl();}catch(e){}
   if(!mobileOn)return;var reg=mbReg();if(reg==="none")try{reg=getMod()||"none";}catch(e){}var clr=RCLR[reg]||"#7F77DD";   /* a zone held on the keyboard (Space, D, E, 3: a computer on stage) shows too */
   Array.prototype.forEach.call(document.querySelectorAll("#mb-slide .mb-seg"),function(z){var zr=z.getAttribute("data-reg");z.classList.toggle("on",zr===reg);z.style.setProperty("--sc",RCLR[zr]||"#7F77DD");
     z.querySelector("span").textContent=["up","left","down","right"].map(function(d){return mbNoteName(zr,d);}).join(" ");});
@@ -2550,6 +2555,17 @@ function initMobileSlider(){
     try{saveSession();}catch(x){}mbStepShow();};});
   mbStepShow();setInterval(function(){if(mobileOn)mbStepShow();},500);
   document.getElementById("mb-more").onclick=function(e){e.stopPropagation();var m=document.getElementById("mobileMode");m.classList.toggle("more");setTimeout(mbSize,0);};
+  /* key signature on the phone (Brian, Dec 17): the root and scale the arrows play, the same setting as the desktop Key / Scale menus */
+  function mbKeyShort(){var sc=S.scale,ab={"Major":"Maj","Natural minor":"Min","Harmonic minor":"H.Min","Melodic minor":"M.Min","Pentatonic major":"Pent","Pentatonic minor":"m.Pent","Chromatic":"Chrom"}[sc]||sc.slice(0,5);return ROOTS[S.root]+" "+ab;}
+  window.mbKeyLbl=function(){var b=document.getElementById("mb-keyBtn");if(b)b.textContent=mbKeyShort();};
+  function mbSetKey(r,sc){if(r!==null)S.root=r;if(sc&&SCALES[sc])S.scale=sc;var r1=document.getElementById("sR"),s1=document.getElementById("sS"),js=document.getElementById("jScaleSel");if(r1)r1.value=S.root;if(s1)s1.value=S.scale;if(js)js.value=S.scale;
+    try{saveSession();}catch(e){}try{rebuild();}catch(e){}try{mbPaint();}catch(e){}mbKeyLbl();try{showJamToast("🎼 "+ROOTS[S.root]+" "+S.scale,"#7F77DD");}catch(e){}}
+  document.getElementById("mb-keyBtn").onclick=function(e){e.stopPropagation();var mm=document.getElementById("mobileMode"),o=document.getElementById("mbKeyPick");if(o){o.remove();return;}
+    o=document.createElement("div");o.id="mbKeyPick";
+    function fill(){o.innerHTML='<h3>KEY · '+ROOTS_D[S.root]+' '+S.scale.toUpperCase()+'</h3><div class="kg">'+ROOTS_D.map(function(n,i){return '<button data-r="'+i+'"'+(i===S.root?' class="on"':'')+'>'+n+'</button>';}).join("")+'</div><h3>SCALE</h3><div class="sg">'+Object.keys(SCALES).map(function(n){return '<button data-s="'+n+'"'+(n===S.scale?' class="on"':'')+'>'+n+'</button>';}).join("")+'</div><button class="kx">&#10003; Done</button>';}
+    fill();o.onclick=function(ev){var b=ev.target.closest("button");if(!b)return;ev.stopPropagation();if(b.classList.contains("kx")){o.remove();return;}if(b.dataset.r!==undefined)mbSetKey(+b.dataset.r,null);else if(b.dataset.s)mbSetKey(null,b.dataset.s);fill();};
+    mm.appendChild(o);};
+  setTimeout(mbKeyLbl,0);
   window.ukMbCtl=function(){var r={};Array.prototype.forEach.call(document.querySelectorAll(".mb-step"),function(w){r[w.getAttribute("data-k")]=+w.querySelector("b").textContent;});r.vol0=S.vol;r.pow0=S.power;r.where=ctl.parentNode.id;return r;};
   Array.prototype.forEach.call(document.querySelectorAll("#mb-bank button"),function(b){b.onclick=function(e){e.stopPropagation();HKB.set(+b.getAttribute("data-b"));};});HKB.paint();
   document.getElementById("mb-favs").onclick=function(){mbFavs(false);};
@@ -5325,7 +5341,7 @@ document.getElementById("liveStop").onclick=function(){endLive();};
 /* your own playing, for the lights that follow it (Show tab), in your previews and stage view */
 /* the version label at the bottom of the sidebar: this page's version, a warning if a cached script is older,
    and the server's version once you're live (so you can tell Render has the new build) */
-var PAGE_VERSION="1.82.773",SERVER_VERSION="";
+var PAGE_VERSION="1.82.774",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or

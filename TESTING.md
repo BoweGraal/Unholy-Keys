@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.774 · Phone instrument: key signature picker
+- Phone instrument: tap ⋯ then the key button (e.g. "C Maj"): pick any of the 12 roots and any scale (Major, minors, modes, blues, pentatonics, whole tone, chromatic). Same setting as the desktop Key / Scale menus; saved; the arrows re-map at once.
+- The button follows the key when a song sets it.
+
 ## v1.82.773 · Mocap: moves to copy, legs fixed, laptop / PC cameras
 - 📖 Moves: every hero's stance, attack, abilities and super played by the game itself (Animation lab, embedded top-left, slow / half / full speed). ▶ Watch, then ● Record mine: countdown, record, the cut is named after the move and tagged (target "lute.atk"); recorded ones get a ✓.
 - Legs the camera can't see (feet off the bottom) stand straight under the hips at full length instead of going short and tangled; the message says to step back or use 0.5×.
