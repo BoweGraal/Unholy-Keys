@@ -176,13 +176,13 @@ var HUB=(function(){
     /* a machine (or kart, or pod): one game, how it plays, and Play */
     function openGame(mc){var z=ZB[mc.zone],gm=mc.game,done=ST.games&&ST.games[gm.m];
       W.panel('<h2 style="color:'+mc.col+'">'+gm.l+'</h2><p class="sub">'+mc.cardL+(done?' · <span style="color:#4CC38A">&#10003; played</span>':'')+'</p><p style="margin:0 0 14px">'+gm.how+'</p>'+
-        (window.ukTryGame?'<button data-a="play" style="background:#F5C518;font-size:14px;padding:14px 18px">&#9654; Play (60 s)</button>':'<a class="btn" style="background:#F5C518;font-size:14px;padding:14px 18px" href="venue.html?v=1.82.790&practice&hub=1&at='+z.id+'">&#9654; Play (60 s)</a>'),
+        (window.ukTryGame?'<button data-a="play" style="background:#F5C518;font-size:14px;padding:14px 18px">&#9654; Play (60 s)</button>':'<a class="btn" style="background:#F5C518;font-size:14px;padding:14px 18px" href="venue.html?v=1.82.791&practice&hub=1&at='+z.id+'">&#9654; Play (60 s)</a>'),
         {onClick:function(a){if(a!=="play")return;hide();window.ukTryGame({zone:z.id,run:[{game:gm.m,card:mc.card}]});}});}   /* the game starts on this page, inside the tap, so its music plays straight away */
     /* the event center steps aside while a game plays, and comes back at that room after */
     function hide(){if(W){W.destroy();W=null;}}
     window.ukHubShow=function(zone){load();enter(ROOMS[zone]?zone:"lobby",null,true);var z=ZB[zone];
       var xr=window.__hubXp;window.__hubXp=null;if(xr&&W){W.toast("+"+xr.gained+" XP"+(xr.double?" (2× opening weekend)":""));
-        (xr.ups||[]).forEach(function(l,k){var u=window.UKPERF&&UKPERF.unlocksAt(l);setTimeout(function(){if(W)W.toast("LEVEL "+l+"! "+(u?(u.soon?"Coming soon: ":"Unlocked: ")+u.label:""));},1600+k*2600);});}
+        (xr.ups||[]).forEach(function(l,k){var u=window.UKPERF&&UKPERF.unlocksAt(l);setTimeout(function(){if(W)W.toast("LEVEL "+l+"! +"+(u&&u.keys.length?"2 golden notes":"1 golden note")+" for the instrument and stage shops");},1600+k*2600);});}
       /* back from a guided game: straight on to the next explainer (no need to talk again), until the zone's done */
       var ch=null;try{ch=sessionStorage.getItem("uk_hub_chain");}catch(e){}
       if(z&&ch===z.id){if(runLeft(z).length){setTimeout(function(){if(W&&W.__host)guide(z,W.__host);},700);return;}try{sessionStorage.removeItem("uk_hub_chain");}catch(e){}}

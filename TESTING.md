@@ -1688,6 +1688,16 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.791 — Four note colours + the Stage shop
+- Menu → Shop: the top line shows golden / pink / blue / purple notes. Four shops: Instrument shop, **Stage shop** (new), Arcade, Garage.
+- **Golden** (performer levels, music only): instruments + the Stage shop. Each level now just pays golden notes (2 on "extra" levels); the level-up card says LEVEL N! + the notes.
+- **Stage shop**: walk to Effects / Powers / Stage looks. Prices 1–3 golden notes. "Coming soon" items say Soon. Buying Fog etc. unlocks it on the instrument page's show panel (locked ones show their price, and tapping says buy it in the Stage shop).
+- An older save keeps every effect / power it had already reached by level. Golden notes spent at the prize counter / garage before today come back, and those items stay yours.
+- **Pink** (rhythm + dance rounds: win = 1 note, otherwise 1 every 3 rounds): Arcade prize counter, now 1–4 pink notes, no level locks. The capsule machine has every prize from the start.
+- **Blue** (Mars Rally, kart flag, kart soccer, same rule): Garage.
+- **Purple**: one per Beat Battle main level. Shown, nothing to buy with it yet.
+- Owner account: everything still free.
+
 ## v1.82.790 — Free dance: same size in NEAR, L1 / R1 on a controller
 - Free dance, NEAR: you're the same size as the other dancers (you used to be drawn bigger on top of the zoom).
 - Controller in free dance: L1 / LB = next dance style, R1 / RB = next move (Basic / Clap / Point...). No turn buttons: the L stick faces you every way. Y and B do nothing in free dance now.
