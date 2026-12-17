@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.803 — Knees bend when you squat facing the camera
+- Motion capture / Party / camera dance: face the camera and bend your knees or squat: your character's knees bow outwards (more the lower you go) instead of the legs just getting shorter and straight.
+- Side on, knees still bend forward the way yours do (unchanged). Heroes with legs do the same; robes stay robes.
+
 ## v1.82.802 — Turning the phone never stretches the picture
 - Motion capture / Party: turn the phone sideways and back (rotation lock off): the room and characters keep their shape both ways (they came out stretched wide, then stretched tall).
 - Every page: turn the phone while in the jam room, an instrument, a minigame, the story, a shop: the picture re-fits within a second, never stretched or squashed.
