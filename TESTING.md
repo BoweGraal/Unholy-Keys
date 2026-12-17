@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.762 · Shop: can't get stuck off-screen
+- Walkable rooms (instrument shop, arcade, garage, story rooms) now stay pinned to the visible screen even if the phone zoomed in or the page scrolled; the page behind can't scroll.
+- Check on iPhone: open the instrument shop, double-tap / pinch around: the top bar (◀ Venue, Bag) stays visible.
+
 ## v1.82.761 · Shops: Arcade + Garage
 - Menu → Shop opens a picker: Instrument shop / Arcade / Garage.
 - **Arcade** (walk around): Capsule machine (1 prize token → crank turns, a ball rolls out and pops open with a random prize item; more prizes unlock with performer level). Prize counter sells the dance unlocks (lighter, fedora, zombie mask, light-up shoes) for 1 golden note each.
