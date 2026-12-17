@@ -9,9 +9,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Unholy Keys">
 <title>Unholy Keys</title>
-<script src="dlg.js?v=1.82.782"></script>
-<script src="music-guard.js?v=1.82.782"></script>
-<script src="perf.js?v=1.82.782"></script>
+<script src="dlg.js?v=1.82.783"></script>
+<script src="music-guard.js?v=1.82.783"></script>
+<script src="perf.js?v=1.82.783"></script>
 <script>/* opening the site lands on the main menu (venue.html), on a PC as well as a phone. The studio (this page) opens with ?studio,
    or ?host, ?instrument, ?guest etc. (the main menu's Studio button, hosting, the phone instrument) */
 (function(){try{var q=location.search;
@@ -58,22 +58,22 @@
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="chip.js?v=1.82.782"></script>
-<script src="gfx.js?v=1.82.782"></script>
-<script src="px8.js?v=1.82.782"></script>
-<script src="assets.js?v=1.82.782"></script>
-<script src="art.js?v=1.82.782"></script>
-<script src="osk.js?v=1.82.782"></script>
-<script src="kit.js?v=1.82.782"></script>
-<script src="slots-world.js?v=1.82.782"></script>
-<script src="qr.js?v=1.82.782"></script>
-<script src="voice.js?v=1.82.782"></script>
-<script src="instruments.js?v=1.82.782"></script>
-<script src="hero.js?v=1.82.782"></script>
-<script src="inv.js?v=1.82.782"></script>
-<script src="world.js?v=1.82.782"></script>
-<script src="shop.js?v=1.82.782"></script>
-<script src="kart.js?v=1.82.782"></script>
+<script src="chip.js?v=1.82.783"></script>
+<script src="gfx.js?v=1.82.783"></script>
+<script src="px8.js?v=1.82.783"></script>
+<script src="assets.js?v=1.82.783"></script>
+<script src="art.js?v=1.82.783"></script>
+<script src="osk.js?v=1.82.783"></script>
+<script src="kit.js?v=1.82.783"></script>
+<script src="slots-world.js?v=1.82.783"></script>
+<script src="qr.js?v=1.82.783"></script>
+<script src="voice.js?v=1.82.783"></script>
+<script src="instruments.js?v=1.82.783"></script>
+<script src="hero.js?v=1.82.783"></script>
+<script src="inv.js?v=1.82.783"></script>
+<script src="world.js?v=1.82.783"></script>
+<script src="shop.js?v=1.82.783"></script>
+<script src="kart.js?v=1.82.783"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -4731,6 +4731,9 @@ function pkDemo(force,done){
 }
 function pkUse(id,fx){selInst(id);if(fx!==undefined&&fx!==null){initAudio();applyPerfPreset(fx);}}
 function pkRender(){
+  /* same page as before (another version of the same instrument, a sound, a filter on the same list): stay where you were scrolled (Brian, Dec 17) */
+  var ob=document.getElementById("pkBody"),oldTop=ob?ob.scrollTop:0,ci=PK.view==="inst"?findInst(PK.id):null,sig=PK.view+"|"+(ci?pkBase(ci):(PK.fam||"")+"|"+PK.q);
+  var keep=PK._sig===sig;PK._sig=sig;
   var root=document.getElementById("ukPick");root.innerHTML="";
   var top=pkEl("div","pkTop"),back=pkEl("button","","&#9664; Back"),title=pkEl("div","pkTitle"),x=pkEl("button","","&#10005;");
   back.id="pkBack";x.id="pkClose";
@@ -4748,7 +4751,7 @@ function pkRender(){
   }
   var body=pkEl("div","pkBody");body.id="pkBody";
   if(PK.view==="fam")pkFamView(root,body);else if(PK.view==="list")pkListView(root,body);else if(PK.view==="fav")pkFavView(body);else pkInstView(body);
-  root.appendChild(body);
+  root.appendChild(body);if(keep&&oldTop)body.scrollTop=oldTop;
 }
 function pkFamView(root,body){
   var cnt={};allInst.forEach(function(i){var f=pkFamOf(i).id;cnt[f]=(cnt[f]||0)+1;});
@@ -5352,7 +5355,7 @@ document.getElementById("liveStop").onclick=function(){endLive();};
 /* your own playing, for the lights that follow it (Show tab), in your previews and stage view */
 /* the version label at the bottom of the sidebar: this page's version, a warning if a cached script is older,
    and the server's version once you're live (so you can tell Render has the new build) */
-var PAGE_VERSION="1.82.782",SERVER_VERSION="";
+var PAGE_VERSION="1.82.783",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or

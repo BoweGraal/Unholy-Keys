@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.783 · Picker keeps its place
+- Instrument picker: tapping a version (or a sound, or a filter on the same list) keeps you where you were scrolled instead of jumping to the top. Prev / Next and going into another instrument still start at the top.
+
 ## v1.82.782 · Dulcimer split into 7 instruments; picker "All families"
 - The Dulcimer was 7 instruments in one. Now: Dulcimer, Sitar, Banjo, Shamisen, Koto, Dan Tranh, Strumstick, each its own instrument (and anyone who bought the Dulcimer still has all of them). New art: koto (long pale board, white bridges), dan tranh (slim red lacquer), strumstick (narrow box body, 3 strings); the dulcimer is now a trapezoid.
 - Instrument picker: a family row first (All families, Woodwinds, Strings...), so "All families · All collections · All types" really is every instrument (before, it stayed inside the family you came from without saying so).
