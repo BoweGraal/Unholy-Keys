@@ -1688,6 +1688,32 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.759
+- Motion capture: a **who copies you** menu (bottom bar): You, or any Beat Battle hero (by name, A–Z). It remembers your last pick, and saved moves record who was used.
+- Heroes' arms now bend at the elbow too (drawHero), so mocap and dances can bend them. Heroes' legs still bend the old way (no knee placement on the hero rig yet).
+- Tested with fake poses on the Bassist: flex, hands on hips, arms out.
+
+## v1.82.758
+- **Bots for the three newest heroes actually fight now.** Resonator and Raver bots had no moves at all (they walked around doing nothing), so a team with them felt like 1v1. Bot runs on a dummy: before → after.
+  - **Resonator:** the 2-swipe loop up close, Tune up when someone's right there, Synth dash to close a gap, Resonance when 2+ are near. 0 → 19 swings.
+  - **Raver:** keeps the Glow ring on the most hurt teammate in reach (or the tank), tosses glow sticks at hurt teammates (heal) or enemies (damage), Light trail when the team pushes in, Rave when it's busy or someone's low. 0 → 25 tosses, plus ring swaps.
+  - Punk already had a bot (it fights once it reaches you).
+- Every other hero's bot was checked the same way: all attack and use spells.
+
+## v1.82.757
+- **Beat Battle map editor (bbmap.html).** Linked from the host panel's Beat Battle page.
+  - Tiles: wall, floor, red / blue base, red / blue spawns. Drag to paint.
+  - Track: tap to add points (RED's end first), drag to move, double-tap to delete. **↻ Mirror track** keeps RED's half and adds BLUE's turned round. The track's lane is cleared of walls automatically.
+  - Height: paint low / middle / high ground and mark ramps, then **⛰ Build cliffs** walls off every edge between heights except the ramps and the track.
+  - Items: health packs, each team's swap pad (it picks one if you don't). Scenery: lamps (Mine look), kelp and bubble vents (Underwater look).
+  - Look: Arena, Mine or Underwater. Size 16–90 × 12–70, Resize keeps what fits.
+  - **Mirror ON** (default): everything you paint or place is copied to the other half turned round, with the team colours swapped, so the map is fair.
+  - Undo (Ctrl+Z), zoom. **✓ Check** lists what's missing (bases, spawns, a track of 12+ tiles starting at RED's end, BLUE reachable from RED, every track point reachable) and shows the push time.
+  - **Open:** the 3 built-in maps (as a copy to change), yours, and everyone's published ones.
+  - **Save** keeps it on this device. **▶ Play it** opens a practice Beat Battle whose vote offers your map in Tug of war and Escort. **🌐 Publish** puts it in everyone's map vote, automatically. Run **supabase/push_maps.sql** once in Supabase first.
+- The match vote's 3 cards now come from the built-in maps plus up to 10 custom ones: the host's own saved maps and the 20 newest published. The server checks every custom map before it's used (PUSH.clean).
+- Tested: the editor (new map, painting, opening Sunken Reef, the height tools, the checks), and Play it → the vote showed the test map → an Escort game on it. Publishing and the online vote with custom maps are not tested (they need the SQL and the redeploy).
+
 ## v1.82.756
 - **Beat Battle length is set by the clock, not the song:** Tug of war 4:00, Escort 5:00 (two halves of 2:15 + the 30 s sudden death). In a match, the host's 3 / 4 / 5 min sets the Tug of war length and Escort gets a minute more.
   - Match music: the queued songs play back to back, then random songs from the site's library when the queue runs out (or if there's none). At the final whistle the song fades out over 2 s. Host panel: "Play these, then random songs" / "Random songs from the library" / "No music".

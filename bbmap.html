@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Unholy Keys · Beat Battle map editor</title>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* The Beat Battle map editor: paint a map (walls, floor, the two bases, spawns), lay the amp's track, raise ground, add
+   health packs and scenery, check it, play it in practice, and publish it: published maps go into the map vote for everyone. */
+:root{color-scheme:dark;--bg:#0d0918;--panel:#17112a;--line:#2c2248;--ink:#ece8ff;--dim:#9d93c4;--pink:#FF3DA8;--cyan:#3DF2FF;--yel:#FFE83D;--ok:#4CE36B;--red:#ff5d6c;--R:#E8505B;--B:#3B7BE8}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:12px/1.4 Silkscreen,ui-monospace,monospace;overflow:hidden}
+#app{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr auto;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 8px;border-bottom:2px solid var(--line);background:var(--panel)}
+header h1{font-size:12px;margin:0 6px 0 0;color:var(--pink)}
+input,select,button{font:11px Silkscreen,monospace;background:#221a3a;color:var(--ink);border:2px solid var(--line);min-height:34px;padding:4px 8px}
+input[type=number]{width:58px}input#nm{width:150px}
+button{cursor:pointer}button:hover{border-color:var(--cyan)}button.on{border-color:var(--yel);color:var(--yel)}button.go{background:var(--pink);border-color:var(--pink);color:#160818}button.ok{background:var(--ok);border-color:var(--ok);color:#06210d}
+main{position:relative;display:grid;grid-template-columns:auto 1fr;min-height:0}
+#tools{display:flex;flex-direction:column;gap:4px;padding:6px;overflow:auto;background:var(--panel);border-right:2px solid var(--line);width:128px}
+#tools .h{color:var(--dim);font-size:9px;margin-top:6px}
+#tools button{display:flex;align-items:center;gap:6px;text-align:left;font-size:10px;min-height:32px;padding:3px 6px}
+#tools i{display:inline-block;width:14px;height:14px;border:1px solid #000;flex:none}
+#wrap{position:relative;overflow:auto;-webkit-overflow-scrolling:touch;background:#05030a}
+#cv{display:block;image-rendering:pixelated;touch-action:none;cursor:crosshair}
+footer{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 8px;border-top:2px solid var(--line);background:var(--panel);min-height:40px}
+#chk{flex:1;font-size:10px;color:var(--dim)}#chk b.bad{color:var(--red)}#chk b.good{color:var(--ok)}
+#hint{color:var(--yel);font-size:10px}
+@media (max-width:700px){#tools{width:96px}#tools button{font-size:9px}header h1{display:none}}
+#list{position:fixed;inset:10% 10%;z-index:50;background:var(--panel);border:3px solid var(--line);padding:12px;overflow:auto;display:none}#list.on{display:block}
+#list .it{display:flex;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}#list .it b{flex:1}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>&#9876; Beat Battle maps</h1>
+    <button id="bOpen">&#128194; Open</button><button id="bNew">&#10010; New</button>
+    <input id="nm" maxlength="28" placeholder="Map name" value="My map">
+    <select id="th" title="How it looks"><option value="">Arena</option><option value="mine">Mine</option><option value="sea">Underwater</option></select>
+    <label>W <input id="w" type="number" min="16" max="90" value="48"></label><label>H <input id="h" type="number" min="12" max="70" value="28"></label><button id="bSize">Resize</button>
+    <button id="bMir" class="on" title="Point-symmetric: whatever you do, the other half gets turned round for the other team">&#8635; Mirror ON</button>
+    <button id="bUndo">&#8630; Undo</button>
+    <button id="bZo">&#8722;</button><button id="bZi">&#10010;</button>
+    <button id="bSave" class="ok">&#128190; Save</button><button id="bPlay">&#9654; Play it</button><button id="bPub" class="go">&#127760; Publish</button>
+    <a href="venue.html?practice" style="color:var(--dim);margin-left:auto">&larr; Game</a>
+  </header>
+  <main>
+    <div id="tools"></div>
+    <div id="wrap"><canvas id="cv"></canvas></div>
+  </main>
+  <footer><span id="hint"></span><span id="chk"></span></footer>
+</div>
+<div id="list"></div>
+<script src="assets.js"></script>
+<script src="art.js"></script>
+<script src="supabase-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="accounts.js"></script>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);},PUSH=ART.PUSH,CTF=ART.CTF;
+var cv=$("cv"),g=cv.getContext("2d"),wrap=$("wrap");
+/* the map being edited */
+var M=null,S=18,TOOL="wall",MIR=true,UNDO=[],DIRTY=false;
+function blank(w,h){var t=[];for(var y=0;y<h;y++)for(var x=0;x<w;x++)t.push(x===0||y===0||x===w-1||y===h-1?"#":".");
+  var m={id:"",name:"My map",theme:"",w:w,h:h,t:t,lv:null,ramp:new Array(w*h).fill(0),path:[],packs:[],lamps:[],kelp:[],vents:[],pads:null,pub:""};
+  /* a starter: a base in each corner and a straight track, so it plays from the start */
+  var bw=5,bh=Math.min(7,h-4),by=Math.floor(h/2-bh/2);for(var yy=by;yy<by+bh;yy++)for(var xx=1;xx<=bw;xx++){m.t[yy*w+xx]="R";m.t[(h-1-yy)*w+(w-1-xx)]="B";}
+  [[2,0],[2,2],[3,1],[2,-2]].forEach(function(q){var sx=q[0],sy=Math.floor(h/2)+q[1];m.t[sy*w+sx]="r";m.t[(h-1-sy)*w+(w-1-sx)]="b";});
+  m.path=[[bw+1.5,h/2],[w-bw-1.5,h/2]];return m;}
+function fromBuiltIn(f){var m=f();var w=m.w,h=m.h;return{id:"",name:m.name+" (copy)",theme:m.theme||"",w:w,h:h,t:m.t.split(""),lv:m.lv?m.lv.split("").map(Number):null,ramp:new Array(w*h).fill(0),path:m.path.map(function(p){return p.slice();}),packs:(m.packs||[]).map(function(p){return p.slice();}),lamps:(m.lamps||[]).map(function(p){return p.slice();}),kelp:(m.kelp||[]).map(function(p){return p.slice();}),vents:(m.vents||[]).map(function(p){return p.slice();}),pads:m.pads?m.pads.map(function(p){return p.slice();}):null,pub:""};}
+function fromSaved(d){var w=d.w,h=d.h;return{id:d.id||"",name:d.name||"My map",theme:d.theme||"",w:w,h:h,t:String(d.t).split(""),lv:d.lv?String(d.lv).split("").map(Number):null,ramp:d.ramp?String(d.ramp).split("").map(Number):new Array(w*h).fill(0),path:(d.path||[]).map(function(p){return p.slice();}),packs:d.packs||[],lamps:d.lamps||[],kelp:d.kelp||[],vents:d.vents||[],pads:d.pads||null,pub:d.pub||""};}
+function out(){return{id:M.id,name:($("nm").value||"My map").slice(0,28),theme:M.theme,w:M.w,h:M.h,t:M.t.join(""),lv:M.lv?M.lv.join(""):"",ramp:M.ramp.join(""),path:M.path,packs:M.packs,lamps:M.lamps,kelp:M.kelp,vents:M.vents,pads:M.pads,pub:M.pub};}
+function game(){return PUSH.clean(out());}
+function snapshot(){UNDO.push(JSON.stringify(out()));if(UNDO.length>60)UNDO.shift();}
+
+/* ---------- tools ---------- */
+var TOOLS=[["Tiles"],["wall","Wall","#3a3058"],["floor","Floor","#1a1430"],["R","Red base","#3a1420"],["B","Blue base","#14243e"],["r","Red spawn","#E8505B"],["b","Blue spawn","#3B7BE8"],
+  ["Track"],["path","Track point","#8a8fa6"],["Height"],["lv0","Low ground","#0f2a45"],["lv1","Middle","#1a4466"],["lv2","High ground","#2a6684"],["ramp","Ramp","#cfd"],["Items"],["pack","Health pack","#4CE36B"],["padR","Red swap pad","#ff9aa2"],["padB","Blue swap pad","#9ac2ff"],
+  ["Scenery"],["lamp","Lamp","#FFD27A"],["kelp","Kelp","#3fbf6e"],["vent","Bubbles","#cfefff"],["erase","Erase item","#000"]];
+var HINT={wall:"Drag to paint walls.",floor:"Drag to clear walls.",R:"Paint RED's base (its room). Bots don't chase anyone in there.",B:"Paint BLUE's base.",r:"Where RED players appear. Put them inside RED's base.",b:"Where BLUE players appear.",
+  path:"Tap to add a point to the end of the track (RED's end first). Drag a point to move it. Tap a point twice quickly to delete it. The track's lane is cleared of walls when you check.",
+  lv0:"Paint the ground's height (it shows in the Underwater look). Then Build cliffs.",lv1:"Paint middle ground.",lv2:"Paint high ground.",ramp:"Mark where people can walk between heights: Build cliffs leaves these open.",
+  pack:"Tap to place / remove a health pack.",padR:"Tap inside RED's base: where RED switches fighter (auto if you don't place one).",padB:"Tap inside BLUE's base.",lamp:"Tap to place a lamp (Mine look).",kelp:"Tap to place kelp (Underwater look).",vent:"Tap to place a bubble vent (Underwater look).",erase:"Tap an item to remove it."};
+function toolsUi(){var T=$("tools");T.innerHTML="";TOOLS.forEach(function(t){if(t.length===1){var h=document.createElement("div");h.className="h";h.textContent=t[0];T.appendChild(h);return;}
+  var b=document.createElement("button");b.innerHTML='<i style="background:'+t[2]+'"></i>'+t[1];b.className=TOOL===t[0]?"on":"";b.onclick=function(){TOOL=t[0];toolsUi();$("hint").textContent=HINT[TOOL]||"";draw();};T.appendChild(b);});
+  var bc=document.createElement("button");bc.textContent="⛰ Build cliffs";bc.title="Walls along every edge between two heights, except ramps and the track's lane";bc.onclick=function(){snapshot();cliffs();check();draw();};T.appendChild(bc);
+  var bm=document.createElement("button");bm.textContent="↻ Mirror track";bm.title="Keep the track points on RED's half and add BLUE's half turned round, so both teams push the same distance";bm.onclick=function(){snapshot();mirrorTrack();check();draw();};T.appendChild(bm);
+  var bk=document.createElement("button");bk.textContent="✓ Check";bk.onclick=function(){check(true);draw();};T.appendChild(bk);}
+
+/* ---------- editing ---------- */
+function twin(x,y){return[M.w-1-x,M.h-1-y];}
+function swapT(c){return c==="R"?"B":c==="B"?"R":c==="r"?"b":c==="b"?"r":c;}
+function setTile(x,y,c){if(x<0||y<0||x>=M.w||y>=M.h)return;var edge=x===0||y===0||x===M.w-1||y===M.h-1;if(edge)c="#";M.t[y*M.w+x]=c;}
+function paintAt(x,y){var i=y*M.w+x;if(x<0||y<0||x>=M.w||y>=M.h)return;
+  if(TOOL==="wall"||TOOL==="floor"||TOOL==="R"||TOOL==="B"||TOOL==="r"||TOOL==="b"){var c=TOOL==="wall"?"#":TOOL==="floor"?".":TOOL;setTile(x,y,c);if(MIR){var q=twin(x,y);setTile(q[0],q[1],swapT(c));}}
+  else if(TOOL==="lv0"||TOOL==="lv1"||TOOL==="lv2"){if(!M.lv)M.lv=new Array(M.w*M.h).fill(0);var L=+TOOL.slice(2);M.lv[i]=L;if(MIR){var q2=twin(x,y);M.lv[q2[1]*M.w+q2[0]]=L;}}
+  else if(TOOL==="ramp"){M.ramp[i]=M.ramp[i]?0:1;if(MIR){var q3=twin(x,y);M.ramp[q3[1]*M.w+q3[0]]=M.ramp[i];}}
+  DIRTY=true;}
+function listFor(t){return t==="pack"?M.packs:t==="lamp"?M.lamps:t==="kelp"?M.kelp:t==="vent"?M.vents:null;}
+function nearIn(a,x,y,r){for(var i=0;i<a.length;i++)if(Math.hypot(a[i][0]-x,a[i][1]-y)<r)return i;return -1;}
+function itemAt(fx,fy){var L=listFor(TOOL);if(!L)return;var k=nearIn(L,fx,fy,0.8);if(k>=0){L.splice(k,1);if(MIR){var tw=[M.w-fx,M.h-fy],k2=nearIn(L,tw[0],tw[1],0.9);if(k2>=0)L.splice(k2,1);}}else{var p=[+fx.toFixed(1),+fy.toFixed(1)];L.push(p);if(MIR&&Math.hypot(p[0]-M.w/2,p[1]-M.h/2)>0.8)L.push([+(M.w-p[0]).toFixed(1),+(M.h-p[1]).toFixed(1)]);}DIRTY=true;}
+function eraseAt(fx,fy){[M.packs,M.lamps,M.kelp,M.vents].forEach(function(L){var k=nearIn(L,fx,fy,0.8);if(k>=0){var p=L[k];L.splice(k,1);if(MIR){var k2=nearIn(L,M.w-p[0],M.h-p[1],0.9);if(k2>=0)L.splice(k2,1);}}});DIRTY=true;}
+/* cliffs: a wall on every tile whose neighbour is lower, except ramps and the track's lane */
+function laneD(x,y){var P=M.path,dm=1e9;for(var i=0;i<P.length-1;i++){var a=P[i],b=P[i+1],vx=b[0]-a[0],vy=b[1]-a[1],L2=vx*vx+vy*vy||1,u=Math.max(0,Math.min(1,((x-a[0])*vx+(y-a[1])*vy)/L2));dm=Math.min(dm,Math.hypot(x-a[0]-vx*u,y-a[1]-vy*u));}return dm;}
+function cliffs(){if(!M.lv)return;var w=M.w,h=M.h,lv=function(x,y){return x<0||y<0||x>=w||y>=h?0:M.lv[y*w+x];};
+  for(var y=1;y<h-1;y++)for(var x=1;x<w-1;x++){var l=lv(x,y),i=y*w+x;if(M.ramp[i]||laneD(x+0.5,y+0.5)<1.9)continue;var c=M.t[i];if(c!=="."&&c!=="#")continue;M.t[i]=(l>lv(x+1,y)||l>lv(x-1,y)||l>lv(x,y+1)||l>lv(x,y-1))?"#":(c==="#"&&wasCliff(x,y)?".":c);}}
+function wasCliff(x,y){return false;}
+function clearLane(){for(var y=1;y<M.h-1;y++)for(var x=1;x<M.w-1;x++){var i=y*M.w+x;if(M.t[i]==="#"&&laneD(x+0.5,y+0.5)<1.9)M.t[i]=".";}}
+
+function mirrorTrack(){var cx=M.w/2,cy=M.h/2,half=M.path.filter(function(p,i){return i===0||(p[0]-cx)*(M.path[0][0]-cx)+(p[1]-cy)*(M.path[0][1]-cy)>0;});if(!half.length)return;
+  var last=half[half.length-1],tw=half.slice().reverse().map(function(p){return[+(M.w-p[0]).toFixed(1),+(M.h-p[1]).toFixed(1)];});if(Math.hypot(last[0]-tw[0][0],last[1]-tw[0][1])<0.3)tw.shift();M.path=half.concat(tw);DIRTY=true;}
+/* ---------- checking ---------- */
+var ISSUES=[];
+function check(loud){clearLane();var w=M.w,h=M.h,t=M.t,I=[];var cnt=function(c){return t.filter(function(q){return q===c;}).length;};
+  if(!cnt("R"))I.push("RED needs a base (paint Red base).");if(!cnt("B"))I.push("BLUE needs a base.");if(!cnt("r"))I.push("RED needs at least one spawn.");if(!cnt("b"))I.push("BLUE needs at least one spawn.");
+  if(M.path.length<2)I.push("Lay the track: at least 2 points.");else{var L=0;for(var k=1;k<M.path.length;k++)L+=Math.hypot(M.path[k][0]-M.path[k-1][0],M.path[k][1]-M.path[k-1][1]);if(L<12)I.push("The track is too short (at least 12 tiles).");
+    var near=function(p,c){var best=1e9;for(var y=0;y<h;y++)for(var x=0;x<w;x++){var q=t[y*w+x];if(q===c||q===c.toLowerCase())best=Math.min(best,Math.hypot(x+0.5-p[0],y+0.5-p[1]));}return best;};
+    if(near(M.path[0],"R")>near(M.path[0],"B"))I.push("The track should start at RED's end (its first point nearer RED's base).");}
+  /* can everyone get everywhere? from a red spawn to a blue spawn, and to every track point */
+  var si=t.indexOf("r");if(si>=0){var seen=new Uint8Array(w*h),q=[si];seen[si]=1;while(q.length){var c=q.pop(),cx=c%w,cy=(c/w)|0;[[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){var nx=cx+d[0],ny=cy+d[1];if(nx<0||ny<0||nx>=w||ny>=h)return;var ni=ny*w+nx;if(seen[ni]||t[ni]==="#")return;seen[ni]=1;q.push(ni);});}
+    var bi=t.indexOf("b");if(bi>=0&&!seen[bi])I.push("BLUE's spawn can't be reached from RED's: open a way through.");
+    M.path.forEach(function(p,k){var pi=Math.floor(p[1])*w+Math.floor(p[0]);if(pi>=0&&pi<w*h&&!seen[pi]&&t[pi]!=="#")I.push("Track point "+(k+1)+" can't be reached.");});}
+  if(!I.length&&!game())I.push("Something's off with the map (size or tiles).");
+  ISSUES=I;var el=$("chk");el.innerHTML=I.length?'<b class="bad">✕ '+I.length+' to fix:</b> '+I.map(function(s){return s.replace(/</g,"");}).join(" · "):'<b class="good">✓ Ready to play.</b> Track '+trackLen().toFixed(0)+' tiles ('+Math.round(trackLen()/1.06)+' s to push end to end, one pusher).';
+  return !I.length;}
+function trackLen(){var L=0;for(var k=1;k<M.path.length;k++)L+=Math.hypot(M.path[k][0]-M.path[k-1][0],M.path[k][1]-M.path[k-1][1]);return L;}
+
+/* ---------- drawing ---------- */
+function draw(){var w=M.w,h=M.h;cv.width=w*S;cv.height=h*S;g.imageSmoothingEnabled=false;var gm={name:"",theme:M.theme,w:w,h:h,t:M.t.join(""),lv:M.lv?M.lv.join(""):"",path:M.path.length>=2?M.path:[[0,0],[1,0]],packs:M.packs,lamps:M.lamps,kelp:M.kelp,vents:M.vents};
+  var I;try{I=PUSH.info(gm);}catch(e){return;}var v={s:S,ox:0,oy:0,X:function(x){return x*S;},Y:function(y){return y*S;},vw:cv.width,vh:cv.height,vt:0};
+  g.fillStyle="#05030a";g.fillRect(0,0,cv.width,cv.height);try{CTF.draw(g,gm,I,v,performance.now(),null);}catch(e){}if(M.path.length>=2)try{PUSH.drawTrack(g,I,v,null,performance.now());}catch(e){}
+  /* height: tinted in the height tools (the Underwater look shows it anyway) */
+  var hTool=TOOL==="lv0"||TOOL==="lv1"||TOOL==="lv2"||TOOL==="ramp";if(M.lv&&hTool&&M.theme!=="sea"){for(var y=0;y<h;y++)for(var x=0;x<w;x++){var L=M.lv[y*w+x];if(!L)continue;g.fillStyle=L===2?"rgba(255,255,255,.22)":"rgba(255,255,255,.1)";g.fillRect(x*S,y*S,S,S);}}
+  if(hTool)for(var y2=0;y2<h;y2++)for(var x2=0;x2<w;x2++)if(M.ramp[y2*w+x2]){g.fillStyle="rgba(200,255,220,.5)";for(var k=1;k<4;k++)g.fillRect(x2*S+2,y2*S+Math.round(k*S/4),S-4,2);}
+  /* spawns, packs, pads, track points */
+  for(var y3=0;y3<h;y3++)for(var x3=0;x3<w;x3++){var c=M.t[y3*w+x3];if(c==="r"||c==="b"){g.fillStyle=c==="r"?"#E8505B":"#3B7BE8";g.beginPath();g.arc(x3*S+S/2,y3*S+S/2,S*0.28,0,7);g.fill();}}
+  M.packs.forEach(function(p){g.fillStyle="#fff";g.fillRect(p[0]*S-S*0.35,p[1]*S-S*0.35,S*0.7,S*0.7);g.fillStyle="#E8505B";g.fillRect(p[0]*S-S*0.08,p[1]*S-S*0.25,S*0.16,S*0.5);g.fillRect(p[0]*S-S*0.25,p[1]*S-S*0.08,S*0.5,S*0.16);});
+  if(M.theme!=="mine")M.lamps.forEach(function(p){g.fillStyle="#FFD27A";g.fillRect(p[0]*S-3,p[1]*S-3,6,6);});
+  if(M.theme!=="sea"){M.kelp.forEach(function(p){g.fillStyle="#3fbf6e";g.fillRect(p[0]*S-2,p[1]*S-8,4,10);});M.vents.forEach(function(p){g.strokeStyle="#cfefff";g.beginPath();g.arc(p[0]*S,p[1]*S,4,0,7);g.stroke();});}
+  if(M.pads)M.pads.forEach(function(p,k){g.strokeStyle=k?"#9ac2ff":"#ff9aa2";g.lineWidth=2;g.strokeRect(p[0]*S-S*0.45,p[1]*S-S*0.3,S*0.9,S*0.6);g.fillStyle=g.strokeStyle;g.font="bold "+Math.max(8,S*0.4)+"px monospace";g.fillText("SWAP",p[0]*S-S*0.45,p[1]*S-S*0.4);});
+  M.path.forEach(function(p,k){g.fillStyle=k===0?"#E8505B":k===M.path.length-1?"#3B7BE8":"#F5C518";g.strokeStyle="#000";g.lineWidth=2;g.beginPath();g.arc(p[0]*S,p[1]*S,TOOL==="path"?S*0.38:S*0.22,0,7);g.fill();g.stroke();
+    if(TOOL==="path"){g.fillStyle="#000";g.font="bold "+Math.max(8,S*0.42)+"px monospace";g.textAlign="center";g.fillText(String(k+1),p[0]*S,p[1]*S+S*0.15);g.textAlign="left";}});}
+
+/* ---------- pointer ---------- */
+var drag=null,lastTap={t:0,k:-1};
+function cell(ev){var r=cv.getBoundingClientRect();return{fx:(ev.clientX-r.left)/r.width*M.w,fy:(ev.clientY-r.top)/r.height*M.h};}
+cv.addEventListener("pointerdown",function(ev){ev.preventDefault();cv.setPointerCapture(ev.pointerId);var c=cell(ev),x=Math.floor(c.fx),y=Math.floor(c.fy);snapshot();
+  if(TOOL==="path"){var k=nearIn(M.path,c.fx,c.fy,0.7);var now=Date.now();if(k>=0&&lastTap.k===k&&now-lastTap.t<400){M.path.splice(k,1);lastTap={t:0,k:-1};DIRTY=true;draw();check();return;}lastTap={t:now,k:k};
+    if(k>=0){drag={k:k};return;}var p=[Math.round(c.fx*2)/2,Math.round(c.fy*2)/2];M.path.push(p);if(MIR&&M.path.length>=1){/* the track mirrors as a whole: Mirror track rebuilds the far half */}DIRTY=true;drag={k:M.path.length-1};draw();check();return;}
+  if(TOOL==="pack"||TOOL==="lamp"||TOOL==="kelp"||TOOL==="vent"){itemAt(c.fx,c.fy);draw();return;}
+  if(TOOL==="erase"){eraseAt(c.fx,c.fy);draw();return;}
+  if(TOOL==="padR"||TOOL==="padB"){var want=TOOL==="padR"?"R":"B",tc=M.t[y*M.w+x];if(tc!==want&&tc!==want.toLowerCase()){$("hint").textContent="Put the swap pad inside "+(want==="R"?"RED":"BLUE")+"'s base.";return;}
+    if(!M.pads)M.pads=[null,null];var i0=want==="R"?0:1;M.pads[i0]=[x+0.5,y+0.5];if(MIR)M.pads[1-i0]=[M.w-x-0.5,M.h-y-0.5];if(!M.pads[0]||!M.pads[1])M.pads=M.pads[0]||M.pads[1]?M.pads:null;DIRTY=true;draw();return;}
+  if(TOOL==="ramp"){paintAt(x,y);draw();return;}
+  drag={paint:1};paintAt(x,y);draw();});
+cv.addEventListener("pointermove",function(ev){if(!drag)return;var c=cell(ev);if(drag.k!==undefined){M.path[drag.k]=[Math.max(0.5,Math.min(M.w-0.5,Math.round(c.fx*2)/2)),Math.max(0.5,Math.min(M.h-0.5,Math.round(c.fy*2)/2))];DIRTY=true;draw();return;}
+  if(drag.paint){paintAt(Math.floor(c.fx),Math.floor(c.fy));draw();}});
+window.addEventListener("pointerup",function(){if(drag){drag=null;check();draw();}});
+
+/* ---------- the buttons ---------- */
+$("bMir").onclick=function(){MIR=!MIR;this.classList.toggle("on",MIR);this.innerHTML=MIR?"&#8635; Mirror ON":"&#8635; Mirror off";};
+$("bUndo").onclick=function(){var s=UNDO.pop();if(!s)return;M=fromSaved(JSON.parse(s));sync();draw();check();};
+$("bZi").onclick=function(){S=Math.min(48,S+4);draw();};$("bZo").onclick=function(){S=Math.max(6,S-4);draw();};
+$("th").onchange=function(){snapshot();M.theme=this.value;DIRTY=true;draw();};
+$("bSize").onclick=function(){var w=Math.max(16,Math.min(90,+$("w").value||48)),h=Math.max(12,Math.min(70,+$("h").value||28));if(w===M.w&&h===M.h)return;snapshot();
+  var n=blank(w,h);for(var y=1;y<h-1;y++)for(var x=1;x<w-1;x++){n.t[y*w+x]=y<M.h-1&&x<M.w-1?M.t[y*M.w+x]:".";}n.lv=M.lv?n.t.map(function(_,i){var x=i%w,y=(i/w)|0;return x<M.w&&y<M.h?M.lv[y*M.w+x]:0;}):null;
+  ["path","packs","lamps","kelp","vents"].forEach(function(k){n[k]=M[k].filter(function(p){return p[0]<w&&p[1]<h;});});n.name=M.name;n.theme=M.theme;n.id=M.id;n.pub=M.pub;M=n;DIRTY=true;draw();check();};
+function sync(){$("nm").value=M.name;$("th").value=M.theme;$("w").value=M.w;$("h").value=M.h;}
+$("bNew").onclick=function(){if(DIRTY&&!confirm("Start a new map? Unsaved changes are lost."))return;M=blank(48,28);UNDO=[];DIRTY=false;sync();draw();check();};
+/* saved maps: this device (uk_bbmaps) */
+function local(){try{var a=JSON.parse(localStorage.getItem("uk_bbmaps")||"[]");return Array.isArray(a)?a:[];}catch(e){return[];}}
+function setLocal(a){try{localStorage.setItem("uk_bbmaps",JSON.stringify(a));return true;}catch(e){alert("Couldn't save: this device's storage is full.");return false;}}
+function save(){var o=out();if(!o.id)o.id="l"+Date.now().toString(36);M.id=o.id;M.name=o.name;var a=local().filter(function(x){return x.id!==o.id;});a.unshift(o);if(setLocal(a)){DIRTY=false;$("hint").textContent="Saved on this device. Your saved maps are in the vote when you host or practice; Publish to put it in everyone's vote.";}}
+$("bSave").onclick=function(){check();save();};
+$("bPlay").onclick=function(){if(!check(true)){$("hint").textContent="Fix the list at the bottom first.";return;}save();try{localStorage.setItem("uk_bbtest",JSON.stringify(game()));}catch(e){}window.open("venue.html?practice&bbtest=1","_blank");};
+$("bPub").onclick=function(){if(!check(true)){$("hint").textContent="Fix the list at the bottom first.";return;}save();var sb=window.ACCOUNT&&ACCOUNT.client&&ACCOUNT.client();if(!sb){$("hint").textContent="Publishing needs accounts (they're still loading, or off). Try again in a moment.";return;}
+  var gm=game(),by="";try{by=(localStorage.getItem("uk_name")||"").slice(0,24);}catch(e){}var row={name:gm.name,by_name:by,data:gm,updated_at:new Date().toISOString()};
+  var q=M.pub?sb.from("push_maps").update(row).eq("id",M.pub).select("id"):sb.from("push_maps").insert(row).select("id");
+  $("hint").textContent="Publishing...";q.then(function(r){if(r.error){$("hint").textContent="Couldn't publish: "+r.error.message+(/relation|does not exist/.test(r.error.message)?" (run supabase/push_maps.sql once in Supabase)":"");return;}var id=r.data&&r.data[0]&&r.data[0].id;if(id){M.pub=id;save();}$("hint").textContent="Published! It's in the map vote for everyone now.";}).catch(function(e){$("hint").textContent="Couldn't publish: "+(e&&e.message||e);});};
+/* open: the built-in maps, yours, published */
+$("bOpen").onclick=function(){var L=$("list");L.classList.add("on");L.innerHTML='<div style="display:flex;justify-content:space-between"><b>OPEN A MAP</b><button id="lc">&#10005;</button></div><div class="h" style="margin-top:8px;color:var(--dim)">BUILT IN (opens a copy)</div><div id="lb"></div><div class="h" style="margin-top:8px;color:var(--dim)">YOURS</div><div id="ly"></div><div class="h" style="margin-top:8px;color:var(--dim)">PUBLISHED</div><div id="lp">Loading...</div>';
+  $("lc").onclick=function(){L.classList.remove("on");};
+  var row=function(box,name,sub,open,del){var d=document.createElement("div");d.className="it";d.innerHTML='<b></b><span style="color:var(--dim)"></span>';d.querySelector("b").textContent=name;d.querySelector("span").textContent=sub||"";var o=document.createElement("button");o.textContent="Open";o.onclick=function(){if(DIRTY&&!confirm("Open this map? Unsaved changes are lost."))return;open();UNDO=[];DIRTY=false;sync();draw();check();L.classList.remove("on");};d.appendChild(o);if(del){var x=document.createElement("button");x.textContent="Delete";x.onclick=del;d.appendChild(x);}box.appendChild(d);};
+  PUSH.MAPS.forEach(function(f,i){row($("lb"),(PUSH.MAPNAMES||[])[i]||"Map "+(i+1),"",function(){M=fromBuiltIn(f);});});
+  local().forEach(function(m){row($("ly"),m.name,m.pub?"published":"",function(){M=fromSaved(m);},function(){if(!confirm("Delete "+m.name+" from this device?"))return;setLocal(local().filter(function(x){return x.id!==m.id;}));$("bOpen").onclick();});});
+  if(!local().length)$("ly").textContent="None yet.";
+  var sb=window.ACCOUNT&&ACCOUNT.client&&ACCOUNT.client();if(!sb){$("lp").textContent="Accounts are off or still loading.";return;}
+  sb.from("push_maps").select("id,name,by_name,data,updated_at").order("updated_at",{ascending:false}).limit(40).then(function(r){var lp=$("lp");lp.textContent="";if(r.error){lp.textContent="Couldn't load: "+r.error.message;return;}if(!r.data.length)lp.textContent="None yet.";
+    r.data.forEach(function(x){row(lp,x.name,x.by_name?"by "+x.by_name:"",function(){M=fromSaved(Object.assign({},x.data,{id:"",pub:""}));M.name=x.name+" (copy)";});});});};
+/* keyboard: Ctrl+Z, number keys for tools */
+window.addEventListener("keydown",function(e){if(e.target.tagName==="INPUT")return;if((e.ctrlKey||e.metaKey)&&e.key==="z"){e.preventDefault();$("bUndo").onclick();}});
+window.addEventListener("beforeunload",function(e){if(DIRTY){e.preventDefault();e.returnValue="";}});
+setInterval(function(){if(M&&(M.theme==="sea"||M.theme==="mine"))draw();},250);   /* kelp sways, lamps flicker */
+M=blank(48,28);sync();toolsUi();$("hint").textContent=HINT[TOOL];draw();check();
+window.ukBB=function(){return{map:out(),game:game(),issues:ISSUES};};   /* tests */
+})();
+</script>
+</body>
+</html>

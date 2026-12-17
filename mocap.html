@@ -60,6 +60,7 @@ select{font:11px Silkscreen,monospace;background:#221a3a;color:var(--ink);border
     <button id="bFlip" disabled>&#8644; Flip</button>
     <select id="sTimer" title="Time to get into position before recording starts"><option value="3">3 s</option><option value="5">5 s</option><option value="10" selected>10 s</option><option value="15">15 s</option></select>
     <button id="bRec" class="rec" disabled>&#9679; Record</button>
+    <select id="sWho" title="Who copies you: your own character or any hero"></select>
     <select id="sProp" title="The prop drawn where your coloured object is"><option value="">No prop</option><option value="sword">Sword</option><option value="orb">Orb</option><option value="stick">Glow stick</option><option value="mic">Mic</option></select>
     <button id="bPick" disabled title="Tap your coloured object in the camera view">&#127919; Pick prop colour</button>
   </nav>
@@ -76,6 +77,11 @@ var cv=$("char"),g=cv.getContext("2d"),vid=$("vid"),ov=$("ov"),og=ov.getContext(
 var LOOK=null;try{LOOK=ART.looks.unpack(localStorage.getItem("uk_look"));}catch(e){}
 if(!LOOK)try{LOOK=ART.looks.fromColor("#D354A0","You");}catch(e){}
 if(LOOK){LOOK=Object.assign({},LOOK);LOOK.held=0;}   /* no instrument on the back: the hands are what matter here */
+/* who copies you: your own character, or any Beat Battle hero (their own sprite, arms and all) */
+var MYLOOK=LOOK;(function(){var sel=$("sWho"),C=(window.UKHERO&&UKHERO.CAST)||{},P=ART.PUSH&&ART.PUSH.CLASSES||{},o=document.createElement("option");o.value="";o.textContent="You";sel.appendChild(o);
+  Object.keys(C).filter(function(k){return k.indexOf("~")<0;}).sort(function(a,b){var na=(P[a]&&P[a].name)||a,nb=(P[b]&&P[b].name)||b;return na.localeCompare(nb);}).forEach(function(k){var op=document.createElement("option");op.value=k;op.textContent=(P[k]&&P[k].name)||k;sel.appendChild(op);});
+  var last="";try{last=localStorage.getItem("uk_mocap_who")||"";}catch(e){}if(last&&C[last])sel.value=last;
+  var apply=function(){var v=sel.value;LOOK=v?{hero:v,team:"#E8505B"}:MYLOOK;try{localStorage.setItem("uk_mocap_who",v);}catch(e){}};apply();sel.onchange=apply;})();
 
 /* ---------- the pose, smoothed ---------- */
 var FRONT=true,stream=null,landmarker=null,camOn=false,lastTs=-1;
@@ -213,7 +219,7 @@ $("bClose").onclick=function(){closeEdit();say("");};
 function moves(){try{return JSON.parse(localStorage.getItem("uk_moves")||"[]")||[];}catch(e){return[];}}
 function setMoves(a){try{localStorage.setItem("uk_moves",JSON.stringify(a));}catch(e){say("Couldn't save: the phone's storage for this site is full. Delete or export an old move.");return false;}return true;}
 $("bSave").onclick=function(){if(!ED)return;var nm=(prompt("Name this move:",TAKE.name?TAKE.name+" cut":"My move "+(moves().length+1))||"").trim().slice(0,30);if(!nm)return;
-  var fr=TAKE.frames.slice(ED.a,ED.b+1),a=moves();a.unshift({id:"mv"+Date.now().toString(36),name:nm,fps:TAKE.fps,prop:TAKE.prop,frames:fr,at:Date.now()});
+  var fr=TAKE.frames.slice(ED.a,ED.b+1),a=moves();a.unshift({id:"mv"+Date.now().toString(36),name:nm,fps:TAKE.fps,prop:TAKE.prop,who:$("sWho").value||"",frames:fr,at:Date.now()});
   if(setMoves(a)){say("Saved \""+nm+"\" ("+(fr.length/TAKE.fps).toFixed(1)+" s). Cut another part, or close.");list();}};
 function list(){var box=$("moves");box.innerHTML="";moves().forEach(function(m,i){var r=document.createElement("div");r.className="mv";
   r.innerHTML='<b></b><span></span><button data-a="play" title="Play / cut">&#9654;</button><button data-a="ren">&#9998;</button><button data-a="exp" title="Share / export">&#11014;</button><button data-a="del">&#10005;</button>';

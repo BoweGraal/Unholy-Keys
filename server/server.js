@@ -356,24 +356,27 @@ function matchStart(code, o) { var r = rooms[code]; if (!r || !PUSH) return; rou
   var PS = partySplit(r); if (PS.hum.length >= 2 && PS.hum.length > PS.cap && !(o && o.humT)) { teamPickStart(code, "push", function(humT) { matchStart(code, Object.assign({}, o, { humT: humT })); }); return; }   /* more people than one team holds: pick teams first */
   var mtm = o && o.humT ? teamsFrom(PS.hum, PS.bot, o.humT) : matchTeams(r);
   r.match = { g: 0, wins: [0, 0], ms: intIn(o && o.ms, 60000, 600000, MATCH_GAME_MS), teams: mtm, unholy: !!(o && o.unholy) };
+  r.match.custom = (o && Array.isArray(o.maps) ? o.maps : []).slice(0, 10).map(function(x) { return PUSH.clean ? PUSH.clean(x) : null; }).filter(Boolean);   /* maps made in the map editor: in the vote with the built-in ones */
   broadcast(code, { type: "push-match", m: matchPublic(r.match), start: 1 }); setTimeout(function() { matchGame(code); }, 1500); }
 /* before each game of a match: the map / mode vote (Brian, Dec 16). Three options (map + Tug of war or Escort), 12 s, most votes wins
    (a tie or no votes: one of the leaders at random). Everyone in the room can vote; it ends early once every player has */
 var PVOTE_MS = 12000;
-function pvoteOpts() { var n = (PUSH.MAPS || [0]).length, maps = []; for (var i = 0; i < n; i++) maps.push(i); for (var k = maps.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)), t = maps[k]; maps[k] = maps[j]; maps[j] = t; }
-  var out = [], modes = ["tug", "escort"]; while (out.length < 3) { var mi = maps[out.length % maps.length], md = modes[Math.floor(Math.random() * 2)]; if (out.some(function(o) { return o.map === mi && o.mode === md; })) md = md === "tug" ? "escort" : "tug"; if (out.some(function(o) { return o.map === mi && o.mode === md; })) { maps.push(mi); continue; } out.push({ map: mi, mode: md }); } return out; }
+function pvoteOpts(m) { var n = (PUSH.MAPS || [0]).length, maps = []; for (var i = 0; i < n; i++) maps.push(i); ((m && m.custom) || []).forEach(function(c, k) { maps.push("c" + k); });
+  for (var k = maps.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)), t = maps[k]; maps[k] = maps[j]; maps[j] = t; }   /* three different maps, each Tug of war or Escort at random */
+  var pick = maps.slice(0, 3); while (pick.length < 3) pick.push(maps[pick.length % maps.length]);
+  return pick.map(function(mi, q) { var op = { map: mi, mode: Math.random() < 0.5 ? "tug" : "escort" }; if (q > 0 && pick[q - 1] === mi && op.mode === "tug") op.mode = "escort"; if (typeof mi === "string") { var cm = m.custom[+mi.slice(1)]; op.custom = cm; op.name = cm.name; } return op; }); }
 function pvoteSend(code, m, done) { var c = [0, 0, 0]; m.vote.v.forEach(function(i) { if (c[i] !== undefined) c[i]++; }); broadcast(code, { type: "pvote", opts: m.vote.opts, c: c, left: Math.max(0, m.vote.until - Date.now()), g: m.g + 1, win: done ? m.vote.win : -1 }); }
 function pvoteEnd(code) { var r = rooms[code], m = r && r.match; if (!m || !m.vote || m.vote.win >= 0) return; clearTimeout(m.vote.t); var c = [0, 0, 0]; m.vote.v.forEach(function(i) { if (c[i] !== undefined) c[i]++; }); var hi = Math.max.apply(null, c), lead = []; c.forEach(function(n, i) { if (n === hi) lead.push(i); });
   m.vote.win = lead[Math.floor(Math.random() * lead.length)]; m.pick = m.vote.opts[m.vote.win]; pvoteSend(code, m, true); var vv = m.vote; setTimeout(function() { if (m.vote === vv) { m.vote = null; matchGameGo(code); } }, 2200); }
 function matchGame(code) { var r = rooms[code], m = r && r.match; if (!m || m.over) return; if (!PUSH.MAPS) return matchGameGo(code);
-  m.vote = { opts: pvoteOpts(), v: new Map(), until: Date.now() + PVOTE_MS, win: -1 }; m.vote.t = setTimeout(function() { pvoteEnd(code); }, PVOTE_MS); pvoteSend(code, m, false); }
+  m.vote = { opts: pvoteOpts(m), v: new Map(), until: Date.now() + PVOTE_MS, win: -1 }; m.vote.t = setTimeout(function() { pvoteEnd(code); }, PVOTE_MS); pvoteSend(code, m, false); }
 function matchGameGo(code) { var r = rooms[code], m = r && r.match; if (!m || m.over) return; m.pmode = m.pick ? m.pick.mode : "tug";
   m.g++; setImmediate(function() { stageForGame(code); }); roundStop(r); if (r.round && r.round.push && r.round.push.timer) clearInterval(r.round.push.timer);
   r.roundN = (r.roundN || 0) + 1; var cd = PUSH.PICK_MS || 20000, beats = []; for (var b = 0; b < m.ms; b += 500) beats.push(b);   /* no song needed: a 120 bpm beat for the on-the-beat crits */
   var rd = r.round = { n: r.roundN, mode: "push", isBattle: false, tug: { s: [0, 0], done: false }, title: "BEAT BATTLE · Game " + m.g + (m.pmode === "escort" ? " · ESCORT" : ""), phase: "countdown", chart: { bpm: 120, dur: m.ms, gameMs: m.ms, beats: beats, steps: [], arrows: 0, peaks: [], drop: 0, keys: [], sections: [], hand: 0 },
     startAt: Date.now() + cd, ts0: null, playAt: 0, votes: new Map(), dancers: [], tick: null, timer: null, match: m };
   r.viewers.forEach(function(v) { v.roundScore = 0; v.roundBase = 0; v.danced = false; });
-  var pmp = PUSH.mapFor ? PUSH.mapFor(m.pick ? m.pick.map : (m.g || 1) - 1) : PUSH.defaultMap(), pmi = PUSH.info(pmp), pids = []; r.viewers.forEach(function(v, id) { if (!(v.ws && v.ws.watch) && id !== r.perfHostId) pids.push(id); });   /* the performing host rides the amp: no fighter */
+  var pmp = m.pick && typeof m.pick.map === "string" && m.pick.custom ? JSON.parse(JSON.stringify(m.pick.custom)) : PUSH.mapFor ? PUSH.mapFor(m.pick ? m.pick.map : (m.g || 1) - 1) : PUSH.defaultMap(), pmi = PUSH.info(pmp), pids = []; r.viewers.forEach(function(v, id) { if (!(v.ws && v.ws.watch) && id !== r.perfHostId) pids.push(id); });   /* the performing host rides the amp: no fighter */
   /* the game's length is the clock, not the music (Brian, Dec 16): the match length on tug-of-war maps, a minute more on an escort map (two halves + sudden death) */
   var gms = PUSH.lenFor ? PUSH.lenFor(m.pmode, m.ms) : m.ms; rd.gms = gms; if (gms > m.ms) { for (var b2 = m.ms; b2 < gms; b2 += 500) rd.chart.beats.push(b2); } rd.chart.dur = rd.chart.gameMs = gms;
   var st = PUSH.newState(pmi, []); st.unholy = !!m.unholy; st.gameMs = gms; st.pmode = m.pmode;   /* an escort map sets its halves from the game length */ pids.forEach(function(id) { if (m.teams[id] === undefined) m.teams[id] = PUSH.teamOf({ teams: m.teams }, id); st.teams[id] = m.teams[id]; });   /* the same teams every game */
@@ -723,7 +726,7 @@ var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.756";
+var VERSION = "1.82.759";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);
