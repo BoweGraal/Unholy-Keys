@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.755
+- Motion capture: your character **turns all 8 ways** as you turn: front, front-left/right, side, back-left/right and back. It reads how your shoulders turn in depth, and uses your nose to tell front from back. It's sticky near the edges between two ways so it doesn't flicker. With your back to the camera, your arms and legs land on the right sides. Saved moves record the facing too.
+- Tested with a fake 3D body turned through all 8 angles: each landed on the right way, and a raised arm stayed on the correct side of the screen. Side-on, the far arm hides behind the body. Not tested with a real camera.
+
 ## v1.82.754
 - **New Beat Battle map: Sunken Reef** (underwater, 60 × 44, on the diagonal). RED's dome is top-left, BLUE's bottom-right.
   - Elevation: each base sits on a high terrace, and the reef steps down two rock cliffs to the deep trench in the middle (a wreck lies there). The sand gets darker the deeper it goes. Cliffs are solid with a face that drops to the level below; ramps have steps cut in. Each side has the track's lane plus four more ramps.
