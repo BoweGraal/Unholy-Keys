@@ -9,9 +9,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Unholy Keys">
 <title>Unholy Keys</title>
-<script src="dlg.js?v=1.82.777"></script>
-<script src="music-guard.js?v=1.82.777"></script>
-<script src="perf.js?v=1.82.777"></script>
+<script src="dlg.js?v=1.82.783"></script>
+<script src="music-guard.js?v=1.82.783"></script>
+<script src="perf.js?v=1.82.783"></script>
 <script>/* opening the site lands on the main menu (venue.html), on a PC as well as a phone. The studio (this page) opens with ?studio,
    or ?host, ?instrument, ?guest etc. (the main menu's Studio button, hosting, the phone instrument) */
 (function(){try{var q=location.search;
@@ -58,22 +58,22 @@
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="chip.js?v=1.82.777"></script>
-<script src="gfx.js?v=1.82.777"></script>
-<script src="px8.js?v=1.82.777"></script>
-<script src="assets.js?v=1.82.777"></script>
-<script src="art.js?v=1.82.777"></script>
-<script src="osk.js?v=1.82.777"></script>
-<script src="kit.js?v=1.82.777"></script>
-<script src="slots-world.js?v=1.82.777"></script>
-<script src="qr.js?v=1.82.777"></script>
-<script src="voice.js?v=1.82.777"></script>
-<script src="instruments.js?v=1.82.777"></script>
-<script src="hero.js?v=1.82.777"></script>
-<script src="inv.js?v=1.82.777"></script>
-<script src="world.js?v=1.82.777"></script>
-<script src="shop.js?v=1.82.777"></script>
-<script src="kart.js?v=1.82.777"></script>
+<script src="chip.js?v=1.82.783"></script>
+<script src="gfx.js?v=1.82.783"></script>
+<script src="px8.js?v=1.82.783"></script>
+<script src="assets.js?v=1.82.783"></script>
+<script src="art.js?v=1.82.783"></script>
+<script src="osk.js?v=1.82.783"></script>
+<script src="kit.js?v=1.82.783"></script>
+<script src="slots-world.js?v=1.82.783"></script>
+<script src="qr.js?v=1.82.783"></script>
+<script src="voice.js?v=1.82.783"></script>
+<script src="instruments.js?v=1.82.783"></script>
+<script src="hero.js?v=1.82.783"></script>
+<script src="inv.js?v=1.82.783"></script>
+<script src="world.js?v=1.82.783"></script>
+<script src="shop.js?v=1.82.783"></script>
+<script src="kart.js?v=1.82.783"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -1860,6 +1860,8 @@ var instCol="all";try{var _ic=localStorage.getItem("uk_inst_col");if(_ic&&COLS.s
 var allInst=[],keyMap={};
 CATS.forEach(function(cat){cat.items.forEach(function(ins){ins.cat=cat.id;ins.catC=cat.c;ins.acC=cat.ac;allInst.push(ins);if(ins.key)keyMap[ins.key]=ins.id;});});
 function findInst(id){for(var i=0;i<allInst.length;i++)if(allInst[i].id===id)return allInst[i];return null;}
+/* an instrument by its id, or by its name in the bag / shop ("violin", "electric guitar"): the first version of it */
+function instByBase(b){if(!b)return null;if(findInst(b))return b;if(!window.UKPERF||!UKPERF.baseOf)return null;for(var i=0;i<allInst.length;i++)if(UKPERF.baseOf(allInst[i].id,allInst[i].l)===b)return allInst[i].id;return null;}
 
 var S={root:0,scale:"Major",oct:4,map:"linear",vol:.5,tempo:600,mode:"sustain",eng:"violin",fxR:0,fxC:0,fxDi:0,pdWah:0,pdDly:0,pdTre:0,pdCrush:0,power:0.6};
 var altRoot=0,altScale="Natural minor",altOct=4,onAlt=false,altOn=false,altAuto=false;   /* altAuto: Alt was ticked for you by a two-key song name (untick again for the next song that has one key) */   /* altOn: the alt key is off until you tick "Alt"; then Shift swaps to it */
@@ -2170,7 +2172,7 @@ if(GUEST)(function(){var q=new URLSearchParams(location.search),rt=+q.get("root"
      another page (a hall reverb, an echo) carried over while the picker still said Studio */
   function cleanFx(){var idx=activePerfPreset>=0&&PERF_PRESETS[activePerfPreset]?activePerfPreset:DEF_PRESET(),pr=PERF_PRESETS[idx],pd=pr.pd||{};
     S.fxR=pr.rv.wet;S.fxC=pr.ch.wet;S.fxDi=pr.dt.wet;S.pdWah=pd.wah||0;S.pdDly=pd.dly||0;S.pdTre=pd.tre||0;S.pdCrush=pd.crush||0;try{applyPerfPreset(idx);}catch(e){}}
-  function go(){audible();cleanFx();GUEST_FS=false;if(ins&&findInst(ins))try{selInst(ins);}catch(e){}try{enterMobile();}catch(e){}key(rt,sc);topBtns();}
+  function go(){audible();cleanFx();GUEST_FS=false;var insId=instByBase(ins);if(insId)try{selInst(insId);}catch(e){}try{enterMobile();}catch(e){}key(rt,sc);topBtns();}
   if(document.readyState!=="loading")setTimeout(go,0);else document.addEventListener("DOMContentLoaded",function(){setTimeout(go,0);});})();   /* once the whole page script has run */
 var GUEST_FS=true;
 document.addEventListener("DOMContentLoaded",function(){if(window.UKOSK){var sn=document.getElementById("stageName");if(sn)UKOSK.attach(sn,{go:"DONE"});}});
@@ -2185,7 +2187,7 @@ if(MBLINK)(function(){var o=document.createElement("div");o.id="mbStart";
     "#mbStartBtn{width:100%;padding:18px;border:0;color:#fff;background:#c8407e;font:700 20px Silkscreen,ui-monospace,monospace;cursor:pointer;box-shadow:inset -4px -4px 0 #8d2a58,inset 4px 4px 0 #e46aa1;clip-path:polygon(4px 0,calc(100% - 4px) 0,100% 4px,100% calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,0 calc(100% - 4px),0 4px)}"+
     "#mbStartBtn:active{transform:translateY(2px)}#mbStart small{color:#a6a0c4;font:600 13px system-ui}#mbStart a{color:#a6a0c4;font:700 12px Silkscreen,ui-monospace,monospace;text-decoration:none}";
   document.head.appendChild(st);
-  function go(){document.body.appendChild(o);document.getElementById("mbStartBtn").onclick=function(){o.remove();enterMobile();};}
+  function go(){document.body.appendChild(o);document.getElementById("mbStartBtn").onclick=function(){o.remove();var q=new URLSearchParams(location.search),bi=instByBase(q.get("inst"));if(bi)try{selInst(bi);}catch(e){}enterMobile();if(q.has("pick"))setTimeout(function(){try{pkOpen();}catch(e){}},300);};}   /* from the bag: &inst=<instrument> plays it, &pick opens the picker of every instrument */
   if(document.body)go();else document.addEventListener("DOMContentLoaded",go);})();
 document.getElementById("ytQ").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();YT.search();}});
 
@@ -2460,7 +2462,7 @@ function mbCycleMode(){var idx=mbModeOrder.indexOf(S.mode);S.mode=mbModeOrder[(i
    held, the same as holding arrow keys. Sliding onto the next key switches note. Left: five zones; hold one
    for a higher group of notes (the same groups as Space, D, Space+D, Space+E and Space+3 on a keyboard). No finger on
    a zone plays the root group. Top: octave down / up, your 9 hotkey favourites, fullscreen. */
-var MB_ZONES=[{reg:"space+3",n:6,k:"3"},{reg:"space+e",n:5,k:"E"},{reg:"d",n:3,k:"D"},{reg:"space+d",n:4,k:"S+D"},{reg:"space",n:2,k:"SPACE"}];   /* D is the side button; D and Space held together is both */
+var MB_ZONES=[{reg:"space+3",n:6,k:"3"},{reg:"space+e",n:5,k:"E"},{reg:"d",n:3,k:"D",big:1},{reg:"space",n:2,k:"SPACE",big:1}];   /* Space+D (Brian, Dec 17): no zone of its own any more: hold D and Space together, two fingers, like the keys. D and Space are the big ones */
 var MB_ANG={right:0,down:Math.PI/2,left:Math.PI,up:-Math.PI/2};
 var mbZ={held:[],reg:"none"},mbP={id:null,dir:null};
 function mbReg(){return mbZ.reg||"none";}
@@ -2480,7 +2482,7 @@ function mbSortSlide(){var sl=document.getElementById("mb-slide");if(!sl)return;
 function mbNoteName(reg,dir){var m=layout[reg+"-"+dir];return m===undefined?"":m2n(m);}
 function mbPaint(){if(window.mbKeyLbl)try{mbKeyLbl();}catch(e){}
   if(!mobileOn)return;var reg=mbReg();if(reg==="none")try{reg=getMod()||"none";}catch(e){}var clr=RCLR[reg]||"#7F77DD";   /* a zone held on the keyboard (Space, D, E, 3: a computer on stage) shows too */
-  Array.prototype.forEach.call(document.querySelectorAll("#mb-slide .mb-seg"),function(z){var zr=z.getAttribute("data-reg");z.classList.toggle("on",zr===reg);z.style.setProperty("--sc",RCLR[zr]||"#7F77DD");
+  Array.prototype.forEach.call(document.querySelectorAll("#mb-slide .mb-seg"),function(z){var zr=z.getAttribute("data-reg");z.classList.toggle("on",zr===reg||reg==="space+d"&&(zr==="d"||zr==="space"));z.style.setProperty("--sc",RCLR[zr]||"#7F77DD");
     z.querySelector("span").textContent=["up","left","down","right"].map(function(d){return mbNoteName(zr,d);}).join(" ");});
   mbSortSlide();
   DIRS.forEach(function(d){var el=document.getElementById("mb-l-"+d);el.innerHTML=mbNoteName(reg,d)+"<small>"+DARR[d]+"</small>";el.style.color=mbP.dir===d?"#fff":clr;});
@@ -2518,18 +2520,23 @@ var MB_RELEASE=500;   /* ms after letting go before it falls back to root: time 
 function initMobileSlider(){
   try{var rs=document.documentElement.style;rs.setProperty("--uiStick","url("+ART.UI.stick("#7F77DD")+")");rs.setProperty("--uiKnob","url("+ART.UI.knob("#E85AA8")+")");}catch(x){}
   var zc=document.getElementById("mb-zones"),sl=document.createElement("div");sl.id="mb-slide";zc.appendChild(sl);
-  MB_ZONES.map(function(z){return z.reg;}).forEach(function(r){   /* no ROOT button: root is what plays when you're not holding a zone */var z=MB_ZONES.filter(function(q){return q.reg===r;})[0],d=document.createElement("div");d.className="mb-seg";d.setAttribute("data-reg",r);d.innerHTML="<b>"+(z?z.k:"ROOT")+"</b><span></span>";sl.appendChild(d);});
+  MB_ZONES.map(function(z){return z.reg;}).forEach(function(r){   /* no ROOT button: root is what plays when you're not holding a zone */var z=MB_ZONES.filter(function(q){return q.reg===r;})[0],d=document.createElement("div");d.className="mb-seg";d.setAttribute("data-reg",r);if(z&&z.big)d.style.flex="1.8 1 0";d.innerHTML="<b>"+(z?z.k:"ROOT")+"</b><span></span>";sl.appendChild(d);});
   /* hold a zone (slide along to change) while you play; let go and it's back to root (Brian, Dec 2026: it used to stay on) */
   function segAt(e){var segs=sl.querySelectorAll(".mb-seg"),best=null,bd=1e9,vert=sl.clientHeight>sl.clientWidth;for(var i=0;i<segs.length;i++){var r=segs[i].getBoundingClientRect(),dd=vert?Math.abs(e.clientY-(r.top+r.height/2)):Math.abs(e.clientX-(r.left+r.width/2));if(dd<bd){bd=dd;best=segs[i];}}return best?best.getAttribute("data-reg"):null;}
-  var slId=null,slT=null,slWant=null,slRel=null;
+  /* every finger on the zones counts (Brian, Dec 17): D and Space held together is Space+D; otherwise the zone touched last. A sliding
+     finger only changes its zone once it settles (~0.1 s), so the ones you cross never play; all fingers off: back to root after a beat */
+  var PT={},PO=0,slT=null,slWant=null,slRel=null,slId=null;
+  function eff(){var L=Object.keys(PT).map(function(k){return PT[k];}).filter(function(x){return x&&x.r;});if(!L.length)return null;var has=function(r){return L.some(function(x){return x.r===r;});};
+    if(has("d")&&has("space"))return"space+d";L.sort(function(a,b){return b.o-a.o;});return L[0].r;}
   window.__mbZoneFlush=function(){if(slRel&&slId===null){clearTimeout(slRel);slRel=null;if(mbZ.reg!=="none"){mbZ.reg="none";mbApplyMods();}}};
-  window.__mbZonePending=function(){return !!slWant;};
-  function slApply(r){clearTimeout(slT);slT=null;slWant=null;if(r&&r!==mbZ.reg){mbZ.reg=r;if(window.__mbKeyPend)window.__mbKeyPend();mbApplyMods();}}   /* a key move waiting on this zone lands with it: one note change, not two */
-  /* first touch: right away. Sliding: only once the finger settles on a zone (~0.1 s), so the ones you cross on the way never play */
-  function slSet(e,now){var r=segAt(e);if(!r)return;if(now){slApply(r);return;}if(r===mbZ.reg){clearTimeout(slT);slT=null;slWant=null;return;}if(r===slWant)return;slWant=r;clearTimeout(slT);slT=setTimeout(function(){if(slId!==null)slApply(r);},MB_SETTLE);}
-  sl.addEventListener("pointerdown",function(e){e.preventDefault();initAudio();slId=e.pointerId;clearTimeout(slRel);slRel=null;try{sl.setPointerCapture(e.pointerId);}catch(x){}slSet(e,true);});
-  sl.addEventListener("pointermove",function(e){if(e.pointerId===slId)slSet(e);});
-  ["pointerup","pointercancel","lostpointercapture"].forEach(function(ev){sl.addEventListener(ev,function(e){if(e.pointerId===slId){slId=null;clearTimeout(slT);slT=null;slWant=null;clearTimeout(slRel);slRel=setTimeout(function(){slRel=null;if(slId===null&&mbZ.reg!=="none"){mbZ.reg="none";mbApplyMods();}},MB_RELEASE);}});});
+  window.__mbZonePending=function(){return !!slWant;};window.__mbZoneReg=function(){return mbZ.reg;};   /* tests */
+  function slApply(){clearTimeout(slT);slT=null;slWant=null;var r=eff();if(r&&r!==mbZ.reg){mbZ.reg=r;if(window.__mbKeyPend)window.__mbKeyPend();mbApplyMods();}}   /* a key move waiting on this zone lands with it: one note change, not two */
+  function slSet(e,now){var r=segAt(e),p=PT[e.pointerId];if(!r||!p)return;if(now){p.r=r;p.o=++PO;slApply();return;}if(r===p.r){if(p.want){p.want=null;clearTimeout(p.t);slWant=null;}return;}if(r===p.want)return;p.want=r;slWant=r;clearTimeout(p.t);
+    p.t=setTimeout(function(){if(PT[e.pointerId]===p){p.r=r;p.o=++PO;p.want=null;slApply();}},MB_SETTLE);}
+  sl.addEventListener("pointerdown",function(e){e.preventDefault();initAudio();PT[e.pointerId]={r:null,o:0};slId=e.pointerId;clearTimeout(slRel);slRel=null;try{sl.setPointerCapture(e.pointerId);}catch(x){}slSet(e,true);});
+  sl.addEventListener("pointermove",function(e){if(PT[e.pointerId])slSet(e);});
+  ["pointerup","pointercancel","lostpointercapture"].forEach(function(ev){sl.addEventListener(ev,function(e){var p=PT[e.pointerId];if(!p)return;clearTimeout(p.t);delete PT[e.pointerId];slWant=null;
+    if(Object.keys(PT).length){slApply();return;}slId=null;clearTimeout(slRel);slRel=setTimeout(function(){slRel=null;if(slId===null&&mbZ.reg!=="none"){mbZ.reg="none";mbApplyMods();}},MB_RELEASE);});});
   var pad=document.getElementById("mb-pad");
   pad.addEventListener("pointerdown",function(e){e.preventDefault();initAudio();var d=mbKeyAt(e);if(!d)return;try{pad.setPointerCapture(e.pointerId);}catch(x){}
     delete mbK[e.pointerId];mbOrd=mbOrd.filter(function(p){return p!=e.pointerId;});mbK[e.pointerId]=d;mbOrd.push(e.pointerId);mbKeys();});
@@ -4673,7 +4680,7 @@ var PK_FAMS=[
   {id:"mallet",l:"Mallets & Bells",k:"mallets glock steeldrum kalimba musicbox bells glasses",c:"#1D9E75"},
   {id:"drum",l:"Drums & Perc",k:"drum timpani",c:"#C8407E"},
   {id:"voice",l:"Voices",k:"voice choir",c:"#D354A0"}];
-var PK_KL={grand:"Grand piano",upright:"Upright",organ:"Organ",pipeorgan:"Pipe organ",epiano:"Electric piano",harpsichord:"Harpsichord",accordion:"Accordion",synth:"Synth",keytar:"Keytar",chip:"8-bit",djdeck:"DJ / EDM",acoustic:"Acoustic",electric:"Electric",metal:"Distortion",jazzguitar:"Jazz",bass:"Bass",banjo:"Banjo / lute",sitar:"Sitar",shamisen:"Shamisen",violin:"Violin",cello:"Cello",contrabass:"Double bass",harp:"Harp",zither:"Zither / koto",trumpet:"Trumpet",trombone:"Trombone",horn:"Horn",tuba:"Tuba",sax:"Sax",flute:"Flute",clarinet:"Clarinet",bassoon:"Bassoon / oboe",panflute:"Pan flute",ocarina:"Ocarina",harmonica:"Harmonica",bagpipe:"Bagpipe",whistle:"Whistle",bottle:"Bottle",mallets:"Marimba / vibes",glock:"Glockenspiel",steeldrum:"Steel drum",kalimba:"Kalimba",musicbox:"Music box",bells:"Bells",glasses:"Glass",drum:"Drums",timpani:"Timpani",voice:"Voice",choir:"Choir"};
+var PK_KL={koto:"Koto",dantranh:"Dan tranh",strumstick:"Strumstick",oboe:"Oboe",recorder:"Recorder",shanai:"Shanai",shakuhachi:"Shakuhachi",viola:"Viola",strings:"String section",brass:"Brass section",xylophone:"Xylophone",marimba:"Marimba",vibraphone:"Vibraphone",harmonium:"Harmonium",clavinet:"Clavinet",celesta:"Celesta",sampler:"Sampler",fxrack:"FX",grand:"Grand piano",upright:"Upright",organ:"Organ",pipeorgan:"Pipe organ",epiano:"Electric piano",harpsichord:"Harpsichord",accordion:"Accordion",synth:"Synth",keytar:"Keytar",chip:"8-bit",djdeck:"DJ / EDM",acoustic:"Acoustic",electric:"Electric",metal:"Distortion",jazzguitar:"Jazz",bass:"Bass",banjo:"Banjo / lute",sitar:"Sitar",shamisen:"Shamisen",violin:"Violin",cello:"Cello",contrabass:"Double bass",harp:"Harp",zither:"Zither / koto",trumpet:"Trumpet",trombone:"Trombone",horn:"Horn",tuba:"Tuba",sax:"Sax",flute:"Flute",clarinet:"Clarinet",bassoon:"Bassoon / oboe",panflute:"Pan flute",ocarina:"Ocarina",harmonica:"Harmonica",bagpipe:"Bagpipe",whistle:"Whistle",bottle:"Bottle",mallets:"Marimba / vibes",glock:"Glockenspiel",steeldrum:"Steel drum",kalimba:"Kalimba",musicbox:"Music box",bells:"Bells",glasses:"Glass",drum:"Drums",timpani:"Timpani",voice:"Voice",choir:"Choir"};
 var PK_GROUP={grand:"piano",upright:"piano",harpsichord:"piano",epiano:"epiano",organ:"organ",pipeorgan:"organ",accordion:"reed",harmonica:"reed",bagpipe:"reed",
   synth:"synth",keytar:"synth",chip:"synth",djdeck:"synth",electric:"eguitar",metal:"eguitar",jazzguitar:"eguitar",acoustic:"acguitar",banjo:"acguitar",sitar:"acguitar",shamisen:"acguitar",zither:"acguitar",harp:"acguitar",
   bass:"bass",violin:"bowed",cello:"bowed",contrabass:"bowed",trumpet:"brass",trombone:"brass",horn:"brass",tuba:"brass",sax:"sax",clarinet:"sax",bassoon:"sax",
@@ -4724,6 +4731,9 @@ function pkDemo(force,done){
 }
 function pkUse(id,fx){selInst(id);if(fx!==undefined&&fx!==null){initAudio();applyPerfPreset(fx);}}
 function pkRender(){
+  /* same page as before (another version of the same instrument, a sound, a filter on the same list): stay where you were scrolled (Brian, Dec 17) */
+  var ob=document.getElementById("pkBody"),oldTop=ob?ob.scrollTop:0,ci=PK.view==="inst"?findInst(PK.id):null,sig=PK.view+"|"+(ci?pkBase(ci):(PK.fam||"")+"|"+PK.q);
+  var keep=PK._sig===sig;PK._sig=sig;
   var root=document.getElementById("ukPick");root.innerHTML="";
   var top=pkEl("div","pkTop"),back=pkEl("button","","&#9664; Back"),title=pkEl("div","pkTitle"),x=pkEl("button","","&#10005;");
   back.id="pkBack";x.id="pkClose";
@@ -4741,7 +4751,7 @@ function pkRender(){
   }
   var body=pkEl("div","pkBody");body.id="pkBody";
   if(PK.view==="fam")pkFamView(root,body);else if(PK.view==="list")pkListView(root,body);else if(PK.view==="fav")pkFavView(body);else pkInstView(body);
-  root.appendChild(body);
+  root.appendChild(body);if(keep&&oldTop)body.scrollTop=oldTop;
 }
 function pkFamView(root,body){
   var cnt={};allInst.forEach(function(i){var f=pkFamOf(i).id;cnt[f]=(cnt[f]||0)+1;});
@@ -4762,6 +4772,9 @@ function pkListView(root,body){
   /* the filters: collection, then type, counted against everything else that is set */
   var base=allInst.filter(function(ins){return(!PK.fam||q||pkFamOf(ins).id===PK.fam)&&(!q||(ins.l+" "+PK_KL[pkKind(ins)]+" "+pkFamOf(ins).l+(ins.chip?" chiptune chip 8-bit "+ins.chip.d:"")).toLowerCase().indexOf(q)>=0);});
   var cc={},kc={};base.forEach(function(i){if(PK.kind==="all"||pkKind(i)===PK.kind)cc[i.col]=(cc[i.col]||0)+1;if(PK.col==="all"||i.col===PK.col){var k=pkKind(i);kc[k]=(kc[k]||0)+1;}});
+  /* the family is a filter too, shown first (Brian, Dec 17: "All collections, All types" didn't look like everything: it was still only Woodwinds) */
+  if(!q){var fc={};allInst.forEach(function(i){var f=pkFamOf(i).id;fc[f]=(fc[f]||0)+1;});var famItems=[{id:"all",l:"All families",n:allInst.length}];PK_FAMS.forEach(function(f){if(fc[f.id])famItems.push({id:f.id,l:f.l,n:fc[f.id]});});
+    pkChips(root,famItems,PK.fam||"all",function(v){PK.fam=v==="all"?null:v;PK.kind="all";pkRender();},"fam");}
   var colItems=[{id:"all",l:"All collections"}];COLS.forEach(function(c){if(c.id!=="all"&&cc[c.id])colItems.push({id:c.id,l:c.l,n:cc[c.id]});});
   if(colItems.length>2||PK.col!=="all")pkChips(root,colItems,PK.col,function(v){PK.col=v;pkRender();},"col");
   var kinds=Object.keys(kc).sort(function(a,b){return kc[b]-kc[a];});
@@ -4783,7 +4796,7 @@ function pkInstView(body){
   var ins=findInst(PK.id);if(!ins){PK.view="list";pkRender();return;}
   var base=pkBase(ins),vers=pkVers(base),list=pkGroups(pkList()).map(function(gr){return pkRep(gr.base,gr.vars);}),ix=-1;for(var i=0;i<list.length;i++)if(pkBase(list[i])===base){ix=i;break;}
   body.appendChild(pkEl("div","pkBig",pkEsc(ins.l)));
-  body.appendChild(pkEl("div","pkSub",pkEsc((PK_KL[pkKind(ins)]||"")+" - "+pkFamOf(ins).l)));
+  body.appendChild(pkEl("div","pkSub",pkEsc(pkTitle(base)+" - "+pkFamOf(ins).l)));   /* the instrument it is (oboe), not the art it's drawn with (clarinet) */
   var nav=pkEl("div","pkRow");
   var pv=pkEl("button","","&#9664; Prev"),pl=pkEl("button","","&#9654; Play again"),nx=pkEl("button","","Next &#9654;");pl.id="pkPlay";pv.id="pkPrev";nx.id="pkNext";
   function go(d){if(!list.length)return;var j=(ix+d+list.length)%list.length,n=list[j];initAudio();selInst(n.id);PK.id=n.id;pkRender();pkDemo();}
@@ -4842,7 +4855,7 @@ function pkOpen(opts){opts=opts||{};PK.q="";PK.col="all";PK.kind="all";PK.fam=nu
   var b=document.getElementById("pkBody");if(b&&cur){var el=b.querySelector('[data-id="'+S.eng+'"]');if(el)el.scrollIntoView({block:"center"});}}
 function pkClose(){pkStop();silenceNote();var r=document.getElementById("ukPick");r.classList.remove("on");r.innerHTML="";if(GUEST)try{parent.postMessage({uk:"gbig",on:0},"*");}catch(e){}
   var n=document.getElementById("jInstName"),ins=findInst(S.eng);if(n)n.textContent=ins?ins.l:"Instrument";mbInstLabel();pkCard();}
-function pkCard(){var n=document.getElementById("pkCurName"),ins=findInst(S.eng);if(n)n.textContent=ins?ins.l:"Instrument";var m=document.getElementById("pkCurSub");if(m)m.textContent=ins?(PK_KL[pkKind(ins)]||"")+" - "+pkFamOf(ins).l:"";}
+function pkCard(){var n=document.getElementById("pkCurName"),ins=findInst(S.eng);if(n)n.textContent=ins?ins.l:"Instrument";var m=document.getElementById("pkCurSub");if(m)m.textContent=ins?pkTitle(pkBase(ins))+" - "+pkFamOf(ins).l:"";}
 window.ukPick={show:function(id){var ins=findInst(id);if(!ins)return false;initAudio();selInst(id);PK.id=id;PK.fam=pkFamOf(ins).id;PK.col="all";PK.kind="all";PK.q="";PK.view="inst";document.getElementById("ukPick").classList.add("on");pkRender();return true;},open:pkOpen,close:pkClose,state:function(){return{view:PK.view,fam:PK.fam,col:PK.col,kind:PK.kind,q:PK.q,id:PK.id,open:document.getElementById("ukPick").classList.contains("on")};},fx:function(){return hkFx.slice();},slots:function(){return hkSlots.slice();}};
 
 function renderJamHkStrip(){
@@ -5342,7 +5355,7 @@ document.getElementById("liveStop").onclick=function(){endLive();};
 /* your own playing, for the lights that follow it (Show tab), in your previews and stage view */
 /* the version label at the bottom of the sidebar: this page's version, a warning if a cached script is older,
    and the server's version once you're live (so you can tell Render has the new build) */
-var PAGE_VERSION="1.82.777",SERVER_VERSION="";
+var PAGE_VERSION="1.82.783",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or

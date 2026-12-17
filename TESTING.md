@@ -1688,6 +1688,33 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.783 · Picker keeps its place
+- Instrument picker: tapping a version (or a sound, or a filter on the same list) keeps you where you were scrolled instead of jumping to the top. Prev / Next and going into another instrument still start at the top.
+
+## v1.82.782 · Dulcimer split into 7 instruments; picker "All families"
+- The Dulcimer was 7 instruments in one. Now: Dulcimer, Sitar, Banjo, Shamisen, Koto, Dan Tranh, Strumstick, each its own instrument (and anyone who bought the Dulcimer still has all of them). New art: koto (long pale board, white bridges), dan tranh (slim red lacquer), strumstick (narrow box body, 3 strings); the dulcimer is now a trapezoid.
+- Instrument picker: a family row first (All families, Woodwinds, Strings...), so "All families · All collections · All types" really is every instrument (before, it stayed inside the family you came from without saying so).
+- 53 instruments, no two drawn the same.
+
+## v1.82.781 · Every instrument its own art (no doubles)
+- 15 new instrument drawings, so no two instruments look the same: oboe (slim black, cane reed), recorder (ivory, beak), shanai (dark wood, brass bell), shakuhachi (bamboo), viola (bigger, darker), string ensemble (violin + a cello and music stands behind), brass section (trumpet + horns on stands), xylophone (pale bars, X frame), marimba (dark bars, long resonators), vibraphone (silver bars, gold resonators with spinning fans, pedal), harmonium (bellows), clavinet (red top, X stand), celesta (gold-trim cabinet), orchestra hit (80s sampler with a green-screen monitor), FX sounds (an effects rack, knobs and lights).
+- Check: pick each one in the picker / jump on stage with it.
+
+## v1.82.780 · Shanai is its own instrument
+- Shanai / MK Shanai are no longer versions of the Oboe: their own instrument (Shanai, 2 versions). English horn stays with the oboe (it's the alto oboe). Oboe: 5 versions.
+- Anyone who bought the Oboe still has the Shanai.
+- The instrument page's subtitle names the instrument (Oboe - Woodwinds), not the art it's drawn with (it said Clarinet).
+
+## v1.82.779 · Phone instrument: Space + D with two fingers
+- The S+D zone is gone. Hold D and SPACE at the same time (thumb + finger) for the Space+D notes; both light up. Lift one and it's that one alone.
+- D and SPACE are the big zones now (about 1.8× the height of E and 3).
+- Any number of fingers on the zones work; otherwise the zone touched last wins.
+
+## v1.82.778 · Bag instruments + owner unlock
+- Bag → Instruments: "All" (opens the picker of every instrument on the phone instrument) then each instrument you have, named. Each one: "Play it on stage" (jumps on stage with it) and "Quick slot" (the quick slot button plays it on stage).
+- Owner unlock: signed in (not as a guest) to the account the art studio lists as owner, everything's unlocked for testing on that device: top performer level, free golden-note buys (garage, arcade, shop), every hero at the top of its rewards track, Beat Battle level 50, every bag item (stackables ×9), every instrument. Read-only: nothing is written into the save, so it never syncs into real progress. Signing out (or a guest) turns it off.
+- Check: sign in on the venue with your account, open the bag: 48 instruments + All, gear, dances, everything.
+
 ## v1.82.777 · Menu: Dance
 - Free dance, Camera dance and Motion capture are now one 💃 Dance button with three cards. While free dancing, its own controls show as before.
 - Menu: Jump on stage, Dance, Rewards, Inventory, Shop, Start game, Leave practice, Close.
