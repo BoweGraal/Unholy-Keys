@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.780 · Shanai is its own instrument
+- Shanai / MK Shanai are no longer versions of the Oboe: their own instrument (Shanai, 2 versions). English horn stays with the oboe (it's the alto oboe). Oboe: 5 versions.
+- Anyone who bought the Oboe still has the Shanai.
+- The instrument page's subtitle names the instrument (Oboe - Woodwinds), not the art it's drawn with (it said Clarinet).
+
 ## v1.82.779 · Phone instrument: Space + D with two fingers
 - The S+D zone is gone. Hold D and SPACE at the same time (thumb + finger) for the Space+D notes; both light up. Lift one and it's that one alone.
 - D and SPACE are the big zones now (about 1.8× the height of E and 3).

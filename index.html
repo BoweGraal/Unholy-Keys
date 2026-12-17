@@ -9,9 +9,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Unholy Keys">
 <title>Unholy Keys</title>
-<script src="dlg.js?v=1.82.779"></script>
-<script src="music-guard.js?v=1.82.779"></script>
-<script src="perf.js?v=1.82.779"></script>
+<script src="dlg.js?v=1.82.780"></script>
+<script src="music-guard.js?v=1.82.780"></script>
+<script src="perf.js?v=1.82.780"></script>
 <script>/* opening the site lands on the main menu (venue.html), on a PC as well as a phone. The studio (this page) opens with ?studio,
    or ?host, ?instrument, ?guest etc. (the main menu's Studio button, hosting, the phone instrument) */
 (function(){try{var q=location.search;
@@ -58,22 +58,22 @@
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="chip.js?v=1.82.779"></script>
-<script src="gfx.js?v=1.82.779"></script>
-<script src="px8.js?v=1.82.779"></script>
-<script src="assets.js?v=1.82.779"></script>
-<script src="art.js?v=1.82.779"></script>
-<script src="osk.js?v=1.82.779"></script>
-<script src="kit.js?v=1.82.779"></script>
-<script src="slots-world.js?v=1.82.779"></script>
-<script src="qr.js?v=1.82.779"></script>
-<script src="voice.js?v=1.82.779"></script>
-<script src="instruments.js?v=1.82.779"></script>
-<script src="hero.js?v=1.82.779"></script>
-<script src="inv.js?v=1.82.779"></script>
-<script src="world.js?v=1.82.779"></script>
-<script src="shop.js?v=1.82.779"></script>
-<script src="kart.js?v=1.82.779"></script>
+<script src="chip.js?v=1.82.780"></script>
+<script src="gfx.js?v=1.82.780"></script>
+<script src="px8.js?v=1.82.780"></script>
+<script src="assets.js?v=1.82.780"></script>
+<script src="art.js?v=1.82.780"></script>
+<script src="osk.js?v=1.82.780"></script>
+<script src="kit.js?v=1.82.780"></script>
+<script src="slots-world.js?v=1.82.780"></script>
+<script src="qr.js?v=1.82.780"></script>
+<script src="voice.js?v=1.82.780"></script>
+<script src="instruments.js?v=1.82.780"></script>
+<script src="hero.js?v=1.82.780"></script>
+<script src="inv.js?v=1.82.780"></script>
+<script src="world.js?v=1.82.780"></script>
+<script src="shop.js?v=1.82.780"></script>
+<script src="kart.js?v=1.82.780"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -4790,7 +4790,7 @@ function pkInstView(body){
   var ins=findInst(PK.id);if(!ins){PK.view="list";pkRender();return;}
   var base=pkBase(ins),vers=pkVers(base),list=pkGroups(pkList()).map(function(gr){return pkRep(gr.base,gr.vars);}),ix=-1;for(var i=0;i<list.length;i++)if(pkBase(list[i])===base){ix=i;break;}
   body.appendChild(pkEl("div","pkBig",pkEsc(ins.l)));
-  body.appendChild(pkEl("div","pkSub",pkEsc((PK_KL[pkKind(ins)]||"")+" - "+pkFamOf(ins).l)));
+  body.appendChild(pkEl("div","pkSub",pkEsc(pkTitle(base)+" - "+pkFamOf(ins).l)));   /* the instrument it is (oboe), not the art it's drawn with (clarinet) */
   var nav=pkEl("div","pkRow");
   var pv=pkEl("button","","&#9664; Prev"),pl=pkEl("button","","&#9654; Play again"),nx=pkEl("button","","Next &#9654;");pl.id="pkPlay";pv.id="pkPrev";nx.id="pkNext";
   function go(d){if(!list.length)return;var j=(ix+d+list.length)%list.length,n=list[j];initAudio();selInst(n.id);PK.id=n.id;pkRender();pkDemo();}
@@ -4849,7 +4849,7 @@ function pkOpen(opts){opts=opts||{};PK.q="";PK.col="all";PK.kind="all";PK.fam=nu
   var b=document.getElementById("pkBody");if(b&&cur){var el=b.querySelector('[data-id="'+S.eng+'"]');if(el)el.scrollIntoView({block:"center"});}}
 function pkClose(){pkStop();silenceNote();var r=document.getElementById("ukPick");r.classList.remove("on");r.innerHTML="";if(GUEST)try{parent.postMessage({uk:"gbig",on:0},"*");}catch(e){}
   var n=document.getElementById("jInstName"),ins=findInst(S.eng);if(n)n.textContent=ins?ins.l:"Instrument";mbInstLabel();pkCard();}
-function pkCard(){var n=document.getElementById("pkCurName"),ins=findInst(S.eng);if(n)n.textContent=ins?ins.l:"Instrument";var m=document.getElementById("pkCurSub");if(m)m.textContent=ins?(PK_KL[pkKind(ins)]||"")+" - "+pkFamOf(ins).l:"";}
+function pkCard(){var n=document.getElementById("pkCurName"),ins=findInst(S.eng);if(n)n.textContent=ins?ins.l:"Instrument";var m=document.getElementById("pkCurSub");if(m)m.textContent=ins?pkTitle(pkBase(ins))+" - "+pkFamOf(ins).l:"";}
 window.ukPick={show:function(id){var ins=findInst(id);if(!ins)return false;initAudio();selInst(id);PK.id=id;PK.fam=pkFamOf(ins).id;PK.col="all";PK.kind="all";PK.q="";PK.view="inst";document.getElementById("ukPick").classList.add("on");pkRender();return true;},open:pkOpen,close:pkClose,state:function(){return{view:PK.view,fam:PK.fam,col:PK.col,kind:PK.kind,q:PK.q,id:PK.id,open:document.getElementById("ukPick").classList.contains("on")};},fx:function(){return hkFx.slice();},slots:function(){return hkSlots.slice();}};
 
 function renderJamHkStrip(){
@@ -5349,7 +5349,7 @@ document.getElementById("liveStop").onclick=function(){endLive();};
 /* your own playing, for the lights that follow it (Show tab), in your previews and stage view */
 /* the version label at the bottom of the sidebar: this page's version, a warning if a cached script is older,
    and the server's version once you're live (so you can tell Render has the new build) */
-var PAGE_VERSION="1.82.779",SERVER_VERSION="";
+var PAGE_VERSION="1.82.780",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or

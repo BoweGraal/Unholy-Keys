@@ -70,7 +70,7 @@ window.UKPERF=(function(){
   function spent(d){var t=0,o=d.spent&&typeof d.spent==="object"?d.spent:{};for(var k in o)t+=Math.max(0,o[k]|0);return t;}
   /* one golden note buys an instrument and all its variations: the Bassoon buys every bassoon (GM, sampled, Rage Bassoon).
      An instrument's base is worked out from its name (and id): the first rule that matches */
-  var BASES=[["chiptune",/chip8|chip-|\bnes |pulse 25|8-bit/],["orchestra hit",/orchestra hit/],["bassoon",/bassoon/],["clarinet",/clarinet/],["oboe",/oboe|english horn|shanai/],["sax",/sax/],["recorder",/recorder/],["ocarina",/ocarina/],["flute",/flute|piccolo|shakuhachi|whistle|bottle/],
+  var BASES=[["chiptune",/chip8|chip-|\bnes |pulse 25|8-bit/],["orchestra hit",/orchestra hit/],["bassoon",/bassoon/],["clarinet",/clarinet/],["shanai",/shanai|shehnai/],["oboe",/oboe|english horn/],["sax",/sax/],["recorder",/recorder/],["ocarina",/ocarina/],["flute",/flute|piccolo|shakuhachi|whistle|bottle/],
     ["harmonica",/harmonica/],["accordion",/accordion|bandoneon/],["bagpipe",/bagpipe/],["french horn",/fr\. horn|french horn/],["trumpet",/trumpet/],["trombone",/trombone/],["tuba",/tuba/],["brass section",/brass/],
     ["violin",/violin|fiddle/],["viola",/viola/],["cello",/cello/],["contrabass",/contrabass|double bass/],["harp",/harp(?!sichord)/],["timpani",/timpani/],["acoustic guitar",/steel string/],["string ensemble",/string|tremolo|pizzicato|psaltery/],
     ["choir",/choir|voice|aahs|oohs|vox/],["harpsichord",/harpsichord/],["clavinet",/clavinet/],["celesta",/celesta/],["harmonium",/harmonium|reed organ/],["organ",/organ/],
@@ -82,7 +82,8 @@ window.UKPERF=(function(){
     ["synth pad",/pad|haze|dream|warm/],["synth lead",/lead|saw|square|sine|triangle|fm|am synth|acid|trance|daft|deadmau5|strobe|pluck|calliope|chiff|charang|fifths|synth/]];
   function baseOf(id,label){var t=(String(label||"")+" "+String(id||"")).toLowerCase();for(var i=0;i<BASES.length;i++)if(BASES[i][1].test(t))return BASES[i][0];return String(label||id).toLowerCase();}
   var START_BASE={bassoon:1,trumpet:1,"electric guitar":1};
-  function instOwned(d,id,label){if(owner())return true;var b=baseOf(id,label);return !!START_INST[id]||!!START_BASE[b]||own(d).indexOf(b)>=0||own(d).indexOf(id)>=0;}
+  function instOwned(d,id,label){if(owner())return true;var b=baseOf(id,label);if(b==="shanai"&&own(d).indexOf("oboe")>=0)return true;   /* bought as part of the oboe before it had its own entry */
+    return !!START_INST[id]||!!START_BASE[b]||own(d).indexOf(b)>=0||own(d).indexOf(id)>=0;}
   function open(lv){var d=load();return freeAll(d)||level(d.xp)>=lv;}
   var api={
     XPT:XPT,TRACK:TRACK,CLAP:CLAP,clapLv:clapLv,START_INST:START_INST,
