@@ -76,13 +76,13 @@ window.UKPERF=(function(){
     ["choir",/choir|voice|aahs|oohs|vox/],["harpsichord",/harpsichord/],["clavinet",/clavinet/],["celesta",/celesta/],["harmonium",/harmonium|reed organ/],["organ",/organ/],
     ["electric piano",/electric piano|e-piano|wurlitzer|cp80|\bep\b|-ep|lo-fi keys|lofi-keys|electric grand|rhodes/],["piano",/piano|grand|salamander|steinway|upright|honky/],["casio",/casio/],
     ["music box",/music box|tinkle|glass chime|lofi-bell/],["glockenspiel",/glockenspiel/],["vibraphone",/vibraphone|vibes/],["marimba",/marimba|balafon/],["xylophone",/xylophone/],["bells",/bell|wine glass/],
-    ["kalimba",/kalimba|mbira/],["steel drums",/steel drum/],["dulcimer",/dulcimer|dan tranh|koto|shamisen|sitar|banjo|strumstick|lute/],
+    ["kalimba",/kalimba|mbira/],["steel drums",/steel drum/],["sitar",/sitar/],["banjo",/banjo/],["shamisen",/shamisen/],["koto",/koto/],["dan tranh",/dan tranh/],["strumstick",/strumstick/],["dulcimer",/dulcimer|lute/],
     ["bass",/bass/],["acoustic guitar",/acoustic|steel string|steel guitar|nylon|classical|spanish|bossa|fingerpick/],["electric guitar",/guitar|elec|clean|jazz|muted|overdrive|distortion|crunch|metal|hard rock|pinch|harmonics/],
     ["chiptune",/^chip|nes |pulse|8-bit|handheld|sid |duty|blip|staccato blip|trill|arp/],["percussion",/drum|taiko|woodblock|agogo|tom|percussion|reverse cymbal|sfx|fx|gunshot|seashore|bird|helicopter|applause|breath|fret noise|telephone/],
     ["synth pad",/pad|haze|dream|warm/],["synth lead",/lead|saw|square|sine|triangle|fm|am synth|acid|trance|daft|deadmau5|strobe|pluck|calliope|chiff|charang|fifths|synth/]];
   function baseOf(id,label){var t=(String(label||"")+" "+String(id||"")).toLowerCase();for(var i=0;i<BASES.length;i++)if(BASES[i][1].test(t))return BASES[i][0];return String(label||id).toLowerCase();}
   var START_BASE={bassoon:1,trumpet:1,"electric guitar":1};
-  function instOwned(d,id,label){if(owner())return true;var b=baseOf(id,label);if(b==="shanai"&&own(d).indexOf("oboe")>=0)return true;   /* bought as part of the oboe before it had its own entry */
+  function instOwned(d,id,label){if(owner())return true;var b=baseOf(id,label);if(b==="shanai"&&own(d).indexOf("oboe")>=0)return true;if(["sitar","banjo","shamisen","koto","dan tranh","strumstick"].indexOf(b)>=0&&own(d).indexOf("dulcimer")>=0)return true;   /* all part of the dulcimer before they were split */   /* bought as part of the oboe before it had its own entry */
     return !!START_INST[id]||!!START_BASE[b]||own(d).indexOf(b)>=0||own(d).indexOf(id)>=0;}
   function open(lv){var d=load();return freeAll(d)||level(d.xp)>=lv;}
   var api={

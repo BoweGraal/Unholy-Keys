@@ -15,11 +15,12 @@
     "acoustic","electric","metal","jazzguitar","bass","banjo","sitar","shamisen","violin","cello","contrabass","harp",
     "trumpet","trombone","horn","tuba","sax","flute","clarinet","bassoon","panflute","ocarina","harmonica","bagpipe",
     "mallets","glock","steeldrum","kalimba","musicbox","drum","drumkit","timpani","zither","voice","choir","whistle","bottle","bells","glasses","djdeck",
-    "oboe","recorder","shanai","shakuhachi","viola","strings","brass","xylophone","marimba","vibraphone","harmonium","clavinet","celesta","sampler","fxrack"];   /* no two instruments drawn the same (Brian, Dec 17) */
+    "oboe","recorder","shanai","shakuhachi","viola","strings","brass","xylophone","marimba","vibraphone","harmonium","clavinet","celesta","sampler","fxrack","koto","dantranh","strumstick"];   /* no two instruments drawn the same (Brian, Dec 17) */
 
   /* ---- which art for which instrument ---- */
   var RULES=[
     /* each its own instrument, its own art (Brian, Dec 17: "no doubles") */
+    [/koto/,"koto"],[/dan.?tranh|zheng|guzheng/,"dantranh"],[/strumstick/,"strumstick"],
     [/orchestra.?hit/,"sampler"],[/\bfx\b|fx:/,"fxrack"],[/celesta/,"celesta"],[/harmonium|reed.?organ/,"harmonium"],[/clavinet|\bclav\b/,"clavinet"],
     [/xylo/,"xylophone"],[/marimba|balafon/,"marimba"],[/vibraphone|vibes/,"vibraphone"],
     [/viola/,"viola"],[/tremolo|pizzicato|ensemble|\bstrings\b/,"strings"],[/brass/,"brass"],
@@ -214,9 +215,9 @@
       break;}
 
     /* ---------- guitars, bass, banjo, sitar: strumming hand over the body, the other hand at the fret ---------- */
-    case "acoustic":case "electric":case "metal":case "jazzguitar":case "bass":case "banjo":case "sitar":case "shamisen":{
-      var isBass=kind==="bass",sham=kind==="shamisen",tune=isBass?[28,33,38,43]:kind==="banjo"?[50,55,59,62]:kind==="sitar"?[48,53,60,65]:sham?[48,53,60]:[40,45,50,55,59,64];
-      var ff=fretFor(m,tune),nS=tune.length,neckL=isBass?19:kind==="sitar"?21:sham?21:16,bodyW=kind==="sitar"?13:isBass?12:sham?10:13,gr=sham?-0.9:-0.62;
+    case "acoustic":case "electric":case "metal":case "jazzguitar":case "bass":case "banjo":case "sitar":case "shamisen":case "strumstick":{
+      var isBass=kind==="bass",sham=kind==="shamisen",tune=isBass?[28,33,38,43]:kind==="banjo"?[50,55,59,62]:kind==="sitar"?[48,53,60,65]:sham?[48,53,60]:kind==="strumstick"?[50,57,62]:[40,45,50,55,59,64];
+      var ff=fretFor(m,tune),nS=tune.length,neckL=isBass?19:kind==="sitar"?21:sham?21:kind==="strumstick"?20:16,bodyW=kind==="sitar"?13:isBass?12:sham?10:kind==="strumstick"?9:13,gr=sham?-0.9:-0.62;
       var vib=on?Math.sin(now*0.09)*(1-Math.min(1,age/1500)):0;
       c=piece("gtr-"+kind+(on?ff.s+"_"+Math.round(vib*2):"x"),neckL+bodyW+4,bodyW+2,function(r,ln,disc){
         var bh=bodyW,cy2=Math.floor(bh/2)+1;
@@ -226,6 +227,7 @@
         else if(isBass){r(1,2,12,bh-3,"#4A9BE8");r(0,3,3,bh-5,"#4A9BE8");r(4,1,5,2,"#4A9BE8");r(7,cy2-1,2,3,"#15121F");}
         else if(kind==="banjo"){disc(7,cy2,6,"#8a5a2a");disc(7,cy2,5,"#EDEDF5");}
         else if(kind==="sitar"){disc(6,cy2,6,"#C8963C");disc(6,cy2,4,"#E8B868");}
+        else if(kind==="strumstick"){r(0,2,bodyW,bh-3,"#B87a3a");r(1,1,bodyW-2,1,"#D89850");r(1,bh-1,bodyW-2,1,"#8a5a2a");r(3,cy2-2,1,1,"#2a1810");r(6,cy2+1,1,1,"#2a1810");}   /* the strumstick: a narrow box body, three strings */
         else if(sham){r(0,1,bh,bh,"#4a2414");r(1,2,bh-2,bh-2,"#F2E8D0");r(1,2,bh-2,1,"#FFF8E8");r(2,bh-1,bh-4,1,"#D8CCB0");r(3,cy2,3,1,"#2a1810");r(bh-3,3,1,bh-4,"#E8505B");}   /* the drum: a wood frame, cream skin, the bridge, a red cord */
         /* the neck, frets, the headstock, and strings (the one sounding wobbles and glows) */
         if(sham){r(bodyW-1,cy2-1,neckL,3,"#1a1210");r(bodyW-1,cy2-1,neckL,1,"#3a2a20");                                     /* a thin fretless neck */
@@ -508,10 +510,15 @@
       break;}
 
     /* ---------- koto, dulcimer, psaltery: a long board in front, the hand plucks the string for the note ---------- */
-    case "zither":{
-      var zs=Math.round(nrm(m,48,96)*12);
-      c=piece("zither"+(on?zs:"x"),40,8,function(r){r(0,1,40,6,"#8a5a2a");r(0,1,40,1,"#C8963C");for(var s=0;s<13;s++)r(2,1.5+s*0.4,36,1,"rgba(0,0,0,0)");for(s=0;s<13;s++)r(3+s*2.7,2,1,4,on&&s===zs?"#F5D03C":"#EDEDF5");});
-      var zy=y+6*p;front=function(){blit(g,c,x,zy,p,20,0,0);g.fillStyle="#4d4170";g.fillRect(Math.round(x-18*p),Math.round(zy+8*p),p,9*p);g.fillRect(Math.round(x+17*p),Math.round(zy+8*p),p,9*p);};
+    case "zither":case "koto":case "dantranh":{
+      /* the dulcimer (zither): a wide wooden trapezoid; the koto: long pale paulownia, a diagonal line of white bridges, curved up at the ends;
+         the dan tranh: slim, dark red lacquer, steel strings, mother-of-pearl dots */
+      var zs=Math.round(nrm(m,48,96)*12),KO=kind==="koto",DT=kind==="dantranh";
+      c=piece(kind+(on?zs:"x"),KO?46:40,8,function(r){
+        if(KO){r(0,2,46,5,"#E0C090");r(0,1,46,1,"#C8A070");r(0,6,46,1,"#8a6a40");r(0,0,3,3,"#C8A070");r(43,0,3,3,"#C8A070");for(var s=0;s<13;s++)r(4+s*3,2+((s*3)%4)*0.5+1,1,2,on&&s===zs?"#F5D03C":"#FFFFFF");}
+        else if(DT){r(0,2,40,4,"#6a1a14");r(0,2,40,1,"#9a3a20");r(1,5,38,1,"#3a0e0a");for(var d=0;d<5;d++)r(6+d*7,3,1,1,"#C8E8E0");for(s=0;s<13;s++)r(3+s*2.7,2,1,3,on&&s===zs?"#F5D03C":"#C8CCD8");}
+        else{for(var yy=0;yy<7;yy++)r(yy*0.6,1+yy,40-yy*1.2,1,yy<1?"#C8963C":"#8a5a2a");r(10,3,4,3,"#3a1e10");r(26,3,4,3,"#3a1e10");for(s=0;s<13;s++)r(3+s*2.7,2,1,4,on&&s===zs?"#F5D03C":"#EDEDF5");}});
+      var zy=y+6*p;front=function(){blit(g,c,x,zy,p,KO?23:20,0,0);g.fillStyle="#4d4170";g.fillRect(Math.round(x-18*p),Math.round(zy+8*p),p,9*p);g.fillRect(Math.round(x+17*p),Math.round(zy+8*p),p,9*p);};
       var zx=x+(-17+zs*2.7)*p,pk=on?Math.sin(clamp(age/150,0,1)*Math.PI)*1.5*p:0;arms(zs<6?[zx+pk,zy+2*p]:[x-8*p,zy+3*p],zs>=6?[zx-pk,zy+2*p]:[x+8*p,zy+3*p]);
       fx=function(){if(on)waves(g,zx,zy-2*p,p,-Math.PI/2,Math.max(0.3,1-age/900),"rgba(245,208,60,.8)");};
       break;}
@@ -586,5 +593,5 @@
       if(s2t.on&&(st.now||Date.now())<s2t.t0)s2t.on=false;
       draw(g,x+X[i],y+Y[i],p*S[i],ART.looks.random(101+i*17),kinds[i],s2t);}
   }
-  ART.INST={section:section,drawBand:drawBand,kindOf:kindOf,draw:function(g,x,y,p,look,kind,st){CUR_LOOK=look;return ART.withAdj("inst:"+kind,g,function(){var r=ART.paint.holes?ART.paint.holes("inst:"+kind,g,x,y,p,function(gg){return draw(ART.paint.replaced("inst:"+kind)?ART.paint.dummy():gg,x,y,p,look,kind,st);}):draw(g,x,y,p,look,kind,st);ART.paint.at(g,"inst:"+kind,x,y,p);return r;});},KINDS:KINDS,VERSION:"1.82.781"};
+  ART.INST={section:section,drawBand:drawBand,kindOf:kindOf,draw:function(g,x,y,p,look,kind,st){CUR_LOOK=look;return ART.withAdj("inst:"+kind,g,function(){var r=ART.paint.holes?ART.paint.holes("inst:"+kind,g,x,y,p,function(gg){return draw(ART.paint.replaced("inst:"+kind)?ART.paint.dummy():gg,x,y,p,look,kind,st);}):draw(g,x,y,p,look,kind,st);ART.paint.at(g,"inst:"+kind,x,y,p);return r;});},KINDS:KINDS,VERSION:"1.82.782"};
 })();
