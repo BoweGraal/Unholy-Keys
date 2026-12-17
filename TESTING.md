@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.787 — No standing on people, karts bump
+- Jam floor: walk straight into someone → you stop at their shoulder and slide round them; can't stand on top of anyone. Two people landing on the same spot ease apart on their own.
+- Kart race: drive into another kart → you bounce off with a spark and a buzz, no driving through.
+- Kart soccer / kart flag: ram another kart → you bounce off and lose speed (never pushed into a wall).
+
 ## v1.82.786 · Phone instrument: Space + D holds
 - Holding Space and D together no longer drops D on its own: on a touch screen the zones follow the fingers actually on the column (the touch list), so a stray cancel / lost-capture from iOS can't lift a finger that's still down.
 - Check on iPhone: hold Space, add D, keep both down for a few seconds while playing the arrows: stays Space+D.

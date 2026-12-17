@@ -488,7 +488,13 @@
     if (racing) {
       step(mk, inp, dt);
       if (onPad(mk.x, mk.y) && mk.boost < T("padTime") * 0.6) { mk.boost = T("padTime"); burst(mk.x, mk.y, "#F5F23D", 8); }
-      Object.keys(remotes).forEach(function (id) { var r = remotes[id]; if (!r.race) return; var dx = mk.x - r.x, dy = mk.y - r.y, d = Math.hypot(dx, dy); if (d > 0 && d < 18) { var o = (18 - d) / 2; mk.x += dx / d * o; mk.y += dy / d * o; mk.vx *= 0.985; mk.vy *= 0.985; } });
+      /* kart bumps (Brian, Dec 17): no driving through each other: pushed right apart, and if you were closing on them you bounce off (the part of
+         your speed going into them comes back out at 60%), with a spark and a buzz. They do the same on their phone */
+      Object.keys(remotes).forEach(function (id) { var r = remotes[id]; if (!r.race) return; var dx = mk.x - r.x, dy = mk.y - r.y, d = Math.hypot(dx, dy); if (d >= 18) return;
+        var nx, ny; if (d < 0.01) { nx = id < "m" ? 1 : -1; ny = 0; d = 0; } else { nx = dx / d; ny = dy / d; }
+        mk.x += nx * (18 - d); mk.y += ny * (18 - d);
+        var rvx = r.vx || 0, rvy = r.vy || 0, vn = (mk.vx - rvx) * nx + (mk.vy - rvy) * ny;
+        if (vn < 0) { mk.vx -= 1.6 * vn * nx; mk.vy -= 1.6 * vn * ny; mk.vx *= 0.9; mk.vy *= 0.9; var tn = performance.now(); if (!mk.bumpT || tn - mk.bumpT > 250) { mk.bumpT = tn; mk.hit = tn; try { burst(mk.x - nx * 9, mk.y - ny * 9, "#FFE83D", 8); } catch (e) {} try { if (navigator.vibrate) navigator.vibrate(25); } catch (e) {} } } });
       var r2 = myP.update(mk.x, mk.y);
       if (mk.ev) { var lv = mk.ev === "ultra" ? 3 : mk.ev === "turbo" ? 2 : 1, colE = ["", "#3DF2FF", "#FF8A2B", "#D04DFF"][lv]; add(T("driftPts") * lv, mk.x, mk.y, ["", "MINI-TURBO", "SUPER TURBO", "ULTRA TURBO"][lv], colE); burst(mk.x, mk.y, colE, 10 + lv * 5); }
       if (myP.acc > myP.best) { var dd = myP.acc - myP.best; if (dd < 60) { var before = Math.floor(myP.best / tr.L), after = Math.floor(myP.acc / tr.L); distAcc += dd / 100 * T("distPts"); if (distAcc >= 1) { var dp = Math.floor(distAcc); distAcc -= dp; add(dp); } if (after > before && after > 0 && after <= LAPS) { add(T("lapPts"), mk.x, mk.y, "LAP " + after, "#F5F23D"); var togo = LAPS - after; banner(togo <= 0 ? "🏁 FINISH!" : togo === 1 ? "FINAL LAP!" : togo + " LAPS TO GO"); } } myP.best = myP.acc; }
@@ -522,7 +528,7 @@
     if (!r) { r = remotes[id] = { x: world.x, y: world.y, a: 0, P: new Prog(tr), v: v, race: false }; r.P.reset(r.x, r.y); }
     r.v = v; var dx = world.x - r.x, dy = world.y - r.y;
     if (race !== r.race || Math.hypot(dx, dy) > 220) { if (race && !r.race) r.a = pointAt(tr, 0, 0).a; r.x = world.x; r.y = world.y; r.P.reset(r.x, r.y); dx = dy = 0; r.race = race; }
-    var f = 1 - Math.exp(-dt * 10); r.x += dx * f; r.y += dy * f;
+    var f = 1 - Math.exp(-dt * 10); r.x += dx * f; r.y += dy * f; if (dt > 0) { r.vx = dx * f / dt; r.vy = dy * f / dt; }   /* how fast they are going (for bumps) */
     if (race && v.sk) { var h = v.sk.h | 0, ta = (h % 16) * STEP16, da = wrapA(ta - r.a); r.turn = (r.turn || 0) + (clamp(da * 2, -1, 1) - (r.turn || 0)) * Math.min(1, dt * 6); r.a += da * Math.min(1, dt * 14); r.air = (h & 16) ? 1 : 0; r.lvl = v.sk.t; }
     if (race) r.P.update(r.x, r.y); return r;
   }
