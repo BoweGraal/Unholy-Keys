@@ -15,7 +15,7 @@ var cal={leg:0,arm:0,hipY:null,hipX:null,e0:null,r0:null},sm={};
 var clamp=function(v,a,b){return Math.max(a,Math.min(b,v));};
 function lmk(raw,w,h){      /* to display pixels (mirrored for the selfie camera), smoothed */
   var out=[];for(var i=0;i<raw.length;i++){var r=raw[i],x=(FRONT?1-r.x:r.x)*w,y=r.y*h,z=(r.z||0)*w,v=r.visibility==null?1:r.visibility,o=sm[i];
-    if(!o||Math.hypot(o.x-x,o.y-y)>w*0.25)o=sm[i]={x:x,y:y,z:z,v:v};else{var kk=i<=10?0.8:0.55;o.x+=(x-o.x)*kk;o.y+=(y-o.y)*kk;o.z+=(z-o.z)*0.5;o.v+=(v-o.v)*0.5;}out.push(o);}return out;}
+    if(!o||Math.hypot(o.x-x,o.y-y)>w*0.25)o=sm[i]={x:x,y:y,z:z,v:v};else{var kk=i<=10?0.8:0.55;o.x+=(x-o.x)*kk;o.y+=(y-o.y)*kk;o.z+=(z-o.z)*0.5;o.v+=(v-o.v)*0.5;}out.push(o);}out.FH=h;return out;}
 function mid(a,b){return{x:(a.x+b.x)/2,y:(a.y+b.y)/2};}
 function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y);}
 var clamp=function(v,a,b){return Math.max(a,Math.min(b,v));};
@@ -29,7 +29,14 @@ function toPose(L){
   cal.arm=cal.arm?Math.max(cal.arm*0.995,armLen):armLen;
   /* legs the camera can't see (feet off the bottom of the picture, Brian Dec 17): its guesses come out short and tangled, so a hidden leg
      stands straight under the hip, and only legs it can see count towards how long your legs are */
-  var legSeen=function(ids){return Math.min(L[ids[4]].v==null?1:L[ids[4]].v,L[ids[5]].v==null?1:L[ids[5]].v)>=0.5;},seenL=legSeen(SL),seenR=legSeen(SR);
+  /* the leg guard (Brian, Dec 17: legs mess up when the camera isn't low enough and the feet get cut off): a leg only counts as seen
+     when its knee AND ankle are confidently seen, the foot is inside the picture (not on its bottom edge), and the shin isn't folded
+     up into a tangle; and after being lost it has to stay good for a few frames before it's trusted again (no flicker). An unseen leg
+     stands straight under the hip */
+  var vis=function(i){return L[i].v==null?1:L[i].v;},FHh=L.FH||1e9;
+  var legOK=function(ids){var H=L[ids[3]],K=L[ids[4]],A=L[ids[5]];if(Math.min(vis(ids[4]),vis(ids[5]))<0.65)return false;if(A.y>FHh*0.96||K.y>FHh*0.97)return false;
+    var th=dist(H,K),sn=dist(K,A);if(th<1||sn<th*0.45||sn>th*1.9)return false;return true;};
+  var legSeen=function(ids,k){var ok=legOK(ids);cal.lg=cal.lg||{};var c=cal.lg[k]||0;c=ok?Math.min(8,c+1):0;cal.lg[k]=c;return ok&&c>=4;},seenL=legSeen(SL,"L"),seenR=legSeen(SR,"R");
   var legLen=(dist(L[SL[3]],L[SL[5]])+dist(L[SR[3]],L[SR[5]]))/2;if(seenL&&seenR||!cal.leg)cal.leg=cal.leg?Math.max(cal.leg*0.997,legLen):Math.max(legLen,torso*1.6);
   /* facing: shoulders narrow next to the torso = side on; nose hidden = back */
   /* which of the 8 ways you're facing: the shoulder line turned in depth (z: nearer the camera is smaller), and the nose to tell

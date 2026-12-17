@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.806 — Motion capture zoom + leg guard
+- Motion capture: 🔍 button next to 0.5×: tap to draw your character at 100% / 80% / 60% / 45% (remembered). Party mode follows it too.
+- Leg guard: with the phone too high (feet cut off at the bottom, or knees/feet blurry), your character's legs stand straight under the hips instead of tangling; step back / prop the phone lower and they pick up your legs again after a moment (no flicker). Same for camera dance in the jam room.
+
 ## v1.82.805 — Motion capture: every hero's real weapon
 - Motion capture → the weapon list now has every hero with a weapon (18), each drawn the way Beat Battle draws it:
   - Bass drummer: his big drum carried at the waist, with mallets (was an old gold cymbal disc).
