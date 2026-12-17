@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.805 — Motion capture: every hero's real weapon
+- Motion capture → the weapon list now has every hero with a weapon (18), each drawn the way Beat Battle draws it:
+  - Bass drummer: his big drum carried at the waist, with mallets (was an old gold cymbal disc).
+  - Bassist (bass guitar), Fairy (harp) and Shane (guitar) are in the list now, with their own art.
+  - The rest (Bard's axe-lute, Punk, Resonator, Raver, Pyro tech, Lighting tech, Drummer's sticks, Blade dancer's twin daggers, DJ, Keytar, Singer, Roadie, Pit boss, Conductor) unchanged.
+
 ## v1.82.804 — Blade dancer holds twin blades
 - Motion capture → Blade dancer's weapon: a dagger in each hand. The one in your object's hand turns with your object; the other points along that forearm (down by your side, out, overhead).
 - Beat Battle as the Blade dancer: two daggers too (one per hand), matching her "Twin blades" attack.
