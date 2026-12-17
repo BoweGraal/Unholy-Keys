@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.789 — Practice game length: standard 4 min
+- Practice panel → Game length shows 3 min / 4 min (default) / 5 min / the whole song. No more 60 s / 90 s.
+- Pick 5 min, close and reopen practice (or reload): still 5 min.
+- A song shorter than the length plays whole. "Try a game" from the event center is still a short 60 s taste.
+
 ## v1.82.788 — Space no longer drops while holding Space+D
 - Phone, hold Space and D with one hand and play arrows with the other for a whole song, wiggling the held fingers a bit: it stays Space+D the whole time (Space used to drop out on its own).
 - Lift D: back to Space. Lift both: back to root.
