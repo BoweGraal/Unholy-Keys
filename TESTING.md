@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.790 — Free dance: same size in NEAR, L1 / R1 on a controller
+- Free dance, NEAR: you're the same size as the other dancers (you used to be drawn bigger on top of the zoom).
+- Controller in free dance: L1 / LB = next dance style, R1 / RB = next move (Basic / Clap / Point...). No turn buttons: the L stick faces you every way. Y and B do nothing in free dance now.
+
 ## v1.82.789 — Practice game length: standard 4 min
 - Practice panel → Game length shows 3 min / 4 min (default) / 5 min / the whole song. No more 60 s / 90 s.
 - Pick 5 min, close and reopen practice (or reload): still 5 min.
