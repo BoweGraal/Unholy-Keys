@@ -217,10 +217,10 @@
         if (nb) { o[k] = 18; o[k + 1] = 12; o[k + 2] = 26; o[k + 3] = 255; } }
       im.data.set(o); g.putImageData(im, 0, 0); return cv;
     }
-    var sp = proj(seat), rw = [rot([-9, -9, 1], c, s), rot([-9, 9, 1], c, s)].map(proj), ex = [rot([-15, -2, 5], c, s), rot([-15, 2, 5], c, s)].map(proj);
+    var sp = proj(seat), fw = [rot([9, -9, 1], c, s), rot([9, 9, 1], c, s)].map(proj), rw = [rot([-9, -9, 1], c, s), rot([-9, 9, 1], c, s)].map(proj), ex = [rot([-15, -2, 5], c, s), rot([-15, 2, 5], c, s)].map(proj);
     /* only the low parts well in front of the cockpit (nose, bumper, front wheels) are drawn over the driver; everything else goes under them */
     var front = function (f) { return f.ry > seat[1] + 5; };
-    return { under: layer(function (f) { return !front(f); }), over: layer(front), seat: [sp[0] - OX, sp[1] - OY], rw: rw.map(function (p) { return [p[0] - OX, p[1] - OY]; }), ex: ex.map(function (p) { return [p[0] - OX, p[1] - OY]; }) };
+    return { under: layer(function (f) { return !front(f); }), over: layer(front), seat: [sp[0] - OX, sp[1] - OY], rw: rw.map(function (p) { return [p[0] - OX, p[1] - OY]; }), fw: fw.map(function (p) { return [p[0] - OX, p[1] - OY]; }), ex: ex.map(function (p) { return [p[0] - OX, p[1] - OY]; }) };
   }
 
   /* ---- the timeline: UFO, fade to space, zoom out (about twice as far as the floor), pop into karts, lights ---- */
@@ -554,13 +554,30 @@
     else { ctx.fillRect(x - u, y - 5 * u, 2 * u, 10 * u); ctx.fillRect(x - 5 * u, y - u, 10 * u, 2 * u); ctx.fillStyle = "#fff"; ctx.fillRect(x - u, y - u, 2 * u, 2 * u); }
   }
   /* one kart: shadow, flames, the back half, the driver in the seat, the front half, sparks, name */
+  /* ---- the garage (places.html?p=garage): looks for your kart, bought with golden notes. Looks only: nothing changes how it drives.
+     A kit travels with the player as {p: paint, r: rims, t: trail} (ids into these lists). In the team games (Kart flag, Soccer Kart)
+     the body stays the team's colour and the paint doesn't show; the rims and trail always do. ---- */
+  var KIT = { paint: [{ id: "pink", l: "Hot pink", c: "#FF3DA8" }, { id: "lime", l: "Lime", c: "#9cff4a" }, { id: "gold", l: "Gold", c: "#F5C518" }, { id: "chrome", l: "Chrome", c: "#c9cfdc" }, { id: "midnight", l: "Midnight", c: "#2a2350" }, { id: "orange", l: "Sunset", c: "#FF8A3D" }, { id: "purple", l: "Grape", c: "#8a4dff" }, { id: "white", l: "Pearl", c: "#f2efe8" }],
+    rim: [{ id: "chrome", l: "Chrome rims", c: "#e8ecf4" }, { id: "gold", l: "Gold rims", c: "#F5C518" }, { id: "npink", l: "Neon pink rims", c: "#FF3DA8", glow: 1 }, { id: "ncyan", l: "Neon cyan rims", c: "#3DF2FF", glow: 1 }, { id: "toxic", l: "Toxic green rims", c: "#7CFF3D", glow: 1 }],
+    trail: [{ id: "sparks", l: "Spark trail" }, { id: "flames", l: "Flame trail" }, { id: "rainbow", l: "Rainbow trail" }, { id: "bubbles", l: "Bubble trail" }, { id: "notes", l: "Music note trail" }] };
+  function kitOf(v) { var k = v && v.kit; if (!k && v && env && env.me && env.me() === v && root.ukMyKit) k = root.ukMyKit(); if (!k || typeof k !== "object") return null; var f = function (L, id) { for (var i = 0; i < L.length; i++) if (L[i].id === id) return L[i]; return null; }; return { p: v.team ? null : f(KIT.paint, k.p), r: f(KIT.rim, k.r), t: f(KIT.trail, k.t) }; }
+  function trail(ctx, sc, a, ks, kt, now, lift) { var bx = -Math.cos(a), by = -Math.sin(a) * 0.55; for (var i = 0; i < 7; i++) { var u = ((now / 420 + i / 7) % 1), d = (10 + u * 34) * ks, x = sc[0] + bx * d + Math.sin(now / 90 + i * 2) * 2 * ks, y = sc[1] + by * d - lift + 2 * ks, al = 1 - u;
+      ctx.globalAlpha = al * 0.85; if (kt.id === "sparks") { ctx.fillStyle = i % 2 ? "#FFE83D" : "#fff"; ctx.fillRect(Math.round(x), Math.round(y), Math.max(1, Math.round(2 * ks)), Math.max(1, Math.round(2 * ks))); }
+      else if (kt.id === "flames") { ctx.fillStyle = u < 0.3 ? "#FFE83D" : u < 0.6 ? "#FF8A3D" : "#E8505B"; var fs = Math.max(2, Math.round((4 - u * 3) * ks)); ctx.fillRect(Math.round(x - fs / 2), Math.round(y - fs / 2), fs, fs); }
+      else if (kt.id === "rainbow") { ctx.fillStyle = "hsl(" + Math.round((now / 5 + i * 50) % 360) + ",100%,60%)"; var rs = Math.max(2, Math.round(3 * ks)); ctx.fillRect(Math.round(x - rs / 2), Math.round(y - rs / 2), rs, rs); }
+      else if (kt.id === "bubbles") { ctx.strokeStyle = "#cfefff"; ctx.lineWidth = Math.max(1, ks * 0.8); ctx.beginPath(); ctx.arc(Math.round(x), Math.round(y - u * 6 * ks), Math.max(1.5, (1.5 + u * 2) * ks), 0, 7); ctx.stroke(); }
+      else { ctx.fillStyle = i % 2 ? "#FF3DA8" : "#3DF2FF"; var ns = Math.max(1, Math.round(ks)); ctx.fillRect(Math.round(x), Math.round(y - 3 * ns), ns, 4 * ns); ctx.fillRect(Math.round(x - 2 * ns), Math.round(y), 3 * ns, 2 * ns); } } ctx.globalAlpha = 1; }
+  function rims(ctx, sc, fr, ks, kr, lift, now) { (fr.rw.concat(fr.fw || [])).forEach(function (p) { var x = Math.round(sc[0] + p[0] * ks), y = Math.round(sc[1] + p[1] * ks - lift), z = Math.max(1, Math.round(1.6 * ks));
+      if (kr.glow) { ctx.globalAlpha = 0.35 + 0.15 * Math.sin(now / 150); ctx.fillStyle = kr.c; ctx.fillRect(x - z * 2, y - z * 2, z * 4, z * 4); ctx.globalAlpha = 1; } ctx.fillStyle = kr.c; ctx.fillRect(x - z, y - z, z * 2, z * 2); ctx.fillStyle = "#fff"; ctx.fillRect(x - z, y - z, Math.max(1, z / 2 | 0) || 1, Math.max(1, z / 2 | 0) || 1); }); }
   function kart(ctx, k, now) {
-    var sc = toScreen(k.x, k.y), s = k.sc || cam.z * (k.pop === undefined ? 1 : 0.3 + 0.7 * k.pop), fr = sheet(k.v.color || "#e33")[idx16(k.a)], lift = (k.air ? 6 : 0) * s, ks = s * 1.2;
+    var kit = kitOf(k.v);
+    var sc = toScreen(k.x, k.y), s = k.sc || cam.z * (k.pop === undefined ? 1 : 0.3 + 0.7 * k.pop), fr = sheet((kit && kit.p && kit.p.c) || k.v.color || "#e33")[idx16(k.a)], lift = (k.air ? 6 : 0) * s, ks = s * 1.2;
     ctx.save(); ctx.imageSmoothingEnabled = false;
     ctx.fillStyle = "rgba(0,0,0,.35)"; ART.PX.oval(ctx,sc[0], sc[1] + 2 * ks, 15 * ks, 9 * ks, 0,KP);
     var bx = sc[0] - OX * ks, by = sc[1] - OY * ks - lift;
     var back = Math.sin(k.a) < 0;                          /* facing up the screen: the exhausts are in front of the kart */
     if (k.boost && !back) fr.ex.forEach(function (p) { flame(ctx, sc[0] + p[0] * ks, sc[1] + p[1] * ks - lift, k.a, ks, now, k.boost > 1); });
+    if (kit && kit.t) trail(ctx, sc, k.a, ks, kit.t, now, lift);   /* the garage trail, behind the kart */
     ctx.drawImage(fr.under, bx, by, FW * ks, FH * ks);
     /* the driver faces the way the kart points, in all 8 directions (real turned views of their character, diagonals included) */
     var dir = ART.face8(Math.cos(k.a), Math.sin(k.a), k._dir), side = dir !== 0 && dir !== 2, tn = clamp(k.turn || 0, -1, 1); k._dir = dir;
@@ -570,6 +587,7 @@
     ctx.save(); ctx.beginPath(); ctx.rect(seatX - 40 * s, seatY - 60 * s, 80 * s, 60 * s - 0.5 * as); ctx.clip();
     env.avatar(seatX, cy, k.v, k.me, as, pose, true, dir); ctx.restore();
     ctx.drawImage(fr.over, bx, by, FW * ks, FH * ks);
+    if (kit && kit.r) rims(ctx, sc, fr, ks, kit.r, lift, now);
     if (k.boost && back) fr.ex.forEach(function (p) { flame(ctx, sc[0] + p[0] * ks, sc[1] + p[1] * ks - lift, k.a, ks, now, k.boost > 1); });
     if (k.lvl !== undefined && k.lvl >= 0 && k.drifting && !k.air) fr.rw.forEach(function (p, i) { spark(ctx, sc[0] + p[0] * ks, sc[1] + p[1] * ks, ks, k.lvl, now, i); });
     if (k.v.name && !k.me) { ctx.font = "800 " + Math.round(clamp(10 * s, 10, 15)) + "px 'Silkscreen',ui-monospace,monospace"; ctx.textAlign = "center"; ctx.lineWidth = 3; ctx.strokeStyle = "rgba(0,0,0,.75)"; var ny = sc[1] + 16 * ks; ctx.strokeText(k.v.name, sc[0], ny); ctx.fillStyle = k.me ? "#F5C518" : "#fff"; ctx.fillText(k.v.name, sc[0], ny); }
@@ -719,6 +737,8 @@
   /* a kart mid front flip at screen x, y (u: 0..1 round the flip), the same size as K.preview draws it (no driver: they're upside down for most of it) */
   K.roll = function (ctx, x, y, a, v, z, u, o) { o = o || {}; var s = z || 2, ks = s * 1.2, img = rollImg(v.color || "#e33", a, u, o.tu), bx = x - OX * ks, by = y - OY * ks;
     ctx.save(); ctx.imageSmoothingEnabled = false; ctx.drawImage(img, bx, by, FW * ks, FH * ks); ctx.restore(); };
+  K.KIT = KIT;
+  K.kitClean = function (k) { if (!k || typeof k !== "object") return null; var ok = function (L, id) { return L.some(function (q) { return q.id === id; }) ? id : ""; }, o = { p: ok(KIT.paint, k.p), r: ok(KIT.rim, k.r), t: ok(KIT.trail, k.t) }; return o.p || o.r || o.t ? o : null; };
   K.preview = function (ctx, x, y, a, v, z, turn, o) { o = o || {}; var c0 = { x: cam.x, y: cam.y, z: cam.z }, w0 = VW, h0 = VH, e0 = env; VW = 0; VH = 0; cam.z = z || 2; cam.x = -x / cam.z; cam.y = -y / cam.z;
     if (o.avatar || !env) env = { avatar: o.avatar || function () {}, beat: (env && env.beat) || function () { return (performance.now() % 500) / 500; } };   /* a page with no race running (the performer's map) passes its own driver painter */
     try { kart(ctx, { x: 0, y: 0, a: a, v: v, me: false, turn: turn || 0, boost: o.boost ? 1 : 0, air: !!o.air, drifting: !!o.drifting, lvl: o.lvl === undefined ? -1 : o.lvl }, performance.now());   /* o: air (the hop), drifting + lvl (sparks), boost - the same looks as Mars Rally */ } finally { cam.x = c0.x; cam.y = c0.y; cam.z = c0.z; VW = w0; VH = h0; env = e0; } };

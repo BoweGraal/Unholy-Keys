@@ -61,6 +61,8 @@ window.UKPERF=(function(){
   /* golden notes: one per level reached, one more on each "extra" level; each bought instrument spends one */
   function notesEarned(l){var n=l;for(var i=0;i<l;i++)if(TRACK[i][2].indexOf("n:extra")>=0)n++;return n;}
   function own(d){return Array.isArray(d.own)?d.own:[];}
+  /* golden notes spent outside the instrument shop (the arcade counter, the garage): {key: notes} */
+  function spent(d){var t=0,o=d.spent&&typeof d.spent==="object"?d.spent:{};for(var k in o)t+=Math.max(0,o[k]|0);return t;}
   /* one golden note buys an instrument and all its variations: the Bassoon buys every bassoon (GM, sampled, Rage Bassoon).
      An instrument's base is worked out from its name (and id): the first rule that matches */
   var BASES=[["chiptune",/chip8|chip-|\bnes |pulse 25|8-bit/],["orchestra hit",/orchestra hit/],["bassoon",/bassoon/],["clarinet",/clarinet/],["oboe",/oboe|english horn|shanai/],["sax",/sax/],["recorder",/recorder/],["ocarina",/ocarina/],["flute",/flute|piccolo|shakuhachi|whistle|bottle/],
@@ -79,15 +81,19 @@ window.UKPERF=(function(){
   function open(lv){var d=load();return freeAll(d)||level(d.xp)>=lv;}
   var api={
     XPT:XPT,TRACK:TRACK,CLAP:CLAP,clapLv:clapLv,START_INST:START_INST,
-    state:function(){var d=load(),l=level(d.xp);return{notes:notesEarned(l)-own(d).length,own:own(d).slice(),xp:d.xp,level:l,next:l<XPT.length?XPT[l]:null,prev:l?XPT[l-1]:0,songs:d.songs||0,best:d.best,hist:d.hist,stats:d.stats,grand:!!d.grand,test:!!d.test,free:freeAll(d)};},
+    state:function(){var d=load(),l=level(d.xp);return{notes:notesEarned(l)-own(d).length-spent(d),own:own(d).slice(),xp:d.xp,level:l,next:l<XPT.length?XPT[l]:null,prev:l?XPT[l-1]:0,songs:d.songs||0,best:d.best,hist:d.hist,stats:d.stats,grand:!!d.grand,test:!!d.test,free:freeAll(d)};},
     level:function(){return level(load().xp);},
     baseOf:baseOf,
     instOpen:function(id,label){var d=load();return freeAll(d)||instOwned(d,id,label);},
     owned:function(id,label){return instOwned(load(),id,label);},
-    notes:function(){var d=load();return notesEarned(level(d.xp))-own(d).length;},
+    notes:function(){var d=load();return notesEarned(level(d.xp))-own(d).length-spent(d);},
+    /* buy something else with golden notes (an arcade counter prize, a garage part): kept by key, so it's bought once */
+    has:function(key){var d=load();return !!(d.spent&&d.spent[key]);},
+    spend:function(key,cost){var d=load();key=String(key||"");cost=Math.max(1,cost|0);if(!key)return{ok:false,why:"key"};d.spent=d.spent&&typeof d.spent==="object"?d.spent:{};if(d.spent[key])return{ok:false,why:"owned"};
+      if(!freeAll(d)&&notesEarned(level(d.xp))-own(d).length-spent(d)<cost)return{ok:false,why:"notes"};d.spent[key]=freeAll(d)?0.5:cost;save(d);fire();return{ok:true};},
     notesEarned:function(l){return notesEarned(l==null?level(load().xp):l);},
     /* the instrument shop: one golden note buys one instrument for good */
-    buy:function(id,label){var d=load();id=String(id||"");if(!id||instOwned(d,id,label))return{ok:false,why:"owned"};if(notesEarned(level(d.xp))-own(d).length<1)return{ok:false,why:"notes"};d.own=own(d).concat([baseOf(id,label)]);save(d);fire();return{ok:true,base:baseOf(id,label)};},
+    buy:function(id,label){var d=load();id=String(id||"");if(!id||instOwned(d,id,label))return{ok:false,why:"owned"};if(notesEarned(level(d.xp))-own(d).length-spent(d)<1)return{ok:false,why:"notes"};d.own=own(d).concat([baseOf(id,label)]);save(d);fire();return{ok:true,base:baseOf(id,label)};},
     fxLevel:function(k){return lvOfKey(fxKey(k));},
     fxOpen:function(k){return open(lvOfKey(fxKey(k)));},
     powerLevel:function(p){return lvOfKey("p:"+p);},
