@@ -38,6 +38,12 @@ button:disabled{opacity:.4}button.on{border-color:var(--yel);color:var(--yel)}bu
 #tl{width:100%;height:26px;display:block;margin:2px 0 6px;touch-action:none}
 #count small{display:block;font-size:14px;color:var(--yel);text-align:center;margin-top:-6px}
 select{font:11px Silkscreen,monospace;background:#221a3a;color:var(--ink);border:2px solid var(--line);min-height:40px;padding:0 6px}
+/* a phone on its side: the camera picture is landscape too (Brian, Dec 17) */
+@media (orientation:landscape){#camBox{aspect-ratio:4/3;width:26%}}
+/* Party: the floor gets the screen: a small camera picture, one row of buttons; sideways the title bar goes too */
+body.party #camBox{width:20%;max-width:180px}body.party #msg{right:calc(20% + 20px);top:10px}
+body.party nav{flex-wrap:nowrap;padding:6px 8px;gap:6px}body.party nav button,body.party nav select{min-height:36px;padding:6px 8px}
+@media (orientation:landscape) and (max-height:500px){body.party header{display:none}body.party #camBox{width:18%}}
 </style>
 </head>
 <body>
@@ -78,7 +84,7 @@ select{font:11px Silkscreen,monospace;background:#221a3a;color:var(--ink);border
 <script src="assets.js"></script>
 <script src="art.js"></script>
 <script src="hero.js"></script>
-<script src="mocap-core.js?v=1.82.799"></script>
+<script src="mocap-core.js?v=1.82.800"></script>
 <script>
 (function(){
 "use strict";
@@ -400,14 +406,14 @@ function drawSkel(L,keep){if(!keep)og.clearRect(0,0,ov.width,ov.height);if(!L)re
    where their hips are */
 var PARTY=false,PT=[],ptN=0;
 function partyLook(){var L=null;try{L=ART.looks.random();}catch(e){}return L;}
-async function partyOn(on){PARTY=!!on;$("bParty").classList.toggle("on",PARTY);$("bRec").style.display=PARTY?"none":"";["bPick","bMoves","sWho","sProp","sTimer"].forEach(function(id){var e=$(id);if(e)e.style.display=PARTY?"none":"";});
+async function partyOn(on){PARTY=!!on;document.body.classList.toggle("party",PARTY);setTimeout(fit,30);$("bParty").classList.toggle("on",PARTY);$("bRec").style.display=PARTY?"none":"";["bPick","bMoves","sWho","sProp","sTimer","bUse"].forEach(function(id){var e=$(id);if(e)e.style.display=PARTY?"none":"";});
   PT=[];og.clearRect(0,0,ov.width,ov.height);
   if(PARTY&&!camOn)await camStart();
   try{if(landmarker)await landmarker.setOptions({numPoses:PARTY?4:1});}catch(e){}
   if(!PARTY){sm={};cal={leg:0,arm:0,hipY:null,hipX:null,e0:null,r0:null};P=null;}
   say(PARTY?"Party: everyone in view gets a character. Step back so the camera sees all of you, feet too.":"");}
 $("bParty").onclick=function(){partyOn(!PARTY);};
-window.ukPartyTest=function(stub){landmarker=stub;camOn=true;PARTY=true;PT=[];};   /* tests: a fake pose model */
+window.ukPartyTest=function(stub){landmarker=stub;camOn=true;partyOn(true);};   /* tests: a fake pose model */
 function partyFrame(now,W,H,q,cy){
   if(camOn&&landmarker&&vid.readyState>=2){var ts=Math.max(lastTs+1,Math.round(now));lastTs=ts;
     try{var res=landmarker.detectForVideo(vid,ts),all=(res&&res.landmarks)||[];og.clearRect(0,0,ov.width,ov.height);
@@ -424,7 +430,7 @@ function partyFrame(now,W,H,q,cy){
   g.clearRect(0,0,W,H);var top=Math.round(H*0.42);g.fillStyle="#1d1233";g.fillRect(0,0,W,top);
   for(var y=top;y<H;y+=6*q)for(var x=0;x<W;x+=8*q){g.fillStyle=((x/(8*q)+(y-top)/(6*q))|0)%2?"#331e52":"#2a1844";g.fillRect(x,y,8*q,6*q);}
   for(var i=0;i<6;i++){var lx=W*(i+0.5)/6,on=Math.floor(now/450+i)%3===0;g.fillStyle=on?["#FF3DA8","#3DF2FF","#F5C518"][i%3]:"#444";g.fillRect(lx-2*q,0,4*q,2*q);if(on){g.fillStyle=["rgba(255,61,168,.08)","rgba(61,242,255,.08)","rgba(245,197,24,.08)"][i%3];g.beginPath();g.moveTo(lx-q,2*q);g.lineTo(lx+q,2*q);g.lineTo(lx+W*0.08,H);g.lineTo(lx-W*0.08,H);g.closePath();g.fill();}}
-  var qq=Math.max(2,Math.round(q*0.75));
+  var qq=Math.max(2,Math.round(Math.min(W/72,(H-top)/30)));   /* sized to the floor, so a phone on its side gets big characters too */
   PT.slice().sort(function(a,b){return a.fy-b.fy;}).forEach(function(t){if(!t.look||!t.pose)return;
     var d=Math.max(0,Math.min(1,(t.fy-0.55)/0.45)),qs=Math.max(2,Math.round(qq*(0.75+0.45*d))),px=Math.round(W*(0.08+0.84*t.x)),py=Math.round(top+16*qs+(H-top-28*qs)*d);
     g.fillStyle="rgba(0,0,0,.35)";g.beginPath();g.ellipse(px,py+12*qs,7*qs,2*qs,0,0,7);g.fill();
