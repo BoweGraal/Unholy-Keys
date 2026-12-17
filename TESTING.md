@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.765 · Mocap: hero moves as props, hero knees, 0.5x camera
+- Motion capture: pick a hero, and the prop list shows her moves: her gear (held), and each ability. DJ: Records (throw), Turntable (drop), Sound shield / Bass drop (use). No coloured object needed; it sits in her right hand.
+- Flick that hand hard to throw (records bounce twice), or tap the new Throw button. Throws are saved in the take and play back in the cut; the export carries them ("ev").
+- Hero legs now bend at the knee (front view): knee lifts, squats, kicks.
+- 0.5x button (mocap and Camera dance): zooms out when the camera has it. iPhone: only the back camera has 0.5x (Flip). Android: lowest zoom.
+- Held weapons follow bent elbows (in Beat Battle too).
+
 ## v1.82.764 · Camera dance (live motion capture in the jam room)
 - Menu → 📷 Camera dance → Turn the camera on. Prop the phone up, screen facing you, step back 2–3 m until your whole body fits.
 - Your character copies your body live (arms with elbows, knees, head, turning all 8 ways); the view zooms in on you. A small camera box (top-left) shows your skeleton; ↻ flips the camera, ⇱ makes the box bigger, ■ Stop ends it.

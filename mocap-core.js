@@ -74,9 +74,20 @@ function loop(now){if(!loopOn)return;requestAnimationFrame(loop);if(!camOn||!lan
   try{var res=landmarker.detectForVideo(vid,ts),raw=res&&res.landmarks&&res.landmarks[0];
     if(raw){RAW=raw;var np=toPose(lmk(raw,vid.videoWidth,vid.videoHeight));if(np){P=np;lastSeen=now;msg=np.vis<0.4?"Step back: I can't see your hands and feet":"";}}
     else{RAW=null;if(now-lastSeen>600)P=null;msg="Step into the camera's view";}}catch(e){}}
+/* the camera, zoomed out to 0.5x when the phone has it (Brian, Dec 17): the ultra-wide lens on an iPhone's back (its own camera in the
+   list, named once you've allowed the camera), or the lowest zoom the camera allows (Android). Returns {stream, wide: got it} */
+async function openCam(front,wide){var base={width:{ideal:640},height:{ideal:480}},md=navigator.mediaDevices;
+  function uw(){return md.enumerateDevices().then(function(L){return L.filter(function(d){return d.kind==="videoinput"&&/ultra ?wide|0[.,]5/i.test(d.label||"");})[0]||null;}).catch(function(){return null;});}
+  var st=null,got=false,dev=wide&&!front?await uw():null;
+  if(dev){try{st=await md.getUserMedia({video:Object.assign({deviceId:{exact:dev.deviceId}},base),audio:false});got=true;}catch(e){st=null;}}
+  if(!st)st=await md.getUserMedia({video:Object.assign({facingMode:front?"user":"environment"},base),audio:false});
+  if(wide&&!got&&!front){var d2=await uw();if(d2){try{var s2=await md.getUserMedia({video:Object.assign({deviceId:{exact:d2.deviceId}},base),audio:false});st.getTracks().forEach(function(t){t.stop();});st=s2;got=true;}catch(e){}}}   /* the first time, the lens names only show up after the camera is allowed */
+  if(wide&&!got){try{var tr=st.getVideoTracks()[0],cap=tr.getCapabilities&&tr.getCapabilities();if(cap&&cap.zoom&&cap.zoom.min<1){await tr.applyConstraints({advanced:[{zoom:cap.zoom.min}]});got=true;}}catch(e){}}
+  return{stream:st,wide:got};}
+var WIDE=true,wideGot=false;
 async function start(o){o=o||{};vid=o.video||vid;if(o.front!==undefined)FRONT=!!o.front;
   if(stream)stream.getTracks().forEach(function(t){t.stop();});
-  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:FRONT?"user":"environment",width:{ideal:640},height:{ideal:480}},audio:false});
+  if(o.wide!==undefined)WIDE=!!o.wide;var oc=await openCam(FRONT,WIDE);stream=oc.stream;wideGot=oc.wide;
   vid.srcObject=stream;vid.muted=true;vid.setAttribute("playsinline","");await vid.play();await loadModel();reset();camOn=true;msg="Step back until your whole body fits, feet too";
   if(!loopOn){loopOn=true;requestAnimationFrame(loop);}}
 function stop(){camOn=false;loopOn=false;if(stream)stream.getTracks().forEach(function(t){t.stop();});stream=null;if(vid)vid.srcObject=null;reset();}
@@ -88,6 +99,6 @@ var r2=function(v){return Math.round((+v||0)*100)/100;};
 function pack(S){if(!S)return null;return[S.dir|0].concat(S.arm.map(r2),[r2(S.legL),r2(S.legR),r2(S.legLenL),r2(S.legLenR),r2(S.knee[0][0]),r2(S.knee[0][1]),r2(S.knee[1][0]),r2(S.knee[1][1]),r2(S.bob),r2(S.dx),r2(S.head)]);}
 function unpack(a){if(!Array.isArray(a)||a.length<18)return null;var n=a.map(function(v){v=+v;return isFinite(v)?Math.max(-40,Math.min(40,v)):0;});
   return{dir:((n[0]|0)%8+8)%8,arm:n.slice(1,7),legL:n[7],legR:n[8],legLenL:clamp(n[9],3,7),legLenR:clamp(n[10],3,7),knee:[[n[11],n[12]],[n[13],n[14]]],bob:n[15],dx:n[16],head:n[17]};}
-return{start:start,stop:stop,on:function(){return camOn;},flip:function(){FRONT=!FRONT;if(camOn)return start({});},front:function(){return FRONT;},pose:function(){return P;},raw:function(){return RAW;},msg:function(){return msg;},
+return{openCam:openCam,wide:function(){return wideGot;},setWide:function(w){WIDE=!!w;if(camOn)return start({});},wantWide:function(){return WIDE;},start:start,stop:stop,on:function(){return camOn;},flip:function(){FRONT=!FRONT;if(camOn)return start({});},front:function(){return FRONT;},pose:function(){return P;},raw:function(){return RAW;},msg:function(){return msg;},
   state:state,pack:pack,unpack:unpack,feed:function(raw,w,h){var np=toPose(lmk(raw,w||640,h||480));if(np){P=np;RAW=raw;}return np;},reset:reset,loading:function(){return !!stream&&!landmarker;}};
 })();

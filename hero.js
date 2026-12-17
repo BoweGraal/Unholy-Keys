@@ -22,10 +22,16 @@ var UKHERO=(function(){
     /* legs and boots */
     var gap=Math.max(1,B.hip-2*B.lw),lx=cx-Math.floor(gap/2)-B.lw,rx=cx+Math.ceil(gap/2);
     var lift=[Math.max(0,Math.round(o.liftL||0)),Math.max(0,Math.round(o.liftR||0))];   /* how far each foot is off the floor */
-    if(o.bot!=="robe"){[lx,rx].forEach(function(x,i){R(x,G.legTop,B.lw,B.ll-lift[i],c.bot);R(x+B.lw-1,G.legTop,1,B.ll,sh(c.bot,0.75));if(lift[i]>0)R(x,G.legTop+B.ll-lift[i]-2,B.lw,2,sh(c.bot,0.7));});   /* a lifted leg: the shin swings toward you, so it reads shorter and shaded */
-      if(o.bot==="shorts"){[lx,rx].forEach(function(x){R(x,G.legTop+Math.round(B.ll*0.45),B.lw,B.ll-Math.round(B.ll*0.45),c.skin);});}
-      if(o.bot==="stripe"){[lx,rx].forEach(function(x){R(x+Math.floor(B.lw/2),G.legTop,1,B.ll,c.acc);});}}
-    var bw=B.lw+(o.boots==="big"?2:1),bh=o.boots==="big"?4:2;[lx,rx].forEach(function(x,i){var L2=lift[i]||0;R(i?x:x-(bw-B.lw),G.foot-bh-L2,bw,bh,c.shoe);R(i?x:x-(bw-B.lw),G.foot-bh-L2,bw,1,sh(c.shoe,1.35));});
+    /* knees from motion capture (o.kn: each knee [x,y] from its hip and the foot's swing/length, in the character's 7-pixel leg): the leg drawn
+       hip to knee to foot, so bent knees, squats and kicks show (Brian, Dec 17). Otherwise the usual straight legs */
+    if(o.kn&&o.bot!=="robe"){var kS=B.ll/7;[lx,rx].forEach(function(x,i){var hx=x+B.lw/2,hy=G.legTop,kn=o.kn[i]||[0,3.5],a=(i?o.legR:o.legL)||0,n=(i?o.knLenR:o.knLenL)||7,
+        kx=hx+kn[0]*kS,ky=hy+Math.max(1,kn[1])*kS,fx=hx-Math.sin(a)*n*kS,fy=Math.min(G.foot-1,hy+Math.cos(a)*n*kS),col=i?sh(c.bot,0.88):c.bot;
+        function seg(x0,y0,x1,y1,cl){var m=Math.max(1,Math.ceil(Math.hypot(x1-x0,y1-y0)));for(var k=0;k<=m;k++){var u=k/m;R(Math.round(x0+(x1-x0)*u-B.lw/2),Math.round(y0+(y1-y0)*u),B.lw,1,cl);}}
+        seg(hx,hy,kx,ky,col);seg(kx,ky,fx,fy,o.bot==="shorts"?c.skin:col);lift[i]=-1;o["_kf"+i]=[fx,fy];});}
+    if(o.bot!=="robe"){[lx,rx].forEach(function(x,i){if(lift[i]<0)return;R(x,G.legTop,B.lw,B.ll-lift[i],c.bot);R(x+B.lw-1,G.legTop,1,B.ll,sh(c.bot,0.75));if(lift[i]>0)R(x,G.legTop+B.ll-lift[i]-2,B.lw,2,sh(c.bot,0.7));});   /* a lifted leg: the shin swings toward you, so it reads shorter and shaded */
+      if(o.bot==="shorts"){[lx,rx].forEach(function(x,i){if(lift[i]<0)return;R(x,G.legTop+Math.round(B.ll*0.45),B.lw,B.ll-Math.round(B.ll*0.45),c.skin);});}
+      if(o.bot==="stripe"){[lx,rx].forEach(function(x,i){if(lift[i]<0)return;R(x+Math.floor(B.lw/2),G.legTop,1,B.ll,c.acc);});}}
+    var bw=B.lw+(o.boots==="big"?2:1),bh=o.boots==="big"?4:2;[lx,rx].forEach(function(x,i){if(lift[i]<0&&o["_kf"+i]){var kf=o["_kf"+i],bx2=Math.round(kf[0]-B.lw/2)-(i?0:bw-B.lw),by2=Math.round(kf[1])-bh+1;R(bx2,by2,bw,bh,c.shoe);R(bx2,by2,bw,1,sh(c.shoe,1.35));return;}var L2=lift[i]||0;R(i?x:x-(bw-B.lw),G.foot-bh-L2,bw,bh,c.shoe);R(i?x:x-(bw-B.lw),G.foot-bh-L2,bw,1,sh(c.shoe,1.35));});
     /* torso */
     for(var y=G.torsoTop;y<G.legTop;y++){var w=rowW(G,y),x0=cx-Math.floor(w/2);R(x0,y,w,1,c.top);R(x0+w-1,y,1,1,sh(c.top,0.72));}
     R(cx-Math.floor(B.hip/2)-0,G.legTop-1,B.hip,1,sh(c.bot,0.8));
@@ -220,8 +226,8 @@ var UKHERO=(function(){
     if(d.head==="phones"){R(hx0,G.headTop-2,hs-1,1,c.gear);R(hx0+1,G.headTop-1,1,4,c.gear);R(hx0,G.headTop+3,3,4,c.gear);R(hx0+1,G.headTop+4,1,2,c.acc||sh(c.gear,1.6));}   /* side on: the band over the top, one cup over the ear (back half of the head), not over the eye */
     else if(d.head&&HEAD[d.head])HEAD[d.head](R,G2,c);}
   /* dir: 0 front, 1 facing right, 2 back. legL/legR swing the legs. Returns the canvas and where its arms join (relative to the body centre the game uses) */
-  function view(cls,dir,legL,legR,team,lenL,lenR){var d=skinned(cls);if(!d)return null;var qa=function(v){return Math.round((v||0)*12)/12;},lL=Math.round(Math.max(0,7-(lenL===undefined?7:lenL))),lR=Math.round(Math.max(0,7-(lenR===undefined?7:lenR))),key=cls+"|"+dir+"|"+qa(legL)+"|"+qa(legR)+"|"+lL+"|"+lR+"|"+team;if(VC[key])return VC[key];
-    var cv=document.createElement("canvas");cv.width=44;cv.height=52;var g=cv.getContext("2d"),G=geo(d.body),c=colsOf(d,team),o={};for(var k in d.o)o[k]=d.o[k];o.noArms=1;o.legL=qa(legL);o.legR=qa(legR);o.liftL=lL;o.liftR=lR;
+  function view(cls,dir,legL,legR,team,lenL,lenR,kn){var d=skinned(cls);if(!d)return null;if(kn&&!(dir===0&&kn[0]&&kn[1]))kn=null;var qa=function(v){return Math.round((v||0)*12)/12;},knK=kn?[kn[0][0],kn[0][1],kn[1][0],kn[1][1]].map(function(v){return Math.round(v*2)/2;}):null,lL=Math.round(Math.max(0,7-(lenL===undefined?7:lenL))),lR=Math.round(Math.max(0,7-(lenR===undefined?7:lenR))),key=cls+"|"+dir+"|"+qa(legL)+"|"+qa(legR)+"|"+lL+"|"+lR+"|"+team+(knK?"|k"+knK.join(",")+"|"+Math.round(lenL||7)+","+Math.round(lenR||7):"");if(VC[key])return VC[key];
+    var cv=document.createElement("canvas");cv.width=44;cv.height=52;var g=cv.getContext("2d"),G=geo(d.body),c=colsOf(d,team),o={};for(var k in d.o)o[k]=d.o[k];o.noArms=1;o.legL=qa(legL);o.legR=qa(legR);o.liftL=lL;o.liftR=lR;if(knK){o.kn=[[knK[0],knK[1]],[knK[2],knK[3]]];o.knLenL=Math.round(lenL||7);o.knLenR=Math.round(lenR||7);o.liftL=o.liftR=0;}
     /* secondary motion from the walk cycle: sway = which foot is up, bounce = mid-stride (the body's up, so loose hair lags down), trail = moving side-on at a stride */
     G.sway=lL>lR?-1:lR>lL?1:0;G.bnc=Math.max(lL,lR)>=2?1:0;G.trail=dir===1?(Math.abs(qa(legL)-qa(legR))>0.25||Math.max(lL,lR)>=2?1:0):0;
     if(dir===2)G.sway=-G.sway;
