@@ -16,6 +16,8 @@ header{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:2p
 header h1{font-size:13px;margin:0;flex:1;color:var(--pink)}header a{color:var(--dim);text-decoration:none;font-size:11px}
 #stage{position:relative;flex:1;min-height:0;background:radial-gradient(ellipse at 50% 85%,#3a1d52 0,#140d24 60%,#0d0918 100%)}
 #char{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+#refBox{position:absolute;left:8px;top:8px;width:40%;max-width:300px;aspect-ratio:4/3;border:2px solid var(--pink);background:#07041a;overflow:hidden;display:none;z-index:3}#refBox.on{display:block}#refBox iframe{width:600px;height:450px;border:0;transform-origin:0 0;pointer-events:none}#refBox b{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);color:#FFE83D;font:10px Silkscreen,monospace;padding:3px 5px;text-align:center}
+#movesP{display:none;padding:8px 10px;background:#120d22;border-top:2px solid var(--line);max-height:42vh;overflow:auto}#movesP.on{display:block}#movesP .mrow{display:flex;gap:6px;align-items:center;padding:5px 0;border-bottom:1px solid #ffffff12}#movesP .mrow b{flex:1;font:11px Silkscreen,monospace;color:#e8e4ff}#movesP .mrow small{display:block;font:10px Tiny5,monospace;color:#9d93c4}#movesP .mrow.on b{color:#FFE83D}#movesP .mrow .done{color:#B6FF3D;font:10px Silkscreen,monospace}
 #camBox{position:absolute;right:8px;top:8px;width:30%;max-width:220px;aspect-ratio:3/4;border:2px solid var(--cyan);background:#000;overflow:hidden;touch-action:none}
 #camBox video,#camBox canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #camBox.mir video,#camBox.mir canvas{transform:scaleX(-1)}
@@ -43,6 +45,7 @@ select{font:11px Silkscreen,monospace;background:#221a3a;color:var(--ink);border
   <header><h1>&#127909; Motion capture</h1><a href="venue.html?practice">&larr; Back to the game</a></header>
   <div id="stage">
     <canvas id="char"></canvas>
+    <div id="refBox"><iframe title="The game's version of the move"></iframe><b></b></div>
     <div id="camBox" class="mir"><video id="vid" playsinline muted autoplay></video><canvas id="ov"></canvas><div id="camHint">Camera off</div></div>
     <div id="rec">&#9679; REC <span id="recT">0.0</span>s</div>
     <div id="count"></div>
@@ -55,15 +58,18 @@ select{font:11px Silkscreen,monospace;background:#221a3a;color:var(--ink);border
     <div class="row"><label>End</label><input type="range" id="rOut" min="0" max="1" value="1"><span class="t" id="tOut">0.0s</span></div>
     <div class="row"><button id="bPlay">&#9654; Play cut</button><button id="bIn">[ Start here</button><button id="bOut">End here ]</button><button id="bSave" class="go">&#128190; Save cut</button><button id="bClose">&#10005;</button></div>
   </div>
+  <div id="movesP"><div class="row" style="display:flex;gap:6px;align-items:center;margin-bottom:6px"><select id="sRefWho" title="Whose moves"></select><select id="sRefSp" title="Speed of the game's version"><option value="0.35">Slow</option><option value="0.6" selected>Half speed</option><option value="1">Full speed</option></select><button id="bRefHide">Hide video</button></div><div id="movesL"></div></div>
   <nav>
     <button id="bCam" class="go">&#127909; Camera on</button>
     <button id="bFlip" disabled>&#8644; Flip</button>
+    <select id="sCam" title="Which camera (a laptop or PC with more than one)" style="display:none"></select>
     <button id="bWide" class="on" title="Zoom out to 0.5x when the camera has it (on iPhone: the back camera)">0.5&times;</button>
     <select id="sTimer" title="Time to get into position before recording starts"><option value="3">3 s</option><option value="5">5 s</option><option value="10" selected>10 s</option><option value="15">15 s</option></select>
     <button id="bRec" class="rec" disabled>&#9679; Record</button>
     <select id="sWho" title="Who copies you: your own character or any hero"></select>
     <select id="sProp" title="The prop drawn where your coloured object is"><option value="">No prop</option><option value="sword">Sword</option><option value="orb">Orb</option><option value="stick">Glow stick</option><option value="mic">Mic</option></select>
     <button id="bUse" style="display:none" title="Throw / use the move in her hand (or just flick that hand fast)">&#129330; Throw</button>
+    <button id="bMoves" title="Every swing, slash and ability: watch the game's version, then record yours">&#128214; Moves</button>
     <button id="bPick" disabled title="Tap your coloured object in the camera view">&#127919; Pick prop colour</button>
   </nav>
   <div id="moves"></div>
@@ -71,7 +77,7 @@ select{font:11px Silkscreen,monospace;background:#221a3a;color:var(--ink);border
 <script src="assets.js"></script>
 <script src="art.js"></script>
 <script src="hero.js"></script>
-<script src="mocap-core.js?v=1.82.772"></script>
+<script src="mocap-core.js?v=1.82.773"></script>
 <script>
 (function(){
 "use strict";
@@ -106,7 +112,10 @@ function toPose(L){
   var sh=mid(s1,s2),hp=mid(h1,h2),torso=Math.max(1,dist(sh,hp)),sw=dist(s1,s2);
   var armLen=(dist(L[SL[0]],L[SL[1]])+dist(L[SL[1]],L[SL[2]])+dist(L[SR[0]],L[SR[1]])+dist(L[SR[1]],L[SR[2]]))/2;
   cal.arm=cal.arm?Math.max(cal.arm*0.995,armLen):armLen;
-  var legLen=(dist(L[SL[3]],L[SL[5]])+dist(L[SR[3]],L[SR[5]]))/2;cal.leg=cal.leg?Math.max(cal.leg*0.997,legLen):legLen;
+  /* legs the camera can't see (feet off the bottom of the picture, Brian Dec 17): its guesses come out short and tangled, so a hidden leg
+     stands straight under the hip, and only legs it can see count towards how long your legs are */
+  var legSeen=function(ids){return Math.min(L[ids[4]].v==null?1:L[ids[4]].v,L[ids[5]].v==null?1:L[ids[5]].v)>=0.5;},seenL=legSeen(SL),seenR=legSeen(SR);
+  var legLen=(dist(L[SL[3]],L[SL[5]])+dist(L[SR[3]],L[SR[5]]))/2;if(seenL&&seenR||!cal.leg)cal.leg=cal.leg?Math.max(cal.leg*0.997,legLen):Math.max(legLen,torso*1.6);
   /* facing: shoulders narrow next to the torso = side on; nose hidden = back */
   /* which of the 8 ways you're facing: the shoulder line turned in depth (z: nearer the camera is smaller), and the nose to tell
      front from back. a = 0 facing the camera, + turning to face screen-right, ±PI your back. Sticky near the edges, so it doesn't flicker */
@@ -126,9 +135,9 @@ function toPose(L){
     if(dist(E,W)<cal.arm*0.12)b=0;   /* forearm pointing straight at the camera: no reliable bend */
     return{a:au,b:clamp(b,-2.6,2.6),n:n};}
   var aL=arm(SL),aR=arm(SR);
-  var lL=leg(SL),lR=leg(SR),kl=7/Math.max(1,cal.leg);
+  var lL=seenL?leg(SL):{a:0,n:7},lR=seenR?leg(SR):{a:0,n:7},kl=7/Math.max(1,cal.leg);
   /* the knees, placed where yours are (hip to knee, in the character's leg pixels): bent knees, knee lifts, kicks */
-  var knee=function(ids){var H=L[ids[3]],K=L[ids[4]];return[+((K.x-H.x)*kl).toFixed(2),+((K.y-H.y)*kl).toFixed(2)];},kL=knee(SL),kR=knee(SR);
+  var knee=function(ids){var H=L[ids[3]],K=L[ids[4]];return[+((K.x-H.x)*kl).toFixed(2),+((K.y-H.y)*kl).toFixed(2)];},kL=seenL?knee(SL):[0,3.5],kR=seenR?knee(SR):[0,3.5];
   if(cal.hipY===null){cal.hipY=hp.y;cal.hipX=hp.x;}
   /* the standing hip height drifts slowly (stepping closer or back), so jumps and squats read against it */
   cal.hipY+=(hp.y-cal.hipY)*(hp.y>cal.hipY?0.02:0.004);cal.hipX+=(hp.x-cal.hipX)*0.01;
@@ -179,14 +188,18 @@ async function loadModel(){if(landmarker)return landmarker;say("Loading the body
   try{landmarker=await mk("GPU");}catch(e){landmarker=await mk("CPU");}return landmarker;}
 async function camStart(){
   try{if(stream)stream.getTracks().forEach(function(t){t.stop();});
-    var oc=await UKMOCAP.openCam(FRONT,WIDE);stream=oc.stream;WIDEGOT=oc.wide;$("bWide").classList.toggle("on",WIDE&&WIDEGOT);
+    var oc=await UKMOCAP.openCam(FRONT,WIDE);stream=oc.stream;setTimeout(camList,300);WIDEGOT=oc.wide;$("bWide").classList.toggle("on",WIDE&&WIDEGOT);
     vid.srcObject=stream;await vid.play();camBox.classList.toggle("mir",FRONT);$("camHint").textContent="Tap here to pick a prop colour";
     await loadModel();camOn=true;$("bCam").textContent="■ Camera off";$("bCam").classList.remove("go");["bFlip","bRec","bPick"].forEach(function(b){$(b).disabled=false;});
     say("Step back until your whole body fits, feet too.");sm={};cal={leg:0,arm:0,hipY:null,hipX:null,e0:null,r0:null};
   }catch(e){say("Couldn't start the camera: "+(e&&e.message||e)+". Allow camera access for this site and try again.");camStop();}}
 function camStop(){camOn=false;if(stream)stream.getTracks().forEach(function(t){t.stop();});stream=null;vid.srcObject=null;$("bCam").innerHTML="&#127909; Camera on";$("bCam").classList.add("go");$("camHint").textContent="Camera off";["bFlip","bRec","bPick"].forEach(function(b){$(b).disabled=true;});og.clearRect(0,0,ov.width,ov.height);}
 $("bCam").onclick=function(){camOn||stream?camStop():camStart();};
-$("bFlip").onclick=function(){FRONT=!FRONT;camStart();};
+$("bFlip").onclick=function(){if(!(matchMedia("(pointer:coarse)").matches)){UKMOCAP.listCams().then(function(L){if(L.length>1){UKMOCAP.nextCam().then(function(){camStart();});}else say("Only one camera on this computer.");});return;}UKMOCAP.setCam("");FRONT=!FRONT;camStart();};   /* a computer: the next camera; a phone: front / back */
+/* more than one camera (a laptop's own plus a USB one): pick here; remembered on this device */
+function camList(){UKMOCAP.listCams().then(function(L){var sel=$("sCam");if(L.length<2){sel.style.display="none";return;}sel.style.display="";sel.innerHTML=L.map(function(c){return'<option value="'+c.id+'">'+c.label.replace(/</g,"&lt;").slice(0,32)+'</option>';}).join("");var cur=UKMOCAP.camId()||(stream&&stream.getVideoTracks()[0]&&stream.getVideoTracks()[0].getSettings().deviceId)||"";if(cur)sel.value=cur;});}
+$("sCam").onchange=function(){UKMOCAP.setCam(this.value);if(stream)camStart();};
+try{navigator.mediaDevices.addEventListener("devicechange",camList);}catch(e){}
 $("bWide").onclick=function(){WIDE=!WIDE;if(stream)camStart().then(function(){say(WIDE?(WIDEGOT?"0.5x: zoomed out for more room.":(FRONT?"No 0.5x on the front camera of this phone: Flip to the back camera for it.":"This camera has no 0.5x.")):"Back to 1x.");});else this.classList.toggle("on",WIDE);};
 $("bPick").onclick=function(){PICKING=!PICKING;this.classList.toggle("on",PICKING);camBox.classList.toggle("big",PICKING);say(PICKING?"Hold your coloured object up and tap it in the camera view.":"");};
 $("sProp").onchange=function(){PROP.type=this.value;if(this.value==="sh"||this.value.indexOf("w:")===0){say((this.value==="sh"?"Shield in her other hand.":"In her hand.")+(PROP.hue===null?" To make your own object drive it: tap Pick prop colour, then tap the object (a stick, a book) in the camera view.":" It follows your object: swing it."));return;}if(this.value&&this.value.charAt(0)==="h"){say(this.value==="hg"?"In her hand."+(PROP.hue===null?" Tap Pick prop colour, then your stick in the camera view, and it swings the way your stick does.":" It swings the way your object does."):"In her hand: flick that hand hard to throw / use it (or tap the button).");return;}if(this.value&&PROP.hue===null)say("Now pick the prop colour: tap Pick prop colour, then tap your object in the camera view.");};
@@ -204,7 +217,7 @@ $("bRec").onclick=function(){
   CD=setInterval(function(){n--;if(n>0){show();if(n<=3)beep(660,90);return;}clearInterval(CD);CD=null;$("count").innerHTML="";beep(990,250);
     REC={t0:performance.now(),frames:[],last:0,ev:[]};$("rec").classList.add("on");$("bRec").textContent="■ Stop";},1000);};
 function stopRec(){if(!REC)return;var fr=REC.frames,ev=REC.ev||[];REC=null;$("rec").classList.remove("on");$("bRec").innerHTML="&#9679; Record";beep(520,200);
-  if(fr.length<4){say("That take was too short.");return;}openEdit({fps:FPS,frames:fr,prop:PROP.type||"",name:"",ev:ev,who:$("sWho").value||""});say("Got it: "+(fr.length/FPS).toFixed(1)+" s. Drag Start and End to cut out the part you want, then Save cut. You can save several cuts from one take.");}
+  if(fr.length<4){say("That take was too short.");return;}var tg=REF.target();openEdit({fps:FPS,frames:fr,prop:PROP.type||"",name:tg?tg.name:"",target:tg?tg.t:"",ev:ev,who:$("sWho").value||""});say("Got it: "+(fr.length/FPS).toFixed(1)+" s. Drag Start and End to cut out the part you want, then Save cut. You can save several cuts from one take.");}
 
 /* ---------- the cutter: scrub through a take, set a start and an end, save that part as a move ---------- */
 var ED=null;
@@ -232,18 +245,18 @@ $("bClose").onclick=function(){closeEdit();say("");};
 /* ---------- saved moves (this device; Export to share) ---------- */
 function moves(){try{return JSON.parse(localStorage.getItem("uk_moves")||"[]")||[];}catch(e){return[];}}
 function setMoves(a){try{localStorage.setItem("uk_moves",JSON.stringify(a));}catch(e){say("Couldn't save: the phone's storage for this site is full. Delete or export an old move.");return false;}return true;}
-$("bSave").onclick=function(){if(!ED)return;var nm=(prompt("Name this move:",TAKE.name?TAKE.name+" cut":"My move "+(moves().length+1))||"").trim().slice(0,30);if(!nm)return;
+$("bSave").onclick=function(){if(!ED)return;var nm=(prompt("Name this move:",TAKE.target?TAKE.name:TAKE.name?TAKE.name+" cut":"My move "+(moves().length+1))||"").trim().slice(0,40);if(!nm)return;
   var fr=TAKE.frames.slice(ED.a,ED.b+1),a=moves();var evc=(TAKE.ev||[]).filter(function(e){return e.f>=ED.a&&e.f<=ED.b;}).map(function(e){return Object.assign({},e,{f:e.f-ED.a});});
-  a.unshift({id:"mv"+Date.now().toString(36),name:nm,fps:TAKE.fps,prop:TAKE.prop,who:TAKE.who!==undefined?TAKE.who:($("sWho").value||""),frames:fr,ev:evc,at:Date.now()});
-  if(setMoves(a)){say("Saved \""+nm+"\" ("+(fr.length/TAKE.fps).toFixed(1)+" s). Cut another part, or close.");list();}};
+  a.unshift({id:"mv"+Date.now().toString(36),name:nm,fps:TAKE.fps,prop:TAKE.prop,who:TAKE.who!==undefined?TAKE.who:($("sWho").value||""),frames:fr,ev:evc,target:TAKE.target||"",at:Date.now()});
+  if(setMoves(a)){try{REF.list();}catch(e){}say("Saved \""+nm+"\" ("+(fr.length/TAKE.fps).toFixed(1)+" s). Cut another part, or close.");list();}};
 function list(){var box=$("moves");box.innerHTML="";moves().forEach(function(m,i){var r=document.createElement("div");r.className="mv";
   r.innerHTML='<b></b><span></span><button data-a="play" title="Play / cut">&#9654;</button><button data-a="ren">&#9998;</button><button data-a="exp" title="Share / export">&#11014;</button><button data-a="del">&#10005;</button>';
   r.querySelector("b").textContent=m.name;r.querySelector("span").textContent=(m.frames.length/(m.fps||FPS)).toFixed(1)+"s";
   r.onclick=function(ev){var a=ev.target.getAttribute("data-a");if(!a)return;var all=moves();
-    if(a==="play"){openEdit({fps:m.fps||FPS,frames:m.frames,prop:m.prop||"",name:m.name,ev:m.ev||[],who:m.who||""});say("\""+m.name+"\": cut it shorter and save the cut as a new move if you like.");}
+    if(a==="play"){openEdit({fps:m.fps||FPS,frames:m.frames,prop:m.prop||"",name:m.name,ev:m.ev||[],who:m.who||"",target:m.target||""});say("\""+m.name+"\": cut it shorter and save the cut as a new move if you like.");}
     else if(a==="ren"){var nm=(prompt("New name:",m.name)||"").trim().slice(0,30);if(nm){all[i].name=nm;setMoves(all);list();}}
     else if(a==="del"){if(confirm("Delete \""+m.name+"\"?")){all.splice(i,1);setMoves(all);list();}}
-    else if(a==="exp"){var bl=new Blob([JSON.stringify({unholyKeysMove:1,name:m.name,fps:m.fps,prop:m.prop,who:m.who||"",ev:m.ev||[],evFormat:"f = frame, v = the move (hg gear, h:atk / h:sp1 / h:sp2 / h:sup), x,y = the hand (art pixels from the body centre), dx,dy = which way it went",format:"reachLx,reachLy,reachRx,reachRy,legL,legR,legLenL,legLenR,bob,dx,dir,propX,propY,head,armL,bendL,lenL,armR,bendR,lenR,kneeLx,kneeLy,kneeRx,kneeRy,lean,propAngle",frames:m.frames})],{type:"application/json"});
+    else if(a==="exp"){var bl=new Blob([JSON.stringify({unholyKeysMove:1,name:m.name,target:m.target||"",fps:m.fps,prop:m.prop,who:m.who||"",ev:m.ev||[],evFormat:"f = frame, v = the move (hg gear, h:atk / h:sp1 / h:sp2 / h:sup), x,y = the hand (art pixels from the body centre), dx,dy = which way it went",format:"reachLx,reachLy,reachRx,reachRy,legL,legR,legLenL,legLenR,bob,dx,dir,propX,propY,head,armL,bendL,lenL,armR,bendR,lenR,kneeLx,kneeLy,kneeRx,kneeRy,lean,propAngle",frames:m.frames})],{type:"application/json"});
       var fn=(m.name.replace(/[^\w\- ]+/g,"")||"move")+".ukmove.json",file=null;try{file=new File([bl],fn,{type:"application/json"});}catch(e){}
       /* on a phone: the share sheet (send it straight to Claude, Messages, Drive...); elsewhere a download */
       if(file&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:m.name}).catch(function(){});return;}
@@ -316,10 +329,34 @@ $("sProp").addEventListener("change",function(){MV.ui();});
 $("bUse").onclick=function(){MV.useNow();};
 MV.build();
 
+/* ---------- moves to copy (Brian, Dec 17): every hero's swings, slashes and abilities, played by the game itself (the Animation lab,
+   embedded) in a window top-left. Watch one, tap Record mine: the countdown starts, you do your version, and the cut is saved named
+   after it and tagged (target: "lute.atk") so it's clear which move it's for. Done ones get a tick ---------- */
+var REF=(function(){var on=false,cur=null,ready=false,TGT=null;const box=$("refBox"),fr=box.querySelector("iframe"),lab=box.querySelector("b");
+  function C(c){return ART.PUSH&&ART.PUSH.CLASSES&&ART.PUSH.CLASSES[c];}
+  function heroes(){var A=ART.PUSH&&ART.PUSH.CLASSES||{};return Object.keys(A).filter(function(k){return A[k].kit&&k.indexOf("~")<0;}).sort(function(a,b){return A[a].name.localeCompare(A[b].name);});}
+  function whoSel(){var s1=$("sRefWho");if(!s1.options.length)s1.innerHTML=heroes().map(function(k){return'<option value="'+k+'">'+C(k).name+'</option>';}).join("");if(!s1.dataset.set){s1.dataset.set=1;var w=$("sWho").value;if(w&&C(w))s1.value=w;}return s1.value;}
+  function moveList(c){var K=C(c);if(!K)return[];return[{k:"idle",n:"Stance",d:"How they stand, between moves"}].concat((K.kit||[]).filter(function(x){return x.k!=="pas";}).map(function(x){return{k:x.k,n:x.n,d:x.d||""};}));}
+  function done(){var D={};moves().forEach(function(m){if(m.target)D[m.target]=1;});return D;}
+  function list(){var c=whoSel(),D=done();$("movesL").innerHTML=moveList(c).map(function(m){var t=c+"."+m.k;return'<div class="mrow'+(cur===t?" on":"")+'" data-k="'+m.k+'"><b>'+m.n+(D[t]?' <span class="done">&#10003; recorded</span>':'')+'<small>'+({idle:"Stance",atk:"Attack",sp1:"Ability 1",sp2:"Ability 2",sup:"Super"}[m.k]||m.k)+' · '+String(m.d).split(/ · |\. /)[0].slice(0,48).replace(/</g,"&lt;")+'</small></b><button data-a="watch">&#9654; Watch</button><button data-a="rec" class="rec">&#9679; Record mine</button></div>';}).join("");}
+  function watch(c,k){cur=c+"."+k;var K=C(c),mv=moveList(c).filter(function(m){return m.k===k;})[0]||{n:k};box.classList.add("on");lab.textContent=K.name+" · "+mv.n;var sp=$("sRefSp").value;
+    if(ready&&fr.contentWindow){fr.contentWindow.postMessage({uk:"lab",cls:c,slot:k,speed:+sp},location.origin);}
+    else{ready=false;fr.onload=function(){setTimeout(function(){ready=true;fr.contentWindow.postMessage({uk:"lab",cls:c,slot:k,speed:+sp},location.origin);},1500);};fr.src="venue.html?practice&animlab=1&embed&lc="+c+"&ls="+k+"&lsp="+sp;}
+    list();}
+  $("sWho").addEventListener("change",function(){var w=this.value;if(w&&C(w)&&$("sRefWho").options.length&&$("sRefWho").value!==w){$("sRefWho").value=w;if(on){list();var m=moveList(w)[1];if(m)watch(w,m.k);}}});
+  $("bMoves").onclick=function(){on=!on;$("movesP").classList.toggle("on",on);this.classList.toggle("on",on);if(on){list();if(!cur){var c=whoSel(),m=moveList(c)[1];if(m)watch(c,m.k);}}else{box.classList.remove("on");}fit();};
+  $("sRefWho").onchange=function(){var c=this.value;list();var m=moveList(c)[1];if(m)watch(c,m.k);};
+  $("sRefSp").onchange=function(){if(cur){var p2=cur.split(".");watch(p2[0],p2[1]);}};
+  $("bRefHide").onclick=function(){box.classList.toggle("on");this.textContent=box.classList.contains("on")?"Hide video":"Show video";};
+  $("movesL").onclick=function(e){var b=e.target.closest("button"),r=e.target.closest(".mrow");if(!b||!r)return;var c=whoSel(),k=r.dataset.k;watch(c,k);
+    if(b.dataset.a==="rec"){if($("bRec").disabled){say("Turn the camera on first, then tap Record mine.");return;}if($("sWho").value!==c&&C(c)){$("sWho").value=c;$("sWho").dispatchEvent(new Event("change"));}TGT={t:c+"."+k,name:C(c).name+" · "+(moveList(c).filter(function(m){return m.k===k;})[0]||{n:k}).n};if(!REC&&!CD)$("bRec").click();say("Recording your "+TGT.name+": get into position.");}};
+  return{target:function(){var t=TGT;TGT=null;return t;},peek:function(){return TGT;},list:list};})();
+
 /* ---------- drawing ---------- */
 function fit(){var r=cv.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);
   ov.width=camBox.clientWidth;ov.height=camBox.clientHeight;}
 window.addEventListener("resize",fit);fit();
+(function(){var rb=$("refBox"),fr=rb.querySelector("iframe");function sc(){fr.style.transform="scale("+(rb.clientWidth/600)+")";}try{new ResizeObserver(sc).observe(rb);}catch(e){addEventListener("resize",sc);}sc();})();   /* the game window: the game drawn at 600 x 450, shrunk to fit the box */
 function handPos(p,i){/* the hand, from the reach target, clamped like the game does (arm reach 11) */return p.reach[i];}
 function drawProp(g2,cx,cy,q,p){var type=ED?TAKE.prop:PROP.type;if(!p.prop||!type)return;
   var px=cx+(p.prop[0]+(p.dx||0))*q,py=cy+(p.prop[1]+(p.bob||0))*q,h0=p.reach[0],h1=p.reach[1],d0=Math.hypot(h0[0]-p.prop[0],h0[1]-p.prop[1]),d1=Math.hypot(h1[0]-p.prop[0],h1[1]-p.prop[1]),h=d0<d1?h0:h1,hx=cx+(h[0]+(p.dx||0))*q,hy=cy+(h[1]+(p.bob||0))*q;
@@ -346,7 +383,7 @@ function frame(now){requestAnimationFrame(frame);var W=cv.width,H=cv.height,q=Ma
           var hd=[np.reach[0],np.reach[1]].map(function(h){return Math.hypot(h[0]-np.prop[0],h[1]-np.prop[1]);}),hi=hd[0]<hd[1]?0:1,hh=np.reach[hi];np.propHand=hi;
           if(PROP.pt.long){var ca=Math.cos(PROP.pt.ang),sa=Math.sin(PROP.pt.ang),ddx=np.prop[0]-hh[0],ddy=np.prop[1]-hh[1];np.pang=(ca*ddx+sa*ddy>=0)?PROP.pt.ang:PROP.pt.ang+Math.PI;}
           else{np.pang=Math.atan2(np.prop[1]-hh[1],np.prop[0]-hh[0]);}}   /* art pixels from the body centre, the same frame as the hands */
-        if(np){P=np;if(!ED&&!REC)say(np.vis<0.4?"Step back: I can't see your hands and feet.":"");}
+        if(np){P=np;if(!ED&&!REC)say(Math.min(L[15].v,L[16].v)<0.4?"Step back: I can't see your hands.":Math.min(L[27].v,L[28].v)<0.5?"Feet out of view: your legs stay straight. Step back or tap 0.5\u00d7 to track them.":"");}
         drawSkel(raw);}else{og.clearRect(0,0,ov.width,ov.height);if(!ED&&!REC)say("I can't see you. Step into the camera's view.");}
     }catch(e){}}
   var show=P;

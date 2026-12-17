@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.773 · Mocap: moves to copy, legs fixed, laptop / PC cameras
+- 📖 Moves: every hero's stance, attack, abilities and super played by the game itself (Animation lab, embedded top-left, slow / half / full speed). ▶ Watch, then ● Record mine: countdown, record, the cut is named after the move and tagged (target "lute.atk"); recorded ones get a ✓.
+- Legs the camera can't see (feet off the bottom) stand straight under the hips at full length instead of going short and tangled; the message says to step back or use 0.5×.
+- Laptops / PCs: the built-in camera works; with more than one (USB webcam) a camera picker appears and Flip cycles cameras (remembered). Camera dance too.
+- Animation lab: &embed&lc=<fighter>&ls=<move>&lsp=<speed>&lz=<zoom> shows just the fighter on a loop.
+
 ## v1.82.772 · Mocap: your object becomes the weapon / shield
 - Pick prop colour, tap your stick (or book) in the camera view: it's locked. The tracker now reads which way the object points (its long axis), so the held weapon swings exactly like your stick, in the hand that's holding it.
 - Prop list: the hero's own gear (hg) follows your object; new "Any hero's weapon" group (every weapon, on any character, You included); new "Shield": in the hand holding your object, lifted to guard when it goes above your shoulders.
