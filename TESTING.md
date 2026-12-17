@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.781 · Every instrument its own art (no doubles)
+- 15 new instrument drawings, so no two instruments look the same: oboe (slim black, cane reed), recorder (ivory, beak), shanai (dark wood, brass bell), shakuhachi (bamboo), viola (bigger, darker), string ensemble (violin + a cello and music stands behind), brass section (trumpet + horns on stands), xylophone (pale bars, X frame), marimba (dark bars, long resonators), vibraphone (silver bars, gold resonators with spinning fans, pedal), harmonium (bellows), clavinet (red top, X stand), celesta (gold-trim cabinet), orchestra hit (80s sampler with a green-screen monitor), FX sounds (an effects rack, knobs and lights).
+- Check: pick each one in the picker / jump on stage with it.
+
 ## v1.82.780 · Shanai is its own instrument
 - Shanai / MK Shanai are no longer versions of the Oboe: their own instrument (Shanai, 2 versions). English horn stays with the oboe (it's the alto oboe). Oboe: 5 versions.
 - Anyone who bought the Oboe still has the Shanai.

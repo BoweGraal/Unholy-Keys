@@ -14,10 +14,16 @@
   var KINDS=["grand","upright","organ","pipeorgan","synth","keytar","epiano","harpsichord","chip","accordion",
     "acoustic","electric","metal","jazzguitar","bass","banjo","sitar","shamisen","violin","cello","contrabass","harp",
     "trumpet","trombone","horn","tuba","sax","flute","clarinet","bassoon","panflute","ocarina","harmonica","bagpipe",
-    "mallets","glock","steeldrum","kalimba","musicbox","drum","drumkit","timpani","zither","voice","choir","whistle","bottle","bells","glasses","djdeck"];
+    "mallets","glock","steeldrum","kalimba","musicbox","drum","drumkit","timpani","zither","voice","choir","whistle","bottle","bells","glasses","djdeck",
+    "oboe","recorder","shanai","shakuhachi","viola","strings","brass","xylophone","marimba","vibraphone","harmonium","clavinet","celesta","sampler","fxrack"];   /* no two instruments drawn the same (Brian, Dec 17) */
 
   /* ---- which art for which instrument ---- */
   var RULES=[
+    /* each its own instrument, its own art (Brian, Dec 17: "no doubles") */
+    [/orchestra.?hit/,"sampler"],[/\bfx\b|fx:/,"fxrack"],[/celesta/,"celesta"],[/harmonium|reed.?organ/,"harmonium"],[/clavinet|\bclav\b/,"clavinet"],
+    [/xylo/,"xylophone"],[/marimba|balafon/,"marimba"],[/vibraphone|vibes/,"vibraphone"],
+    [/viola/,"viola"],[/tremolo|pizzicato|ensemble|\bstrings\b/,"strings"],[/brass/,"brass"],
+    [/english.?horn|oboe/,"oboe"],[/recorder/,"recorder"],[/shanai|shehnai/,"shanai"],[/shakuhachi/,"shakuhachi"],
     [/wine.?glass|glass.?chime/,"glasses"],[/tubular|tinkle|agogo/,"bells"],
     [/choir|voice|vocal|aahs|oohs/,"voice"],
     [/music.?box|celesta|lofi-bell/,"musicbox"],[/kalimba|mbira/,"kalimba"],
@@ -115,10 +121,16 @@
     switch(kind){
 
     /* ---------- keyboards: you stand behind them; the hand goes to the key, which lights ---------- */
-    case "grand":case "upright":case "organ":case "pipeorgan":case "synth":case "epiano":case "harpsichord":{
+    case "grand":case "upright":case "organ":case "pipeorgan":case "synth":case "epiano":case "harpsichord":case "harmonium":case "clavinet":case "celesta":case "sampler":{
       var lo=48,nW=21,wi=whiteIdx(m),w0=whiteIdx(lo).w,ki=wi.w-w0;while(ki<0)ki+=7;while(ki>=nW)ki-=7;
       var KW=nW*2+2,ky=y+5*p,kx0=x-(KW/2)*p;
-      var body={grand:["#15121F","#2a2440"],upright:["#5a3220","#7a4a30"],organ:["#6a3a1e","#8a5a34"],pipeorgan:["#4a2a1a","#6a4028"],synth:["#2d2546","#4a3f6a"],epiano:["#1a1820","#B83A44"],harpsichord:["#8a5a2a","#C8963C"]}[kind];
+      var body={grand:["#15121F","#2a2440"],upright:["#5a3220","#7a4a30"],organ:["#6a3a1e","#8a5a34"],pipeorgan:["#4a2a1a","#6a4028"],synth:["#2d2546","#4a3f6a"],epiano:["#1a1820","#B83A44"],harpsichord:["#8a5a2a","#C8963C"],
+        harmonium:["#5a2e16","#9a6a3a"],clavinet:["#1a1412","#C8501E"],celesta:["#6a4a2a","#E0B860"],sampler:["#CFC8B4","#8a8470"]}[kind];
+      /* harmonium: the bellows behind, breathing as you play; celesta: a small cabinet with gold trim; sampler (the orchestra hit): an 80s
+         sampling keyboard with its green-screen monitor and light pen */
+      if(kind==="harmonium")back=function(){var sq=on?Math.round(Math.abs(Math.sin(now/180))*3):0;c=piece("bellows"+sq,KW-6,12,function(r){r(0,0,KW-6,12,"#3a1e10");for(var i=0;i<6-sq;i++)r(1,1+i*2,KW-8,1,i%2?"#7a4a2a":"#C89060");r(2,10,KW-10,2,"#5a2e16");});blit(g,c,x,ky-p,p,(KW-6)/2,12,0);};
+      if(kind==="celesta")back=function(){c=piece("celesta",KW-4,16,function(r){r(0,0,KW-4,16,body[0]);r(0,0,KW-4,2,body[1]);r(2,3,KW-8,10,"#4a2e18");r(4,5,KW-12,6,"#2a1a10");for(var i=0;i<8;i++)r(5+i*((KW-14)/8),6,2,3+(i%3),"#E8E8F5");r(1,14,KW-6,1,body[1]);});blit(g,c,x,ky-p,p,(KW-4)/2,16,0);};
+      if(kind==="sampler")back=function(){var lit=on?1:0;c=piece("crt"+(lit?(st.n||0)%3:"x"),16,14,function(r){r(0,0,16,13,"#CFC8B4");r(1,1,14,10,"#0a1a10");for(var i=0;i<12;i++){var hh=lit?Math.round(2+3*Math.abs(Math.sin(i*1.3+(st.n||0)))):1;r(2+i,6-hh/2,1,Math.max(1,hh),"#4CC38A");}r(6,13,4,1,"#8a8470");});blit(g,c,x+8*p,ky-p,p,8,14,0);};
       /* behind you: a grand piano's lid, an upright's back, organ pipes, a drawbar organ's speaker */
       if(kind==="grand")back=function(){c=piece("grandlid",46,22,function(r,ln){for(var i=0;i<22;i++)r(2+i*0.6,i,44-i*1.6,1,i<3?"#2a2440":"#15121F");ln(8,21,22,0,"#4a3f6a");r(4,20,40,2,"#0a0810");});blit(g,c,x,ky-2*p,p,23,22,0);};
       if(kind==="upright")back=function(){c=piece("upright",KW,20,function(r){r(0,0,KW,20,body[0]);r(1,1,KW-2,2,body[1]);r(3,5,KW-6,12,"#4a2818");for(var i=0;i<3;i++)r(6+i*(KW-12)/3,7,(KW-12)/3-2,8,"#5a3220");});blit(g,c,x,ky-p,p,KW/2,20,0);};
@@ -134,8 +146,8 @@
         });
         blit(g,c,x,ky,p,KW/2,0,0);
         /* legs: an X stand, wooden legs, or a cabinet */
-        var legC=kind==="synth"||kind==="epiano"?"#4d4170":body[0];
-        if(kind==="synth"||kind==="epiano"){for(var i=0;i<8;i++){g.fillStyle=legC;g.fillRect(Math.round(x+(-9+i*2)*p),Math.round(ky+(9+i)*p),2*p,p);g.fillRect(Math.round(x+(7-i*2)*p),Math.round(ky+(9+i)*p),2*p,p);}}
+        var xst=kind==="synth"||kind==="epiano"||kind==="clavinet"||kind==="sampler",legC=xst?(kind==="clavinet"?"#2a2a30":"#4d4170"):body[0];
+        if(xst){for(var i=0;i<8;i++){g.fillStyle=legC;g.fillRect(Math.round(x+(-9+i*2)*p),Math.round(ky+(9+i)*p),2*p,p);g.fillRect(Math.round(x+(7-i*2)*p),Math.round(ky+(9+i)*p),2*p,p);}}
         else{g.fillStyle=body[0];g.fillRect(Math.round(kx0+2*p),Math.round(ky+8*p),2*p,9*p);g.fillRect(Math.round(kx0+(KW-4)*p),Math.round(ky+8*p),2*p,9*p);}
       };
       /* hands: the playing hand on the key (it dips on the hit); the other rests on a chord lower down */
@@ -243,10 +255,16 @@
       break;}
 
     /* ---------- bowed strings: the bow moves while the note holds and turns round on each new note ---------- */
-    case "violin":{
-      var vf=fretFor(m,[55,62,69,76]),bowP=on?(flip>0?clamp(age/1400,0,1):1-clamp(age/1400,0,1)):0.5,pizz=false;
-      c=piece("violin"+(on?vf.s:"x"),24,9,function(r,ln,disc){disc(4,4,3,"#C8501E");disc(9,4,3,"#C8501E");r(4,2,6,5,"#C8501E");r(5,3,1,1,"#2a1010");r(8,5,1,1,"#2a1010");r(12,3,9,3,"#2a1810");r(21,2,3,5,"#5a3220");
-        for(var s=0;s<4;s++)r(2,2.5+s*1.2,20,1,on&&s===vf.s?"#F5D03C":"#D8D0C0");});
+    case "violin":case "viola":case "strings":{
+      /* viola: the bigger, darker cousin (a chinrest, a longer neck); strings (the section): the violin, with the rest of the section
+         behind you: a cellist's cello and two music stands */
+      var VA=kind==="viola",vf=fretFor(m,VA?[48,55,62,69]:[55,62,69,76]),bowP=on?(flip>0?clamp(age/1400,0,1):1-clamp(age/1400,0,1)):0.5,pizz=false,VC=VA?"#7a2e14":"#C8501E";
+      c=piece(kind+(on?vf.s:"x"),VA?26:24,VA?10:9,function(r,ln,disc){var o=VA?0.5:0;disc(4,4+o,VA?4:3,VC);disc(9+o,4+o,VA?4:3,VC);r(4,2,6,5+o,VC);r(5,3,1,1,"#2a1010");r(8,5,1,1,"#2a1010");r(12,3,VA?11:9,3,"#2a1810");r(VA?23:21,2,3,5,"#5a3220");
+        if(VA){r(0,3,2,3,"#15121F");r(13,3,1,3,"#C8963C");}
+        for(var s=0;s<4;s++)r(2,2.5+s*1.2,VA?22:20,1,on&&s===vf.s?"#F5D03C":"#D8D0C0");});
+      if(kind==="strings")back=function(){var cs=piece("ens"+(on?(st.n||0)%2:"x"),44,30,function(r,ln,disc){r(0,10,2,20,"#3a3a48");r(-3,8,9,7,"#EDEDF5");r(-2,9,7,1,"#8a8aa0");r(-2,11,7,1,"#8a8aa0");
+          r(38,10,2,20,"#3a3a48");r(35,8,9,7,"#EDEDF5");r(36,9,7,1,"#8a8aa0");r(36,11,7,1,"#8a8aa0");
+          disc(28,19,5,"#8a3418");disc(28,25,6,"#8a3418");r(27,4,2,14,"#2a1810");r(26,2,4,3,"#5a3220");r(28,30,1,1,"#15121F");ln(20,on&&(st.n||0)%2?20:24,36,on&&(st.n||0)%2?26:21,"#D8D0C0");});blit(g,cs,x,y+12*p,p,22,30,0);};
       var vA=[x+3*p,y-7*p+bob],vr=0.35;front=function(){blit(g,c,vA[0],vA[1],p,4,4,vr);
         var b0=at(vA[0],vA[1],p,4,4,vr,6,4),bx=b0[0]+(-9+18*bowP)*p,by=b0[1]+(4-2*bowP)*p;g.strokeStyle="#D8D0C0";g.lineWidth=Math.max(1,p*0.6);g.beginPath();g.moveTo(bx-9*p,by+5*p);g.lineTo(bx+9*p,by-5*p);g.stroke();g.fillStyle="#5a3220";g.fillRect(Math.round(bx-10*p),Math.round(by+4.5*p),2*p,p);};
       var b1=at(vA[0],vA[1],p,4,4,vr,6,4),bowHand=[b1[0]+(-9+18*bowP)*p-9*p,b1[1]+(4-2*bowP)*p+5*p],vfret=at(vA[0],vA[1],p,4,4,vr,20-vf.pos*14,4+(on?Math.sin(now*0.03)*0.4:0));
@@ -282,9 +300,13 @@
       break;}
 
     /* ---------- brass: lips on the mouthpiece, cheeks out, fingers on the valves, sound from the bell ---------- */
-    case "trumpet":case "horn":case "tuba":case "trombone":{
+    case "trumpet":case "horn":case "tuba":case "trombone":case "brass":{
       var vl=on?TRUMPET[((m%12)+12)%12]:0,mouth=[x,y-8*p+bob];pose.mouth=false;
-      if(kind==="trumpet"){
+      /* brass (the section): your trumpet, with the section behind you on stands: a trombone and a french horn catching the light */
+      if(kind==="brass")back=function(){var gl=on?Math.floor(now/140)%3:-1;var bs=piece("brasssec"+gl,46,26,function(r,ln,disc){r(4,14,1,12,"#3a3a48");r(40,14,1,12,"#3a3a48");
+          r(-2,6,16,1,"#E0A810");r(-2,9,16,1,"#E0A810");r(12,5,2,5,"#F5D03C");r(-4,4,3,7,gl===0?"#FFF5C0":"#F5C518");r(0,10,1,4,"#C89810");
+          disc(40,9,6,"#E0A810");disc(40,9,4,"#15121F");disc(40,9,2,"#C89810");r(44,10,4,5,gl===1?"#FFF5C0":"#F5C518");r(33,12,4,2,"#C89810");});blit(g,bs,x,y+11*p,p,23,26,0);};
+      if(kind==="trumpet"||kind==="brass"){
         /* held level from the lips, bell out to the side: both hands under the valve casing, the left one wrapping it,
            the right one's fingertips on the valve tops (pressed ones sit lower) */
         c=piece("tpt"+vl,23,8,function(r){r(0,3,2,1,"#C8C8D8");r(2,3,6,1,"#F5C518");r(4,5,4,1,"#E0A810");r(3,4,1,2,"#E0A810");
@@ -323,7 +345,7 @@
       break;}
 
     /* ---------- woodwinds: fingers close holes (more for lower notes), breath puffs ---------- */
-    case "sax":case "clarinet":case "bassoon":case "flute":case "panflute":case "ocarina":case "harmonica":case "bagpipe":case "bottle":{
+    case "sax":case "clarinet":case "bassoon":case "flute":case "panflute":case "ocarina":case "harmonica":case "bagpipe":case "bottle":case "oboe":case "recorder":case "shanai":case "shakuhachi":{
       var cl=CLOSED[((m%12)+12)%12],oct=m>=72,mo=[x,y-8*p+bob];pose.mouth=false;
       if(kind==="flute"){
         c=piece("flute"+(on?cl:"x"),30,3,function(r){r(0,0,30,2,"#D8D8E8");r(0,0,30,1,"#F5F5FF");r(2,0,2,1,"#15121F");for(var hh=0;hh<6;hh++)r(10+hh*3,0,2,1,on&&hh<cl?"#5a5670":"#15121F");});
@@ -377,8 +399,15 @@
         fx=function(){if(on){g.fillStyle="rgba(255,255,255,.7)";for(var w=0;w<2;w++){var ph=((now/260)+w/2)%1;g.globalAlpha=1-ph;pxLine(g,btA[0]-(1+ph*5)*p,btA[1]-(1+w)*p,btA[0]-(3+ph*5)*p,btA[1]-(1+w)*p,p);}g.globalAlpha=1;}};
       }else{
         /* sax, clarinet (oboe, recorder): a pipe down from the mouth, hands one above the other */
-        var Lp=kind==="bassoon"?30:kind==="sax"?22:20,col=kind==="sax"?"#F5C518":kind==="bassoon"?"#15121F":"#2A2238",keyC=kind==="sax"?"#F5E8A0":"#C8C8D8";
-        c=piece(kind+(on?cl+(oct?"o":""):"x"),kind==="sax"?12:5,Lp,function(r,ln,disc){
+        /* each pipe its own: the oboe slim and black with a cane reed and no flare; the recorder short, ivory, a beak mouthpiece and a window;
+           the shanai dark wood widening into a big brass bell; the shakuhachi bamboo, end-blown, with its nodes */
+        var Lp=kind==="bassoon"?30:kind==="sax"?22:kind==="oboe"?21:kind==="recorder"?16:kind==="shanai"?17:kind==="shakuhachi"?20:20,col=kind==="sax"?"#F5C518":kind==="bassoon"?"#15121F":kind==="oboe"?"#15121F":kind==="recorder"?"#EDE0C0":kind==="shanai"?"#5a3220":kind==="shakuhachi"?"#C8A050":"#2A2238",keyC=kind==="sax"?"#F5E8A0":kind==="recorder"||kind==="shakuhachi"?"#15121F":"#C8C8D8";
+        if(kind==="oboe"||kind==="recorder"||kind==="shanai"||kind==="shakuhachi"){c=piece(kind+(on?cl+(oct?"o":""):"x"),8,Lp,function(r){
+          if(kind==="oboe"){r(3,0,1,3,"#C8A060");r(2,3,3,Lp-4,col);r(2,Lp-2,4,2,col);for(var h=0;h<7;h++)r(4,5+h*(Lp-9)/7,1,1,on&&h<cl?"#5a5670":keyC);r(2,4,1,Lp-8,"#2A2238");}
+          else if(kind==="recorder"){r(2,0,3,2,col);r(1,2,5,2,col);r(3,2,1,1,"#15121F");r(2,4,3,Lp-6,col);r(1,Lp-3,5,3,col);r(1,5,5,1,"#C8A070");r(1,Lp-4,5,1,"#C8A070");for(var h2=0;h2<6;h2++)r(3,6+h2*(Lp-10)/6,1,1,on&&h2<cl?"#7a6a50":keyC);}
+          else if(kind==="shanai"){r(3,0,1,2,"#C8A060");for(var yy=2;yy<Lp-5;yy++){var w=1+Math.round((yy/(Lp-5))*2);r(4-w/2,yy,w+1,1,col);}r(0,Lp-5,8,1,"#C89810");r(1,Lp-4,6,4,"#E0A810");r(0,Lp-1,8,1,"#F5D03C");for(var h3=0;h3<6;h3++)r(3,4+h3*(Lp-11)/6,1,1,on&&h3<cl?"#2a1810":"#C8963C");}
+          else{r(2,0,4,Lp,col);r(2,0,4,1,"#8a6a30");for(var n2=1;n2<4;n2++)r(2,n2*Lp/4,4,1,"#8a6a30");r(3,1,2,1,"#15121F");for(var h4=0;h4<5;h4++)r(3,4+h4*(Lp-8)/5,1,1,on&&h4<cl?"#5a4a20":keyC);}});}
+        else c=piece(kind+(on?cl+(oct?"o":""):"x"),kind==="sax"?12:5,Lp,function(r,ln,disc){
           if(kind==="sax"){r(1,0,2,4,"#2A2238");r(1,3,3,14,col);r(2,15,4,3,col);r(4,13,4,5,col);r(6,9,5,6,col);r(7,9,4,1,"#E0A810");for(var hh=0;hh<6;hh++)r(3,5+hh*1.7,2,1,on&&hh<cl?"#C89810":keyC);if(oct)r(0,3,1,1,"#F5E8A0");}
           else{r(1,0,2,Lp-3,col);r(0,Lp-4,4,4,col);if(kind==="bassoon"){r(1,0,3,Lp-2,col);r(3,2,2,1,"#C8C8D8");}for(var hh2=0;hh2<6;hh2++)r(1.5,4+hh2*(Lp-9)/6,1,1,on&&hh2<cl?"#5a5670":keyC);}
         });
@@ -418,15 +447,30 @@
       break;}
 
     /* ---------- mallets: the mallet goes to the bar for the note and strikes it ---------- */
-    case "mallets":case "glock":case "steeldrum":case "drum":case "timpani":case "bells":case "glasses":{
-      var nb=kind==="glock"?12:14,bar=Math.round(nrm(m,48,96)*(nb-1)),hitK=on?Math.max(0,1-age/120):0,sideR=bar>=nb/2;
+    case "mallets":case "glock":case "steeldrum":case "drum":case "timpani":case "bells":case "glasses":case "xylophone":case "marimba":case "vibraphone":case "fxrack":{
+      var nb=kind==="glock"||kind==="xylophone"?12:kind==="marimba"?16:14,bar=Math.round(nrm(m,48,96)*(nb-1)),hitK=on?Math.max(0,1-age/120):0,sideR=bar>=nb/2;
       var my=y+6*p,mw=nb*3+2;
-      if(kind==="mallets"||kind==="glock"){
-        var BAR=kind==="glock"?["#E8E8F5"]:["#C8501E","#D8602E","#B84A1E"];
+      if(kind==="mallets"||kind==="glock"||kind==="xylophone"||kind==="marimba"||kind==="vibraphone"){
+        /* xylophone: pale maple bars on an X frame; marimba: wide dark rosewood bars over long resonator tubes; vibraphone: silver bars over
+           gold resonators with their little fans spinning, and the damper pedal */
+        var BAR=kind==="glock"?["#E8E8F5"]:kind==="xylophone"?["#E8B878","#D8A060"]:kind==="marimba"?["#7a2e18","#8a3a1e"]:kind==="vibraphone"?["#D8DCE8","#B8BCCC"]:["#C8501E","#D8602E","#B84A1E"];
         c=piece(kind+(on?bar:"x"),mw,10,function(r){for(var b=0;b<nb;b++){var hh=10-Math.round(b*4/nb);r(1+b*3,(10-hh)/2,2,hh,on&&b===bar?"#F5D03C":BAR[b%BAR.length]);}r(0,2,mw,1,"#3a2a50");r(0,7,mw,1,"#3a2a50");});
-        front=function(){blit(g,c,x,my,p,mw/2,0,0);g.fillStyle="#4d4170";g.fillRect(Math.round(x-(mw/2-1)*p),Math.round(my+10*p),p,8*p);g.fillRect(Math.round(x+(mw/2-2)*p),Math.round(my+10*p),p,8*p);};
+        front=function(){
+          if(kind==="marimba"||kind==="vibraphone"){var spin=Math.floor(now/(on?70:400))%2;for(var b=0;b<nb;b++){var tl=Math.round(16-b*10/nb);g.fillStyle=kind==="marimba"?"#3a2418":"#C8A040";g.fillRect(Math.round(x+(-mw/2+1+b*3)*p),Math.round(my+8*p),2*p,tl*p);
+              if(kind==="vibraphone"){g.fillStyle=(b+spin)%2?"#FFF5C0":"#8a6a20";g.fillRect(Math.round(x+(-mw/2+1+b*3)*p),Math.round(my+9*p),2*p,p);}}}
+          blit(g,c,x,my,p,mw/2,0,0);
+          if(kind==="xylophone"){for(var i=0;i<8;i++){g.fillStyle="#6a4a2a";g.fillRect(Math.round(x+(-7+i*2)*p),Math.round(my+(10+i)*p),2*p,p);g.fillRect(Math.round(x+(5-i*2)*p),Math.round(my+(10+i)*p),2*p,p);}}
+          else{g.fillStyle=kind==="marimba"?"#5a3220":kind==="vibraphone"?"#8a8aa0":"#4d4170";g.fillRect(Math.round(x-(mw/2-1)*p),Math.round(my+10*p),p,8*p);g.fillRect(Math.round(x+(mw/2-2)*p),Math.round(my+10*p),p,8*p);
+            if(kind==="vibraphone"){g.fillRect(Math.round(x-6*p),Math.round(my+(on?17:16)*p),12*p,p);}}};
         var bx2=x+(-mw/2+2+bar*3)*p,strike=[bx2,my+(3-hitK*-1-(on?0:3))*p-(1-hitK)*(on?2:0)*p],rest=[x+(sideR?-8:8)*p,my-1*p];
         if(sideR)arms(rest,strike);else arms(strike,rest);
+      }else if(kind==="fxrack"){
+        /* FX (rain, sci-fi, atmosphere...): a rack of effect units on a stand, a knob turning and the lights blinking as you play */
+        var kn=bar%6;c=piece("fxrack"+(on?kn+"-"+(Math.floor(now/90)%4):"x"),28,12,function(r,ln,disc){r(0,0,28,12,"#1e1a2a");r(0,0,28,1,"#4a3f6a");r(0,6,28,1,"#4a3f6a");
+          for(var i=0;i<6;i++){disc(3+i*4.4,3,1,on&&i===kn?"#F5D03C":"#8a80b0");r(2+i*4.4,9,2,1,on&&((i+Math.floor(now/90))%3===0)?"#4CC38A":"#2a4a3a");}r(22,8,4,3,"#0a1a10");r(23,9,on?2:1,1,"#4CC38A");});
+        front=function(){blit(g,c,x,my,p,14,0,0);g.fillStyle="#4d4170";g.fillRect(Math.round(x-1*p),Math.round(my+12*p),2*p,6*p);g.fillRect(Math.round(x-6*p),Math.round(my+17*p),12*p,p);};
+        var kx=x+(-11+kn*4.4)*p,ky2=my+3*p+(on?Math.sin(now/60)*0.5*p:0);arms(kn<3?[kx,ky2]:[x-8*p,my+5*p],kn>=3?[kx,ky2]:[x+8*p,my+5*p]);
+        fx=function(){if(on)waves(g,x,my-2*p,p,-Math.PI/2,0.6,"rgba(76,195,138,.7)");};
       }else if(kind==="steeldrum"){
         c=piece("steel"+(on?bar%8:"x"),24,8,function(r,ln,disc){r(1,0,22,8,"#C8C8D8");r(0,1,24,6,"#D8D8E8");for(var i=0;i<8;i++){var a=i/8*6.283;r(11+Math.cos(a)*7,3.5+Math.sin(a)*2.2,2,1,on&&i===bar%8?"#F5D03C":"#8a8aa0");}r(11,3,2,1,"#8a8aa0");});
         var sa=(bar%8)/8*6.283,sp2=[x+(Math.cos(sa)*7)*p,my+(3.5+Math.sin(sa)*2.2)*p-(1-hitK)*(on?2:0)*p];
@@ -542,5 +586,5 @@
       if(s2t.on&&(st.now||Date.now())<s2t.t0)s2t.on=false;
       draw(g,x+X[i],y+Y[i],p*S[i],ART.looks.random(101+i*17),kinds[i],s2t);}
   }
-  ART.INST={section:section,drawBand:drawBand,kindOf:kindOf,draw:function(g,x,y,p,look,kind,st){CUR_LOOK=look;return ART.withAdj("inst:"+kind,g,function(){var r=ART.paint.holes?ART.paint.holes("inst:"+kind,g,x,y,p,function(gg){return draw(ART.paint.replaced("inst:"+kind)?ART.paint.dummy():gg,x,y,p,look,kind,st);}):draw(g,x,y,p,look,kind,st);ART.paint.at(g,"inst:"+kind,x,y,p);return r;});},KINDS:KINDS,VERSION:"1.82.780"};
+  ART.INST={section:section,drawBand:drawBand,kindOf:kindOf,draw:function(g,x,y,p,look,kind,st){CUR_LOOK=look;return ART.withAdj("inst:"+kind,g,function(){var r=ART.paint.holes?ART.paint.holes("inst:"+kind,g,x,y,p,function(gg){return draw(ART.paint.replaced("inst:"+kind)?ART.paint.dummy():gg,x,y,p,look,kind,st);}):draw(g,x,y,p,look,kind,st);ART.paint.at(g,"inst:"+kind,x,y,p);return r;});},KINDS:KINDS,VERSION:"1.82.781"};
 })();
