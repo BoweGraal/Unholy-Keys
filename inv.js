@@ -70,7 +70,7 @@ window.UKINV=(function(){
   var STACK=1;   /* things without a stack size: you keep one */
   function blank(){return{v:1,items:{},wear:{}};}
   function load(){var d=null;try{d=JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){}d=d&&d.items?d:blank();d.wear=d.wear||{};
-    /* the event center prize was first kept in uk_items (v1.82.785): move it in once */
+    /* the event center prize was first kept in uk_items (v1.82.786): move it in once */
     try{var old=JSON.parse(localStorage.getItem("uk_items")||"null");if(old){if(old.shirt_ec&&!d.items.shirt_ec)d.items.shirt_ec={n:1,first:Date.now()};if(old.tokens)d.items.token={n:((d.items.token&&d.items.token.n)|0)+(old.tokens|0),first:Date.now()};localStorage.removeItem("uk_items");save(d);}}catch(e){}
     return d;}
   function save(d){try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}

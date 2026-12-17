@@ -9,9 +9,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Unholy Keys">
 <title>Unholy Keys</title>
-<script src="dlg.js?v=1.82.785"></script>
-<script src="music-guard.js?v=1.82.785"></script>
-<script src="perf.js?v=1.82.785"></script>
+<script src="dlg.js?v=1.82.786"></script>
+<script src="music-guard.js?v=1.82.786"></script>
+<script src="perf.js?v=1.82.786"></script>
 <script>/* opening the site lands on the main menu (venue.html), on a PC as well as a phone. The studio (this page) opens with ?studio,
    or ?host, ?instrument, ?guest etc. (the main menu's Studio button, hosting, the phone instrument) */
 (function(){try{var q=location.search;
@@ -58,22 +58,22 @@
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="chip.js?v=1.82.785"></script>
-<script src="gfx.js?v=1.82.785"></script>
-<script src="px8.js?v=1.82.785"></script>
-<script src="assets.js?v=1.82.785"></script>
-<script src="art.js?v=1.82.785"></script>
-<script src="osk.js?v=1.82.785"></script>
-<script src="kit.js?v=1.82.785"></script>
-<script src="slots-world.js?v=1.82.785"></script>
-<script src="qr.js?v=1.82.785"></script>
-<script src="voice.js?v=1.82.785"></script>
-<script src="instruments.js?v=1.82.785"></script>
-<script src="hero.js?v=1.82.785"></script>
-<script src="inv.js?v=1.82.785"></script>
-<script src="world.js?v=1.82.785"></script>
-<script src="shop.js?v=1.82.785"></script>
-<script src="kart.js?v=1.82.785"></script>
+<script src="chip.js?v=1.82.786"></script>
+<script src="gfx.js?v=1.82.786"></script>
+<script src="px8.js?v=1.82.786"></script>
+<script src="assets.js?v=1.82.786"></script>
+<script src="art.js?v=1.82.786"></script>
+<script src="osk.js?v=1.82.786"></script>
+<script src="kit.js?v=1.82.786"></script>
+<script src="slots-world.js?v=1.82.786"></script>
+<script src="qr.js?v=1.82.786"></script>
+<script src="voice.js?v=1.82.786"></script>
+<script src="instruments.js?v=1.82.786"></script>
+<script src="hero.js?v=1.82.786"></script>
+<script src="inv.js?v=1.82.786"></script>
+<script src="world.js?v=1.82.786"></script>
+<script src="shop.js?v=1.82.786"></script>
+<script src="kart.js?v=1.82.786"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -2535,9 +2535,17 @@ function initMobileSlider(){
   function slApply(){clearTimeout(slT);slT=null;slWant=null;var r=eff();if(r&&r!==mbZ.reg){mbZ.reg=r;if(window.__mbKeyPend)window.__mbKeyPend();mbApplyMods();}}   /* a key move waiting on this zone lands with it: one note change, not two */
   function slSet(e,now){var r=segAt(e),p=PT[e.pointerId];if(!r||!p)return;if(now){p.r=r;p.o=++PO;slApply();return;}if(r===p.r){if(p.want){p.want=null;clearTimeout(p.t);slWant=null;}return;}if(r===p.want)return;p.want=r;slWant=r;clearTimeout(p.t);
     p.t=setTimeout(function(){if(PT[e.pointerId]===p){p.r=r;p.o=++PO;p.want=null;slApply();}},MB_SETTLE);}
-  sl.addEventListener("pointerdown",function(e){e.preventDefault();initAudio();PT[e.pointerId]={r:null,o:0};slId=e.pointerId;clearTimeout(slRel);slRel=null;try{sl.setPointerCapture(e.pointerId);}catch(x){}slSet(e,true);});
-  sl.addEventListener("pointermove",function(e){if(PT[e.pointerId])slSet(e);});
-  ["pointerup","pointercancel","lostpointercapture"].forEach(function(ev){sl.addEventListener(ev,function(e){var p=PT[e.pointerId];if(!p)return;clearTimeout(p.t);delete PT[e.pointerId];slWant=null;
+  /* on a phone the fingers come from the touch list itself (Brian, Dec 17: holding Space and D, D sometimes dropped at once: iOS can send
+     a cancel / lost-capture for a finger that's still down). Each touch event: the fingers really on the column now, nothing else */
+  var TOUCHED="ontouchstart" in window;   /* a touch screen: fingers from the touch list, pointer events only for a mouse / pen */
+  function tSync(e){e.preventDefault();var now={},T=e.targetTouches||[];for(var i=0;i<T.length;i++){var t=T[i],id="t"+t.identifier;now[id]=1;var ev={clientX:t.clientX,clientY:t.clientY,pointerId:id};
+      if(!PT[id]){PT[id]={r:null,o:0};slId=id;clearTimeout(slRel);slRel=null;slSet(ev,true);}else slSet(ev);}
+    var gone=false;for(var k in PT)if(!now[k]){clearTimeout(PT[k].t);delete PT[k];gone=true;}
+    if(gone){slWant=null;if(Object.keys(PT).length)slApply();else{slId=null;clearTimeout(slRel);slRel=setTimeout(function(){slRel=null;if(slId===null&&mbZ.reg!=="none"){mbZ.reg="none";mbApplyMods();}},MB_RELEASE);}}}
+  if(TOUCHED){sl.addEventListener("touchstart",function(e){initAudio();tSync(e);},{passive:false});["touchmove","touchend","touchcancel"].forEach(function(n){sl.addEventListener(n,tSync,{passive:false});});}
+  sl.addEventListener("pointerdown",function(e){if(TOUCHED&&e.pointerType==="touch")return;e.preventDefault();initAudio();PT[e.pointerId]={r:null,o:0};slId=e.pointerId;clearTimeout(slRel);slRel=null;try{sl.setPointerCapture(e.pointerId);}catch(x){}slSet(e,true);});
+  sl.addEventListener("pointermove",function(e){if(TOUCHED&&e.pointerType==="touch")return;if(PT[e.pointerId])slSet(e);});
+  ["pointerup","pointercancel","lostpointercapture"].forEach(function(ev){sl.addEventListener(ev,function(e){if(TOUCHED&&e.pointerType==="touch")return;var p=PT[e.pointerId];if(!p)return;clearTimeout(p.t);delete PT[e.pointerId];slWant=null;
     if(Object.keys(PT).length){slApply();return;}slId=null;clearTimeout(slRel);slRel=setTimeout(function(){slRel=null;if(slId===null&&mbZ.reg!=="none"){mbZ.reg="none";mbApplyMods();}},MB_RELEASE);});});
   var pad=document.getElementById("mb-pad");
   pad.addEventListener("pointerdown",function(e){e.preventDefault();initAudio();var d=mbKeyAt(e);if(!d)return;try{pad.setPointerCapture(e.pointerId);}catch(x){}
@@ -5357,7 +5365,7 @@ document.getElementById("liveStop").onclick=function(){endLive();};
 /* your own playing, for the lights that follow it (Show tab), in your previews and stage view */
 /* the version label at the bottom of the sidebar: this page's version, a warning if a cached script is older,
    and the server's version once you're live (so you can tell Render has the new build) */
-var PAGE_VERSION="1.82.785",SERVER_VERSION="";
+var PAGE_VERSION="1.82.786",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
