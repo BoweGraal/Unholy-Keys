@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.795 — Kart rims sit inside the wheels
+- Put rims on in the Garage and drive round / watch the kart on the lift: each rim is a hub inside the side of its tyre, with a little centre cap, and it turns with the kart.
+- A rim only shows on a wheel whose outside you can see (the far-side wheels show none). Head-on and from behind, none show.
+- Neon rims pulse brighter / dimmer instead of glowing outside the wheel.
+
 ## v1.82.794 — Bag: your character fits its box
 - Open the Bag / Inventory: the character in the top-left box shows head to feet (the feet used to be cut off), hats and crowns too.
 
