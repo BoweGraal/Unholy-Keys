@@ -1688,6 +1688,23 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.751
+- Motion capture:
+  - **Get-into-position timer** before recording: 3, 5, 10 (default) or 15 s. Your character keeps copying you live the whole time, so you can line up. It beeps on the last 3 seconds and when recording starts. Tap again to cancel.
+  - **Cutter:** after a take (or ▶ on a saved move), a timeline shows where the movement is. Drag **Play** to scrub, **Start** and **End** to pick the part you want, or tap **[ Start here** / **End here ]** at the play point. **Play cut** loops just that part. **Save cut** stores it as a named move, and you can save several cuts from one take.
+  - **⬆ Share** on a saved move opens the phone's share sheet, so you can send the .ukmove.json straight to Claude (or download it on a computer).
+- Tested with fake body positions: countdown, record, cut 0.5–2.0 s, save (31 frames). Not tested with a real camera yet.
+
+## v1.82.750
+- **Motion capture (mocap.html, Menu → 🎥 Motion capture; opens in its own tab).**
+  - Camera on: your phone camera watches you, and your character copies you live like a mirror (arms, legs, squats, jumps, stepping side to side, turning side-on or your back). A small camera view in the corner shows the tracked skeleton.
+  - The body tracker is MediaPipe Pose (Google, free), loaded from a CDN the first time you turn the camera on.
+  - **Record:** 3-2-1 countdown, up to 20 s. **Play take** loops it on your character. **Save** keeps it on this device under a name, and each saved move can be played, renamed, exported (.ukmove.json) or deleted.
+  - **Props:** hold something brightly coloured (a neon ball, a coloured stick), tap **Pick prop colour**, then tap it in the camera view. It's tracked by colour and drawn as a sword, orb, glow stick or mic from your nearest hand. The prop is recorded too.
+  - Flip switches to the back camera (someone else films you).
+- Tested here with fake body positions fed in (standing, T-pose, arms up, one arm up with a sword, squat, jump, kick, side-on): the character matched each. **Not tested with a real camera.** The tracker can't load in this test setup, so the first real check is on your phone.
+- Saved moves aren't used in the game yet (next: play them in free dance and the Animation lab).
+
 ## v1.82.749
 - **Nightly sweep (tools/sweep/).** One command plays every mini game with bots on a desktop and a phone screen, checks the performer's view online for every game, runs the hero balance sim and bot matches, and writes a report with contact sheets. See tools/sweep/README.md.
 - tools/dps-sim.js no longer crashes on the newer heroes (Punk, Resonator, Raver): it assumes a 450 ms attack and marks them as guessed.
