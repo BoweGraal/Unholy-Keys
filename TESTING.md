@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.786 · Phone instrument: Space + D holds
+- Holding Space and D together no longer drops D on its own: on a touch screen the zones follow the fingers actually on the column (the touch list), so a stray cancel / lost-capture from iOS can't lift a finger that's still down.
+- Check on iPhone: hold Space, add D, keep both down for a few seconds while playing the arrows: stays Space+D.
+
 ## v1.82.785 · Phone instrument: 3 and 4 fingers (no option)
 - No Slide / Count button; the zones look and work as before. New: 3 fingers anywhere on the left column = Space+E, 4 fingers = Space+3. 1 and 2 fingers unchanged (D + Space = Space+D).
 
