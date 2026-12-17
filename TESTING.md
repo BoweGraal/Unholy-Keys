@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.802 — Turning the phone never stretches the picture
+- Motion capture / Party: turn the phone sideways and back (rotation lock off): the room and characters keep their shape both ways (they came out stretched wide, then stretched tall).
+- Every page: turn the phone while in the jam room, an instrument, a minigame, the story, a shop: the picture re-fits within a second, never stretched or squashed.
+
 ## v1.82.801 — Party turns sideways even with rotation lock on
 - iPhone with rotation lock on: Motion capture → 👥 Party (allow "Motion & Orientation" if asked), then turn the phone on its side either way: the room, the buttons and the camera picture turn to stand upright, and the body tracker reads the turned picture, so people standing up are tracked properly (no more phantom extra person).
 - Turn it back upright: the page goes back to normal.

@@ -93,7 +93,7 @@ body.side90 #camBox.mir,body.side-90 #camBox.mir{--mx:-1}
 <script src="assets.js"></script>
 <script src="art.js"></script>
 <script src="hero.js"></script>
-<script src="mocap-core.js?v=1.82.801"></script>
+<script src="mocap-core.js?v=1.82.802"></script>
 <script>
 (function(){
 "use strict";
@@ -459,7 +459,11 @@ function stOf(show,q){var st={lean:(show.dir===1||show.dir===3)?0:(show.lean||0)
   if((st.dir===2||st.dir===5||st.dir===6)&&show.arm){var A=show.arm;st.armL=-A[3];st.bendL=-A[4];st.lenL=A[5];st.armR=-A[0];st.bendR=-A[1];st.lenR=A[2];var t0=st.legL;st.legL=-st.legR;st.legR=-t0;t0=st.legLenL;st.legLenL=st.legLenR;st.legLenR=t0;st.kneeL=st.kneeR=undefined;}
   return st;}
 var walkT=0;
-function frame(now){requestAnimationFrame(frame);var W=cv.width,H=cv.height,q=Math.max(2,Math.floor(Math.min(W/44,H/50))),cx=Math.round(W/2),cy=Math.round(H-16*q);
+function frame(now){requestAnimationFrame(frame);
+  /* turning the phone (Brian, Dec 17): iPhone reports the new size a moment after the resize event, so the room kept the old shape
+     and came out stretched; check the size every frame instead */
+  var dpr0=Math.min(2,window.devicePixelRatio||1);if(Math.abs(cv.width-Math.round(cv.clientWidth*dpr0))>1||Math.abs(cv.height-Math.round(cv.clientHeight*dpr0))>1||ov.width!==camBox.clientWidth||ov.height!==camBox.clientHeight)fit();
+  var W=cv.width,H=cv.height,q=Math.max(2,Math.floor(Math.min(W/44,H/50))),cx=Math.round(W/2),cy=Math.round(H-16*q);
   if(PARTY){partyFrame(now,W,H,q,cy);return;}
   if(camOn&&landmarker&&vid.readyState>=2){var ts=Math.max(lastTs+1,Math.round(now));lastTs=ts;
     try{var res=landmarker.detectForVideo(vid,ts),raw=res&&res.landmarks&&res.landmarks[0];

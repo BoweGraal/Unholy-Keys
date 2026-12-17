@@ -41,3 +41,13 @@
   };
   window.alert=function(m){UKDLG.alert(m);};
 })();
+
+/* TURNING THE PHONE, every page (Brian, Dec 17): iPhone fires "resize" before the page's layout has settled, so canvases sized in a
+   resize handler kept the old shape and came out stretched after turning the phone (and again turning it back). After a real resize /
+   turn this sends "resize" twice more (0.25 s and 0.7 s later), so every page's own sizing code re-measures once the layout is final.
+   Loaded from assets.js and dlg.js; runs once per page */
+(function(){if(window.__ukRotFix)return;window.__ukRotFix=1;var busy=false,T=[];
+  function fire(){busy=true;try{window.dispatchEvent(new Event("resize"));}catch(e){}busy=false;}
+  function soon(){if(busy)return;T.forEach(clearTimeout);T=[250,700].map(function(ms){return setTimeout(fire,ms);});}
+  window.addEventListener("resize",soon);window.addEventListener("orientationchange",soon);
+  try{if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener("change",soon);}catch(e){}})();
