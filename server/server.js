@@ -726,7 +726,7 @@ var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.767";
+var VERSION = "1.82.771";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);
@@ -1362,7 +1362,7 @@ function onMessage(ws, raw, isBinary) {
     }
     if (msg.type === "mc") {   /* camera dance: a player's live body pose from their phone camera (mocap-core.js pack: 18 numbers), passed on to everyone; null when they stop */
       var mr = rooms[ws.room], mv = mr && ws.viewerId && mr.viewers.get(ws.viewerId); if (!mv || !allow(ws, "mc", 20, 16)) return;
-      var mp = Array.isArray(msg.p) && msg.p.length === 18 ? msg.p.map(function(x) { x = +x; return isFinite(x) ? Math.max(-40, Math.min(40, Math.round(x * 100) / 100)) : 0; }) : null;
+      var mp = Array.isArray(msg.p) && (msg.p.length === 18 || msg.p.length === 19) ? msg.p.map(function(x) { x = +x; return isFinite(x) ? Math.max(-40, Math.min(40, Math.round(x * 100) / 100)) : 0; }) : null;
       broadcast(ws.room, { type: "mc", id: ws.viewerId, p: mp }, ws); return; }
     if (msg.type === "kit") {   /* the garage: a player's kart looks (paint, rims, trail ids), passed on to everyone */
       var kr = rooms[ws.room], kv = kr && ws.viewerId && kr.viewers.get(ws.viewerId); if (!kv || !allow(ws, "kit", 6, 1)) return; var ks = function(x) { return typeof x === "string" && /^[a-z]{1,10}$/.test(x) ? x : ""; }, kk = msg.kit && typeof msg.kit === "object" ? { p: ks(msg.kit.p), r: ks(msg.kit.r), t: ks(msg.kit.t), g: ks(msg.kit.g) } : null;   /* g: jam room gear (gear.js) */
