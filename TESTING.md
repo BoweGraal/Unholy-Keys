@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.772 · Mocap: your object becomes the weapon / shield
+- Pick prop colour, tap your stick (or book) in the camera view: it's locked. The tracker now reads which way the object points (its long axis), so the held weapon swings exactly like your stick, in the hand that's holding it.
+- Prop list: the hero's own gear (hg) follows your object; new "Any hero's weapon" group (every weapon, on any character, You included); new "Shield": in the hand holding your object, lifted to guard when it goes above your shoulders.
+- The object's angle is saved in takes (26th number, propAngle).
+- Needs Render redeploy (art.js).
+
 ## v1.82.771 · Mocap: hips sway / torso lean
 - Motion capture + Camera dance: the upper body now shifts over the hips (up to 4 px each way) when your shoulders move over your hips, the legs stay planted: hip sways, leans, body rolls show. Not in side-on views.
 - Saved in takes (25th number, "lean") and sent in Camera dance (19 numbers; old 18 still accepted).

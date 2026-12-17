@@ -71,7 +71,7 @@ select{font:11px Silkscreen,monospace;background:#221a3a;color:var(--ink);border
 <script src="assets.js"></script>
 <script src="art.js"></script>
 <script src="hero.js"></script>
-<script src="mocap-core.js?v=1.82.771"></script>
+<script src="mocap-core.js?v=1.82.772"></script>
 <script>
 (function(){
 "use strict";
@@ -150,7 +150,15 @@ function findProp(){if(PROP.hue===null||!vid.videoWidth)return null;
   pg.drawImage(vid,0,0,pc.width,pc.height);var d=pg.getImageData(0,0,pc.width,pc.height).data,sx=0,sy=0,n=0;
   for(var y=0;y<pc.height;y+=1)for(var x=0;x<pc.width;x+=1){var i=(y*pc.width+x)*4,hsv=rgbHsv(d[i],d[i+1],d[i+2]),dh=Math.abs(hsv[0]-PROP.hue);if(dh>180)dh=360-dh;
     if(dh<16&&hsv[1]>Math.max(0.35,PROP.sat*0.6)&&hsv[2]>Math.max(0.25,PROP.val*0.5)){sx+=x;sy+=y;n++;}}
-  if(n<4)return null;var fx=sx/n/pc.width,fy=sy/n/pc.height;return{x:(FRONT?1-fx:fx),y:fy,n:n};}
+  if(n<4)return null;var fx=sx/n/pc.width,fy=sy/n/pc.height;
+  /* which way the object lies (Brian, Dec 17: a stick becomes the lute, a book the shield): the long axis of the coloured pixels, worked
+     out in the video's own pixels (the sampling canvas squashes it), mirrored like the picture */
+  var vw=vid.videoWidth,vh=vid.videoHeight,kx=vw/pc.width,ky=vh/pc.height,mx=sx/n,my=sy/n,cxx=0,cyy=0,cxy=0;
+  for(var y2=0;y2<pc.height;y2++)for(var x2=0;x2<pc.width;x2++){var i2=(y2*pc.width+x2)*4,h2=rgbHsv(d[i2],d[i2+1],d[i2+2]),dh2=Math.abs(h2[0]-PROP.hue);if(dh2>180)dh2=360-dh2;
+    if(dh2<16&&h2[1]>Math.max(0.35,PROP.sat*0.6)&&h2[2]>Math.max(0.25,PROP.val*0.5)){var ux=(x2-mx)*kx,uy=(y2-my)*ky;cxx+=ux*ux;cyy+=uy*uy;cxy+=ux*uy;}}
+  cxx/=n;cyy/=n;cxy/=n;var th=0.5*Math.atan2(2*cxy,cxx-cyy),tr=(cxx+cyy)/2,df=Math.sqrt(Math.max(0,(cxx-cyy)*(cxx-cyy)/4+cxy*cxy)),l1=tr+df,l2=Math.max(0,tr-df);
+  if(FRONT)th=Math.PI-th;
+  return{x:(FRONT?1-fx:fx),y:fy,n:n,ang:th,len:4*Math.sqrt(l1),wid:4*Math.sqrt(l2),long:l1>l2*2.2};}   /* long: clearly a stick (not a blob), so its angle means something */
 function pickAt(ev){if(!PICKING)return;var r=camBox.getBoundingClientRect(),fx=(ev.clientX-r.left)/r.width,fy=(ev.clientY-r.top)/r.height;if(FRONT)fx=1-fx;
   /* object-fit:cover crops the video: map the tap back onto the picture */
   var vw=vid.videoWidth,vh=vid.videoHeight,bw=r.width,bh=r.height,sc=Math.max(bw/vw,bh/vh),ox=(vw*sc-bw)/2/(vw*sc),oy=(vh*sc-bh)/2/(vh*sc);fx=ox+fx*(1-2*ox);fy=oy+fy*(1-2*oy);
@@ -181,13 +189,14 @@ $("bCam").onclick=function(){camOn||stream?camStop():camStart();};
 $("bFlip").onclick=function(){FRONT=!FRONT;camStart();};
 $("bWide").onclick=function(){WIDE=!WIDE;if(stream)camStart().then(function(){say(WIDE?(WIDEGOT?"0.5x: zoomed out for more room.":(FRONT?"No 0.5x on the front camera of this phone: Flip to the back camera for it.":"This camera has no 0.5x.")):"Back to 1x.");});else this.classList.toggle("on",WIDE);};
 $("bPick").onclick=function(){PICKING=!PICKING;this.classList.toggle("on",PICKING);camBox.classList.toggle("big",PICKING);say(PICKING?"Hold your coloured object up and tap it in the camera view.":"");};
-$("sProp").onchange=function(){PROP.type=this.value;if(this.value&&this.value.charAt(0)==="h"){say(this.value==="hg"?"In her hand. It follows your hand.":"In her hand: flick that hand hard to throw / use it (or tap the button).");return;}if(this.value&&PROP.hue===null)say("Now pick the prop colour: tap Pick prop colour, then tap your object in the camera view.");};
+$("sProp").onchange=function(){PROP.type=this.value;if(this.value==="sh"||this.value.indexOf("w:")===0){say((this.value==="sh"?"Shield in her other hand.":"In her hand.")+(PROP.hue===null?" To make your own object drive it: tap Pick prop colour, then tap the object (a stick, a book) in the camera view.":" It follows your object: swing it."));return;}if(this.value&&this.value.charAt(0)==="h"){say(this.value==="hg"?"In her hand."+(PROP.hue===null?" Tap Pick prop colour, then your stick in the camera view, and it swings the way your stick does.":" It swings the way your object does."):"In her hand: flick that hand hard to throw / use it (or tap the button).");return;}if(this.value&&PROP.hue===null)say("Now pick the prop colour: tap Pick prop colour, then tap your object in the camera view.");};
 
 /* ---------- recording: a countdown to get into position (you stay live on screen), then up to 20 s ---------- */
 var REC=null,TAKE=null,PLAY=null,FPS=20,MAXS=20,CD=null,AC=null;
 function beep(f,ms){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),gn=AC.createGain();o.frequency.value=f;gn.gain.value=0.12;o.connect(gn);gn.connect(AC.destination);o.start();o.stop(AC.currentTime+ms/1000);}catch(e){}}
-function snap(p){return([+p.reach[0][0].toFixed(1),+p.reach[0][1].toFixed(1),+p.reach[1][0].toFixed(1),+p.reach[1][1].toFixed(1),+p.legL.toFixed(2),+p.legR.toFixed(2),+p.legLenL.toFixed(1),+p.legLenR.toFixed(1),+p.bob.toFixed(1),+p.dx.toFixed(1),p.dir,p.prop?+p.prop[0].toFixed(1):null,p.prop?+p.prop[1].toFixed(1):null,+(p.head||0).toFixed(2)].concat(p.arm?p.arm.map(function(v){return +v.toFixed(2);}):[]).concat(p.arm&&p.knee?[p.knee[0][0],p.knee[0][1],p.knee[1][0],p.knee[1][1]]:[])).concat([+(p.lean||0).toFixed(1)]);}
-function unsnap(f){return{lean:f.length>=25?f[24]:0,reach:[[f[0],f[1]],[f[2],f[3]]],legL:f[4],legR:f[5],legLenL:f[6],legLenR:f[7],bob:f[8],dx:f[9],dir:f[10],prop:f[11]==null?null:[f[11],f[12]],head:f[13]||0,arm:f.length>=20?f.slice(14,20):null,knee:f.length>=24?[[f[20],f[21]],[f[22],f[23]]]:null};}
+function snap(p){return([+p.reach[0][0].toFixed(1),+p.reach[0][1].toFixed(1),+p.reach[1][0].toFixed(1),+p.reach[1][1].toFixed(1),+p.legL.toFixed(2),+p.legR.toFixed(2),+p.legLenL.toFixed(1),+p.legLenR.toFixed(1),+p.bob.toFixed(1),+p.dx.toFixed(1),p.dir,p.prop?+p.prop[0].toFixed(1):null,p.prop?+p.prop[1].toFixed(1):null,+(p.head||0).toFixed(2)].concat(p.arm?p.arm.map(function(v){return +v.toFixed(2);}):[]).concat(p.arm&&p.knee?[p.knee[0][0],p.knee[0][1],p.knee[1][0],p.knee[1][1]]:[])).concat([+(p.lean||0).toFixed(1),p.pang===undefined||p.pang===null?null:+p.pang.toFixed(2)]);}
+function unsnap(f){var o0=unsnap0(f);if(o0.prop){var h0=o0.reach[0],h1=o0.reach[1];o0.propHand=Math.hypot(h0[0]-o0.prop[0],h0[1]-o0.prop[1])<Math.hypot(h1[0]-o0.prop[0],h1[1]-o0.prop[1])?0:1;}return o0;}
+function unsnap0(f){return{pang:f.length>=26&&f[25]!==null?f[25]:undefined,lean:f.length>=25?f[24]:0,reach:[[f[0],f[1]],[f[2],f[3]]],legL:f[4],legR:f[5],legLenL:f[6],legLenR:f[7],bob:f[8],dx:f[9],dir:f[10],prop:f[11]==null?null:[f[11],f[12]],head:f[13]||0,arm:f.length>=20?f.slice(14,20):null,knee:f.length>=24?[[f[20],f[21]],[f[22],f[23]]]:null};}
 $("bRec").onclick=function(){
   if(REC){stopRec();return;}
   if(CD){clearInterval(CD);CD=null;$("count").innerHTML="";$("bRec").innerHTML="&#9679; Record";say("");return;}   /* tap again during the countdown: cancel */
@@ -234,7 +243,7 @@ function list(){var box=$("moves");box.innerHTML="";moves().forEach(function(m,i
     if(a==="play"){openEdit({fps:m.fps||FPS,frames:m.frames,prop:m.prop||"",name:m.name,ev:m.ev||[],who:m.who||""});say("\""+m.name+"\": cut it shorter and save the cut as a new move if you like.");}
     else if(a==="ren"){var nm=(prompt("New name:",m.name)||"").trim().slice(0,30);if(nm){all[i].name=nm;setMoves(all);list();}}
     else if(a==="del"){if(confirm("Delete \""+m.name+"\"?")){all.splice(i,1);setMoves(all);list();}}
-    else if(a==="exp"){var bl=new Blob([JSON.stringify({unholyKeysMove:1,name:m.name,fps:m.fps,prop:m.prop,who:m.who||"",ev:m.ev||[],evFormat:"f = frame, v = the move (hg gear, h:atk / h:sp1 / h:sp2 / h:sup), x,y = the hand (art pixels from the body centre), dx,dy = which way it went",format:"reachLx,reachLy,reachRx,reachRy,legL,legR,legLenL,legLenR,bob,dx,dir,propX,propY,head,armL,bendL,lenL,armR,bendR,lenR,kneeLx,kneeLy,kneeRx,kneeRy,lean",frames:m.frames})],{type:"application/json"});
+    else if(a==="exp"){var bl=new Blob([JSON.stringify({unholyKeysMove:1,name:m.name,fps:m.fps,prop:m.prop,who:m.who||"",ev:m.ev||[],evFormat:"f = frame, v = the move (hg gear, h:atk / h:sp1 / h:sp2 / h:sup), x,y = the hand (art pixels from the body centre), dx,dy = which way it went",format:"reachLx,reachLy,reachRx,reachRy,legL,legR,legLenL,legLenR,bob,dx,dir,propX,propY,head,armL,bendL,lenL,armR,bendR,lenR,kneeLx,kneeLy,kneeRx,kneeRy,lean,propAngle",frames:m.frames})],{type:"application/json"});
       var fn=(m.name.replace(/[^\w\- ]+/g,"")||"move")+".ukmove.json",file=null;try{file=new File([bl],fn,{type:"application/json"});}catch(e){}
       /* on a phone: the share sheet (send it straight to Claude, Messages, Drive...); elsewhere a download */
       if(file&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:m.name}).catch(function(){});return;}
@@ -253,16 +262,23 @@ var MV=(function(){
   var FX=[],last=null,cdT=0,lastEdI=-1,TEAM="#E8505B";
   function cls(){return $("sWho").value||"";}
   function C(c){return ART.PUSH&&ART.PUSH.CLASSES&&ART.PUSH.CLASSES[c];}
+  /* every hero's weapon, for any character: it sits in the hand and points the way your object points (Brian, Dec 17) */
+  function weapons(){var G=ART.PUSH&&ART.PUSH.GEARS?ART.PUSH.GEARS():[];return G.filter(function(k){return C(k);}).sort(function(a,b){return C(a).name.localeCompare(C(b).name);}).map(function(k){return{v:"w:"+k,l:C(k).name+"\u2019s weapon",kind:"hold",cls:k};});}
   function items(c){var K=C(c),out=[];if(!K)return out;out.push({v:"hg",l:K.name+"'s gear (hold)",kind:"hold"});
     (K.kit||[]).forEach(function(k){var pj=(PROJ[c]||{})[k.k],zn=(ZONEK[c]||{})[k.k];out.push({v:"h:"+k.k,l:k.n+(pj?" (throw)":zn?" (drop)":" (use)"),kind:pj?"throw":zn?"drop":"cast",pk:pj,zk:zn,n:k.n});});return out;}
-  function item(v,c){if(!v||v.indexOf("h")!==0)return null;var L=items(c===undefined?cls():c);for(var i=0;i<L.length;i++)if(L[i].v===v)return L[i];return null;}
+  function item(v,c){if(v==="sh")return{v:"sh",l:"Shield",kind:"shield"};if(v&&v.indexOf("w:")===0){var wk=v.slice(2);return C(wk)?{v:v,l:C(wk).name+"\u2019s weapon",kind:"hold",cls:wk}:null;}if(!v||v.indexOf("h")!==0)return null;var L=items(c===undefined?cls():c);for(var i=0;i<L.length;i++)if(L[i].v===v)return L[i];return null;}
   function build(){var sel=$("sProp"),cur=sel.value,c=cls(),L=items(c),h='<option value="">No prop</option>';
     if(L.length)h+='<optgroup label="'+(C(c).name)+'\u2019s moves">'+L.map(function(o){return'<option value="'+o.v+'">'+o.l+'</option>';}).join("")+'</optgroup><optgroup label="Coloured object">';
-    h+=COLP.map(function(o){return'<option value="'+o[0]+'">'+o[1]+'</option>';}).join("")+(L.length?'</optgroup>':'');sel.innerHTML=h;
+    h+=COLP.map(function(o){return'<option value="'+o[0]+'">'+o[1]+'</option>';}).join("")+(L.length?'</optgroup>':'');
+    h+='<optgroup label="Shield (a book, a board: whatever you hold)"><option value="sh">Shield</option></optgroup><optgroup label="Any hero\u2019s weapon (a stick becomes it)">'+weapons().map(function(o){return'<option value="'+o.v+'">'+o.l+'</option>';}).join("")+'</optgroup>';sel.innerHTML=h;
     sel.value=[].some.call(sel.options,function(o){return o.value===cur;})?cur:"";PROP.type=sel.value;ui();}
-  function ui(){var it=item(PROP.type);$("bUse").style.display=it&&it.kind!=="hold"?"":"none";if(it)$("bUse").innerHTML=it.kind==="throw"?"&#129330; Throw":it.kind==="drop"?"&#11015; Drop":"&#10024; Use";}
+  function ui(){var it=item(PROP.type);$("bUse").style.display=it&&it.kind!=="hold"&&it.kind!=="shield"?"":"none";if(it)$("bUse").innerHTML=it.kind==="throw"?"&#129330; Throw":it.kind==="drop"?"&#11015; Drop":"&#10024; Use";}
   /* before the character is drawn: what's in the hand */
-  function pre(st,type,c){var it=item(type,c);if(!it)return;if(it.kind==="hold"){var a=last&&last.h?Math.atan2(last.h[1]-last.sy,last.h[0]-last.sx):-0.6;st.prop="gear";st.gear={cls:c,a:a,col:TEAM};}else st.prop="hands";}
+  function pre(st,type,c,show){var it=item(type,c);if(!it)return;
+    var hnd=show&&show.prop&&show.propHand!==undefined?(show.propHand?"R":"L"):undefined;
+    if(it.kind==="shield"){st.shield=show&&show.prop&&show.prop[1]<-6?"up":true;st.shieldHand=hnd;st.prop="hands";return;}   /* your object up above the shoulders: guarding */
+    if(it.kind==="hold"){var a=show&&show.pang!==undefined&&show.pang!==null?show.pang:last&&last.h?Math.atan2(last.h[1]-last.sy,last.h[0]-last.sx):-0.6;   /* the way your object points; no object: along the arm */
+      st.prop="gear";st.gear={cls:it.cls||c,a:a,col:TEAM,hand:hnd};}else st.prop="hands";}
   function heldDraw(g,it,c,X,Y,s,now){var P=ART.PUSH;try{
     if(it.kind==="throw"){if(it.pk==="disc")P.drawDisc(g,X,Y,s,now,0);else if(it.pk==="stick")P.drawStick(g,X,Y,s,now,0);else if(it.pk==="gtoss")P.drawGtoss(g,X,Y,s,0,-1,now,TEAM,0);else if(it.pk==="kbolt")P.drawKbolt(g,X,Y,s,0,-1,0,0);
       else if(it.pk==="lbolt")P.drawLbolt(g,X,Y,s,0,-1,0,0);else if(it.pk==="fball")P.drawFball(g,X,Y,s,0,-1,0,0,now);else if(it.pk==="amp")P.drawAmpShot(g,X,Y,s,0,-1,0);else if(it.pk==="hook")P.drawHook(g,X,Y,s,0,-s*0.3,-1.57);}
@@ -283,9 +299,9 @@ var MV=(function(){
   function post(g,cx,cy,q,show,now,type,c,live){var it=item(type,c),H=window.__ukHands;window.__ukHands=null;
     if(it&&H){var ri=H[2]===0?0:1,h=H[ri],ax=(h[0]-cx)/q,ay=(h[1]-cy)/q,sx=cx+((ri?6.5:-6.5)+(show.dx||0))*q,sy=cy+(-4.5+(show.bob||0))*q;
       if(live&&!ED){if(last&&last.t&&now-last.t<200){var dt=(now-last.t)/1000,vx=(ax-last.ax)/dt,vy=(ay-last.ay)/dt,spd=Math.hypot(vx,vy);
-          if(it.kind!=="hold"&&now>cdT&&spd>130){fire(it,c,ax,ay,vx,vy,now);if(REC)REC.ev.push({f:REC.frames.length,v:type,x:+ax.toFixed(1),y:+ay.toFixed(1),dx:+vx.toFixed(0),dy:+vy.toFixed(0)});}}}   /* a hard flick of the hand */
+          if(it.kind!=="hold"&&it.kind!=="shield"&&now>cdT&&spd>130){fire(it,c,ax,ay,vx,vy,now);if(REC)REC.ev.push({f:REC.frames.length,v:type,x:+ax.toFixed(1),y:+ay.toFixed(1),dx:+vx.toFixed(0),dy:+vy.toFixed(0)});}}}   /* a hard flick of the hand */
       last={t:now,ax:ax,ay:ay,h:h,sx:sx,sy:sy};
-      if(it.kind!=="hold"&&now>cdT-250)heldDraw(g,it,c,h[0],h[1],16*q,now);}   /* back in the hand a moment after the throw */
+      if(it.kind!=="hold"&&it.kind!=="shield"&&now>cdT-250)heldDraw(g,it,c,h[0],h[1],16*q,now);}   /* back in the hand a moment after the throw */
     drawFx(g,cx,cy,q,now);}
   /* the Throw button: the way the hand is pointing (or straight out) */
   function useNow(){var it=item(PROP.type);if(!it||it.kind==="hold"||!last)return;var now=performance.now(),dx=last.ax-(last.sx-0)/1,dy=0;
@@ -325,7 +341,11 @@ function frame(now){requestAnimationFrame(frame);var W=cv.width,H=cv.height,q=Ma
   if(camOn&&landmarker&&vid.readyState>=2){var ts=Math.max(lastTs+1,Math.round(now));lastTs=ts;
     try{var res=landmarker.detectForVideo(vid,ts),raw=res&&res.landmarks&&res.landmarks[0];
       if(raw){var L=lmk(raw,vid.videoWidth,vid.videoHeight);var np=toPose(L);
-        PROP.pt=findProp();if(np&&PROP.pt){var k=9/Math.max(1,cal.arm),pX=PROP.pt.x*vid.videoWidth,pY=PROP.pt.y*vid.videoHeight;var shm=mid(L[11],L[12]);np.prop=[(pX-shm.x)*k,-4.5+(pY-shm.y)*k];}   /* art pixels from the body centre, the same frame as the hands */
+        PROP.pt=findProp();if(np&&PROP.pt){var k=9/Math.max(1,cal.arm),pX=PROP.pt.x*vid.videoWidth,pY=PROP.pt.y*vid.videoHeight;var shm=mid(L[11],L[12]);np.prop=[(pX-shm.x)*k,-4.5+(pY-shm.y)*k];
+          /* the object's angle, pointing away from the hand holding it (the nearer hand), so swinging it swings the weapon */
+          var hd=[np.reach[0],np.reach[1]].map(function(h){return Math.hypot(h[0]-np.prop[0],h[1]-np.prop[1]);}),hi=hd[0]<hd[1]?0:1,hh=np.reach[hi];np.propHand=hi;
+          if(PROP.pt.long){var ca=Math.cos(PROP.pt.ang),sa=Math.sin(PROP.pt.ang),ddx=np.prop[0]-hh[0],ddy=np.prop[1]-hh[1];np.pang=(ca*ddx+sa*ddy>=0)?PROP.pt.ang:PROP.pt.ang+Math.PI;}
+          else{np.pang=Math.atan2(np.prop[1]-hh[1],np.prop[0]-hh[0]);}}   /* art pixels from the body centre, the same frame as the hands */
         if(np){P=np;if(!ED&&!REC)say(np.vis<0.4?"Step back: I can't see your hands and feet.":"");}
         drawSkel(raw);}else{og.clearRect(0,0,ov.width,ov.height);if(!ED&&!REC)say("I can't see you. Step into the camera's view.");}
     }catch(e){}}
@@ -340,7 +360,7 @@ function frame(now){requestAnimationFrame(frame);var W=cv.width,H=cv.height,q=Ma
   var st={lean:(show.dir===1||show.dir===3)?0:(show.lean||0),dir:show.dir|0,reach:show.arm?null:show.reach,armL:show.arm?show.arm[0]:undefined,bendL:show.arm?show.arm[1]:0,lenL:show.arm?show.arm[2]:undefined,armR:show.arm?show.arm[3]:undefined,bendR:show.arm?show.arm[4]:0,lenR:show.arm?show.arm[5]:undefined,kneeL:show.knee?show.knee[0]:undefined,kneeR:show.knee?show.knee[1]:undefined,legL:show.legL,legR:show.legR,legLenL:show.legLenL,legLenR:show.legLenR,bob:Math.round(show.bob*q),dx:Math.round(show.dx*q),head:show.head||0,mouth:(show.head||0)>0.7};
   if((st.dir===2||st.dir===5||st.dir===6)&&show.arm){   /* your back to the camera: the character's own left arm is the one on the right of the screen */
     var A=show.arm;st.armL=-A[3];st.bendL=-A[4];st.lenL=A[5];st.armR=-A[0];st.bendR=-A[1];st.lenR=A[2];var t0=st.legL;st.legL=-st.legR;st.legR=-t0;t0=st.legLenL;st.legLenL=st.legLenR;st.legLenR=t0;st.kneeL=st.kneeR=undefined;}
-  var mvT=ED?TAKE.prop:PROP.type,mvC=ED&&TAKE.who!==undefined?TAKE.who:$("sWho").value||"";MV.pre(st,mvT,mvC);
+  var mvT=ED?TAKE.prop:PROP.type,mvC=ED&&TAKE.who!==undefined?TAKE.who:$("sWho").value||"";MV.pre(st,mvT,mvC,show);
   try{ART.drawChar(g,cx,cy,q,LOOK,st);}catch(e){}
   MV.post(g,cx,cy,q,show,now,mvT,mvC,!!P&&!ED);
   if(!MV.item(mvT,mvC))drawProp(g,cx,cy,q,show);}
@@ -348,7 +368,7 @@ requestAnimationFrame(frame);
 /* tests: feed a pose (33 landmarks, 0..1 like MediaPipe) without a camera */
 window.ukMocapFeed=function(raw,w,h){var L=lmk(raw,w||640,h||480);var np=toPose(L);if(np){P=np;}return np;};
 window.ukMocapReset=function(){sm={};cal={leg:0,arm:0,hipY:null,hipX:null,e0:null,r0:null};P=null;};
-window.ukMocapProp=function(type,pt){PROP.type=type;PROP.hue=PROP.hue==null?120:PROP.hue;if(P&&pt)P.prop=pt;};
+window.ukMocapProp=function(type,pt,pang){PROP.type=type;PROP.hue=PROP.hue==null?120:PROP.hue;if(P&&pt){P.prop=pt;var h0=P.reach[0],h1=P.reach[1];P.propHand=Math.hypot(h0[0]-pt[0],h0[1]-pt[1])<Math.hypot(h1[0]-pt[0],h1[1]-pt[1])?0:1;}if(P&&pang!==undefined)P.pang=pang;};
 })();
 </script>
 </body>
