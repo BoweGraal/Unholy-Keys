@@ -17,7 +17,7 @@
 window.UKINV=(function(){
   var KEY="uk_inv";
   /* the tabs */
-  var CATS=[["inst","Instruments"],["dance","Dances"],["wear","Clothes"],["fish","Fishing"],["wood","Lumber"],["mine","Mining"],["tool","Tools"],["use","Items"],["key","Tokens & keys"]];
+  var CATS=[["inst","Instruments"],["dance","Dances"],["wear","Clothes"],["fish","Fishing"],["wood","Lumber"],["mine","Mining"],["tool","Tools"],["use","Items"],["gear","Gear"],["key","Tokens & keys"]];
   /* the catalog. icon: one of the pixel icons below, with colours. wear: the slot it goes on.
      Most of the fishing / lumber / mining things can't be got yet: they're here so those parts slot straight in. */
   var ITEMS={
@@ -25,11 +25,18 @@ window.UKINV=(function(){
     vr_headset:{l:"VR headset",cat:"use",icon:["vr","#26222F","#B98CFF"],use:"Put on",desc:"From the prize counter. Put it on and you turn into a random Beat Battle hero for 10 seconds."},
     trampoline:{l:"Trampoline",cat:"use",stack:9,icon:["tramp","#3DF2FF","#FF3DA8"],use:"Throw down",used:1,desc:"From the prize counter. Throw it down and everyone can bounce on it for 20 seconds. Used up when thrown."},
     jump_rope:{l:"Jump rope",cat:"use",icon:["rope","#E8505B","#F5C518"],use:"Skip / put away",desc:"From the prize counter. Skip rope anywhere you can walk: it runs through its own routine of tricks. Use it again to put it away."},
-    glow_sticks:{l:"Glow sticks",cat:"use",icon:["glow","#9cff4a","#FF3DA8"],use:"Rave / put away",desc:"From the prize counter. Crack them and rave: windmills, butterflies, figure eights, tracers. Use them again to put them away."},
-    boombox:{l:"Boombox",cat:"use",icon:["boom","#8a8a96","#FF3DA8"],use:"Rock out / put down",desc:"From the prize counter. Hold it up over your head and rock out to the beat. Use it again to put it down."},
+    glow_sticks:{l:"Glow sticks",cat:"use",icon:["glow","#9cff4a","#FF3DA8"],use:"Rave / put away",desc:"Crack them and rave: windmills, butterflies, figure eights, tracers (in the jam room: one in each hand, with light trails). Use them again to put them away."},
+    boombox:{l:"Boombox",cat:"use",icon:["boom","#8a8a96","#FF3DA8"],use:"Rock out / put down",desc:"Hold it up over your head and rock out to the beat (works in the jam room too). Use it again to put it down."},
     toy_car:{l:"Toy car",cat:"use",icon:["car","#E8505B","#3DF2FF"],use:"Drive / pick up",desc:"From the prize counter. A remote control car: drive it round the floor while you stand with the remote."},
     toy_heli:{l:"Toy helicopter",cat:"use",icon:["heli","#F5C518","#3DF2FF"],use:"Fly / land",desc:"From the prize counter. A remote control helicopter: fly it over everything while you stand with the remote."},
     couch:{l:"Portable couch",cat:"use",icon:["couch","#a84080","#c05090"],use:"Put down / pack up",desc:"From the prize counter. Put it down anywhere and take a seat: room for you, your partner and one more."},
+    /* jam room gear (gear.js): put one on and everyone sees it while you hang out or free dance between games. Glow sticks and the boombox (above) work as gear too */
+    laser_hands:{l:"Laser hands",cat:"gear",icon:["laser","#ff2a4a","#3dff6a"],use:"Put on / take off",desc:"Jam room gear: lasers shoot out of both hands wherever you point them."},
+    roller_blades:{l:"Roller blades",cat:"gear",icon:["blades","#FF3DA8","#F5C518"],use:"Put on / take off",desc:"Jam room gear: skate round the jam room, sparks off the wheels."},
+    skateboard:{l:"Skateboard",cat:"gear",icon:["board","#E8505B","#F5C518"],use:"Put on / take off",desc:"Jam room gear: ride round the jam room on a board."},
+    disco_ring:{l:"Disco ring",cat:"gear",icon:["ring","#FF3DA8","#3DF2FF"],use:"Put on / take off",desc:"Jam room gear: a neon disco ring spinning round your waist."},
+    spark_trail:{l:"Spark trail",cat:"gear",icon:["spark","#F5F23D","#3DF2FF"],use:"Put on / take off",desc:"Jam room gear: sparks fly off your feet everywhere you go."},
+    note_halo:{l:"Note halo",cat:"gear",icon:["halo","#F5C518","#FF3DA8"],use:"Put on / take off",desc:"Jam room gear: music notes circling your head."},
     /* free dance unlocks: owning one opens that free dance (venue.html UK_DANCE_ITEM) */
     lighter:{l:"Lighter",cat:"dance",icon:["lighter","#E8505B","#F5C518"],desc:"Unlocks the Lighters up free dance: sway it, phone light, wave it, both hands."},
     fedora:{l:"Fedora",cat:"dance",icon:["hat","#26222F","#fff"],desc:"Unlocks the MJ free dance: moonwalk, toe stand, lean, spin kick."},
@@ -63,7 +70,7 @@ window.UKINV=(function(){
   var STACK=1;   /* things without a stack size: you keep one */
   function blank(){return{v:1,items:{},wear:{}};}
   function load(){var d=null;try{d=JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){}d=d&&d.items?d:blank();d.wear=d.wear||{};
-    /* the event center prize was first kept in uk_items (v1.82.762): move it in once */
+    /* the event center prize was first kept in uk_items (v1.82.763): move it in once */
     try{var old=JSON.parse(localStorage.getItem("uk_items")||"null");if(old){if(old.shirt_ec&&!d.items.shirt_ec)d.items.shirt_ec={n:1,first:Date.now()};if(old.tokens)d.items.token={n:((d.items.token&&d.items.token.n)|0)+(old.tokens|0),first:Date.now()};localStorage.removeItem("uk_items");save(d);}}catch(e){}
     return d;}
   function save(d){try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
@@ -93,6 +100,12 @@ window.UKINV=(function(){
 
   /* ---- pixel icons, 12 x 12, drawn from little maps: a = colour 1, b = colour 2, k = outline, w = white ---- */
   var ICONS={
+    laser:["..........a.",".........a..","........a...",".......a....","..b...a.....","..bb.a......","kkkkk.......","kwwwk.......","kwwwk.......","kkkkk......."],
+    blades:["...kkkk.....","...kaak.....","...kaak.....","...kaaakkk..","...kaaaaaak.","...kkkkkkkk.","...kbk.kbk..","....k...k..."],
+    board:["k..........k","ka........ak",".kaaaaaaaak.","..kkkkkkkk..","...kbk.kbk..","....k...k..."],
+    ring:["...aaaaaa...",".bb......bb.","a..........a","a..........a",".bb......bb.","...aaaaaa..."],
+    spark:[".....a......",".....a......","...aaaaa....",".....a....b.",".....a...bbb","..........b.",".b..........","bbb.....a...",".b.....aaa..","........a..."],
+    halo:["....aaaa....","....a..a....","....a..a....","..aaa.aaa...","..aaa.aaa...","............","bbbbbbbbbbbb"],
     shirt:["..kk....kk..",".kaakkkkaak.","kaaaabbaaaak","kaaaaaaaaaak",".kkaaaaaakk.","..kaaaaaak..","..kaabbaak..","..kaaaaaak..","..kaaaaaak..","..kkkkkkkk.."],
     coin:["...kkkkkk...","..kbbbbbbk..",".kbaaaaaabk.",".kbaawwaabk.",".kbaawaaabk.",".kbaawwaabk.",".kbaaawaabk.",".kbaawwaabk.",".kbaaaaaabk.","..kbbbbbbk..","...kkkkkk..."],
     fish:["............","........kk..","...kkkkkabk.","..kaaaaaabbk",".kawaaaaaabk","kaaaaabaakbk",".kaaaaaaakk.","..kbbbbbbk..","...kkkkkk...","............"],

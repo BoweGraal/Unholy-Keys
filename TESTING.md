@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.763 · Jam room gear
+- Menu → ✨ Gear (or Bag → Gear tab → Use): wear one piece while hanging out in the jam room or free dancing. Everyone sees it (live, and anyone who joins later). Hidden during minigames.
+- Laser hands (beams from your hands, arms up when idle, follow your dance), Glow sticks (one per hand, light trails), Roller blades (wheel sparks), Skateboard (ride it, stand on it while moving), Disco ring (neon ring at the waist), Boombox (held over your head), Spark trail, Note halo.
+- Get them at the Arcade: capsule machine (laser hands, disco ring, note halo, spark trail) and prize counter (roller blades, skateboard for 1 golden note). Glow sticks and boombox you already own count.
+- Also fixed: kart looks (Garage) now show for players who join after you.
+- Needs Render redeploy (server sends gear + kit in the viewer list).
+
 ## v1.82.762 · Shop: can't get stuck off-screen
 - Walkable rooms (instrument shop, arcade, garage, story rooms) now stay pinned to the visible screen even if the phone zoomed in or the page scrolled; the page behind can't scroll.
 - Check on iPhone: open the instrument shop, double-tap / pinch around: the top bar (◀ Venue, Bag) stays visible.

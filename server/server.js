@@ -726,7 +726,7 @@ var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.762";
+var VERSION = "1.82.763";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);
@@ -753,6 +753,7 @@ function viewerList(room) {
   var out = [];
   r.viewers.forEach(function(v, id) { var o = { id: id, name: v.name, x: v.x, y: v.y, color: v.color, look: v.look || "", dance: v.dance || 0 };
     if (v.ws && v.ws.bot) o.bot = 1;   /* a bot (Key Quest plays its turns for it) */
+    if (v.kit) o.kit = v.kit;   /* kart looks + jam room gear, so someone joining sees them straight away */
     if (v.pose && v.dance >= 4) { o.pose = v.pose; o.combo = v.combo || 0; if (v.fd) o.fd = v.fd; }
     out.push(o); });
   return out;
@@ -1360,8 +1361,8 @@ function onMessage(ws, raw, isBinary) {
       return;
     }
     if (msg.type === "kit") {   /* the garage: a player's kart looks (paint, rims, trail ids), passed on to everyone */
-      var kr = rooms[ws.room], kv = kr && ws.viewerId && kr.viewers.get(ws.viewerId); if (!kv || !allow(ws, "kit", 6, 1)) return; var ks = function(x) { return typeof x === "string" && /^[a-z]{1,10}$/.test(x) ? x : ""; }, kk = msg.kit && typeof msg.kit === "object" ? { p: ks(msg.kit.p), r: ks(msg.kit.r), t: ks(msg.kit.t) } : null;
-      kv.kit = kk && (kk.p || kk.r || kk.t) ? kk : null; broadcast(ws.room, { type: "kit", id: ws.viewerId, kit: kv.kit }, ws); return; }
+      var kr = rooms[ws.room], kv = kr && ws.viewerId && kr.viewers.get(ws.viewerId); if (!kv || !allow(ws, "kit", 6, 1)) return; var ks = function(x) { return typeof x === "string" && /^[a-z]{1,10}$/.test(x) ? x : ""; }, kk = msg.kit && typeof msg.kit === "object" ? { p: ks(msg.kit.p), r: ks(msg.kit.r), t: ks(msg.kit.t), g: ks(msg.kit.g) } : null;   /* g: jam room gear (gear.js) */
+      kv.kit = kk && (kk.p || kk.r || kk.t || kk.g) ? kk : null; broadcast(ws.room, { type: "kit", id: ws.viewerId, kit: kv.kit }, ws); return; }
     if (msg.type === "pvote") { var vr = rooms[ws.room], vm = vr && vr.match; if (!vm || !vm.vote || vm.vote.win >= 0 || !ws.viewerId || !allow(ws, "pvote", 6, 2)) return; var vi = msg.i | 0; if (vi < 0 || vi > 2) return; vm.vote.v.set(ws.viewerId, vi); pvoteSend(ws.room, vm, false);
       var hum = 0; vr.viewers.forEach(function(v) { if (!(v.ws && (v.ws.bot || v.ws.watch))) hum++; }); if (vm.vote.v.size >= hum) pvoteEnd(ws.room); return; }
     if (msg.type === "lane") {   /* a top-three dancer's hit (lane, judgment, combo): only TVs and the performer draw it */

@@ -16,8 +16,8 @@
 
   /* ================= THE ARCADE ================= */
   /* the capsule machine's prizes: the bag toys, each with a weight (bigger = more common) and the performer level it comes in at */
-  var CAPS=[{id:"trampoline",w:30,lv:0},{id:"vr_headset",w:14,lv:0},{id:"toy_car",w:14,lv:2},{id:"boombox",w:12,lv:3},{id:"couch",w:9,lv:4},{id:"jump_rope",w:10,lv:5},{id:"toy_heli",w:7,lv:6},{id:"glow_sticks",w:6,lv:8}];
-  var COUNTER=[{id:"lighter",cost:1,lv:0},{id:"fedora",cost:1,lv:4},{id:"zombie_mask",cost:1,lv:7},{id:"light_shoes",cost:1,lv:10}];
+  var CAPS=[{id:"trampoline",w:30,lv:0},{id:"vr_headset",w:14,lv:0},{id:"toy_car",w:14,lv:2},{id:"boombox",w:12,lv:3},{id:"couch",w:9,lv:4},{id:"jump_rope",w:10,lv:5},{id:"toy_heli",w:7,lv:6},{id:"glow_sticks",w:6,lv:8},{id:"disco_ring",w:7,lv:0},{id:"note_halo",w:7,lv:0},{id:"spark_trail",w:6,lv:2},{id:"laser_hands",w:4,lv:4}];   /* the last four: jam room gear (gear.js) */
+  var COUNTER=[{id:"lighter",cost:1,lv:0},{id:"fedora",cost:1,lv:4},{id:"zombie_mask",cost:1,lv:7},{id:"light_shoes",cost:1,lv:10},{id:"roller_blades",cost:1,lv:0},{id:"skateboard",cost:1,lv:3}];
   var BALLC=["#FF3DA8","#3DF2FF","#F5C518","#9cff4a","#B98CFF","#FF8A3D"];
   function item(id){return window.UKINV&&UKINV.ITEMS[id]||{l:id};}
   function pool(){var L=lvl();return CAPS.filter(function(c){return c.lv<=L;});}
@@ -61,10 +61,10 @@
   function counterPanel(){var n=notes(),L=lvl();
     var rows=COUNTER.map(function(c){var it=item(c.id),have=window.UKINV&&UKINV.has(c.id),lock=L<c.lv;return'<div style="display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #2a2244"><canvas data-ic="'+c.id+'" style="position:static!important;inset:auto!important;width:36px;height:36px;image-rendering:pixelated;flex:none"></canvas><div style="flex:1"><b>'+esc(it.l)+'</b><br><span style="font:11px Tiny5,monospace;color:#bdb3e6">'+esc(it.desc||"")+'</span></div>'+
       (have?'<button disabled style="background:#4CC38A">✓ Yours</button>':lock?'<button disabled>Level '+c.lv+'</button>':'<button data-a="buy:'+c.id+'" style="background:#F5C518"'+(n<c.cost?" disabled":"")+'>'+c.cost+' ♪</button>')+'</div>';}).join("");
-    W.panel('<h2 style="color:#F5C518">🎟 Prize counter</h2><p class="sub">The free dance unlocks, bought outright with golden notes (one every performer level). You have <b style="color:#F5C518">'+n+' ♪</b>.</p>'+rows,{onClick:function(a){if(a.indexOf("buy:")===0)buyCounter(a.slice(4));}});
+    W.panel('<h2 style="color:#F5C518">🎟 Prize counter</h2><p class="sub">Free dance unlocks and jam room gear, bought outright with golden notes (one every performer level). You have <b style="color:#F5C518">'+n+' ♪</b>.</p>'+rows,{onClick:function(a){if(a.indexOf("buy:")===0)buyCounter(a.slice(4));}});
     setTimeout(function(){document.querySelectorAll('#uw canvas[data-ic]').forEach(function(cv){var it=item(cv.getAttribute("data-ic"));try{if(it.icon)UKINV.icon(cv,it.icon,3);}catch(e){}});},0);}
   function buyCounter(id){var c=COUNTER.filter(function(q){return q.id===id;})[0];if(!c||!window.UKPERF||!window.UKINV)return;if(UKINV.has(id)){counterPanel();return;}
-    var r=UKPERF.spend("arcade:"+id,c.cost);if(!r.ok){W.toast(r.why==="notes"?"Not enough golden notes: perform to level up":"Already yours");counterPanel();return;}UKINV.add(id,1);W.toast("🕺 "+item(id).l+": a new free dance!");W.chip();counterPanel();}
+    var r=UKPERF.spend("arcade:"+id,c.cost);if(!r.ok){W.toast(r.why==="notes"?"Not enough golden notes: perform to level up":"Already yours");counterPanel();return;}UKINV.add(id,1);W.toast(item(id).cat==="gear"?"✨ "+item(id).l+": put it on with the Gear button in the jam room":"🕺 "+item(id).l+": a new free dance!");W.chip();counterPanel();}
   function arcade(){var w=320,h=220;
     var spots=[{x:MACH.x,y:MACH.y+20,r:26,label:"Play",k:"cap"},{x:DESK.x,y:DESK.y+20,r:30,label:"Shop",k:"desk"}];
     var cabs=[[24,150],[56,150],[264,150],[296,150]];
