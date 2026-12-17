@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.777 · Menu: Dance
+- Free dance, Camera dance and Motion capture are now one 💃 Dance button with three cards. While free dancing, its own controls show as before.
+- Menu: Jump on stage, Dance, Rewards, Inventory, Shop, Start game, Leave practice, Close.
+
 ## v1.82.776 · Music guard: never two songs at once
 - music-guard.js (venue, instrument page, charts): watches every song player (audio / video elements and Web Audio songs 25 s or longer, in the page and in game pages framed inside it). If two play at once it stops one: the higher priority wins (menu music lowest, a round's song highest), between equals the newest. A small toast says what it stopped; UKMUSIC.log / UKMUSIC.list() in the console for details.
 - The menu music doesn't come back while another song plays.
