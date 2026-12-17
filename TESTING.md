@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.788 — Space no longer drops while holding Space+D
+- Phone, hold Space and D with one hand and play arrows with the other for a whole song, wiggling the held fingers a bit: it stays Space+D the whole time (Space used to drop out on its own).
+- Lift D: back to Space. Lift both: back to root.
+
 ## v1.82.787 — No standing on people, karts bump
 - Jam floor: walk straight into someone → you stop at their shoulder and slide round them; can't stand on top of anyone. Two people landing on the same spot ease apart on their own.
 - Kart race: drive into another kart → you bounce off with a spark and a buzz, no driving through.
