@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Unholy Keys · Motion capture</title>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Motion capture: the phone camera watches you, your character copies you live (like a mirror), and you record moves.
+   Hold a brightly coloured thing (a ball, a stick) and tap it in the camera view: it becomes a prop in the character's hand. */
+:root{color-scheme:dark;--bg:#0d0918;--panel:#17112a;--line:#2c2248;--ink:#ece8ff;--dim:#9d93c4;--pink:#FF3DA8;--cyan:#3DF2FF;--yel:#FFE83D;--ok:#4CE36B;--red:#ff5d6c}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:13px/1.4 Silkscreen,ui-monospace,monospace;overflow:hidden}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:2px solid var(--line)}
+header h1{font-size:13px;margin:0;flex:1;color:var(--pink)}header a{color:var(--dim);text-decoration:none;font-size:11px}
+#stage{position:relative;flex:1;min-height:0;background:radial-gradient(ellipse at 50% 85%,#3a1d52 0,#140d24 60%,#0d0918 100%)}
+#char{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+#camBox{position:absolute;right:8px;top:8px;width:30%;max-width:220px;aspect-ratio:3/4;border:2px solid var(--cyan);background:#000;overflow:hidden;touch-action:none}
+#camBox video,#camBox canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#camBox.mir video,#camBox.mir canvas{transform:scaleX(-1)}
+#camBox.big{width:62%;max-width:420px}
+#camHint{position:absolute;left:0;right:0;bottom:0;background:#000a;font-size:9px;padding:3px;text-align:center;pointer-events:none}
+#msg{position:absolute;left:10px;right:10px;bottom:10px;text-align:center;font-size:12px;color:var(--yel);text-shadow:0 2px 0 #000;pointer-events:none}
+#count{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:90px;color:var(--pink);text-shadow:0 6px 0 #000;pointer-events:none}
+#rec{position:absolute;left:10px;top:10px;display:none;color:#fff;background:var(--red);padding:4px 8px;font-size:12px}
+#rec.on{display:block;animation:bl 1s steps(2) infinite}@keyframes bl{50%{opacity:.5}}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;border-top:2px solid var(--line);background:var(--panel)}
+button{font:11px Silkscreen,monospace;background:#221a3a;color:var(--ink);border:2px solid var(--line);padding:8px 10px;min-height:40px;cursor:pointer;flex:1 1 auto}
+button:disabled{opacity:.4}button.on{border-color:var(--yel);color:var(--yel)}button.go{background:var(--pink);border-color:var(--pink);color:#160818}button.rec{background:var(--red);border-color:var(--red);color:#fff}
+#moves{max-height:30vh;overflow:auto;padding:0 10px 8px;background:var(--panel)}
+#moves:empty{display:none}
+.mv{display:flex;gap:6px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}.mv b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mv span{color:var(--dim);font-size:10px}.mv button{flex:none;min-height:34px;padding:6px 8px}
+select{font:11px Silkscreen,monospace;background:#221a3a;color:var(--ink);border:2px solid var(--line);min-height:40px;padding:0 6px}
+</style>
+</head>
+<body>
+<div id="app">
+  <header><h1>&#127909; Motion capture</h1><a href="venue.html?practice">&larr; Back to the game</a></header>
+  <div id="stage">
+    <canvas id="char"></canvas>
+    <div id="camBox" class="mir"><video id="vid" playsinline muted autoplay></video><canvas id="ov"></canvas><div id="camHint">Camera off</div></div>
+    <div id="rec">&#9679; REC <span id="recT">0.0</span>s</div>
+    <div id="count"></div>
+    <div id="msg">Turn the camera on, prop the phone up and step back until your whole body fits.</div>
+  </div>
+  <nav>
+    <button id="bCam" class="go">&#127909; Camera on</button>
+    <button id="bFlip" disabled>&#8644; Flip</button>
+    <button id="bRec" class="rec" disabled>&#9679; Record</button>
+    <button id="bPlay" disabled>&#9654; Play take</button>
+    <button id="bSave" disabled>&#128190; Save</button>
+    <select id="sProp" title="The prop drawn where your coloured object is"><option value="">No prop</option><option value="sword">Sword</option><option value="orb">Orb</option><option value="stick">Glow stick</option><option value="mic">Mic</option></select>
+    <button id="bPick" disabled title="Tap your coloured object in the camera view">&#127919; Pick prop colour</button>
+  </nav>
+  <div id="moves"></div>
+</div>
+<script src="assets.js"></script>
+<script src="art.js"></script>
+<script src="hero.js"></script>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+var cv=$("char"),g=cv.getContext("2d"),vid=$("vid"),ov=$("ov"),og=ov.getContext("2d"),camBox=$("camBox");
+var LOOK=null;try{LOOK=ART.looks.unpack(localStorage.getItem("uk_look"));}catch(e){}
+if(!LOOK)try{LOOK=ART.looks.fromColor("#D354A0","You");}catch(e){}
+if(LOOK){LOOK=Object.assign({},LOOK);LOOK.held=0;}   /* no instrument on the back: the hands are what matter here */
+
+/* ---------- the pose, smoothed ---------- */
+var FRONT=true,stream=null,landmarker=null,camOn=false,lastTs=-1;
+var P=null;                 /* current character pose: {reach:[[x,y],[x,y]],legL,legR,legLenL,legLenR,bob,dx,dir,prop:[x,y]|null} */
+var cal={leg:0,arm:0,hipY:null,hipX:null};   /* running sizes: full leg, full arm (pixels), standing hip height */
+var sm={};                  /* smoothed landmarks */
+function lmk(raw,w,h){      /* to display pixels (mirrored for the selfie camera), smoothed */
+  var out=[];for(var i=0;i<raw.length;i++){var r=raw[i],x=(FRONT?1-r.x:r.x)*w,y=r.y*h,v=r.visibility==null?1:r.visibility,o=sm[i];
+    if(!o||Math.hypot(o.x-x,o.y-y)>w*0.25)o=sm[i]={x:x,y:y,v:v};else{o.x+=(x-o.x)*0.55;o.y+=(y-o.y)*0.55;o.v+=(v-o.v)*0.5;}out.push(o);}return out;}
+function mid(a,b){return{x:(a.x+b.x)/2,y:(a.y+b.y)/2};}
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y);}
+var clamp=function(v,a,b){return Math.max(a,Math.min(b,v));};
+
+/* landmarks (MediaPipe, 33 points) -> the game's character pose */
+function toPose(L){
+  var s1=L[11],s2=L[12],h1=L[23],h2=L[24];if(!s1||!h1)return null;
+  /* the arm and leg on the left of the screen drive the character's left-of-screen limbs (a mirror) */
+  var leftFirst=s1.x<=s2.x,SL=leftFirst?[11,13,15,23,25,27]:[12,14,16,24,26,28],SR=leftFirst?[12,14,16,24,26,28]:[11,13,15,23,25,27];
+  var sh=mid(s1,s2),hp=mid(h1,h2),torso=Math.max(1,dist(sh,hp)),sw=dist(s1,s2);
+  var armLen=(dist(L[SL[0]],L[SL[1]])+dist(L[SL[1]],L[SL[2]])+dist(L[SR[0]],L[SR[1]])+dist(L[SR[1]],L[SR[2]]))/2;
+  cal.arm=cal.arm?Math.max(cal.arm*0.995,armLen):armLen;
+  var legLen=(dist(L[SL[3]],L[SL[5]])+dist(L[SR[3]],L[SR[5]]))/2;cal.leg=cal.leg?Math.max(cal.leg*0.997,legLen):legLen;
+  /* facing: shoulders narrow next to the torso = side on; nose hidden = back */
+  var nose=L[0],dir=0;if(sw<torso*0.38)dir=nose&&nose.x>sh.x?1:3;else if(nose&&nose.v<0.25)dir=2;
+  var k=9/Math.max(1,cal.arm);   /* arm pixels -> character art pixels (a full arm = 9) */
+  function hand(ids,side){var S=L[ids[0]],W=L[ids[2]],sx=dir===0||dir===2?side*6.5:0;
+    var x=sx+(W.x-S.x)*k,y=-4.5+(W.y-S.y)*k,dx=x-sx,dy=y+4.5,n=Math.hypot(dx,dy);if(n>11){x=sx+dx*11/n;y=-4.5+dy*11/n;}return[x,y];}
+  function leg(ids){var H=L[ids[3]],A=L[ids[5]],dx=A.x-H.x,dy=A.y-H.y;return{a:clamp(Math.atan2(-dx,Math.max(1,dy)),-1.4,1.4),n:clamp(7*Math.hypot(dx,dy)/Math.max(1,cal.leg),3,7)};}
+  var lL=leg(SL),lR=leg(SR),kl=7/Math.max(1,cal.leg);
+  if(cal.hipY===null){cal.hipY=hp.y;cal.hipX=hp.x;}
+  /* the standing hip height drifts slowly (stepping closer or back), so jumps and squats read against it */
+  cal.hipY+=(hp.y-cal.hipY)*(hp.y>cal.hipY?0.02:0.004);cal.hipX+=(hp.x-cal.hipX)*0.01;
+  var feetDown=Math.max(L[27].y,L[28].y);
+  return{reach:[hand(SL,-1),hand(SR,1)],legL:lL.a,legR:lR.a,legLenL:lL.n,legLenR:lR.n,bob:clamp((hp.y-cal.hipY)*kl,-14,8),dx:clamp((hp.x-cal.hipX)*kl,-30,30),dir:dir,
+    vis:Math.min(L[27].v,L[28].v,L[15].v,L[16].v),feet:feetDown};
+}
+
+/* ---------- the prop: a bright colour you hold, found in the camera picture ---------- */
+var PROP={hue:null,sat:0,val:0,type:"",pt:null};
+var pc=document.createElement("canvas");pc.width=96;pc.height=128;var pg=pc.getContext("2d",{willReadFrequently:true});
+function rgbHsv(r,gr,b){r/=255;gr/=255;b/=255;var mx=Math.max(r,gr,b),mn=Math.min(r,gr,b),d=mx-mn,h=0;if(d){h=mx===r?((gr-b)/d)%6:mx===gr?(b-r)/d+2:(r-gr)/d+4;h*=60;if(h<0)h+=360;}return[h,mx?d/mx:0,mx];}
+function findProp(){if(PROP.hue===null||!vid.videoWidth)return null;
+  pg.drawImage(vid,0,0,pc.width,pc.height);var d=pg.getImageData(0,0,pc.width,pc.height).data,sx=0,sy=0,n=0;
+  for(var y=0;y<pc.height;y+=1)for(var x=0;x<pc.width;x+=1){var i=(y*pc.width+x)*4,hsv=rgbHsv(d[i],d[i+1],d[i+2]),dh=Math.abs(hsv[0]-PROP.hue);if(dh>180)dh=360-dh;
+    if(dh<16&&hsv[1]>Math.max(0.35,PROP.sat*0.6)&&hsv[2]>Math.max(0.25,PROP.val*0.5)){sx+=x;sy+=y;n++;}}
+  if(n<4)return null;var fx=sx/n/pc.width,fy=sy/n/pc.height;return{x:(FRONT?1-fx:fx),y:fy,n:n};}
+function pickAt(ev){if(!PICKING)return;var r=camBox.getBoundingClientRect(),fx=(ev.clientX-r.left)/r.width,fy=(ev.clientY-r.top)/r.height;if(FRONT)fx=1-fx;
+  /* object-fit:cover crops the video: map the tap back onto the picture */
+  var vw=vid.videoWidth,vh=vid.videoHeight,bw=r.width,bh=r.height,sc=Math.max(bw/vw,bh/vh),ox=(vw*sc-bw)/2/(vw*sc),oy=(vh*sc-bh)/2/(vh*sc);fx=ox+fx*(1-2*ox);fy=oy+fy*(1-2*oy);
+  pg.drawImage(vid,0,0,pc.width,pc.height);var cx=Math.round(fx*pc.width),cy=Math.round(fy*pc.height),acc=[0,0,0],m=0;
+  for(var y=cy-2;y<=cy+2;y++)for(var x=cx-2;x<=cx+2;x++){if(x<0||y<0||x>=pc.width||y>=pc.height)continue;var dd=pg.getImageData(x,y,1,1).data;acc[0]+=dd[0];acc[1]+=dd[1];acc[2]+=dd[2];m++;}
+  var hsv=rgbHsv(acc[0]/m,acc[1]/m,acc[2]/m);PICKING=false;$("bPick").classList.remove("on");camBox.classList.remove("big");
+  if(hsv[1]<0.3){say("That colour is too pale to track. Use something bright: a neon ball, a coloured stick.");return;}
+  PROP.hue=hsv[0];PROP.sat=hsv[1];PROP.val=hsv[2];if(!$("sProp").value){$("sProp").value="sword";PROP.type="sword";}
+  say("Prop colour picked. Move it around: it shows as a "+($("sProp").selectedOptions[0].text.toLowerCase())+".");}
+var PICKING=false;camBox.addEventListener("pointerdown",pickAt);
+
+/* ---------- camera + the pose model (MediaPipe, loaded on first use) ---------- */
+function say(t){$("msg").textContent=t||"";}
+async function loadModel(){if(landmarker)return landmarker;say("Loading the body tracker (a few seconds the first time)...");
+  var V=await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs");
+  var fs=await V.FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
+  var mk=function(dlg){return V.PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",delegate:dlg},runningMode:"VIDEO",numPoses:1});};
+  try{landmarker=await mk("GPU");}catch(e){landmarker=await mk("CPU");}return landmarker;}
+async function camStart(){
+  try{if(stream)stream.getTracks().forEach(function(t){t.stop();});
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:FRONT?"user":"environment",width:{ideal:640},height:{ideal:480}},audio:false});
+    vid.srcObject=stream;await vid.play();camBox.classList.toggle("mir",FRONT);$("camHint").textContent="Tap here to pick a prop colour";
+    await loadModel();camOn=true;$("bCam").textContent="■ Camera off";$("bCam").classList.remove("go");["bFlip","bRec","bPick"].forEach(function(b){$(b).disabled=false;});
+    say("Step back until your whole body fits, feet too.");sm={};cal={leg:0,arm:0,hipY:null,hipX:null};
+  }catch(e){say("Couldn't start the camera: "+(e&&e.message||e)+". Allow camera access for this site and try again.");camStop();}}
+function camStop(){camOn=false;if(stream)stream.getTracks().forEach(function(t){t.stop();});stream=null;vid.srcObject=null;$("bCam").innerHTML="&#127909; Camera on";$("bCam").classList.add("go");$("camHint").textContent="Camera off";["bFlip","bRec","bPick"].forEach(function(b){$(b).disabled=true;});og.clearRect(0,0,ov.width,ov.height);}
+$("bCam").onclick=function(){camOn||stream?camStop():camStart();};
+$("bFlip").onclick=function(){FRONT=!FRONT;camStart();};
+$("bPick").onclick=function(){PICKING=!PICKING;this.classList.toggle("on",PICKING);camBox.classList.toggle("big",PICKING);say(PICKING?"Hold your coloured object up and tap it in the camera view.":"");};
+$("sProp").onchange=function(){PROP.type=this.value;if(this.value&&PROP.hue===null)say("Now pick the prop colour: tap Pick prop colour, then tap your object in the camera view.");};
+
+/* ---------- recording ---------- */
+var REC=null,TAKE=null,PLAY=null,FPS=20,MAXS=20;
+function snap(p){return[+p.reach[0][0].toFixed(1),+p.reach[0][1].toFixed(1),+p.reach[1][0].toFixed(1),+p.reach[1][1].toFixed(1),+p.legL.toFixed(2),+p.legR.toFixed(2),+p.legLenL.toFixed(1),+p.legLenR.toFixed(1),+p.bob.toFixed(1),+p.dx.toFixed(1),p.dir,p.prop?+p.prop[0].toFixed(1):null,p.prop?+p.prop[1].toFixed(1):null];}
+function unsnap(f){return{reach:[[f[0],f[1]],[f[2],f[3]]],legL:f[4],legR:f[5],legLenL:f[6],legLenR:f[7],bob:f[8],dx:f[9],dir:f[10],prop:f[11]==null?null:[f[11],f[12]]};}
+$("bRec").onclick=function(){if(REC){stopRec();return;}PLAY=null;var n=3;$("count").textContent=n;var iv=setInterval(function(){n--;if(n>0){$("count").textContent=n;return;}clearInterval(iv);$("count").textContent="";
+  REC={t0:performance.now(),frames:[],last:0};$("rec").classList.add("on");$("bRec").textContent="■ Stop";},800);};
+function stopRec(){if(!REC)return;var fr=REC.frames;REC=null;$("rec").classList.remove("on");$("bRec").innerHTML="&#9679; Record";
+  if(fr.length<4){say("That take was too short.");return;}TAKE={fps:FPS,frames:fr,prop:PROP.type||""};$("bPlay").disabled=false;$("bSave").disabled=false;say("Got it: "+(fr.length/FPS).toFixed(1)+" s. Play it back, or Save it.");}
+$("bPlay").onclick=function(){if(!TAKE)return;PLAY=PLAY?null:{m:TAKE,t0:performance.now()};this.innerHTML=PLAY?"■ Stop":"&#9654; Play take";};
+
+/* ---------- saved moves (this device; Export to share) ---------- */
+function moves(){try{return JSON.parse(localStorage.getItem("uk_moves")||"[]")||[];}catch(e){return[];}}
+function setMoves(a){try{localStorage.setItem("uk_moves",JSON.stringify(a));}catch(e){say("Couldn't save: the phone's storage for this site is full. Delete or export an old move.");return false;}return true;}
+$("bSave").onclick=function(){if(!TAKE)return;var nm=(prompt("Name this move:","My move "+(moves().length+1))||"").trim().slice(0,30);if(!nm)return;
+  var a=moves();a.unshift({id:"mv"+Date.now().toString(36),name:nm,fps:TAKE.fps,prop:TAKE.prop,frames:TAKE.frames,at:Date.now()});if(setMoves(a)){say("Saved \""+nm+"\".");list();}};
+function list(){var box=$("moves");box.innerHTML="";moves().forEach(function(m,i){var r=document.createElement("div");r.className="mv";
+  r.innerHTML='<b></b><span></span><button data-a="play">&#9654;</button><button data-a="ren">&#9998;</button><button data-a="exp">&#11015;</button><button data-a="del">&#10005;</button>';
+  r.querySelector("b").textContent=m.name;r.querySelector("span").textContent=(m.frames.length/(m.fps||FPS)).toFixed(1)+"s";
+  r.onclick=function(ev){var a=ev.target.getAttribute("data-a");if(!a)return;var all=moves();
+    if(a==="play"){TAKE={fps:m.fps,frames:m.frames,prop:m.prop||""};PLAY={m:TAKE,t0:performance.now()};$("bPlay").disabled=false;$("bPlay").textContent="■ Stop";say("Playing \""+m.name+"\".");}
+    else if(a==="ren"){var nm=(prompt("New name:",m.name)||"").trim().slice(0,30);if(nm){all[i].name=nm;setMoves(all);list();}}
+    else if(a==="del"){if(confirm("Delete \""+m.name+"\"?")){all.splice(i,1);setMoves(all);list();}}
+    else if(a==="exp"){var bl=new Blob([JSON.stringify({unholyKeysMove:1,name:m.name,fps:m.fps,prop:m.prop,format:"reachLx,reachLy,reachRx,reachRy,legL,legR,legLenL,legLenR,bob,dx,dir,propX,propY",frames:m.frames})],{type:"application/json"});
+      var u=URL.createObjectURL(bl),aa=document.createElement("a");aa.href=u;aa.download=m.name.replace(/[^\w\- ]+/g,"")+".ukmove.json";document.body.appendChild(aa);aa.click();aa.remove();setTimeout(function(){URL.revokeObjectURL(u);},2000);}};
+  box.appendChild(r);});}
+list();
+
+/* ---------- drawing ---------- */
+function fit(){var r=cv.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);
+  ov.width=camBox.clientWidth;ov.height=camBox.clientHeight;}
+window.addEventListener("resize",fit);fit();
+function handPos(p,i){/* the hand, from the reach target, clamped like the game does (arm reach 11) */return p.reach[i];}
+function drawProp(g2,cx,cy,q,p){if(!p.prop||!PROP.type&&!(PLAY&&PLAY.m.prop))return;var type=PLAY?PLAY.m.prop:PROP.type;if(!type)return;
+  var px=cx+(p.prop[0]+(p.dx||0))*q,py=cy+(p.prop[1]+(p.bob||0))*q,h0=p.reach[0],h1=p.reach[1],d0=Math.hypot(h0[0]-p.prop[0],h0[1]-p.prop[1]),d1=Math.hypot(h1[0]-p.prop[0],h1[1]-p.prop[1]),h=d0<d1?h0:h1,hx=cx+(h[0]+(p.dx||0))*q,hy=cy+(h[1]+(p.bob||0))*q;
+  g2.save();g2.lineCap="round";
+  if(type==="sword"){var ang=Math.atan2(py-hy,px-hx),L2=Math.max(14*q,Math.hypot(px-hx,py-hy));g2.strokeStyle="#5a3a1a";g2.lineWidth=2.2*q;g2.beginPath();g2.moveTo(hx-Math.cos(ang)*3*q,hy-Math.sin(ang)*3*q);g2.lineTo(hx,hy);g2.stroke();
+    g2.strokeStyle="#d8e4ff";g2.lineWidth=1.8*q;g2.shadowColor="#9fd8ff";g2.shadowBlur=6*q;g2.beginPath();g2.moveTo(hx,hy);g2.lineTo(hx+Math.cos(ang)*L2,hy+Math.sin(ang)*L2);g2.stroke();
+    g2.shadowBlur=0;g2.strokeStyle="#F5C518";g2.lineWidth=1.4*q;g2.beginPath();g2.moveTo(hx-Math.sin(ang)*2.5*q,hy+Math.cos(ang)*2.5*q);g2.lineTo(hx+Math.sin(ang)*2.5*q,hy-Math.cos(ang)*2.5*q);g2.stroke();}
+  else if(type==="orb"){g2.fillStyle="hsl("+(PROP.hue||280)+",90%,60%)";g2.shadowColor=g2.fillStyle;g2.shadowBlur=10*q;g2.beginPath();g2.arc(px,py,3*q,0,7);g2.fill();}
+  else if(type==="stick"){g2.strokeStyle="hsl("+(PROP.hue||120)+",100%,60%)";g2.shadowColor=g2.strokeStyle;g2.shadowBlur=8*q;g2.lineWidth=1.6*q;var a2=Math.atan2(py-hy,px-hx);g2.beginPath();g2.moveTo(hx,hy);g2.lineTo(hx+Math.cos(a2)*8*q,hy+Math.sin(a2)*8*q);g2.stroke();}
+  else if(type==="mic"){g2.strokeStyle="#333";g2.lineWidth=1.5*q;g2.beginPath();g2.moveTo(hx,hy);g2.lineTo(hx+(px-hx)*0.35,hy+(py-hy)*0.35);g2.stroke();g2.fillStyle="#bbb";g2.beginPath();g2.arc(hx+(px-hx)*0.35,hy+(py-hy)*0.35,1.8*q,0,7);g2.fill();}
+  g2.restore();}
+function drawSkel(L){og.clearRect(0,0,ov.width,ov.height);if(!L)return;var w=ov.width,h=ov.height,vw=vid.videoWidth||640,vh=vid.videoHeight||480,sc=Math.max(w/vw,h/vh),ox=(vw*sc-w)/2,oy=(vh*sc-h)/2;
+  /* the overlay is mirrored by CSS with the video, so draw in raw picture space */
+  var pt=function(r){return[r.x*vw*sc-ox,r.y*vh*sc-oy];};var E=[[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28]];
+  og.strokeStyle="#3DF2FF";og.lineWidth=2;E.forEach(function(e){var a=pt(L[e[0]]),b=pt(L[e[1]]);og.beginPath();og.moveTo(a[0],a[1]);og.lineTo(b[0],b[1]);og.stroke();});
+  if(PROP.pt){var fx=FRONT?1-PROP.pt.x:PROP.pt.x;og.strokeStyle="#FFE83D";og.lineWidth=2;og.beginPath();og.arc(fx*vw*sc-ox,PROP.pt.y*vh*sc-oy,8,0,7);og.stroke();}}
+var walkT=0;
+function frame(now){requestAnimationFrame(frame);var W=cv.width,H=cv.height,q=Math.max(2,Math.floor(Math.min(W/44,H/46))),cx=Math.round(W/2),cy=Math.round(H*0.62);
+  if(camOn&&landmarker&&vid.readyState>=2){var ts=Math.max(lastTs+1,Math.round(now));lastTs=ts;
+    try{var res=landmarker.detectForVideo(vid,ts),raw=res&&res.landmarks&&res.landmarks[0];
+      if(raw){var L=lmk(raw,vid.videoWidth,vid.videoHeight);var np=toPose(L);
+        PROP.pt=findProp();if(np&&PROP.pt){var k=9/Math.max(1,cal.arm),pX=PROP.pt.x*vid.videoWidth,pY=PROP.pt.y*vid.videoHeight;var shm=mid(L[11],L[12]);np.prop=[(pX-shm.x)*k,-4.5+(pY-shm.y)*k];}   /* art pixels from the body centre, the same frame as the hands */
+        if(np){P=np;if(!PLAY)say(np.vis<0.4?"Step back: I can't see your hands and feet.":"");}
+        drawSkel(raw);}else{og.clearRect(0,0,ov.width,ov.height);if(!PLAY)say("I can't see you. Step into the camera's view.");}
+    }catch(e){}}
+  var show=P;
+  if(REC&&P){var el=(now-REC.t0)/1000;$("recT").textContent=el.toFixed(1);if(now-REC.last>=1000/FPS-2){REC.frames.push(snap(P));REC.last=now;}if(el>=MAXS)stopRec();}
+  if(PLAY){var fr=PLAY.m.frames,i=Math.floor((now-PLAY.t0)/1000*(PLAY.m.fps||FPS))%fr.length;show=unsnap(fr[i]);}
+  /* the room */
+  g.clearRect(0,0,W,H);g.fillStyle="#2a1844";g.fillRect(0,cy+12*q,W,H);for(var x=0;x<W;x+=8*q){g.fillStyle=(x/(8*q))%2?"#331e52":"#2a1844";g.fillRect(x,cy+12*q,8*q,H);}
+  g.fillStyle="rgba(0,0,0,.35)";g.beginPath();g.ellipse(cx,cy+12*q,8*q,2*q,0,0,7);g.fill();
+  if(!LOOK)return;
+  if(!show){walkT+=0.05;var sw=Math.sin(walkT);ART.drawChar(g,cx,cy,q,LOOK,{dir:0,armL:0.2+sw*0.1,armR:-0.2-sw*0.1});return;}
+  var st={dir:show.dir|0,reach:show.reach,legL:show.legL,legR:show.legR,legLenL:show.legLenL,legLenR:show.legLenR,bob:Math.round(show.bob*q),dx:Math.round(show.dx*q)};
+  try{ART.drawChar(g,cx,cy,q,LOOK,st);}catch(e){}
+  drawProp(g,cx,cy,q,show);}
+requestAnimationFrame(frame);
+/* tests: feed a pose (33 landmarks, 0..1 like MediaPipe) without a camera */
+window.ukMocapFeed=function(raw,w,h){var L=lmk(raw,w||640,h||480);var np=toPose(L);if(np){P=np;}return np;};
+window.ukMocapReset=function(){sm={};cal={leg:0,arm:0,hipY:null,hipX:null};P=null;};
+window.ukMocapProp=function(type,pt){PROP.type=type;PROP.hue=PROP.hue==null?120:PROP.hue;if(P&&pt)P.prop=pt;};
+})();
+</script>
+</body>
+</html>
