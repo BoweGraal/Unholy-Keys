@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.769 · Menu consolidated
+- In-game menu: 🏆 Rewards (Hero rewards, Performer rewards, Kart rewards = garage, Prizes = arcade) replaces Heroes + Performer.
+- Bag + Gear → Inventory (the bag; Gear tab's button says "Put it on" / "✓ On: take it off").
+- Watch bots moved to the main menu (goes into practice and opens the watch settings).
+- Menu is now: Free dance, Jump on stage, Rewards, Inventory, Camera dance, Motion capture, Shop, Start game, Leave practice, Close.
+
 ## v1.82.768 · Beat Battle map editor in Creator tools
 - Main menu → Creator tools → Beat Battle map editor (bbmap.html). Before, only the host panel linked to it.
 

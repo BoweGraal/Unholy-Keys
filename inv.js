@@ -70,7 +70,7 @@ window.UKINV=(function(){
   var STACK=1;   /* things without a stack size: you keep one */
   function blank(){return{v:1,items:{},wear:{}};}
   function load(){var d=null;try{d=JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){}d=d&&d.items?d:blank();d.wear=d.wear||{};
-    /* the event center prize was first kept in uk_items (v1.82.768): move it in once */
+    /* the event center prize was first kept in uk_items (v1.82.769): move it in once */
     try{var old=JSON.parse(localStorage.getItem("uk_items")||"null");if(old){if(old.shirt_ec&&!d.items.shirt_ec)d.items.shirt_ec={n:1,first:Date.now()};if(old.tokens)d.items.token={n:((d.items.token&&d.items.token.n)|0)+(old.tokens|0),first:Date.now()};localStorage.removeItem("uk_items");save(d);}}catch(e){}
     return d;}
   function save(d){try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
@@ -99,6 +99,8 @@ window.UKINV=(function(){
   function worn(slot){var d=load();return d.wear[slot]||null;}
 
   /* ---- pixel icons, 12 x 12, drawn from little maps: a = colour 1, b = colour 2, k = outline, w = white ---- */
+  /* gear (gear.js): the button says whether it's on, the Gear tab is where you put it on (Inventory = bag + gear) */
+  function gearUse(id,dflt){var G=typeof window!=="undefined"&&window.UKGEAR;if(!G)return dflt;var q=G.LIST.filter(function(x){return x.item===id;})[0];if(!q)return dflt;return G.mine()===q.id?"&#10003; On: take it off":"Put it on";}
   var ICONS={
     laser:["..........a.",".........a..","........a...",".......a....","..b...a.....","..bb.a......","kkkkk.......","kwwwk.......","kwwwk.......","kkkkk......."],
     blades:["...kkkk.....","...kaak.....","...kaak.....","...kaaakkk..","...kaaaaaak.","...kkkkkkkk.","...kbk.kbk..","....k...k..."],
@@ -215,7 +217,7 @@ window.UKINV=(function(){
     for(var i=0;i<slots;i++){var x=L[i];h+=x?'<button class="sl'+(x.id===pick?' on':'')+(x.item.wear&&worn(x.item.wear)===x.id?' worn':'')+'" data-i="'+x.id+'" title="'+x.item.l+'"><canvas data-ic="'+i+'"></canvas>'+(x.n>1?'<i>'+x.n+'</i>':'')+'</button>':'<div class="sl empty"></div>';}
     h+='</div>';
     if(cur){var it=cur.item,w=it.wear&&worn(it.wear)===cur.id;h+='<div class="dt"><canvas class="big"></canvas><h3>'+it.l+(cur.n>1?' &times;'+cur.n:'')+'</h3><div class="c">'+(catOf(it.cat)||["",""])[1]+(w?' · worn (shows on your character soon)':'')+'</div><div>'+(it.desc||"")+'</div>'+
-      (it.use?'<div><button data-a="use">'+it.use+'</button> '+(quick()===cur.id?'<button data-a="unq" class="sm">In quick slot ✓</button>':'<button data-a="q" class="sm">Quick slot</button>')+'</div><div class="um" style="color:#F5C518;font:11px Silkscreen,monospace;margin-top:6px">'+(paint.um||"")+'</div>':'')+
+      (it.use?'<div><button data-a="use">'+(it.cat==="gear"||cur.id==="glow_sticks"||cur.id==="boombox"?gearUse(cur.id,it.use):it.use)+'</button> '+(quick()===cur.id?'<button data-a="unq" class="sm">In quick slot ✓</button>':'<button data-a="q" class="sm">Quick slot</button>')+'</div><div class="um" style="color:#F5C518;font:11px Silkscreen,monospace;margin-top:6px">'+(paint.um||"")+'</div>':'')+
       (it.wear?'<div>'+(w?'<button data-a="off">Take off</button>':'<button data-a="wear">Wear</button>')+'</div>':'')+'</div>';}
     else if(tab!=="inst")h+='<div class="dt"><div class="none">Nothing here yet.</div></div>';
     el.innerHTML=h+'</div></div>';
