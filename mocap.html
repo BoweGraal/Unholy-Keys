@@ -71,13 +71,14 @@ select{font:11px Silkscreen,monospace;background:#221a3a;color:var(--ink);border
     <button id="bUse" style="display:none" title="Watch the game's animation of this move before you record yours">&#9654; View</button>
     <button id="bMoves" title="Every swing, slash and ability: watch the game's version, then record yours">&#128214; Moves</button>
     <button id="bPick" disabled title="5 seconds to hold your object in the middle box, then it locks onto it">&#127919; Detect prop</button>
+    <button id="bParty" title="Everyone in view gets a random character that copies them as they walk around. Just for fun, nothing is recorded">&#128101; Party</button>
   </nav>
   <div id="moves"></div>
 </div>
 <script src="assets.js"></script>
 <script src="art.js"></script>
 <script src="hero.js"></script>
-<script src="mocap-core.js?v=1.82.798"></script>
+<script src="mocap-core.js?v=1.82.799"></script>
 <script>
 (function(){
 "use strict";
@@ -388,13 +389,53 @@ function drawProp(g2,cx,cy,q,p){var type=ED?TAKE.prop:PROP.type;if(!p.prop||!typ
   else if(type==="stick"){g2.strokeStyle="hsl("+(PROP.hue||120)+",100%,60%)";g2.shadowColor=g2.strokeStyle;g2.shadowBlur=8*q;g2.lineWidth=1.6*q;var a2=Math.atan2(py-hy,px-hx);g2.beginPath();g2.moveTo(hx,hy);g2.lineTo(hx+Math.cos(a2)*8*q,hy+Math.sin(a2)*8*q);g2.stroke();}
   else if(type==="mic"){g2.strokeStyle="#333";g2.lineWidth=1.5*q;g2.beginPath();g2.moveTo(hx,hy);g2.lineTo(hx+(px-hx)*0.35,hy+(py-hy)*0.35);g2.stroke();g2.fillStyle="#bbb";g2.beginPath();g2.arc(hx+(px-hx)*0.35,hy+(py-hy)*0.35,1.8*q,0,7);g2.fill();}
   g2.restore();}
-function drawSkel(L){og.clearRect(0,0,ov.width,ov.height);if(!L)return;var w=ov.width,h=ov.height,vw=vid.videoWidth||640,vh=vid.videoHeight||480,sc=Math.max(w/vw,h/vh),ox=(vw*sc-w)/2,oy=(vh*sc-h)/2;
+function drawSkel(L,keep){if(!keep)og.clearRect(0,0,ov.width,ov.height);if(!L)return;var w=ov.width,h=ov.height,vw=vid.videoWidth||640,vh=vid.videoHeight||480,sc=Math.max(w/vw,h/vh),ox=(vw*sc-w)/2,oy=(vh*sc-h)/2;
   /* the overlay is mirrored by CSS with the video, so draw in raw picture space */
   var pt=function(r){return[r.x*vw*sc-ox,r.y*vh*sc-oy];};var E=[[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28]];
   og.strokeStyle="#3DF2FF";og.lineWidth=2;E.forEach(function(e){var a=pt(L[e[0]]),b=pt(L[e[1]]);og.beginPath();og.moveTo(a[0],a[1]);og.lineTo(b[0],b[1]);og.stroke();});
   if(PROP.pt){var fx=FRONT?1-PROP.pt.x:PROP.pt.x;og.strokeStyle="#FFE83D";og.lineWidth=2;og.beginPath();og.arc(fx*vw*sc-ox,PROP.pt.y*vh*sc-oy,8,0,7);og.stroke();}}
+/* ---------- PARTY (Brian, Dec 17): everyone the camera sees gets a random character that copies them and walks round the room where
+   they walk (left / right across the picture, nearer / further by where their feet are). Up to 4 people. Nothing is recorded.
+   Each person keeps their own smoothing + sizes (sm / cal swapped in per person) and their character, matched frame to frame by
+   where their hips are */
+var PARTY=false,PT=[],ptN=0;
+function partyLook(){var L=null;try{L=ART.looks.random();}catch(e){}return L;}
+async function partyOn(on){PARTY=!!on;$("bParty").classList.toggle("on",PARTY);$("bRec").style.display=PARTY?"none":"";["bPick","bMoves","sWho","sProp","sTimer"].forEach(function(id){var e=$(id);if(e)e.style.display=PARTY?"none":"";});
+  PT=[];og.clearRect(0,0,ov.width,ov.height);
+  if(PARTY&&!camOn)await camStart();
+  try{if(landmarker)await landmarker.setOptions({numPoses:PARTY?4:1});}catch(e){}
+  if(!PARTY){sm={};cal={leg:0,arm:0,hipY:null,hipX:null,e0:null,r0:null};P=null;}
+  say(PARTY?"Party: everyone in view gets a character. Step back so the camera sees all of you, feet too.":"");}
+$("bParty").onclick=function(){partyOn(!PARTY);};
+window.ukPartyTest=function(stub){landmarker=stub;camOn=true;PARTY=true;PT=[];};   /* tests: a fake pose model */
+function partyFrame(now,W,H,q,cy){
+  if(camOn&&landmarker&&vid.readyState>=2){var ts=Math.max(lastTs+1,Math.round(now));lastTs=ts;
+    try{var res=landmarker.detectForVideo(vid,ts),all=(res&&res.landmarks)||[];og.clearRect(0,0,ov.width,ov.height);
+      var seen=all.map(function(raw){var hx=(raw[23].x+raw[24].x)/2,fy=Math.max(raw[27].y,raw[28].y,raw[29]?raw[29].y:0);return{raw:raw,x:FRONT?1-hx:hx,fy:fy};});
+      /* match each person to the nearest character from last frame */
+      var used={};seen.sort(function(a,b){return a.x-b.x;}).forEach(function(o){var best=null,bd=0.25;PT.forEach(function(t){if(used[t.id])return;var d=Math.abs(t.x-o.x);if(d<bd){bd=d;best=t;}});
+        if(!best){best={id:++ptN,look:partyLook(),sm:{},cal:{leg:0,arm:0,hipY:null,hipX:null,e0:null,r0:null},x:o.x,fy:o.fy,born:now};PT.push(best);}
+        used[best.id]=1;var s0=sm,c0=cal;sm=best.sm;cal=best.cal;try{var np=toPose(lmk(o.raw,vid.videoWidth,vid.videoHeight));if(np)best.pose=np;}catch(e){}sm=s0;cal=c0;
+        best.x+=(o.x-best.x)*0.5;best.fy+=(Math.min(1,o.fy)-best.fy)*0.3;best.seen=now;drawSkel(o.raw,true);});
+      PT=PT.filter(function(t){return now-(t.seen||t.born)<1200;});   /* gone for over a second: their character leaves */
+      say(PT.length?"Party: "+PT.length+(PT.length===1?" person":" people")+" dancing":"Party: step into the camera's view");
+    }catch(e){}}
+  /* the room: a wider floor, characters placed where you stand */
+  g.clearRect(0,0,W,H);var top=Math.round(H*0.42);g.fillStyle="#1d1233";g.fillRect(0,0,W,top);
+  for(var y=top;y<H;y+=6*q)for(var x=0;x<W;x+=8*q){g.fillStyle=((x/(8*q)+(y-top)/(6*q))|0)%2?"#331e52":"#2a1844";g.fillRect(x,y,8*q,6*q);}
+  for(var i=0;i<6;i++){var lx=W*(i+0.5)/6,on=Math.floor(now/450+i)%3===0;g.fillStyle=on?["#FF3DA8","#3DF2FF","#F5C518"][i%3]:"#444";g.fillRect(lx-2*q,0,4*q,2*q);if(on){g.fillStyle=["rgba(255,61,168,.08)","rgba(61,242,255,.08)","rgba(245,197,24,.08)"][i%3];g.beginPath();g.moveTo(lx-q,2*q);g.lineTo(lx+q,2*q);g.lineTo(lx+W*0.08,H);g.lineTo(lx-W*0.08,H);g.closePath();g.fill();}}
+  var qq=Math.max(2,Math.round(q*0.75));
+  PT.slice().sort(function(a,b){return a.fy-b.fy;}).forEach(function(t){if(!t.look||!t.pose)return;
+    var d=Math.max(0,Math.min(1,(t.fy-0.55)/0.45)),qs=Math.max(2,Math.round(qq*(0.75+0.45*d))),px=Math.round(W*(0.08+0.84*t.x)),py=Math.round(top+16*qs+(H-top-28*qs)*d);
+    g.fillStyle="rgba(0,0,0,.35)";g.beginPath();g.ellipse(px,py+12*qs,7*qs,2*qs,0,0,7);g.fill();
+    var st=stOf(t.pose,qs);st.dx=0;try{ART.drawChar(g,px,py,qs,t.look,st);}catch(e){}});}
+/* the pose -> drawChar fields */
+function stOf(show,q){var st={lean:(show.dir===1||show.dir===3)?0:(show.lean||0),dir:show.dir|0,reach:show.arm?null:show.reach,armL:show.arm?show.arm[0]:undefined,bendL:show.arm?show.arm[1]:0,lenL:show.arm?show.arm[2]:undefined,armR:show.arm?show.arm[3]:undefined,bendR:show.arm?show.arm[4]:0,lenR:show.arm?show.arm[5]:undefined,kneeL:show.knee?show.knee[0]:undefined,kneeR:show.knee?show.knee[1]:undefined,legL:show.legL,legR:show.legR,legLenL:show.legLenL,legLenR:show.legLenR,bob:Math.round(show.bob*q),dx:Math.round(show.dx*q),head:show.head||0,mouth:(show.head||0)>0.7};
+  if((st.dir===2||st.dir===5||st.dir===6)&&show.arm){var A=show.arm;st.armL=-A[3];st.bendL=-A[4];st.lenL=A[5];st.armR=-A[0];st.bendR=-A[1];st.lenR=A[2];var t0=st.legL;st.legL=-st.legR;st.legR=-t0;t0=st.legLenL;st.legLenL=st.legLenR;st.legLenR=t0;st.kneeL=st.kneeR=undefined;}
+  return st;}
 var walkT=0;
 function frame(now){requestAnimationFrame(frame);var W=cv.width,H=cv.height,q=Math.max(2,Math.floor(Math.min(W/44,H/50))),cx=Math.round(W/2),cy=Math.round(H-16*q);
+  if(PARTY){partyFrame(now,W,H,q,cy);return;}
   if(camOn&&landmarker&&vid.readyState>=2){var ts=Math.max(lastTs+1,Math.round(now));lastTs=ts;
     try{var res=landmarker.detectForVideo(vid,ts),raw=res&&res.landmarks&&res.landmarks[0];
       if(raw){var L=lmk(raw,vid.videoWidth,vid.videoHeight);var np=toPose(L);
