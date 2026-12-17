@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.800 — Party mode sideways
+- Motion capture → 👥 Party with the phone on its side: the title bar hides, the camera picture is small and landscape-shaped in the corner, one row of buttons (Camera, Flip, 0.5×, Party), and the dance floor fills the rest. Characters are sized to the floor, feet never under the buttons.
+- Upright still works (small camera picture, bigger floor than before).
+- Normal motion capture on a phone on its side: the camera picture is landscape-shaped too.
+
 ## v1.82.799 — Motion capture: 👥 Party
 - Motion capture page → 👥 Party (turns the camera on if it's off). Get 2–4 people in view, feet too: each gets a random character that copies their moves.
 - Walk around: your character moves left / right where you walk, and gets bigger / lower as you come towards the camera, smaller / higher as you step back. Further people are drawn behind nearer ones.
