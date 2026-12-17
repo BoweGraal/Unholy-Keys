@@ -217,10 +217,17 @@
         if (nb) { o[k] = 18; o[k + 1] = 12; o[k + 2] = 26; o[k + 3] = 255; } }
       im.data.set(o); g.putImageData(im, 0, 0); return cv;
     }
+    /* the rims (Brian, Dec 17): a hub inset on each tyre's OUTER face, kept only when that face points at the camera, so a rim
+       only shows where you can see the side of the wheel, exactly inside it */
+    var hub = [[6, 11, -10, 0, 5, -1], [6, 11, 10, 0, 5, 1], [-12, -5, -11, 0, 6, -1], [-12, -5, 11, 0, 6, 1]].map(function (w) {
+      var n = rot([0, w[5], 0], c, s); if (n[1] * SZ + n[2] * CY <= 0.05) return null;
+      var ix = (w[1] - w[0]) * 0.2, iz = (w[4] - w[3]) * 0.2, x0 = w[0] + ix, x1 = w[1] - ix, z0 = w[3] + iz, z1 = w[4] - iz, y = w[2] + w[5] * 0.05;
+      return [[x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1]].map(function (p) { var q = proj(rot(p, c, s)); return [q[0] - OX, q[1] - OY]; });
+    }).filter(Boolean);
     var sp = proj(seat), fw = [rot([9, -9, 1], c, s), rot([9, 9, 1], c, s)].map(proj), rw = [rot([-9, -9, 1], c, s), rot([-9, 9, 1], c, s)].map(proj), ex = [rot([-15, -2, 5], c, s), rot([-15, 2, 5], c, s)].map(proj);
     /* only the low parts well in front of the cockpit (nose, bumper, front wheels) are drawn over the driver; everything else goes under them */
     var front = function (f) { return f.ry > seat[1] + 5; };
-    return { under: layer(function (f) { return !front(f); }), over: layer(front), seat: [sp[0] - OX, sp[1] - OY], rw: rw.map(function (p) { return [p[0] - OX, p[1] - OY]; }), fw: fw.map(function (p) { return [p[0] - OX, p[1] - OY]; }), ex: ex.map(function (p) { return [p[0] - OX, p[1] - OY]; }) };
+    return { under: layer(function (f) { return !front(f); }), over: layer(front), seat: [sp[0] - OX, sp[1] - OY], rw: rw.map(function (p) { return [p[0] - OX, p[1] - OY]; }), fw: fw.map(function (p) { return [p[0] - OX, p[1] - OY]; }), ex: ex.map(function (p) { return [p[0] - OX, p[1] - OY]; }), hub: hub };
   }
 
   /* ---- the timeline: UFO, fade to space, zoom out (about twice as far as the floor), pop into karts, lights ---- */
@@ -488,7 +495,13 @@
     if (racing) {
       step(mk, inp, dt);
       if (onPad(mk.x, mk.y) && mk.boost < T("padTime") * 0.6) { mk.boost = T("padTime"); burst(mk.x, mk.y, "#F5F23D", 8); }
-      Object.keys(remotes).forEach(function (id) { var r = remotes[id]; if (!r.race) return; var dx = mk.x - r.x, dy = mk.y - r.y, d = Math.hypot(dx, dy); if (d > 0 && d < 18) { var o = (18 - d) / 2; mk.x += dx / d * o; mk.y += dy / d * o; mk.vx *= 0.985; mk.vy *= 0.985; } });
+      /* kart bumps (Brian, Dec 17): no driving through each other: pushed right apart, and if you were closing on them you bounce off (the part of
+         your speed going into them comes back out at 60%), with a spark and a buzz. They do the same on their phone */
+      Object.keys(remotes).forEach(function (id) { var r = remotes[id]; if (!r.race) return; var dx = mk.x - r.x, dy = mk.y - r.y, d = Math.hypot(dx, dy); if (d >= 18) return;
+        var nx, ny; if (d < 0.01) { nx = id < "m" ? 1 : -1; ny = 0; d = 0; } else { nx = dx / d; ny = dy / d; }
+        mk.x += nx * (18 - d); mk.y += ny * (18 - d);
+        var rvx = r.vx || 0, rvy = r.vy || 0, vn = (mk.vx - rvx) * nx + (mk.vy - rvy) * ny;
+        if (vn < 0) { mk.vx -= 1.6 * vn * nx; mk.vy -= 1.6 * vn * ny; mk.vx *= 0.9; mk.vy *= 0.9; var tn = performance.now(); if (!mk.bumpT || tn - mk.bumpT > 250) { mk.bumpT = tn; mk.hit = tn; try { burst(mk.x - nx * 9, mk.y - ny * 9, "#FFE83D", 8); } catch (e) {} try { if (navigator.vibrate) navigator.vibrate(25); } catch (e) {} } } });
       var r2 = myP.update(mk.x, mk.y);
       if (mk.ev) { var lv = mk.ev === "ultra" ? 3 : mk.ev === "turbo" ? 2 : 1, colE = ["", "#3DF2FF", "#FF8A2B", "#D04DFF"][lv]; add(T("driftPts") * lv, mk.x, mk.y, ["", "MINI-TURBO", "SUPER TURBO", "ULTRA TURBO"][lv], colE); burst(mk.x, mk.y, colE, 10 + lv * 5); }
       if (myP.acc > myP.best) { var dd = myP.acc - myP.best; if (dd < 60) { var before = Math.floor(myP.best / tr.L), after = Math.floor(myP.acc / tr.L); distAcc += dd / 100 * T("distPts"); if (distAcc >= 1) { var dp = Math.floor(distAcc); distAcc -= dp; add(dp); } if (after > before && after > 0 && after <= LAPS) { add(T("lapPts"), mk.x, mk.y, "LAP " + after, "#F5F23D"); var togo = LAPS - after; banner(togo <= 0 ? "🏁 FINISH!" : togo === 1 ? "FINAL LAP!" : togo + " LAPS TO GO"); } } myP.best = myP.acc; }
@@ -522,7 +535,7 @@
     if (!r) { r = remotes[id] = { x: world.x, y: world.y, a: 0, P: new Prog(tr), v: v, race: false }; r.P.reset(r.x, r.y); }
     r.v = v; var dx = world.x - r.x, dy = world.y - r.y;
     if (race !== r.race || Math.hypot(dx, dy) > 220) { if (race && !r.race) r.a = pointAt(tr, 0, 0).a; r.x = world.x; r.y = world.y; r.P.reset(r.x, r.y); dx = dy = 0; r.race = race; }
-    var f = 1 - Math.exp(-dt * 10); r.x += dx * f; r.y += dy * f;
+    var f = 1 - Math.exp(-dt * 10); r.x += dx * f; r.y += dy * f; if (dt > 0) { r.vx = dx * f / dt; r.vy = dy * f / dt; }   /* how fast they are going (for bumps) */
     if (race && v.sk) { var h = v.sk.h | 0, ta = (h % 16) * STEP16, da = wrapA(ta - r.a); r.turn = (r.turn || 0) + (clamp(da * 2, -1, 1) - (r.turn || 0)) * Math.min(1, dt * 6); r.a += da * Math.min(1, dt * 14); r.air = (h & 16) ? 1 : 0; r.lvl = v.sk.t; }
     if (race) r.P.update(r.x, r.y); return r;
   }
@@ -567,8 +580,10 @@
       else if (kt.id === "rainbow") { ctx.fillStyle = "hsl(" + Math.round((now / 5 + i * 50) % 360) + ",100%,60%)"; var rs = Math.max(2, Math.round(3 * ks)); ctx.fillRect(Math.round(x - rs / 2), Math.round(y - rs / 2), rs, rs); }
       else if (kt.id === "bubbles") { ctx.strokeStyle = "#cfefff"; ctx.lineWidth = Math.max(1, ks * 0.8); ctx.beginPath(); ctx.arc(Math.round(x), Math.round(y - u * 6 * ks), Math.max(1.5, (1.5 + u * 2) * ks), 0, 7); ctx.stroke(); }
       else { ctx.fillStyle = i % 2 ? "#FF3DA8" : "#3DF2FF"; var ns = Math.max(1, Math.round(ks)); ctx.fillRect(Math.round(x), Math.round(y - 3 * ns), ns, 4 * ns); ctx.fillRect(Math.round(x - 2 * ns), Math.round(y), 3 * ns, 2 * ns); } } ctx.globalAlpha = 1; }
-  function rims(ctx, sc, fr, ks, kr, lift, now) { (fr.rw.concat(fr.fw || [])).forEach(function (p) { var x = Math.round(sc[0] + p[0] * ks), y = Math.round(sc[1] + p[1] * ks - lift), z = Math.max(1, Math.round(1.6 * ks));
-      if (kr.glow) { ctx.globalAlpha = 0.35 + 0.15 * Math.sin(now / 150); ctx.fillStyle = kr.c; ctx.fillRect(x - z * 2, y - z * 2, z * 4, z * 4); ctx.globalAlpha = 1; } ctx.fillStyle = kr.c; ctx.fillRect(x - z, y - z, z * 2, z * 2); ctx.fillStyle = "#fff"; ctx.fillRect(x - z, y - z, Math.max(1, z / 2 | 0) || 1, Math.max(1, z / 2 | 0) || 1); }); }
+  function rims(ctx, sc, fr, ks, kr, lift, now) { if (!fr.hub) return;
+    var col = kr.c; if (kr.glow) { var b = hexRgb(kr.c), k2 = 0.85 + 0.3 * Math.sin(now / 150); col = mul(b, k2); }
+    fr.hub.forEach(function (q) { ctx.fillStyle = col; ctx.beginPath(); q.forEach(function (p, j) { var x = sc[0] + p[0] * ks, y = sc[1] + p[1] * ks - lift; if (j) ctx.lineTo(x, y); else ctx.moveTo(x, y); }); ctx.closePath(); ctx.fill();
+      var z = Math.max(1, Math.round(ks * 0.7)), cx = 0, cy = 0; q.forEach(function (p) { cx += p[0] / 4; cy += p[1] / 4; }); ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.fillRect(Math.round(sc[0] + cx * ks - z / 2), Math.round(sc[1] + cy * ks - lift - z / 2), z, z); }); }   /* the centre cap */
   function kart(ctx, k, now) {
     var kit = kitOf(k.v);
     var sc = toScreen(k.x, k.y), s = k.sc || cam.z * (k.pop === undefined ? 1 : 0.3 + 0.7 * k.pop), fr = sheet((kit && kit.p && kit.p.c) || k.v.color || "#e33")[idx16(k.a)], lift = (k.air ? 6 : 0) * s, ks = s * 1.2;

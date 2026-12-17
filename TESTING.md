@@ -1688,6 +1688,51 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.795 — Kart rims sit inside the wheels
+- Put rims on in the Garage and drive round / watch the kart on the lift: each rim is a hub inside the side of its tyre, with a little centre cap, and it turns with the kart.
+- A rim only shows on a wheel whose outside you can see (the far-side wheels show none). Head-on and from behind, none show.
+- Neon rims pulse brighter / dimmer instead of glowing outside the wheel.
+
+## v1.82.794 — Bag: your character fits its box
+- Open the Bag / Inventory: the character in the top-left box shows head to feet (the feet used to be cut off), hats and crowns too.
+
+## v1.82.793 — Handheld console: smaller, turned round
+- Play any Chiptune instrument on stage / in the venue: the handheld is about hand-sized (the shirt shows around it) and the crowd sees its back (grey shell, cartridge on top, battery cover), since the screen faces the player.
+- While notes play the top edge glows green and the cartridge label lights, and the thumbs pump.
+
+## v1.82.792 — Couch players leave with Start
+- Practice Beat Battle with a 2nd controller joined: on P2's pad press Start → their panel shows RESUME / LEAVE GAME (up/down or stick, A picks, B or Start closes). The game ignores their buttons while it's open.
+- LEAVE GAME: back to one screen, "P2 LEFT · A BOT TAKES OVER", and a bot (BOT P2) carries on with P2's fighter from where they stood, same team, so the teams stay even.
+- The join box says "START: LEAVE" (holding View no longer does anything).
+
+## v1.82.791 — Four note colours + the Stage shop
+- Menu → Shop: the top line shows golden / pink / blue / purple notes. Four shops: Instrument shop, **Stage shop** (new), Arcade, Garage.
+- **Golden** (performer levels, music only): instruments + the Stage shop. Each level now just pays golden notes (2 on "extra" levels); the level-up card says LEVEL N! + the notes.
+- **Stage shop**: walk to Effects / Powers / Stage looks. Prices 1–3 golden notes. "Coming soon" items say Soon. Buying Fog etc. unlocks it on the instrument page's show panel (locked ones show their price, and tapping says buy it in the Stage shop).
+- An older save keeps every effect / power it had already reached by level. Golden notes spent at the prize counter / garage before today come back, and those items stay yours.
+- **Pink** (rhythm + dance rounds: win = 1 note, otherwise 1 every 3 rounds): Arcade prize counter, now 1–4 pink notes, no level locks. The capsule machine has every prize from the start.
+- **Blue** (Mars Rally, kart flag, kart soccer, same rule): Garage.
+- **Purple**: one per Beat Battle main level. Shown, nothing to buy with it yet.
+- Owner account: everything still free.
+
+## v1.82.790 — Free dance: same size in NEAR, L1 / R1 on a controller
+- Free dance, NEAR: you're the same size as the other dancers (you used to be drawn bigger on top of the zoom).
+- Controller in free dance: L1 / LB = next dance style, R1 / RB = next move (Basic / Clap / Point...). No turn buttons: the L stick faces you every way. Y and B do nothing in free dance now.
+
+## v1.82.789 — Practice game length: standard 4 min
+- Practice panel → Game length shows 3 min / 4 min (default) / 5 min / the whole song. No more 60 s / 90 s.
+- Pick 5 min, close and reopen practice (or reload): still 5 min.
+- A song shorter than the length plays whole. "Try a game" from the event center is still a short 60 s taste.
+
+## v1.82.788 — Space no longer drops while holding Space+D
+- Phone, hold Space and D with one hand and play arrows with the other for a whole song, wiggling the held fingers a bit: it stays Space+D the whole time (Space used to drop out on its own).
+- Lift D: back to Space. Lift both: back to root.
+
+## v1.82.787 — No standing on people, karts bump
+- Jam floor: walk straight into someone → you stop at their shoulder and slide round them; can't stand on top of anyone. Two people landing on the same spot ease apart on their own.
+- Kart race: drive into another kart → you bounce off with a spark and a buzz, no driving through.
+- Kart soccer / kart flag: ram another kart → you bounce off and lose speed (never pushed into a wall).
+
 ## v1.82.786 · Phone instrument: Space + D holds
 - Holding Space and D together no longer drops D on its own: on a touch screen the zones follow the fingers actually on the column (the touch list), so a stray cancel / lost-capture from iOS can't lift a finger that's still down.
 - Check on iPhone: hold Space, add D, keep both down for a few seconds while playing the arrows: stays Space+D.

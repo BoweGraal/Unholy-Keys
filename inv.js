@@ -70,7 +70,7 @@ window.UKINV=(function(){
   var STACK=1;   /* things without a stack size: you keep one */
   function blank(){return{v:1,items:{},wear:{}};}
   function load(){var d=null;try{d=JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){}d=d&&d.items?d:blank();d.wear=d.wear||{};
-    /* the event center prize was first kept in uk_items (v1.82.786): move it in once */
+    /* the event center prize was first kept in uk_items (v1.82.795): move it in once */
     try{var old=JSON.parse(localStorage.getItem("uk_items")||"null");if(old){if(old.shirt_ec&&!d.items.shirt_ec)d.items.shirt_ec={n:1,first:Date.now()};if(old.tokens)d.items.token={n:((d.items.token&&d.items.token.n)|0)+(old.tokens|0),first:Date.now()};localStorage.removeItem("uk_items");save(d);}}catch(e){}
     return d;}
   function save(d){try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
@@ -226,7 +226,7 @@ window.UKINV=(function(){
       (it.wear?'<div>'+(w?'<button data-a="off">Take off</button>':'<button data-a="wear">Wear</button>')+'</div>':'')+'</div>';}
     else if(tab!=="inst")h+='<div class="dt"><div class="none">Nothing here yet.</div></div>';
     el.innerHTML=h+'</div></div>';
-    el.querySelectorAll("canvas[data-ic]").forEach(function(c){icon(c,L[+c.dataset.ic].item.icon,3);});var mc=el.querySelector("canvas.mecv");if(mc){var ml=myLook();mc.width=40;mc.height=50;var mg=mc.getContext("2d");mg.imageSmoothingEnabled=false;try{if(ART.footShadow)ART.footShadow(mg,20,46,1,0);ART.drawChar(mg,20,44,1,ml,{dir:0});}catch(e){}}var qc=el.querySelector("canvas.qic");if(qc&&qi)icon(qc,qi.icon,2);var bg=el.querySelector("canvas.big");if(bg&&cur){if(hasPreview(cur.id)){bg.style.width="144px";bg.style.height="108px";preview(bg,cur.id);}else icon(bg,cur.item.icon,6);}}
+    el.querySelectorAll("canvas[data-ic]").forEach(function(c){icon(c,L[+c.dataset.ic].item.icon,3);});var mc=el.querySelector("canvas.mecv");if(mc){var ml=myLook();mc.width=40;mc.height=50;var mg=mc.getContext("2d");mg.imageSmoothingEnabled=false;try{if(ART.footShadow)ART.footShadow(mg,20,47,1,0);ART.drawChar(mg,20,35,1,ml,{dir:0});}catch(e){}   /* drawn from the hips: the feet sit ~12 px lower (Brian, Dec 17: they were cut off) */}var qc=el.querySelector("canvas.qic");if(qc&&qi)icon(qc,qi.icon,2);var bg=el.querySelector("canvas.big");if(bg&&cur){if(hasPreview(cur.id)){bg.style.width="144px";bg.style.height="108px";preview(bg,cur.id);}else icon(bg,cur.item.icon,6);}}
   window.addEventListener("ukinv",function(){if(el)paint();});
   /* I opens the bag anywhere it's loaded, unless you're typing or something else has the keys */
   addEventListener("keydown",function(e){if(el||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;if(e.code!=="KeyI")return;var t=e.target;if(t&&/INPUT|TEXTAREA|SELECT/.test(t.tagName)||t&&t.isContentEditable)return;if(!document.getElementById("uw"))return;e.preventDefault();open();});

@@ -9,9 +9,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Unholy Keys">
 <title>Unholy Keys</title>
-<script src="dlg.js?v=1.82.786"></script>
-<script src="music-guard.js?v=1.82.786"></script>
-<script src="perf.js?v=1.82.786"></script>
+<script src="dlg.js?v=1.82.795"></script>
+<script src="music-guard.js?v=1.82.795"></script>
+<script src="perf.js?v=1.82.795"></script>
 <script>/* opening the site lands on the main menu (venue.html), on a PC as well as a phone. The studio (this page) opens with ?studio,
    or ?host, ?instrument, ?guest etc. (the main menu's Studio button, hosting, the phone instrument) */
 (function(){try{var q=location.search;
@@ -58,22 +58,22 @@
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="chip.js?v=1.82.786"></script>
-<script src="gfx.js?v=1.82.786"></script>
-<script src="px8.js?v=1.82.786"></script>
-<script src="assets.js?v=1.82.786"></script>
-<script src="art.js?v=1.82.786"></script>
-<script src="osk.js?v=1.82.786"></script>
-<script src="kit.js?v=1.82.786"></script>
-<script src="slots-world.js?v=1.82.786"></script>
-<script src="qr.js?v=1.82.786"></script>
-<script src="voice.js?v=1.82.786"></script>
-<script src="instruments.js?v=1.82.786"></script>
-<script src="hero.js?v=1.82.786"></script>
-<script src="inv.js?v=1.82.786"></script>
-<script src="world.js?v=1.82.786"></script>
-<script src="shop.js?v=1.82.786"></script>
-<script src="kart.js?v=1.82.786"></script>
+<script src="chip.js?v=1.82.795"></script>
+<script src="gfx.js?v=1.82.795"></script>
+<script src="px8.js?v=1.82.795"></script>
+<script src="assets.js?v=1.82.795"></script>
+<script src="art.js?v=1.82.795"></script>
+<script src="osk.js?v=1.82.795"></script>
+<script src="kit.js?v=1.82.795"></script>
+<script src="slots-world.js?v=1.82.795"></script>
+<script src="qr.js?v=1.82.795"></script>
+<script src="voice.js?v=1.82.795"></script>
+<script src="instruments.js?v=1.82.795"></script>
+<script src="hero.js?v=1.82.795"></script>
+<script src="inv.js?v=1.82.795"></script>
+<script src="world.js?v=1.82.795"></script>
+<script src="shop.js?v=1.82.795"></script>
+<script src="kart.js?v=1.82.795"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -2538,7 +2538,9 @@ function initMobileSlider(){
   /* on a phone the fingers come from the touch list itself (Brian, Dec 17: holding Space and D, D sometimes dropped at once: iOS can send
      a cancel / lost-capture for a finger that's still down). Each touch event: the fingers really on the column now, nothing else */
   var TOUCHED="ontouchstart" in window;   /* a touch screen: fingers from the touch list, pointer events only for a mouse / pen */
-  function tSync(e){e.preventDefault();var now={},T=e.targetTouches||[];for(var i=0;i<T.length;i++){var t=T[i],id="t"+t.identifier;now[id]=1;var ev={clientX:t.clientX,clientY:t.clientY,pointerId:id};
+  /* every finger that started anywhere on the column (Brian, Dec 17: Space dropped mid-song while holding Space+D: targetTouches only lists
+     fingers that started on the SAME zone as the one that just moved, so a wiggle of D made Space look lifted) */
+  function tSync(e){e.preventDefault();var now={},A=e.touches||[],T=[];for(var j=0;j<A.length;j++){var tg=A[j].target;if(tg&&(tg===sl||sl.contains(tg)))T.push(A[j]);}for(var i=0;i<T.length;i++){var t=T[i],id="t"+t.identifier;now[id]=1;var ev={clientX:t.clientX,clientY:t.clientY,pointerId:id};
       if(!PT[id]){PT[id]={r:null,o:0};slId=id;clearTimeout(slRel);slRel=null;slSet(ev,true);}else slSet(ev);}
     var gone=false;for(var k in PT)if(!now[k]){clearTimeout(PT[k].t);delete PT[k];gone=true;}
     if(gone){slWant=null;if(Object.keys(PT).length)slApply();else{slId=null;clearTimeout(slRel);slRel=setTimeout(function(){slRel=null;if(slId===null&&mbZ.reg!=="none"){mbZ.reg="none";mbApplyMods();}},MB_RELEASE);}}}
@@ -5195,7 +5197,7 @@ var LIVERC={room:null,key:null,until:0,n:0,t:0};   /* reconnecting after a blip 
 window.ukSoloTest=function(on,m){SOLO.set(on);if(m!==undefined)liveSend({type:"note",midi:m,on:true,inst:S.eng,mode:"sustain"});};
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#soloBtn,#soloBtn2");if(b){e.preventDefault();SOLO.set(!SOLO.on);b.blur();}});
 var SOLO={on:false,dt:0,
-  set:function(v){v=!!v;if(v===SOLO.on)return;if(v&&window.UKPERF&&!UKPERF.powerOpen("solo")){showJamToast("\uD83D\uDD12 The Solo button unlocks at performer level "+UKPERF.powerLevel("solo"),"#F5C518",2600);return;}SOLO.on=v;liveSend({type:"solo",on:v?1:0});showJamToast(v?"\uD83C\uDFB8 SOLO ON: everything you play fires on screen":"Solo off",v?"#FF4FD8":"#888",2200);["soloBtn","soloBtn2"].forEach(function(id){var b=document.getElementById(id);if(b)b.classList.toggle("on",v);});},
+  set:function(v){v=!!v;if(v===SOLO.on)return;if(v&&window.UKPERF&&!UKPERF.powerOpen("solo")){showJamToast("\uD83D\uDD12 Buy the Solo button in the Stage shop (golden notes)","#F5C518",2600);return;}SOLO.on=v;liveSend({type:"solo",on:v?1:0});showJamToast(v?"\uD83C\uDFB8 SOLO ON: everything you play fires on screen":"Solo off",v?"#FF4FD8":"#888",2200);["soloBtn","soloBtn2"].forEach(function(id){var b=document.getElementById(id);if(b)b.classList.toggle("on",v);});},
   pluck:function(m,v){if(!SOLO.on||!(m>=0))return;liveSend({type:"pluck",m:m,v:v===undefined?0.7:v});
     var r=typeof ROUNDS!=="undefined"?ROUNDS.current:null,now=performance.now();if(r&&r.mode==="dragon"&&r.phase==="play"&&now-SOLO.dt>110){SOLO.dt=now;liveSend({type:"drg",k:((m%4)+4)%4});}}};
 function liveSend(msg){if(msg&&msg.type==="note")pvNoteT=Date.now();if(msg&&msg.type==="note"&&msg.on&&SOLO.on&&msg.midi>=0&&msg.nk!=="ain")SOLO.pluck(+msg.midi,msg.v);if(msg&&msg.type==="video")pvVideo=msg.action!=="stop";if(msg&&msg.type==="song-part")pvPart=!!msg.k;if(liveOn&&liveWs&&liveWs.readyState===1)try{liveWs.send(JSON.stringify(msg));}catch(e){}}
@@ -5365,7 +5367,7 @@ document.getElementById("liveStop").onclick=function(){endLive();};
 /* your own playing, for the lights that follow it (Show tab), in your previews and stage view */
 /* the version label at the bottom of the sidebar: this page's version, a warning if a cached script is older,
    and the server's version once you're live (so you can tell Render has the new build) */
-var PAGE_VERSION="1.82.786",SERVER_VERSION="";
+var PAGE_VERSION="1.82.795",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -5492,8 +5494,8 @@ window.addEventListener("message",function(e){var m=e.data;if(!m||!m.uk||e.sourc
     if(b.getAttribute("data-m"))return"m:"+b.getAttribute("data-m");if(b.getAttribute("data-c"))return"c:"+b.getAttribute("data-c");
     if(p&&p.classList&&p.classList.contains("sx-btns")&&p.getAttribute("data-k")&&b.getAttribute("data-v"))return p.getAttribute("data-k")+":"+b.getAttribute("data-v");
     if(b.tagName==="BUTTON"&&b.getAttribute("data-k"))return b.getAttribute("data-k");if(b.tagName==="INPUT"&&b.getAttribute("data-k")==="fog")return"fog";if(/launch/i.test(b.id||"")||/Launch fireworks/.test(b.textContent||""))return"launch";return null;}
-  function paint(){var P=document.getElementById("showPnl");if(!P||!window.UKPERF)return;Array.prototype.forEach.call(P.querySelectorAll("button,input[data-k=fog]"),function(b){var k=keyOf(b);if(!k)return;var lv=UKPERF.fxLevel(k),lk=lv>0&&!UKPERF.fxOpen(k);b.classList.toggle("fxLock",lk);if(lk)b.setAttribute("data-lv",lv);else b.removeAttribute("data-lv");});}
-  function stop(e){var b=e.target&&e.target.closest?e.target.closest("button,input"):null,k=keyOf(b);if(!k||!window.UKPERF||UKPERF.fxOpen(k))return;e.preventDefault();e.stopImmediatePropagation();if(b.tagName==="INPUT"){b.value=0;}showJamToast("🔒 That effect unlocks at performer level "+UKPERF.fxLevel(k),"#F5C518",2200);}
+  function paint(){var P=document.getElementById("showPnl");if(!P||!window.UKPERF)return;Array.prototype.forEach.call(P.querySelectorAll("button,input[data-k=fog]"),function(b){var k=keyOf(b);if(!k)return;var it=UKPERF.fxShop&&UKPERF.fxShop(k),lk=!!it&&!UKPERF.fxOpen(k);b.classList.toggle("fxLock",lk);if(lk)b.setAttribute("data-lv",it.cost+"\u266A");else b.removeAttribute("data-lv");});}
+  function stop(e){var b=e.target&&e.target.closest?e.target.closest("button,input"):null,k=keyOf(b);if(!k||!window.UKPERF||UKPERF.fxOpen(k))return;e.preventDefault();e.stopImmediatePropagation();if(b.tagName==="INPUT"){b.value=0;}var it=UKPERF.fxShop&&UKPERF.fxShop(k);showJamToast("🔒 Buy "+(it?it.label+" ("+it.cost+" golden note"+(it.cost>1?"s":"")+")":"that effect")+" in the Stage shop","#F5C518",2600);}
   function wire(){var P=document.getElementById("showPnl");if(!P)return;["click","input","change","pointerdown"].forEach(function(t){P.addEventListener(t,function(e){if(t==="pointerdown"){var b=e.target.closest&&e.target.closest("input[data-k=fog]");if(!b)return;}stop(e);},true);});paint();}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",wire);else setTimeout(wire,0);window.addEventListener("ukperf",paint);setInterval(paint,3000);
   /* the saved instrument is locked (the track switched on, or a new device): back to a starter one */

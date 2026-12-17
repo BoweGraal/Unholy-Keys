@@ -192,15 +192,17 @@
       pose.mouth=on&&age<400;fx=function(){if(on)waves(g,neck[0]+6*p,neck[1]-2*p,p,-0.6,Math.max(0.3,1-age/800),"rgba(211,84,160,.8)");};
       break;}
 
-    /* ---------- a handheld chip console: thumbs on the buttons, the note on the little screen ---------- */
+    /* ---------- a handheld chip console (Brian, Dec 17: smaller, and turned round: the screen faces the player, so the crowd sees its
+       back: the grey shell, the cartridge sticking up, the battery cover). Thumbs pump on the buttons; the top edge lights
+       green from the screen while a note plays ---------- */
     case "chip":{
       var bt=on?(st.n||0)%4:-1;
-      c=piece("chip"+bt+(on?Math.round(nrm(m,36,96)*8):"x"),16,20,function(r){r(0,0,16,20,"#C8C4D8");r(0,0,16,1,"#E8E6F2");r(2,2,12,8,"#3a3650");r(3,3,10,6,on?"#9BBC0F":"#4a6a1a");
-        if(on){var lv=Math.round(nrm(m,36,96)*5);r(4,8-lv,8,1,"#0f380f");r(4+((st.n||0)%8),8-lv-1,2,1,"#306230");}
-        r(2,12,5,2,"#2A2238");r(3.5,11,2,4,"#2A2238");r(10,12,2,2,bt===0?"#E8505B":"#8a1e3c");r(12,11,2,2,bt===1?"#E8505B":"#8a1e3c");r(6,17,2,1,"#6a6680");r(9,17,2,1,"#6a6680");});
-      var cy=y-1*p+bob;front=function(){blit(g,c,x,cy,p,8,10,0);};
-      arms([x-4*p,cy+3*p+(bt===2?atk*p:0)],[x+4*p,cy+2*p+(bt>=0&&bt<2?atk*p:0)]);
-      fx=function(){if(on&&age<300)waves(g,x,cy-11*p,p,-Math.PI/2,1-age/300,"rgba(155,188,15,.9)");};
+      c=piece("chipb2"+(on?1:0),8,10,function(r){r(2,0,4,2,"#4a4660");r(3,0,2,1,on?"#F5C518":"#8a84a0");   /* the cartridge */
+        r(0,2,8,8,"#C8C4D8");r(0,2,8,1,on?"#B8E04A":"#E8E6F2");r(7,3,1,7,"#a8a4bc");r(0,9,8,1,"#a8a4bc");   /* the shell, lit along the top while it plays */
+        r(2,5,4,3,"#b4b0c6");r(2,5,4,1,"#9894ac");r(1,3,1,1,"#6a6680");r(6,3,1,1,"#6a6680");});   /* battery cover, screws */
+      var cy=y+1.5*p+bob;front=function(){blit(g,c,x,cy,p,4,5,0);};
+      arms([x-4*p,cy+1*p+(bt===2||bt===3?atk*p:0)],[x+4*p,cy+(bt>=0&&bt<2?atk*p:0)]);
+      fx=function(){if(on&&age<300)waves(g,x,cy-9*p,p,-Math.PI/2,1-age/300,"rgba(155,188,15,.9)");};
       break;}
 
     /* ---------- accordion: the bellows breathe while notes hold; right hand on the keys ---------- */
@@ -593,5 +595,5 @@
       if(s2t.on&&(st.now||Date.now())<s2t.t0)s2t.on=false;
       draw(g,x+X[i],y+Y[i],p*S[i],ART.looks.random(101+i*17),kinds[i],s2t);}
   }
-  ART.INST={section:section,drawBand:drawBand,kindOf:kindOf,draw:function(g,x,y,p,look,kind,st){CUR_LOOK=look;return ART.withAdj("inst:"+kind,g,function(){var r=ART.paint.holes?ART.paint.holes("inst:"+kind,g,x,y,p,function(gg){return draw(ART.paint.replaced("inst:"+kind)?ART.paint.dummy():gg,x,y,p,look,kind,st);}):draw(g,x,y,p,look,kind,st);ART.paint.at(g,"inst:"+kind,x,y,p);return r;});},KINDS:KINDS,VERSION:"1.82.786"};
+  ART.INST={section:section,drawBand:drawBand,kindOf:kindOf,draw:function(g,x,y,p,look,kind,st){CUR_LOOK=look;return ART.withAdj("inst:"+kind,g,function(){var r=ART.paint.holes?ART.paint.holes("inst:"+kind,g,x,y,p,function(gg){return draw(ART.paint.replaced("inst:"+kind)?ART.paint.dummy():gg,x,y,p,look,kind,st);}):draw(g,x,y,p,look,kind,st);ART.paint.at(g,"inst:"+kind,x,y,p);return r;});},KINDS:KINDS,VERSION:"1.82.795"};
 })();
