@@ -92,12 +92,14 @@ async function loadModel(){if(landmarker)return landmarker;msg="Loading the body
   var fs=await V.FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
   var mk=function(dlg){return V.PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",delegate:dlg},runningMode:"VIDEO",numPoses:1});};
   try{landmarker=await mk("GPU");}catch(e){landmarker=await mk("CPU");}return landmarker;}
-/* the camera watchdog (Brian, Dec 17: the picture froze a couple of seconds after opening, on iPhone): if the video stops moving while
-   the camera's on, first nudge it to play; still stuck after 3 s, reopen the camera (at most 3 times a minute) */
-var WD={t:-1,at:0,tries:[]};
-function watchdog(now,restart){if(!vid||!vid.srcObject){WD.t=-1;return;}var ct=vid.currentTime;if(ct!==WD.t){WD.t=ct;WD.at=now;return;}var st=now-WD.at;
-  if(st>1500&&st<1600){try{var pp=vid.play();if(pp&&pp.catch)pp.catch(function(){});}catch(e){}}
-  if(st>3000){WD.at=now;WD.tries=WD.tries.filter(function(t){return now-t<60000;});if(WD.tries.length<3){WD.tries.push(now);try{console.warn("[mocap] camera picture stuck: reopening");restart();}catch(e){}}}}
+/* the camera watchdog (Brian, Dec 17): if the camera stops sending new frames while it's on, nudge it to play; still nothing after 4 s,
+   reopen the camera once. Counts REAL new frames (requestVideoFrameCallback): iPhone's video clock doesn't always tick for a live camera,
+   so watching that clock restarted a working camera over and over. No frame callback on this browser: no watchdog */
+var WD={at:0,src:null,done:false};
+function wdHook(){if(!vid||!vid.requestVideoFrameCallback)return;var on=function(){WD.at=performance.now();if(vid&&vid.srcObject)vid.requestVideoFrameCallback(on);};vid.requestVideoFrameCallback(on);}
+function watchdog(now,restart){if(!vid||!vid.srcObject||!vid.requestVideoFrameCallback)return;if(WD.src!==vid.srcObject){WD.src=vid.srcObject;WD.at=now;WD.done=false;wdHook();return;}
+  var st=now-WD.at;if(st>1500&&st<1600){try{var pp=vid.play();if(pp&&pp.catch)pp.catch(function(){});}catch(e){}}
+  if(st>4000&&!WD.done){WD.done=true;try{console.warn("[mocap] camera sent no frames for 4 s: reopening");restart();}catch(e){}}}
 function loop(now){if(!loopOn)return;requestAnimationFrame(loop);if(camOn)watchdog(now,function(){start({});});if(!camOn||!landmarker||!vid||vid.readyState<2)return;if(now-lastDet<50)return;lastDet=now;   /* 20 a second is plenty, and leaves the phone room to draw the game */
   var ts=Math.max(lastTs+1,Math.round(now));lastTs=ts;
   try{var res=landmarker.detectForVideo(vid,ts),raw=res&&res.landmarks&&res.landmarks[0];
@@ -115,13 +117,13 @@ async function openCam(front,wide,devId){var base={width:{ideal:640},height:{ide
   /* the ultra-wide lens ON THE SIDE ASKED FOR (Brian, Dec 17: newer iPhones list a "Front Ultra Wide Camera" first, so the back camera
      and Flip kept landing on the front lens) */
   function uw(fr){return md.enumerateDevices().then(function(L){return L.filter(function(d){var lb=d.label||"";return d.kind==="videoinput"&&/ultra ?wide|0[.,]5/i.test(lb)&&(fr?/front|user|face/i.test(lb):!/front|user|face/i.test(lb));})[0]||null;}).catch(function(){return null;});}
-  var st=null,got=false,dev=wide&&!front?await uw(false):null;   /* the front camera is asked for plainly ("user"): naming the front ultra-wide lens froze it on iPhone, and the phone already gives the wide one */
+  var st=null,got=false,dev=wide?await uw(front):null;   /* the ultra-wide lens on the side asked for, opened by name (the setup that worked); the old camera is always let go before this */
   if(dev){try{st=await md.getUserMedia({video:Object.assign({deviceId:{exact:dev.deviceId}},base),audio:false});got=true;}catch(e){st=null;}}
   if(!st)st=await md.getUserMedia({video:Object.assign({facingMode:front?"user":"environment"},base),audio:false});
   /* the first time, the lens names only show up after the camera is allowed: switch to the ultra-wide now, unless that's the camera we
      already have (newer iPhones hand you the front ultra-wide for "user"); and let go of the first camera BEFORE opening the second,
      or an iPhone freezes the picture (Brian, Dec 17) */
-  if(wide&&!got&&!front){var d2=await uw(false),curId="";try{curId=st.getVideoTracks()[0].getSettings().deviceId||"";}catch(e){}
+  if(wide&&!got){var d2=await uw(front),curId="";try{curId=st.getVideoTracks()[0].getSettings().deviceId||"";}catch(e){}
     if(d2&&d2.deviceId===curId)got=true;
     else if(d2){st.getTracks().forEach(function(t){t.stop();});try{st=await md.getUserMedia({video:Object.assign({deviceId:{exact:d2.deviceId}},base),audio:false});got=true;}
       catch(e){st=await md.getUserMedia({video:Object.assign({facingMode:front?"user":"environment"},base),audio:false});}}}   /* the first time, the lens names only show up after the camera is allowed */

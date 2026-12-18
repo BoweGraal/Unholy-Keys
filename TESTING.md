@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.811 — Camera stops freezing on open
+- Motion capture on iPhone: Camera on → the picture keeps moving (the watchdog from 1.82.810 restarted a working camera every few seconds, because an iPhone's live-video clock doesn't tick; it now counts real camera frames, and only reopens once if none come for 4 s).
+- With 0.5×, the front camera opens the front ultra-wide lens again (the setup that worked); Flip front ↔ back still works, letting the old camera go first.
+
 ## v1.82.810 — Camera watchdog
 - Motion capture / camera dance: if the camera picture ever stops moving, it's nudged to play after 1.5 s, and if it's still stuck after 3 s the camera reopens by itself ("The camera picture got stuck: restarting it..."), up to 3 times a minute.
 
