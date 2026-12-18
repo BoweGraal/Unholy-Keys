@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.826 — Someone leaving a hosted Beat Battle gets a stand-in bot
+- Host a room with room bots OFF, start Beat Battle with 2+ people, and have one leave mid-match (close the page, or a couch player holds View/Share to leave): a bot named 🤖 <their name> takes their place: same team, hero, health and spot. Their team sees "<NAME> LEFT · A BOT TAKES OVER". The stand-in leaves when the match ends.
+- With room bots on, nothing changes (the room's fill bots already cover it).
+- **Server change: redeploy Render.**
+
 ## v1.82.825 — Soccer Kart in Watch bots keeps going
 - Main menu → Watch bots → Soccer Kart, 1-minute matches: every match now ends when its clock hits 0:00 and the next one starts. Before, only the first match could ever end; from the second one on the clock sat at 0:00 forever.
 
