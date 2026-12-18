@@ -62,6 +62,7 @@ function health() {
 }
 var ERRS = { n: 0, list: [], ips: {} };
 var LAG = null; try { LAG = require("perf_hooks").monitorEventLoopDelay({ resolution: 2 }); LAG.enable(); setInterval(function() { LAG.reset(); }, 60000).unref(); } catch (e) {}
+var STUDIO = require("./studio-commit.js");
 var server = http.createServer(function(req, res) {
   var url = (req.url || "/").split("?")[0];
   if (url === "/err" && req.method === "POST") {   /* a game page's error (window.onerror): kept in a short list for /health and the log */
@@ -77,7 +78,8 @@ var server = http.createServer(function(req, res) {
     res.writeHead(200, { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*", "Cache-Control": "no-store" });
     return res.end(JSON.stringify(health()));
   }
-  if (YT.handle(req, res, url)) return;   /* YouTube song charts for dance practice (see ytcharts.js) */
+  if (YT.handle(req, res, url)) return;
+  if (STUDIO.handle(req, res, url)) return;   /* the art studio's "Add to the game" button (see studio-commit.js) */   /* YouTube song charts for dance practice (see ytcharts.js) */
   if (url === "/songs/list.json") {
     res.writeHead(200, { "Content-Type": "application/json", "Cache-Control": "no-cache" });
     return res.end(JSON.stringify(songList()));
@@ -726,7 +728,7 @@ var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.827";
+var VERSION = "1.82.828";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);

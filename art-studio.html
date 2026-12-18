@@ -45,7 +45,7 @@ canvas{image-rendering:pixelated}
 .pe-fs.pe-touch .pe-fs-top label{font-size:10px;white-space:nowrap}.pe-fs.pe-touch .pe-fs-top input[type=range]{width:80px}
 .pe-fs.pe-touch .pe-fs-p .spec{font-size:11px}
 </style>
-<script src="dlg.js?v=1.82.827"></script>
+<script src="dlg.js?v=1.82.828"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="supabase-config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -442,7 +442,7 @@ function show(k,keep){const o=BYK[k];if(!o)return;open=k;const d=DOCS[k]||{},s=s
   const chg=log.find(x=>x.k==="chg");if(s==="chg"&&chg)h+='<div class="note" style="border-color:var(--red)"><b style="font:11px Silkscreen,monospace;color:var(--red)">CHANGES ASKED</b><br><span id="chgT"></span></div>';
   if(o.hair8)h+='<h3>THE 8 FRAMES · ON THE GAME\'S HEAD</h3><div class="refbox" id="ref"></div>'+(o.ref0?'<h3>AI REFERENCE · THE GAME\'S CODE-DRAWN VERSION</h3><div class="refbox" id="ref0"></div><div class="btns"><button id="dlRef0">Download AI reference PNG</button></div>':'')+'<h3>TOUCH UP</h3><div id="ped"></div>';else h+='<h3>REFERENCE · IN THE GAME TODAY</h3><div class="refbox" id="ref"></div><div class="btns">'+(o.ref?'<button id="dlRef">Download reference PNG</button>':'')+(o.tpl?'<button id="dlTpl">Download template PNG</button>':'')+'</div><h3>DRAW / EDIT</h3><div id="ped"></div>';
   if(canWrite)h+='<h3>SUBMIT ART</h3><label class="drop" id="drop">Drop a PNG here, or <u>choose one</u><input type="file" id="fi" accept="image/png" hidden></label><textarea id="nt" rows="2" placeholder="A note for the reviewer (optional)"></textarea><div class="btns"><button class="go" id="subBtn" disabled>Submit</button>'+(s!=="ok"&&s!=="wip"?'<button id="wipBtn">I\'m working on it</button>':'')+'</div>';
-  if(owner&&subs.length)h+='<h3>REVIEW</h3><textarea id="rv" rows="2" placeholder="What to change (needed to send it back)"></textarea><div class="btns"><button class="ok" id="okBtn">Approve the latest</button><button class="bad" id="chgBtn">Send back for changes</button></div>';
+  if(owner&&subs.length)h+='<h3>REVIEW</h3><textarea id="rv" rows="2" placeholder="What to change (needed to send it back)"></textarea><div class="btns"><button class="ok" id="okBtn">Approve the latest</button><button class="bad" id="chgBtn">Send back for changes</button><button class="go" id="repoBtn" title="Approve it, then commit the PNG to the game\'s repo (its own branch and pull request: nothing goes live until that\'s merged)">Approve &amp; add to the game</button></div>';
   h+='<h3>SUBMISSIONS · '+subs.length+'</h3><div id="subs">'+(subs.length?"":'<p class="spec">Nothing submitted yet.</p>')+'</div><h3>HISTORY</h3><div class="log" id="log">'+(log.length?"":'<div>Nothing yet.</div>')+'</div>';
   dr.innerHTML=h;dr.querySelector("h2").textContent=o.name;dr.querySelector(".note").textContent=o.note;if($("chgT"))$("chgT").textContent=chg.t||"";
   try{if(o.ref){const big=Math.max(o.w,o.h),r=o.ref(big>300?2:big>120?3:big>40?4:6);$("ref").appendChild(r);}else $("ref").innerHTML='<p class="spec" style="margin:20px">No picture yet: this one is drawn by hand in the game\'s code. Go by the size and notes.</p>';}catch(e){}
@@ -458,7 +458,7 @@ function show(k,keep){const o=BYK[k];if(!o)return;open=k;const d=DOCS[k]||{},s=s
   if(canWrite){let file=null;const dz=$("drop"),fi=$("fi"),sb=$("subBtn");function pick(f){if(!f||!/png/i.test(f.type)){toast("A PNG, please",1);return;}file=f;dz.textContent="Ready: "+f.name;sb.disabled=false;}
     fi.onchange=()=>pick(fi.files[0]);dz.ondragover=e=>{e.preventDefault();dz.classList.add("hot");};dz.ondragleave=()=>dz.classList.remove("hot");dz.ondrop=e=>{e.preventDefault();dz.classList.remove("hot");pick(e.dataTransfer.files[0]);};
     sb.onclick=()=>submit(o,file,$("nt").value);if($("wipBtn"))$("wipBtn").onclick=()=>change(o.k,"wip","");}
-  if(owner&&subs.length){$("okBtn").onclick=()=>change(o.k,"ok",$("rv").value);$("chgBtn").onclick=()=>{const t=$("rv").value.trim();if(!t){toast("Say what to change first",1);$("rv").focus();return;}change(o.k,"chg",t);};}
+  if(owner&&subs.length){$("repoBtn").onclick=()=>toRepo(o,subs[0]);$("okBtn").onclick=()=>change(o.k,"ok",$("rv").value);$("chgBtn").onclick=()=>{const t=$("rv").value.trim();if(!t){toast("Say what to change first",1);$("rv").focus();return;}change(o.k,"chg",t);};}
   dr.classList.add("on");$("shade").classList.add("on");}
 function close(){open=null;$("dr").classList.remove("on");$("shade").classList.remove("on");}
 $("shade").onclick=close;addEventListener("keydown",e=>{if(e.key==="Escape")close();});
@@ -473,6 +473,18 @@ async function submit(o,file,note){if(!file)return;const sb=$("subBtn");sb.disab
     if(ok){toast("Submitted "+o.name+(dim[0]&&(dim[0]!==o.w||dim[1]!==o.h)?" (heads up: it's "+dim[0]+"×"+dim[1]+", the asset is "+o.w+"×"+o.h+")":""));await load();}else{sb.disabled=false;sb.textContent="Submit";}}
   catch(e){toast("Upload failed: "+(e&&e.message||"try again"),1);sb.disabled=false;sb.textContent="Submit";}}
 async function change(k,st,t){const ok=await rpc("studio_mark",{p_key:k,p_kind:st,p_note:String(t||"")});if(ok){toast(st==="ok"?"Approved":st==="chg"?"Sent back for changes":"Marked as in progress");await load();}}
+
+/* ===== "Approve & add to the game": approve, then the game server commits the PNG to the repo (server/studio-commit.js checks you're the owner).
+   It lands on the art-studio branch with one pull request kept open for it, so nothing goes live until Brian merges. ===== */
+const STUDIO_SERVER=(()=>{const q=(location.search.match(/[?&]server=([^&]+)/)||[])[1];return q?decodeURIComponent(q):/^(localhost|127\.)/.test(location.hostname)?location.origin:"https://unholy-keys.onrender.com";})();
+async function toRepo(o,x){if(!x||!urlOf(x)){toast("No submission to add",1);return;}const b=$("repoBtn");if(b.disabled)return;b.disabled=true;b.textContent="Adding…";
+  try{if(stOf(o.k)!=="ok"&&!(await rpc("studio_mark",{p_key:o.k,p_kind:"ok",p_note:String($("rv")&&$("rv").value||"")})))throw new Error("couldn't approve it");
+    const blob=await (await fetch(urlOf(x))).blob(),png=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result));r.onerror=rej;r.readAsDataURL(blob);});
+    const ses=(await SB.auth.getSession()).data.session;if(!ses)throw new Error("sign in first");
+    const r=await fetch(STUDIO_SERVER+"/studio/commit",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+ses.access_token},body:JSON.stringify({key:o.k,sec:o.sec,slot:!!o.slot,png:png})});
+    const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||("server said "+r.status));
+    toast("Added "+o.name+" to "+j.path+" on the "+j.branch+" branch"+(j.pr?". Merge the pull request to put it in the game.":""));if(j.pr)window.open(j.pr,"_blank","noopener");await load();}
+  catch(e){toast("Couldn't add it: "+(e&&e.message||"try again"),1);}finally{b.disabled=false;b.textContent="Approve & add to the game";}}
 
 /* ===== downloads ===== */
 function saveBlob(b,name){const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000);}

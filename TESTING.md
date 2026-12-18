@@ -1688,6 +1688,14 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.828 — Art studio: Approve & add to the game
+- **One-time setup on Render** (Environment tab): add `GITHUB_TOKEN`, a fine-grained GitHub token for BoweGraal/Unholy-Keys only, with *Contents: Read and write* and *Pull requests: Read and write*. Then redeploy.
+- In the art studio, open a piece with a submission. As the owner you get a third button, **Approve & add to the game**. It approves the latest submission, then the server commits that PNG to the repo:
+  - art slots → `Assets/slots/<id>.png`, and the id is added to `Assets/slots/manifest.json`
+  - other art → `art/<section>/<key>.png`
+- Everything goes on the **art-studio** branch with one pull request ("Art from the studio") kept open for it, which opens in a new tab. Nothing reaches the live game until you merge it.
+- Only the owner can use it: the server checks your sign-in with Supabase and your role in the studio team. Without the token set, the button says the server has no GITHUB_TOKEN.
+
 ## v1.82.827 — Own art for four synth instruments
 - Pick each of these and play a few notes; each should look like nothing else in the game:
   - **Lead: Square:** a little orange monosynth with a green scope behind it drawing a square wave (faster on higher notes).
