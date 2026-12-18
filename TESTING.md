@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.830 — Exit game is in the menu
+- In any practice game (Beat Battle, dance games, karts…) the pink ✕ EXIT button in the top left corner is gone. Tap the key button (or Start / Esc): **✕ Exit game** is right under Resume, and it ends the game the same way.
+- In a room, the same menu item ends your game (it was "Leave this game", at the bottom).
+- Free dance's WIDE / NEAR buttons sit just right of the key button now (they used to sit right of the EXIT button).
+
 ## v1.82.829 — Beat Battle swings: trails and depth
 - Beat Battle with a melee hero (Roadie, Blade dancer, Bouncer, Punk, Pit boss…): each swing leaves a short white streak over the path the weapon just swept. It fades in about 0.2 s, and only shows while the weapon moves fast, so aiming and standing still leave nothing.
 - Depth while swinging: a weapon swung up the screen (away from you) goes behind the body and gets a little shorter; swung toward you it shortens too, as it did already.
