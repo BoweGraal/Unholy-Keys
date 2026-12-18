@@ -94,7 +94,7 @@ body.side90 #camBox.mir,body.side-90 #camBox.mir{--mx:-1}
 <script src="assets.js"></script>
 <script src="art.js"></script>
 <script src="hero.js"></script>
-<script src="mocap-core.js?v=1.82.808"></script>
+<script src="mocap-core.js?v=1.82.809"></script>
 <script>
 (function(){
 "use strict";
@@ -223,7 +223,7 @@ async function loadModel(){if(landmarker)return landmarker;say("Loading the body
   var mk=function(dlg){return V.PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",delegate:dlg},runningMode:"VIDEO",numPoses:1});};
   try{landmarker=await mk("GPU");}catch(e){landmarker=await mk("CPU");}return landmarker;}
 async function camStart(){
-  try{if(stream)stream.getTracks().forEach(function(t){t.stop();});
+  try{if(stream)stream.getTracks().forEach(function(t){t.stop();});try{vid.pause();vid.srcObject=null;}catch(e){}if(stream){stream=null;await new Promise(function(r){setTimeout(r,250);});}   /* swapping cameras: let the old one go and give the phone a moment, or the new picture can freeze (Brian, Dec 17) */
     var oc=await UKMOCAP.openCam(FRONT,WIDE);stream=oc.stream;setTimeout(camList,300);WIDEGOT=oc.wide;$("bWide").classList.toggle("on",WIDE&&WIDEGOT);
     vid.srcObject=stream;await vid.play();camBox.classList.toggle("mir",FRONT);$("camHint").textContent="Tap your object, or Detect prop";
     await loadModel();camOn=true;$("bCam").textContent="■ Camera off";$("bCam").classList.remove("go");["bFlip","bRec","bPick"].forEach(function(b){$(b).disabled=false;});

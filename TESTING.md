@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.809 — Camera opens on the front, no freeze swapping
+- Phone: motion capture opens on the front (selfie) camera every time, even if a camera was picked from the list before.
+- Flip back → front → back several times: the picture keeps moving each time (there's a short blink while it swaps). Back with 0.5× uses the back ultra-wide.
+- Same for camera dance in the jam room.
+
 ## v1.82.808 — Back camera and Flip work again
 - Motion capture on an iPhone with a front ultra-wide camera: ⇄ Flip goes front ↔ back again; with 0.5× on, the back camera uses the back ultra-wide lens and the front uses the front ultra-wide (it used to always grab the front ultra-wide).
 - Same for camera dance in the jam room.
