@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.819 — Detect prop: confirm, and a 2nd prop
+- Motion capture → 🎯 Detect prop → 5 s countdown → what it found lights up GREEN on the camera picture: ✓ Confirm / ↺ Try again / ✕ Cancel.
+- After Confirm: ＋ 2nd prop (dual swords, two sticks) runs the same thing for a second object (lit up PINK), or Done.
+- With two objects: the weapon in your other hand follows the second one (the Blade dancer's second dagger, the Drummer's other stick, or a copy of any other hero's weapon).
+
 ## v1.82.818 — Swings that feel 3D (motion capture)
 - Behind / in front: reach back behind your body (wind-up) and the weapon goes behind the character's body (heroes: the arm too); bring it across in front of you and it's drawn over the body.
 - Foreshortening: point the weapon (or your forearm) straight at the camera, or away: it gets shorter, like it's coming out of the screen; side-on it's full length. With Detect prop, your object's own length drives it.
