@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.829 — Beat Battle swings: trails and depth
+- Beat Battle with a melee hero (Roadie, Blade dancer, Bouncer, Punk, Pit boss…): each swing leaves a short white streak over the path the weapon just swept. It fades in about 0.2 s, and only shows while the weapon moves fast, so aiming and standing still leave nothing.
+- Depth while swinging: a weapon swung up the screen (away from you) goes behind the body and gets a little shorter; swung toward you it shortens too, as it did already.
+- To turn the trails off: run `localStorage.uk_bb_trails="0"` in the console (say if you want a menu switch).
+
 ## v1.82.828 — Art studio: Approve & add to the game
 - **One-time setup on Render** (Environment tab): add `GITHUB_TOKEN`, a fine-grained GitHub token for BoweGraal/Unholy-Keys only, with *Contents: Read and write* and *Pull requests: Read and write*. Then redeploy.
 - In the art studio, open a piece with a submission. As the owner you get a third button, **Approve & add to the game**. It approves the latest submission, then the server commits that PNG to the repo:
