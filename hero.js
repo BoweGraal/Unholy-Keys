@@ -27,7 +27,7 @@ var UKHERO=(function(){
     if(o.kn&&o.bot!=="robe"){var kS=B.ll/7;[lx,rx].forEach(function(x,i){var hx=x+B.lw/2,hy=G.legTop,kn=o.kn[i]||[0,3.5],a=(i?o.legR:o.legL)||0,n=(i?o.knLenR:o.knLenL)||7,
         kx=hx+kn[0]*kS,ky=hy+Math.max(1,kn[1])*kS,fx=hx-Math.sin(a)*n*kS,fy=Math.min(G.foot-1,hy+Math.cos(a)*n*kS),col=i?sh(c.bot,0.88):c.bot;
         /* a knee bending towards the camera: bow it outwards when the leg looks short (Brian, Dec 17: squats showed no bend) */
-        var t1h=Math.hypot(kx-hx,ky-hy),t2h=Math.hypot(fx-kx,fy-ky),Lh=Math.hypot(fx-hx,fy-hy);if(n<6.3&&t1h+t2h<=Lh+0.4*kS){var th=3.6*kS,o2=Math.sqrt(Math.max(0,th*th-Lh*Lh/4)),sg=i?1:-1;kx=(hx+fx)/2+sg*o2;ky=(hy+fy)/2;}
+        var t1h=Math.hypot(kx-hx,ky-hy),t2h=Math.hypot(fx-kx,fy-ky),Lh=Math.hypot(fx-hx,fy-hy);if(n<6.3){var th=3.6*kS,o2=Math.sqrt(Math.max(0,th*th-Lh*Lh/4)),sg=i?1:-1;kx=(hx+fx)/2+sg*o2;ky=(hy+fy)/2;}
         function seg(x0,y0,x1,y1,cl){var m=Math.max(1,Math.ceil(Math.hypot(x1-x0,y1-y0)));for(var k=0;k<=m;k++){var u=k/m;R(Math.round(x0+(x1-x0)*u-B.lw/2),Math.round(y0+(y1-y0)*u),B.lw,1,cl);}}
         seg(hx,hy,kx,ky,col);seg(kx,ky,fx,fy,o.bot==="shorts"?c.skin:col);lift[i]=-1;o["_kf"+i]=[fx,fy];});}
     if(o.bot!=="robe"){[lx,rx].forEach(function(x,i){if(lift[i]<0)return;R(x,G.legTop,B.lw,B.ll-lift[i],c.bot);R(x+B.lw-1,G.legTop,1,B.ll,sh(c.bot,0.75));if(lift[i]>0)R(x,G.legTop+B.ll-lift[i]-2,B.lw,2,sh(c.bot,0.7));});   /* a lifted leg: the shin swings toward you, so it reads shorter and shaded */

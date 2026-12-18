@@ -1688,6 +1688,28 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.820 — Resting stances + prop tracking line
+- Beat Battle: stand still for half a second and your hero eases into their own rest pose (move or attack and it snaps back out):
+  - Ready to strike: Blade dancer (daggers up, low and wide), Drummer (sticks up), Resonator (fork raised), Pyro tech (sparkler raised), Punk (lance levelled, wide), Bassist (maul cocked), Pit boss (amp-gun up), Conductor (baton poised), Lighting tech.
+  - Braced: Bass drummer, Bouncer (wide, low). Relaxed: Bard (axe-lute lowered), Roadie (wrench hanging), Singer (mic easy), DJ (nodding), Fairy, Raver, Keytar, Shane.
+  - The weapon breathes slightly while resting.
+- Beat Battle: a held weapon pointing down the screen (towards the camera in this view) looks a little shorter.
+- Motion capture: once an object is locked on, the camera picture shows a yellow line along it (pink for the 2nd), with dots on its ends, like the blue skeleton, so you can see how it's tracked.
+
+## v1.82.819 — Detect prop: confirm, and a 2nd prop
+- Motion capture → 🎯 Detect prop → 5 s countdown → what it found lights up GREEN on the camera picture: ✓ Confirm / ↺ Try again / ✕ Cancel.
+- After Confirm: ＋ 2nd prop (dual swords, two sticks) runs the same thing for a second object (lit up PINK), or Done.
+- With two objects: the weapon in your other hand follows the second one (the Blade dancer's second dagger, the Drummer's other stick, or a copy of any other hero's weapon).
+
+## v1.82.818 — Swings that feel 3D (motion capture)
+- Behind / in front: reach back behind your body (wind-up) and the weapon goes behind the character's body (heroes: the arm too); bring it across in front of you and it's drawn over the body.
+- Foreshortening: point the weapon (or your forearm) straight at the camera, or away: it gets shorter, like it's coming out of the screen; side-on it's full length. With Detect prop, your object's own length drives it.
+- The weapon stays in the hand that's reaching, counting reaching towards the camera too.
+- ✨ Trails button (off to start): a pale streak along the path the weapon just swept on fast swings. Remembered.
+
+## v1.82.817 — Knees bend in squats (for real this time)
+- Motion capture, facing the camera, squat: regular characters' knees bow out past the shirt (strongly in a deep squat), heroes with legs (e.g. the Bouncer) bend at both depths. A real squat moves your knees out a little too, which used to switch the bend off.
+
 ## v1.82.816 — Overhead swings don't turn you round
 - Motion capture (any hero, e.g. the Bouncer): raise your arms and swing down in front of you: the character keeps facing the camera with the arms in front (your arms hiding your face used to make it think you'd turned your back, so the arms went behind the body).
 - Turn your back to the camera for real: the character still turns round.

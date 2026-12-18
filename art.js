@@ -200,7 +200,7 @@ var ART=(function(){
       if(kn&&isFinite(kn[0])&&isFinite(kn[1])){var fx2=jx-Math.sin(a)*len,fy2=jy+Math.cos(a)*len,kx2=jx+kn[0],ky2=jy+kn[1],t1=Math.hypot(kx2-jx,ky2-jy),t2=Math.hypot(fx2-kx2,fy2-ky2);
         /* knees bending TOWARDS the camera (Brian, Dec 17: squats showed no bend): seen from the front the knee stays on the hip-foot line and
            the leg just looks shorter, so a shortened leg facing front / back bows its knee outwards, the way pixel art draws a squat */
-        if(t1+t2<=len+0.4&&len<6.3&&(st.dir|0)!==1&&(st.dir|0)!==3){var hx=(jx+fx2)/2,hy=(jy+fy2)/2,hl2=len/2,th=3.6,o=Math.sqrt(Math.max(0,th*th-hl2*hl2)),ux=fy2-jy,uy=-(fx2-jx),un=Math.hypot(ux,uy)||1;
+        if(len<6.3&&(st.dir|0)!==1&&(st.dir|0)!==3){   /* any shortened leg facing front / back (Brian, Dec 18: a real squat also moves the knee out a little, which skipped this) */var hx=(jx+fx2)/2,hy=(jy+fy2)/2,hl2=len/2,th=4.6,   /* long enough that the knee shows past the shirt (Brian, Dec 18: at 3.6 it stayed hidden under the hem) */o=Math.sqrt(Math.max(0,th*th-hl2*hl2)),ux=fy2-jy,uy=-(fx2-jx),un=Math.hypot(ux,uy)||1;
           ux/=un;uy/=un;if(ux*out<0){ux=-ux;uy=-uy;}kx2=hx+ux*o;ky2=hy+uy*o;t1=Math.hypot(kx2-jx,ky2-jy);t2=Math.hypot(fx2-kx2,fy2-ky2);}
         if(t1>0.8&&t2>0.8&&t1+t2>len+0.4){var tot=t1+t2,fl=legC(cols.map(function(c){return [c[0]*7/len,c[1]];}),7).map(function(c){return [c[0]*tot/7,c[1]];}),
           sh2=function(q,o){return q.map(function(c){return [c[0]-o,c[1]];}).filter(function(c){return c[0]>0;});},
@@ -677,7 +677,7 @@ var ART=(function(){
     applyReach(s,st);var c=drawSprite(L,s);TOFF=null;var q=Math.max(1,p),bob=Math.round((st.bob||0)/q)*q,dx=Math.round((st.dx||0)/q)*q;noteHands(s,Math.round(x+dx),Math.round(y+bob),q,L.skinHex||SKIN[L.skin|0]||SKIN[1]);
     var was=g.imageSmoothingEnabled;g.imageSmoothingEnabled=false;
     if(NEON){g.save();g.shadowColor=neonCol(L);g.shadowBlur=6*q;}
-    var swB=(st.prop==="sword"&&st.sword||st.prop==="gear"&&st.gear)&&[2,5,6].indexOf(s.dir)>=0;if(swB)handProp(g,x,y,q,dx,bob,s,st);
+    var swB=(st.prop==="sword"&&st.sword||st.prop==="gear"&&st.gear)&&([2,5,6].indexOf(s.dir)>=0||st.gearBack);if(swB)handProp(g,x,y,q,dx,bob,s,st);   /* gearBack: your hand is behind your body (motion capture), so the weapon is too */
     var shB=st.shield&&[2,5,6].indexOf(s.dir)>=0;if(shB)shieldProp(g,x,y,q,dx,bob,s,st);   /* facing away: the shield is beyond them too */   /* facing away: the blade is beyond them, behind the body */
     if(st.rot){
       /* the whole body turned (the worm: lying on the floor), resting on the floor rather than floating */
@@ -784,11 +784,12 @@ var ART=(function(){
         pts=[[x0,y0],[ex,ey],[ex+sxd*Math.sin(aa+bnd)*nf/2*q,ey+Math.cos(aa+bnd)*nf/2*q]];}
       var tot=0,sgl=[];for(var si=1;si<pts.length;si++){var L1=Math.hypot(pts[si][0]-pts[si-1][0],pts[si][1]-pts[si-1][1]);sgl.push(L1);tot+=L1;}
       [["#120d1e",w+2*q],[null,w]].forEach(function(pass){var acc=0;for(var si2=1;si2<pts.length;si2++){var A0=pts[si2-1],A1=pts[si2],L2=sgl[si2-1],n=Math.max(1,Math.ceil(L2/q));for(var i=0;i<=n;i++){var uu=i/n,px=A0[0]+(A1[0]-A0[0])*uu,py=A0[1]+(A1[1]-A0[1])*uu,u=(acc+L2*uu)/(tot||1);g.fillStyle=pass[0]||(u<V.sleeve?V.top:u>0.86?V.glove:V.skin);g.fillRect(Math.round(px-pass[1]/2),Math.round(py-pass[1]/2),pass[1],pass[1]);}acc+=L2;}});}
-    var swB=(st.prop==="sword"&&st.sword||st.prop==="gear"&&st.gear&&st.gear.cls!=="lute")&&[2,5,6].indexOf(D)>=0;if(swB)handProp(g,x,y,q,dx,bob,s,st);   /* from behind the weapon is under the body (the Bard's lute stays on top: his cape hid it completely) */
+    var swB=(st.prop==="sword"&&st.sword||st.prop==="gear"&&st.gear&&st.gear.cls!=="lute")&&([2,5,6].indexOf(D)>=0||st.gearBack);if(swB)handProp(g,x,y,q,dx,bob,s,st);   /* from behind the weapon is under the body (the Bard's lute stays on top: his cape hid it completely) */
     function overB(w){var hp=handAt(s,w);return Math.abs(hp[0])<V.hsh-1&&hp[1]>V.hsy+2;}   /* facing away but the hand is down across the body (reaching back toward us): that arm draws over the body, not hidden behind it */
-    if(bk){if(!overB("L"))arm("L");if(!overB("R"))arm("R");}else if(view===1||view===3)arm(far);   /* facing away: both arms are behind; side-on or turned: the far arm is behind the body */
+    var aBk=!bk&&view!==1&&view!==3&&(st.armBack==="L"||st.armBack==="R")?st.armBack:null;   /* motion capture: that hand is behind your body, so the arm goes behind the body */
+    if(bk){if(!overB("L"))arm("L");if(!overB("R"))arm("R");}else if(view===1||view===3)arm(far);else if(aBk)arm(aBk);   /* facing away: both arms are behind; side-on or turned: the far arm is behind the body */
     if(SX!==1){g.save();g.translate(X,0);g.scale(SX,1);g.drawImage(V.c,Math.round(-V.ox*q),Math.round(Y-V.oy*q),44*q,52*q);g.restore();}else g.drawImage(V.c,Math.round(X-V.ox*q),Math.round(Y-V.oy*q),44*q,52*q);
-    if(view===1||view===3)arm(near);else if(!bk){arm(far);arm(near);}else{if(overB("L"))arm("L");if(overB("R"))arm("R");}
+    if(view===1||view===3)arm(near);else if(!bk){if(far!==aBk)arm(far);if(near!==aBk)arm(near);}else{if(overB("L"))arm("L");if(overB("R"))arm("R");}
     noteHands(s,X,Y,q,V.glove);
     g.imageSmoothingEnabled=was;
     if(st.shield)shieldProp(g,x,y,q,dx,bob,s,st);if(st.prop&&!swB)handProp(g,x,y,q,dx,bob,s,st);}
@@ -843,9 +844,12 @@ var ART=(function(){
     }else if(st.prop==="gear"&&st.gear){
       /* a Push the beat weapon (keytar, amp, cymbal, wrench…), gripped in the real right hand and turned the way it's aimed */
       var rA=st.gear.hand==="L"||st.gear.hand==="R"?st.gear.hand:rightArm(s.dir|0,s.mir),ghp=handAtB(s,rA),GX=ghp[0]*q,GY=ghp[1]*q;   /* gear.hand: motion capture puts it in whichever hand holds your object */PUSH._galt=st.gear.alt?1:0;   /* the alt weapon (rewards track): drawn bigger, with a gold glint */
+      /* foreshortening (Brian, Dec 18: attacks that feel 3D): gear.fs < 1 squashes the weapon along the way it points, so pointing it at
+         or away from the camera makes it look shorter, like it's coming out of the screen */
+      var gFS=st.gear.fs&&st.gear.fs<0.97&&st.gear.cls!=="tech"?Math.max(0.35,st.gear.fs):0;if(gFS){g.save();g.translate(GX,GY);g.rotate(st.gear.a);g.scale(gFS,1);g.rotate(-st.gear.a);g.translate(-GX,-GY);}
       if(st.gear.cls==="drum"){var lhp=handAt(s,rA==="R"?"L":"R"),LX=lhp[0]*q,LY=lhp[1]*q,ho=st.gear.hold||[1,1],bx0=Math.round(x+dx),by0=Math.round(y+bob);
         /* one stick in each hand (0 right, 1 left): a hand with its stick out in the air is empty */
-        var la=st.gear.a+(Math.cos(st.gear.a)>=0?-0.5:0.5);if(ho[1])PUSH.drawGear(g,st.gear.alt?"drummallet":"drumstick",LX,LY-q,q*16,la,st.gear.col,st.gear.glow);   /* tilted up a little, so two sticks read as two when the arms line up */
+        var la=st.gear.a2!==undefined?st.gear.a2:st.gear.a+(Math.cos(st.gear.a)>=0?-0.5:0.5);if(ho[1])PUSH.drawGear(g,st.gear.alt?"drummallet":"drumstick",LX,LY-q,q*16,la,st.gear.col,st.gear.glow);   /* tilted up a little, so two sticks read as two when the arms line up */
         if(ho[0])PUSH.drawGear(g,st.gear.alt?"drummallet":"drumstick",GX,GY,q*16,st.gear.a,st.gear.col,st.gear.glow);
         PUSH.lastHands=[[bx0+GX,by0+GY],[bx0+LX,by0+LY]];}
       /* the heroes whose weapon isn't a plain held item (Brian, Dec 17: motion capture showed an old cymbal for the Bass drummer):
@@ -859,7 +863,11 @@ var ART=(function(){
            that forearm (or st.gear.a2 when the game aims it) */
         var oS=rA==="R"?"L":"R",ohp=handAtB(s,oS),OX=ohp[0]*q,OY=ohp[1]*q,fa=oS==="L"?(s.armL||0)+(s.bendL||0):(s.armR||0)+(s.bendR||0),a2=st.gear.a2!==undefined?st.gear.a2:Math.atan2(Math.cos(fa),-Math.sin(fa));
         PUSH.drawGear(g,"blade",OX,OY,q*16,a2,st.gear.col,st.gear.glow);var gpb=(st.gear.push||0)*q;PUSH.drawGear(g,"blade",GX+Math.cos(st.gear.a)*gpb,GY+Math.sin(st.gear.a)*gpb,q*16,st.gear.a,st.gear.col,st.gear.glow);}
-      else{var gpu=(st.gear.push||0)*q;PUSH.drawGear(g,st.gear.cls,GX+Math.cos(st.gear.a)*gpu,GY+Math.sin(st.gear.a)*gpu,q*16,st.gear.a,st.gear.col,st.gear.glow);}   /* push: a lance thrust shoves the weapon out along the aim */
+      else{var gpu=(st.gear.push||0)*q;
+        /* dual (motion capture, a 2nd object tracked): the same weapon in the other hand too, at its own angle */
+        if(st.gear.dual&&st.gear.a2!==undefined&&st.gear.cls!=="bass"&&st.gear.cls!=="bard"&&st.gear.cls!=="shred"&&st.gear.cls!=="tech"){var o2=handAtB(s,rA==="R"?"L":"R");PUSH.drawGear(g,st.gear.cls,o2[0]*q,o2[1]*q,q*16,st.gear.a2,st.gear.col,st.gear.glow);}
+        PUSH.drawGear(g,st.gear.cls,GX+Math.cos(st.gear.a)*gpu,GY+Math.sin(st.gear.a)*gpu,q*16,st.gear.a,st.gear.col,st.gear.glow);}   /* push: a lance thrust shoves the weapon out along the aim */
+      if(gFS)g.restore();
       PUSH.lastGear={x:Math.round(x+dx)+GX,y:Math.round(y+bob)+GY};PUSH._galt=0;
     }else if(st.prop==="sword"&&st.sword){
       /* the dungeon sword, gripped in the real right hand: a short tail of fading afterimages behind the blade as it swings */
@@ -1688,6 +1696,29 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
   /* the base animation alone, and with this device's tweaks: offsets to add to the stance */
   PUSH.moveBase=function(cls,slot,t){var tp=MVMAP[cls]&&MVMAP[cls][slot];return tp?mvKeys(MVT[tp],t):{};};
   PUSH.movePose=function(cls,slot,t){var b=PUSH.movePose0(cls,slot,t),n=PUSH._nudge;if(n&&n.k===cls+"."+slot&&!PUSH._orig)MV_F.forEach(function(f){if(n.v[f])b[f]=(b[f]||0)+n.v[f];});return b;};   /* the Animation lab's live nudge */
+  /* RESTING (Brian, Dec 18: "a more prominent resting position for each hero when they aren't moving": relaxed, or ready to strike).
+     Eased in after half a second standing still, out the moment you move or attack. Offsets in the same terms as the moves:
+     ga tilts the weapon (- = up and forward), legL / legR open the stance (legL +, legR - = feet apart), bob sinks the hips a little */
+  PUSH.REST={
+    bass:{ga:-0.55,legL:0.2,legR:-0.2,bob:0.5},    /* Bassist: the bass-maul cocked up, feet planted */
+    tech:{legL:0.24,legR:-0.24,bob:0.6},           /* Bass drummer: drum braced, wide and low */
+    pit:{ga:-0.45,legL:0.18,legR:-0.18},            /* Pit boss: amp-gun up */
+    bnc:{legL:0.22,legR:-0.22,bob:0.6},             /* Bouncer: squared up */
+    rwar:{ga:-0.3,legL:0.26,legR:-0.26,bob:0.5},    /* Punk: mic-stand lance levelled */
+    blade:{ga:-0.85,legL:0.28,legR:-0.28,bob:0.8},  /* Blade dancer: daggers up, low and coiled */
+    drum:{ga:-0.9,legL:0.12,legR:-0.12},            /* Drummer: sticks up, counting in */
+    bline:{ga:-0.6,legL:0.2,legR:-0.2,bob:0.4},     /* Resonator: the fork raised */
+    shred:{legL:0.16,legR:-0.16},                   /* Shane: rock stance */
+    key:{legL:0.12,legR:-0.12},                     /* Keytar */
+    pyro:{ga:-0.45,legL:0.14,legR:-0.14},           /* Pyro tech: sparkler pointed */
+    light:{ga:-0.3,legL:0.1,legR:-0.1},             /* Lighting tech */
+    road:{ga:0.35,legL:0.16,legR:-0.16},            /* Roadie: wrench hanging easy */
+    dj:{head:0.12},                                 /* DJ: nodding along */
+    lute:{ga:0.3,legL:0.08,legR:-0.08},             /* Bard: axe-lute rested low, relaxed */
+    bard:{head:0.1},                                /* Fairy */
+    cond:{ga:-0.35},                                /* Conductor: baton poised */
+    sing:{ga:0.2,legL:0.06},                        /* Singer: mic easy */
+    pulse:{legL:0.12,legR:-0.12}};                  /* Raver */
   /* a fighter's stance: offsets always on (idle, walking, and under every move), one frame per class, edited in the Animation lab as "Stance" */
   PUSH.stancePose=function(cls){var e=(MT[cls+".idle"]||[])[0],n=PUSH._nudge,r={},any=false;MV_F.forEach(function(f){var v=(e&&!PUSH._orig?(+e[f]||0):0)+(n&&n.k===cls+".idle"&&!PUSH._orig?(+n.v[f]||0):0);if(v){r[f]=v;any=true;}});return any?r:null;};
   PUSH.movePose0=function(cls,slot,t){var b=PUSH.moveBase(cls,slot,t),tw=MT[cls+"."+slot];if(PUSH._orig||!tw||!tw.length)return b;
@@ -5438,6 +5469,6 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
   return{slice:kqSlice,windows:function(c,dur,per,lens){return kqWindows(c,dur,per,lens);}};
   })();
   return{KQ:KQ,neonKey:neonKey,NEON_KEYS:["#3DF2FF","#FF3DA8","#B6FF3D","#FFE83D","#B98CFF","#FF8A3D"],elbows:elbows,BALLSIM:BALLSIM,neonOf:function(L){return NEON?neonCol(L):null;},SWIM:SWIMX,RUN:RUNX,BAND:BANDX,emoteIcon:emoteIcon,EMOTES:["hearts","bigheart","clap","exclaim","confused","happy","excited","wow","omg","surprised"],UI:UI,PX:PX,MOSH:MOSHX,FIG:FIG,CTF:CTF,PUSH:PUSH,face8:face8,get neon(){return !!NEON;},dry:function(){env.water=0;},   /* the coin dive water goes at once when the game ends (a game with its own floor never draws the scene, so it would never drain) */
-    setForce:function(f){FORCE=f||null;var nw=performance.now();if(nw-(envT||0)>400)easeEnv(FORCE,nw);   /* a game that draws its own floor (the dungeon) skips the scene, so the water from coin dive drains here instead of staying */},get forcing(){return !!FORCE;},SKI:SK,PIPE:PP,KEEPY:{TYPES:KTYPES,make:keepyMake,advance:keepyAdvance,hit:keepyHit,draw:function(g,objs,P,sc,now){objs.forEach(function(o){withAdj("prop:"+o.type,g,function(){keepyDraw(g,[o],P,sc,now);});});}},rink:function(g,G0,now,k,ice){return withAdj(ice?"prop:ice":"prop:rink",g,function(){return rink(g,G0,now,k,ice);});},rinkGeom:rinkGeom,walkStep:walkStep,walkPose:walkPose,footShadow:footShadow,keyPad:keyPad,keyPadSpot:keyPadSpot,VERSION:"1.82.816",REACTS:REACTS,REACT_MS:REACT_MS,reactPose:reactPose,reactFx:reactFx,envPose:envPose,envFx:envFx,waterY:waterY,crowdPose:crowdPose,follower:follower,primeFx:primeFx,jumboFrame:jumboFrame,crowdFx:crowdFx,crowdLift:crowdLift,CROWD_MS:CROWD_MS,CROWD_KINDS:CROWD_KINDS,fxBack:fxBack,fxFront:fxFront,FX_DEFAULT:FX_DEFAULT,DANCES:DANCES,dance:dance,danceMove:danceMove,base:danceBase,DTWEAK:DTWEAK,maker:maker,drawChar:drawChar,wormPose:function(ph){return wPose(ph,0,0);},joints:joints,LIMB:LIMB,pixText:pixText,nameTag:nameTag,botIcon:botIcon,scene:scene,sceneP:sceneP,keyboard:function(g,x,y,p,l,c){return withAdj("prop:keyboard",g,function(){var r=PAINT.holes("keyboard",g,x,y,p,function(gg){return keyboard(PAINT.replaced("keyboard")?PAINT.dummy():gg,x,y,p,l,c);});PAINT.at(g,"keyboard",x,y,p);return r;});},micStand:function(g,x,y,p){return withAdj("prop:mic",g,function(){var r=PAINT.holes("mic",g,x,y,p,function(gg){return micStand(PAINT.replaced("mic")?PAINT.dummy():gg,x,y,p);});PAINT.at(g,"mic",x,y,p);return r;});},reloadAdj:adjLoad,paint:PAINT,isolate:function(p){ISO=p||null;},hideChars:function(b){HIDECHAR=!!b;},noAdj:function(b){NOADJ=!!b;},withAdj:withAdj,
+    setForce:function(f){FORCE=f||null;var nw=performance.now();if(nw-(envT||0)>400)easeEnv(FORCE,nw);   /* a game that draws its own floor (the dungeon) skips the scene, so the water from coin dive drains here instead of staying */},get forcing(){return !!FORCE;},SKI:SK,PIPE:PP,KEEPY:{TYPES:KTYPES,make:keepyMake,advance:keepyAdvance,hit:keepyHit,draw:function(g,objs,P,sc,now){objs.forEach(function(o){withAdj("prop:"+o.type,g,function(){keepyDraw(g,[o],P,sc,now);});});}},rink:function(g,G0,now,k,ice){return withAdj(ice?"prop:ice":"prop:rink",g,function(){return rink(g,G0,now,k,ice);});},rinkGeom:rinkGeom,walkStep:walkStep,walkPose:walkPose,footShadow:footShadow,keyPad:keyPad,keyPadSpot:keyPadSpot,VERSION:"1.82.820",REACTS:REACTS,REACT_MS:REACT_MS,reactPose:reactPose,reactFx:reactFx,envPose:envPose,envFx:envFx,waterY:waterY,crowdPose:crowdPose,follower:follower,primeFx:primeFx,jumboFrame:jumboFrame,crowdFx:crowdFx,crowdLift:crowdLift,CROWD_MS:CROWD_MS,CROWD_KINDS:CROWD_KINDS,fxBack:fxBack,fxFront:fxFront,FX_DEFAULT:FX_DEFAULT,DANCES:DANCES,dance:dance,danceMove:danceMove,base:danceBase,DTWEAK:DTWEAK,maker:maker,drawChar:drawChar,wormPose:function(ph){return wPose(ph,0,0);},joints:joints,LIMB:LIMB,pixText:pixText,nameTag:nameTag,botIcon:botIcon,scene:scene,sceneP:sceneP,keyboard:function(g,x,y,p,l,c){return withAdj("prop:keyboard",g,function(){var r=PAINT.holes("keyboard",g,x,y,p,function(gg){return keyboard(PAINT.replaced("keyboard")?PAINT.dummy():gg,x,y,p,l,c);});PAINT.at(g,"keyboard",x,y,p);return r;});},micStand:function(g,x,y,p){return withAdj("prop:mic",g,function(){var r=PAINT.holes("mic",g,x,y,p,function(gg){return micStand(PAINT.replaced("mic")?PAINT.dummy():gg,x,y,p);});PAINT.at(g,"mic",x,y,p);return r;});},reloadAdj:adjLoad,paint:PAINT,isolate:function(p){ISO=p||null;},hideChars:function(b){HIDECHAR=!!b;},noAdj:function(b){NOADJ=!!b;},withAdj:withAdj,
     looks:{OPTS:OPTS,KEYS:KEYS,count:count,pack:pack,unpack:unpack,random:random,fromColor:fromColor,topColor:topColor,colOf:colOf,SKIN:SKIN,HAIRCOL:HAIRCOL,CLOTH:CLOTH},shade:shade};
 })();
