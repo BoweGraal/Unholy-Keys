@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.817 — Knees bend in squats (for real this time)
+- Motion capture, facing the camera, squat: regular characters' knees bow out past the shirt (strongly in a deep squat), heroes with legs (e.g. the Bouncer) bend at both depths. A real squat moves your knees out a little too, which used to switch the bend off.
+
 ## v1.82.816 — Overhead swings don't turn you round
 - Motion capture (any hero, e.g. the Bouncer): raise your arms and swing down in front of you: the character keeps facing the camera with the arms in front (your arms hiding your face used to make it think you'd turned your back, so the arms went behind the body).
 - Turn your back to the camera for real: the character still turns round.
