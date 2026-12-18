@@ -20,7 +20,19 @@ function mid(a,b){return{x:(a.x+b.x)/2,y:(a.y+b.y)/2};}
 function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y);}
 var clamp=function(v,a,b){return Math.max(a,Math.min(b,v));};
 
-function toPose(L){
+/* the jitter guard (Brian, Dec 17): the tracker wobbles a little even when you're still, so each number in the pose is eased: tiny
+   changes (jitter) move only a fifth of the way each frame, bigger ones (real moves) come through almost at once. Kept per person
+   (on cal), so Party's dancers don't share it */
+function steady(np){if(!np)return np;var o=cal.stp,F=function(v,p,dz){if(p==null||!isFinite(p))return v;var d=v-p,a=Math.abs(d);return p+d*(a<dz?0.2:Math.min(1,0.45+(a-dz)/(dz*4)));};
+  if(!o||np.dir!==o.dir){cal.stp=JSON.parse(JSON.stringify(np));return np;}   /* first frame, or turned round: start fresh from the new facing */
+  ["legL","legR"].forEach(function(k){np[k]=F(np[k],o[k],0.08);});["legLenL","legLenR"].forEach(function(k){np[k]=F(np[k],o[k],0.3);});
+  ["bob","dx"].forEach(function(k){np[k]=F(np[k],o[k],0.6);});np.head=F(np.head,o.head,0.08);np.lean=F(np.lean||0,o.lean,0.35);
+  if(np.arm&&o.arm)np.arm=np.arm.map(function(v,i){return F(v,o.arm[i],i%3===2?0.4:0.09);});
+  if(np.knee&&o.knee)np.knee=np.knee.map(function(kn,i){return kn&&o.knee[i]?[F(kn[0],o.knee[i][0],0.3),F(kn[1],o.knee[i][1],0.3)]:kn;});
+  if(np.reach&&o.reach)np.reach=np.reach.map(function(h,i){return h&&o.reach[i]?[F(h[0],o.reach[i][0],0.4),F(h[1],o.reach[i][1],0.4)]:h;});
+  cal.stp=JSON.parse(JSON.stringify(np));return np;}
+function toPose(L){return steady(toPose0(L));}
+function toPose0(L){
   var s1=L[11],s2=L[12],h1=L[23],h2=L[24];if(!s1||!h1)return null;
   /* the arm and leg on the left of the screen drive the character's left-of-screen limbs (a mirror) */
   var leftFirst=s1.x<=s2.x,SL=leftFirst?[11,13,15,23,25,27]:[12,14,16,24,26,28],SR=leftFirst?[12,14,16,24,26,28]:[11,13,15,23,25,27];

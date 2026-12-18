@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.807 — Motion capture: jitter guard
+- Stand still in motion capture / Party / camera dance: your character holds still instead of trembling (about half the wobble).
+- Move for real (raise an arm, kick, turn): it still follows straight away (a big move lands in about a tenth of a second).
+
 ## v1.82.806 — Motion capture zoom + leg guard
 - Motion capture: 🔍 button next to 0.5×: tap to draw your character at 100% / 80% / 60% / 45% (remembered). Party mode follows it too.
 - Leg guard: with the phone too high (feet cut off at the bottom, or knees/feet blurry), your character's legs stand straight under the hips instead of tangling; step back / prop the phone lower and they pick up your legs again after a moment (no flicker). Same for camera dance in the jam room.
