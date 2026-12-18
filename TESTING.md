@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.837 — New songs: menu music rotation and tryout tracks
+- The six new songs in songs/ already show in practice and every song picker (the list is read from the folder). Checked that each charts cleanly: Before the Morning Breaks 105 BPM, Fluid Through the Fight 80, Green Up, Lock In 87, Level Select 110, Submerged Score 112, Supersaw Sunrise 112.
+- **Menu music:** After-hours Entry plays first, then Level Select, Submerged Score, Supersaw Sunrise and Queue Lights in a shuffled order, round and round (it used to be just After-hours Entry and Queue Lights). The same rotation plays on the jam floor between games, under Watch bots and between songs at a party.
+- **Arcade / event center "try a game" tours:** the 60 s tryouts play After-hours Entry or one of its three variations instead of any random song.
+
 ## v1.82.836 — Free dance: jumping doesn't turn your back
 - Free dance with any dance style: face left or right with the stick, then flick it down-and-up to jump. You jump still facing the way you were. It used to turn your back every time, because the flick up also counted as "face up the screen".
 - Pushing and holding the stick up (not a flick) still turns you to face away, as before. After a jump the stick turns you again once it has come back to the middle.
