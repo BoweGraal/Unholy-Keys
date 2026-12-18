@@ -1,4 +1,4 @@
-/* Unholy Keys hero characters (global UKHERO): the Push it cast, drawn on their own rig, separate from the avatar creator.
+/* Unholy Keys hero characters (global UKHERO): the Beat Battle cast, drawn on their own rig, separate from the avatar creator.
    A hero = a body type (real proportions) + parts (hair, headgear, face, outfit, extras) + colours.
    Drawn front-on at art scale (44 x 52, feet at the bottom), then outlined. The team colour shows on a panel of the outfit. */
 var UKHERO=(function(){

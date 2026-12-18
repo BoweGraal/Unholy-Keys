@@ -40,7 +40,7 @@ module.exports = function(api) {
   var rooms = api.rooms;
 
   function realCount(r) { var n = 0; r.viewers.forEach(function(v) { if (!(v.ws && v.ws.bot)) n++; }); return n; }
-  function botsIn(r) { var out = []; r.viewers.forEach(function(v) { if (v.ws && v.ws.bot && !v.ws.ctfFill && !v.ws.pbot) out.push(v.ws); }); return out; }   /* the fill bots (not the one evening up a CTF game) */
+  function botsIn(r) { var out = []; r.viewers.forEach(function(v) { if (v.ws && v.ws.bot && !v.ws.ctfFill && !v.ws.pbot && !v.ws.sub) out.push(v.ws); }); return out; }   /* the fill bots (not the one evening up a CTF game) */
 
   function makeBot(code, r, as) {
     var used = {}; r.viewers.forEach(function(v) { used[v.name] = 1; });
@@ -471,7 +471,7 @@ module.exports = function(api) {
     }
     if (now - k.posAt > 110) { k.posAt = now; b.x = +(k.x / I.w).toFixed(4); b.y = +(k.y / I.h).toFixed(4); b.act({ type: "pos", x: b.x, y: b.y }); }
   }
-  /* Push the beat: the referee's state (rooms[...].round.push) tells the bot everything; ART.PUSH.bot decides where to go and what to swing */
+  /* Beat Battle: the referee's state (rooms[...].round.push) tells the bot everything; ART.PUSH.bot decides where to go and what to swing */
   function push(b, now, rd) {
     var r = rooms[b.room], srd = r && r.round, P = ARTX && ARTX.PUSH, C = ARTX && ARTX.CTF; if (!srd || !srd.push || !P) return;
     var c = srd.push, I = c.I, st = c.st, id = b.viewerId; P.teamOf(st, id);
@@ -520,6 +520,20 @@ module.exports = function(api) {
     var n = r.viewers.size; if (n % 2 === 0 || n < 1) return;
     var b = makeBot(code, r); if (b) { b.ctfFill = true; r.ctfBot = b; }
   }
+  /* Beat Battle: a person left mid-match and the room has no fill bots. A stand-in takes their exact place (team, hero, health,
+     spot) for the rest of the match, then leaves with it (Brian: leaving shouldn't leave your team a player short) */
+  function pushSub(code, o) {
+    var r = rooms[code], rd = r && r.round, c = rd && rd.push; if (!c || (rd.phase !== "play" && rd.phase !== "countdown")) return null;
+    var b = makeBot(code, r, { name: "🤖 " + String(o.name || "Bot").replace(/^🤖 /, "").slice(0, 20), look: o.look || "", color: o.color });
+    if (!b) return null; b.pbot = false; b.sub = true; b.skill = 0.6; (r.subBots || (r.subBots = [])).push(b);
+    var st = c.st, id = b.viewerId, now = Date.now(); if (c.humans) delete c.humans[id];
+    ["teams", "cls", "hp", "sup", "score", "kos", "load"].forEach(function(f) { if (st[f] && o.st[f] !== undefined) st[f][id] = o.st[f] && typeof o.st[f] === "object" ? JSON.parse(JSON.stringify(o.st[f])) : o.st[f]; });
+    if (o.st.pos) { st.pos[id] = [o.st.pos[0], o.st.pos[1], now]; (st.slid = st.slid || {})[id] = [o.st.pos[0], o.st.pos[1], now]; b.pu = { n: b.rd ? b.rd.n : rd.n, x: o.st.pos[0], y: o.st.pos[1], t: now, face: 0, posAt: 0, kb: [0, 0], kbSeen: 0, dead: false }; }
+    if (o.st.dead) (st.dead = st.dead || {})[id] = o.st.dead;
+    if (r.match && r.match.teams) r.match.teams[id] = st.teams[id];
+    return b;
+  }
+  function subEnd(code) { var r = rooms[code]; if (!r || !r.subBots) return; var L = r.subBots; r.subBots = null; L.forEach(function(b) { if (!b.dead) removeBot(b); }); }
   function ctfEnd(code) { var r = rooms[code]; if (!r || !r.ctfBot) return; var b = r.ctfBot; r.ctfBot = null; if (!b.dead) removeBot(b); }
-  return { perfBot: perfBot, ctfEven: ctfEven, ctfEnd: ctfEnd, setFill: setFill, rebalance: rebalance, stopRoom: stopRoom, isBot: function(ws) { return !!(ws && ws.bot); } };
+  return { perfBot: perfBot, ctfEven: ctfEven, ctfEnd: ctfEnd, pushSub: pushSub, subEnd: subEnd, setFill: setFill, rebalance: rebalance, stopRoom: stopRoom, isBot: function(ws) { return !!(ws && ws.bot); } };
 };

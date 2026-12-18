@@ -1688,6 +1688,69 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.833 — Beat Battle name sweep
+- Beat Battle's top bar says **RED · PUSH THE AMP →** (BLUE: ← PUSH THE AMP). It said PUSH IT, the game's old name.
+- Every player-facing title, menu, picker and card already said Beat Battle. This sweep renamed the last "Push the beat" / "Push it" left in the code notes and server comments, so the old names are gone from the code.
+- Gameplay lines that say "push the amp into their end" stay, since that's what you do. Old entries in this file keep the names they had at the time.
+
+## v1.82.832 — Charts: half-time fix, swing, YouTube songs on the new builder
+- **After-hours Entry** now reads **109 BPM** (it read 218, so Hard and Expert were twice as dense). Any song detected above 170 BPM is halved, keeping the every-other beats on the stronger hits. The other five songs are unchanged (Dip 100, Queue Lights 109, Deep 808 Groove 80, pixels in the sky 100, Weightless Depths 102.6).
+- **Swing:** a swung song (the off-beat 8th lands two thirds of the way through the beat) is detected, and its off-beat arrows go on the triplet instead of halfway. Tested on a made-up swung drum loop (arrows at 0.67 of the beat) and a straight one (0.5). None of the six songs in songs/ swings, and none get flagged.
+- **Saved YouTube songs** use the new chart builder now:
+  - New saves keep the 16th-note grid.
+  - Older saves get a grid rebuilt from the rhythm envelope they already have, a bit less sure of kick vs snare.
+  - The "analysis is from before the new chart builder" note shouldn't appear any more.
+- **Server change (the YouTube song store checks the new grid field): redeploy Render.**
+
+## v1.82.831 — The portable couch works on the jam floor
+- Get the couch from the prize counter, then use it on the jam floor (bag → Put down / pack up, or the quick slot): it goes down where you stand and you sit in the middle seat.
+- Anyone who stands still on one of the three seats sits on it. Practice dancers wander over now and then, flop on a side seat for 10–20 s and get up again. Nobody gets nudged off a seat by the personal-space push.
+- Walk off to get up; use it again to pack it up. Everyone in a room sees your couch (one per person; it hides during games).
+- **Server change (the couch is a new jam floor item): redeploy Render.**
+
+## v1.82.830 — Exit game is in the menu
+- In any practice game (Beat Battle, dance games, karts…) the pink ✕ EXIT button in the top left corner is gone. Tap the key button (or Start / Esc): **✕ Exit game** is right under Resume, and it ends the game the same way.
+- In a room, the same menu item ends your game (it was "Leave this game", at the bottom).
+- Free dance's WIDE / NEAR buttons sit just right of the key button now (they used to sit right of the EXIT button).
+
+## v1.82.829 — Beat Battle swings: trails and depth
+- Beat Battle with a melee hero (Roadie, Blade dancer, Bouncer, Punk, Pit boss…): each swing leaves a short white streak over the path the weapon just swept. It fades in about 0.2 s, and only shows while the weapon moves fast, so aiming and standing still leave nothing.
+- Depth while swinging: a weapon swung up the screen (away from you) goes behind the body and gets a little shorter; swung toward you it shortens too, as it did already.
+- To turn the trails off: run `localStorage.uk_bb_trails="0"` in the console (say if you want a menu switch).
+
+## v1.82.828 — Art studio: Approve & add to the game
+- **One-time setup on Render** (Environment tab): add `GITHUB_TOKEN`, a fine-grained GitHub token for BoweGraal/Unholy-Keys only, with *Contents: Read and write* and *Pull requests: Read and write*. Then redeploy.
+- In the art studio, open a piece with a submission. As the owner you get a third button, **Approve & add to the game**. It approves the latest submission, then the server commits that PNG to the repo:
+  - art slots → `Assets/slots/<id>.png`, and the id is added to `Assets/slots/manifest.json`
+  - other art → `art/<section>/<key>.png`
+- Everything goes on the **art-studio** branch with one pull request ("Art from the studio") kept open for it, which opens in a new tab. Nothing reaches the live game until you merge it.
+- Only the owner can use it: the server checks your sign-in with Supabase and your role in the studio team. Without the token set, the button says the server has no GITHUB_TOKEN.
+
+## v1.82.827 — Own art for four synth instruments
+- Pick each of these and play a few notes; each should look like nothing else in the game:
+  - **Lead: Square:** a little orange monosynth with a green scope behind it drawing a square wave (faster on higher notes).
+  - **Lead: Calliope:** a red-and-gold circus calliope with a row of brass steam whistles; the whistle for the note puffs steam. (It used to be the church organ's pipes.)
+  - **Lead: Charang:** a synth guitar, a dark wedge with cyan and pink neon trim and three pads that light as you play. (It used to be the metal guitar.)
+  - **Synth Bass 1 and 2:** a short silver keyboard with a bass box beside it: six big knobs and red step lights running along it. (It used to be the plain synth.)
+- NES Square, the pads and Church Organ keep their old art.
+
+## v1.82.826 — Someone leaving a hosted Beat Battle gets a stand-in bot
+- Host a room with room bots OFF, start Beat Battle with 2+ people, and have one leave mid-match (close the page, or a couch player holds View/Share to leave): a bot named 🤖 <their name> takes their place: same team, hero, health and spot. Their team sees "<NAME> LEFT · A BOT TAKES OVER". The stand-in leaves when the match ends.
+- With room bots on, nothing changes (the room's fill bots already cover it).
+- **Server change: redeploy Render.**
+
+## v1.82.825 — Soccer Kart in Watch bots keeps going
+- Main menu → Watch bots → Soccer Kart, 1-minute matches: every match now ends when its clock hits 0:00 and the next one starts. Before, only the first match could ever end; from the second one on the clock sat at 0:00 forever.
+
+## v1.82.824 — Ski on the TV and performer screen
+- Host a room and start Ski, then look at the performer view (or a TV link):
+  - The start at the top of the run is a wooden deck with railings and a red START banner (it was a big dark checkered box).
+  - The camera follows the leading skier down the run instead of staying at the start, and there's no stray skier for the TV itself.
+  - The live board sits under the corner Jumbotron instead of on top of it.
+
+## v1.82.823 — Bots keep their space on the jam floor
+- Practice or a room with bots, between games: the bots walk around without standing on top of each other or on you. If someone is on their spot they stop a body's width away and soon walk somewhere else.
+
 ## v1.82.822 — Raver bot heals properly
 - Beat Battle with a Raver bot on your team: she puts her Glow ring on you (or whoever's most hurt in reach), even from several tiles away, and keeps tossing glow sticks at hurt teammates whether or not an enemy is near (about 600 healing in 10 s on one hurt teammate in the sim).
 - Playing the Raver yourself: aiming the Glow ring at a teammate further than 3 tiles away now lands on them (it used to drop on you).
