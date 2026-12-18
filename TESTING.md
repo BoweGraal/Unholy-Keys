@@ -1688,6 +1688,15 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.832 — Charts: half-time fix, swing, YouTube songs on the new builder
+- **After-hours Entry** now reads **109 BPM** (it read 218, so Hard and Expert were twice as dense). Any song detected above 170 BPM is halved, keeping the every-other beats on the stronger hits. The other five songs are unchanged (Dip 100, Queue Lights 109, Deep 808 Groove 80, pixels in the sky 100, Weightless Depths 102.6).
+- **Swing:** a swung song (the off-beat 8th lands two thirds of the way through the beat) is detected, and its off-beat arrows go on the triplet instead of halfway. Tested on a made-up swung drum loop (arrows at 0.67 of the beat) and a straight one (0.5). None of the six songs in songs/ swings, and none get flagged.
+- **Saved YouTube songs** use the new chart builder now:
+  - New saves keep the 16th-note grid.
+  - Older saves get a grid rebuilt from the rhythm envelope they already have, a bit less sure of kick vs snare.
+  - The "analysis is from before the new chart builder" note shouldn't appear any more.
+- **Server change (the YouTube song store checks the new grid field): redeploy Render.**
+
 ## v1.82.831 — The portable couch works on the jam floor
 - Get the couch from the prize counter, then use it on the jam floor (bag → Put down / pack up, or the quick slot): it goes down where you stand and you sit in the middle seat.
 - Anyone who stands still on one of the three seats sits on it. Practice dancers wander over now and then, flop on a side seat for 10–20 s and get up again. Nobody gets nudged off a seat by the personal-space push.

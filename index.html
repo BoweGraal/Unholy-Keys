@@ -9,9 +9,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Unholy Keys">
 <title>Unholy Keys</title>
-<script src="dlg.js?v=1.82.831"></script>
-<script src="music-guard.js?v=1.82.831"></script>
-<script src="perf.js?v=1.82.831"></script>
+<script src="dlg.js?v=1.82.832"></script>
+<script src="music-guard.js?v=1.82.832"></script>
+<script src="perf.js?v=1.82.832"></script>
 <script>/* opening the site lands on the main menu (venue.html), on a PC as well as a phone. The studio (this page) opens with ?studio,
    or ?host, ?instrument, ?guest etc. (the main menu's Studio button, hosting, the phone instrument) */
 (function(){try{var q=location.search;
@@ -58,22 +58,22 @@
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="chip.js?v=1.82.831"></script>
-<script src="gfx.js?v=1.82.831"></script>
-<script src="px8.js?v=1.82.831"></script>
-<script src="assets.js?v=1.82.831"></script>
-<script src="art.js?v=1.82.831"></script>
-<script src="osk.js?v=1.82.831"></script>
-<script src="kit.js?v=1.82.831"></script>
-<script src="slots-world.js?v=1.82.831"></script>
-<script src="qr.js?v=1.82.831"></script>
-<script src="voice.js?v=1.82.831"></script>
-<script src="instruments.js?v=1.82.831"></script>
-<script src="hero.js?v=1.82.831"></script>
-<script src="inv.js?v=1.82.831"></script>
-<script src="world.js?v=1.82.831"></script>
-<script src="shop.js?v=1.82.831"></script>
-<script src="kart.js?v=1.82.831"></script>
+<script src="chip.js?v=1.82.832"></script>
+<script src="gfx.js?v=1.82.832"></script>
+<script src="px8.js?v=1.82.832"></script>
+<script src="assets.js?v=1.82.832"></script>
+<script src="art.js?v=1.82.832"></script>
+<script src="osk.js?v=1.82.832"></script>
+<script src="kit.js?v=1.82.832"></script>
+<script src="slots-world.js?v=1.82.832"></script>
+<script src="qr.js?v=1.82.832"></script>
+<script src="voice.js?v=1.82.832"></script>
+<script src="instruments.js?v=1.82.832"></script>
+<script src="hero.js?v=1.82.832"></script>
+<script src="inv.js?v=1.82.832"></script>
+<script src="world.js?v=1.82.832"></script>
+<script src="shop.js?v=1.82.832"></script>
+<script src="kart.js?v=1.82.832"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -5367,7 +5367,7 @@ document.getElementById("liveStop").onclick=function(){endLive();};
 /* your own playing, for the lights that follow it (Show tab), in your previews and stage view */
 /* the version label at the bottom of the sidebar: this page's version, a warning if a cached script is older,
    and the server's version once you're live (so you can tell Render has the new build) */
-var PAGE_VERSION="1.82.831",SERVER_VERSION="";
+var PAGE_VERSION="1.82.832",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -6898,13 +6898,24 @@ var CHART=(function(){
      whole mix hit (0-9, against this song's own loud hits). The new chart builder (chart2.js) places notes only on these
      slots, so every note is on the grid, and picks the slots the drums actually play. Strings of digits, 4 per beat. */
   function grid(e,ft,bt){if(!ft||!ft.fK||!ft.fS||!ft.fH)return null;var nb=bt.length,bands=[standOut(ft.fK),standOut(ft.fS),standOut(ft.fH),e],out=[],i,j,q;
-    bands.forEach(function(b){var hv=pct(b,0.985)||1,str="";for(i=0;i<nb;i++){var a=bt[i],g=i+1<nb?bt[i+1]-a:(i?a-bt[i-1]:50);for(j=0;j<4;j++){var c=Math.round(a+g*j/4),m=0;for(q=c-2;q<=c+2;q++)if(q>=0&&q<b.length&&b[q]>m)m=b[q];str+=Math.min(9,Math.round(m/hv*9));}}out.push(str);});
-    return{k:out[0],s:out[1],h:out[2],a:out[3]};}
+    /* swing (Brian's open item): in a swung song the off-beat 8th lands two thirds of the way through the beat, not half way. Compare the
+       hits (snare + hats + the mix) just there with the hits on the straight 8th across the song; clearly more on the triplet spot = swung.
+       Then the grid's four slots per beat are read at 0, 1/3, 2/3 and 5/6 of the beat instead of the four 16ths (grid.sw = 1). */
+    var sw=0;(function(){var b2=[bands[1],bands[2],e],sH=0,sT=0,n=0;function pk2(b,c){var m=0;for(var z=c-1;z<=c+1;z++)if(z>=0&&z<b.length&&b[z]>m)m=b[z];return m;}
+      for(var x=0;x+1<nb;x++){var a=bt[x],g=bt[x+1]-a;if(g<8)continue;for(var y=0;y<3;y++){sH+=pk2(b2[y],Math.round(a+g/2));sT+=pk2(b2[y],Math.round(a+g*2/3));}n++;}
+      if(n>16&&sT>0&&sT>1.3*sH)sw=1;})();
+    var FR=sw?[0,1/3,2/3,5/6]:[0,0.25,0.5,0.75];
+    bands.forEach(function(b){var hv=pct(b,0.985)||1,str="";for(i=0;i<nb;i++){var a=bt[i],g=i+1<nb?bt[i+1]-a:(i?a-bt[i-1]:50);for(j=0;j<4;j++){var c=Math.round(a+g*FR[j]),m=0;for(q=c-2;q<=c+2;q++)if(q>=0&&q<b.length&&b[q]>m)m=b[q];str+=Math.min(9,Math.round(m/hv*9));}}out.push(str);});
+    return{k:out[0],s:out[1],h:out[2],a:out[3],sw:sw};}
   /* Step 3b: a steady song (a drum machine, a four-on-the-floor kick) keeps its tempo the whole way, and the beat finder above
      can be pulled off it by busy hats and syncopation. So: lean on the kick drum (the low-end hits), find the one constant
      tempo and phase that lines up with it best across the whole song, and if the song clearly has one, track the beats again
      held tightly to that tempo (a little give for a live drummer's drift). Otherwise the free beats stand.
      Returns {bt, bpm}. */
+  /* a tempo that came out above 170 is almost always the song's beat counted twice (After-hours Entry read 218): halve it and keep
+     whichever set of every-other beats lands on the stronger hits (the kick where there is one). Dance charts are written at the felt tempo. */
+  function foldFast(e,kick,bt,bpm){if(!(bpm>170)||bt.length<8)return{bt:bt,bpm:bpm};var c=kick&&kick.length===e.length?kick:e,s=[0,0];
+    for(var i=0;i<bt.length;i++){var t=bt[i];s[i%2]+=Math.max(c[t]||0,c[t-1]||0,c[t+1]||0);}var ph=s[1]>s[0]?1:0,nb=[];for(i=ph;i<bt.length;i+=2)nb.push(bt[i]);return{bt:nb,bpm:bpm/2};}
   function steadyBeats(e,kick,bt,bpm){
     if(!kick||kick.length!==e.length||e.length<20*FPS)return{bt:bt,bpm:bpm};
     var k=standOut(kick),N=e.length,c=new Float32Array(N),i;for(i=0;i<N;i++)c[i]=e[i]*0.5+k[i]*1.5;
@@ -7080,7 +7091,7 @@ var CHART=(function(){
         bpm=real;if(!changed)break;
         bt=beats(e,bpm);
       }
-      var sb=steadyBeats(e,ft&&ft.fK,bt,bpm);bt=sb.bt;bpm=sb.bpm;   /* a steady song: the beats held to its one tempo, on the kick */
+      var sb=steadyBeats(e,ft&&ft.fK,bt,bpm);bt=sb.bt;bpm=sb.bpm;var fz=foldFast(e,ft&&ft.fK,bt,bpm);bt=fz.bt;bpm=fz.bpm;   /* a steady song: the beats held to its one tempo, on the kick */
       var res=steps(e,rms,ft,bt,bpm,opts.level||1,opts.seed||(n%100000+Math.round(bpm*10))),st=res.steps;
       cb({grid:grid(e,ft,bt),bpm:Math.round(bpm*10)/10,dur:Math.round(n/sr*1000),beats:bt.map(function(b){return b*10+LAG;}),steps:st.map(function(q){return q.length>2?[q[0]+LAG,q[1],q[2]]:[q[0]+LAG,q[1]];}),peaks:res.peaks,drop:res.drop,keys:(res.map=structure(res.ii,bt)).keys,band:(function(){try{return band(ft,rms,bt,bpm);}catch(x){return null;}})(),sections:res.map.sections});
     });
@@ -7136,10 +7147,11 @@ var CHART=(function(){
         bpm=real;if(!changed)break;
         bt=beats(e,bpm);
       }
-      var sb=steadyBeats(e,ft&&ft.fK,bt,bpm);bt=sb.bt;bpm=sb.bpm;   /* a steady song: the beats held to its one tempo, on the kick */
+      var sb=steadyBeats(e,ft&&ft.fK,bt,bpm);bt=sb.bt;bpm=sb.bpm;var fz=foldFast(e,ft&&ft.fK,bt,bpm);bt=fz.bt;bpm=fz.bpm;   /* a steady song: the beats held to its one tempo, on the kick */
       var ii=intensity(e,rms,ft,bt),mx=0;for(i=0;i<e.length;i++)if(e[i]>mx)mx=e[i];
       var q=new Uint16Array(e.length);for(i=0;i<e.length;i++)q[i]=mx>0?Math.round(e[i]/mx*65535):0;
-      cb({v:1,bpm:bpm,dur:Math.round(n/sr*1000),seed:n%100000+Math.round(bpm*10),bt:bt.map(function(b){return r(b,2);}),
+      var gq=null;try{gq=grid(e,ft,bt);}catch(x){}
+      cb({v:1,g:gq,bpm:bpm,dur:Math.round(n/sr*1000),seed:n%100000+Math.round(bpm*10),bt:bt.map(function(b){return r(b,2);}),
         e:{s:mx,d:b64(new Uint8Array(q.buffer))},
         ii:{E:Array.prototype.map.call(ii.E,function(v){return r(v,4);}),loud:Array.prototype.map.call(ii.loud,function(v){return r(v,2);}),
           ch:ii.chroma.map(function(a){return Array.prototype.map.call(a,function(v){return r(v,3);});}),peaks:ii.peaks,
@@ -7152,7 +7164,8 @@ var CHART=(function(){
     for(i=0;i<q.length;i++)e[i]=q[i]/65535*f.e.s;
     var ii={E:Float32Array.from(f.ii.E),loud:Float32Array.from(f.ii.loud),chroma:f.ii.ch.map(function(a){return Float32Array.from(a);}),peaks:f.ii.peaks.map(function(p){return p.slice();}),kch:f.ii.kc?f.ii.kc.map(function(a){return Float32Array.from(a);}):null};
     var bt=f.bt.slice(),bpm=f.bpm,res=steps(e,null,null,bt,bpm,opts.level||1,opts.seed||f.seed,ii),st=res.steps;
-    return{bpm:Math.round(bpm*10)/10,dur:f.dur,beats:bt.map(function(b){return b*10+LAG;}),steps:st.map(function(q){return q.length>2?[q[0]+LAG,q[1],q[2]]:[q[0]+LAG,q[1]];}),peaks:res.peaks,drop:res.drop,keys:(res.map=structure(res.ii,bt)).keys,band:(function(){try{return bandFrom(e,bt,bpm,ii.loud);}catch(x){return null;}})(),sections:res.map.sections};
+    var gr=f.g&&f.g.k?f.g:null;if(!gr)try{gr=grid(e,{fK:e,fS:e,fH:e},bt);if(gr)gr.est=1;}catch(x){gr=null;}   /* the chart builder's grid: saved since v1.82.832, read from the envelope for older saves */
+    return{grid:gr,bpm:Math.round(bpm*10)/10,dur:f.dur,beats:bt.map(function(b){return b*10+LAG;}),steps:st.map(function(q){return q.length>2?[q[0]+LAG,q[1],q[2]]:[q[0]+LAG,q[1]];}),peaks:res.peaks,drop:res.drop,keys:(res.map=structure(res.ii,bt)).keys,band:(function(){try{return bandFrom(e,bt,bpm,ii.loud);}catch(x){return null;}})(),sections:res.map.sections};
   }
   /* ---- the song's map: what key it's in (and where that changes) and its parts (intro, verse, chorus, solo,
      bridge, breakdown, finale, outro). From the harmony and intensity of each beat.

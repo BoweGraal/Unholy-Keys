@@ -30,7 +30,8 @@ var CHART2=(function(){
     var bt=chart.beats,nb=bt.length,G=chart.grid,raw=chart.steps,bpm=chart.bpm||120,per=60000/bpm,pk=chart.peaks||[];
     function g(band,b,j){var c=G[band].charCodeAt(b*4+j)-48;return c>=0&&c<=9?c/9:0;}
     function hit(b,j){return Math.max(g("k",b,j),g("s",b,j)*0.95,g("h",b,j)*0.6,g("a",b,j)*0.75);}   /* how much happens on this slot */
-    function slotT(b,j){var a=bt[b],gp=b+1<nb?bt[b+1]-a:per;return Math.round(a+gp*j/4);}
+    var FR=G.sw?[0,1/3,2/3,5/6]:[0,0.25,0.5,0.75];   /* a swung song: the off-beat 8th on the triplet (see grid() in the analysis) */
+    function slotT(b,j){var a=bt[b],gp=b+1<nb?bt[b+1]-a:per;return Math.round(a+gp*FR[j]);}
     function inPk(ms){for(var q=0;q<pk.length;q++)if(ms>=pk[q][0]&&ms<=pk[q][1])return true;return false;}
     /* where the song is playing with a beat: the analysis already left out intros, talking and silence, so a beat counts
        as live when the analysis has a step within a beat and a half of it */
