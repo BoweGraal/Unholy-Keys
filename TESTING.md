@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.838 — Beat Battle end screen: no text on text
+- Finish a Beat Battle match (time runs out, or push the amp all the way):
+  - "TIME!" / "PUSHED ALL THE WAY!" and "BLUE WINS" sit on a dark band across the screen, so players and effects behind them don't show through.
+  - Banners that pop up at the end (level ups and the like) show **under** the result instead of on top of it.
+
 ## v1.82.837 — New songs: menu music rotation and tryout tracks
 - The six new songs in songs/ already show in practice and every song picker (the list is read from the folder). Checked that each charts cleanly: Before the Morning Breaks 105 BPM, Fluid Through the Fight 80, Green Up, Lock In 87, Level Select 110, Submerged Score 112, Supersaw Sunrise 112.
 - **Menu music:** After-hours Entry plays first, then Level Select, Submerged Score, Supersaw Sunrise and Queue Lights in a shuffled order, round and round (it used to be just After-hours Entry and Queue Lights). The same rotation plays on the jam floor between games, under Watch bots and between songs at a party.
