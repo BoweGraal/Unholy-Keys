@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.822 — Raver bot heals properly
+- Beat Battle with a Raver bot on your team: she puts her Glow ring on you (or whoever's most hurt in reach), even from several tiles away, and keeps tossing glow sticks at hurt teammates whether or not an enemy is near (about 600 healing in 10 s on one hurt teammate in the sim).
+- Playing the Raver yourself: aiming the Glow ring at a teammate further than 3 tiles away now lands on them (it used to drop on you).
+
 ## v1.82.821 — Shop exit mats
 - Arcade, Garage and Stage shop: the mat you come in on says EXIT. Stand on it and tap Look (it says Exit), or walk off it and back onto it: back to the jam room.
 
