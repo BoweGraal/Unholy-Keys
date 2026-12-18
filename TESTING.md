@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.836 — Free dance: jumping doesn't turn your back
+- Free dance with any dance style: face left or right with the stick, then flick it down-and-up to jump. You jump still facing the way you were. It used to turn your back every time, because the flick up also counted as "face up the screen".
+- Pushing and holding the stick up (not a flick) still turns you to face away, as before. After a jump the stick turns you again once it has come back to the middle.
+
 ## v1.82.835 — Practice menu: games in their own box
 - Practice → the games screen: the kinds (Rhythm, Dance, Ride & race, Water, Team, Party) sit on top, and that kind's games sit below them inside their own gold-bordered box, so the two rows are easy to tell apart.
 
