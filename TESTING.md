@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.839 — Couch fixes: your one controller stays player 1; no leftover BOT P2
+- **One controller plugged in:** it's always player 1's. Before, if you'd clicked with the mouse in the last 20 s (the READY button, say), pressing A on your controller added you as a second player ("P2"), so you ended up playing someone else.
+  - With two or more controllers, the extra ones still join with A or Start as before.
+- **After the match:** couch players and the stand-in bots of anyone who left ("BOT P2") are taken off the floor when the game ends. Before, BOT P2 stayed in the lobby and counted as a player in the next games.
+- To check: with one controller, click READY with the mouse, press A: no P2 joins. With two controllers, have P2 join, then Start → Leave game, then end the match: back in the lobby only you are on the floor, with your own look and instrument.
+
 ## v1.82.838 — Beat Battle end screen: no text on text
 - Finish a Beat Battle match (time runs out, or push the amp all the way):
   - "TIME!" / "PUSHED ALL THE WAY!" and "BLUE WINS" sit on a dark band across the screen, so players and effects behind them don't show through.

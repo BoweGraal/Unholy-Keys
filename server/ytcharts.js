@@ -96,7 +96,7 @@ function validF(f) {
   if (ii.E.length !== f.bt.length || ii.loud.length !== f.bt.length || ii.ch.length !== f.bt.length) return false;
   if (!ii.ch.every(function(a) { return Array.isArray(a) && a.length === 12; })) return false;
   if (ii.peaks.length > 200 || !ii.peaks.every(function(p) { return Array.isArray(p) && p.length === 2; })) return false;
-  if (f.g != null) {   /* the chart builder's 16th-note grid (since v1.82.838): four strings of digits, four per beat */
+  if (f.g != null) {   /* the chart builder's 16th-note grid (since v1.82.839): four strings of digits, four per beat */
     var g = f.g; if (typeof g !== "object" || !["k", "s", "h", "a"].every(function(k) { return typeof g[k] === "string" && g[k].length === f.bt.length * 4 && /^[0-9]*$/.test(g[k]); })) return false;
     f.g = { k: g.k, s: g.s, h: g.h, a: g.a, sw: g.sw ? 1 : 0 };
   }
