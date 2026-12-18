@@ -56,7 +56,12 @@ function toPose0(L){
   var nose=L[0],lsh=L[11],rsh=L[12],sxR=(rsh.x-lsh.x)*(FRONT?-1:1),szv=(rsh.z||0)-(lsh.z||0),fxR=-szv,fx=FRONT?-fxR:fxR;   /* facing = the shoulder line turned 90 degrees (worked out in the camera's own picture, then mirrored for the selfie view) */
   var toward=-sxR;if(nose&&nose.v>0.45){var nzb=(nose.z||0)-((lsh.z||0)+(rsh.z||0))/2;if(Math.abs(toward)<sw*0.2)toward=nzb<0?Math.abs(toward)+1:-Math.abs(toward)-1;else if((toward<0)!==(nzb>0))toward=-toward;}
   else if(nose&&nose.v<0.2)toward=-Math.abs(toward)-1;   /* no face: your back */
-  var yaw=Math.atan2(fx,toward),sec=Math.round(yaw/(Math.PI/4)),secNow=cal.sec;if(secNow!=null){var cen=secNow*Math.PI/4,dd=Math.atan2(Math.sin(yaw-cen),Math.cos(yaw-cen));if(Math.abs(dd)<Math.PI/4*0.72)sec=secNow;}cal.sec=sec;
+  var yaw=Math.atan2(fx,toward),sec=Math.round(yaw/(Math.PI/4)),secNow=cal.sec;if(secNow!=null){var cen=secNow*Math.PI/4,dd=Math.atan2(Math.sin(yaw-cen),Math.cos(yaw-cen));if(Math.abs(dd)<Math.PI/4*0.72)sec=secNow;}
+  /* your face hidden behind your own arms (Brian, Dec 18: an overhead swing down in front flipped the Bouncer round, arms behind him): a hand
+     right by the face means it's blocked, not that you turned your back, so keep the way you were facing */
+  var hidF=!nose||nose.v<0.45,byF=[L[15],L[16]].some(function(w){return w&&(w.v==null||w.v>0.3)&&nose&&Math.hypot(w.x-nose.x,w.y-nose.y)<sw*1.4;})||[L[15],L[16]].some(function(w){return w&&w.y<Math.min(lsh.y,rsh.y);});
+  if(hidF&&byF&&secNow!=null)sec=secNow;
+  cal.sec=sec;
   var dir=({"0":0,"1":4,"2":1,"3":5,"4":2,"-4":2,"-3":6,"-2":3,"-1":7})[String(((sec+4)%8+8)%8-4)];if(dir===undefined)dir=0;
   var k=9/Math.max(1,cal.arm);   /* arm pixels -> character art pixels (a full arm = 9) */
   function hand(ids,side){var S=L[ids[0]],W=L[ids[2]],sx=dir===0||dir===2?side*6.5:0;

@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.816 — Overhead swings don't turn you round
+- Motion capture (any hero, e.g. the Bouncer): raise your arms and swing down in front of you: the character keeps facing the camera with the arms in front (your arms hiding your face used to make it think you'd turned your back, so the arms went behind the body).
+- Turn your back to the camera for real: the character still turns round.
+- Same for camera dance in the jam room.
+
 ## v1.82.815 — Held weapons swing with you
 - Motion capture → any hero's weapon, no object colour picked: the weapon sticks straight on from your forearm, in the hand that's reaching out: arm down = pointing down, arm out = pointing out, arm up = pointing up, swinging round as you move (it used to sit at one flat angle).
 - With an object detected (Detect prop): only that colour near your hands counts now, so a wall or couch of the same colour can't pin the weapon's angle; it follows the stick you're holding.
