@@ -94,7 +94,7 @@ body.side90 #camBox.mir,body.side-90 #camBox.mir{--mx:-1}
 <script src="assets.js"></script>
 <script src="art.js"></script>
 <script src="hero.js"></script>
-<script src="mocap-core.js?v=1.82.809"></script>
+<script src="mocap-core.js?v=1.82.810"></script>
 <script>
 (function(){
 "use strict";
@@ -482,8 +482,14 @@ function stOf(show,q){var st={lean:(show.dir===1||show.dir===3)?0:(show.lean||0)
 var ZOOMS=[1,0.8,0.6,0.45],ZI=0;try{ZI=Math.max(0,ZOOMS.indexOf(+localStorage.getItem("uk_mc_zoom")));}catch(e){}
 function zoomLbl(){$("bZoom").innerHTML="&#128269; "+Math.round(ZOOMS[ZI]*100)+"%";}zoomLbl();
 $("bZoom").onclick=function(){ZI=(ZI+1)%ZOOMS.length;zoomLbl();try{localStorage.setItem("uk_mc_zoom",String(ZOOMS[ZI]));}catch(e){}};
+/* the camera watchdog (Brian, Dec 17: the picture froze a couple of seconds after opening, on iPhone): if the video stops moving while
+   the camera's on, first nudge it to play; still stuck after 3 s, reopen the camera (at most 3 times a minute) */
+var WD={t:-1,at:0,tries:[]};
+function watchdog(now,restart){if(!vid||!vid.srcObject){WD.t=-1;return;}var ct=vid.currentTime;if(ct!==WD.t){WD.t=ct;WD.at=now;return;}var st=now-WD.at;
+  if(st>1500&&st<1600){try{var pp=vid.play();if(pp&&pp.catch)pp.catch(function(){});}catch(e){}}
+  if(st>3000){WD.at=now;WD.tries=WD.tries.filter(function(t){return now-t<60000;});if(WD.tries.length<3){WD.tries.push(now);try{console.warn("[mocap] camera picture stuck: reopening");restart();}catch(e){}}}}
 var walkT=0;
-function frame(now){requestAnimationFrame(frame);
+function frame(now){requestAnimationFrame(frame);if(camOn&&!PICKING)watchdog(now,function(){say("The camera picture got stuck: restarting it...");camStart();});
   /* turning the phone (Brian, Dec 17): iPhone reports the new size a moment after the resize event, so the room kept the old shape
      and came out stretched; check the size every frame instead */
   var dpr0=Math.min(2,window.devicePixelRatio||1);if(Math.abs(cv.width-Math.round(cv.clientWidth*dpr0))>1||Math.abs(cv.height-Math.round(cv.clientHeight*dpr0))>1||ov.width!==camBox.clientWidth||ov.height!==camBox.clientHeight)fit();

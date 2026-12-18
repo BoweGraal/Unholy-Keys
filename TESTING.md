@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.810 — Camera watchdog
+- Motion capture / camera dance: if the camera picture ever stops moving, it's nudged to play after 1.5 s, and if it's still stuck after 3 s the camera reopens by itself ("The camera picture got stuck: restarting it..."), up to 3 times a minute.
+
 ## v1.82.809 — Camera opens on the front, no freeze swapping
 - Phone: motion capture opens on the front (selfie) camera every time, even if a camera was picked from the list before.
 - Flip back → front → back several times: the picture keeps moving each time (there's a short blink while it swaps). Back with 0.5× uses the back ultra-wide.

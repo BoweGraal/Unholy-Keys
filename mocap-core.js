@@ -92,7 +92,13 @@ async function loadModel(){if(landmarker)return landmarker;msg="Loading the body
   var fs=await V.FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
   var mk=function(dlg){return V.PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",delegate:dlg},runningMode:"VIDEO",numPoses:1});};
   try{landmarker=await mk("GPU");}catch(e){landmarker=await mk("CPU");}return landmarker;}
-function loop(now){if(!loopOn)return;requestAnimationFrame(loop);if(!camOn||!landmarker||!vid||vid.readyState<2)return;if(now-lastDet<50)return;lastDet=now;   /* 20 a second is plenty, and leaves the phone room to draw the game */
+/* the camera watchdog (Brian, Dec 17: the picture froze a couple of seconds after opening, on iPhone): if the video stops moving while
+   the camera's on, first nudge it to play; still stuck after 3 s, reopen the camera (at most 3 times a minute) */
+var WD={t:-1,at:0,tries:[]};
+function watchdog(now,restart){if(!vid||!vid.srcObject){WD.t=-1;return;}var ct=vid.currentTime;if(ct!==WD.t){WD.t=ct;WD.at=now;return;}var st=now-WD.at;
+  if(st>1500&&st<1600){try{var pp=vid.play();if(pp&&pp.catch)pp.catch(function(){});}catch(e){}}
+  if(st>3000){WD.at=now;WD.tries=WD.tries.filter(function(t){return now-t<60000;});if(WD.tries.length<3){WD.tries.push(now);try{console.warn("[mocap] camera picture stuck: reopening");restart();}catch(e){}}}}
+function loop(now){if(!loopOn)return;requestAnimationFrame(loop);if(camOn)watchdog(now,function(){start({});});if(!camOn||!landmarker||!vid||vid.readyState<2)return;if(now-lastDet<50)return;lastDet=now;   /* 20 a second is plenty, and leaves the phone room to draw the game */
   var ts=Math.max(lastTs+1,Math.round(now));lastTs=ts;
   try{var res=landmarker.detectForVideo(vid,ts),raw=res&&res.landmarks&&res.landmarks[0];
     if(raw){RAW=raw;var np=toPose(lmk(raw,vid.videoWidth,vid.videoHeight));if(np){P=np;lastSeen=now;msg=np.vis<0.4?"Step back: I can't see your hands and feet":"";}}
