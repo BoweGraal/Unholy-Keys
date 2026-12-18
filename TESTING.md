@@ -1688,6 +1688,19 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.814 — Bag opens on its categories
+- Open the Bag: under your character and quick slot, a grid of category tiles (Instruments, Dances, Clothes, Fishing, Lumber, Mining, Tools, Items, Gear, Tokens & keys), each with a picture and how many items, empty ones dimmed. No items on this page.
+- Tap a tile: that category's items open, with "← Bag" to go back to the tiles.
+- Anything that opens the bag on a set category (e.g. Gear from the jam room) still goes straight there.
+
+## v1.82.813 — Punk and Raver buffs
+- Punk (Road Warrior): mic-stand thrusts 26 / 26 / 42 (were 24 / 24 / 38), about 58 damage a second; Feedback super 90 damage and a 1.2 s stun (was 60, 1 s). The Obsidian lancer (single player) is unchanged.
+- Raver (Pulse): Glow toss heals 28 / hurts 18 (was 24 / 14); Glow ring heals 9 a second (was 6); Rave heals 24 a second (was 20). Light trail unchanged (it works: about 90 healing to a teammate following her for 4 s).
+
+## v1.82.812 — Resonator buff
+- Beat Battle as the Resonator (Bassline): the swing hits harder (26, was 22) and reaches a little further (2.2 tiles): about 87 damage a second held, the most of any close-range damage hero.
+- Tune up 95 (was 70), Frequency dash 55 (was 40), Resonance 45 per wave (was 30; 225 over all five). The hero info shows the new numbers.
+
 ## v1.82.811 — Camera stops freezing on open
 - Motion capture on iPhone: Camera on → the picture keeps moving (the watchdog from 1.82.810 restarted a working camera every few seconds, because an iPhone's live-video clock doesn't tick; it now counts real camera frames, and only reopens once if none come for 4 s).
 - With 0.5×, the front camera opens the front ultra-wide lens again (the setup that worked); Flip front ↔ back still works, letting the old camera go first.

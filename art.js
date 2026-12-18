@@ -1933,16 +1933,16 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
       {k:"atk",n:"Mic-stand thrust",d:"Long pokes: poke, poke, then a heavy lunge that knocks back · beat = CRIT"},
       {k:"sp1",n:"Stop sign",d:"Hold up the chrome stop sign: blocks shots and hits from the front, covers your team behind it · breaks if it takes too much"},
       {k:"sp2",n:"Stage dive",d:"Charge where you aim with the sign up: shoves the enemies you meet along in front"},
-      {k:"sup",n:"Feedback",d:"Slam the mic stand down: a line of feedback blasts tears out (7 tiles, 60, launch) · the first one hit is STUNNED"}]},
+      {k:"sup",n:"Feedback",d:"Slam the mic stand down: a line of feedback blasts tears out (7 tiles, 90, launch) · the first one hit is STUNNED"}]},
     /* Bassline: the Synth Fork, a digital tuning fork swung like a greatsword */
     bline:{name:"Resonator",role:"Damage",hp:320,speed:4.5,kit:[
       {k:"atk",n:"Resonant swing",d:"Constant swipes: over one shoulder and down, back up and down the other side, for as long as you hold · each swipe rings · beat = CRIT"},
-      {k:"sp1",n:"Tune up",d:"One huge swing in front (70, knockback) · on the beat = CRIT"},
-      {k:"sp2",n:"Frequency dash",d:"Dash where you aim with the fork out: hits everyone you pass through (40)"},
-      {k:"sup",n:"Resonance",d:"Plant the fork: 5 growing shockwaves ring out round you (30 each) · the last one STUNS"}]},
+      {k:"sp1",n:"Tune up",d:"One huge swing in front (95, knockback) · on the beat = CRIT"},
+      {k:"sp2",n:"Frequency dash",d:"Dash where you aim with the fork out: hits everyone you pass through (55)"},
+      {k:"sup",n:"Resonance",d:"Plant the fork: 5 growing shockwaves ring out round you (45 each) · the last one STUNS"}]},
     /* Pulse: a rollerblade raver with glow sticks */
     pulse:{name:"Raver",role:"Support",hp:300,speed:5.4,kit:[
-      {k:"atk",n:"Glow toss",d:"Throw a glow stick: heals the first teammate it hits (24), or hurts an enemy (14) · bounces off one wall · beat = CRIT"},
+      {k:"atk",n:"Glow toss",d:"Throw a glow stick: heals the first teammate it hits (28), or hurts an enemy (18) · bounces off one wall · beat = CRIT"},
       {k:"sp1",n:"Light trail",d:"3 s: you skate faster and leave a glowing trail · teammates on it heal and speed up"},
       {k:"sp2",n:"Glow ring",d:"A ring of glow sticks on the teammate you aim at (or you): a slow, constant heal · breaks if you get more than 7 tiles apart · move it when it's ready again"},
       {k:"sup",n:"Rave",d:"6 s strobe zone round you: teammates heal and speed up, enemies are slowed"}]},
@@ -1979,10 +1979,18 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
   PUSH.ROLE.bnc="tank";PUSH.ROLE.tort="tank";PUSH.ROLE.lanc="tank";PUSH.ROLE.rwar="tank";PUSH.ROLE.bline="dps";PUSH.ROLE.pulse="heal";PUSH.ROLE.ashc="dps";PUSH.ROLE.amend="heal";PUSH.ROLE.kiln="heal";PUSH.ROLE.lute="heal";PUSH.ROLE.pyro="heal";PUSH.ROLE.light="heal";   /* utility counts as "heal" in ROLE but not in HEALERS, like the DJ and Roadie */
   /* Bassline (Dec 15 2026): RSW = Resonant swing (one swipe; they alternate sides), TUNE = Tune up, FDASH = Frequency dash, RESON = Resonance */
   /* Pulse (Dec 15 2026): GTOSS = Glow toss, LTRAIL = Light trail, GRING = Glow ring, RAVE = Rave */
-  Object.assign(PUSH,{GTOSS:{v:9,heal:24,dmg:14,r:0.45,range:8,cd:420},LTRAIL:{ms:3000,every:140,life:3000,r:0.75,hps:22,cd:9000},GRING:{hps:6,r:7,cd:8000,every:500},RAVE:{ms:6000,r:3.6,hps:20,slow:0.6}});
+  /* balance (Brian, Dec 17): the Raver healed the least of the supports from her weapon (54 a second, the Fairy and Conductor 87) and
+     dealt the least damage in the game (32). Glow toss heal 24 -> 28, hit 14 -> 18; Glow ring 6 -> 9 a second; Rave 20 -> 24 a second */
+  Object.assign(PUSH,{GTOSS:{v:9,heal:28,dmg:18,r:0.45,range:8,cd:420},LTRAIL:{ms:3000,every:140,life:3000,r:0.75,hps:22,cd:9000},GRING:{hps:9,r:7,cd:8000,every:500},RAVE:{ms:6000,r:3.6,hps:24,slow:0.6}});
   /* Road Warrior (Brian, Dec 15): SIGN = the stop sign, up at once for 3 s, a small shield, and it sends what hits it back; RDIVE = Stage dive, a long run with the lance out; DPOKE = the attack mid-dive */
+  /* balance (Brian, Dec 17: check the new heroes): the Punk had the least damage of the tanks (53) and a 60-damage super. His own
+     thrusts 26 / 26 / 42 (the Obsidian lancer keeps 24 / 24 / 38) -> about 58 a second; Feedback 90 and a 1.2 s stun (was 60, 1 s) */
+  Object.assign(PUSH,{RTHR:[{dmg:26,r:2.7,arc:0.42,kb:0.3},{dmg:26,r:2.7,arc:0.42,kb:0.3},{dmg:42,r:3.0,arc:0.55,kb:1.5}],RIMP:{len:7,w:1.0,dmg:90,kb:2.0,stun:1200}});
   Object.assign(PUSH,{SIGN:{ms:3000,cd:8000,sh:60,refl:0.5},RDIVE:{ms:1500,mul:1.35,r:1.05,dmg:28,kb:0.9,cd:8000},DPOKE:{dmg:44,r:3.4,arc:0.5,kb:1.4}});
-  Object.assign(PUSH,{RSW:{dmg:22,r:2.0,arc:1.25,kb:0.25,ms:300},TUNE:{dmg:70,r:2.4,arc:1.4,kb:1.6,cd:7000},FDASH:{len:4,r:0.85,dmg:40,kb:0.6,cd:7000},RESON:{n:5,every:450,r0:2.0,dr:0.6,dmg:30,kb:0.5,stun:1000}});
+  /* balance (Brian, Dec 17: "DPS seems low"): he matched Shane's damage but from melee reach, and his spells and super were the weakest of
+     the damage heroes. Swing 22 -> 26 (about 87 a second, a melee premium), reach 2.0 -> 2.2; Tune up 70 -> 95; dash 40 -> 55;
+     Resonance waves 30 -> 45 (225 over the 5) */
+  Object.assign(PUSH,{RSW:{dmg:26,r:2.2,arc:1.25,kb:0.25,ms:300},TUNE:{dmg:95,r:2.4,arc:1.4,kb:1.6,cd:7000},FDASH:{len:4,r:0.85,dmg:55,kb:0.6,cd:7000},RESON:{n:5,every:450,r0:2.0,dr:0.6,dmg:45,kb:0.5,stun:1000}});
   Object.assign(PUSH,{
     SHOVE:[{dmg:25,r:1.8,arc:1.0,kb:0.7},{dmg:25,r:1.8,arc:1.0,kb:0.7},{dmg:32,r:1.9,arc:1.1,kb:2.2}],SHOVE_MS:260,
     GRAB:{reach:1.0,len:4,dmg:44,wall:20,stun:1100,splash:0.95,sdmg:25,cd:7000,miss:1500,wait:3000,hold:2500,slow:0},
@@ -2145,9 +2153,9 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
       else{var DP=P_.DPOKE;if(P_.cdLeft(st,id,"atk",now)>0)return ev;pcd(st,id,"atk",now+P_.LTHR_MS);var dva=(st.rdiveA&&st.rdiveA[id])?st.rdiveA[id].a:ang;   /* mid-dive: a big thrust, bonus damage */
         ev.push({k:"swing",id:id,n:3,a:+dva.toFixed(2),crit:cr?1:0,poke:1});xmelee(st,I,id,p,dva,DP,DP.dmg*(cr?P_.CRIT:1),now,ev,cr);}}
     else if(cls==="lanc"||cls==="rwar"){
-      if(a==="atk"){if(P_.cdLeft(st,id,"atk",now)>0)return ev;var dsl=st.dsh&&st.dsh[id];if(dsl&&dsl.up)return ev;pcd(st,id,"atk",now+P_.LTHR_MS);var ln=Math.max(1,Math.min(3,o.n|0||1)),LT=P_.LTHR[ln-1];
+      if(a==="atk"){if(P_.cdLeft(st,id,"atk",now)>0)return ev;var dsl=st.dsh&&st.dsh[id];if(dsl&&dsl.up)return ev;pcd(st,id,"atk",now+P_.LTHR_MS);var ln=Math.max(1,Math.min(3,o.n|0||1)),LT=(cls==="rwar"?P_.RTHR:P_.LTHR)[ln-1];
         ev.push({k:"swing",id:id,n:ln,a:+ang.toFixed(2),crit:cr?1:0});xmelee(st,I,id,p,ang,LT,LT.dmg*(cr?P_.CRIT:1),now,ev,cr);}
-      else if(a==="sup"){if(!xsup(st,id))return ev;var IM=P_.IMPALE,iq=xspot(I,p,ang,IM.len),ih=[];enemies(st,id,now,function(e,q){if(yseg(q[0],q[1],p[0],p[1],iq[0],iq[1])<IM.w)ih.push([e,Math.hypot(q[0]-p[0],q[1]-p[1])]);});
+      else if(a==="sup"){if(!xsup(st,id))return ev;var IM=cls==="rwar"?P_.RIMP:P_.IMPALE,iq=xspot(I,p,ang,IM.len),ih=[];enemies(st,id,now,function(e,q){if(yseg(q[0],q[1],p[0],p[1],iq[0],iq[1])<IM.w)ih.push([e,Math.hypot(q[0]-p[0],q[1]-p[1])]);});
         ih.sort(function(x,y){return x[1]-y[1];});ih.forEach(function(h,k){hurt(st,I,id,h[0],IM.dmg,now,ev,IM.kb,false);if(k===0&&P_.alive(st,h[0],now)){st.stun[h[0]]=Math.max(st.stun[h[0]]||0,now+IM.stun);ev.push({k:"stun",id:h[0],ms:IM.stun});}});
         ev.push({k:"impale",id:id,x0:+p[0].toFixed(2),y0:+p[1].toFixed(2),x1:+iq[0].toFixed(2),y1:+iq[1].toFixed(2)});ev.push({k:"mv",id:id,s:"sup"});}}
     else if(cls==="ashc"){
@@ -5430,6 +5438,6 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
   return{slice:kqSlice,windows:function(c,dur,per,lens){return kqWindows(c,dur,per,lens);}};
   })();
   return{KQ:KQ,neonKey:neonKey,NEON_KEYS:["#3DF2FF","#FF3DA8","#B6FF3D","#FFE83D","#B98CFF","#FF8A3D"],elbows:elbows,BALLSIM:BALLSIM,neonOf:function(L){return NEON?neonCol(L):null;},SWIM:SWIMX,RUN:RUNX,BAND:BANDX,emoteIcon:emoteIcon,EMOTES:["hearts","bigheart","clap","exclaim","confused","happy","excited","wow","omg","surprised"],UI:UI,PX:PX,MOSH:MOSHX,FIG:FIG,CTF:CTF,PUSH:PUSH,face8:face8,get neon(){return !!NEON;},dry:function(){env.water=0;},   /* the coin dive water goes at once when the game ends (a game with its own floor never draws the scene, so it would never drain) */
-    setForce:function(f){FORCE=f||null;var nw=performance.now();if(nw-(envT||0)>400)easeEnv(FORCE,nw);   /* a game that draws its own floor (the dungeon) skips the scene, so the water from coin dive drains here instead of staying */},get forcing(){return !!FORCE;},SKI:SK,PIPE:PP,KEEPY:{TYPES:KTYPES,make:keepyMake,advance:keepyAdvance,hit:keepyHit,draw:function(g,objs,P,sc,now){objs.forEach(function(o){withAdj("prop:"+o.type,g,function(){keepyDraw(g,[o],P,sc,now);});});}},rink:function(g,G0,now,k,ice){return withAdj(ice?"prop:ice":"prop:rink",g,function(){return rink(g,G0,now,k,ice);});},rinkGeom:rinkGeom,walkStep:walkStep,walkPose:walkPose,footShadow:footShadow,keyPad:keyPad,keyPadSpot:keyPadSpot,VERSION:"1.82.811",REACTS:REACTS,REACT_MS:REACT_MS,reactPose:reactPose,reactFx:reactFx,envPose:envPose,envFx:envFx,waterY:waterY,crowdPose:crowdPose,follower:follower,primeFx:primeFx,jumboFrame:jumboFrame,crowdFx:crowdFx,crowdLift:crowdLift,CROWD_MS:CROWD_MS,CROWD_KINDS:CROWD_KINDS,fxBack:fxBack,fxFront:fxFront,FX_DEFAULT:FX_DEFAULT,DANCES:DANCES,dance:dance,danceMove:danceMove,base:danceBase,DTWEAK:DTWEAK,maker:maker,drawChar:drawChar,wormPose:function(ph){return wPose(ph,0,0);},joints:joints,LIMB:LIMB,pixText:pixText,nameTag:nameTag,botIcon:botIcon,scene:scene,sceneP:sceneP,keyboard:function(g,x,y,p,l,c){return withAdj("prop:keyboard",g,function(){var r=PAINT.holes("keyboard",g,x,y,p,function(gg){return keyboard(PAINT.replaced("keyboard")?PAINT.dummy():gg,x,y,p,l,c);});PAINT.at(g,"keyboard",x,y,p);return r;});},micStand:function(g,x,y,p){return withAdj("prop:mic",g,function(){var r=PAINT.holes("mic",g,x,y,p,function(gg){return micStand(PAINT.replaced("mic")?PAINT.dummy():gg,x,y,p);});PAINT.at(g,"mic",x,y,p);return r;});},reloadAdj:adjLoad,paint:PAINT,isolate:function(p){ISO=p||null;},hideChars:function(b){HIDECHAR=!!b;},noAdj:function(b){NOADJ=!!b;},withAdj:withAdj,
+    setForce:function(f){FORCE=f||null;var nw=performance.now();if(nw-(envT||0)>400)easeEnv(FORCE,nw);   /* a game that draws its own floor (the dungeon) skips the scene, so the water from coin dive drains here instead of staying */},get forcing(){return !!FORCE;},SKI:SK,PIPE:PP,KEEPY:{TYPES:KTYPES,make:keepyMake,advance:keepyAdvance,hit:keepyHit,draw:function(g,objs,P,sc,now){objs.forEach(function(o){withAdj("prop:"+o.type,g,function(){keepyDraw(g,[o],P,sc,now);});});}},rink:function(g,G0,now,k,ice){return withAdj(ice?"prop:ice":"prop:rink",g,function(){return rink(g,G0,now,k,ice);});},rinkGeom:rinkGeom,walkStep:walkStep,walkPose:walkPose,footShadow:footShadow,keyPad:keyPad,keyPadSpot:keyPadSpot,VERSION:"1.82.814",REACTS:REACTS,REACT_MS:REACT_MS,reactPose:reactPose,reactFx:reactFx,envPose:envPose,envFx:envFx,waterY:waterY,crowdPose:crowdPose,follower:follower,primeFx:primeFx,jumboFrame:jumboFrame,crowdFx:crowdFx,crowdLift:crowdLift,CROWD_MS:CROWD_MS,CROWD_KINDS:CROWD_KINDS,fxBack:fxBack,fxFront:fxFront,FX_DEFAULT:FX_DEFAULT,DANCES:DANCES,dance:dance,danceMove:danceMove,base:danceBase,DTWEAK:DTWEAK,maker:maker,drawChar:drawChar,wormPose:function(ph){return wPose(ph,0,0);},joints:joints,LIMB:LIMB,pixText:pixText,nameTag:nameTag,botIcon:botIcon,scene:scene,sceneP:sceneP,keyboard:function(g,x,y,p,l,c){return withAdj("prop:keyboard",g,function(){var r=PAINT.holes("keyboard",g,x,y,p,function(gg){return keyboard(PAINT.replaced("keyboard")?PAINT.dummy():gg,x,y,p,l,c);});PAINT.at(g,"keyboard",x,y,p);return r;});},micStand:function(g,x,y,p){return withAdj("prop:mic",g,function(){var r=PAINT.holes("mic",g,x,y,p,function(gg){return micStand(PAINT.replaced("mic")?PAINT.dummy():gg,x,y,p);});PAINT.at(g,"mic",x,y,p);return r;});},reloadAdj:adjLoad,paint:PAINT,isolate:function(p){ISO=p||null;},hideChars:function(b){HIDECHAR=!!b;},noAdj:function(b){NOADJ=!!b;},withAdj:withAdj,
     looks:{OPTS:OPTS,KEYS:KEYS,count:count,pack:pack,unpack:unpack,random:random,fromColor:fromColor,topColor:topColor,colOf:colOf,SKIN:SKIN,HAIRCOL:HAIRCOL,CLOTH:CLOTH},shade:shade};
 })();
