@@ -182,7 +182,7 @@ var NET = { out: 0, msgs: 0, skipped: 0 };
 function sendTo(ws, data, lossy) { if (!ws) return; if (ws.bot) { try { ws.send(data); } catch (e) {} return; } if (ws.readyState !== 1) return;
   if (lossy && ws.bufferedAmount > LOSSY_BUFFER) { NET.skipped++; return; }
   try { ws.send(data); NET.msgs++; NET.out += data.length; } catch (e) {} }
-/* ── Push it: fair, real-time hits ──
+/* ── Beat Battle: fair, real-time hits ──
    Speed check: each device reports its own position (that's what makes moving feel instant), so a modified game could
    teleport. A move faster than the hero can go (with room for knockbacks, dashes and lag bursts) is cut short on the
    server: hits, the amp and pick-ups use the capped spot. Dashes, charges and supers open a short window for big moves,
@@ -311,7 +311,7 @@ try {
   vmx.createContext(actx); vmx.runInContext(fs.readFileSync(path.join(__dirname, "..", "art.js"), "utf8"), actx);
   CTF = (actx.window.ART || actx.ART).CTF; PUSH = (actx.window.ART || actx.ART).PUSH || null;
 } catch (e) { console.log("capture the flag rules not loaded:", e.message); }
-/* Push the beat: the referee's state for everyone (the map goes in the round message only) */
+/* Beat Battle: the referee's state for everyone (the map goes in the round message only) */
 function pushPublic(c, withMap) { var o = PUSH.pub(c.st, Date.now()); if (withMap) o.map = c.map; return o; }
 function pushScores(code, c) { var r = rooms[code]; if (!r) return; for (var id in c.st.score) { var v = r.viewers.get(id); if (v) { v.roundScore = Math.round(c.st.score[id]); v.danced = true; } } }
 function pushSend(code, c, ev) { c.sentAt = Date.now(); var m = pushPublic(c, false); m.type = "push"; m.ev = ev || []; broadcast(code, m); }
@@ -325,7 +325,7 @@ function pushTick(code) { var r = rooms[code], rd = r && r.round, c = rd && rd.p
   else return;
   if (rd.phase === "play" && rd.match && c.st.win >= 0) { pushSend(code, c, ev); pushScores(code, c); matchGameOver(code); return; }   /* a match game ends the moment the amp gets home (or time's up) */
   if (ev.length || now - (c.sentAt || 0) > 70) pushSend(code, c, ev);   /* ~14 updates a second (was ~7): smoother amp, health and shots */ if (now - (c.scAt || 0) > 1000 || ev.length) { c.scAt = now; pushScores(code, c); } }
-/* ── PUSH IT match: best of 3, run by the server ──
+/* ── BEAT BATTLE match: best of 3, run by the server ──
    The host starts it from the lobby (everyone hanging out in the jam room). Teams are made even once (people split first,
    then bots) and kept for the whole match. Each game: a countdown, then play until the amp reaches a team's end or time's up
    (whoever has it on the other side wins, dead centre is a draw and doesn't count). First to 2 wins; then back to the lobby.
@@ -728,7 +728,7 @@ var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.832";
+var VERSION = "1.82.833";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);
@@ -1038,9 +1038,9 @@ function onMessage(ws, raw, isBinary) {
     if (msg.type === "round-start" || msg.type === "round-play" || msg.type === "round-end" || msg.type === "round-vote" || msg.type === "round-bvote") { roundMessage(ws, msg); return; }
     /* fill the room with bots up to this many people (0 = no bots) */
     if (msg.type === "bots") { BOTS.setFill(ws.room, msg.fill); return; }
-    /* song effects on the map (Push the beat, Soccer Kart): off unless the host turns them on when starting the game */
+    /* song effects on the map (Beat Battle, Soccer Kart): off unless the host turns them on when starting the game */
     if (msg.type === "vibe") { rooms[ws.room].vibe = msg.on ? 1 : 0; broadcast(ws.room, { type: "vibe", on: rooms[ws.room].vibe }); var vrd = rooms[ws.room].round; if (!rooms[ws.room].vibe && vrd && vrd.push && PUSH && PUSH.setPart) PUSH.setPart(vrd.push.st, vrd.push.I, "", Date.now()); return; }
-    if (msg.type === "push-match") { if (msg.op === "start") matchStart(ws.room, msg); else if (msg.op === "stop") matchStop(ws.room); return; }   /* PUSH IT: best of 3 */
+    if (msg.type === "push-match") { if (msg.op === "start") matchStart(ws.room, msg); else if (msg.op === "stop") matchStop(ws.room); return; }   /* BEAT BATTLE: best of 3 */
     if (msg.type === "kq-open") { var kr = rooms[ws.room]; if (kr.kq) kr.kq.open = !!msg.open; return; }   /* Key Quest: the game started (closed to new players) or back to the lobby */
     if (msg.type === "perf-host") {   /* the phone host's own page (engine) naming the host's player: Performer ON, they perform during games */
       var phr = rooms[ws.room]; if (!phr || phr.performer !== ws) return;
@@ -1129,7 +1129,7 @@ function onMessage(ws, raw, isBinary) {
       if (part === null || !allow(ws, "part", 4, 1)) return;
       rooms[ws.room].part = part;
       broadcast(ws.room, { type: "song-part", k: part }, ws);
-      var prd = rooms[ws.room].round; if (prd && prd.push && !prd.push.fin && prd.phase === "play" && rooms[ws.room].vibe && PUSH && PUSH.setPart) { var pev = PUSH.setPart(prd.push.st, prd.push.I, SECTION_NAMES.indexOf(part) >= 0 ? part : "", Date.now()); if (pev.length) pushSend(ws.room, prd.push, pev); }   /* Push the beat: the song's part drives the map (chorus, the drop, finale fireworks) */
+      var prd = rooms[ws.room].round; if (prd && prd.push && !prd.push.fin && prd.phase === "play" && rooms[ws.room].vibe && PUSH && PUSH.setPart) { var pev = PUSH.setPart(prd.push.st, prd.push.I, SECTION_NAMES.indexOf(part) >= 0 ? part : "", Date.now()); if (pev.length) pushSend(ws.room, prd.push, pev); }   /* Beat Battle: the song's part drives the map (chorus, the drop, finale fireworks) */
       return;
     }
     if (msg.type === "perf-chat") {
@@ -1416,11 +1416,11 @@ function onMessage(ws, raw, isBinary) {
     if (msg.type === "vote") { castVote(ws, ws.viewerId, msg.id, 1); return; }
     if (msg.type === "gvote-pick") { if (allow(ws, "gv", 10, 2)) gvotePick(ws.room, ws.viewerId, msg.m); return; }
     if (msg.type === "svote-pick") { if (allow(ws, "sv", 10, 2)) svotePick(ws.room, ws.viewerId, msg.k); return; }
-    if (msg.type === "push-bot") {   /* Push the beat: pick the hero for a bot on your team */
+    if (msg.type === "push-bot") {   /* Beat Battle: pick the hero for a bot on your team */
       var rdB = rooms[ws.room] && rooms[ws.room].round, pcB = rdB && rdB.push; if (!pcB || !PUSH.botPick || (rdB.phase !== "countdown" && rdB.phase !== "play")) return;
       var bsB = {}; rooms[ws.room].viewers.forEach(function(v) { if (v.ws && v.ws.bot) bsB[v.ws.viewerId] = 1; });
       pushSend(ws.room, pcB, PUSH.botPick(pcB.st, pcB.I, ws.viewerId, String(msg.id || ""), String(msg.c || ""), function(id) { return !!bsB[id]; }, Date.now(), rdB.phase === "countdown")); return; }
-    if (msg.type === "push-act" || msg.type === "push-pick") {   /* Push the beat: a move (maul, wall, boulder, super), or picking your class */
+    if (msg.type === "push-act" || msg.type === "push-pick") {   /* Beat Battle: a move (maul, wall, boulder, super), or picking your class */
       var prd3 = rooms[ws.room] && rooms[ws.room].round, pc3 = prd3 && prd3.push; if (!pc3 || !allow(ws, "pushact", 14, 8)) return;
       if (msg.type === "push-pick") { var inRoom3 = prd3.phase === "play" && prd3.playAt && Date.now() - prd3.playAt < (PUSH.GATE_BEAT || 20) * 500 + 1500;   /* the gates are still shut: everyone is in their start room, swap freely (it used to need the pad, so a pick made before the gates opened was dropped and the screen and server disagreed on your hero: stuck as Shredder, attacks for the wrong hero did nothing) */
         if (prd3.phase === "play" && !inRoom3 && PUSH.canSwap && !PUSH.canSwap(pc3.I, pc3.st, ws.viewerId, Date.now())) { pushSend(ws.room, pc3, [{ k: "pickno", id: ws.viewerId, why: "pad" }]); return; }   /* refused: tell the player, so their screen goes back to the hero they really are */

@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.833 — Beat Battle name sweep
+- Beat Battle's top bar says **RED · PUSH THE AMP →** (BLUE: ← PUSH THE AMP). It said PUSH IT, the game's old name.
+- Every player-facing title, menu, picker and card already said Beat Battle. This sweep renamed the last "Push the beat" / "Push it" left in the code notes and server comments, so the old names are gone from the code.
+- Gameplay lines that say "push the amp into their end" stay, since that's what you do. Old entries in this file keep the names they had at the time.
+
 ## v1.82.832 — Charts: half-time fix, swing, YouTube songs on the new builder
 - **After-hours Entry** now reads **109 BPM** (it read 218, so Hard and Expert were twice as dense). Any song detected above 170 BPM is halved, keeping the every-other beats on the stronger hits. The other five songs are unchanged (Dip 100, Queue Lights 109, Deep 808 Groove 80, pixels in the sky 100, Weightless Depths 102.6).
 - **Swing:** a swung song (the off-beat 8th lands two thirds of the way through the beat) is detected, and its off-beat arrows go on the triplet instead of halfway. Tested on a made-up swung drum loop (arrows at 0.67 of the beat) and a straight one (0.5). None of the six songs in songs/ swings, and none get flagged.
