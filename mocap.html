@@ -94,7 +94,7 @@ body.side90 #camBox.mir,body.side-90 #camBox.mir{--mx:-1}
 <script src="assets.js"></script>
 <script src="art.js"></script>
 <script src="hero.js"></script>
-<script src="mocap-core.js?v=1.82.814"></script>
+<script src="mocap-core.js?v=1.82.816"></script>
 <script>
 (function(){
 "use strict";
@@ -128,7 +128,7 @@ var clamp=function(v,a,b){return Math.max(a,Math.min(b,v));};
 function steady(np){if(!np)return np;var o=cal.stp,F=function(v,p,dz){if(p==null||!isFinite(p))return v;var d=v-p,a=Math.abs(d);return p+d*(a<dz?0.2:Math.min(1,0.45+(a-dz)/(dz*4)));};
   if(!o||np.dir!==o.dir){cal.stp=JSON.parse(JSON.stringify(np));return np;}   /* first frame, or turned round: start fresh from the new facing */
   ["legL","legR"].forEach(function(k){np[k]=F(np[k],o[k],0.08);});["legLenL","legLenR"].forEach(function(k){np[k]=F(np[k],o[k],0.3);});
-  ["bob","dx"].forEach(function(k){np[k]=F(np[k],o[k],0.6);});np.head=F(np.head,o.head,0.08);np.lean=F(np.lean||0,o.lean,0.35);
+  ["bob","dx"].forEach(function(k){np[k]=F(np[k],o[k],0.6);});np.head=F(np.head,o.head,0.08);if(np.fang&&o.fang)np.fang=np.fang.map(function(v,i){var d=Math.atan2(Math.sin(v-o.fang[i]),Math.cos(v-o.fang[i]));return F(o.fang[i]+d,o.fang[i],0.12);});np.lean=F(np.lean||0,o.lean,0.35);
   if(np.arm&&o.arm)np.arm=np.arm.map(function(v,i){return F(v,o.arm[i],i%3===2?0.4:0.09);});
   if(np.knee&&o.knee)np.knee=np.knee.map(function(kn,i){return kn&&o.knee[i]?[F(kn[0],o.knee[i][0],0.3),F(kn[1],o.knee[i][1],0.3)]:kn;});
   if(np.reach&&o.reach)np.reach=np.reach.map(function(h,i){return h&&o.reach[i]?[F(h[0],o.reach[i][0],0.4),F(h[1],o.reach[i][1],0.4)]:h;});
@@ -158,7 +158,12 @@ function toPose0(L){
   var nose=L[0],lsh=L[11],rsh=L[12],sxR=(rsh.x-lsh.x)*(FRONT?-1:1),szv=(rsh.z||0)-(lsh.z||0),fxR=-szv,fx=FRONT?-fxR:fxR;   /* facing = the shoulder line turned 90 degrees (worked out in the camera's own picture, then mirrored for the selfie view) */
   var toward=-sxR;if(nose&&nose.v>0.45){var nzb=(nose.z||0)-((lsh.z||0)+(rsh.z||0))/2;if(Math.abs(toward)<sw*0.2)toward=nzb<0?Math.abs(toward)+1:-Math.abs(toward)-1;else if((toward<0)!==(nzb>0))toward=-toward;}
   else if(nose&&nose.v<0.2)toward=-Math.abs(toward)-1;   /* no face: your back */
-  var yaw=Math.atan2(fx,toward),sec=Math.round(yaw/(Math.PI/4)),secNow=cal.sec;if(secNow!=null){var cen=secNow*Math.PI/4,dd=Math.atan2(Math.sin(yaw-cen),Math.cos(yaw-cen));if(Math.abs(dd)<Math.PI/4*0.72)sec=secNow;}cal.sec=sec;
+  var yaw=Math.atan2(fx,toward),sec=Math.round(yaw/(Math.PI/4)),secNow=cal.sec;if(secNow!=null){var cen=secNow*Math.PI/4,dd=Math.atan2(Math.sin(yaw-cen),Math.cos(yaw-cen));if(Math.abs(dd)<Math.PI/4*0.72)sec=secNow;}
+  /* your face hidden behind your own arms (Brian, Dec 18: an overhead swing down in front flipped the Bouncer round, arms behind him): a hand
+     right by the face means it's blocked, not that you turned your back, so keep the way you were facing */
+  var hidF=!nose||nose.v<0.45,byF=[L[15],L[16]].some(function(w){return w&&(w.v==null||w.v>0.3)&&nose&&Math.hypot(w.x-nose.x,w.y-nose.y)<sw*1.4;})||[L[15],L[16]].some(function(w){return w&&w.y<Math.min(lsh.y,rsh.y);});
+  if(hidF&&byF&&secNow!=null)sec=secNow;
+  cal.sec=sec;
   var dir=({"0":0,"1":4,"2":1,"3":5,"4":2,"-4":2,"-3":6,"-2":3,"-1":7})[String(((sec+4)%8+8)%8-4)];if(dir===undefined)dir=0;
   var k=9/Math.max(1,cal.arm);   /* arm pixels -> character art pixels (a full arm = 9) */
   function hand(ids,side){var S=L[ids[0]],W=L[ids[2]],sx=dir===0||dir===2?side*6.5:0;
@@ -183,7 +188,9 @@ function toPose0(L){
   else if(nose&&nose.v>0.3){var r=(sh.y-nose.y)/torso;if(cal.r0==null)cal.r0=r;cal.r0+=(r-cal.r0)*(r>cal.r0?0.05:0.004);head=clamp((cal.r0-r)/(cal.r0*0.45||1),-0.6,1);}   /* no ears seen: the nose dropping towards the shoulders */
   var feetDown=Math.max(L[27].y,L[28].y);
   var lean=clamp((sh.x-hp.x)/torso*9,-4,4);   /* shoulders over the hips: lean / hip sway (mocap-core.js has the same) */
-  return{lean:lean,reach:[hand(SL,-1),hand(SR,1)],legL:lL.a,legR:lR.a,legLenL:lL.n,legLenR:lR.n,bob:clamp((hp.y-cal.hipY)*kl,-14,8),dx:clamp((hp.x-cal.hipX)*kl,-30,30),dir:dir,head:head,arm:[aL.a,aL.b,aL.n,aR.a,aR.b,aR.n],knee:[kL,kR],
+  /* each forearm's direction on screen (elbow to wrist), for a held weapon with no coloured object to follow (Brian, Dec 18) */
+  var fa=function(ids){var E=L[ids[1]],W=L[ids[2]];return Math.atan2(W.y-E.y,W.x-E.x);};
+  return{fang:[fa(SL),fa(SR)],lean:lean,reach:[hand(SL,-1),hand(SR,1)],legL:lL.a,legR:lR.a,legLenL:lL.n,legLenR:lR.n,bob:clamp((hp.y-cal.hipY)*kl,-14,8),dx:clamp((hp.x-cal.hipX)*kl,-30,30),dir:dir,head:head,arm:[aL.a,aL.b,aL.n,aR.a,aR.b,aR.n],knee:[kL,kR],
     vis:Math.min(L[27].v,L[28].v,L[15].v,L[16].v),feet:feetDown};
 }
 
@@ -191,16 +198,19 @@ function toPose0(L){
 var PROP={hue:null,sat:0,val:0,type:"",pt:null};
 var pc=document.createElement("canvas");pc.width=96;pc.height=128;var pg=pc.getContext("2d",{willReadFrequently:true});
 function rgbHsv(r,gr,b){r/=255;gr/=255;b/=255;var mx=Math.max(r,gr,b),mn=Math.min(r,gr,b),d=mx-mn,h=0;if(d){h=mx===r?((gr-b)/d)%6:mx===gr?(b-r)/d+2:(r-gr)/d+4;h*=60;if(h<0)h+=360;}return[h,mx?d/mx:0,mx];}
-function findProp(){if(PROP.hue===null||!vid.videoWidth)return null;
-  pg.drawImage(vid,0,0,pc.width,pc.height);var d=pg.getImageData(0,0,pc.width,pc.height).data,sx=0,sy=0,n=0;
+/* raw: the body tracker's points: only the object's colour NEAR YOUR HANDS counts (Brian, Dec 18: the weapon sat stuck flat: anything
+   that colour anywhere in the room, a wall, a couch, was pulling the object's middle and angle towards it) */
+function findProp(raw){if(PROP.hue===null||!vid.videoWidth)return null;
+  pg.drawImage(vid,0,0,pc.width,pc.height);var d=pg.getImageData(0,0,pc.width,pc.height).data,sx=0,sy=0,n=0,asp=vid.videoWidth/vid.videoHeight,WR=raw&&raw[15]&&raw[16]?[raw[15],raw[16]]:null,RR=0.3;
+  var near=function(x,y){if(!WR)return true;var u=x/pc.width,v=y/pc.height;for(var k=0;k<2;k++){var ddx=(u-WR[k].x)*asp,ddy=v-WR[k].y;if(ddx*ddx+ddy*ddy<RR*RR)return true;}return false;};
   for(var y=0;y<pc.height;y+=1)for(var x=0;x<pc.width;x+=1){var i=(y*pc.width+x)*4,hsv=rgbHsv(d[i],d[i+1],d[i+2]),dh=Math.abs(hsv[0]-PROP.hue);if(dh>180)dh=360-dh;
-    if(dh<16&&hsv[1]>Math.max(0.35,PROP.sat*0.6)&&hsv[2]>Math.max(0.25,PROP.val*0.5)){sx+=x;sy+=y;n++;}}
+    if(dh<16&&hsv[1]>Math.max(0.35,PROP.sat*0.6)&&hsv[2]>Math.max(0.25,PROP.val*0.5)&&near(x,y)){sx+=x;sy+=y;n++;}}
   if(n<4)return null;var fx=sx/n/pc.width,fy=sy/n/pc.height;
   /* which way the object lies (Brian, Dec 17: a stick becomes the lute, a book the shield): the long axis of the coloured pixels, worked
      out in the video's own pixels (the sampling canvas squashes it), mirrored like the picture */
   var vw=vid.videoWidth,vh=vid.videoHeight,kx=vw/pc.width,ky=vh/pc.height,mx=sx/n,my=sy/n,cxx=0,cyy=0,cxy=0;
   for(var y2=0;y2<pc.height;y2++)for(var x2=0;x2<pc.width;x2++){var i2=(y2*pc.width+x2)*4,h2=rgbHsv(d[i2],d[i2+1],d[i2+2]),dh2=Math.abs(h2[0]-PROP.hue);if(dh2>180)dh2=360-dh2;
-    if(dh2<16&&h2[1]>Math.max(0.35,PROP.sat*0.6)&&h2[2]>Math.max(0.25,PROP.val*0.5)){var ux=(x2-mx)*kx,uy=(y2-my)*ky;cxx+=ux*ux;cyy+=uy*uy;cxy+=ux*uy;}}
+    if(dh2<16&&h2[1]>Math.max(0.35,PROP.sat*0.6)&&h2[2]>Math.max(0.25,PROP.val*0.5)&&near(x2,y2)){var ux=(x2-mx)*kx,uy=(y2-my)*ky;cxx+=ux*ux;cyy+=uy*uy;cxy+=ux*uy;}}
   cxx/=n;cyy/=n;cxy/=n;var th=0.5*Math.atan2(2*cxy,cxx-cyy),tr=(cxx+cyy)/2,df=Math.sqrt(Math.max(0,(cxx-cyy)*(cxx-cyy)/4+cxy*cxy)),l1=tr+df,l2=Math.max(0,tr-df);
   if(FRONT)th=Math.PI-th;
   return{x:(FRONT?1-fx:fx),y:fy,n:n,ang:th,len:4*Math.sqrt(l1),wid:4*Math.sqrt(l2),long:l1>l2*2.2};}   /* long: clearly a stick (not a blob), so its angle means something */
@@ -345,7 +355,11 @@ var MV=(function(){
   function pre(st,type,c,show){var it=item(type,c);if(!it)return;
     var hnd=show&&show.prop&&show.propHand!==undefined?(show.propHand?"R":"L"):undefined;
     if(it.kind==="shield"){st.shield=show&&show.prop&&show.prop[1]<-6?"up":true;st.shieldHand=hnd;st.prop="hands";return;}   /* your object up above the shoulders: guarding */
-    if(it.kind==="hold"){var a=show&&show.pang!==undefined&&show.pang!==null?show.pang:last&&last.h?Math.atan2(last.h[1]-last.sy,last.h[0]-last.sx):-0.6;   /* the way your object points; no object: along the arm */
+    /* the way your object points; no object found: straight on from your forearm, so it still swings with your arm (it used to sit at one angle) */
+    if(it.kind==="hold"){var a=show&&show.pang!==undefined&&show.pang!==null?show.pang:null;
+      if(a===null&&show&&show.fang&&show.reach){if(!hnd){var ex=function(h,sd){return Math.hypot(h[0]-sd*6.5,h[1]+4.5);};hnd=ex(show.reach[0],-1)>ex(show.reach[1],1)?"L":"R";}   /* no object: the hand that's reaching out holds it */
+        a=show.fang[hnd==="L"?0:1];}
+      if(a===null)a=last&&last.h?Math.atan2(last.h[1]-last.sy,last.h[0]-last.sx):-0.6;
       st.prop="gear";st.gear={cls:it.cls||c,a:a,col:TEAM,hand:hnd};}else st.prop="hands";}
   function heldDraw(g,it,c,X,Y,s,now){var P=ART.PUSH;try{
     if(it.kind==="throw"){if(it.pk==="disc")P.drawDisc(g,X,Y,s,now,0);else if(it.pk==="stick")P.drawStick(g,X,Y,s,now,0);else if(it.pk==="gtoss")P.drawGtoss(g,X,Y,s,0,-1,now,TEAM,0);else if(it.pk==="kbolt")P.drawKbolt(g,X,Y,s,0,-1,0,0);
@@ -442,7 +456,7 @@ async function partyOn(on){PARTY=!!on;document.body.classList.toggle("party",PAR
   if(!PARTY){sm={};cal={leg:0,arm:0,hipY:null,hipX:null,e0:null,r0:null};P=null;}
   say(PARTY?"Party: everyone in view gets a character. Step back so the camera sees all of you, feet too.":"");}
 $("bParty").onclick=function(){askMotion();partyOn(!PARTY);};
-window.ukPartyTest=function(stub){landmarker=stub;camOn=true;partyOn(true);};window.ukSideTest=function(g,b){GAM=g;BET=b;sideCheck();return SIDE;};   /* tests: a fake pose model */
+window.ukPartyTest=function(stub){landmarker=stub;camOn=true;partyOn(true);};window.ukMocapTest=function(stub){landmarker=stub;camOn=true;};window.ukSideTest=function(g,b){GAM=g;BET=b;sideCheck();return SIDE;};   /* tests: a fake pose model */
 var SIDE=0,GAM=null,BET=null;   /* SIDE: how far the page is turned (90 / -90), from the motion sensor when the screen doesn't turn itself */
 function sideCheck(){var want=0;
   if(PARTY&&GAM!=null&&innerHeight>innerWidth&&Math.abs(GAM)>55&&Math.abs(BET)<40)want=GAM<0?90:-90;   /* top of the phone to the left -> turn the page clockwise */
@@ -500,7 +514,7 @@ function frame(now){requestAnimationFrame(frame);if(camOn&&!PICKING)watchdog(now
   if(camOn&&landmarker&&vid.readyState>=2){var ts=Math.max(lastTs+1,Math.round(now));lastTs=ts;
     try{var res=landmarker.detectForVideo(vid,ts),raw=res&&res.landmarks&&res.landmarks[0];
       if(raw){var L=lmk(raw,vid.videoWidth,vid.videoHeight);var np=toPose(L);
-        PROP.pt=findProp();if(np&&PROP.pt){var k=9/Math.max(1,cal.arm),pX=PROP.pt.x*vid.videoWidth,pY=PROP.pt.y*vid.videoHeight;var shm=mid(L[11],L[12]);np.prop=[(pX-shm.x)*k,-4.5+(pY-shm.y)*k];
+        PROP.pt=findProp(raw);if(np&&PROP.pt){var k=9/Math.max(1,cal.arm),pX=PROP.pt.x*vid.videoWidth,pY=PROP.pt.y*vid.videoHeight;var shm=mid(L[11],L[12]);np.prop=[(pX-shm.x)*k,-4.5+(pY-shm.y)*k];
           /* the object's angle, pointing away from the hand holding it (the nearer hand), so swinging it swings the weapon */
           var hd=[np.reach[0],np.reach[1]].map(function(h){return Math.hypot(h[0]-np.prop[0],h[1]-np.prop[1]);}),hi=hd[0]<hd[1]?0:1,hh=np.reach[hi];np.propHand=hi;
           if(PROP.pt.long){var ca=Math.cos(PROP.pt.ang),sa=Math.sin(PROP.pt.ang),ddx=np.prop[0]-hh[0],ddy=np.prop[1]-hh[1];np.pang=(ca*ddx+sa*ddy>=0)?PROP.pt.ang:PROP.pt.ang+Math.PI;}
