@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.818 — Swings that feel 3D (motion capture)
+- Behind / in front: reach back behind your body (wind-up) and the weapon goes behind the character's body (heroes: the arm too); bring it across in front of you and it's drawn over the body.
+- Foreshortening: point the weapon (or your forearm) straight at the camera, or away: it gets shorter, like it's coming out of the screen; side-on it's full length. With Detect prop, your object's own length drives it.
+- The weapon stays in the hand that's reaching, counting reaching towards the camera too.
+- ✨ Trails button (off to start): a pale streak along the path the weapon just swept on fast swings. Remembered.
+
 ## v1.82.817 — Knees bend in squats (for real this time)
 - Motion capture, facing the camera, squat: regular characters' knees bow out past the shirt (strongly in a deep squat), heroes with legs (e.g. the Bouncer) bend at both depths. A real squat moves your knees out a little too, which used to switch the bend off.
 
