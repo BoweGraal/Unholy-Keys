@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.812 — Resonator buff
+- Beat Battle as the Resonator (Bassline): the swing hits harder (26, was 22) and reaches a little further (2.2 tiles): about 87 damage a second held, the most of any close-range damage hero.
+- Tune up 95 (was 70), Frequency dash 55 (was 40), Resonance 45 per wave (was 30; 225 over all five). The hero info shows the new numbers.
+
 ## v1.82.811 — Camera stops freezing on open
 - Motion capture on iPhone: Camera on → the picture keeps moving (the watchdog from 1.82.810 restarted a working camera every few seconds, because an iPhone's live-video clock doesn't tick; it now counts real camera frames, and only reopens once if none come for 4 s).
 - With 0.5×, the front camera opens the front ultra-wide lens again (the setup that worked); Flip front ↔ back still works, letting the old camera go first.
