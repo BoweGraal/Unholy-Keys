@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.821 — Shop exit mats
+- Arcade, Garage and Stage shop: the mat you come in on says EXIT. Stand on it and tap Look (it says Exit), or walk off it and back onto it: back to the jam room.
+
 ## v1.82.820 — Resting stances + prop tracking line
 - Beat Battle: stand still for half a second and your hero eases into their own rest pose (move or attack and it snaps back out):
   - Ready to strike: Blade dancer (daggers up, low and wide), Drummer (sticks up), Resonator (fork raised), Pyro tech (sparkler raised), Punk (lance levelled, wide), Bassist (maul cocked), Pit boss (amp-gun up), Conductor (baton poised), Lighting tech.

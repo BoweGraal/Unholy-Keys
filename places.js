@@ -156,7 +156,13 @@
   /* ================= start ================= */
   function start(){try{look=ART.looks.unpack(localStorage.getItem("uk_look"));}catch(e){}if(!look)try{look=ART.looks.random();}catch(e){}
     var o=P==="garage"?garage():P==="stage"?stageShop():arcade();o.look=look;o.actIdle="Look";o.back={label:"Venue",go:function(){location.href="venue.html";}};
-    W=WORLD.create(o);if(o.chip)W.chip();window.addEventListener("ukperf",function(){W.chip();});window.ukPlace=function(){return{p:P,notes:notes(),pink:notes("pink"),blue:notes("blue"),tokens:tokens(),me:{x:Math.round(W.me.x),y:Math.round(W.me.y)},near:W.near()&&W.near().label};};window.ukPlaceW=W;
+    /* the mat you come in on is the way out (Brian, Dec 18): an EXIT sign over it; tap Look on it, or walk back onto it, to go back to the jam room */
+    var goOut=function(){location.href="venue.html";},ex={x:o.w/2,y:o.h-20,r:18,dy:8,label:"Exit",exit:true};o.spots=(o.spots||[]).concat([ex]);
+    var oa=o.onAct;o.onAct=function(sp){if(sp&&sp.exit){goOut();return;}if(oa)oa(sp);};
+    var of=o.floor;o.floor=function(g,now,api){if(of)of(g,now,api);var R=api.R;R(o.w/2-17,o.h-8,34,8,"#7F77DD");R(o.w/2-17,o.h-8,34,1,"#B9B2FF");try{ART.pixText(g,"EXIT",o.w/2,o.h-6,1,Math.floor(now/500)%2?"#FFE83D":"#fff","center","#2a1f4a");}catch(e){}};
+    W=WORLD.create(o);if(o.chip)W.chip();
+    /* walking back onto the mat (after you've stepped off it) leaves too */
+    var exArm=false;setInterval(function(){if(!W||!W.me)return;var d=Math.hypot(W.me.x-o.w/2,W.me.y-(o.h-12));if(d>36)exArm=true;else if(exArm&&d<9)goOut();},120);window.addEventListener("ukperf",function(){W.chip();});window.ukPlace=function(){return{p:P,notes:notes(),pink:notes("pink"),blue:notes("blue"),tokens:tokens(),me:{x:Math.round(W.me.x),y:Math.round(W.me.y)},near:W.near()&&W.near().label};};window.ukPlaceW=W;
     window.ukPlaceOpen=function(k){if(P==="stage"){stagePanel(BOOTHS.filter(function(b){return b.k===k;})[0]||BOOTHS[0]);return;}if(P==="arcade"){if(k==="cap")capsulePanel();else counterPanel();}else garagePanel(STATIONS.filter(function(s){return s.k===k;})[0]||STATIONS[0]);};}   /* tests */
   if(document.readyState==="complete")setTimeout(start,200);else addEventListener("load",function(){setTimeout(start,200);});
 })();
