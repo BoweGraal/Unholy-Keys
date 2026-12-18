@@ -1688,6 +1688,14 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.834 — Practice menu: pick a game, then its settings
+- Main menu → Practice (or Start game / Dance): **screen 1 is just the games.**
+  - The kinds of game sit on top in a 3-wide grid (Rhythm, Dance, Ride & race, Water, Team, Party).
+  - That kind's games sit below as big buttons, two across. The game you last played is highlighted.
+- **Tap a game → screen 2** shows that game's name with a **◀ Games** button, then the song list, song from computer, Add YouTube songs, countdown, level, song effects, team size, game length, maps and Chart, with a big full-width **Start round** at the bottom.
+- ◀ Games (or Esc / B) goes back to the games; Esc on the games screen closes the menu.
+- Opening the menu from its buttons always starts on the games. When a round ends and the menu comes back by itself, it stays on that game's settings so you can play again quickly.
+
 ## v1.82.833 — Beat Battle name sweep
 - Beat Battle's top bar says **RED · PUSH THE AMP →** (BLUE: ← PUSH THE AMP). It said PUSH IT, the game's old name.
 - Every player-facing title, menu, picker and card already said Beat Battle. This sweep renamed the last "Push the beat" / "Push it" left in the code notes and server comments, so the old names are gone from the code.
