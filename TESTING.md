@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.835 — Practice menu: games in their own box
+- Practice → the games screen: the kinds (Rhythm, Dance, Ride & race, Water, Team, Party) sit on top, and that kind's games sit below them inside their own gold-bordered box, so the two rows are easy to tell apart.
+
 ## v1.82.834 — Practice menu: pick a game, then its settings
 - Main menu → Practice (or Start game / Dance): **screen 1 is just the games.**
   - The kinds of game sit on top in a 3-wide grid (Rhythm, Dance, Ride & race, Water, Team, Party).
