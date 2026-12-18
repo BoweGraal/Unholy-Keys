@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.824 — Ski on the TV and performer screen
+- Host a room and start Ski, then look at the performer view (or a TV link):
+  - The start at the top of the run is a wooden deck with railings and a red START banner (it was a big dark checkered box).
+  - The camera follows the leading skier down the run instead of staying at the start, and there's no stray skier for the TV itself.
+  - The live board sits under the corner Jumbotron instead of on top of it.
+
 ## v1.82.823 — Bots keep their space on the jam floor
 - Practice or a room with bots, between games: the bots walk around without standing on top of each other or on you. If someone is on their spot they stop a body's width away and soon walk somewhere else.
 
