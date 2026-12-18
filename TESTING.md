@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.840 — Beat Battle track: where each team pushes
+- **Colour-coded halves:** the track is split at the middle. The half that runs to BLUE's end is RED's (red-tinted rails and sleepers), and the half that runs to RED's end is BLUE's (blue-tinted). The stretch the amp has been pushed still lights up in the leading team's colour on top.
+- **Arrows:** red chevrons slide along RED's half toward BLUE's end, and blue chevrons along BLUE's half toward RED's end, so you can see which way your team pushes from anywhere on the track.
+- **The exact goal:** each end has a gate in the colour of the team that must reach it. It has two posts, a pulsing line across the rails at the exact end, a glow, and a banner reading **RED PUSHES HERE** / **BLUE PUSHES HERE**. The checkered flags are still there.
+- **Escort maps:** the whole track is in the attackers' colour, with their arrows toward their goal and only their gate shown.
+
 ## v1.82.839 — Couch fixes: your one controller stays player 1; no leftover BOT P2
 - **One controller plugged in:** it's always player 1's. Before, if you'd clicked with the mouse in the last 20 s (the READY button, say), pressing A on your controller added you as a second player ("P2"), so you ended up playing someone else.
   - With two or more controllers, the extra ones still join with A or Start as before.
