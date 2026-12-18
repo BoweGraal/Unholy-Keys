@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.813 — Punk and Raver buffs
+- Punk (Road Warrior): mic-stand thrusts 26 / 26 / 42 (were 24 / 24 / 38), about 58 damage a second; Feedback super 90 damage and a 1.2 s stun (was 60, 1 s). The Obsidian lancer (single player) is unchanged.
+- Raver (Pulse): Glow toss heals 28 / hurts 18 (was 24 / 14); Glow ring heals 9 a second (was 6); Rave heals 24 a second (was 20). Light trail unchanged (it works: about 90 healing to a teammate following her for 4 s).
+
 ## v1.82.812 — Resonator buff
 - Beat Battle as the Resonator (Bassline): the swing hits harder (26, was 22) and reaches a little further (2.2 tiles): about 87 damage a second held, the most of any close-range damage hero.
 - Tune up 95 (was 70), Frequency dash 55 (was 40), Resonance 45 per wave (was 30; 225 over all five). The hero info shows the new numbers.
