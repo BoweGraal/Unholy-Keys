@@ -1688,6 +1688,14 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.827 — Own art for four synth instruments
+- Pick each of these and play a few notes; each should look like nothing else in the game:
+  - **Lead: Square:** a little orange monosynth with a green scope behind it drawing a square wave (faster on higher notes).
+  - **Lead: Calliope:** a red-and-gold circus calliope with a row of brass steam whistles; the whistle for the note puffs steam. (It used to be the church organ's pipes.)
+  - **Lead: Charang:** a synth guitar, a dark wedge with cyan and pink neon trim and three pads that light as you play. (It used to be the metal guitar.)
+  - **Synth Bass 1 and 2:** a short silver keyboard with a bass box beside it: six big knobs and red step lights running along it. (It used to be the plain synth.)
+- NES Square, the pads and Church Organ keep their old art.
+
 ## v1.82.826 — Someone leaving a hosted Beat Battle gets a stand-in bot
 - Host a room with room bots OFF, start Beat Battle with 2+ people, and have one leave mid-match (close the page, or a couch player holds View/Share to leave): a bot named 🤖 <their name> takes their place: same team, hero, health and spot. Their team sees "<NAME> LEFT · A BOT TAKES OVER". The stand-in leaves when the match ends.
 - With room bots on, nothing changes (the room's fill bots already cover it).
