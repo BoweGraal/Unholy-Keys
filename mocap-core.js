@@ -106,11 +106,13 @@ async function openCam(front,wide,devId){var base={width:{ideal:640},height:{ide
   if(devId){try{var sd=await md.getUserMedia({video:Object.assign({deviceId:{exact:devId}},base),audio:false}),gw=false;
       if(wide){try{var t0=sd.getVideoTracks()[0],c0=t0.getCapabilities&&t0.getCapabilities();if(c0&&c0.zoom&&c0.zoom.min<1){await t0.applyConstraints({advanced:[{zoom:c0.zoom.min}]});gw=true;}}catch(e){}}
       return{stream:sd,wide:gw};}catch(e){CAMID="";try{localStorage.removeItem("uk_cam");}catch(x){}}}   /* that camera's gone (unplugged): the usual one */
-  function uw(){return md.enumerateDevices().then(function(L){return L.filter(function(d){return d.kind==="videoinput"&&/ultra ?wide|0[.,]5/i.test(d.label||"");})[0]||null;}).catch(function(){return null;});}
-  var st=null,got=false,dev=wide&&!front?await uw():null;
+  /* the ultra-wide lens ON THE SIDE ASKED FOR (Brian, Dec 17: newer iPhones list a "Front Ultra Wide Camera" first, so the back camera
+     and Flip kept landing on the front lens) */
+  function uw(fr){return md.enumerateDevices().then(function(L){return L.filter(function(d){var lb=d.label||"";return d.kind==="videoinput"&&/ultra ?wide|0[.,]5/i.test(lb)&&(fr?/front|user|face/i.test(lb):!/front|user|face/i.test(lb));})[0]||null;}).catch(function(){return null;});}
+  var st=null,got=false,dev=wide?await uw(front):null;
   if(dev){try{st=await md.getUserMedia({video:Object.assign({deviceId:{exact:dev.deviceId}},base),audio:false});got=true;}catch(e){st=null;}}
   if(!st)st=await md.getUserMedia({video:Object.assign({facingMode:front?"user":"environment"},base),audio:false});
-  if(wide&&!got&&!front){var d2=await uw();if(d2){try{var s2=await md.getUserMedia({video:Object.assign({deviceId:{exact:d2.deviceId}},base),audio:false});st.getTracks().forEach(function(t){t.stop();});st=s2;got=true;}catch(e){}}}   /* the first time, the lens names only show up after the camera is allowed */
+  if(wide&&!got){var d2=await uw(front);if(d2){try{var s2=await md.getUserMedia({video:Object.assign({deviceId:{exact:d2.deviceId}},base),audio:false});st.getTracks().forEach(function(t){t.stop();});st=s2;got=true;}catch(e){}}}   /* the first time, the lens names only show up after the camera is allowed */
   if(wide&&!got){try{var tr=st.getVideoTracks()[0],cap=tr.getCapabilities&&tr.getCapabilities();if(cap&&cap.zoom&&cap.zoom.min<1){await tr.applyConstraints({advanced:[{zoom:cap.zoom.min}]});got=true;}}catch(e){}}
   return{stream:st,wide:got};}
 var WIDE=true,wideGot=false;
