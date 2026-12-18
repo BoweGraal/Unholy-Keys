@@ -459,7 +459,7 @@ function totalsList(r) {
   out.sort(function(a, b) { return b.pts - a.pts || b.wins - a.wins; });
   return out.slice(0, 10);
 }
-function roundStop(r) { var rd = r.round; if (!rd) return; clearInterval(rd.tick); clearTimeout(rd.timer); clearTimeout(rd.spotTimer); clearTimeout(rd.tugTimer); clearTimeout(rd.tugSend); rd.tick = rd.timer = rd.spotTimer = null; (rd.battleTimers || []).forEach(clearTimeout); rd.battleTimers = []; if (rd.push && rd.push.timer) { clearInterval(rd.push.timer); rd.push.timer = null; } if (rd.ctf && rd.ctf.timer) { clearInterval(rd.ctf.timer); rd.ctf.timer = null; } if (r.ctfBot) BOTS.ctfEnd(r.ctfBot.room); }   /* the bot that evened up a CTF game leaves with it */
+function roundStop(r) { var rd = r.round; if (!rd) return; clearInterval(rd.tick); clearTimeout(rd.timer); clearTimeout(rd.spotTimer); clearTimeout(rd.tugTimer); clearTimeout(rd.tugSend); rd.tick = rd.timer = rd.spotTimer = null; (rd.battleTimers || []).forEach(clearTimeout); rd.battleTimers = []; if (rd.push && rd.push.timer) { clearInterval(rd.push.timer); rd.push.timer = null; } if (rd.ctf && rd.ctf.timer) { clearInterval(rd.ctf.timer); rd.ctf.timer = null; } if (r.ctfBot) BOTS.ctfEnd(r.ctfBot.room); if (r.subBots && r.subBots.length) { var sbc = r.subBots[0].room; setImmediate(function() { BOTS.subEnd(sbc); }); } }   /* stand-ins for people who left a Beat Battle match go with it */   /* the bot that evened up a CTF game leaves with it */
 /* free dance: partway through the song, take who's dancing, shuffle them, and plan their spotlight turns */
 function spotLock(code) {
   var r = rooms[code], rd = r && r.round; if (!rd || rd.phase !== "play" || rd.spot) return;
@@ -726,7 +726,7 @@ var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.824";
+var VERSION = "1.82.825";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);
@@ -1468,6 +1468,14 @@ function onClose(ws) {
     }, PERFORMER_GRACE);
   }
   if (ws.role === "viewer" && rooms[ws.room]) {
+    var sub = null, rS = rooms[ws.room], rdS = rS.round, cS = rdS && rdS.push;   /* leaving a Beat Battle match: note where they were, for a stand-in */
+    if (!ws.bot && !ws.watch && cS && (cS.humans ? cS.humans[ws.viewerId] : cS.st.teams[ws.viewerId] !== undefined) && (rdS.phase === "play" || rdS.phase === "countdown") && !rS.botFill) {
+      var vS = rS.viewers.get(ws.viewerId) || {}, stS = cS.st, idS = ws.viewerId, o = {};
+      ["teams", "cls", "hp", "sup", "score", "kos", "load", "dead"].forEach(function(f) { if (stS[f] && stS[f][idS] !== undefined) o[f] = stS[f][idS]; });
+      if (stS.pos && stS.pos[idS]) o.pos = stS.pos[idS].slice(0, 2);
+      if (o.teams !== undefined) sub = { name: vS.name, look: vS.look, color: vS.color, st: o, from: idS };
+      if (cS.humans) delete cS.humans[idS]; ["teams", "cls", "hp", "sup", "pos", "dead", "score", "kos", "load"].forEach(function(f) { if (stS[f]) delete stS[f][idS]; }); if (rS.match && rS.match.teams) delete rS.match.teams[idS];
+    }
     rooms[ws.room].viewers.delete(ws.viewerId);
     if (rooms[ws.room].perfGuest === ws.viewerId) { rooms[ws.room].perfGuest = null; if (rooms[ws.room].perfHostId === ws.viewerId) rooms[ws.room].perfHostId = null; }   /* the guest performer left */
     broadcast(ws.room, { type: "viewer-leave", id: ws.viewerId });
@@ -1475,6 +1483,7 @@ function onClose(ws) {
     var r = rooms[ws.room];
     if (r && r.performer) send(r.performer, { type: "viewer-count", count: r.viewers.size });
     if (r && r.botFill && !ws.bot) { var lc = ws.room; setImmediate(function() { BOTS.rebalance(lc); }); }
+    if (sub) { var lcS = ws.room; setImmediate(function() { var b = BOTS.pushSub(lcS, sub), rr = rooms[lcS], cc = rr && rr.round && rr.round.push; if (b && cc) pushSend(lcS, cc, [{ k: "takeover", id: b.viewerId, from: sub.from, name: sub.name || "", cls: cc.st.cls[b.viewerId], t: cc.st.teams[b.viewerId], bot: 1 }].concat(sub.st.pos ? [{ k: "warp", id: b.viewerId, x: +sub.st.pos[0].toFixed(2), y: +sub.st.pos[1].toFixed(2) }] : [])); }); }   /* no fill bots in this room: a stand-in still takes their place in the match */
     if (r && r.pPlayer === ws) { r.pPlayer = null; var lc2 = ws.room; if (r.pbotOn) setImmediate(function() { BOTS.perfBot(lc2, true); }); else if (r.performer) send(r.performer, { type: "pbot-info", on: false, playing: false }); }   /* stopped playing: the bot takes over again */   /* someone left: a bot can take their place */
   }
 }

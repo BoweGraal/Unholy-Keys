@@ -1688,6 +1688,9 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.825 — Soccer Kart in Watch bots keeps going
+- Main menu → Watch bots → Soccer Kart, 1-minute matches: every match now ends when its clock hits 0:00 and the next one starts. Before, only the first match could ever end; from the second one on the clock sat at 0:00 forever.
+
 ## v1.82.824 — Ski on the TV and performer screen
 - Host a room and start Ski, then look at the performer view (or a TV link):
   - The start at the top of the run is a wooden deck with railings and a red START banner (it was a big dark checkered box).

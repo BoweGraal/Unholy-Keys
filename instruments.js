@@ -15,7 +15,7 @@
     "acoustic","electric","metal","jazzguitar","bass","banjo","sitar","shamisen","violin","cello","contrabass","harp",
     "trumpet","trombone","horn","tuba","sax","flute","clarinet","bassoon","panflute","ocarina","harmonica","bagpipe",
     "mallets","glock","steeldrum","kalimba","musicbox","drum","drumkit","timpani","zither","voice","choir","whistle","bottle","bells","glasses","djdeck",
-    "oboe","recorder","shanai","shakuhachi","viola","strings","brass","xylophone","marimba","vibraphone","harmonium","clavinet","celesta","sampler","fxrack","koto","dantranh","strumstick"];   /* no two instruments drawn the same (Brian, Dec 17) */
+    "oboe","recorder","shanai","shakuhachi","viola","strings","brass","xylophone","marimba","vibraphone","harmonium","clavinet","celesta","sampler","fxrack","koto","dantranh","strumstick","squarelead","calliope","charang","synthbass"];   /* no two instruments drawn the same (Brian, Dec 17) */
 
   /* ---- which art for which instrument ---- */
   var RULES=[
@@ -30,8 +30,8 @@
     [/music.?box|celesta|lofi-bell/,"musicbox"],[/kalimba|mbira/,"kalimba"],
     [/steel.?drum/,"steeldrum"],[/glock/,"glock"],[/xylo|marimba|vibraphone|balafon|vibes|mallet|fm.?bell|edm-bell/,"mallets"],
     [/\bedm-|supersaw|acid.?303|daft.?punk|deadmau5|trance.?lead|\bstrobe\b/,"djdeck"],   /* the EDM synths: a DJ booth */
-    [/church|pipe.?organ|renaissance.?organ|calliope/,"pipeorgan"],[/organ/,"organ"],
-    [/bass.?di\b/,"bass"],[/synth.?bass|sub.?bass/,"synth"],[/pad\b|\bpad:/,"synth"],
+    [/calliope/,"calliope"],[/church|pipe.?organ|renaissance.?organ/,"pipeorgan"],[/organ/,"organ"],
+    [/bass.?di\b/,"bass"],[/synth.?bass|sub.?bass/,"synthbass"],[/pad\b|\bpad:/,"synth"],
     [/timpani/,"timpani"],[/taiko|tom\b|melodic.?tom|synth.?drum|woodblock|orchestra.?hit|perc/,"drum"],
     [/koto|dan.?tranh|dulcimer|psaltery|zither/,"zither"],[/shamisen|sanshin/,"shamisen"],[/sitar/,"sitar"],[/banjo|strumstick|\blute\b(?!.*harpsichord)/,"banjo"],
     [/harpsichord|clavinet|clav\b/,"harpsichord"],[/harp/,"harp"],
@@ -41,10 +41,10 @@
     [/blown.?bottle|bottle/,"bottle"],[/pan.?flute/,"panflute"],[/ocarina/,"ocarina"],[/whistl/,"whistle"],[/flute|piccolo|chiff/,"flute"],
     [/harmonica/,"harmonica"],[/bagpipe/,"bagpipe"],[/accordion|harmonium|bandoneon/,"accordion"],
     [/slap|finger.?bass|pick.?bass|fretless|bass.?guitar|bass-electric|bass.?di|mellow.?bass|mk-bass|\bbass\b(?!.*(synth|sub|lead))/,"bass"],
-    [/metal|distortion|hard.?rock|pinch|charang/,"metal"],[/jazz/,"jazzguitar"],
+    [/charang/,"charang"],[/metal|distortion|hard.?rock|pinch/,"metal"],[/jazz/,"jazzguitar"],
     [/overdrive|electric(?!.*(piano|grand))|clean|crunch|muted|harmonics|ambient.?guitar|rock|mkii.?guitar|fb-ambient/,"electric"],
     [/guitar|nylon|steel|spanish|bossa|fingerpick|acoustic/,"acoustic"],
-    [/chip|\bnes\b|pulse|8-?bit|square|graal/,"chip"],
+    [/lead.?.?square|square.?lead|lead_1/,"squarelead"],[/chip|\bnes\b|pulse|8-?bit|square|graal/,"chip"],
     [/lead|saw|acid|303|trance|daft|mau5|strobe|keytar|fifths/,"keytar"],
     [/wurl|rhodes|epiano|ep\d|ep-|electric.?piano|dusty|lofi-keys|cp80|electric.?grand|tx81z/,"epiano"],
     [/honky|upright|casio/,"upright"],[/piano|grand|salamander|steinway|keys\b|core/,"grand"]
@@ -122,11 +122,23 @@
     switch(kind){
 
     /* ---------- keyboards: you stand behind them; the hand goes to the key, which lights ---------- */
-    case "grand":case "upright":case "organ":case "pipeorgan":case "synth":case "epiano":case "harpsichord":case "harmonium":case "clavinet":case "celesta":case "sampler":{
-      var lo=48,nW=21,wi=whiteIdx(m),w0=whiteIdx(lo).w,ki=wi.w-w0;while(ki<0)ki+=7;while(ki>=nW)ki-=7;
+    case "grand":case "upright":case "organ":case "pipeorgan":case "synth":case "epiano":case "harpsichord":case "harmonium":case "clavinet":case "celesta":case "sampler":case "squarelead":case "calliope":case "synthbass":{
+      var lo=kind==="synthbass"?36:48,nW=kind==="synthbass"?14:kind==="squarelead"?17:21,wi=whiteIdx(m),w0=whiteIdx(lo).w,ki=wi.w-w0;while(ki<0)ki+=7;while(ki>=nW)ki-=7;
       var KW=nW*2+2,ky=y+5*p,kx0=x-(KW/2)*p;
       var body={grand:["#15121F","#2a2440"],upright:["#5a3220","#7a4a30"],organ:["#6a3a1e","#8a5a34"],pipeorgan:["#4a2a1a","#6a4028"],synth:["#2d2546","#4a3f6a"],epiano:["#1a1820","#B83A44"],harpsichord:["#8a5a2a","#C8963C"],
-        harmonium:["#5a2e16","#9a6a3a"],clavinet:["#1a1412","#C8501E"],celesta:["#6a4a2a","#E0B860"],sampler:["#CFC8B4","#8a8470"]}[kind];
+        harmonium:["#5a2e16","#9a6a3a"],clavinet:["#1a1412","#C8501E"],celesta:["#6a4a2a","#E0B860"],sampler:["#CFC8B4","#8a8470"],
+        squarelead:["#1d1a24","#E07a2a"],calliope:["#8a1e2c","#E0B860"],synthbass:["#A8A8BC","#DCDCE8"]}[kind];
+      /* Lead: Square (Brian, Dec 18: its own art): a little orange monosynth with a scope on a stalk behind it, drawing the square wave
+         while a note plays (faster for higher notes) */
+      if(kind==="squarelead")back=function(){var ph=on?Math.floor(now/70)%4:0,per=on?Math.max(3,Math.round(9-nrm(m,48,96)*6)):6;c=piece("sqscope"+(on?1:0)+ph+per,20,15,function(r){r(9,11,2,4,"#2a2440");r(0,0,20,11,"#2a2440");r(1,1,18,9,"#06140c");
+          for(var xx=0;xx<16;xx++){var hi=Math.floor((xx+ph)/per)%2===0,yy=hi?3:7;r(2+xx,yy,1,1,on?"#7CFF9A":"#2a6a3a");if(((xx+ph)%per)===0)r(2+xx,3,1,5,on?"#7CFF9A":"#2a6a3a");}});blit(g,c,x+12*p,ky-p,p,10,15,0);};
+      /* Lead: Calliope: a circus calliope, a row of brass steam whistles behind the red-and-gold keyboard; the whistle for the note puffs steam */
+      if(kind==="calliope")back=function(){var wi2=on?Math.max(0,Math.min(9,Math.round(nrm(m,48,84)*9))):-1;c=piece("calli"+wi2,44,26,function(r){r(0,22,44,4,"#8a1e2c");r(0,22,44,1,"#E0B860");
+          for(var i=0;i<10;i++){var h=8+Math.round(10*(1-i/9)),px=1+i*4.3;r(px,22-h,3,h,i===wi2?"#FFE38A":"#C8963C");r(px,22-h,1,h,"#F5D9A0");r(px-0.5,22-h,4,1,"#8a5a1e");r(px+1,24-h,1,1,"#2a1810");}});blit(g,c,x,ky-p,p,22,26,0);
+        if(wi2>=0){var px2=x+(-22+2.5+wi2*4.3)*p,top=ky-p-(26-(22-(8+Math.round(10*(1-wi2/9)))))*p;g.save();g.fillStyle="rgba(240,240,250,.8)";for(var q=0;q<4;q++){var ag=((now/600)+q/4)%1;g.globalAlpha=0.8*(1-ag);g.fillRect(Math.round(px2+Math.sin(ag*6+q)*2*p-p),Math.round(top-ag*14*p-2*p),Math.round((2+ag*3)*p),Math.round((2+ag*3)*p));}g.restore();}};
+      /* Synth Bass: a silver bass box on a table: a row of big knobs, and the step lights running along it with the beat */
+      if(kind==="synthbass")back=function(){var stp=Math.floor(now/(on?110:220))%8;c=piece("sbass"+stp+(on?1:0),30,9,function(r){r(0,0,30,9,"#8a8aa0");r(1,1,28,7,"#C8C8D8");for(var i=0;i<6;i++){r(2+i*4.5,2,3,3,"#15121F");r(3+i*4.5,2,1,1,"#F07a2a");}for(i=0;i<8;i++)r(2+i*3.5,6,2,1,i===stp&&on?"#FF3A3A":"#5a2020");});blit(g,c,x+19*p,ky+p,p,15,9,0);};
+
       /* harmonium: the bellows behind, breathing as you play; celesta: a small cabinet with gold trim; sampler (the orchestra hit): an 80s
          sampling keyboard with its green-screen monitor and light pen */
       if(kind==="harmonium")back=function(){var sq=on?Math.round(Math.abs(Math.sin(now/180))*3):0;c=piece("bellows"+sq,KW-6,12,function(r){r(0,0,KW-6,12,"#3a1e10");for(var i=0;i<6-sq;i++)r(1,1+i*2,KW-8,1,i%2?"#7a4a2a":"#C89060");r(2,10,KW-10,2,"#5a2e16");});blit(g,c,x,ky-p,p,(KW-6)/2,12,0);};
@@ -140,6 +152,9 @@
       front=function(){
         c=piece("kb-"+kind+(on?"1":"0")+ki+(wi.black?"b":""),KW,kind==="grand"||kind==="upright"?6:7,function(r){
           r(0,0,KW,7,body[0]);r(0,0,KW,2,body[1]);
+          if(kind==="squarelead"){r(2,0,4,2,"#15121F");r(3,0,2,1,on?"#7CFF9A":"#2a6a3a");for(var kq=0;kq<3;kq++)r(KW-12+kq*3,0,2,2,"#F5A050");}
+          if(kind==="synthbass"){r(0,0,KW,2,"#DCDCE8");r(2,0,6,1,"#15121F");}
+          if(kind==="calliope"){for(var gd=0;gd<KW;gd+=4)r(gd,0,2,1,"#E0B860");}
           if(kind==="synth"){for(var kn=0;kn<5;kn++)r(3+kn*4,0,2,2,on&&kn===(st.n||0)%5?"#4CC38A":"#8a80b0");r(KW-12,0,9,2,"#0d2a1a");r(KW-11,0,Math.round(7*nrm(m,36,96))+1,1,"#4CC38A");}
           if(kind==="organ"){for(var db=0;db<9;db++)r(3+db*2,0,1,1+((db*7+3)%3),["#5a3220","#15121F","#EDEDF5"][db%3]);}
           for(var k=0;k<nW;k++){var lit=on&&k===ki&&!wi.black;r(1+k*2,2,2,5,lit?"#F5D03C":k%2?"#EDEDF5":"#DCDCEA");r(2+k*2,2,1,5,"#9a96b0");}
@@ -147,7 +162,7 @@
         });
         blit(g,c,x,ky,p,KW/2,0,0);
         /* legs: an X stand, wooden legs, or a cabinet */
-        var xst=kind==="synth"||kind==="epiano"||kind==="clavinet"||kind==="sampler",legC=xst?(kind==="clavinet"?"#2a2a30":"#4d4170"):body[0];
+        var xst=kind==="synth"||kind==="epiano"||kind==="clavinet"||kind==="sampler"||kind==="squarelead",legC=xst?(kind==="clavinet"?"#2a2a30":"#4d4170"):kind==="synthbass"?"#5a5a70":body[0];
         if(xst){for(var i=0;i<8;i++){g.fillStyle=legC;g.fillRect(Math.round(x+(-9+i*2)*p),Math.round(ky+(9+i)*p),2*p,p);g.fillRect(Math.round(x+(7-i*2)*p),Math.round(ky+(9+i)*p),2*p,p);}}
         else{g.fillStyle=body[0];g.fillRect(Math.round(kx0+2*p),Math.round(ky+8*p),2*p,9*p);g.fillRect(Math.round(kx0+(KW-4)*p),Math.round(ky+8*p),2*p,9*p);}
       };
@@ -217,7 +232,7 @@
       break;}
 
     /* ---------- guitars, bass, banjo, sitar: strumming hand over the body, the other hand at the fret ---------- */
-    case "acoustic":case "electric":case "metal":case "jazzguitar":case "bass":case "banjo":case "sitar":case "shamisen":case "strumstick":{
+    case "acoustic":case "electric":case "metal":case "jazzguitar":case "bass":case "banjo":case "sitar":case "shamisen":case "strumstick":case "charang":{
       var isBass=kind==="bass",sham=kind==="shamisen",tune=isBass?[28,33,38,43]:kind==="banjo"?[50,55,59,62]:kind==="sitar"?[48,53,60,65]:sham?[48,53,60]:kind==="strumstick"?[50,57,62]:[40,45,50,55,59,64];
       var ff=fretFor(m,tune),nS=tune.length,neckL=isBass?19:kind==="sitar"?21:sham?21:kind==="strumstick"?20:16,bodyW=kind==="sitar"?13:isBass?12:sham?10:kind==="strumstick"?9:13,gr=sham?-0.9:-0.62;
       var vib=on?Math.sin(now*0.09)*(1-Math.min(1,age/1500)):0;
@@ -225,6 +240,7 @@
         var bh=bodyW,cy2=Math.floor(bh/2)+1;
         if(kind==="acoustic"||kind==="jazzguitar"){disc(6,cy2-2,5,kind==="jazzguitar"?"#C8501E":"#D8A050");disc(8,cy2+1,6,kind==="jazzguitar"?"#E87a30":"#E8B868");if(kind==="acoustic")disc(9,cy2,2,"#2a1810");else{r(6,cy2-3,1,3,"#2a1810");r(11,cy2+1,1,3,"#2a1810");}}
         else if(kind==="electric"){r(1,2,12,bh-3,"#E8505B");r(0,4,4,bh-7,"#E8505B");r(3,1,6,2,"#E8505B");r(7,cy2-2,2,4,"#15121F");r(3,cy2-1,2,3,"#EDEDF5");}
+        else if(kind==="charang"){for(var yc=0;yc<bh;yc++){var wd=13-Math.round(Math.abs(yc-cy2)*0.7);r(13-wd,yc,wd,1,"#1a2236");}r(2,cy2-2,9,1,"#3DF2FF");r(2,cy2+2,9,1,"#FF3DA8");for(var pd=0;pd<3;pd++)r(3+pd*3,cy2-1,2,2,on&&pd===(st.n||0)%3?"#F5D03C":"#4a5a7a");}   /* Lead: Charang: a synth guitar, a dark wedge with neon trim and three trigger pads */
         else if(kind==="metal"){ln(0,1,12,cy2,"#15121F");ln(0,bh,12,cy2,"#15121F");for(var yy=0;yy<bh;yy++)r(Math.abs(yy-cy2)*1.1,yy,13-Math.abs(yy-cy2)*1.1,1,"#2A2238");r(6,cy2-1,3,2,"#C8C8D8");}
         else if(isBass){r(1,2,12,bh-3,"#4A9BE8");r(0,3,3,bh-5,"#4A9BE8");r(4,1,5,2,"#4A9BE8");r(7,cy2-1,2,3,"#15121F");}
         else if(kind==="banjo"){disc(7,cy2,6,"#8a5a2a");disc(7,cy2,5,"#EDEDF5");}
@@ -235,7 +251,7 @@
         if(sham){r(bodyW-1,cy2-1,neckL,3,"#1a1210");r(bodyW-1,cy2-1,neckL,1,"#3a2a20");                                     /* a thin fretless neck */
           r(bodyW-1+neckL,cy2-2,4,4,"#1a1210");r(bodyW+neckL,cy2-4,1,2,"#F2E8D0");r(bodyW+neckL+2,cy2+2,1,2,"#F2E8D0");r(bodyW+neckL+1,cy2-4,1,2,"#F2E8D0");}   /* the peg box, three ivory pegs */
         else{r(bodyW-1,cy2-2,neckL,4,"#5a3220");for(var f=1;f<13;f+=1){var fp=(1-Math.pow(2,-f/12))/0.5;if(f%2&&f>4)continue;r(bodyW-1+neckL-Math.round(neckL*fp*0.95),cy2-2,1,4,"#B8B0C8");}
-        r(bodyW-1+neckL,cy2-3,4,6,kind==="metal"?"#15121F":"#3a2010");}
+        r(bodyW-1+neckL,cy2-3,kind==="charang"?2:4,6,kind==="metal"||kind==="charang"?"#15121F":"#3a2010");if(kind==="charang")r(bodyW-1+neckL,cy2-3,2,1,"#3DF2FF");}
         if(sham){for(var s3=0;s3<3;s3++){var hot3=on&&ff.s===s3;if(s3!==1&&!hot3)continue;r(3,cy2-1+s3+(hot3?Math.round(vib):0),bodyW+neckL-3,1,hot3?"#F5D03C":"#B8A888");}}   /* thin silk strings: the middle one, and the one sounding */
         else for(var s=0;s<Math.min(nS,4);s++){var sy=cy2-1.5+s*(3/Math.max(1,Math.min(nS,4)-1)),hot=on&&Math.round(ff.s*Math.min(nS,4)/nS)===s;
           r(5,sy+(hot?Math.round(vib):0),bodyW+neckL-4,1,hot?"#F5D03C":"#E0DCE8");}
@@ -246,7 +262,7 @@
       var sweep=on?clamp(age/110,0,1):1,sOff=(flip>0?-3+6*sweep:3-6*sweep)*(on?1:0.2);
       var strum=at(gAnch[0],gAnch[1],p,8,cy3,gr,isBass?11:sham?6:9,cy3+sOff*0.6),fret=at(gAnch[0],gAnch[1],p,8,cy3,gr,bodyW-1+neckL-Math.min(1,ff.pos/0.5)*neckL*0.95+1,cy3+(on?0:-1));
       arms(strum,fret);
-      pose.mouth=on&&age<350&&(kind==="metal");
+      pose.mouth=on&&age<350&&(kind==="metal"||kind==="charang");
       if(sham){behind=true;after=function(){
         /* the bachi: a fan-shaped plectrum, its wide blade striking the skin */
         var h=hands[0],ba=gr-0.35,dx=Math.cos(ba),dy=Math.sin(ba),nx=-dy,ny=dx;          /* the blade points up along the neck, over the skin */
@@ -595,5 +611,5 @@
       if(s2t.on&&(st.now||Date.now())<s2t.t0)s2t.on=false;
       draw(g,x+X[i],y+Y[i],p*S[i],ART.looks.random(101+i*17),kinds[i],s2t);}
   }
-  ART.INST={section:section,drawBand:drawBand,kindOf:kindOf,draw:function(g,x,y,p,look,kind,st){CUR_LOOK=look;return ART.withAdj("inst:"+kind,g,function(){var r=ART.paint.holes?ART.paint.holes("inst:"+kind,g,x,y,p,function(gg){return draw(ART.paint.replaced("inst:"+kind)?ART.paint.dummy():gg,x,y,p,look,kind,st);}):draw(g,x,y,p,look,kind,st);ART.paint.at(g,"inst:"+kind,x,y,p);return r;});},KINDS:KINDS,VERSION:"1.82.824"};
+  ART.INST={section:section,drawBand:drawBand,kindOf:kindOf,draw:function(g,x,y,p,look,kind,st){CUR_LOOK=look;return ART.withAdj("inst:"+kind,g,function(){var r=ART.paint.holes?ART.paint.holes("inst:"+kind,g,x,y,p,function(gg){return draw(ART.paint.replaced("inst:"+kind)?ART.paint.dummy():gg,x,y,p,look,kind,st);}):draw(g,x,y,p,look,kind,st);ART.paint.at(g,"inst:"+kind,x,y,p);return r;});},KINDS:KINDS,VERSION:"1.82.825"};
 })();
