@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.831 — The portable couch works on the jam floor
+- Get the couch from the prize counter, then use it on the jam floor (bag → Put down / pack up, or the quick slot): it goes down where you stand and you sit in the middle seat.
+- Anyone who stands still on one of the three seats sits on it. Practice dancers wander over now and then, flop on a side seat for 10–20 s and get up again. Nobody gets nudged off a seat by the personal-space push.
+- Walk off to get up; use it again to pack it up. Everyone in a room sees your couch (one per person; it hides during games).
+- **Server change (the couch is a new jam floor item): redeploy Render.**
+
 ## v1.82.830 — Exit game is in the menu
 - In any practice game (Beat Battle, dance games, karts…) the pink ✕ EXIT button in the top left corner is gone. Tap the key button (or Start / Esc): **✕ Exit game** is right under Resume, and it ends the game the same way.
 - In a room, the same menu item ends your game (it was "Leave this game", at the bottom).

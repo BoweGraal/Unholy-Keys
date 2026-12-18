@@ -728,7 +728,7 @@ var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.830";
+var VERSION = "1.82.831";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);
@@ -1202,7 +1202,7 @@ function onMessage(ws, raw, isBinary) {
     }
     if (msg.type === "item") {
       /* a quick-slot item used on the jam floor (the trampoline): everyone in the room sees it where it was put down */
-      if (["trampoline"].indexOf(msg.k) < 0 || !allow(ws, "item", 3, 0.2)) return;
+      if (["trampoline", "couch", "couch-off"].indexOf(msg.k) < 0 || !allow(ws, "item", 3, 0.2)) return;
       var ix = +msg.x, iy = +msg.y; if (!isFinite(ix) || !isFinite(iy)) return;
       broadcast(ws.room, { type: "item", id: ws.viewerId, k: msg.k, x: Math.max(0, Math.min(1, Math.round(ix * 1000) / 1000)), y: Math.max(0, Math.min(1, Math.round(iy * 1000) / 1000)) }, ws);
       return;
