@@ -101,7 +101,7 @@ function loop(now){if(!loopOn)return;requestAnimationFrame(loop);if(!camOn||!lan
    list, named once you've allowed the camera), or the lowest zoom the camera allows (Android). Returns {stream, wide: got it} */
 /* laptops and PCs (Brian, Dec 17): the built-in camera works as the "front" one; with more than one (a USB webcam) pick it by id */
 function listCams(){if(!(navigator.mediaDevices&&navigator.mediaDevices.enumerateDevices))return Promise.resolve([]);return navigator.mediaDevices.enumerateDevices().then(function(L){return L.filter(function(d){return d.kind==="videoinput";}).map(function(d,i){return{id:d.deviceId,label:d.label||("Camera "+(i+1))};});}).catch(function(){return[];});}
-var CAMID="";try{CAMID=localStorage.getItem("uk_cam")||"";}catch(e){}
+var CAMID="";try{CAMID=localStorage.getItem("uk_cam")||"";if(matchMedia("(pointer:coarse)").matches){CAMID="";localStorage.removeItem("uk_cam");}}catch(e){}   /* a phone always opens on its front (selfie) camera; the saved pick is for computers with a USB camera */
 async function openCam(front,wide,devId){var base={width:{ideal:640},height:{ideal:480}},md=navigator.mediaDevices;devId=devId===undefined?CAMID:devId;
   if(devId){try{var sd=await md.getUserMedia({video:Object.assign({deviceId:{exact:devId}},base),audio:false}),gw=false;
       if(wide){try{var t0=sd.getVideoTracks()[0],c0=t0.getCapabilities&&t0.getCapabilities();if(c0&&c0.zoom&&c0.zoom.min<1){await t0.applyConstraints({advanced:[{zoom:c0.zoom.min}]});gw=true;}}catch(e){}}
@@ -109,15 +109,21 @@ async function openCam(front,wide,devId){var base={width:{ideal:640},height:{ide
   /* the ultra-wide lens ON THE SIDE ASKED FOR (Brian, Dec 17: newer iPhones list a "Front Ultra Wide Camera" first, so the back camera
      and Flip kept landing on the front lens) */
   function uw(fr){return md.enumerateDevices().then(function(L){return L.filter(function(d){var lb=d.label||"";return d.kind==="videoinput"&&/ultra ?wide|0[.,]5/i.test(lb)&&(fr?/front|user|face/i.test(lb):!/front|user|face/i.test(lb));})[0]||null;}).catch(function(){return null;});}
-  var st=null,got=false,dev=wide?await uw(front):null;
+  var st=null,got=false,dev=wide&&!front?await uw(false):null;   /* the front camera is asked for plainly ("user"): naming the front ultra-wide lens froze it on iPhone, and the phone already gives the wide one */
   if(dev){try{st=await md.getUserMedia({video:Object.assign({deviceId:{exact:dev.deviceId}},base),audio:false});got=true;}catch(e){st=null;}}
   if(!st)st=await md.getUserMedia({video:Object.assign({facingMode:front?"user":"environment"},base),audio:false});
-  if(wide&&!got){var d2=await uw(front);if(d2){try{var s2=await md.getUserMedia({video:Object.assign({deviceId:{exact:d2.deviceId}},base),audio:false});st.getTracks().forEach(function(t){t.stop();});st=s2;got=true;}catch(e){}}}   /* the first time, the lens names only show up after the camera is allowed */
+  /* the first time, the lens names only show up after the camera is allowed: switch to the ultra-wide now, unless that's the camera we
+     already have (newer iPhones hand you the front ultra-wide for "user"); and let go of the first camera BEFORE opening the second,
+     or an iPhone freezes the picture (Brian, Dec 17) */
+  if(wide&&!got&&!front){var d2=await uw(false),curId="";try{curId=st.getVideoTracks()[0].getSettings().deviceId||"";}catch(e){}
+    if(d2&&d2.deviceId===curId)got=true;
+    else if(d2){st.getTracks().forEach(function(t){t.stop();});try{st=await md.getUserMedia({video:Object.assign({deviceId:{exact:d2.deviceId}},base),audio:false});got=true;}
+      catch(e){st=await md.getUserMedia({video:Object.assign({facingMode:front?"user":"environment"},base),audio:false});}}}   /* the first time, the lens names only show up after the camera is allowed */
   if(wide&&!got){try{var tr=st.getVideoTracks()[0],cap=tr.getCapabilities&&tr.getCapabilities();if(cap&&cap.zoom&&cap.zoom.min<1){await tr.applyConstraints({advanced:[{zoom:cap.zoom.min}]});got=true;}}catch(e){}}
   return{stream:st,wide:got};}
 var WIDE=true,wideGot=false;
 async function start(o){o=o||{};vid=o.video||vid;if(o.front!==undefined)FRONT=!!o.front;
-  if(stream)stream.getTracks().forEach(function(t){t.stop();});
+  if(stream){stream.getTracks().forEach(function(t){t.stop();});stream=null;try{vid.pause();vid.srcObject=null;}catch(e){}await new Promise(function(r){setTimeout(r,250);});}   /* swapping cameras: let go first, or the picture can freeze */
   if(o.wide!==undefined)WIDE=!!o.wide;var oc=await openCam(FRONT,WIDE);stream=oc.stream;wideGot=oc.wide;
   vid.srcObject=stream;vid.muted=true;vid.setAttribute("playsinline","");await vid.play();await loadModel();reset();camOn=true;msg="Step back until your whole body fits, feet too";
   if(!loopOn){loopOn=true;requestAnimationFrame(loop);}}
