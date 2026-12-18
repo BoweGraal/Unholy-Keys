@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.814 — Bag opens on its categories
+- Open the Bag: under your character and quick slot, a grid of category tiles (Instruments, Dances, Clothes, Fishing, Lumber, Mining, Tools, Items, Gear, Tokens & keys), each with a picture and how many items, empty ones dimmed. No items on this page.
+- Tap a tile: that category's items open, with "← Bag" to go back to the tiles.
+- Anything that opens the bag on a set category (e.g. Gear from the jam room) still goes straight there.
+
 ## v1.82.813 — Punk and Raver buffs
 - Punk (Road Warrior): mic-stand thrusts 26 / 26 / 42 (were 24 / 24 / 38), about 58 damage a second; Feedback super 90 damage and a 1.2 s stun (was 60, 1 s). The Obsidian lancer (single player) is unchanged.
 - Raver (Pulse): Glow toss heals 28 / hurts 18 (was 24 / 14); Glow ring heals 9 a second (was 6); Rave heals 24 a second (was 20). Light trail unchanged (it works: about 90 healing to a teammate following her for 4 s).

@@ -70,7 +70,7 @@ window.UKINV=(function(){
   var STACK=1;   /* things without a stack size: you keep one */
   function blank(){return{v:1,items:{},wear:{}};}
   function load(){var d=null;try{d=JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){}d=d&&d.items?d:blank();d.wear=d.wear||{};
-    /* the event center prize was first kept in uk_items (v1.82.813): move it in once */
+    /* the event center prize was first kept in uk_items (v1.82.814): move it in once */
     try{var old=JSON.parse(localStorage.getItem("uk_items")||"null");if(old){if(old.shirt_ec&&!d.items.shirt_ec)d.items.shirt_ec={n:1,first:Date.now()};if(old.tokens)d.items.token={n:((d.items.token&&d.items.token.n)|0)+(old.tokens|0),first:Date.now()};localStorage.removeItem("uk_items");save(d);}}catch(e){}
     return d;}
   function save(d){try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
@@ -197,27 +197,31 @@ window.UKINV=(function(){
     "#ukinv .sl.empty{cursor:default;opacity:.45}#ukinv .dt{width:200px;flex:none;font:13px Tiny5,monospace}#ukinv .dt h3{font:13px Silkscreen,monospace;color:#fff;margin:6px 0}#ukinv .dt canvas{width:72px;height:72px;image-rendering:pixelated;background:#0b0814;border:2px solid #2a2244}"+
     "#ukinv .me{display:flex;gap:12px;align-items:center;padding:10px 12px;border-bottom:2px solid #2a2244;flex:none}#ukinv .mecv{width:80px;height:100px;image-rendering:pixelated;background:#0b0814;border:2px solid #2a2244;flex:none}#ukinv .mei{display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}"+
     "#ukinv .qs{border:2px dashed #F5C518;padding:6px 8px}#ukinv .qsl{font:10px Silkscreen,monospace;color:#F5C518;margin-bottom:4px}#ukinv .qsb{display:flex;align-items:center;gap:8px;font:13px Tiny5,monospace;min-height:28px}#ukinv .qsb canvas{width:24px;height:24px;image-rendering:pixelated}#ukinv .qse{color:#7d74a8}#ukinv button.sm{padding:5px 8px;font-size:10px;background:#2a2244;color:#F5C518}"+
+    "#ukinv .cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;padding:14px;overflow:auto}#ukinv .ct{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;background:#1b1430;border:2px solid #2a2244;color:#fff;font:12px Silkscreen,monospace;min-height:120px;justify-content:center}"+
+    "#ukinv .ct canvas{width:48px;height:48px;image-rendering:pixelated}#ukinv .ct b{color:#4CC38A;font:11px Silkscreen,monospace}#ukinv .ct.mt{opacity:.5}#ukinv .ct.mt b{color:#7d74a8}#ukinv .ct:hover{border-color:#F5C518}"+
+    "#ukinv .tbk{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:2px solid #2a2244;flex:none}#ukinv .tbk h3{margin:0;font:13px Silkscreen,monospace;color:#F5C518}#ukinv .tbk button{padding:6px 10px;font-size:11px;background:#2a2244;color:#fff}"+
     "#ukinv .dt .c{color:#bdb3e6;font:10px Silkscreen,monospace}#ukinv .none{color:#7d74a8;font:13px Tiny5,monospace;padding:20px 4px}"+
     "@media (max-width:560px){#ukinv .bd{flex-direction:column}#ukinv .dt{width:auto;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:start}#ukinv .dt canvas{grid-row:span 4}#ukinv .dt canvas.big[style*=\"144px\"]{grid-column:1/-1;grid-row:auto;justify-self:center}}";
-  var el=null,tab="inst",pick=null;
+  var el=null,tab=null,pick=null;   /* tab null = the category grid (Brian, Dec 17: the bag opens on its categories, laid out to tap) */
+  var CATIC={inst:"inst:all",dance:"lighter",wear:"shirt_ec",fish:"fish_sunfish",use:"boombox",gear:"laser_hands",key:"token",tool:"rod_basic"};
+  function catIcon(c){var id=CATIC[c],it=id&&itemOf(id);if(!it)for(var k in ITEMS)if(ITEMS[k].cat===c){it=ITEMS[k];break;}return it&&it.icon;}
   function catOf(c){return CATS.filter(function(x){return x[0]===c;})[0];}
   function open(opt){opt=opt||{};if(!document.getElementById("ukinvcss")){var s=document.createElement("style");s.id="ukinvcss";s.textContent=CSS;document.head.appendChild(s);}
-    if(el)el.remove();el=document.createElement("div");el.id="ukinv";document.body.appendChild(el);if(opt.cat)tab=opt.cat;else{var first=CATS.filter(function(c){return list(c[0]).length;})[0];tab=first?first[0]:"inst";}pick=null;
+    if(el)el.remove();el=document.createElement("div");el.id="ukinv";document.body.appendChild(el);tab=opt.cat||null;pick=null;
     el.addEventListener("click",function(e){var b=e.target.closest("button");if(e.target===el){close();return;}if(!b)return;
-      if(b.dataset.t){tab=b.dataset.t;pick=null;paint();}else if(b.dataset.i){pick=b.dataset.i;paint();}else if(b.dataset.a==="x")close();
+      if(b.dataset.t){tab=b.dataset.t;pick=null;paint();}else if(b.dataset.a==="home"){tab=null;pick=null;paint();}else if(b.dataset.i){pick=b.dataset.i;paint();}else if(b.dataset.a==="x")close();
       else if(b.dataset.a==="wear"){wear(pick);paint();}else if(b.dataset.a==="off"){unwear(ITEMS[pick].wear);paint();}else if(b.dataset.a==="q"){setQuick(pick);paint();}else if(b.dataset.a==="unq"){setQuick(null);paint();}else if(b.dataset.a==="look"){close();if(window.ukEditLook)ukEditLook();}else if(b.dataset.a==="use"){var r=useIt(pick);if(r.ok)close();else{paint.um=r.msg;paint();paint.um="";}}});
     el.addEventListener("keydown",function(e){e.stopPropagation();if(e.key==="Escape")close();},true);
     kd=function(e){if(e.key==="Escape"||e.key==="i"||e.key==="I"){e.stopImmediatePropagation();e.preventDefault();close();}};addEventListener("keydown",kd,true);
     open.cb=opt.onClose||null;paint();}
   var kd=null;
   function close(){if(!el)return;el.remove();el=null;if(kd)removeEventListener("keydown",kd,true);kd=null;var cb=open.cb;open.cb=null;if(cb)cb();}
-  function paint(){if(!el)return;var L=list(tab);if(pick&&!L.some(function(x){return x.id===pick;}))pick=null;if(!pick&&L.length)pick=L[0].id;
+  function paint(){if(!el)return;if(!tab){paintHome();return;}var L=list(tab);if(pick&&!L.some(function(x){return x.id===pick;}))pick=null;if(!pick&&L.length)pick=L[0].id;
     var cur=L.filter(function(x){return x.id===pick;})[0],slots=Math.max(L.length,tab==="inst"?0:12);
     var qk=quick(),qi=qk&&itemOf(qk);
     var h='<div class="bx"><div class="hd"><h2>&#127890; Bag</h2><button class="x" data-a="x">Close</button></div>'+
       '<div class="me"><canvas class="mecv"></canvas><div class="mei">'+(window.ukEditLook?'<button data-a="look">&#9999;&#65039; Edit character</button>':'')+
-      '<div class="qs"><div class="qsl">QUICK SLOT</div><div class="qsb">'+(qi?'<canvas class="qic"></canvas><span>'+qi.l+'</span><button data-a="unq" class="sm">Take out</button>':'<span class="qse">Empty · pick something usable below and tap <b>Quick slot</b></span>')+'</div></div></div></div><div class="tb">'+
-      CATS.map(function(c){var n=list(c[0]).length;return'<button data-t="'+c[0]+'" class="'+(c[0]===tab?'on':'')+'">'+c[1]+(n?' <b>'+n+'</b>':'')+'</button>';}).join("")+'</div><div class="bd"><div class="gr">';
+      '<div class="qs"><div class="qsl">QUICK SLOT</div><div class="qsb">'+(qi?'<canvas class="qic"></canvas><span>'+qi.l+'</span><button data-a="unq" class="sm">Take out</button>':'<span class="qse">Empty · pick something usable below and tap <b>Quick slot</b></span>')+'</div></div></div></div><div class="tbk"><button data-a="home">&larr; Bag</button><h3>'+((catOf(tab)||["",""])[1])+'</h3></div><div class="bd"><div class="gr">';
     if(!L.length&&tab==="inst")h+='<div class="none">No instruments bought yet. Level up for golden notes and spend them at the instrument shop.</div>';
     for(var i=0;i<slots;i++){var x=L[i];h+=x?'<button class="sl'+(x.id===pick?' on':'')+(x.item.wear&&worn(x.item.wear)===x.id?' worn':'')+'" data-i="'+x.id+'" title="'+x.item.l+'"><canvas data-ic="'+i+'"></canvas>'+(tab==="inst"?'<em class="inm">'+x.item.l+'</em>':'')+(x.n>1?'<i>'+x.n+'</i>':'')+'</button>':'<div class="sl empty"></div>';}
     h+='</div>';
@@ -227,6 +231,16 @@ window.UKINV=(function(){
     else if(tab!=="inst")h+='<div class="dt"><div class="none">Nothing here yet.</div></div>';
     el.innerHTML=h+'</div></div>';
     el.querySelectorAll("canvas[data-ic]").forEach(function(c){icon(c,L[+c.dataset.ic].item.icon,3);});var mc=el.querySelector("canvas.mecv");if(mc){var ml=myLook();mc.width=40;mc.height=50;var mg=mc.getContext("2d");mg.imageSmoothingEnabled=false;try{if(ART.footShadow)ART.footShadow(mg,20,47,1,0);ART.drawChar(mg,20,35,1,ml,{dir:0});}catch(e){}   /* drawn from the hips: the feet sit ~12 px lower (Brian, Dec 17: they were cut off) */}var qc=el.querySelector("canvas.qic");if(qc&&qi)icon(qc,qi.icon,2);var bg=el.querySelector("canvas.big");if(bg&&cur){if(hasPreview(cur.id)){bg.style.width="144px";bg.style.height="108px";preview(bg,cur.id);}else icon(bg,cur.item.icon,6);}}
+  /* the bag's front page: you, the quick slot, and a tile per category (picture, name, how many) */
+  function paintHome(){var qk=quick(),qi=qk&&itemOf(qk);
+    var h='<div class="bx"><div class="hd"><h2>&#127890; Bag</h2><button class="x" data-a="x">Close</button></div>'+
+      '<div class="me"><canvas class="mecv"></canvas><div class="mei">'+(window.ukEditLook?'<button data-a="look">&#9999;&#65039; Edit character</button>':'')+
+      '<div class="qs"><div class="qsl">QUICK SLOT</div><div class="qsb">'+(qi?'<canvas class="qic"></canvas><span>'+qi.l+'</span><button data-a="unq" class="sm">Take out</button>':'<span class="qse">Empty · open a category, pick something usable and tap <b>Quick slot</b></span>')+'</div></div></div></div>'+
+      '<div class="cg">'+CATS.map(function(c,i){var n=list(c[0]).length;return'<button class="ct'+(n?'':' mt')+'" data-t="'+c[0]+'"><canvas data-ci="'+i+'"></canvas><span>'+c[1]+'</span><b>'+(n?n+(n===1?' item':' items'):'empty')+'</b></button>';}).join("")+'</div></div>';
+    el.innerHTML=h;
+    el.querySelectorAll("canvas[data-ci]").forEach(function(c){var ic=catIcon(CATS[+c.dataset.ci][0]);if(ic)icon(c,ic,4);});
+    var mc=el.querySelector("canvas.mecv");if(mc){var ml=myLook();mc.width=40;mc.height=50;var mg=mc.getContext("2d");mg.imageSmoothingEnabled=false;try{if(ART.footShadow)ART.footShadow(mg,20,47,1,0);ART.drawChar(mg,20,35,1,ml,{dir:0});}catch(e){}}
+    var qc=el.querySelector("canvas.qic");if(qc&&qi)icon(qc,qi.icon,2);}
   window.addEventListener("ukinv",function(){if(el)paint();});
   /* I opens the bag anywhere it's loaded, unless you're typing or something else has the keys */
   addEventListener("keydown",function(e){if(el||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;if(e.code!=="KeyI")return;var t=e.target;if(t&&/INPUT|TEXTAREA|SELECT/.test(t.tagName)||t&&t.isContentEditable)return;if(!document.getElementById("uw"))return;e.preventDefault();open();});
