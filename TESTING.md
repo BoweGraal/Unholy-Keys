@@ -1688,6 +1688,14 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.820 — Resting stances + prop tracking line
+- Beat Battle: stand still for half a second and your hero eases into their own rest pose (move or attack and it snaps back out):
+  - Ready to strike: Blade dancer (daggers up, low and wide), Drummer (sticks up), Resonator (fork raised), Pyro tech (sparkler raised), Punk (lance levelled, wide), Bassist (maul cocked), Pit boss (amp-gun up), Conductor (baton poised), Lighting tech.
+  - Braced: Bass drummer, Bouncer (wide, low). Relaxed: Bard (axe-lute lowered), Roadie (wrench hanging), Singer (mic easy), DJ (nodding), Fairy, Raver, Keytar, Shane.
+  - The weapon breathes slightly while resting.
+- Beat Battle: a held weapon pointing down the screen (towards the camera in this view) looks a little shorter.
+- Motion capture: once an object is locked on, the camera picture shows a yellow line along it (pink for the 2nd), with dots on its ends, like the blue skeleton, so you can see how it's tracked.
+
 ## v1.82.819 — Detect prop: confirm, and a 2nd prop
 - Motion capture → 🎯 Detect prop → 5 s countdown → what it found lights up GREEN on the camera picture: ✓ Confirm / ↺ Try again / ✕ Cancel.
 - After Confirm: ＋ 2nd prop (dual swords, two sticks) runs the same thing for a second object (lit up PINK), or Done.

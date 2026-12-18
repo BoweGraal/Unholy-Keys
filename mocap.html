@@ -97,7 +97,7 @@ body.side90 #camBox.mir,body.side-90 #camBox.mir{--mx:-1}
 <script src="assets.js"></script>
 <script src="art.js"></script>
 <script src="hero.js"></script>
-<script src="mocap-core.js?v=1.82.819"></script>
+<script src="mocap-core.js?v=1.82.820"></script>
 <script>
 (function(){
 "use strict";
@@ -487,7 +487,12 @@ function drawSkel(L,keep){if(!keep)og.clearRect(0,0,ov.width,ov.height);if(!L)re
   /* the overlay is mirrored by CSS with the video, so draw in raw picture space */
   var pt=function(r){return[r.x*vw*sc-ox,r.y*vh*sc-oy];};var E=[[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28]];
   og.strokeStyle="#3DF2FF";og.lineWidth=2;E.forEach(function(e){var a=pt(L[e[0]]),b=pt(L[e[1]]);og.beginPath();og.moveTo(a[0],a[1]);og.lineTo(b[0],b[1]);og.stroke();});
-  if(PROP.pt){var fx=FRONT?1-PROP.pt.x:PROP.pt.x;og.strokeStyle="#FFE83D";og.lineWidth=2;og.beginPath();og.arc(fx*vw*sc-ox,PROP.pt.y*vh*sc-oy,8,0,7);og.stroke();}}
+  /* your tracked object(s) (Brian, Dec 18: show how the prop is being tracked, like the skeleton): a line along the object, the way the
+     game reads it (yellow; the 2nd object pink), with a dot on the end the weapon points to. A round blob (no clear long side): a ring */
+  [[PROP.pt,"#FFE83D",PROP],[PROP2.pt,"#FF3DA8",PROP2]].forEach(function(T){var pt=T[0];if(!pt)return;var fx=FRONT?1-pt.x:pt.x,cx2=fx*vw*sc-ox,cy2=pt.y*vh*sc-oy;og.strokeStyle=T[1];og.fillStyle=T[1];og.lineWidth=3;
+    if(pt.long&&pt.len){var ra=FRONT?Math.PI-pt.ang:pt.ang,hl=pt.len*sc/2,dxl=Math.cos(ra)*hl,dyl=Math.sin(ra)*hl;og.beginPath();og.moveTo(cx2-dxl,cy2-dyl);og.lineTo(cx2+dxl,cy2+dyl);og.stroke();
+      og.beginPath();og.arc(cx2-dxl,cy2-dyl,3,0,7);og.fill();og.beginPath();og.arc(cx2+dxl,cy2+dyl,3,0,7);og.fill();}
+    else{og.beginPath();og.arc(cx2,cy2,8,0,7);og.stroke();}});}
 /* ---------- PARTY (Brian, Dec 17): everyone the camera sees gets a random character that copies them and walks round the room where
    they walk (left / right across the picture, nearer / further by where their feet are). Up to 4 people. Nothing is recorded.
    Each person keeps their own smoothing + sizes (sm / cal swapped in per person) and their character, matched frame to frame by
