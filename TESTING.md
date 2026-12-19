@@ -1688,6 +1688,14 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.847 — Mocap: Prop mode (always looks in your hands)
+- Mocap: turn the camera on, tap **✋ Prop mode** (it remembers it's on next time).
+- Pick up the shaker and hold it still for about a second: a beep, then it lights up green and drives the weapon.
+- Swing it around: it stays locked.
+- Put it down: after about 2 s it says it let go. Pick up something else and it locks on to that.
+- An object in each hand: the second one shows pink.
+- Your bare hand, hoodie or the wall should never lock on.
+
 ## v1.82.846 — Mocap: Detect prop grabs the object itself
 - Mocap → ⚙ Detect prop: the first time, it says *Loading the object finder* for a few seconds (keep holding the object).
 - Hold the shaker in the yellow box: only the **shaker** should light up green (the black handle and both yellow ends), not the walls, ceiling or hoodie.

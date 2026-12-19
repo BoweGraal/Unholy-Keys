@@ -94,6 +94,7 @@ body.side90 #camBox.mir,body.side-90 #camBox.mir{--mx:-1}
     <select id="sProp" class="x" title="The prop drawn where your coloured object is"><option value="">No prop</option><option value="sword">Sword</option><option value="orb">Orb</option><option value="stick">Glow stick</option><option value="mic">Mic</option></select>
     <button id="bUse" style="display:none" title="Watch the game's animation of this move before you record yours">&#9654; View</button>
     <button id="bMoves" class="x" title="Every swing, slash and ability: watch the game's version, then record yours">&#128214; Moves</button>
+    <button id="bAuto" disabled title="Prop mode: keeps looking in your hands and locks onto whatever you pick up">&#9995; Prop mode</button>
     <button id="bPick" class="x" disabled title="5 seconds to hold your object in the middle box, then it locks onto it">&#127919; Detect prop</button>
     <button id="bMore" title="More settings: camera, facing, trails, zoom, prop, moves, party">&#9881; More</button>
     <button id="bParty" class="x" title="Everyone in view gets a random character that copies them as they walk around. Just for fun, nothing is recorded">&#128101; Party</button>
@@ -103,7 +104,7 @@ body.side90 #camBox.mir,body.side-90 #camBox.mir{--mx:-1}
 <script src="assets.js"></script>
 <script src="art.js"></script>
 <script src="hero.js"></script>
-<script src="mocap-core.js?v=1.82.846"></script>
+<script src="mocap-core.js?v=1.82.847"></script>
 <script>
 (function(){
 "use strict";
@@ -272,10 +273,10 @@ async function camStart(){
   try{if(stream)stream.getTracks().forEach(function(t){t.stop();});try{vid.pause();vid.srcObject=null;}catch(e){}if(stream){stream=null;await new Promise(function(r){setTimeout(r,250);});}   /* swapping cameras: let the old one go and give the phone a moment, or the new picture can freeze (Brian, Dec 17) */
     var oc=await UKMOCAP.openCam(FRONT,WIDE);stream=oc.stream;setTimeout(camList,300);WIDEGOT=oc.wide;$("bWide").classList.toggle("on",WIDE&&WIDEGOT);
     vid.srcObject=stream;await vid.play();camBox.classList.toggle("mir",FRONT);$("camHint").textContent="Tap your object, or Detect prop";
-    await loadModel();camOn=true;$("bCam").textContent="■ Camera off";$("bCam").classList.remove("go");["bFlip","bRec","bPick"].forEach(function(b){$(b).disabled=false;});
+    await loadModel();camOn=true;try{if(localStorage.getItem("uk_mc_pmode")==="1"&&!PMODE)setTimeout(function(){if(camOn)setPMode(true);},400);}catch(e){}$("bCam").textContent="■ Camera off";$("bCam").classList.remove("go");["bFlip","bRec","bPick","bAuto"].forEach(function(b){$(b).disabled=false;});
     say("Step back until your whole body fits, feet too.");sm={};cal={leg:0,arm:0,hipY:null,hipX:null,e0:null,r0:null};
   }catch(e){say("Couldn't start the camera: "+(e&&e.message||e)+". Allow camera access for this site and try again.");camStop();}}
-function camStop(){camOn=false;if(stream)stream.getTracks().forEach(function(t){t.stop();});stream=null;vid.srcObject=null;$("bCam").innerHTML="&#127909; Camera on";$("bCam").classList.add("go");$("camHint").textContent="Camera off";["bFlip","bRec","bPick"].forEach(function(b){$(b).disabled=true;});og.clearRect(0,0,ov.width,ov.height);}
+function camStop(){camOn=false;if(stream)stream.getTracks().forEach(function(t){t.stop();});stream=null;vid.srcObject=null;$("bCam").innerHTML="&#127909; Camera on";$("bCam").classList.add("go");$("camHint").textContent="Camera off";["bFlip","bRec","bPick","bAuto"].forEach(function(b){$(b).disabled=true;});og.clearRect(0,0,ov.width,ov.height);}
 $("bCam").onclick=function(){camOn||stream?camStop():camStart();};
 $("bFlip").onclick=function(){if(!(matchMedia("(pointer:coarse)").matches)){UKMOCAP.listCams().then(function(L){if(L.length>1){UKMOCAP.nextCam().then(function(){camStart();});}else say("Only one camera on this computer.");});return;}UKMOCAP.setCam("");FRONT=!FRONT;camStart();};   /* a computer: the next camera; a phone: front / back */
 /* more than one camera (a laptop's own plus a USB one): pick here; remembered on this device */
@@ -301,7 +302,7 @@ function detectNow(){pg.drawImage(vid,0,0,pc.width,pc.height);var W=pc.width,H=p
   if(bi<0)return null;var gs=grp(bi),G=gs.map(function(q){return BI[q];}),n=0,sx=0,sy=0,ss=0,vv=0,no2=0;G.forEach(function(b){n+=b.n;sx+=b.sx;sy+=b.sy;ss+=b.s;vv+=b.v;});gs.forEach(function(q){no2+=BO[q];});
   if(n<tin*0.025||(n/tin)<(no2/Math.max(1,tout))*1.5)return null;   /* not clearly more of it in the box than elsewhere: nothing found */
   var hue=Math.atan2(sy,sx)*180/Math.PI;if(hue<0)hue+=360;return[hue,ss/n,vv/n];}
-window.ukDetectNow=function(){return detectNow();};window.ukSegT={detectObj:function(){return detectObj();},findSeg:function(r,C){return findSeg(r,C);}};   /* tests */
+window.ukDetectNow=function(){return detectNow();};window.ukSegT={auto:function(r){PMODE=true;autoProp(r);},P:function(){return PROP;},find:function(r){return findProp(r);},detectObj:function(){return detectObj();},findSeg:function(r,C){return findSeg(r,C);}};   /* tests */
 
 /* ---------- the OBJECT itself (Brian, Dec 18: "it needs to grab the physical object, not just the colour": a dim room lit up green everywhere).
    MediaPipe's interactive segmenter cuts out the thing at a point (the middle of the yellow box when you Detect), whatever its shape and colours:
@@ -381,15 +382,50 @@ $("propBar").addEventListener("click",function(e){var b=e.target.closest("button
   if(a==="x"){if(DET){clearInterval(DET);DET=null;$("count").innerHTML="";}detEnd();say("");return;}
   if(a==="again"){detStart(slot);return;}
   if(a==="ok"&&CONF&&CONF.C){var C=CONF.C;
-    if(slot===1){PROP.hue=C.hue;PROP.sat=C.sat;PROP.val=C.val;PROP.seg=C.seg||null;PROP.maxLen=0;$("bPick").style.boxShadow="inset 0 -4px 0 hsl("+Math.round(C.hue)+",90%,55%)";
+    if(slot===1){PROP.hue=C.hue;PROP.sat=C.sat;PROP.val=C.val;PROP.seg=C.seg||null;PROP.auto=false;PROP.maxLen=0;$("bPick").style.boxShadow="inset 0 -4px 0 hsl("+Math.round(C.hue)+",90%,55%)";
       if(!$("sProp").value){var hero=$("sWho").value;$("sProp").value=hero&&MV.item("hg",hero)?"hg":"sword";PROP.type=$("sProp").value;try{MV.ui();}catch(e){}}
       CONF=null;camBox.classList.remove("big");$("bPick").innerHTML="&#127919; Detect prop";
       say("Locked on. Move it around: it shows as "+$("sProp").selectedOptions[0].text.toLowerCase()+". Holding two (dual swords, two sticks)? Add the second one.");
       propBar([["two","＋ 2nd prop"],["done","Done"]]);}
-    else{PROP2.hue=C.hue;PROP2.sat=C.sat;PROP2.val=C.val;PROP2.seg=C.seg||null;detEnd();say("Both locked on: one for each hand.");}
+    else{PROP2.hue=C.hue;PROP2.sat=C.sat;PROP2.val=C.val;PROP2.seg=C.seg||null;PROP2.auto=false;detEnd();say("Both locked on: one for each hand.");}
     return;}
   if(a==="two"){detStart(2);return;}
   if(a==="done"){detEnd();say("");}});
+
+/* ---------- Prop mode (Brian, Dec 18: "prop mode on and it's always looking to lock onto what's in my hands"): while it's on, each frame
+   it cuts out what's at one of a few points around one hand (just past the fingers, the fist, either side of the fist), skips the hand
+   itself (mostly skin), the body or the room (too big) and specks (too small); the same object found 3 times running locks on (green; a
+   2nd object in the other hand: pink). Lost for ~2 s (put it down) and it lets go and starts looking again. ---------- */
+var PMODE=false,PMS={i:0,h:[{n:0},{n:0}]};
+function skinFrac(F,m){var s=0,n=0;for(var i=0;i<m.length;i++)if(m[i]){var j=i*4,hv=rgbHsv(F.d[j],F.d[j+1],F.d[j+2]);n++;if(hv[0]<50&&hv[1]>0.12&&hv[1]<0.7&&hv[2]>0.2)s++;}return n?s/n:1;}
+function propDefault(){if(!$("sProp").value){var hero=$("sWho").value;$("sProp").value=hero&&MV.item("hg",hero)?"hg":"sword";PROP.type=$("sProp").value;try{MV.ui();}catch(e){}}}
+function autoProp(raw){if(!raw[15]||!raw[16])return;
+  [PROP,PROP2].forEach(function(C,ci){if(C.auto&&C.seg&&C.seg.miss>40){C.hue=null;C.seg=null;C.pt=null;C.auto=false;if(!REC)say(ci?"Let go of the second object.":"Let go of the object. Pick something up and I'll lock on.");}});
+  if(PROP2.auto&&PROP.hue===null){var t={hue:PROP2.hue,sat:PROP2.sat,val:PROP2.val,seg:PROP2.seg,auto:true};PROP2.hue=null;PROP2.seg=null;PROP2.auto=false;PROP.hue=t.hue;PROP.sat=t.sat;PROP.val=t.val;PROP.seg=t.seg;PROP.auto=true;}
+  if(PROP.hue!==null&&PROP2.hue!==null)return;if(!(SEGM||window.ukSegStub))return;
+  PMS.i++;var h=PMS.i%2,k=[1,0,1,2,1,3][Math.floor(PMS.i/2)%6],w=raw[15+h],ix=raw[19+h],pk=raw[17+h],th=raw[21+h];if(!w||!ix||!pk||!th)return;
+  if(Math.min(w.visibility===undefined?1:w.visibility,1)<0.4)return;
+  /* the hand already holding a locked object: nothing new to find there */
+  var asp=vid.videoWidth/vid.videoHeight,fist={x:(w.x+ix.x+pk.x+th.x)/4,y:(w.y+ix.y+pk.y+th.y)/4};
+  var holds=function(C){var L=C.hue!==null&&C.seg&&C.seg.last;if(!L)return false;var dx=(L.u-fist.x)*asp,dy=L.v-fist.y;return dx*dx+dy*dy<0.03;};
+  if(holds(PROP)||holds(PROP2))return;
+  var dir={x:ix.x-w.x,y:ix.y-w.y},side={x:th.x-pk.x,y:th.y-pk.y};
+  var P=[{x:ix.x+dir.x*0.9,y:ix.y+dir.y*0.9},fist,{x:th.x+side.x*0.9,y:th.y+side.y*0.9},{x:pk.x-side.x*0.9,y:pk.y-side.y*0.9}][k];
+  var F=segFrame(),m=segAt(F,P.x,P.y),st=m&&maskStats(F,m),H=PMS.h[h];
+  var ok=st&&st.area>0.0015&&st.area<0.1;if(ok){var dx0=(st.u-fist.x)*asp,dy0=st.v-fist.y;ok=dx0*dx0+dy0*dy0<0.06;}
+  if(ok)ok=skinFrac(F,m)<0.5;
+  if(ok){var R=colModel(F,m);if(colScore(F,m,R)<0.6)ok=false;}
+  if(!ok)return;
+  if(H.n&&Math.hypot((st.u-H.u)*asp,st.v-H.v)<0.08&&st.area>H.area*0.5&&st.area<H.area*2)H.n++;else H.n=1;H.u=st.u;H.v=st.v;H.area=st.area;
+  if(H.n<3)return;H.n=0;
+  var r=0,g=0,b=0,n=0;for(var i=0;i<m.length;i++)if(m[i]){r+=F.d[i*4];g+=F.d[i*4+1];b+=F.d[i*4+2];n++;}var hv=rgbHsv(r/n,g/n,b/n);
+  var C=PROP.hue===null?PROP:PROP2;C.hue=hv[0];C.sat=Math.max(0.5,hv[1]);C.val=hv[2];C.auto=true;C.seg={R:colModel(F,m),area:st.area,last:{u:st.u,v:st.v},mask:m,W:F.W,H:F.H,miss:0};
+  if(C===PROP){PROP.maxLen=0;propDefault();$("bPick").style.boxShadow="inset 0 -4px 0 hsl("+Math.round(hv[0])+",90%,55%)";}
+  beep(990,120);if(!REC)say(C===PROP?"Locked on: it shows as "+$("sProp").selectedOptions[0].text.toLowerCase()+". Put it down and I'll let go.":"Second object locked on (pink).");}
+function setPMode(on){PMODE=on;$("bAuto").classList.toggle("on",on);try{localStorage.setItem("uk_mc_pmode",on?"1":"0");}catch(e){}
+  if(on){PMS.h=[{n:0},{n:0}];say("Prop mode: loading the object finder...");loadSeg().then(function(){if(PMODE)say("Prop mode on: pick something up and hold it still a moment.");},function(){if(PMODE)say("Couldn't load the object finder (no internet?). Use Detect prop instead.");setPMode(false);});}
+  else{[PROP,PROP2].forEach(function(C){if(C.auto){C.hue=null;C.seg=null;C.pt=null;C.auto=false;}});say("Prop mode off.");}}
+$("bAuto").onclick=function(){if(!camOn){say("Turn the camera on first.");return;}setPMode(!PMODE);};
 $("bPick").onclick=function(){if(DET||CONF){if(DET){clearInterval(DET);DET=null;$("count").innerHTML="";}detEnd();say("");return;}PROP2.hue=null;detStart(1);};
 camBox.addEventListener("pointerdown",function(ev){if(!PICKING&&camOn&&PROP.hue===null&&!DET){PICKING=true;pickAt(ev);}});   /* a tap on the object still picks it */
 $("sProp").onchange=function(){PROP.type=this.value;if(this.value==="sh"||this.value.indexOf("w:")===0){say((this.value==="sh"?"Shield in her other hand.":"In her hand.")+(PROP.hue===null?" To make your own object drive it: tap Detect prop and hold it (a stick, a book) in the middle box.":" It follows your object: swing it."));return;}if(this.value&&this.value.charAt(0)==="h"){say(this.value==="hg"?"In her hand."+(PROP.hue===null?" Tap Detect prop and hold your stick in the middle box: it swings the way your stick does.":" It swings the way your object does."):"In her hand: flick that hand hard to throw / use it. ▶ View shows the game's version.");return;}if(this.value&&PROP.hue===null)say("Now tap Detect prop and hold your object in the middle box.");};
@@ -666,7 +702,7 @@ function frame(now){requestAnimationFrame(frame);if(camOn&&!PICKING)watchdog(now
   if(camOn&&landmarker&&vid.readyState>=2){var ts=Math.max(lastTs+1,Math.round(now));lastTs=ts;
     try{var res=landmarker.detectForVideo(vid,ts),raw=res&&res.landmarks&&res.landmarks[0];
       if(raw){var L=lmk(raw,vid.videoWidth,vid.videoHeight);var np=toPose(L);var shm2=function(){return mid(L[11],L[12]);};
-        PROP.pt=findProp(raw);if(np&&PROP.pt){var k=9/Math.max(1,cal.arm),pX=PROP.pt.x*vid.videoWidth,pY=PROP.pt.y*vid.videoHeight;var shm=mid(L[11],L[12]);np.prop=[(pX-shm.x)*k,-4.5+(pY-shm.y)*k];
+        if(PMODE)autoProp(raw);PROP.pt=findProp(raw);if(np&&PROP.pt){var k=9/Math.max(1,cal.arm),pX=PROP.pt.x*vid.videoWidth,pY=PROP.pt.y*vid.videoHeight;var shm=mid(L[11],L[12]);np.prop=[(pX-shm.x)*k,-4.5+(pY-shm.y)*k];
           /* the object's angle, pointing away from the hand holding it (the nearer hand), so swinging it swings the weapon */
           var hd=[np.reach[0],np.reach[1]].map(function(h){return Math.hypot(h[0]-np.prop[0],h[1]-np.prop[1]);}),hi=hd[0]<hd[1]?0:1,hh=np.reach[hi];np.propHand=hi;
           if(PROP.pt.long){var ca=Math.cos(PROP.pt.ang),sa=Math.sin(PROP.pt.ang),ddx=np.prop[0]-hh[0],ddy=np.prop[1]-hh[1];np.pang=(ca*ddx+sa*ddy>=0)?PROP.pt.ang:PROP.pt.ang+Math.PI;}
@@ -678,6 +714,7 @@ function frame(now){requestAnimationFrame(frame);if(camOn&&!PICKING)watchdog(now
         if(np){P=np;if(!ED&&!REC&&!CONF&&!DET&&!$("propBar").classList.contains("on"))say(Math.min(L[15].v,L[16].v)<0.4?"Step back: I can't see your hands.":Math.min(L[25].v,L[26].v)<0.2?"Knees out of view: step back to track your legs.":"");}
         drawSkel(raw);}else{og.clearRect(0,0,ov.width,ov.height);if(!ED&&!REC&&!CONF&&!DET&&!$("propBar").classList.contains("on"))say("I can't see you. Step into the camera's view.");}
       if(CONF&&CONF.C)hiProp(CONF.C,CONF.slot===2?"#FF3DA8":"#4CC38A");
+      else if(PMODE&&!REC&&raw){if(PROP.seg)hiSeg(PROP,"#4CC38A");if(PROP2.seg)hiSeg(PROP2,"#FF3DA8");}
     }catch(e){}}
   var show=P;
   if(REC&&P){var el=(now-REC.t0)/1000;$("recT").textContent=el.toFixed(1);if(now-REC.last>=1000/FPS-2){REC.frames.push(snap(P));REC.last=now;}if(el>=MAXS)stopRec();}
