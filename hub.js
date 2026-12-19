@@ -139,12 +139,13 @@ var HUB=(function(){
     var hostLook={};ZONES.forEach(function(z,i){try{hostLook[z.id]=ART.looks.random(i*13+5);}catch(e){}});try{hostLook.lobby=ART.looks.random(77);hostLook.prize=ART.looks.random(91);}catch(e){}var chatN=0;
     /* the objective box: in the lobby every zone with its count; in a zone its groups as chips that fill in as you play them */
     function cnt(z){var r=runOf(z);return r.length-runLeft(z).length;}
-    function chipH(t,col,ok){return '<span style="display:inline-block;margin:3px 4px 0 0;padding:2px 6px;border:2px solid '+(ok?"#4CC38A":col)+';background:'+(ok?"#4CC38A":"transparent")+';color:'+(ok?"#0b0814":col)+'">'+(ok?"&#10003; ":"")+t+'</span>';}
+    /* the tracker kept small (Brian, Dec 19): thin chips, one line of text above them */
+    function chipH(t,col,ok){return '<span style="display:inline-block;margin:2px 3px 0 0;padding:0 4px;font-size:9px;border:1px solid '+(ok?"#4CC38A":col)+';background:'+(ok?"#4CC38A":"transparent")+';color:'+(ok?"#0b0814":col)+'">'+(ok?"&#10003; ":"")+t+'</span>';}
     function hudPaint(){if(!W)return;var z=ROOMS[cur]&&ROOMS[cur].zone?ZB[ROOMS[cur].zone]:null;
-      var xpH="";try{if(window.UKPERF){var ps=UKPERF.state();xpH='<div style="margin:4px 0;font-size:10px;color:#cfc8f0">Level '+ps.level+' &middot; '+ps.xp+(ps.next?' / '+ps.next:'')+' XP'+(UKPERF.double&&UKPERF.double()?' <b style="color:#F5C518">2&times; XP opening weekend</b>':'')+'</div>';}}catch(e){}
-      if(!z){W.hud("<b>Tutorial: try every zone</b>"+xpH+"<br>"+ZONES.map(function(q){var n=cnt(q);return chipH(q.l+" "+n+"/"+runOf(q).length,q.c,ST.done[q.id]);}).join(""));return;}
+      var xpH="";try{if(window.UKPERF){var ps=UKPERF.state();xpH=' <span style="font-size:9px;color:#cfc8f0">&middot; Lv '+ps.level+' &middot; '+ps.xp+(ps.next?'/'+ps.next:'')+' XP'+(UKPERF.double&&UKPERF.double()?' <b style="color:#F5C518">&middot; 2&times; XP</b>':'')+'</span>';}}catch(e){}
+      if(!z){W.hud("<b>Tutorial: try every zone</b>"+xpH+"<div>"+ZONES.map(function(q){var n=cnt(q);return chipH(q.l+" "+n+"/"+runOf(q).length,q.c,ST.done[q.id]);}).join("")+"</div>");return;}
       var n=cnt(z),COL={rhythm:"#3DF2FF",dance:"#FF3DA8",ride:"#B6FF3D",water:"#3DB2FF",party:"#FF8A3D",team:"#B98CFF"};
-      var R=runOf(z);W.hud("<b>"+z.l+": "+n+"/"+R.length+(ST.done[z.id]?" &#10003; done":"")+'</b>'+xpH+'<div style="height:5px;background:#2a2244;margin:4px 0 2px"><div style="height:5px;width:'+Math.round(n/R.length*100)+'%;background:#4CC38A"></div></div>'+
+      var R=runOf(z);W.hud("<b>"+z.l+": "+n+"/"+R.length+(ST.done[z.id]?" &#10003; done":"")+'</b>'+xpH+'<div style="height:3px;background:#2a2244;margin:3px 0 1px"><div style="height:3px;width:'+Math.round(n/R.length*100)+'%;background:#4CC38A"></div></div>'+
         R.map(function(r){return chipH(r.l,COL[r.card]||z.c,ST.games[r.m]);}).join(""));}
     function p(text,ms){if(W)W.line(names.partner,text,ms);}
     /* the host: where you're at in this zone (playing happens at the machines) */
@@ -176,7 +177,7 @@ var HUB=(function(){
     /* a machine (or kart, or pod): one game, how it plays, and Play */
     function openGame(mc){var z=ZB[mc.zone],gm=mc.game,done=ST.games&&ST.games[gm.m];
       W.panel('<h2 style="color:'+mc.col+'">'+gm.l+'</h2><p class="sub">'+mc.cardL+(done?' · <span style="color:#4CC38A">&#10003; played</span>':'')+'</p><p style="margin:0 0 14px">'+gm.how+'</p>'+
-        (window.ukTryGame?'<button data-a="play" style="background:#F5C518;font-size:14px;padding:14px 18px">&#9654; Play (60 s)</button>':'<a class="btn" style="background:#F5C518;font-size:14px;padding:14px 18px" href="venue.html?v=1.82.856&practice&hub=1&at='+z.id+'">&#9654; Play (60 s)</a>'),
+        (window.ukTryGame?'<button data-a="play" style="background:#F5C518;font-size:14px;padding:14px 18px">&#9654; Play (60 s)</button>':'<a class="btn" style="background:#F5C518;font-size:14px;padding:14px 18px" href="venue.html?v=1.82.857&practice&hub=1&at='+z.id+'">&#9654; Play (60 s)</a>'),
         {onClick:function(a){if(a!=="play")return;hide();window.ukTryGame({zone:z.id,run:[{game:gm.m,card:mc.card}]});}});}   /* the game starts on this page, inside the tap, so its music plays straight away */
     /* the event center steps aside while a game plays, and comes back at that room after */
     function hide(){if(W){W.destroy();W=null;}}
