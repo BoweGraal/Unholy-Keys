@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.862 — Beat Battle rewards: both tracks in one screen
+- Menu → Rewards: the first card is now **Beat Battle rewards** (was Hero rewards).
+- It opens BEAT BATTLE REWARDS: your **main level** across the top (level, XP bar, and a scrolling row of every main-level unlock: ✓ got, the next one in gold, the rest locked; it scrolls to the next one), then **HERO TRACKS**: every hero, tap one for their track and loadout as before.
+- The in-game menu's Rewards page has one Beat Battle rewards button instead of two.
+
 ## v1.82.861 — Hero tracks: Brian's XP table
 **Redeploy Render** (the server checks tiers with this table).
 - A hero's rewards track, in games: tier 1 ½, 2 at 1, 3 at 1½, 4 at 4, 5 at 6, 6 at 8, 7 (alt weapon) at 10, 8 at 14, 9 at 20, 10 at 30.
