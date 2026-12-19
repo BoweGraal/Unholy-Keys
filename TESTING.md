@@ -1688,6 +1688,15 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.850 — Performer unlocks: floor solo, flaming instrument, coloured fog, backup players, neon solo
+**Redeploy Render first** (the server passes the new solo flags and fog colour).
+- Stage shop → **Powers**: new *Solo from under the floor* (3♪), *Flaming instrument on solos* (3♪), *Neon glow on solos* (3♪), *Backup drummer / guitarist / bassist* (2♪ each). **Effects**: *Coloured fog machine* (2♪).
+- Buy *Solo from under the floor*, then hit Solo while performing: on the venue the performer sinks through the stage, a trapdoor opens in the middle of the dance floor, and they rise up on a lift with their instrument. Solo off: they sink back and come up on the stage again.
+- *Flaming instrument*: flames come off the instrument the whole solo, with a burst on each note.
+- *Neon glow*: the room goes neon night (glowing outlines, lasers) for the solo.
+- Stage FX → **Fog colour** row: Pink / Cyan / Purple / Green / Red / Rainbow. Picking a colour turns the fog on if it was off. Locked until bought; White stays free.
+- Auto band: only the players you've bought join (drums, guitar, bass); keys still free. Turning Auto band on with none bought says where to get them.
+
 ## v1.82.849 — Couch: SIT button, legs over the edge
 - Put the couch down (Bag → Couch) and walk near it: a pink **🛋 SIT** button comes up above Menu.
 - Tap it standing near the left end, the middle, then the right end: you go into the seat nearest you.

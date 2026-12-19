@@ -55,6 +55,14 @@ window.UKPERF=(function(){
   /* the stage shop: everything the track used to unlock, bought with golden notes. Price by where it used to sit on the track */
   var SHOP=[];TRACK.forEach(function(r,i){var keys=r[2].filter(function(k){return k!=="n:extra";});if(!keys.length)return;var l=i+1;
     SHOP.push({id:"s"+l,label:r[0].replace(/, extra golden note$/,""),kind:r[1],keys:keys,cost:l<=8?1:l<=18?2:3,soon:keys.every(function(k){return k.indexOf("soon:")===0;})});});
+  /* performer unlocks for the solo (Brian, Dec 18), sold after the track's own: ids past 30 so old saves don't get them free */
+  SHOP.push({id:"s31",label:"Solo from under the floor",kind:"Power",keys:["p:solorise"],cost:3});
+  SHOP.push({id:"s32",label:"Flaming instrument on solos",kind:"Power",keys:["p:solofire"],cost:3});
+  SHOP.push({id:"s33",label:"Coloured fog machine",kind:"Scene",keys:["fx:fogCol:pink","fx:fogCol:cyan","fx:fogCol:purple","fx:fogCol:green","fx:fogCol:red","fx:fogCol:rainbow"],cost:2});
+  SHOP.push({id:"s34",label:"Backup drummer",kind:"Power",keys:["p:band:drums"],cost:2});
+  SHOP.push({id:"s35",label:"Backup guitarist",kind:"Power",keys:["p:band:guitar"],cost:2});
+  SHOP.push({id:"s36",label:"Backup bassist",kind:"Power",keys:["p:band:bass"],cost:2});
+  SHOP.push({id:"s37",label:"Neon glow on solos",kind:"Power",keys:["p:soloneon"],cost:3});
   var SHOPK={};SHOP.forEach(function(it){it.keys.forEach(function(k){SHOPK[k]=it;});});
   /* the track itself now pays golden notes only */
   var LEVELS=TRACK.map(function(r){var x=r[2].indexOf("n:extra")>=0;return[x?"2 golden notes":"Golden note","Golden note",x?["n:extra"]:[]];});

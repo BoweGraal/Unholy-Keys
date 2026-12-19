@@ -728,14 +728,14 @@ var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.849";
+var VERSION = "1.82.850";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);
 function showFx(f) {
   if (!f || typeof f !== "object") return null;
   function lvl(v) { v = +v; return isFinite(v) ? Math.max(0, Math.min(1, Math.round(v * 100) / 100)) : 0; }
-  return { lights: FX_LIGHTS.indexOf(f.lights) >= 0 ? f.lights : "auto", fog: lvl(f.fog), lasers: f.lasers ? 1 : 0, dark: lvl(f.dark),
+  return { lights: FX_LIGHTS.indexOf(f.lights) >= 0 ? f.lights : "auto", fog: lvl(f.fog), fogCol: ["pink", "cyan", "purple", "green", "red", "rainbow"].indexOf(f.fogCol) >= 0 ? f.fogCol : "white", lasers: f.lasers ? 1 : 0, dark: lvl(f.dark),
     weather: FX_WEATHER.indexOf(f.weather) >= 0 ? f.weather : "none", wx: f.wx === undefined ? 0.6 : lvl(f.wx), sunset: f.sunset ? 1 : 0, fire: f.fire ? 1 : 0, neon: f.neon ? 1 : 0, fireworks: f.fireworks ? 1 : 0,
     burst: Math.max(0, Math.floor(+f.burst || 0)) % 1e13,
     /* lights following the performer's playing; the Jumbotron (auto: down while a video plays); things that lower in */
@@ -915,7 +915,7 @@ function onMessage(ws, raw, isBinary) {
 
     // Send room state to new viewer
     send(ws, {
-      type: "room-state", version: VERSION, host: HOSTED, hostName: HOST_NAME, noPerf: r.noPerf ? 1 : 0, solo: r.solo ? 1 : 0,
+      type: "room-state", version: VERSION, host: HOSTED, hostName: HOST_NAME, noPerf: r.noPerf ? 1 : 0, solo: r.solo ? 1 : 0, soloRise: r.soloRise ? 1 : 0, soloFire: r.soloFire ? 1 : 0, soloNeon: r.soloNeon ? 1 : 0,
       yourId: id,
       viewers: viewerList(roomCode),
       performerState: r.state,
@@ -1120,7 +1120,7 @@ function onMessage(ws, raw, isBinary) {
       return;
     }
     /* the performer talking: everyone sees it in the chat and over the performer's head */
-    if (msg.type === "solo") { var so2 = rooms[ws.room]; so2.solo = !!msg.on; broadcast(ws.room, { type: "solo", on: so2.solo ? 1 : 0 }, ws); return; }   /* GUITAR SOLO on/off */
+    if (msg.type === "solo") { var so2 = rooms[ws.room]; so2.solo = !!msg.on; so2.soloRise = so2.solo && !!msg.rise; so2.soloFire = so2.solo && !!msg.fire; so2.soloNeon = so2.solo && !!msg.neon; broadcast(ws.room, { type: "solo", on: so2.solo ? 1 : 0, rise: so2.soloRise ? 1 : 0, fire: so2.soloFire ? 1 : 0, neon: so2.soloNeon ? 1 : 0 }, ws); return; }   /* GUITAR SOLO on/off */
     if (msg.type === "pluck") { var pr2 = rooms[ws.room], nw2 = Date.now(); if (pr2.pluckT && nw2 - pr2.pluckT < 35) return; pr2.pluckT = nw2;   /* each string picked: up to ~28 a second */
       var pm = Math.round(+msg.m), pvv = +msg.v; broadcast(ws.room, { type: "pluck", m: isFinite(pm) ? Math.max(0, Math.min(127, pm)) : 60, v: isFinite(pvv) ? Math.max(0, Math.min(1, Math.round(pvv * 100) / 100)) : 0.5 }, ws); return; }
     if (msg.type === "song-part") {

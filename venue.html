@@ -11,12 +11,12 @@ if(/[?&](hub|perform)\b/.test(location.search)){document.documentElement.classNa
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Unholy Keys Play">
 <title>Unholy Keys — Live</title>
-<script src="dlg.js?v=1.82.849"></script>
-<script src="music-guard.js?v=1.82.849"></script>
-<script src="perf.js?v=1.82.849"></script>
-<script src="gear.js?v=1.82.849"></script>
-<script src="mocap-core.js?v=1.82.849"></script>
-<script src="inv.js?v=1.82.849"></script>
+<script src="dlg.js?v=1.82.850"></script>
+<script src="music-guard.js?v=1.82.850"></script>
+<script src="perf.js?v=1.82.850"></script>
+<script src="gear.js?v=1.82.850"></script>
+<script src="mocap-core.js?v=1.82.850"></script>
+<script src="inv.js?v=1.82.850"></script>
 <script>/* free dances won at the prize counter: a dance whose item you don't own is locked (its button greyed with a lock) */
 window.UK_DANCE_ITEM={"Lighters up":"lighter","MJ":"fedora","Thriller":"zombie_mask","Shuffle":"light_shoes"};
 window.ukDanceLock=function(i){var d=window.ART&&ART.DANCES&&ART.DANCES[i],id=d&&UK_DANCE_ITEM[d.name];if(!id||!window.UKINV||UKINV.has(id))return null;try{if(window.UKPERF&&UKPERF.state().free)return null;}catch(e){}return (UKINV.ITEMS[id]&&UKINV.ITEMS[id].l)||id;};
@@ -24,8 +24,8 @@ window.ukLockToast=function(t){var d=document.getElementById("ukLockT");if(!d){d
 (function(){function mark(){document.querySelectorAll("button[data-s]").forEach(function(b){var i=+b.getAttribute("data-s"),l=window.ukDanceLock&&ukDanceLock(i);b.classList.toggle("fd-lock",!!l);if(l)b.title="Locked: win the "+l+" at the prize counter";});}
   var st=document.createElement("style");st.textContent="button.fd-lock{opacity:.45}button.fd-lock::before{content:'\\1F512 ';}";document.head.appendChild(st);
   setInterval(mark,1500);window.addEventListener("ukinv",mark);})();</script>
-<script src="world.js?v=1.82.849"></script>
-<script src="hub.js?v=1.82.849"></script>
+<script src="world.js?v=1.82.850"></script>
+<script src="hub.js?v=1.82.850"></script>
 <script>/* low detail mode: drawing at 1x instead of the screen's 2x is 4 times fewer pixels a frame, the biggest win on an
    older phone (pixel art barely changes). Turned on from the network readout, or by itself when a game keeps dropping frames */
 var UKLOW=false;try{UKLOW=localStorage.getItem("uk_low")==="1";}catch(e){}
@@ -128,25 +128,25 @@ body.tv-screen:not(.tv-embed) #couchJoin{display:block}#couchLayer.on~#couchJoin
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-<script src="px8.js?v=1.82.849"></script>
-<script src="tune.js?v=1.82.849"></script>
-<script src="gfx.js?v=1.82.849"></script>
-<script src="chip.js?v=1.82.849"></script>
-<script src="assets.js?v=1.82.849"></script>
-<script src="art.js?v=1.82.849"></script>
-<script src="unholy.js?v=1.82.849"></script>
-<script src="osk.js?v=1.82.849"></script>
-<script src="kit.js?v=1.82.849"></script>
-<script src="hero.js?v=1.82.849"></script>
-<script src="supabase-config.js?v=1.82.849"></script>
-<script src="accounts.js?v=1.82.849"></script>
-<script src="slots-world.js?v=1.82.849"></script>
-<script src="chart2.js?v=1.82.849"></script>
-<script src="qr.js?v=1.82.849"></script>
-<script src="voice.js?v=1.82.849"></script>
-<script src="instruments.js?v=1.82.849"></script>
-<script src="kart.js?v=1.82.849"></script>
-<script src="explain.js?v=1.82.849"></script>
+<script src="px8.js?v=1.82.850"></script>
+<script src="tune.js?v=1.82.850"></script>
+<script src="gfx.js?v=1.82.850"></script>
+<script src="chip.js?v=1.82.850"></script>
+<script src="assets.js?v=1.82.850"></script>
+<script src="art.js?v=1.82.850"></script>
+<script src="unholy.js?v=1.82.850"></script>
+<script src="osk.js?v=1.82.850"></script>
+<script src="kit.js?v=1.82.850"></script>
+<script src="hero.js?v=1.82.850"></script>
+<script src="supabase-config.js?v=1.82.850"></script>
+<script src="accounts.js?v=1.82.850"></script>
+<script src="slots-world.js?v=1.82.850"></script>
+<script src="chart2.js?v=1.82.850"></script>
+<script src="qr.js?v=1.82.850"></script>
+<script src="voice.js?v=1.82.850"></script>
+<script src="instruments.js?v=1.82.850"></script>
+<script src="kart.js?v=1.82.850"></script>
+<script src="explain.js?v=1.82.850"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Tiny5&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -2746,7 +2746,7 @@ var MENU=(function(){
     var t=null;function soon(){clearTimeout(t);t=setTimeout(fit,60);}
     addEventListener("resize",soon);try{new MutationObserver(soon).observe(js,{attributes:true,attributeFilter:["data-view","style","class"]});new MutationObserver(soon).observe(document.body,{attributes:true,attributeFilter:["class"]});}catch(e){}
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(soon);setTimeout(fit,0);setTimeout(fit,800);window.ukMenuFit=fit;})();
-  document.getElementById("mmStory").onclick=function(){saveName();location.href="story.html?v=1.82.849";};
+  document.getElementById("mmStory").onclick=function(){saveName();location.href="story.html?v=1.82.850";};
   Array.prototype.forEach.call(js.querySelectorAll("[data-to]"),function(b){b.onclick=function(){view(b.getAttribute("data-to"));};});
   var mkW=document.getElementById("mkWarn");function mkLeave(){mkW.style.display="none";if(window.__lookInRoom){window.__lookInRoom=0;document.body.classList.remove("look-edit");js.classList.add("hidden");view("menu");if(myId&&viewers[myId]){viewers[myId].look=myLook;viewers[myId].color=myColor;}return;}view("menu");}
   /* the bag's Edit character, from inside a room: the character editor over the floor; Back or Save puts you straight back */
@@ -3430,12 +3430,12 @@ function handleMsg(msg){
   if(t==="perf-no"){netToast("Someone is already performing here","#E8505B");return;}
   if(t==="vibe"){VIBE_ON=!!msg.on;return;}
   if(t==="noperf"){NOPERF=!!msg.v;return;}
-  if(t==="solo"){SOLOFX.on(!!msg.on);return;}
+  if(t==="solo"){SOLOFX.on(!!msg.on,{rise:!!msg.rise,fire:!!msg.fire,neon:!!msg.neon});return;}
   if(t==="pluck"){SOLOFX.pluck(+msg.m,+msg.v);return;}
   if(t==="stage-snd"){try{STAGEUP.snd(msg);}catch(e){}return;}
   if(t==="stage-jt"){jtSet(msg);return;}
   if(t==="room-state"){if(msg.vibe!==undefined)VIBE_ON=!!msg.vibe;if(msg.av!==undefined)TVSYNC.av(msg.av);if(msg.tvp)TVSYNC.set(msg.tvp);if(msg.band)ART.BAND.set(msg.band.m,msg.band.p);if(msg.stage)setTimeout(function(){STAGEUP.onList(msg.stage);},0);SRV.reported(msg.host,msg.hostName);if(msg.round&&msg.round.tug)setTimeout(function(){MOSH.onTug({s:msg.round.tug});},0);if(msg.version){SERVER_VERSION=String(msg.version).slice(0,20);showVersion();}
-    myId=msg.yourId||msg.myId;setTimeout(function(){var mk=window.ukMyKit&&ukMyKit();if(viewers[myId])viewers[myId].kit=mk;window.ukSendKit();},600);NOPERF=!!msg.noPerf;if(window.__wantPerf){window.__wantPerf=0;setTimeout(function(){wsSend({type:"perf-claim",lv:window.UKPERF?UKPERF.level():0});},400);}try{SOLOFX.on(!!msg.solo);}catch(e){}setTimeout(function(){try{LAN.hi();}catch(e){}},300);if(RESTARTING){RESTARTING=0;netToast("Back in!","#4CC38A");}
+    myId=msg.yourId||msg.myId;setTimeout(function(){var mk=window.ukMyKit&&ukMyKit();if(viewers[myId])viewers[myId].kit=mk;window.ukSendKit();},600);NOPERF=!!msg.noPerf;if(window.__wantPerf){window.__wantPerf=0;setTimeout(function(){wsSend({type:"perf-claim",lv:window.UKPERF?UKPERF.level():0});},400);}try{SOLOFX.on(!!msg.solo,{rise:!!msg.soloRise,fire:!!msg.soloFire,neon:!!msg.soloNeon});}catch(e){}setTimeout(function(){try{LAN.hi();}catch(e){}},300);if(RESTARTING){RESTARTING=0;netToast("Back in!","#4CC38A");}
     viewers={}; /* fresh list: after a reconnect the old one still held everyone, including a stale copy of you */
     if(Array.isArray(msg.viewers)){
       msg.viewers.forEach(function(v){
@@ -9825,7 +9825,7 @@ var PUSHG=(function(){
         '<div class="pf-h">THE TRACK</div><div class="pf-grid">'+tiles+'</div>'+
         '<div class="pf-h">TESTING</div><div class="pf-test">'+(st.grand?'<button data-a="test">'+(st.test?'🔒 Locks ON (as a new performer): turn off':'🔓 Locks off: turn on to test')+'</button>':'')+'<label>Set level <select data-a="lv">'+[0].concat(UKPERF.XPT.map(function(x,i){return i+1;})).map(function(l){return '<option value="'+l+'"'+(l===st.level?' selected':'')+'>'+l+'</option>';}).join("")+'</select></label><button data-a="reset">Reset the track</button></div>';}
     function openP(){var o=document.getElementById("perfOv");if(!o){o=document.createElement("div");o.id="perfOv";o.innerHTML='<div class="pf-in"><div class="pf-top"><span>🎤 PERFORMER</span><button class="pf-x">CLOSE</button></div><div class="pf-body"></div></div>';document.body.appendChild(o);
-        o.querySelector(".pf-x").onclick=function(){o.classList.remove("on");};o.addEventListener("click",function(e){var tg=e.target&&e.target.closest?e.target.closest("[data-a]"):null,a=tg&&tg.getAttribute("data-a");if(a==="stage"){location.href="places.html?p=stage";return;}if(a==="shop"){location.href="index.html?shop&v=1.82.849";return;}if(a==="test"){var st=UKPERF.state();UKPERF.setTest(!st.test);paint(o);}if(a==="reset"){UKDLG.ask("Reset your performer track to level 0?").then(function(y){if(y){UKPERF.reset();paint(o);}});}});
+        o.querySelector(".pf-x").onclick=function(){o.classList.remove("on");};o.addEventListener("click",function(e){var tg=e.target&&e.target.closest?e.target.closest("[data-a]"):null,a=tg&&tg.getAttribute("data-a");if(a==="stage"){location.href="places.html?p=stage";return;}if(a==="shop"){location.href="index.html?shop&v=1.82.850";return;}if(a==="test"){var st=UKPERF.state();UKPERF.setTest(!st.test);paint(o);}if(a==="reset"){UKDLG.ask("Reset your performer track to level 0?").then(function(y){if(y){UKPERF.reset();paint(o);}});}});
         o.addEventListener("change",function(e){if(e.target.getAttribute("data-a")==="lv"){var l=+e.target.value;UKPERF.setXp(l?UKPERF.XPT[l-1]:0);paint(o);}});}
       paint(o);o.classList.add("on");}
     pb.onclick=function(e){e.preventDefault();pb.blur();openP();};window.ukPerfScreen=openP;
@@ -9880,7 +9880,7 @@ var PUSHG=(function(){
       o.style.cssText="position:fixed;inset:0;z-index:9600;background:rgba(10,7,20,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;font-family:Silkscreen,ui-monospace,monospace;color:#fff";
       var tk=window.UKINV?UKINV.count("token"):0,NC=function(c){return window.UKPERF&&UKPERF.notesOf?UKPERF.notesOf(c):0;};
       o.innerHTML='<div style="font-size:20px;color:#F5C518;text-shadow:0 3px 0 #000">SHOPS</div><div style="font-size:11px;color:#bdb3e6">🪙 '+tk+' token'+(tk===1?'':'s')+' · <b style="color:#F5C518">♪ '+NC("gold")+' golden</b> · <b style="color:#FF3DA8">♪ '+NC("pink")+' pink</b> · <b style="color:#3DF2FF">♪ '+NC("blue")+' blue</b> · <b style="color:#B98CFF">♪ '+NC("purple")+' purple</b></div><div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:900px">'+
-        [["index.html?shop&v=1.82.849","🎸","Instrument shop","Golden notes buy instruments","#F5C518"],["places.html?p=stage","🎤","Stage shop","Golden notes buy stage effects, performer powers and stage looks","#F5C518"],["places.html?p=arcade","🕹","Arcade","Capsule machine (prize tokens) · prize counter (pink notes, from dancing): free dances and jam room gear","#FF3DA8"],["places.html?p=garage","🔧","Garage","Kart paint, rims and trails (blue notes, from kart games)","#3DF2FF"]]
+        [["index.html?shop&v=1.82.850","🎸","Instrument shop","Golden notes buy instruments","#F5C518"],["places.html?p=stage","🎤","Stage shop","Golden notes buy stage effects, performer powers and stage looks","#F5C518"],["places.html?p=arcade","🕹","Arcade","Capsule machine (prize tokens) · prize counter (pink notes, from dancing): free dances and jam room gear","#FF3DA8"],["places.html?p=garage","🔧","Garage","Kart paint, rims and trails (blue notes, from kart games)","#3DF2FF"]]
         .map(function(c){return '<a href="'+c[0]+'" style="width:min(240px,86vw);text-decoration:none;color:#fff;background:#17112a;border:3px solid '+c[4]+';padding:14px;display:flex;flex-direction:column;gap:6px;box-shadow:4px 4px 0 #000"><span style="font-size:34px">'+c[1]+'</span><b style="font-size:15px;color:'+c[4]+'">'+c[2]+'</b><span style="font:12px Tiny5,monospace;color:#d8d0f0">'+c[3]+'</span></a>';}).join("")+'</div><button style="font:12px Silkscreen,monospace;background:#2a2244;color:#fff;border:2px solid #000;padding:10px 16px;cursor:pointer">✕ Close</button>';
       o.querySelector("button").onclick=function(){o.remove();};o.onclick=function(ev){if(ev.target===o)o.remove();};document.body.appendChild(o);};})();
   window.ukHeroRewards=function(){openRewards();};
@@ -12777,7 +12777,7 @@ var CHART=(function(){
     for(i=0;i<q.length;i++)e[i]=q[i]/65535*f.e.s;
     var ii={E:Float32Array.from(f.ii.E),loud:Float32Array.from(f.ii.loud),chroma:f.ii.ch.map(function(a){return Float32Array.from(a);}),peaks:f.ii.peaks.map(function(p){return p.slice();}),kch:f.ii.kc?f.ii.kc.map(function(a){return Float32Array.from(a);}):null};
     var bt=f.bt.slice(),bpm=f.bpm,res=steps(e,null,null,bt,bpm,opts.level||1,opts.seed||f.seed,ii),st=res.steps;
-    /* the 16th-note grid the chart builder needs: saved with the song since v1.82.849; older saves only kept the rhythm envelope, so
+    /* the 16th-note grid the chart builder needs: saved with the song since v1.82.850; older saves only kept the rhythm envelope, so
        their grid is read from that (every band from the one envelope: less sure of kick vs snare, but the new builder still works) */
     var gr=f.g&&f.g.k?f.g:null;if(!gr)try{gr=grid(e,{fK:e,fS:e,fH:e},bt);if(gr)gr.est=1;}catch(x){gr=null;}
     return{grid:gr,bpm:Math.round(bpm*10)/10,dur:f.dur,beats:bt.map(function(b){return b*10+LAG;}),steps:st.map(function(q){return q.length>2?[q[0]+LAG,q[1],q[2]]:[q[0]+LAG,q[1]];}),peaks:res.peaks,drop:res.drop,keys:(res.map=structure(res.ii,bt)).keys,sections:res.map.sections};
@@ -12895,7 +12895,7 @@ var PRACTICE=(function(){
        back at that room. venue.html?practice&try=<mode>&zone=&card=&game= still works (from a link: a tap to start if the
        browser holds the sound back). */
     var tryCss=document.createElement("style");tryCss.textContent="body.uk-try #actBtns>*:not(#prSkip){display:none!important}body.uk-try #danceMenu{display:none!important}";document.head.appendChild(tryCss);
-    function tryHome(zone){window.__pushTut=0;if(window.ukHubShow){document.body.classList.remove("uk-try");window.__ukTry=null;var q=$("prQuit");if(q)q.innerHTML="&#10005; Exit";window.ukHubShow(zone);}else location.href="story.html?hub&at="+encodeURIComponent(zone)+"&v=1.82.849";}
+    function tryHome(zone){window.__pushTut=0;if(window.ukHubShow){document.body.classList.remove("uk-try");window.__ukTry=null;var q=$("prQuit");if(q)q.innerHTML="&#10005; Exit";window.ukHubShow(zone);}else location.href="story.html?hub&at="+encodeURIComponent(zone)+"&v=1.82.850";}
     window.ukTryHome=tryHome;
     function tryCount(ty){try{var hb=JSON.parse(localStorage.getItem("uk_story_hub")||"{}")||{};hb.cards=hb.cards||{};hb.games=hb.games||{};if(ty.zone&&ty.card)hb.cards[ty.zone+":"+ty.card]=1;var first=ty.game&&!hb.games[ty.game];if(ty.game)hb.games[ty.game]=1;localStorage.setItem("uk_story_hub",JSON.stringify(hb));
       if(first&&window.UKPERF&&UKPERF.addXp)window.__hubXp=UKPERF.addXp(150,ty.game);}catch(e){}}   /* each new game on the tour: 150 XP (300 on opening weekend), shown when you're back in the room */
@@ -12930,14 +12930,14 @@ var PRACTICE=(function(){
     try{var tq=new URLSearchParams(location.search);
       if(tq.get("try"))tryGame({game:tq.get("try"),zone:tq.get("zone"),card:tq.get("card")},false);
       if(tq.has("hub")&&window.HUB){var sv=null;try{sv=JSON.parse(localStorage.getItem("uk_story_new")||"null");}catch(e){}var cc=sv&&sv.c||[];
-        setTimeout(function(){HUB.start({names:{you:(cc[0]&&cc[0].name)||"You",partner:(cc[1]&&cc[1].name)||"Riley"},looks:{you:cc[0]&&cc[0].look||myLook,partner:cc[1]&&cc[1].look||null},at:tq.get("at"),onDone:function(){var _c=document.createElement("div");_c.style.cssText="position:fixed;inset:0;background:#000;z-index:2147483647";document.body.appendChild(_c);location.href="story.html?gig&v=1.82.849";}});setTimeout(function(){document.documentElement.classList.remove("uk-cover");},120);},400);}}catch(e){}
+        setTimeout(function(){HUB.start({names:{you:(cc[0]&&cc[0].name)||"You",partner:(cc[1]&&cc[1].name)||"Riley"},looks:{you:cc[0]&&cc[0].look||myLook,partner:cc[1]&&cc[1].look||null},at:tq.get("at"),onDone:function(){var _c=document.createElement("div");_c.style.cssText="position:fixed;inset:0;background:#000;z-index:2147483647";document.body.appendChild(_c);location.href="story.html?gig&v=1.82.850";}});setTimeout(function(){document.documentElement.classList.remove("uk-cover");},120);},400);}}catch(e){}
     /* the story's lounge gig: venue.html?practice&perform=1 puts you on stage for a two-minute song, then back to the story */
     try{if(new URLSearchParams(location.search).has("perform")){var gb=document.createElement("div");gb.id="gigBar";gb.style.cssText="position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:70;display:flex;gap:10px;align-items:center;padding:6px 10px;background:#17122a;border:3px solid #FF3DA8;font:12px Silkscreen,monospace;color:#fff";
       var end=0;gb.innerHTML='<span>&#127908; Your song: <b id="gigT">2:00</b></span><button id="gigDone" style="font:11px Silkscreen,monospace;padding:5px 8px;background:#F5C518;border:2px solid #000;cursor:pointer">Finish my song</button>';document.body.appendChild(gb);
-      function fin(){try{localStorage.setItem("uk_story_perf","played");}catch(e){}var _c=document.createElement("div");_c.style.cssText="position:fixed;inset:0;background:#000;z-index:2147483647";document.body.appendChild(_c);location.href="story.html?cabin&v=1.82.849";}
+      function fin(){try{localStorage.setItem("uk_story_perf","played");}catch(e){}var _c=document.createElement("div");_c.style.cssText="position:fixed;inset:0;background:#000;z-index:2147483647";document.body.appendChild(_c);location.href="story.html?cabin&v=1.82.850";}
       $("gigDone").onclick=function(){gigStop();fin();};var gi=setInterval(function(){if(!end)return;var l=Math.max(0,end-Date.now()),t=$("gigT");if(t)t.textContent=Math.floor(l/60000)+":"+("0"+Math.floor(l/1000)%60).slice(-2);if(l<=0){clearInterval(gi);if(t)t.textContent="done!";gigStop();try{var sb2=$("stageBtn");if(sb2&&sb2.classList.contains("on"))sb2.click();}catch(e){}   /* time's up: the song's over, off the stage, a bow, and on with the story */
         var bw=4;$("gigDone").textContent="Take a bow \u25B6 "+bw;var bi=setInterval(function(){bw--;if(bw<=0){clearInterval(bi);fin();return;}$("gigDone").textContent="Take a bow \u25B6 "+bw;},1000);}},500);
-      var ex2=$("prExit");if(ex2){ex2.href="story.html?cabin&v=1.82.849";ex2.innerHTML="&#9664; Back to the story";}
+      var ex2=$("prExit");if(ex2){ex2.href="story.html?cabin&v=1.82.850";ex2.innerHTML="&#9664; Back to the story";}
       setTimeout(function(){document.body.classList.remove("pr-open");var sb=$("stageBtn");if(sb&&!sb.classList.contains("on"))sb.click();setTimeout(function(){document.documentElement.classList.remove("uk-cover");},300);},1800);
       /* your song: a backing track from the library plays for two minutes, and the stage instrument is auto-tuned to its
          key (and follows its key changes), so every note you play fits */
@@ -14109,8 +14109,35 @@ var NOPERF=false;   /* the host turned the performer off: no one on the stage, n
    from the performer page (audio in onsets, or MIDI keys) as {type:"pluck",m,v} ---- */
 var SOLOFX=(function(){var on=false,t0=0,bolts=[],sparks=[],last=0,lastM=60;
   function col(m,a){var h=((((m%12)+12)%12)*30+330)%360;return "hsla("+h+",95%,62%,"+(a===undefined?1:a)+")";}
-  function setOn(v){if(v===on)return;on=v;t0=Date.now();if(v)try{netToast("\uD83C\uDFB8 GUITAR SOLO!","#FF4FD8");}catch(e){}}
+  /* the performer's solo unlocks (Brian, Dec 18), sent with the solo by their own page: rise = they drop through the stage and come up
+     through a trapdoor in the middle of the dance floor to play it there; fire = their instrument is on fire while it lasts */
+  var opt={},offT=0,riseWas=false,flames=[];
+  function setOn(v,o){if(v)opt=o||{};if(v===on)return;on=v;t0=Date.now();if(v){riseWas=!!opt.rise;try{netToast(opt.rise?"\uD83C\uDFB8 SOLO! UP THROUGH THE FLOOR":"\uD83C\uDFB8 GUITAR SOLO!","#FF4FD8");}catch(e){}}else offT=Date.now();}
+  var SINK=700,RISE=900;
+  /* where the performer is right now and how much of them shows: k 0..1 = how far up out of the floor line at y+12s */
+  function place(px,py){var now=Date.now(),fx=W/2,fy=H*0.56,a=now-t0,b=now-offT;
+    if(on&&opt.rise){if(a<SINK)return{x:px,y:py,k:1-a/SINK,door:0};var r=a-SINK;return{x:fx,y:fy,k:Math.min(1,r/RISE),door:Math.min(1,r/250),floor:1};}
+    if(!on&&riseWas&&offT){if(b<SINK)return{x:fx,y:fy,k:1-b/SINK,door:1,floor:1};if(b<SINK+250)return{x:px,y:py,k:0,door:1-(b-SINK)/250,dx:fx,dy:fy};if(b<SINK+250+RISE)return{x:px,y:py,k:(b-SINK-250)/RISE,door:0};riseWas=false;}
+    return null;}
+  function door(g,x,y,s,k){if(k<=0)return;var w=22*s*k,h=6*s*k;g.save();g.imageSmoothingEnabled=false;
+    g.fillStyle="#0b0814";g.beginPath();g.ellipse(x,y,w+3*s,h+2*s,0,0,7);g.fill();g.fillStyle="#F5C518";g.beginPath();g.ellipse(x,y,w+2*s,h+1.2*s,0,0,7);g.fill();
+    g.fillStyle="#0b0814";for(var i=0;i<12;i++){var an=i/12*Math.PI*2;g.fillRect(Math.round(x+Math.cos(an)*(w+1.5*s)-s),Math.round(y+Math.sin(an)*(h+0.7*s)-s/2),2*s,s);}
+    var gr=g.createRadialGradient(x,y,2,x,y,w);gr.addColorStop(0,"#000");gr.addColorStop(1,"#1a1030");g.fillStyle=gr;g.beginPath();g.ellipse(x,y,w,h,0,0,7);g.fill();g.restore();}
+  /* draws the performer where they are, half sunk through the floor line while they go down or come up */
+  function drawPerf(px,py,draw){var P=place(px,py),s=PERF_S;if(!P){draw(px,py);fire(ctx,px,py,s);return[px,py];}
+    var fl=P.y+12*s,hgt=40*s;if(P.door)door(ctx,P.floor?P.x:P.dx,(P.floor?P.y:P.dy)+12*s,s,P.door);
+    if(P.k>0){ctx.save();ctx.beginPath();ctx.rect(P.x-60*s,fl-hgt-60*s,120*s,hgt+60*s);ctx.clip();draw(P.x,P.y+(1-P.k)*hgt);
+      if(P.floor&&P.k>=1){ctx.fillStyle="#4a4458";ctx.fillRect(Math.round(P.x-16*s),Math.round(fl-1*s),32*s,2*s);ctx.fillStyle="#7a7488";ctx.fillRect(Math.round(P.x-16*s),Math.round(fl-1*s),32*s,s);}   /* the lift's plate */
+      ctx.restore();fire(ctx,P.x,P.y+(1-P.k)*hgt,s);}
+    if(P.k>0&&P.k<1){var now=Date.now();ctx.save();for(var i=0;i<10;i++){var ph=(now/400+i*0.37)%1;ctx.globalAlpha=0.5*(1-ph);ctx.fillStyle="#cfc8e8";var r=(3+ph*7)*s;ctx.fillRect(Math.round(P.x+Math.sin(i*2.1)*18*s-r/2),Math.round(fl-ph*14*s-r/2),Math.round(r),Math.round(r));}ctx.restore();}   /* smoke */
+    return[P.x,P.y];}
+  /* the flaming instrument: flames licking up off the instrument while the solo is on, a burst with every note */
+  function fire(g,x,y,s){var now=Date.now();if(on&&opt.fire){var n=3;for(var i=0;i<n;i++)flames.push({x:x+(Math.random()-0.5)*20*s,y:y+(Math.random()*8-2)*s,vx:(Math.random()-0.5)*0.4*s,vy:-(0.8+Math.random()*1.2)*s,t:now,life:350+Math.random()*350,sz:(2+Math.random()*2)*s});}
+    if(!flames.length)return;if(flames.length>260)flames.splice(0,flames.length-260);g.save();
+    flames=flames.filter(function(f){var age=now-f.t;if(age>f.life)return false;var q=age/f.life;f.x+=f.vx+Math.sin((f.t+age)/90)*0.3*s;f.y+=f.vy;
+      g.globalAlpha=1-q*0.8;g.fillStyle=q<0.2?"#FFF6B0":q<0.45?"#F5C518":q<0.7?"#FF7A1A":"#D0261E";var z=Math.max(s,Math.round(f.sz*(1-q*0.5)));g.fillRect(Math.round(f.x-z/2),Math.round(f.y-z/2),z,z);return true;});g.restore();}
   function pluck(m,v){if(!(m>=20&&m<=110))m=lastM;lastM=m;v=Math.max(0.15,Math.min(1,v||0.5));var now=Date.now();if(!on&&now-last>4000)return;last=now;
+    if(on&&opt.fire&&window.__perfAt){var s0=PERF_S;for(var fi=0;fi<6+v*10;fi++)flames.push({x:window.__perfAt[0]+(Math.random()-0.5)*22*s0,y:window.__perfAt[1]+(Math.random()*8-4)*s0,vx:(Math.random()-0.5)*1.2*s0,vy:-(1.2+Math.random()*2*v)*s0,t:now,life:400+Math.random()*400,sz:(2.5+Math.random()*2.5)*s0});}
     var px=(window.__perfAt&&window.__perfAt[0])||W/2,py=(window.__perfAt&&window.__perfAt[1])||H*0.3,u=Math.max(0,Math.min(1,(m-40)/48));
     var tx=W*(0.08+0.84*u)+(Math.random()-0.5)*W*0.06,ty=Math.max(20,H*(0.62-0.5*u)-Math.random()*H*0.08);
     bolts.push({x0:px+6,y0:py-10,x1:tx,y1:ty,m:m,v:v,t:now,seed:Math.random()*1000});if(bolts.length>24)bolts.shift();
@@ -14126,7 +14153,7 @@ var SOLOFX=(function(){var on=false,t0=0,bolts=[],sparks=[],last=0,lastM=60;
       if(now-b.t<120){g.globalAlpha=a*0.6;g.fillStyle=col(b.m);var r=10+b.v*18;g.beginPath();g.arc(b.x1,b.y1,r,0,7);g.fill();}return true;});
     sparks=sparks.filter(function(p){var age=now-p.t;if(age>p.life)return false;var f=age/16;p.x+=p.vx;p.y+=p.vy;p.vy+=0.12;g.globalAlpha=1-age/p.life;g.fillStyle=age<120?"#fff":col(p.m);var sz=age<200?4:3;g.fillRect(Math.round(p.x),Math.round(p.y),sz,sz);return true;});
     g.restore();}
-  return{on:setOn,pluck:pluck,under:under,over:over,get active(){return on;},get n(){return bolts.length+"/"+sparks.length;}};})();
+  return{on:setOn,pluck:pluck,under:under,over:over,drawPerf:drawPerf,place:place,get neon(){return on&&!!opt.neon;},get active(){return on;},get n(){return bolts.length+"/"+sparks.length;}};})();
 window.ukSolo=SOLOFX;
 function drawPerformer(x,y){
   if(NOPERF)return;
@@ -14257,7 +14284,7 @@ var MENUMUSIC=(function(){
   function kill(){if(!a||document.body.classList.contains("watching"))return;vol=0;setVol(0);try{if(!a.paused)a.pause();}catch(e){}started=false;}
   return{get on(){return started;},kill:kill,start:start,get pos(){return a?a.currentTime:-1;}};
 })();window.ukMenuMusic=function(){return MENUMUSIC;};
-var PAGE_VERSION="1.82.849",SERVER_VERSION="";
+var PAGE_VERSION="1.82.850",SERVER_VERSION="";
 /* Staying up to date. Phones (most of all a home-screen app on iPhone) keep their own copy of this page and can open an old
    one even after a new version is out. On opening, when the app comes back to the front, and from the Check for update
    button, ask the site for the page with caching off and compare its version number with ours. Newer: on first open (or
@@ -15506,7 +15533,7 @@ function drawScene(){
     now:Date.now(),phase:BEAT.phase(performance.now()),level:BEAT.level(),playing:isPerformerPlaying||(typeof PRACTICE!=="undefined"&&PRACTICE.on),
     hue:(((lastNoteMidi%12)+12)%12)*30,hueA:isPerformerPlaying&&nAge<1500?0.1*(1-nAge/1500):0,
     lights:fx.lights,fog:fx.fog,spotX:performer.x*W+perfShift,follow:fx.follow?followState():null,sign:JT.k>0.3?false:undefined});   /* the big screen is down (and shows the logo): no wall sign peeking out behind it */
-  ART.setForce(rinkOn()?{disco:1}:(typeof BOATS!=="undefined"&&BOATS.boatsOn())?{neon:1,neonPool:1,lasers:1}:(typeof SWIM!=="undefined"&&SWIM.swimOn())?{water:1,waterFast:1}:null);   /* bumper boats is always neon night */   /* the rink brings its own mirror ball (and snow on the ice) */
+  ART.setForce(rinkOn()?{disco:1}:(typeof BOATS!=="undefined"&&BOATS.boatsOn())?{neon:1,neonPool:1,lasers:1}:(typeof SWIM!=="undefined"&&SWIM.swimOn())?{water:1,waterFast:1}:SOLOFX.neon?{neon:1,lasers:1}:null);   /* neon glow on solos (a performer unlock) */   /* bumper boats is always neon night */   /* the rink brings its own mirror ball (and snow on the ice) */
   var fxB=SHOWFX;if(JT.k>0.5&&fxB&&fxB.banner&&String(fxB.bannerText||"UNHOLY KEYS").trim().toUpperCase()==="UNHOLY KEYS")fxB=Object.assign({},fxB,{banner:0});   /* the screen already says UNHOLY KEYS: a banner saying it too only shows when it says something else */
   ART.fxBack(ctx,W,H,lay,fxB,{now:Date.now(),jumbo:JT.k>0.5});
   /* the performer's key panel on the back wall, top left (not in practice: there's no performer) */
@@ -15717,7 +15744,8 @@ function renderLoop(){
     var pfc=document.getElementById("perfFront"),mainCtx=ctx,useFront=pfc&&JT.k>0.02;
     if(pfc){var pfg=pfc.getContext("2d");pfg.clearRect(0,0,pfc.width,pfc.height);if(useFront){pfg.imageSmoothingEnabled=false;pfg.globalAlpha=ctx.globalAlpha;ctx=pfg;}}
     try{
-    window.__perfAt=[perfPx,perfPy];try{SOLOFX.under(ctx,perfPx,perfPy);}catch(e){}if(!(typeof PRACTICE!=="undefined"&&PRACTICE.on&&STAGEUP.list.length))drawPerformer(perfPx,perfPy);STAGEUP.draw(perfPx,perfPy);try{SOLOFX.over(ctx,perfPx,perfPy);}catch(e){}
+    var solP=SOLOFX.place(perfPx,perfPy),spx=solP&&solP.floor?solP.x:perfPx,spy=solP&&solP.floor?solP.y:perfPy;
+    window.__perfAt=[spx,spy];try{SOLOFX.under(ctx,spx,spy);}catch(e){}if(!(typeof PRACTICE!=="undefined"&&PRACTICE.on&&STAGEUP.list.length))SOLOFX.drawPerf(perfPx,perfPy,drawPerformer);STAGEUP.draw(perfPx,perfPy);try{SOLOFX.over(ctx,perfPx,perfPy);}catch(e){}
     ART.envFx(ctx,LAYV,H,perfPx,perfPy,3,Date.now(),2);
     var pcAge=crowdAge();if(pcAge<ART.CROWD_MS&&CROWD.kind!=="lasers"&&CROWD.kind!=="float")ART.crowdFx(ctx,CROWD.kind,perfPx,perfPy,3,pcAge,3,null,null);
     }finally{if(ctx!==mainCtx){ctx.globalAlpha=1;ctx=mainCtx;}}
@@ -15915,8 +15943,8 @@ updHudBR();
 }
 })();
 </script>
-<script src="lab.js?v=1.82.849"></script>
-<script src="keyquest.js?v=1.82.849"></script>
+<script src="lab.js?v=1.82.850"></script>
+<script src="keyquest.js?v=1.82.850"></script>
 <script>(function(){var v=document.getElementById("venue");function ap(){if(v)v.style.filter=GFX.filter();}GFX.onChange(ap);ap();})();
 /* Button layout: move and resize the on-screen controls, saved per game on this device. TUNE (in every game that has
    on-screen buttons; kart soccer's own TUNE panel has it too) > MOVE & RESIZE BUTTONS: drag a button to move it, pick one and
