@@ -29,6 +29,10 @@ header h1{font-size:13px;margin:0;flex:1;color:var(--pink)}header a{color:var(--
 #rec{position:absolute;left:10px;top:10px;display:none;color:#fff;background:var(--red);padding:4px 8px;font-size:12px}
 #rec.on{display:block;animation:bl 1s steps(2) infinite}@keyframes bl{50%{opacity:.5}}
 nav{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;border-top:2px solid var(--line);background:var(--panel)}
+/* phone space (Brian, Dec 18): only what recording needs stays out (Camera, length, Record, who, More); the rest opens with More.
+   While counting down or recording, only the stop button shows */
+body:not(.party):not(.mc-more) nav .x{display:none!important}body.mc-more #bMore{background:#3a2f5a;border-color:#F5C518}body.party #bMore{display:none}
+body.mc-rec nav>*:not(#bRec){display:none!important}body.mc-rec nav #bRec{flex:1 1 100%;min-height:52px;font-size:16px}
 button{font:11px Silkscreen,monospace;background:#221a3a;color:var(--ink);border:2px solid var(--line);padding:8px 10px;min-height:40px;cursor:pointer;flex:1 1 auto}
 button:disabled{opacity:.4}button.on{border-color:var(--yel);color:var(--yel)}button.go{background:var(--pink);border-color:var(--pink);color:#160818}button.rec{background:var(--red);border-color:var(--red);color:#fff}
 #moves{max-height:30vh;overflow:auto;padding:0 10px 8px;background:var(--panel)}
@@ -78,26 +82,28 @@ body.side90 #camBox.mir,body.side-90 #camBox.mir{--mx:-1}
   <div id="movesP"><div class="row" style="display:flex;gap:6px;align-items:center;margin-bottom:6px"><select id="sRefWho" title="Whose moves"></select><select id="sRefSp" title="Speed of the game's version"><option value="0.35">Slow</option><option value="0.6" selected>Half speed</option><option value="1">Full speed</option></select><button id="bRefHide">Hide video</button></div><div id="movesL"></div></div>
   <nav>
     <button id="bCam" class="go">&#127909; Camera on</button>
-    <button id="bFlip" disabled>&#8644; Flip</button>
-    <select id="sCam" title="Which camera (a laptop or PC with more than one)" style="display:none"></select>
-    <button id="bWide" class="on" title="Zoom out to 0.5x when the camera has it (on iPhone: the back camera)">0.5&times;</button>
-    <button id="bTrail" title="Swing trails: a fading streak where your weapon just swung (on / off)">&#10024; Trails</button>
-    <button id="bZoom" title="How big your character is drawn: tap to zoom out (100% / 80% / 60% / 45%)">&#128269; 100%</button>
+    <button id="bFlip" class="x" disabled>&#8644; Flip</button>
+    <select id="sCam" class="x" title="Which camera (a laptop or PC with more than one)" style="display:none"></select>
+    <button id="bWide" class="x on" title="Zoom out to 0.5x when the camera has it (on iPhone: the back camera)">0.5&times;</button>
+    <select id="sFace" class="x" title="Which way the character faces: Auto turns with you; Lock keeps the way it faces now; or pick one (so turning doesn't mess up a move)"><option value="">&#8635; Facing: auto</option><option value="lock">&#128274; Lock this way</option><option value="0">Face: front</option><option value="7">Face: &#190; left</option><option value="4">Face: &#190; right</option><option value="3">Face: left side</option><option value="1">Face: right side</option><option value="2">Face: back</option></select>
+    <button id="bTrail" class="x" title="Swing trails: a fading streak where your weapon just swung (on / off)">&#10024; Trails</button>
+    <button id="bZoom" class="x" title="How big your character is drawn: tap to zoom out (100% / 80% / 60% / 45%)">&#128269; 100%</button>
     <select id="sTimer" title="Time to get into position before recording starts"><option value="3">3 s</option><option value="5">5 s</option><option value="10" selected>10 s</option><option value="15">15 s</option></select>
     <button id="bRec" class="rec" disabled>&#9679; Record</button>
     <select id="sWho" title="Who copies you: your own character or any hero"></select>
-    <select id="sProp" title="The prop drawn where your coloured object is"><option value="">No prop</option><option value="sword">Sword</option><option value="orb">Orb</option><option value="stick">Glow stick</option><option value="mic">Mic</option></select>
+    <select id="sProp" class="x" title="The prop drawn where your coloured object is"><option value="">No prop</option><option value="sword">Sword</option><option value="orb">Orb</option><option value="stick">Glow stick</option><option value="mic">Mic</option></select>
     <button id="bUse" style="display:none" title="Watch the game's animation of this move before you record yours">&#9654; View</button>
-    <button id="bMoves" title="Every swing, slash and ability: watch the game's version, then record yours">&#128214; Moves</button>
-    <button id="bPick" disabled title="5 seconds to hold your object in the middle box, then it locks onto it">&#127919; Detect prop</button>
-    <button id="bParty" title="Everyone in view gets a random character that copies them as they walk around. Just for fun, nothing is recorded">&#128101; Party</button>
+    <button id="bMoves" class="x" title="Every swing, slash and ability: watch the game's version, then record yours">&#128214; Moves</button>
+    <button id="bPick" class="x" disabled title="5 seconds to hold your object in the middle box, then it locks onto it">&#127919; Detect prop</button>
+    <button id="bMore" title="More settings: camera, facing, trails, zoom, prop, moves, party">&#9881; More</button>
+    <button id="bParty" class="x" title="Everyone in view gets a random character that copies them as they walk around. Just for fun, nothing is recorded">&#128101; Party</button>
   </nav>
   <div id="moves"></div>
 </div>
 <script src="assets.js"></script>
 <script src="art.js"></script>
 <script src="hero.js"></script>
-<script src="mocap-core.js?v=1.82.837"></script>
+<script src="mocap-core.js?v=1.82.844"></script>
 <script>
 (function(){
 "use strict";
@@ -151,9 +157,11 @@ function toPose0(L){
      up into a tangle; and after being lost it has to stay good for a few frames before it's trusted again (no flicker). An unseen leg
      stands straight under the hip */
   var vis=function(i){return L[i].v==null?1:L[i].v;},FHh=L.FH||1e9;
-  var legOK=function(ids){var H=L[ids[3]],K=L[ids[4]],A=L[ids[5]];if(Math.min(vis(ids[4]),vis(ids[5]))<0.65)return false;if(A.y>FHh*0.96||K.y>FHh*0.97)return false;
+  /* no feet guard any more (Brian, Dec 18: "I'm basically enough on camera"): feet at or below the bottom of the picture don't throw the leg out.
+     The tracker's guess for the ankle is used when it's half sure and the shin isn't a tangle; otherwise the thigh is used (below) */
+  var legOK=function(ids){var H=L[ids[3]],K=L[ids[4]],A=L[ids[5]];if(vis(ids[4])<0.3||vis(ids[5])<0.3)return false;
     var th=dist(H,K),sn=dist(K,A);if(th<1||sn<th*0.45||sn>th*1.9)return false;return true;};
-  var legSeen=function(ids,k){var ok=legOK(ids);cal.lg=cal.lg||{};var c=cal.lg[k]||0;c=ok?Math.min(8,c+1):0;cal.lg[k]=c;return ok&&c>=4;},seenL=legSeen(SL,"L"),seenR=legSeen(SR,"R");
+  var legSeen=function(ids,k){var ok=legOK(ids);cal.lg=cal.lg||{};var c=cal.lg[k]||0;c=ok?Math.min(8,c+1):0;cal.lg[k]=c;return ok&&c>=2;},seenL=legSeen(SL,"L"),seenR=legSeen(SR,"R");
   var legLen=(dist(L[SL[3]],L[SL[5]])+dist(L[SR[3]],L[SR[5]]))/2;if(seenL&&seenR||!cal.leg)cal.leg=cal.leg?Math.max(cal.leg*0.997,legLen):Math.max(legLen,torso*1.6);
   /* facing: shoulders narrow next to the torso = side on; nose hidden = back */
   /* which of the 8 ways you're facing: the shoulder line turned in depth (z: nearer the camera is smaller), and the nose to tell
@@ -168,6 +176,7 @@ function toPose0(L){
   if(hidF&&byF&&secNow!=null)sec=secNow;
   cal.sec=sec;
   var dir=({"0":0,"1":4,"2":1,"3":5,"4":2,"-4":2,"-3":6,"-2":3,"-1":7})[String(((sec+4)%8+8)%8-4)];if(dir===undefined)dir=0;
+  LASTDIR=dir;if(FACEL!=null)dir=FACEL;   /* the facing lock (Brian, Dec 18: so the character doesn't turn mid-move) */
   var k=9/Math.max(1,cal.arm);   /* arm pixels -> character art pixels (a full arm = 9) */
   function hand(ids,side){var S=L[ids[0]],W=L[ids[2]],sx=dir===0||dir===2?side*6.5:0;
     var x=sx+(W.x-S.x)*k,y=-4.5+(W.y-S.y)*k,dx=x-sx,dy=y+4.5,n=Math.hypot(dx,dy);if(n>11){x=sx+dx*11/n;y=-4.5+dy*11/n;}return[x,y];}
@@ -179,9 +188,16 @@ function toPose0(L){
     if(dist(E,W)<cal.arm*0.12)b=0;   /* forearm pointing straight at the camera: no reliable bend */
     return{a:au,b:clamp(b,-2.6,2.6),n:n};}
   var aL=arm(SL),aR=arm(SR);
-  var lL=seenL?leg(SL):{a:0,n:7},lR=seenR?leg(SR):{a:0,n:7},kl=7/Math.max(1,cal.leg);
+  /* a knee the camera sees with the foot below the picture (Brian, Dec 18: a low wide squat, feet cut off, stood the character up straight):
+     the thigh is real (hip to knee) and the shin hangs straight down from the knee, as long as the thigh, so squats and lunges bend */
+  var thighOK=function(ids,k){var H=L[ids[3]],K=L[ids[4]],ok=vis(ids[4])>=0.2&&dist(H,K)>torso*0.25&&K.y>H.y-torso*0.2;cal.lg=cal.lg||{};var c=cal.lg[k+"t"]||0;c=ok?Math.min(8,c+1):0;cal.lg[k+"t"]=c;return ok&&c>=2;},
+      thL=!seenL&&thighOK(SL,"L"),thR=!seenR&&thighOK(SR,"R");
+  if(thL||thR){var tMax=Math.max(thL?dist(L[SL[3]],L[SL[4]]):0,thR?dist(L[SR[3]],L[SR[4]]):0);cal.leg=Math.max(cal.leg||0,tMax*1.9);}   /* a whole leg is at least about two thighs */
+  var fakeA=function(ids){var H=L[ids[3]],K=L[ids[4]],t=dist(H,K);return{x:K.x,y:K.y+t*0.95,v:1};};
+  var legT=function(ids){var H=L[ids[3]],A=fakeA(ids),dx=A.x-H.x,dy=A.y-H.y;return{a:clamp(Math.atan2(-dx,Math.max(1,dy)),-1.4,1.4),n:clamp(7*Math.hypot(dx,dy)/Math.max(1,cal.leg),3,7)};};
+  var lL=seenL?leg(SL):thL?legT(SL):{a:0,n:7},lR=seenR?leg(SR):thR?legT(SR):{a:0,n:7},kl=7/Math.max(1,cal.leg);
   /* the knees, placed where yours are (hip to knee, in the character's leg pixels): bent knees, knee lifts, kicks */
-  var knee=function(ids){var H=L[ids[3]],K=L[ids[4]];return[+((K.x-H.x)*kl).toFixed(2),+((K.y-H.y)*kl).toFixed(2)];},kL=seenL?knee(SL):[0,3.5],kR=seenR?knee(SR):[0,3.5];
+  var knee=function(ids){var H=L[ids[3]],K=L[ids[4]];return[+((K.x-H.x)*kl).toFixed(2),+((K.y-H.y)*kl).toFixed(2)];},kL=seenL||thL?knee(SL):[0,3.5],kR=seenR||thR?knee(SR):[0,3.5];
   if(cal.hipY===null){cal.hipY=hp.y;cal.hipX=hp.x;}
   /* the standing hip height drifts slowly (stepping closer or back), so jumps and squats read against it */
   cal.hipY+=(hp.y-cal.hipY)*(hp.y>cal.hipY?0.02:0.004);cal.hipX+=(hp.x-cal.hipX)*0.01;
@@ -203,6 +219,7 @@ function toPose0(L){
 }
 
 /* ---------- the prop: a bright colour you hold, found in the camera picture ---------- */
+var FACEL=null,LASTDIR=0;   /* the facing lock: null = auto, else the direction (0 front, 1 right, 2 back, 3 left, 4-7 the three-quarter views) */
 var PROP={hue:null,sat:0,val:0,type:"",pt:null};
 /* the second object (Brian, Dec 18: dual swords): its own colour; it drives the weapon in your other hand */
 var PROP2={hue:null,sat:0,val:0,pt:null};
@@ -306,6 +323,9 @@ function beep(f,ms){try{AC=AC||new (window.AudioContext||window.webkitAudioConte
 function snap(p){return([+p.reach[0][0].toFixed(1),+p.reach[0][1].toFixed(1),+p.reach[1][0].toFixed(1),+p.reach[1][1].toFixed(1),+p.legL.toFixed(2),+p.legR.toFixed(2),+p.legLenL.toFixed(1),+p.legLenR.toFixed(1),+p.bob.toFixed(1),+p.dx.toFixed(1),p.dir,p.prop?+p.prop[0].toFixed(1):null,p.prop?+p.prop[1].toFixed(1):null,+(p.head||0).toFixed(2)].concat(p.arm?p.arm.map(function(v){return +v.toFixed(2);}):[]).concat(p.arm&&p.knee?[p.knee[0][0],p.knee[0][1],p.knee[1][0],p.knee[1][1]]:[])).concat([+(p.lean||0).toFixed(1),p.pang===undefined||p.pang===null?null:+p.pang.toFixed(2)]);}
 function unsnap(f){var o0=unsnap0(f);if(o0.prop){var h0=o0.reach[0],h1=o0.reach[1];o0.propHand=Math.hypot(h0[0]-o0.prop[0],h0[1]-o0.prop[1])<Math.hypot(h1[0]-o0.prop[0],h1[1]-o0.prop[1])?0:1;}return o0;}
 function unsnap0(f){return{pang:f.length>=26&&f[25]!==null?f[25]:undefined,lean:f.length>=25?f[24]:0,reach:[[f[0],f[1]],[f[2],f[3]]],legL:f[4],legR:f[5],legLenL:f[6],legLenR:f[7],bob:f[8],dx:f[9],dir:f[10],prop:f[11]==null?null:[f[11],f[12]],head:f[13]||0,arm:f.length>=20?f.slice(14,20):null,knee:f.length>=24?[[f[20],f[21]],[f[22],f[23]]]:null};}
+$("bMore").onclick=function(){$("bMore").blur();document.body.classList.toggle("mc-more");try{localStorage.setItem("uk_mc_more",document.body.classList.contains("mc-more")?"1":"");}catch(e){}window.dispatchEvent(new Event("resize"));};
+try{if(localStorage.getItem("uk_mc_more"))document.body.classList.add("mc-more");}catch(e){}
+setInterval(function(){var on=!!(CD||REC);if(document.body.classList.contains("mc-rec")!==on){document.body.classList.toggle("mc-rec",on);window.dispatchEvent(new Event("resize"));}},150);   /* recording: everything but stop goes */
 $("bRec").onclick=function(){
   if(REC){stopRec();return;}
   if(CD){clearInterval(CD);CD=null;$("count").innerHTML="";$("bRec").innerHTML="&#9679; Record";say("");return;}   /* tap again during the countdown: cancel */
@@ -545,6 +565,10 @@ function stOf(show,q){var st={lean:(show.dir===1||show.dir===3)?0:(show.lean||0)
 /* zoom (Brian, Dec 17): draw the character smaller so all of it fits; remembered */
 var ZOOMS=[1,0.8,0.6,0.45],ZI=0;try{ZI=Math.max(0,ZOOMS.indexOf(+localStorage.getItem("uk_mc_zoom")));}catch(e){}
 function zoomLbl(){$("bZoom").innerHTML="&#128269; "+Math.round(ZOOMS[ZI]*100)+"%";}zoomLbl();
+/* Facing: auto, locked to the way it faced when you chose Lock, or one fixed way. Saved for next time (a Lock comes back as that way) */
+(function(){var sf=$("sFace"),sv=null;try{sv=localStorage.getItem("uk_mc_face");}catch(e){}if(sv&&/^[0-7]$/.test(sv)){FACEL=+sv;sf.value=sv;}
+  sf.onchange=function(){var v=sf.value;FACEL=v===""?null:v==="lock"?LASTDIR:+v;try{localStorage.setItem("uk_mc_face",FACEL==null?"":String(FACEL));}catch(e){}
+    if(v==="lock"){var o=sf.querySelector('option[value="'+FACEL+'"]');if(o)sf.value=String(FACEL);}sf.blur();};})();
 $("bTrail").classList.toggle("on",MV.trails());$("bTrail").onclick=function(){$("bTrail").classList.toggle("on",MV.trails(!MV.trails()));};
 $("bZoom").onclick=function(){ZI=(ZI+1)%ZOOMS.length;zoomLbl();try{localStorage.setItem("uk_mc_zoom",String(ZOOMS[ZI]));}catch(e){}};
 /* the camera watchdog (Brian, Dec 17): if the camera stops sending new frames while it's on, nudge it to play; still nothing after 4 s,
@@ -574,7 +598,7 @@ function frame(now){requestAnimationFrame(frame);if(camOn&&!PICKING)watchdog(now
         if(np&&PROP2.pt){var k2=9/Math.max(1,cal.arm),q2x=(PROP2.pt.x*vid.videoWidth-shm2().x)*k2,q2y=-4.5+(PROP2.pt.y*vid.videoHeight-shm2().y)*k2,ph=np.propHand!==undefined?np.propHand:-1;
           var hd2=[0,1].map(function(i){return Math.hypot(np.reach[i][0]-q2x,np.reach[i][1]-q2y)+(i===ph?6:0);}),hj=hd2[0]<hd2[1]?0:1,hh2=np.reach[hj];np.propHand2=hj;   /* the hand nearer it, not the one holding the first object */
           if(PROP2.pt.long){var ca2=Math.cos(PROP2.pt.ang),sa2=Math.sin(PROP2.pt.ang);np.pang2=(ca2*(q2x-hh2[0])+sa2*(q2y-hh2[1])>=0)?PROP2.pt.ang:PROP2.pt.ang+Math.PI;}else np.pang2=Math.atan2(q2y-hh2[1],q2x-hh2[0]);}
-        if(np){P=np;if(!ED&&!REC&&!CONF&&!DET&&!$("propBar").classList.contains("on"))say(Math.min(L[15].v,L[16].v)<0.4?"Step back: I can't see your hands.":Math.min(L[27].v,L[28].v)<0.5?"Feet out of view: your legs stay straight. Step back or tap 0.5\u00d7 to track them.":"");}
+        if(np){P=np;if(!ED&&!REC&&!CONF&&!DET&&!$("propBar").classList.contains("on"))say(Math.min(L[15].v,L[16].v)<0.4?"Step back: I can't see your hands.":Math.min(L[25].v,L[26].v)<0.2?"Knees out of view: step back to track your legs.":"");}
         drawSkel(raw);}else{og.clearRect(0,0,ov.width,ov.height);if(!ED&&!REC&&!CONF&&!DET&&!$("propBar").classList.contains("on"))say("I can't see you. Step into the camera's view.");}
       if(CONF&&CONF.C)hiProp(CONF.C,CONF.slot===2?"#FF3DA8":"#4CC38A");
     }catch(e){}}

@@ -46,9 +46,10 @@ function toPose0(L){
      up into a tangle; and after being lost it has to stay good for a few frames before it's trusted again (no flicker). An unseen leg
      stands straight under the hip */
   var vis=function(i){return L[i].v==null?1:L[i].v;},FHh=L.FH||1e9;
-  var legOK=function(ids){var H=L[ids[3]],K=L[ids[4]],A=L[ids[5]];if(Math.min(vis(ids[4]),vis(ids[5]))<0.65)return false;if(A.y>FHh*0.96||K.y>FHh*0.97)return false;
+  /* no feet guard (Brian, Dec 18): feet at or below the bottom of the picture don't throw a leg out (see mocap.html) */
+  var legOK=function(ids){var H=L[ids[3]],K=L[ids[4]],A=L[ids[5]];if(vis(ids[4])<0.3||vis(ids[5])<0.3)return false;
     var th=dist(H,K),sn=dist(K,A);if(th<1||sn<th*0.45||sn>th*1.9)return false;return true;};
-  var legSeen=function(ids,k){var ok=legOK(ids);cal.lg=cal.lg||{};var c=cal.lg[k]||0;c=ok?Math.min(8,c+1):0;cal.lg[k]=c;return ok&&c>=4;},seenL=legSeen(SL,"L"),seenR=legSeen(SR,"R");
+  var legSeen=function(ids,k){var ok=legOK(ids);cal.lg=cal.lg||{};var c=cal.lg[k]||0;c=ok?Math.min(8,c+1):0;cal.lg[k]=c;return ok&&c>=2;},seenL=legSeen(SL,"L"),seenR=legSeen(SR,"R");
   var legLen=(dist(L[SL[3]],L[SL[5]])+dist(L[SR[3]],L[SR[5]]))/2;if(seenL&&seenR||!cal.leg)cal.leg=cal.leg?Math.max(cal.leg*0.997,legLen):Math.max(legLen,torso*1.6);
   /* facing: shoulders narrow next to the torso = side on; nose hidden = back */
   /* which of the 8 ways you're facing: the shoulder line turned in depth (z: nearer the camera is smaller), and the nose to tell
@@ -74,9 +75,14 @@ function toPose0(L){
     if(dist(E,W)<cal.arm*0.12)b=0;   /* forearm pointing straight at the camera: no reliable bend */
     return{a:au,b:clamp(b,-2.6,2.6),n:n};}
   var aL=arm(SL),aR=arm(SR);
-  var lL=seenL?leg(SL):{a:0,n:7},lR=seenR?leg(SR):{a:0,n:7},kl=7/Math.max(1,cal.leg);
+  /* the knee seen, the foot not: the real thigh, the shin hanging straight down from the knee */
+  var thighOK=function(ids,k){var H=L[ids[3]],K=L[ids[4]],ok=vis(ids[4])>=0.2&&dist(H,K)>torso*0.25&&K.y>H.y-torso*0.2;cal.lg=cal.lg||{};var c=cal.lg[k+"t"]||0;c=ok?Math.min(8,c+1):0;cal.lg[k+"t"]=c;return ok&&c>=2;},
+      thL=!seenL&&thighOK(SL,"L"),thR=!seenR&&thighOK(SR,"R");
+  if(thL||thR){var tMax=Math.max(thL?dist(L[SL[3]],L[SL[4]]):0,thR?dist(L[SR[3]],L[SR[4]]):0);cal.leg=Math.max(cal.leg||0,tMax*1.9);}
+  var legT=function(ids){var H=L[ids[3]],K=L[ids[4]],t=dist(H,K),dx=K.x-H.x,dy=K.y+t*0.95-H.y;return{a:clamp(Math.atan2(-dx,Math.max(1,dy)),-1.4,1.4),n:clamp(7*Math.hypot(dx,dy)/Math.max(1,cal.leg),3,7)};};
+  var lL=seenL?leg(SL):thL?legT(SL):{a:0,n:7},lR=seenR?leg(SR):thR?legT(SR):{a:0,n:7},kl=7/Math.max(1,cal.leg);
   /* the knees, placed where yours are (hip to knee, in the character's leg pixels): bent knees, knee lifts, kicks */
-  var knee=function(ids){var H=L[ids[3]],K=L[ids[4]];return[+((K.x-H.x)*kl).toFixed(2),+((K.y-H.y)*kl).toFixed(2)];},kL=seenL?knee(SL):[0,3.5],kR=seenR?knee(SR):[0,3.5];
+  var knee=function(ids){var H=L[ids[3]],K=L[ids[4]];return[+((K.x-H.x)*kl).toFixed(2),+((K.y-H.y)*kl).toFixed(2)];},kL=seenL||thL?knee(SL):[0,3.5],kR=seenR||thR?knee(SR):[0,3.5];
   if(cal.hipY===null){cal.hipY=hp.y;cal.hipX=hp.x;}
   /* the standing hip height drifts slowly (stepping closer or back), so jumps and squats read against it */
   cal.hipY+=(hp.y-cal.hipY)*(hp.y>cal.hipY?0.02:0.004);cal.hipX+=(hp.x-cal.hipX)*0.01;

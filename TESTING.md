@@ -1688,6 +1688,54 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.844 — New hero: Skald · Thunderhorn (lead guitar, Viking metal)
+- **Hero picker → Utility → Skald · Thunderhorn** (330 HP, speed 4.6): ginger braids and beard, horned helm, fur and leather, and an axe-guitar (the body is a Viking double-bit axe head with a lightning inlay).
+- **Fire: Axe-guitar** (melee): 28, 28, then a heavy 36 that knocks back. **Alt fire (right mouse / RT / the LUTE-style second stick): Lead lines**, bolts at range (14, about 7 tiles); on the beat a bolt chains to a 2nd enemy.
+  - **Riff meter:** 3 swings that land → your next 3 bolts pierce everyone ("RIFF! BOLTS PIERCE").
+- **Harmony (Q):** aim at a teammate, and for 5 s everything they hit takes +30% (gold tether, a note over their head, gold echo rings on hits).
+- **Pick slide (E):** a 4-tile slide; enemies you pass are hurt (20) and slowed, and your next swing crits.
+- **Storm solo (R, the ult):** a storm circle drops on you for 4 s (you move at half speed). Lightning comes down from the top of the screen on every beat onto an enemy inside, working round everyone in it (28 + a short stun). Every 4th bolt forks to a 2nd enemy, and the last beat is a big strike (60, knockback). About 310 on one enemy or 430 across two.
+- **Numbers check (sim):** melee 57 DPS (Lighting tech 55, Pyro tech 66). Bots play him: melee close, bolts further out, Harmony on a damage teammate, slide in, storm when 2+ are near.
+- **The Shredder's ult is renamed "Wall of sound"** (same move), since the guitar solo is the lead guitarist's now.
+- Not done yet: his rewards-track alt skill (tier 6) and alt weapon (tier 7) are empty.
+- **art.js changed: redeploy Render.**
+
+## v1.82.843 — Motion capture: room for the picture
+- Motion capture on a phone: the bottom bar is two rows: **Camera on/off, the countdown length, Record, who copies you, ⚙ More**.
+  - **⚙ More** opens the rest: Flip, camera list, 0.5×, Facing, Trails, Zoom, prop, Moves, Detect prop and Party. Tap it again to tuck them away. It remembers which way you left it.
+- **While counting down and recording**, everything else goes and only one big stop button is left ("✕ Cancel" in the countdown, "■ Stop" while recording), so the character and the camera picture get the screen.
+- Party mode keeps its own one-row bar as before.
+
+## v1.82.842 — Motion capture: lock the facing
+- Motion capture has a new **Facing** menu next to 0.5× / Trails:
+  - **Facing: auto** (default): the character turns with you, as before.
+  - **🔒 Lock this way:** keeps the way the character faces right now. The menu then shows that way (e.g. "Face: front").
+  - **Face: front / ¾ left / ¾ right / left side / right side / back:** always that way, whatever you do. Turning, ducking or a face hidden by your arms won't spin the character mid-move.
+- Arms, legs, squats and props still follow you; only the turning is locked. The choice is kept for next time, and it applies when recording too.
+
+## v1.82.841 — Motion capture: no feet guard, legs bend in squats
+- Motion capture with the phone low or close (feet at or below the bottom of the picture), in a wide squat: the character's knees go out and bend with yours. Before, it stood straight.
+  - **No feet guard:** a leg is no longer thrown out because the feet are cut off. The tracker's guess for the ankle is used when it's half sure; otherwise your real hip-to-knee line is used, with the shin hanging straight down from the knee.
+  - A leg only stands straight if the camera can't find the knee at all.
+- The yellow warning "Feet out of view: your legs stay straight" is gone. It only says "Knees out of view: step back" when it can't see your knees.
+
+## v1.82.840 — Beat Battle track: where each team pushes
+- **Colour-coded halves:** the track is split at the middle. The half that runs to BLUE's end is RED's (red-tinted rails and sleepers), and the half that runs to RED's end is BLUE's (blue-tinted). The stretch the amp has been pushed still lights up in the leading team's colour on top.
+- **Arrows:** red chevrons slide along RED's half toward BLUE's end, and blue chevrons along BLUE's half toward RED's end, so you can see which way your team pushes from anywhere on the track.
+- **The exact goal:** each end has a gate in the colour of the team that must reach it. It has two posts, a pulsing line across the rails at the exact end, a glow, and a banner reading **RED PUSHES HERE** / **BLUE PUSHES HERE**. The checkered flags are still there.
+- **Escort maps:** the whole track is in the attackers' colour, with their arrows toward their goal and only their gate shown.
+
+## v1.82.839 — Couch fixes: your one controller stays player 1; no leftover BOT P2
+- **One controller plugged in:** it's always player 1's. Before, if you'd clicked with the mouse in the last 20 s (the READY button, say), pressing A on your controller added you as a second player ("P2"), so you ended up playing someone else.
+  - With two or more controllers, the extra ones still join with A or Start as before.
+- **After the match:** couch players and the stand-in bots of anyone who left ("BOT P2") are taken off the floor when the game ends. Before, BOT P2 stayed in the lobby and counted as a player in the next games.
+- To check: with one controller, click READY with the mouse, press A: no P2 joins. With two controllers, have P2 join, then Start → Leave game, then end the match: back in the lobby only you are on the floor, with your own look and instrument.
+
+## v1.82.838 — Beat Battle end screen: no text on text
+- Finish a Beat Battle match (time runs out, or push the amp all the way):
+  - "TIME!" / "PUSHED ALL THE WAY!" and "BLUE WINS" sit on a dark band across the screen, so players and effects behind them don't show through.
+  - Banners that pop up at the end (level ups and the like) show **under** the result instead of on top of it.
+
 ## v1.82.837 — New songs: menu music rotation and tryout tracks
 - The six new songs in songs/ already show in practice and every song picker (the list is read from the folder). Checked that each charts cleanly: Before the Morning Breaks 105 BPM, Fluid Through the Fight 80, Green Up, Lock In 87, Level Select 110, Submerged Score 112, Supersaw Sunrise 112.
 - **Menu music:** After-hours Entry plays first, then Level Select, Submerged Score, Supersaw Sunrise and Queue Lights in a shuffled order, round and round (it used to be just After-hours Entry and Queue Lights). The same rotation plays on the jam floor between games, under Watch bots and between songs at a party.

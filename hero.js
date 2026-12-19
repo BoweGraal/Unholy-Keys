@@ -170,6 +170,7 @@ var UKHERO=(function(){
     /* the fifth of each (Brian's picks, Dec 15 2026) */
     rwar: D("Road Warrior","broad","mohawk",null,["scar"],["spikes","chain","denim"],{skin:S2,hair:"#3DF2FF",top:"#26222F",bot:"#4a4458",shoe:"#1a1a24",gear:"#2D4E9B",acc:"#E8505B"},{sleeve:"none",boots:"big"}),   /* Original+ look, the chrome stop sign */
     pulse:D("Pulse","slim","swoop","visor",["paint"],["fishnet","kandi","skates"],{skin:S4,hair:"#1E1A24",top:"#7a3ad8",bot:"#26222F",shoe:"#26222F",acc:"#B98CFF"},{sleeve:"long"}),   /* Ultraviolet: rollerblades drawn by the game */
+    skald:D("Thunderhorn","broad","braids","horns",["beard"],["fur","belt"],{skin:S1,hair:"#C8782A",top:"#4a3020",bot:"#2a2622",shoe:"#3a2a1e",gear:"#6a6f84",acc:"#C8CCD8",glove:"#3a2a1e"},{sleeve:"none",boots:"big"}),   /* Viking metal (Brian, Dec 18): ginger braids and beard, horned helm, fur and leather, the axe-guitar */
     bline:D("Bassline","slim","buzz","phones",[],["jacket"],{skin:"#5e3a24",hair:"#1a1410",top:"#EDEDF5",bot:"#26222F",shoe:"#EDEDF5",gear:"#26222F",acc:"#3DF2FF"},{sleeve:"long"}),   /* Original+, the Synth Fork */
     light:D("Strobe","small","wild","goggles",[],["hivis"],{skin:S3,hair:"#9B7FE0",top:"#26222F",bot:"#2a2a34",shoe:"#EDEDF5",gear:"#3DF2FF",glove:"#26222F"},{sleeve:"long",boots:"big"})};
 
