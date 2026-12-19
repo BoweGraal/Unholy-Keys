@@ -1688,6 +1688,14 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.854 — Skald: real axe swings
+**Redeploy Render** (art.js: the server sends the new swing moves).
+- Beat Battle as the Skald, attack 3 times in a row:
+  1. an overhand diagonal slash: the axe-guitar comes from over the shoulder down across the front,
+  2. back the other way, flatter (low-front up across),
+  3. a big overhead chop.
+- Animation lab (venue.html?practice&animlab): Skald → moves ssw1 / ssw2 / ssw3 show the three.
+
 ## v1.82.853 — Crowd surf: a new minigame
 **Redeploy Render** (new game mode on the server).
 - Practice → Party → **🏄 Crowd surf**. Also in host game lists and quick play.
