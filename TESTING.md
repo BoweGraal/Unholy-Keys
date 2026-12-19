@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.845 — Skald on a phone: two sticks
+- Beat Battle on a phone as **Skald · Thunderhorn**: two attack sticks, like the Bard. The red **AXE** stick swings the axe-guitar; the gold **LEAD** stick (right) fires lead-line bolts the way you push it, and keeps firing while you hold it.
+- PC and controller are unchanged: fire = axe, alt fire (right mouse / V / RT) = bolts.
+
 ## v1.82.844 — New hero: Skald · Thunderhorn (lead guitar, Viking metal)
 - **Hero picker → Utility → Skald · Thunderhorn** (330 HP, speed 4.6): ginger braids and beard, horned helm, fur and leather, and an axe-guitar (the body is a Viking double-bit axe head with a lightning inlay).
 - **Fire: Axe-guitar** (melee): 28, 28, then a heavy 36 that knocks back. **Alt fire (right mouse / RT / the LUTE-style second stick): Lead lines**, bolts at range (14, about 7 tiles); on the beat a bolt chains to a 2nd enemy.
