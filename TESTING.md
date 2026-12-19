@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.843 — Motion capture: room for the picture
+- Motion capture on a phone: the bottom bar is two rows: **Camera on/off, the countdown length, Record, who copies you, ⚙ More**.
+  - **⚙ More** opens the rest: Flip, camera list, 0.5×, Facing, Trails, Zoom, prop, Moves, Detect prop and Party. Tap it again to tuck them away. It remembers which way you left it.
+- **While counting down and recording**, everything else goes and only one big stop button is left ("✕ Cancel" in the countdown, "■ Stop" while recording), so the character and the camera picture get the screen.
+- Party mode keeps its own one-row bar as before.
+
 ## v1.82.842 — Motion capture: lock the facing
 - Motion capture has a new **Facing** menu next to 0.5× / Trails:
   - **Facing: auto** (default): the character turns with you, as before.

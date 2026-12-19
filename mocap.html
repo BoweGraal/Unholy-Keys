@@ -29,6 +29,10 @@ header h1{font-size:13px;margin:0;flex:1;color:var(--pink)}header a{color:var(--
 #rec{position:absolute;left:10px;top:10px;display:none;color:#fff;background:var(--red);padding:4px 8px;font-size:12px}
 #rec.on{display:block;animation:bl 1s steps(2) infinite}@keyframes bl{50%{opacity:.5}}
 nav{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;border-top:2px solid var(--line);background:var(--panel)}
+/* phone space (Brian, Dec 18): only what recording needs stays out (Camera, length, Record, who, More); the rest opens with More.
+   While counting down or recording, only the stop button shows */
+body:not(.party):not(.mc-more) nav .x{display:none!important}body.mc-more #bMore{background:#3a2f5a;border-color:#F5C518}body.party #bMore{display:none}
+body.mc-rec nav>*:not(#bRec){display:none!important}body.mc-rec nav #bRec{flex:1 1 100%;min-height:52px;font-size:16px}
 button{font:11px Silkscreen,monospace;background:#221a3a;color:var(--ink);border:2px solid var(--line);padding:8px 10px;min-height:40px;cursor:pointer;flex:1 1 auto}
 button:disabled{opacity:.4}button.on{border-color:var(--yel);color:var(--yel)}button.go{background:var(--pink);border-color:var(--pink);color:#160818}button.rec{background:var(--red);border-color:var(--red);color:#fff}
 #moves{max-height:30vh;overflow:auto;padding:0 10px 8px;background:var(--panel)}
@@ -78,27 +82,28 @@ body.side90 #camBox.mir,body.side-90 #camBox.mir{--mx:-1}
   <div id="movesP"><div class="row" style="display:flex;gap:6px;align-items:center;margin-bottom:6px"><select id="sRefWho" title="Whose moves"></select><select id="sRefSp" title="Speed of the game's version"><option value="0.35">Slow</option><option value="0.6" selected>Half speed</option><option value="1">Full speed</option></select><button id="bRefHide">Hide video</button></div><div id="movesL"></div></div>
   <nav>
     <button id="bCam" class="go">&#127909; Camera on</button>
-    <button id="bFlip" disabled>&#8644; Flip</button>
-    <select id="sCam" title="Which camera (a laptop or PC with more than one)" style="display:none"></select>
-    <button id="bWide" class="on" title="Zoom out to 0.5x when the camera has it (on iPhone: the back camera)">0.5&times;</button>
-    <select id="sFace" title="Which way the character faces: Auto turns with you; Lock keeps the way it faces now; or pick one (so turning doesn't mess up a move)"><option value="">&#8635; Facing: auto</option><option value="lock">&#128274; Lock this way</option><option value="0">Face: front</option><option value="7">Face: &#190; left</option><option value="4">Face: &#190; right</option><option value="3">Face: left side</option><option value="1">Face: right side</option><option value="2">Face: back</option></select>
-    <button id="bTrail" title="Swing trails: a fading streak where your weapon just swung (on / off)">&#10024; Trails</button>
-    <button id="bZoom" title="How big your character is drawn: tap to zoom out (100% / 80% / 60% / 45%)">&#128269; 100%</button>
+    <button id="bFlip" class="x" disabled>&#8644; Flip</button>
+    <select id="sCam" class="x" title="Which camera (a laptop or PC with more than one)" style="display:none"></select>
+    <button id="bWide" class="x on" title="Zoom out to 0.5x when the camera has it (on iPhone: the back camera)">0.5&times;</button>
+    <select id="sFace" class="x" title="Which way the character faces: Auto turns with you; Lock keeps the way it faces now; or pick one (so turning doesn't mess up a move)"><option value="">&#8635; Facing: auto</option><option value="lock">&#128274; Lock this way</option><option value="0">Face: front</option><option value="7">Face: &#190; left</option><option value="4">Face: &#190; right</option><option value="3">Face: left side</option><option value="1">Face: right side</option><option value="2">Face: back</option></select>
+    <button id="bTrail" class="x" title="Swing trails: a fading streak where your weapon just swung (on / off)">&#10024; Trails</button>
+    <button id="bZoom" class="x" title="How big your character is drawn: tap to zoom out (100% / 80% / 60% / 45%)">&#128269; 100%</button>
     <select id="sTimer" title="Time to get into position before recording starts"><option value="3">3 s</option><option value="5">5 s</option><option value="10" selected>10 s</option><option value="15">15 s</option></select>
     <button id="bRec" class="rec" disabled>&#9679; Record</button>
     <select id="sWho" title="Who copies you: your own character or any hero"></select>
-    <select id="sProp" title="The prop drawn where your coloured object is"><option value="">No prop</option><option value="sword">Sword</option><option value="orb">Orb</option><option value="stick">Glow stick</option><option value="mic">Mic</option></select>
+    <select id="sProp" class="x" title="The prop drawn where your coloured object is"><option value="">No prop</option><option value="sword">Sword</option><option value="orb">Orb</option><option value="stick">Glow stick</option><option value="mic">Mic</option></select>
     <button id="bUse" style="display:none" title="Watch the game's animation of this move before you record yours">&#9654; View</button>
-    <button id="bMoves" title="Every swing, slash and ability: watch the game's version, then record yours">&#128214; Moves</button>
-    <button id="bPick" disabled title="5 seconds to hold your object in the middle box, then it locks onto it">&#127919; Detect prop</button>
-    <button id="bParty" title="Everyone in view gets a random character that copies them as they walk around. Just for fun, nothing is recorded">&#128101; Party</button>
+    <button id="bMoves" class="x" title="Every swing, slash and ability: watch the game's version, then record yours">&#128214; Moves</button>
+    <button id="bPick" class="x" disabled title="5 seconds to hold your object in the middle box, then it locks onto it">&#127919; Detect prop</button>
+    <button id="bMore" title="More settings: camera, facing, trails, zoom, prop, moves, party">&#9881; More</button>
+    <button id="bParty" class="x" title="Everyone in view gets a random character that copies them as they walk around. Just for fun, nothing is recorded">&#128101; Party</button>
   </nav>
   <div id="moves"></div>
 </div>
 <script src="assets.js"></script>
 <script src="art.js"></script>
 <script src="hero.js"></script>
-<script src="mocap-core.js?v=1.82.842"></script>
+<script src="mocap-core.js?v=1.82.843"></script>
 <script>
 (function(){
 "use strict";
@@ -318,6 +323,9 @@ function beep(f,ms){try{AC=AC||new (window.AudioContext||window.webkitAudioConte
 function snap(p){return([+p.reach[0][0].toFixed(1),+p.reach[0][1].toFixed(1),+p.reach[1][0].toFixed(1),+p.reach[1][1].toFixed(1),+p.legL.toFixed(2),+p.legR.toFixed(2),+p.legLenL.toFixed(1),+p.legLenR.toFixed(1),+p.bob.toFixed(1),+p.dx.toFixed(1),p.dir,p.prop?+p.prop[0].toFixed(1):null,p.prop?+p.prop[1].toFixed(1):null,+(p.head||0).toFixed(2)].concat(p.arm?p.arm.map(function(v){return +v.toFixed(2);}):[]).concat(p.arm&&p.knee?[p.knee[0][0],p.knee[0][1],p.knee[1][0],p.knee[1][1]]:[])).concat([+(p.lean||0).toFixed(1),p.pang===undefined||p.pang===null?null:+p.pang.toFixed(2)]);}
 function unsnap(f){var o0=unsnap0(f);if(o0.prop){var h0=o0.reach[0],h1=o0.reach[1];o0.propHand=Math.hypot(h0[0]-o0.prop[0],h0[1]-o0.prop[1])<Math.hypot(h1[0]-o0.prop[0],h1[1]-o0.prop[1])?0:1;}return o0;}
 function unsnap0(f){return{pang:f.length>=26&&f[25]!==null?f[25]:undefined,lean:f.length>=25?f[24]:0,reach:[[f[0],f[1]],[f[2],f[3]]],legL:f[4],legR:f[5],legLenL:f[6],legLenR:f[7],bob:f[8],dx:f[9],dir:f[10],prop:f[11]==null?null:[f[11],f[12]],head:f[13]||0,arm:f.length>=20?f.slice(14,20):null,knee:f.length>=24?[[f[20],f[21]],[f[22],f[23]]]:null};}
+$("bMore").onclick=function(){$("bMore").blur();document.body.classList.toggle("mc-more");try{localStorage.setItem("uk_mc_more",document.body.classList.contains("mc-more")?"1":"");}catch(e){}window.dispatchEvent(new Event("resize"));};
+try{if(localStorage.getItem("uk_mc_more"))document.body.classList.add("mc-more");}catch(e){}
+setInterval(function(){var on=!!(CD||REC);if(document.body.classList.contains("mc-rec")!==on){document.body.classList.toggle("mc-rec",on);window.dispatchEvent(new Event("resize"));}},150);   /* recording: everything but stop goes */
 $("bRec").onclick=function(){
   if(REC){stopRec();return;}
   if(CD){clearInterval(CD);CD=null;$("count").innerHTML="";$("bRec").innerHTML="&#9679; Record";say("");return;}   /* tap again during the countdown: cancel */
