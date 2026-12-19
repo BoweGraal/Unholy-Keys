@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.855 — Shops go back to the jam room
+- From the jam room (practice or an online room), open the Stage shop, the garage, the prize counter or the instrument shop.
+- Leave (Venue button, the EXIT mat, or Back in the instrument shop): you land straight back in the jam room you came from, not the main menu.
+- In an online room you rejoin the same room code (it reconnects, so you appear again). Hosting from your phone: you go back to hosting it.
+- Opening the shop from the main menu and leaving still goes to the main menu.
+
 ## v1.82.854 — Skald: real axe swings
 **Redeploy Render** (art.js: the server sends the new swing moves).
 - Beat Battle as the Skald, attack 3 times in a row:
