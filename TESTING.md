@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.851 — Speed shoes on solos (Beat Battle, kart)
+**Redeploy Render** (Beat Battle speed is set on the server).
+- Stage shop → Powers: *Speed shoes on solos* (3♪).
+- In a Beat Battle, the performer hits Solo: the toast says SPEED SHOES and everyone in the match moves about 25% faster until the solo ends.
+- In a kart race: a higher top speed during the solo.
+- On the jam floor nothing changes.
+
 ## v1.82.850 — Performer unlocks: floor solo, flaming instrument, coloured fog, backup players, neon solo
 **Redeploy Render first** (the server passes the new solo flags and fog colour).
 - Stage shop → **Powers**: new *Solo from under the floor* (3♪), *Flaming instrument on solos* (3♪), *Neon glow on solos* (3♪), *Backup drummer / guitarist / bassist* (2♪ each). **Effects**: *Coloured fog machine* (2♪).

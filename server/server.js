@@ -316,7 +316,7 @@ function pushPublic(c, withMap) { var o = PUSH.pub(c.st, Date.now()); if (withMa
 function pushScores(code, c) { var r = rooms[code]; if (!r) return; for (var id in c.st.score) { var v = r.viewers.get(id); if (v) { v.roundScore = Math.round(c.st.score[id]); v.danced = true; } } }
 function pushSend(code, c, ev) { c.sentAt = Date.now(); var m = pushPublic(c, false); m.type = "push"; m.ev = ev || []; broadcast(code, m); }
 /* the referee's clock: boulders, respawns, the cart; the song ending with the cart short of the end is a win for the defenders */
-function pushTick(code) { var r = rooms[code], rd = r && r.round, c = rd && rd.push; if (!c) return; var now = Date.now(), dt = Math.min(0.25, (now - (c.t || now)) / 1000); c.t = now;
+function pushTick(code) { var r = rooms[code], rd = r && r.round, c = rd && rd.push; if (!c) return; c.st.soloFast = !!r.soloSpeed; var now = Date.now(), dt = Math.min(0.25, (now - (c.t || now)) / 1000); c.t = now;
   if ((rd.phase === "countdown" || rd.phase === "play") && PUSH.fill && now - (c.fillAt || 0) > 500) { c.fillAt = now; var bset = {}; r.viewers.forEach(function(v) { if (v.ws && v.ws.bot) bset[v.ws.viewerId] = 1; }); PUSH.fill(c.st, now, function(id) { return !!bset[id]; }, c.I); }   /* bots take the classes the team is missing */
   var gms = rd.gms || (rd.match && rd.match.ms), over = rd.phase === "play" && rd.match && now - rd.playAt >= gms, ev = [];
   if (rd.phase === "play" && rd.match && !c.fin && r.vibe && PUSH.setPart && now - rd.playAt >= gms - 30000) { c.fin = 1; ev = ev.concat(PUSH.setPart(c.st, c.I, "finale", now) || []); }   /* the finale's fireworks: the clock's last 30 s, whatever song is on */   /* time's up: overtime keeps it running while the team behind is on the amp */
@@ -728,7 +728,7 @@ var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.850";
+var VERSION = "1.82.851";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);
@@ -915,7 +915,7 @@ function onMessage(ws, raw, isBinary) {
 
     // Send room state to new viewer
     send(ws, {
-      type: "room-state", version: VERSION, host: HOSTED, hostName: HOST_NAME, noPerf: r.noPerf ? 1 : 0, solo: r.solo ? 1 : 0, soloRise: r.soloRise ? 1 : 0, soloFire: r.soloFire ? 1 : 0, soloNeon: r.soloNeon ? 1 : 0,
+      type: "room-state", version: VERSION, host: HOSTED, hostName: HOST_NAME, noPerf: r.noPerf ? 1 : 0, solo: r.solo ? 1 : 0, soloRise: r.soloRise ? 1 : 0, soloFire: r.soloFire ? 1 : 0, soloNeon: r.soloNeon ? 1 : 0, soloSpeed: r.soloSpeed ? 1 : 0,
       yourId: id,
       viewers: viewerList(roomCode),
       performerState: r.state,
@@ -1120,7 +1120,7 @@ function onMessage(ws, raw, isBinary) {
       return;
     }
     /* the performer talking: everyone sees it in the chat and over the performer's head */
-    if (msg.type === "solo") { var so2 = rooms[ws.room]; so2.solo = !!msg.on; so2.soloRise = so2.solo && !!msg.rise; so2.soloFire = so2.solo && !!msg.fire; so2.soloNeon = so2.solo && !!msg.neon; broadcast(ws.room, { type: "solo", on: so2.solo ? 1 : 0, rise: so2.soloRise ? 1 : 0, fire: so2.soloFire ? 1 : 0, neon: so2.soloNeon ? 1 : 0 }, ws); return; }   /* GUITAR SOLO on/off */
+    if (msg.type === "solo") { var so2 = rooms[ws.room]; so2.solo = !!msg.on; so2.soloRise = so2.solo && !!msg.rise; so2.soloFire = so2.solo && !!msg.fire; so2.soloNeon = so2.solo && !!msg.neon; so2.soloSpeed = so2.solo && !!msg.speed; broadcast(ws.room, { type: "solo", on: so2.solo ? 1 : 0, rise: so2.soloRise ? 1 : 0, fire: so2.soloFire ? 1 : 0, neon: so2.soloNeon ? 1 : 0, speed: so2.soloSpeed ? 1 : 0 }, ws); return; }   /* GUITAR SOLO on/off */
     if (msg.type === "pluck") { var pr2 = rooms[ws.room], nw2 = Date.now(); if (pr2.pluckT && nw2 - pr2.pluckT < 35) return; pr2.pluckT = nw2;   /* each string picked: up to ~28 a second */
       var pm = Math.round(+msg.m), pvv = +msg.v; broadcast(ws.room, { type: "pluck", m: isFinite(pm) ? Math.max(0, Math.min(127, pm)) : 60, v: isFinite(pvv) ? Math.max(0, Math.min(1, Math.round(pvv * 100) / 100)) : 0.5 }, ws); return; }
     if (msg.type === "song-part") {

@@ -63,6 +63,7 @@ window.UKPERF=(function(){
   SHOP.push({id:"s35",label:"Backup guitarist",kind:"Power",keys:["p:band:guitar"],cost:2});
   SHOP.push({id:"s36",label:"Backup bassist",kind:"Power",keys:["p:band:bass"],cost:2});
   SHOP.push({id:"s37",label:"Neon glow on solos",kind:"Power",keys:["p:soloneon"],cost:3});
+  SHOP.push({id:"s38",label:"Speed shoes on solos (Beat Battle and kart: everyone faster)",kind:"Power",keys:["p:solospeed"],cost:3});
   var SHOPK={};SHOP.forEach(function(it){it.keys.forEach(function(k){SHOPK[k]=it;});});
   /* the track itself now pays golden notes only */
   var LEVELS=TRACK.map(function(r){var x=r[2].indexOf("n:extra")>=0;return[x?"2 golden notes":"Golden note","Golden note",x?["n:extra"]:[]];});
