@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.841 — Motion capture: no feet guard, legs bend in squats
+- Motion capture with the phone low or close (feet at or below the bottom of the picture), in a wide squat: the character's knees go out and bend with yours. Before, it stood straight.
+  - **No feet guard:** a leg is no longer thrown out because the feet are cut off. The tracker's guess for the ankle is used when it's half sure; otherwise your real hip-to-knee line is used, with the shin hanging straight down from the knee.
+  - A leg only stands straight if the camera can't find the knee at all.
+- The yellow warning "Feet out of view: your legs stay straight" is gone. It only says "Knees out of view: step back" when it can't see your knees.
+
 ## v1.82.840 — Beat Battle track: where each team pushes
 - **Colour-coded halves:** the track is split at the middle. The half that runs to BLUE's end is RED's (red-tinted rails and sleepers), and the half that runs to RED's end is BLUE's (blue-tinted). The stretch the amp has been pushed still lights up in the leading team's colour on top.
 - **Arrows:** red chevrons slide along RED's half toward BLUE's end, and blue chevrons along BLUE's half toward RED's end, so you can see which way your team pushes from anywhere on the track.
