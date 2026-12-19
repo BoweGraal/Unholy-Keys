@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.859 — Hero tracks: first tiers quicker
+**Redeploy Render** (art.js: the server checks your tier with the same table).
+- Beat Battle hero picker: a hero's rewards track. Your heroes' existing XP now reaches further, so some tiers may unlock straight away.
+- Tier 1 (Encore skin) after about a quarter of a game, tier 2 under a game, tier 3 (alternate weapon) by ~1.5 games, tier 5 by ~4 games.
+- The whole track still takes about 33 games; tiers 8–10 are the grind.
+
 ## v1.82.858 — Main level: middle-road XP curve
 - Beat Battle hero picker: the LEVEL row. Your existing XP now counts for more, so you'll likely jump up several levels (and get those unlocks).
 - New games: levels 2–10 come about every half game to a game; it slows down after 20 and the late levels take ~4 games each.
