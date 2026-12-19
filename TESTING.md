@@ -1688,6 +1688,11 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.858 — Main level: middle-road XP curve
+- Beat Battle hero picker: the LEVEL row. Your existing XP now counts for more, so you'll likely jump up several levels (and get those unlocks).
+- New games: levels 2–10 come about every half game to a game; it slows down after 20 and the late levels take ~4 games each.
+- Roughly: level 10 ≈ 4 games, 20 ≈ 12, 30 ≈ 25, 40 ≈ 47, 50 ≈ 76 (was ~125).
+
 ## v1.82.857 — Event center: slimmer tutorial tracker
 - Event center (story → the hub): the tutorial box is now two thin lines (title + level/XP on one line, the zone chips smaller underneath).
 - It sits closer to the left edge on a phone in landscape and is a bit see-through.
