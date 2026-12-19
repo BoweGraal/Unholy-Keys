@@ -1688,6 +1688,10 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.856 — Shops from the main menu go back to it
+- Main menu → a shop → leave: back on the main menu (even if you were in the jam room earlier).
+- Jam room → a shop → leave: back in the jam room.
+
 ## v1.82.855 — Shops go back to the jam room
 - From the jam room (practice or an online room), open the Stage shop, the garage, the prize counter or the instrument shop.
 - Leave (Venue button, the EXIT mat, or Back in the instrument shop): you land straight back in the jam room you came from, not the main menu.
