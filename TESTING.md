@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.842 — Motion capture: lock the facing
+- Motion capture has a new **Facing** menu next to 0.5× / Trails:
+  - **Facing: auto** (default): the character turns with you, as before.
+  - **🔒 Lock this way:** keeps the way the character faces right now. The menu then shows that way (e.g. "Face: front").
+  - **Face: front / ¾ left / ¾ right / left side / right side / back:** always that way, whatever you do. Turning, ducking or a face hidden by your arms won't spin the character mid-move.
+- Arms, legs, squats and props still follow you; only the turning is locked. The choice is kept for next time, and it applies when recording too.
+
 ## v1.82.841 — Motion capture: no feet guard, legs bend in squats
 - Motion capture with the phone low or close (feet at or below the bottom of the picture), in a wide squat: the character's knees go out and bend with yours. Before, it stood straight.
   - **No feet guard:** a leg is no longer thrown out because the feet are cut off. The tracker's guess for the ankle is used when it's half sure; otherwise your real hip-to-knee line is used, with the shin hanging straight down from the knee.

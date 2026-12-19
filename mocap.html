@@ -81,6 +81,7 @@ body.side90 #camBox.mir,body.side-90 #camBox.mir{--mx:-1}
     <button id="bFlip" disabled>&#8644; Flip</button>
     <select id="sCam" title="Which camera (a laptop or PC with more than one)" style="display:none"></select>
     <button id="bWide" class="on" title="Zoom out to 0.5x when the camera has it (on iPhone: the back camera)">0.5&times;</button>
+    <select id="sFace" title="Which way the character faces: Auto turns with you; Lock keeps the way it faces now; or pick one (so turning doesn't mess up a move)"><option value="">&#8635; Facing: auto</option><option value="lock">&#128274; Lock this way</option><option value="0">Face: front</option><option value="7">Face: &#190; left</option><option value="4">Face: &#190; right</option><option value="3">Face: left side</option><option value="1">Face: right side</option><option value="2">Face: back</option></select>
     <button id="bTrail" title="Swing trails: a fading streak where your weapon just swung (on / off)">&#10024; Trails</button>
     <button id="bZoom" title="How big your character is drawn: tap to zoom out (100% / 80% / 60% / 45%)">&#128269; 100%</button>
     <select id="sTimer" title="Time to get into position before recording starts"><option value="3">3 s</option><option value="5">5 s</option><option value="10" selected>10 s</option><option value="15">15 s</option></select>
@@ -97,7 +98,7 @@ body.side90 #camBox.mir,body.side-90 #camBox.mir{--mx:-1}
 <script src="assets.js"></script>
 <script src="art.js"></script>
 <script src="hero.js"></script>
-<script src="mocap-core.js?v=1.82.841"></script>
+<script src="mocap-core.js?v=1.82.842"></script>
 <script>
 (function(){
 "use strict";
@@ -170,6 +171,7 @@ function toPose0(L){
   if(hidF&&byF&&secNow!=null)sec=secNow;
   cal.sec=sec;
   var dir=({"0":0,"1":4,"2":1,"3":5,"4":2,"-4":2,"-3":6,"-2":3,"-1":7})[String(((sec+4)%8+8)%8-4)];if(dir===undefined)dir=0;
+  LASTDIR=dir;if(FACEL!=null)dir=FACEL;   /* the facing lock (Brian, Dec 18: so the character doesn't turn mid-move) */
   var k=9/Math.max(1,cal.arm);   /* arm pixels -> character art pixels (a full arm = 9) */
   function hand(ids,side){var S=L[ids[0]],W=L[ids[2]],sx=dir===0||dir===2?side*6.5:0;
     var x=sx+(W.x-S.x)*k,y=-4.5+(W.y-S.y)*k,dx=x-sx,dy=y+4.5,n=Math.hypot(dx,dy);if(n>11){x=sx+dx*11/n;y=-4.5+dy*11/n;}return[x,y];}
@@ -212,6 +214,7 @@ function toPose0(L){
 }
 
 /* ---------- the prop: a bright colour you hold, found in the camera picture ---------- */
+var FACEL=null,LASTDIR=0;   /* the facing lock: null = auto, else the direction (0 front, 1 right, 2 back, 3 left, 4-7 the three-quarter views) */
 var PROP={hue:null,sat:0,val:0,type:"",pt:null};
 /* the second object (Brian, Dec 18: dual swords): its own colour; it drives the weapon in your other hand */
 var PROP2={hue:null,sat:0,val:0,pt:null};
@@ -554,6 +557,10 @@ function stOf(show,q){var st={lean:(show.dir===1||show.dir===3)?0:(show.lean||0)
 /* zoom (Brian, Dec 17): draw the character smaller so all of it fits; remembered */
 var ZOOMS=[1,0.8,0.6,0.45],ZI=0;try{ZI=Math.max(0,ZOOMS.indexOf(+localStorage.getItem("uk_mc_zoom")));}catch(e){}
 function zoomLbl(){$("bZoom").innerHTML="&#128269; "+Math.round(ZOOMS[ZI]*100)+"%";}zoomLbl();
+/* Facing: auto, locked to the way it faced when you chose Lock, or one fixed way. Saved for next time (a Lock comes back as that way) */
+(function(){var sf=$("sFace"),sv=null;try{sv=localStorage.getItem("uk_mc_face");}catch(e){}if(sv&&/^[0-7]$/.test(sv)){FACEL=+sv;sf.value=sv;}
+  sf.onchange=function(){var v=sf.value;FACEL=v===""?null:v==="lock"?LASTDIR:+v;try{localStorage.setItem("uk_mc_face",FACEL==null?"":String(FACEL));}catch(e){}
+    if(v==="lock"){var o=sf.querySelector('option[value="'+FACEL+'"]');if(o)sf.value=String(FACEL);}sf.blur();};})();
 $("bTrail").classList.toggle("on",MV.trails());$("bTrail").onclick=function(){$("bTrail").classList.toggle("on",MV.trails(!MV.trails()));};
 $("bZoom").onclick=function(){ZI=(ZI+1)%ZOOMS.length;zoomLbl();try{localStorage.setItem("uk_mc_zoom",String(ZOOMS[ZI]));}catch(e){}};
 /* the camera watchdog (Brian, Dec 17): if the camera stops sending new frames while it's on, nudge it to play; still nothing after 4 s,
