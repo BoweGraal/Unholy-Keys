@@ -12,7 +12,7 @@ var CAD={bass:{kind:"bass"},shred:{kind:"auto",cd:P.BOLT.cd},bard:{kind:"auto",c
   pit:{kind:"auto",cd:820},tech:{kind:"auto",cd:520},drum:{kind:"auto",cd:520},blade:{kind:"combo",cd:220},dj:{kind:"auto",cd:380},
   bnc:{kind:"combo",cd:280},cond:{kind:"auto",cd:300},key:{kind:"charge"},light:{kind:"auto",cd:380},lute:{kind:"combo",cd:320},
   pyro:{kind:"auto",cd:700},road:{kind:"auto",cd:480},sing:{kind:"auto",cd:650},
-  rwar:{kind:"combo",cd:340},bline:{kind:"auto",cd:300},pulse:{kind:"auto",cd:420}};
+  rwar:{kind:"combo",cd:340},bline:{kind:"auto",cd:300},skald:{kind:"combo",cd:340},pulse:{kind:"auto",cd:420}};
 /* an open stretch of floor: a spot where 9 tiles to the right are clear */
 function clearRow(x,y,len){for(var d=-1.5;d<=len;d+=0.25)if(I.solid(x+d,y)||I.solid(x+d,y-1.2)||I.solid(x+d,y+1.2))return false;return true;}
 var SPOT=null;for(var y=2;y<I.h-2&&!SPOT;y+=0.5)for(var x=2;x<I.w-12&&!SPOT;x+=0.5)if(clearRow(x,y,9.5))SPOT=[x,y];

@@ -1688,6 +1688,18 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.844 — New hero: Skald · Thunderhorn (lead guitar, Viking metal)
+- **Hero picker → Utility → Skald · Thunderhorn** (330 HP, speed 4.6): ginger braids and beard, horned helm, fur and leather, and an axe-guitar (the body is a Viking double-bit axe head with a lightning inlay).
+- **Fire: Axe-guitar** (melee): 28, 28, then a heavy 36 that knocks back. **Alt fire (right mouse / RT / the LUTE-style second stick): Lead lines**, bolts at range (14, about 7 tiles); on the beat a bolt chains to a 2nd enemy.
+  - **Riff meter:** 3 swings that land → your next 3 bolts pierce everyone ("RIFF! BOLTS PIERCE").
+- **Harmony (Q):** aim at a teammate, and for 5 s everything they hit takes +30% (gold tether, a note over their head, gold echo rings on hits).
+- **Pick slide (E):** a 4-tile slide; enemies you pass are hurt (20) and slowed, and your next swing crits.
+- **Storm solo (R, the ult):** a storm circle drops on you for 4 s (you move at half speed). Lightning comes down from the top of the screen on every beat onto an enemy inside, working round everyone in it (28 + a short stun). Every 4th bolt forks to a 2nd enemy, and the last beat is a big strike (60, knockback). About 310 on one enemy or 430 across two.
+- **Numbers check (sim):** melee 57 DPS (Lighting tech 55, Pyro tech 66). Bots play him: melee close, bolts further out, Harmony on a damage teammate, slide in, storm when 2+ are near.
+- **The Shredder's ult is renamed "Wall of sound"** (same move), since the guitar solo is the lead guitarist's now.
+- Not done yet: his rewards-track alt skill (tier 6) and alt weapon (tier 7) are empty.
+- **art.js changed: redeploy Render.**
+
 ## v1.82.843 — Motion capture: room for the picture
 - Motion capture on a phone: the bottom bar is two rows: **Camera on/off, the countdown length, Record, who copies you, ⚙ More**.
   - **⚙ More** opens the rest: Flip, camera list, 0.5×, Facing, Trails, Zoom, prop, Moves, Detect prop and Party. Tap it again to tuck them away. It remembers which way you left it.
