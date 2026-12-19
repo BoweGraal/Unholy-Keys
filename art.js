@@ -4136,6 +4136,22 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
       f.globalAlpha=Math.min(fo&&fo.a>0.02?0.32:0.2,a);r(i,j+1,T-1,T-2,tc2);
     }
     f.globalAlpha=1;
+    /* the dance floors and the gold stage (Stage shop, Dec 18): st.floor = neon | wood | glass | mirror | lava (club = the usual
+       tiles), st.stage = "gold". Drawn over the tiles each frame; the crowd barrier goes back on top */
+    var FL=st.floor;
+    if(FL&&FL!=="club"){var by2=sb+3,gx2,gy2;
+      if(FL==="wood"){for(j=sb+2;j<fb;j+=5){var rw=((j-sb)/5)|0;r(0,j,w,5,["#6b4226","#74482a","#5e3a21"][rw%3]);r(0,j+4,w,1,"#3a2414");for(i=(rw%2)*13;i<w;i+=26)r(i,j,1,4,"#3a2414");for(i=(rw*7)%9;i<w;i+=9)r(i,j+2,2,1,"#82522f");}
+        f.globalAlpha=0.12+0.1*beat*on;r(0,sb+2,w,fb-sb-2,"#F0A040");f.globalAlpha=1;}
+      else for(j=sb+2;j<fb;j+=T)for(i=0;i<w;i+=T){gx2=i/T|0;gy2=(j-sb)/T|0;var hh3=Math.min(T-1,fb-j-1);if(hh3<1)continue;
+        if(FL==="neon"){r(i,j,T-1,hh3,"#07060f");var nc=(gx2+gy2)%2?"#3DF2FF":"#FF3DA8";f.globalAlpha=0.45+0.55*beat*on*(((gx2*3+gy2*5+Math.floor(t*2))%4)===0?1:0.4);r(i,j,T-1,1,nc);r(i,j+hh3-1,T-1,1,nc);r(i,j,1,hh3,nc);r(i+T-2,j,1,hh3,nc);f.globalAlpha=1;}
+        else if(FL==="glass"){var gq=(Math.sin(gx2*1.3+t*3)+Math.cos(gy2*1.7-t*2.4))*0.25+0.5,gc=TILECOL[(gx2*2+gy2*3+Math.floor(t*2))%cols2];r(i,j,T-1,hh3,"#1a1830");f.globalAlpha=Math.min(0.9,0.25+0.45*gq+0.3*beat*on);r(i+1,j+1,T-3,hh3-2,gc);f.globalAlpha=0.7;r(i+1,j+1,3,1,"#fff");r(i+1,j+1,1,2,"#fff");f.globalAlpha=1;}
+        else if(FL==="mirror"){r(i,j,T-1,hh3,(gx2+gy2)%2?"#8c92aa":"#7d839c");r(i,j,T-1,1,"#c8cde4");var sh=((i+j-t*60)%90+90)%90;if(sh<12){f.globalAlpha=0.55*(1-sh/12);r(i,j,T-1,hh3,"#ffffff");f.globalAlpha=1;}
+          f.globalAlpha=0.18+0.15*beat*on;r(i+2,j+2,T-5,hh3-4,TILECOL[(gx2+Math.floor(t))%cols2]);f.globalAlpha=1;}
+        else if(FL==="lava"){r(i,j,T-1,hh3,(gx2+gy2)%2?"#2a1410":"#22100c");var hot=0.45+0.35*Math.sin(t*2+gx2*0.8+gy2*1.1)+0.2*beat*on;f.globalAlpha=Math.min(1,hot);r(i+T-1,j,1,hh3+1,"#FF6A1A");r(i,j+hh3,T,1,"#FF6A1A");
+          if(((gx2*7+gy2*11+Math.floor(t*1.5))%9)===0){f.globalAlpha=0.6+0.4*Math.sin(t*6);r(i+3,j+3,3,2,"#FFD040");}f.globalAlpha=1;}}
+      r(0,by2,w,1,"#5a5078");for(i=2;i<w;i+=8)r(i,by2,1,4,"#5a5078");r(0,by2+4,w,1,"#3a3058");}
+    if(st.stage==="gold"){r(0,sb-4,w,4,"#9a7418");r(0,sb-4,w,1,"#FFE070");for(i=0;i<w;i+=6)r(i,sb-2,1,2,"#6a4e10");r(0,sb,w,1,"#F5C518");r(0,sb+1,w,1,"#8a6410");
+      r(20,sb-13,14,1,"#F5C518");r(w-34,sb-13,14,1,"#F5C518");var gl2=Math.floor(t*40)%(w+40)-20;f.globalAlpha=0.8;r(gl2,sb-4,3,1,"#fff");r(gl2+1,sb-3,1,2,"#FFF6B0");f.globalAlpha=1;}
     /* a note's colour washes the back wall for a moment */
     if(st.hueA>0){f.globalAlpha=st.hueA;f.fillStyle="hsl("+(st.hue||0)+",70%,55%)";f.fillRect(0,6,w,sb-10);f.globalAlpha=1;}
     var was=g.imageSmoothingEnabled;g.imageSmoothingEnabled=false;
@@ -4957,7 +4973,11 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
      aimed at target {x,y}), "float" (the dancer rises; see crowdLift). age = ms since it started. */
   var CROWD_MS=7000;
   function crowdK(age){return age<0||age>CROWD_MS?0:Math.min(1,age/500,(CROWD_MS-age)/800);}
-  function crowdLift(kind,age,p){if(kind!=="float")return 0;var k=crowdK(age);return -Math.sin(Math.min(1,age/CROWD_MS)*Math.PI)*p*22*Math.min(1,k*2);}
+  /* xf: the dancer's place across the floor (0 left .. 1 right), for the wave */
+  function crowdLift(kind,age,p,xf){var k=crowdK(age);
+    if(kind==="wave"){var u=((age/1000)*0.55-(xf||0))%1;if(u<0)u+=1;return u<0.18?-Math.sin(u/0.18*Math.PI)*p*9*Math.min(1,k*2):0;}   /* the wave rolls across the crowd, left to right, again and again */
+    if(kind==="call"){var c=(age%900)/900;return c<0.3?-Math.sin(c/0.3*Math.PI)*p*6*k:0;}   /* crowd call: everyone jumps on each HEY! */
+    if(kind!=="float")return 0;return -Math.sin(Math.min(1,age/CROWD_MS)*Math.PI)*p*22*Math.min(1,k*2);}
   function crowdFx(g,kind,x,y,p,age,seed,hands,target){
     var k=crowdK(age);if(k<=0)return;var t=age/1000,i;seed=seed||0;
     g.save();
@@ -4973,6 +4993,14 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
       g.globalCompositeOperation="lighter";
       hands.forEach(function(h,hi){g.globalAlpha=k*(0.55+0.3*Math.abs(Math.sin(t*8+hi+seed)));g.strokeStyle=TILECOL[(hi*3+(seed|0))%TILECOL.length];g.lineWidth=Math.max(1,p*0.6);
         g.beginPath();g.moveTo(h[0],h[1]);g.lineTo(target.x+Math.sin(t*2+hi)*p*6,target.y);g.stroke();g.globalAlpha=k;g.fillStyle="#fff";g.fillRect(Math.round(h[0]-p/2),Math.round(h[1]-p/2),Math.max(1,p),Math.max(1,p));});
+    }else if((kind==="lighters"||kind==="phones")&&hands){var hd=hands[1];
+      if(kind==="lighters"){g.globalAlpha=k;g.fillStyle="#9aa0b0";g.fillRect(Math.round(hd[0]-p/2),Math.round(hd[1]-p*2),Math.max(1,p),Math.max(1,p*2));
+        var fl2=Math.sin(t*14+seed)*0.5+0.5;g.globalCompositeOperation="lighter";g.globalAlpha=k*0.25;g.fillStyle="#F5A030";PX.disc(g,hd[0],hd[1]-p*4,p*4);
+        g.globalAlpha=k;g.fillStyle="#F5A030";g.fillRect(Math.round(hd[0]-p),Math.round(hd[1]-p*4.5),Math.max(1,p*2),Math.max(1,Math.round(p*(2.5+fl2))));g.fillStyle="#FFF0A0";g.fillRect(Math.round(hd[0]-p/2),Math.round(hd[1]-p*4),Math.max(1,p),Math.max(1,p*1.5));}
+      else{g.globalAlpha=k;g.fillStyle="#15121F";g.fillRect(Math.round(hd[0]-p*1.2),Math.round(hd[1]-p*3.5),Math.max(2,Math.round(p*2.4)),Math.max(3,Math.round(p*3.6)));
+        var fla=0.6+0.4*Math.sin(t*3+seed);g.fillStyle="#DDEEFF";g.fillRect(Math.round(hd[0]-p*0.8),Math.round(hd[1]-p*3.1),Math.max(1,Math.round(p*1.6)),Math.max(2,Math.round(p*2.6)));
+        g.globalCompositeOperation="lighter";g.globalAlpha=k*0.22*fla;g.fillStyle="#BFE0FF";PX.disc(g,hd[0],hd[1]-p*2,p*6);}
+    }else if(kind==="call"){var c2=(age%900)/900;if(c2<0.45){g.globalAlpha=k*(1-c2/0.45);pixText(g,"HEY!",x,y-p*30-c2*p*6,Math.max(1,Math.round(p/2)),"#F5D03C","center","#3a1a10");}
     }else if(kind==="float"){
       g.globalAlpha=k*0.35;g.fillStyle="#000";var lift=-crowdLift(kind,age,p);PX.oval(g,x,y+p*12+lift,p*6*(1-Math.min(0.6,lift/(p*40))),p*1.6,0);
     }
@@ -5551,6 +5579,6 @@ theirs.at=id;add(100,id);ev.push({k:"take",id:id,t:t});}
   return{slice:kqSlice,windows:function(c,dur,per,lens){return kqWindows(c,dur,per,lens);}};
   })();
   return{KQ:KQ,neonKey:neonKey,NEON_KEYS:["#3DF2FF","#FF3DA8","#B6FF3D","#FFE83D","#B98CFF","#FF8A3D"],elbows:elbows,BALLSIM:BALLSIM,neonOf:function(L){return NEON?neonCol(L):null;},SWIM:SWIMX,RUN:RUNX,BAND:BANDX,emoteIcon:emoteIcon,EMOTES:["hearts","bigheart","clap","exclaim","confused","happy","excited","wow","omg","surprised"],UI:UI,PX:PX,MOSH:MOSHX,FIG:FIG,CTF:CTF,PUSH:PUSH,face8:face8,get neon(){return !!NEON;},dry:function(){env.water=0;},   /* the coin dive water goes at once when the game ends (a game with its own floor never draws the scene, so it would never drain) */
-    setForce:function(f){FORCE=f||null;var nw=performance.now();if(nw-(envT||0)>400)easeEnv(FORCE,nw);   /* a game that draws its own floor (the dungeon) skips the scene, so the water from coin dive drains here instead of staying */},get forcing(){return !!FORCE;},SKI:SK,PIPE:PP,KEEPY:{TYPES:KTYPES,make:keepyMake,advance:keepyAdvance,hit:keepyHit,draw:function(g,objs,P,sc,now){objs.forEach(function(o){withAdj("prop:"+o.type,g,function(){keepyDraw(g,[o],P,sc,now);});});}},rink:function(g,G0,now,k,ice){return withAdj(ice?"prop:ice":"prop:rink",g,function(){return rink(g,G0,now,k,ice);});},rinkGeom:rinkGeom,walkStep:walkStep,walkPose:walkPose,footShadow:footShadow,keyPad:keyPad,keyPadSpot:keyPadSpot,VERSION:"1.82.851",REACTS:REACTS,REACT_MS:REACT_MS,reactPose:reactPose,reactFx:reactFx,envPose:envPose,envFx:envFx,waterY:waterY,crowdPose:crowdPose,follower:follower,primeFx:primeFx,jumboFrame:jumboFrame,crowdFx:crowdFx,crowdLift:crowdLift,CROWD_MS:CROWD_MS,CROWD_KINDS:CROWD_KINDS,fxBack:fxBack,fxFront:fxFront,FX_DEFAULT:FX_DEFAULT,DANCES:DANCES,dance:dance,danceMove:danceMove,base:danceBase,DTWEAK:DTWEAK,maker:maker,drawChar:drawChar,wormPose:function(ph){return wPose(ph,0,0);},joints:joints,LIMB:LIMB,pixText:pixText,nameTag:nameTag,botIcon:botIcon,scene:scene,sceneP:sceneP,keyboard:function(g,x,y,p,l,c){return withAdj("prop:keyboard",g,function(){var r=PAINT.holes("keyboard",g,x,y,p,function(gg){return keyboard(PAINT.replaced("keyboard")?PAINT.dummy():gg,x,y,p,l,c);});PAINT.at(g,"keyboard",x,y,p);return r;});},micStand:function(g,x,y,p){return withAdj("prop:mic",g,function(){var r=PAINT.holes("mic",g,x,y,p,function(gg){return micStand(PAINT.replaced("mic")?PAINT.dummy():gg,x,y,p);});PAINT.at(g,"mic",x,y,p);return r;});},reloadAdj:adjLoad,paint:PAINT,isolate:function(p){ISO=p||null;},hideChars:function(b){HIDECHAR=!!b;},noAdj:function(b){NOADJ=!!b;},withAdj:withAdj,
+    setForce:function(f){FORCE=f||null;var nw=performance.now();if(nw-(envT||0)>400)easeEnv(FORCE,nw);   /* a game that draws its own floor (the dungeon) skips the scene, so the water from coin dive drains here instead of staying */},get forcing(){return !!FORCE;},SKI:SK,PIPE:PP,KEEPY:{TYPES:KTYPES,make:keepyMake,advance:keepyAdvance,hit:keepyHit,draw:function(g,objs,P,sc,now){objs.forEach(function(o){withAdj("prop:"+o.type,g,function(){keepyDraw(g,[o],P,sc,now);});});}},rink:function(g,G0,now,k,ice){return withAdj(ice?"prop:ice":"prop:rink",g,function(){return rink(g,G0,now,k,ice);});},rinkGeom:rinkGeom,walkStep:walkStep,walkPose:walkPose,footShadow:footShadow,keyPad:keyPad,keyPadSpot:keyPadSpot,VERSION:"1.82.852",REACTS:REACTS,REACT_MS:REACT_MS,reactPose:reactPose,reactFx:reactFx,envPose:envPose,envFx:envFx,waterY:waterY,crowdPose:crowdPose,follower:follower,primeFx:primeFx,jumboFrame:jumboFrame,crowdFx:crowdFx,crowdLift:crowdLift,CROWD_MS:CROWD_MS,CROWD_KINDS:CROWD_KINDS,fxBack:fxBack,fxFront:fxFront,FX_DEFAULT:FX_DEFAULT,DANCES:DANCES,dance:dance,danceMove:danceMove,base:danceBase,DTWEAK:DTWEAK,maker:maker,drawChar:drawChar,wormPose:function(ph){return wPose(ph,0,0);},joints:joints,LIMB:LIMB,pixText:pixText,nameTag:nameTag,botIcon:botIcon,scene:scene,sceneP:sceneP,keyboard:function(g,x,y,p,l,c){return withAdj("prop:keyboard",g,function(){var r=PAINT.holes("keyboard",g,x,y,p,function(gg){return keyboard(PAINT.replaced("keyboard")?PAINT.dummy():gg,x,y,p,l,c);});PAINT.at(g,"keyboard",x,y,p);return r;});},micStand:function(g,x,y,p){return withAdj("prop:mic",g,function(){var r=PAINT.holes("mic",g,x,y,p,function(gg){return micStand(PAINT.replaced("mic")?PAINT.dummy():gg,x,y,p);});PAINT.at(g,"mic",x,y,p);return r;});},reloadAdj:adjLoad,paint:PAINT,isolate:function(p){ISO=p||null;},hideChars:function(b){HIDECHAR=!!b;},noAdj:function(b){NOADJ=!!b;},withAdj:withAdj,
     looks:{OPTS:OPTS,KEYS:KEYS,count:count,pack:pack,unpack:unpack,random:random,fromColor:fromColor,topColor:topColor,colOf:colOf,SKIN:SKIN,HAIRCOL:HAIRCOL,CLOTH:CLOTH},shade:shade};
 })();

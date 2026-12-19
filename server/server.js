@@ -721,14 +721,14 @@ function castVote(ws, voter, target, weight) {
 
 /* the show's effects, checked: anything unknown is dropped */
 var FX_LIGHTS = ["auto", "party", "edm", "strobe", "spot", "warm", "cool", "off"], FX_WEATHER = ["none", "rain", "storm", "snow"];
-var FX_CROWD = ["sparkle", "fire", "lasers", "float"];
+var FX_CROWD = ["sparkle", "fire", "lasers", "float", "lighters", "phones", "wave", "surf", "call"], FX_FLOOR = ["club", "neon", "wood", "glass", "mirror", "lava"];
 var REACTS = ["jump", "hearts", "bigheart", "clap", "whistle", "spin", "twirl", "turn180", "turn90", "spinmove", "exclaim", "confused", "happy", "excited", "wow", "omg", "surprised"];
 /* the mosh pit's tug of war starts this long after the drop and lasts this long (the same in venue.html) */
 var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.851";
+var VERSION = "1.82.852";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);
@@ -745,7 +745,8 @@ function showFx(f) {
     balloonT: Math.max(0, Math.floor(+f.balloonT || 0)) % 1e13, confettiT: Math.max(0, Math.floor(+f.confettiT || 0)) % 1e13,
     crowd: FX_CROWD.indexOf(f.crowd) >= 0 ? f.crowd : "", crowdT: Math.max(0, Math.floor(+f.crowdT || 0)) % 1e13,
     /* scenes: the venue floating in space (everyone drifts), the stage filling with water (everyone swims) */
-    space: f.space ? 1 : 0, water: f.water ? 1 : 0 };
+    space: f.space ? 1 : 0, water: f.water ? 1 : 0,
+    floor: FX_FLOOR.indexOf(f.floor) >= 0 ? f.floor : "club", stage: f.stage === "gold" ? "gold" : "normal" };
 }
 /* a character's look: 8 letters/digits (see art.js), or nothing */
 function look(s) { return typeof s === "string" && /^[0-9a-z]{8,12}(~([shtb][0-9a-f]{6}){1,4})?$/.test(s) ? s : ""; }

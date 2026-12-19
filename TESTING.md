@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.852 — Stage shop: every SOON item is real
+**Redeploy Render** (the server allows the new floors, stage and crowd moments).
+- Stage shop: nothing says SOON any more. Lighters up, Phone lights + Crowd wave, Crowd call, Crowd surf, and the Neon / Wooden / Glass / Mirror / Lava dance floors and the Gold stage are all for sale.
+- Stage FX → **Dance floor** row: Club / Neon checker / Wooden / Glass light-up / Mirror / Lava. **Stage** row: Normal / Gold.
+- Stage FX → Crowd: new **Lighters up** (a lighter held high), **Phone lights** (a glowing phone up), **Crowd wave** (it rolls left to right across the crowd), **Crowd surf** (the performer is carried across the room, lying flat, over everyone's hands), **Crowd call** (everyone jumps and shouts HEY! on the beat).
+- Locked ones show the padlock until bought; Club floor and Normal stage stay free.
+
 ## v1.82.851 — Speed shoes on solos (Beat Battle, kart)
 **Redeploy Render** (Beat Battle speed is set on the server).
 - Stage shop → Powers: *Speed shoes on solos* (3♪).
