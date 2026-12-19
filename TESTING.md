@@ -1688,6 +1688,12 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.860 — Signature trail is now a signature weapon skin
+- Heroes screen / hero picker → a hero's loadout: the TRAIL row is now **WEAPON SKIN: Standard / Signature** (tier 2 of that hero's track).
+- Signature paints the weapon in that hero's own colour (e.g. Blade dancer purple, Skald gold, Keytar cyan). It beats the main-level weapon skin when it's on.
+- Everyone in the match sees it. The old movement trail is gone.
+- If you had Signature trail on, Signature weapon skin is on now.
+
 ## v1.82.859 — Hero tracks: first tiers quicker
 **Redeploy Render** (art.js: the server checks your tier with the same table).
 - Beat Battle hero picker: a hero's rewards track. Your heroes' existing XP now reaches further, so some tiers may unlock straight away.
