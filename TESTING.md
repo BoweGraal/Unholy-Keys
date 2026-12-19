@@ -1688,6 +1688,14 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.846 — Mocap: Detect prop grabs the object itself
+- Mocap → ⚙ Detect prop: the first time, it says *Loading the object finder* for a few seconds (keep holding the object).
+- Hold the shaker in the yellow box: only the **shaker** should light up green (the black handle and both yellow ends), not the walls, ceiling or hoodie.
+- Move and turn it while it's green: the green should follow the shaker.
+- Confirm, then swing: the weapon should follow the shaker even in a dim room.
+- Tapping the object in the camera view (after the finder has loaded once) also picks the whole object.
+- If the finder can't load (no internet), it falls back to colour and says so.
+
 ## v1.82.845 — Skald on a phone: two sticks
 - Beat Battle on a phone as **Skald · Thunderhorn**: two attack sticks, like the Bard. The red **AXE** stick swings the axe-guitar; the gold **LEAD** stick (right) fires lead-line bolts the way you push it, and keeps firing while you hold it.
 - PC and controller are unchanged: fire = axe, alt fire (right mouse / V / RT) = bolts.
