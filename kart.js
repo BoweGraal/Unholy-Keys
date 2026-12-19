@@ -366,7 +366,7 @@
   function level(ch) { return ch >= T("ultraT") ? 3 : ch >= T("turboT") ? 2 : ch >= T("miniT") ? 1 : 0; }
   function hop(k) { if (k.air > 0 || k.drift || performance.now() - k.hopT < 150) return; k.air = T("hop"); k.airMax = k.air; k.hopT = performance.now(); }
   function land(k, inp) {
-    var vm = T("maxSpeed"), sp = Math.hypot(k.vx, k.vy), vdir = Math.atan2(k.vy, k.vx), slip = wrapA(k.a - vdir);
+    var vm = T("maxSpeed") * (window.ukSolo && window.ukSolo.speed ? 1.25 : 1), sp = Math.hypot(k.vx, k.vy), vdir = Math.atan2(k.vy, k.vx), slip = wrapA(k.a - vdir);
     puff(k.x, k.y, 6);
     if (inp.drift && sp > vm * 0.3 && Math.abs(slip) > 0.2 && Math.abs(slip) < 1.7) {
       k.drift = slip > 0 ? 1 : -1; k.trim = 0; k.slip = clamp(slip, -1.05, 1.05); k.omega = k.drift * clamp(Math.abs(k.slip) * T("driftK"), 0.5, 2.8); k.charge = 0; k.a = vdir + k.slip;
@@ -378,7 +378,7 @@
     k.drift = 0; k.charge = 0;
   }
   function step(k, inp, dt) {
-    var vm = T("maxSpeed"); k.ev = "";
+    var vm = T("maxSpeed") * (window.ukSolo && window.ukSolo.speed ? 1.25 : 1); k.ev = "";   /* speed shoes on the performer's solo (an unlock): a higher top speed while it lasts */
     if (inp.drift && !k.wasDrift) hop(k); k.wasDrift = inp.drift;
     if (k.boost > 0) k.boost -= dt;
     var cap = vm * (k.boost > 0 ? T("boostMul") : 1);

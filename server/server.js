@@ -316,7 +316,7 @@ function pushPublic(c, withMap) { var o = PUSH.pub(c.st, Date.now()); if (withMa
 function pushScores(code, c) { var r = rooms[code]; if (!r) return; for (var id in c.st.score) { var v = r.viewers.get(id); if (v) { v.roundScore = Math.round(c.st.score[id]); v.danced = true; } } }
 function pushSend(code, c, ev) { c.sentAt = Date.now(); var m = pushPublic(c, false); m.type = "push"; m.ev = ev || []; broadcast(code, m); }
 /* the referee's clock: boulders, respawns, the cart; the song ending with the cart short of the end is a win for the defenders */
-function pushTick(code) { var r = rooms[code], rd = r && r.round, c = rd && rd.push; if (!c) return; var now = Date.now(), dt = Math.min(0.25, (now - (c.t || now)) / 1000); c.t = now;
+function pushTick(code) { var r = rooms[code], rd = r && r.round, c = rd && rd.push; if (!c) return; c.st.soloFast = !!r.soloSpeed; var now = Date.now(), dt = Math.min(0.25, (now - (c.t || now)) / 1000); c.t = now;
   if ((rd.phase === "countdown" || rd.phase === "play") && PUSH.fill && now - (c.fillAt || 0) > 500) { c.fillAt = now; var bset = {}; r.viewers.forEach(function(v) { if (v.ws && v.ws.bot) bset[v.ws.viewerId] = 1; }); PUSH.fill(c.st, now, function(id) { return !!bset[id]; }, c.I); }   /* bots take the classes the team is missing */
   var gms = rd.gms || (rd.match && rd.match.ms), over = rd.phase === "play" && rd.match && now - rd.playAt >= gms, ev = [];
   if (rd.phase === "play" && rd.match && !c.fin && r.vibe && PUSH.setPart && now - rd.playAt >= gms - 30000) { c.fin = 1; ev = ev.concat(PUSH.setPart(c.st, c.I, "finale", now) || []); }   /* the finale's fireworks: the clock's last 30 s, whatever song is on */   /* time's up: overtime keeps it running while the team behind is on the amp */
@@ -543,7 +543,7 @@ function roundMessage(ws, msg) {
   if (msg.type === "round-start") {
     if (msg.mode === "ctf" && !msg._humT && r) { var CPS = partySplit(r); if (CPS.hum.length >= 2 && CPS.hum.length > CPS.cap) { teamPickStart(code, "ctf", function(humT) { msg._humT = humT; if (rooms[code]) roundMessage(ws, msg); }); return; } }   /* team games: more people than one team holds, pick teams first */
     if (r) { var sgc = ws.room; setImmediate(function() { stageForGame(sgc); }); }   /* the game takes the stage (the performing host stays up) */
-    var mode = msg.mode === "aim" || msg.mode === "free" || msg.mode === "keys" || msg.mode === "keys4" || msg.mode === "mosh" || msg.mode === "skate" || msg.mode === "keepy" || msg.mode === "kart" || msg.mode === "walk" || msg.mode === "pipe" || msg.mode === "ski" || msg.mode === "fish" || msg.mode === "boats" || msg.mode === "swim" || msg.mode === "run" || msg.mode === "ball" || msg.mode === "dragon" || msg.mode === "pond" || msg.mode === "dungeon" || msg.mode === "sweep" || (msg.mode === "ctf" && CTF) || (msg.mode === "push" && PUSH) ? msg.mode : "step";
+    var mode = msg.mode === "aim" || msg.mode === "free" || msg.mode === "keys" || msg.mode === "keys4" || msg.mode === "mosh" || msg.mode === "skate" || msg.mode === "keepy" || msg.mode === "kart" || msg.mode === "walk" || msg.mode === "pipe" || msg.mode === "ski" || msg.mode === "fish" || msg.mode === "boats" || msg.mode === "swim" || msg.mode === "surf" || msg.mode === "run" || msg.mode === "ball" || msg.mode === "dragon" || msg.mode === "pond" || msg.mode === "dungeon" || msg.mode === "sweep" || (msg.mode === "ctf" && CTF) || (msg.mode === "push" && PUSH) ? msg.mode : "step";
     roundStop(r);
     r.roundN = (r.roundN || 0) + 1;
     var ms = intIn(msg.countdown, 3000, 60000, 10000);
@@ -622,7 +622,7 @@ function roundMessage(ws, msg) {
 /* ── The crowd picks the next game ──
    The performer opens a vote between a few games (gvote-open); everyone taps one (gvote-pick); when time is up the
    game with the most votes wins (ties drawn at random, nobody voting = a random pick). Bots vote too. */
-var GV_MODES = ["step", "aim", "keys", "keys4", "mosh", "skate", "ice", "keepy", "kart", "walk", "pipe", "ski", "ctf", "kflag", "ksoc", "fish", "pond", "dungeon", "sweep", "boats", "swim", "run", "ball", "dragon", "push"];
+var GV_MODES = ["step", "aim", "keys", "keys4", "mosh", "skate", "ice", "keepy", "kart", "walk", "pipe", "ski", "ctf", "kflag", "ksoc", "fish", "pond", "dungeon", "sweep", "boats", "swim", "surf", "run", "ball", "dragon", "push"];
 function gvotePublic(g) {
   var c = g.opts.map(function() { return 0; });
   g.picks.forEach(function(m) { var i = g.opts.indexOf(m); if (i >= 0) c[i]++; });
@@ -721,21 +721,21 @@ function castVote(ws, voter, target, weight) {
 
 /* the show's effects, checked: anything unknown is dropped */
 var FX_LIGHTS = ["auto", "party", "edm", "strobe", "spot", "warm", "cool", "off"], FX_WEATHER = ["none", "rain", "storm", "snow"];
-var FX_CROWD = ["sparkle", "fire", "lasers", "float"];
+var FX_CROWD = ["sparkle", "fire", "lasers", "float", "lighters", "phones", "wave", "surf", "call"], FX_FLOOR = ["club", "neon", "wood", "glass", "mirror", "lava"];
 var REACTS = ["jump", "hearts", "bigheart", "clap", "whistle", "spin", "twirl", "turn180", "turn90", "spinmove", "exclaim", "confused", "happy", "excited", "wow", "omg", "surprised"];
 /* the mosh pit's tug of war starts this long after the drop and lasts this long (the same in venue.html) */
 var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.847";
+var VERSION = "1.82.853";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);
 function showFx(f) {
   if (!f || typeof f !== "object") return null;
   function lvl(v) { v = +v; return isFinite(v) ? Math.max(0, Math.min(1, Math.round(v * 100) / 100)) : 0; }
-  return { lights: FX_LIGHTS.indexOf(f.lights) >= 0 ? f.lights : "auto", fog: lvl(f.fog), lasers: f.lasers ? 1 : 0, dark: lvl(f.dark),
+  return { lights: FX_LIGHTS.indexOf(f.lights) >= 0 ? f.lights : "auto", fog: lvl(f.fog), fogCol: ["pink", "cyan", "purple", "green", "red", "rainbow"].indexOf(f.fogCol) >= 0 ? f.fogCol : "white", lasers: f.lasers ? 1 : 0, dark: lvl(f.dark),
     weather: FX_WEATHER.indexOf(f.weather) >= 0 ? f.weather : "none", wx: f.wx === undefined ? 0.6 : lvl(f.wx), sunset: f.sunset ? 1 : 0, fire: f.fire ? 1 : 0, neon: f.neon ? 1 : 0, fireworks: f.fireworks ? 1 : 0,
     burst: Math.max(0, Math.floor(+f.burst || 0)) % 1e13,
     /* lights following the performer's playing; the Jumbotron (auto: down while a video plays); things that lower in */
@@ -745,7 +745,8 @@ function showFx(f) {
     balloonT: Math.max(0, Math.floor(+f.balloonT || 0)) % 1e13, confettiT: Math.max(0, Math.floor(+f.confettiT || 0)) % 1e13,
     crowd: FX_CROWD.indexOf(f.crowd) >= 0 ? f.crowd : "", crowdT: Math.max(0, Math.floor(+f.crowdT || 0)) % 1e13,
     /* scenes: the venue floating in space (everyone drifts), the stage filling with water (everyone swims) */
-    space: f.space ? 1 : 0, water: f.water ? 1 : 0 };
+    space: f.space ? 1 : 0, water: f.water ? 1 : 0,
+    floor: FX_FLOOR.indexOf(f.floor) >= 0 ? f.floor : "club", stage: f.stage === "gold" ? "gold" : "normal" };
 }
 /* a character's look: 8 letters/digits (see art.js), or nothing */
 function look(s) { return typeof s === "string" && /^[0-9a-z]{8,12}(~([shtb][0-9a-f]{6}){1,4})?$/.test(s) ? s : ""; }
@@ -915,7 +916,7 @@ function onMessage(ws, raw, isBinary) {
 
     // Send room state to new viewer
     send(ws, {
-      type: "room-state", version: VERSION, host: HOSTED, hostName: HOST_NAME, noPerf: r.noPerf ? 1 : 0, solo: r.solo ? 1 : 0,
+      type: "room-state", version: VERSION, host: HOSTED, hostName: HOST_NAME, noPerf: r.noPerf ? 1 : 0, solo: r.solo ? 1 : 0, soloRise: r.soloRise ? 1 : 0, soloFire: r.soloFire ? 1 : 0, soloNeon: r.soloNeon ? 1 : 0, soloSpeed: r.soloSpeed ? 1 : 0,
       yourId: id,
       viewers: viewerList(roomCode),
       performerState: r.state,
@@ -1120,7 +1121,7 @@ function onMessage(ws, raw, isBinary) {
       return;
     }
     /* the performer talking: everyone sees it in the chat and over the performer's head */
-    if (msg.type === "solo") { var so2 = rooms[ws.room]; so2.solo = !!msg.on; broadcast(ws.room, { type: "solo", on: so2.solo ? 1 : 0 }, ws); return; }   /* GUITAR SOLO on/off */
+    if (msg.type === "solo") { var so2 = rooms[ws.room]; so2.solo = !!msg.on; so2.soloRise = so2.solo && !!msg.rise; so2.soloFire = so2.solo && !!msg.fire; so2.soloNeon = so2.solo && !!msg.neon; so2.soloSpeed = so2.solo && !!msg.speed; broadcast(ws.room, { type: "solo", on: so2.solo ? 1 : 0, rise: so2.soloRise ? 1 : 0, fire: so2.soloFire ? 1 : 0, neon: so2.soloNeon ? 1 : 0, speed: so2.soloSpeed ? 1 : 0 }, ws); return; }   /* GUITAR SOLO on/off */
     if (msg.type === "pluck") { var pr2 = rooms[ws.room], nw2 = Date.now(); if (pr2.pluckT && nw2 - pr2.pluckT < 35) return; pr2.pluckT = nw2;   /* each string picked: up to ~28 a second */
       var pm = Math.round(+msg.m), pvv = +msg.v; broadcast(ws.room, { type: "pluck", m: isFinite(pm) ? Math.max(0, Math.min(127, pm)) : 60, v: isFinite(pvv) ? Math.max(0, Math.min(1, Math.round(pvv * 100) / 100)) : 0.5 }, ws); return; }
     if (msg.type === "song-part") {
@@ -1224,6 +1225,19 @@ function onMessage(ws, raw, isBinary) {
       if (srd2.swimTaken[ci]) return;
       srd2.swimTaken[ci] = ws.viewerId;
       broadcast(ws.room, { type: "swimc", id: ws.viewerId, i: ci }, ws);
+      return;
+    }
+    if (msg.type === "surfc" || msg.type === "surfset") {
+      /* crowd surf: a key grabbed (the first to claim it gets it; everyone else's copy disappears), or someone made a set of three
+         (the room's first set gets a bonus, so everyone is told who was first) */
+      var cs = rooms[ws.room].round;
+      if (!cs || cs.mode !== "surf" || cs.phase !== "play" || !allow(ws, msg.type, 12, 8)) return;
+      if (msg.type === "surfset") { var first = !cs.surfFirst; if (first) cs.surfFirst = ws.viewerId; broadcast(ws.room, { type: "surfset", id: ws.viewerId, first: first ? 1 : 0 }); return; }
+      var ki = intIn(msg.i, 0, 100000, -1); if (ki < 0) return;
+      if (!cs.surfTaken) cs.surfTaken = {};
+      if (cs.surfTaken[ki]) return;
+      cs.surfTaken[ki] = ws.viewerId;
+      broadcast(ws.room, { type: "surfc", id: ws.viewerId, i: ki }, ws);
       return;
     }
     if (msg.type === "count-skip") {
@@ -1381,7 +1395,7 @@ function onMessage(ws, raw, isBinary) {
       var srd = rooms[ws.room].round, sv = rooms[ws.room].viewers.get(ws.viewerId);
       if (!srd || !sv || srd.mode === "free" || srd.mode === "ctf" || srd.mode === "push" || (srd.phase !== "play" && srd.phase !== "tally") || (!msg.fin && !allow(ws, "score", 6, 2))) return;
       var arrows = srd.chart ? srd.chart.arrows : 20000;
-      sv.roundScore = intIn(msg.s, 0, srd.mode === "mosh" || srd.mode === "skate" || srd.mode === "keepy" || srd.mode === "kart" || srd.mode === "pipe" || srd.mode === "ski" || srd.mode === "fish" || srd.mode === "boats" || srd.mode === "swim" || srd.mode === "run" || srd.mode === "ball" || srd.mode === "dragon" || srd.mode === "pond" || srd.mode === "dungeon" || srd.mode === "sweep" ? 400000 : Math.round(arrows * 100 * (1 + arrows / 100)), 0) + (srd.link ? sv.roundBase || 0 : 0);   // no higher than a perfect run; a 2-parter's second half adds onto the first
+      sv.roundScore = intIn(msg.s, 0, srd.mode === "mosh" || srd.mode === "skate" || srd.mode === "keepy" || srd.mode === "kart" || srd.mode === "pipe" || srd.mode === "ski" || srd.mode === "fish" || srd.mode === "boats" || srd.mode === "swim" || srd.mode === "surf" || srd.mode === "run" || srd.mode === "ball" || srd.mode === "dragon" || srd.mode === "pond" || srd.mode === "dungeon" || srd.mode === "sweep" ? 400000 : Math.round(arrows * 100 * (1 + arrows / 100)), 0) + (srd.link ? sv.roundBase || 0 : 0);   // no higher than a perfect run; a 2-parter's second half adds onto the first
       /* dance walk race: the server keeps the finish order so every screen agrees on the places;
          over the line = 1000 + 3000 / place, still racing = distance (up to 1000). When everyone's in, the round ends. */
       if (srd.mode === "walk") {

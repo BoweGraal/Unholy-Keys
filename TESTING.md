@@ -1688,6 +1688,52 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.853 — Crowd surf: a new minigame
+**Redeploy Render** (new game mode on the server).
+- Practice → Party → **🏄 Crowd surf**. Also in host game lists and quick play.
+- Everyone lies flat, carried over a crowd of raised hands. The crowd keeps nudging you around.
+- Lean with the stick / arrows; **TOSS** (button, Space or click) gets the crowd to throw you that way (about once a second).
+- Keys pop up out of the crowd in 6 colours. The 3 boxes at the top are the last 3 keys you grabbed (a 4th pushes the oldest out).
+- 3 of one colour = **3 MATCHING!** +1000, and the room's first set gets +500. Every key +50.
+- Online: when someone else makes a set, a banner says who (and if they were first).
+- Practice bots chase keys of the colour they're collecting.
+
+## v1.82.852 — Stage shop: every SOON item is real
+**Redeploy Render** (the server allows the new floors, stage and crowd moments).
+- Stage shop: nothing says SOON any more. Lighters up, Phone lights + Crowd wave, Crowd call, Crowd surf, and the Neon / Wooden / Glass / Mirror / Lava dance floors and the Gold stage are all for sale.
+- Stage FX → **Dance floor** row: Club / Neon checker / Wooden / Glass light-up / Mirror / Lava. **Stage** row: Normal / Gold.
+- Stage FX → Crowd: new **Lighters up** (a lighter held high), **Phone lights** (a glowing phone up), **Crowd wave** (it rolls left to right across the crowd), **Crowd surf** (the performer is carried across the room, lying flat, over everyone's hands), **Crowd call** (everyone jumps and shouts HEY! on the beat).
+- Locked ones show the padlock until bought; Club floor and Normal stage stay free.
+
+## v1.82.851 — Speed shoes on solos (Beat Battle, kart)
+**Redeploy Render** (Beat Battle speed is set on the server).
+- Stage shop → Powers: *Speed shoes on solos* (3♪).
+- In a Beat Battle, the performer hits Solo: the toast says SPEED SHOES and everyone in the match moves about 25% faster until the solo ends.
+- In a kart race: a higher top speed during the solo.
+- On the jam floor nothing changes.
+
+## v1.82.850 — Performer unlocks: floor solo, flaming instrument, coloured fog, backup players, neon solo
+**Redeploy Render first** (the server passes the new solo flags and fog colour).
+- Stage shop → **Powers**: new *Solo from under the floor* (3♪), *Flaming instrument on solos* (3♪), *Neon glow on solos* (3♪), *Backup drummer / guitarist / bassist* (2♪ each). **Effects**: *Coloured fog machine* (2♪).
+- Buy *Solo from under the floor*, then hit Solo while performing: on the venue the performer sinks through the stage, a trapdoor opens in the middle of the dance floor, and they rise up on a lift with their instrument. Solo off: they sink back and come up on the stage again.
+- *Flaming instrument*: flames come off the instrument the whole solo, with a burst on each note.
+- *Neon glow*: the room goes neon night (glowing outlines, lasers) for the solo.
+- Stage FX → **Fog colour** row: Pink / Cyan / Purple / Green / Red / Rainbow. Picking a colour turns the fog on if it was off. Locked until bought; White stays free.
+- Auto band: only the players you've bought join (drums, guitar, bass); keys still free. Turning Auto band on with none bought says where to get them.
+
+## v1.82.849 — Couch: SIT button, legs over the edge
+- Put the couch down (Bag → Couch) and walk near it: a pink **🛋 SIT** button comes up above Menu.
+- Tap it standing near the left end, the middle, then the right end: you go into the seat nearest you.
+- A seat someone's already in is skipped (the next nearest).
+- Sitting: you face out, and your legs hang over the front of the cushion in your own trousers and shoes.
+- The button says **⬇ STAND** while you sit; tap it (or just walk) to get up.
+
+## v1.82.848 — Mocap: props lock on automatically
+- Mocap: turn the camera on. There's no Detect prop or Prop mode button now, and tapping the camera picture does nothing.
+- Pick up the shaker and hold it still for about a second: a beep, then it lights up green and drives the weapon.
+- Put it down: about 2 s later it says it let go.
+- The main menu shows v1.82.848 (if not, reload so the phone fetches the new version).
+
 ## v1.82.847 — Mocap: Prop mode (always looks in your hands)
 - Mocap: turn the camera on, tap **✋ Prop mode** (it remembers it's on next time).
 - Pick up the shaker and hold it still for about a second: a beep, then it lights up green and drives the weapon.

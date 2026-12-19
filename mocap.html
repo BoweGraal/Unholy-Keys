@@ -94,8 +94,8 @@ body.side90 #camBox.mir,body.side-90 #camBox.mir{--mx:-1}
     <select id="sProp" class="x" title="The prop drawn where your coloured object is"><option value="">No prop</option><option value="sword">Sword</option><option value="orb">Orb</option><option value="stick">Glow stick</option><option value="mic">Mic</option></select>
     <button id="bUse" style="display:none" title="Watch the game's animation of this move before you record yours">&#9654; View</button>
     <button id="bMoves" class="x" title="Every swing, slash and ability: watch the game's version, then record yours">&#128214; Moves</button>
-    <button id="bAuto" disabled title="Prop mode: keeps looking in your hands and locks onto whatever you pick up">&#9995; Prop mode</button>
-    <button id="bPick" class="x" disabled title="5 seconds to hold your object in the middle box, then it locks onto it">&#127919; Detect prop</button>
+    <button id="bAuto" style="display:none" disabled title="Prop mode: keeps looking in your hands and locks onto whatever you pick up">&#9995; Prop mode</button>
+    <button id="bPick" class="x" style="display:none" disabled title="5 seconds to hold your object in the middle box, then it locks onto it">&#127919; Detect prop</button>
     <button id="bMore" title="More settings: camera, facing, trails, zoom, prop, moves, party">&#9881; More</button>
     <button id="bParty" class="x" title="Everyone in view gets a random character that copies them as they walk around. Just for fun, nothing is recorded">&#128101; Party</button>
   </nav>
@@ -104,7 +104,7 @@ body.side90 #camBox.mir,body.side-90 #camBox.mir{--mx:-1}
 <script src="assets.js"></script>
 <script src="art.js"></script>
 <script src="hero.js"></script>
-<script src="mocap-core.js?v=1.82.847"></script>
+<script src="mocap-core.js?v=1.82.853"></script>
 <script>
 (function(){
 "use strict";
@@ -260,7 +260,7 @@ function pickAt(ev){if(!PICKING)return;var r=camBox.getBoundingClientRect(),fx=(
   if(hsv[1]<0.3){say("That colour is too pale to track. Use something bright: a neon ball, a coloured stick.");return;}
   PROP.hue=hsv[0];PROP.sat=hsv[1];PROP.val=hsv[2];PROP.seg=null;$("bPick").style.boxShadow="inset 0 -4px 0 hsl("+Math.round(hsv[0])+",90%,55%)";if(!$("sProp").value){$("sProp").value="sword";PROP.type="sword";}
   say("Prop colour picked. Move it around: it shows as a "+($("sProp").selectedOptions[0].text.toLowerCase())+".");}
-var PICKING=false;camBox.addEventListener("pointerdown",pickAt);
+var PICKING=false;   /* tapping the object to pick it: gone (Brian, Dec 18: prop mode only) */
 
 /* ---------- camera + the pose model (MediaPipe, loaded on first use) ---------- */
 function say(t){$("msg").textContent=t||"";}
@@ -272,11 +272,11 @@ async function loadModel(){if(landmarker)return landmarker;say("Loading the body
 async function camStart(){
   try{if(stream)stream.getTracks().forEach(function(t){t.stop();});try{vid.pause();vid.srcObject=null;}catch(e){}if(stream){stream=null;await new Promise(function(r){setTimeout(r,250);});}   /* swapping cameras: let the old one go and give the phone a moment, or the new picture can freeze (Brian, Dec 17) */
     var oc=await UKMOCAP.openCam(FRONT,WIDE);stream=oc.stream;setTimeout(camList,300);WIDEGOT=oc.wide;$("bWide").classList.toggle("on",WIDE&&WIDEGOT);
-    vid.srcObject=stream;await vid.play();camBox.classList.toggle("mir",FRONT);$("camHint").textContent="Tap your object, or Detect prop";
-    await loadModel();camOn=true;try{if(localStorage.getItem("uk_mc_pmode")==="1"&&!PMODE)setTimeout(function(){if(camOn)setPMode(true);},400);}catch(e){}$("bCam").textContent="■ Camera off";$("bCam").classList.remove("go");["bFlip","bRec","bPick","bAuto"].forEach(function(b){$(b).disabled=false;});
+    vid.srcObject=stream;await vid.play();camBox.classList.toggle("mir",FRONT);$("camHint").textContent="Pick up your object: it locks on";
+    await loadModel();camOn=true;setPMode(true,1);$("bCam").textContent="■ Camera off";$("bCam").classList.remove("go");["bFlip","bRec","bPick","bAuto"].forEach(function(b){$(b).disabled=false;});
     say("Step back until your whole body fits, feet too.");sm={};cal={leg:0,arm:0,hipY:null,hipX:null,e0:null,r0:null};
   }catch(e){say("Couldn't start the camera: "+(e&&e.message||e)+". Allow camera access for this site and try again.");camStop();}}
-function camStop(){camOn=false;if(stream)stream.getTracks().forEach(function(t){t.stop();});stream=null;vid.srcObject=null;$("bCam").innerHTML="&#127909; Camera on";$("bCam").classList.add("go");$("camHint").textContent="Camera off";["bFlip","bRec","bPick","bAuto"].forEach(function(b){$(b).disabled=true;});og.clearRect(0,0,ov.width,ov.height);}
+function camStop(){camOn=false;setPMode(false);if(stream)stream.getTracks().forEach(function(t){t.stop();});stream=null;vid.srcObject=null;$("bCam").innerHTML="&#127909; Camera on";$("bCam").classList.add("go");$("camHint").textContent="Camera off";["bFlip","bRec","bPick","bAuto"].forEach(function(b){$(b).disabled=true;});og.clearRect(0,0,ov.width,ov.height);}
 $("bCam").onclick=function(){camOn||stream?camStop():camStart();};
 $("bFlip").onclick=function(){if(!(matchMedia("(pointer:coarse)").matches)){UKMOCAP.listCams().then(function(L){if(L.length>1){UKMOCAP.nextCam().then(function(){camStart();});}else say("Only one camera on this computer.");});return;}UKMOCAP.setCam("");FRONT=!FRONT;camStart();};   /* a computer: the next camera; a phone: front / back */
 /* more than one camera (a laptop's own plus a USB one): pick here; remembered on this device */
@@ -422,13 +422,13 @@ function autoProp(raw){if(!raw[15]||!raw[16])return;
   var C=PROP.hue===null?PROP:PROP2;C.hue=hv[0];C.sat=Math.max(0.5,hv[1]);C.val=hv[2];C.auto=true;C.seg={R:colModel(F,m),area:st.area,last:{u:st.u,v:st.v},mask:m,W:F.W,H:F.H,miss:0};
   if(C===PROP){PROP.maxLen=0;propDefault();$("bPick").style.boxShadow="inset 0 -4px 0 hsl("+Math.round(hv[0])+",90%,55%)";}
   beep(990,120);if(!REC)say(C===PROP?"Locked on: it shows as "+$("sProp").selectedOptions[0].text.toLowerCase()+". Put it down and I'll let go.":"Second object locked on (pink).");}
-function setPMode(on){PMODE=on;$("bAuto").classList.toggle("on",on);try{localStorage.setItem("uk_mc_pmode",on?"1":"0");}catch(e){}
-  if(on){PMS.h=[{n:0},{n:0}];say("Prop mode: loading the object finder...");loadSeg().then(function(){if(PMODE)say("Prop mode on: pick something up and hold it still a moment.");},function(){if(PMODE)say("Couldn't load the object finder (no internet?). Use Detect prop instead.");setPMode(false);});}
-  else{[PROP,PROP2].forEach(function(C){if(C.auto){C.hue=null;C.seg=null;C.pt=null;C.auto=false;}});say("Prop mode off.");}}
+/* Prop mode is simply always on while the camera is (Brian, Dec 18: "make that the default and remove the other kind") */
+function setPMode(on,quiet){PMODE=on;
+  if(on){PMS.h=[{n:0},{n:0}];loadSeg().catch(function(){if(PMODE)say("Couldn't load the object finder (no internet?): props won't follow you this time. Reload to try again.");});}
+  else{[PROP,PROP2].forEach(function(C){if(C.auto){C.hue=null;C.seg=null;C.pt=null;C.auto=false;}});}}
 $("bAuto").onclick=function(){if(!camOn){say("Turn the camera on first.");return;}setPMode(!PMODE);};
 $("bPick").onclick=function(){if(DET||CONF){if(DET){clearInterval(DET);DET=null;$("count").innerHTML="";}detEnd();say("");return;}PROP2.hue=null;detStart(1);};
-camBox.addEventListener("pointerdown",function(ev){if(!PICKING&&camOn&&PROP.hue===null&&!DET){PICKING=true;pickAt(ev);}});   /* a tap on the object still picks it */
-$("sProp").onchange=function(){PROP.type=this.value;if(this.value==="sh"||this.value.indexOf("w:")===0){say((this.value==="sh"?"Shield in her other hand.":"In her hand.")+(PROP.hue===null?" To make your own object drive it: tap Detect prop and hold it (a stick, a book) in the middle box.":" It follows your object: swing it."));return;}if(this.value&&this.value.charAt(0)==="h"){say(this.value==="hg"?"In her hand."+(PROP.hue===null?" Tap Detect prop and hold your stick in the middle box: it swings the way your stick does.":" It swings the way your object does."):"In her hand: flick that hand hard to throw / use it. ▶ View shows the game's version.");return;}if(this.value&&PROP.hue===null)say("Now tap Detect prop and hold your object in the middle box.");};
+$("sProp").onchange=function(){PROP.type=this.value;if(this.value==="sh"||this.value.indexOf("w:")===0){say((this.value==="sh"?"Shield in her other hand.":"In her hand.")+(PROP.hue===null?" To make your own object drive it: pick it up (a stick, a book) and hold it still a moment.":" It follows your object: swing it."));return;}if(this.value&&this.value.charAt(0)==="h"){say(this.value==="hg"?"In her hand."+(PROP.hue===null?" Pick up a stick and hold it still a moment: it swings the way your stick does.":" It swings the way your object does."):"In her hand: flick that hand hard to throw / use it. ▶ View shows the game's version.");return;}if(this.value&&PROP.hue===null)say("Now pick up your object and hold it still a moment: it locks on.");};
 
 /* ---------- recording: a countdown to get into position (you stay live on screen), then up to 20 s ---------- */
 var REC=null,TAKE=null,PLAY=null,FPS=20,MAXS=20,CD=null,AC=null;

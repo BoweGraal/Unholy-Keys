@@ -23,38 +23,47 @@ window.UKPERF=(function(){
   var TRACK=[
     ["Spotlight and Party lights","Lighting",["fx:lights:spot","fx:lights:party"]],
     ["Extra golden note","Golden note",["n:extra"]],
-    ["Neon checker dance floor","Dance floor",["soon:floor-neon"]],
+    ["Neon checker dance floor","Dance floor",["fx:floor:neon"]],
     ["Solo button","Power",["p:solo"]],
     ["Extra golden note","Golden note",["n:extra"]],
     ["Fog, Rain, Snow","Weather",["fx:fog","fx:weather:rain","fx:weather:snow"]],
-    ["Lighters up","Crowd effect",["soon:crowd-lighters"]],
+    ["Lighters up","Crowd effect",["fx:c:lighters"]],
     ["Extra golden note","Golden note",["n:extra"]],
     ["Disco ball, Sparkle","Scene",["fx:disco","fx:c:sparkle"]],
     ["Lights follow my playing","Lighting",["fx:follow"]],
     ["Extra golden note","Golden note",["n:extra"]],
-    ["Wooden club dance floor","Dance floor",["soon:floor-wood"]],
-    ["Phone lights, Crowd wave","Crowd effect",["soon:crowd-phones","soon:crowd-wave"]],
+    ["Wooden club dance floor","Dance floor",["fx:floor:wood"]],
+    ["Phone lights, Crowd wave","Crowd effect",["fx:c:phones","fx:c:wave"]],
     ["Extra golden note","Golden note",["n:extra"]],
     ["EDM and Strobe lights, Lasers, Hand lasers","Lighting",["fx:lights:edm","fx:lights:strobe","fx:lasers","fx:c:lasers"]],
     ["Extra golden note","Golden note",["n:extra"]],
     ["Balloon drop, Banner","Scene",["fx:m:balloonT","fx:banner"]],
-    ["Glass light-up dance floor","Dance floor",["soon:floor-glass"]],
+    ["Glass light-up dance floor","Dance floor",["fx:floor:glass"]],
     ["Extra golden note","Golden note",["n:extra"]],
-    ["Crowd call","Power",["soon:crowd-call"]],
+    ["Crowd call","Power",["fx:c:call"]],
     ["Storm, Neon night, Sunset","Scene",["fx:weather:storm","fx:neon","fx:sunset"]],
     ["Extra golden note","Golden note",["n:extra"]],
-    ["Crowd surf","Crowd effect",["soon:crowd-surf"]],
+    ["Crowd surf","Crowd effect",["fx:c:surf"]],
     ["Extra golden note","Golden note",["n:extra"]],
     ["On fire, Fireworks","Scene",["fx:c:fire","fx:fireworks","fx:launch"]],
-    ["Mirror dance floor","Dance floor",["soon:floor-mirror"]],
+    ["Mirror dance floor","Dance floor",["fx:floor:mirror"]],
     ["Extra golden note","Golden note",["n:extra"]],
     ["Floating in space, Fill with water, Float","Scene",["fx:space","fx:water","fx:c:float"]],
-    ["Lava dance floor, Burning building","Dance floor, Scene",["soon:floor-lava","fx:fire"]],
-    ["The gold stage, extra golden note","Stage",["soon:gold-stage","n:extra"]]];
+    ["Lava dance floor, Burning building","Dance floor, Scene",["fx:floor:lava","fx:fire"]],
+    ["The gold stage, extra golden note","Stage",["fx:stage:gold","n:extra"]]];
   var START_INST={bassoon:1,trumpet:1,"guitar-electric":1};
   /* the stage shop: everything the track used to unlock, bought with golden notes. Price by where it used to sit on the track */
   var SHOP=[];TRACK.forEach(function(r,i){var keys=r[2].filter(function(k){return k!=="n:extra";});if(!keys.length)return;var l=i+1;
     SHOP.push({id:"s"+l,label:r[0].replace(/, extra golden note$/,""),kind:r[1],keys:keys,cost:l<=8?1:l<=18?2:3,soon:keys.every(function(k){return k.indexOf("soon:")===0;})});});
+  /* performer unlocks for the solo (Brian, Dec 18), sold after the track's own: ids past 30 so old saves don't get them free */
+  SHOP.push({id:"s31",label:"Solo from under the floor",kind:"Power",keys:["p:solorise"],cost:3});
+  SHOP.push({id:"s32",label:"Flaming instrument on solos",kind:"Power",keys:["p:solofire"],cost:3});
+  SHOP.push({id:"s33",label:"Coloured fog machine",kind:"Scene",keys:["fx:fogCol:pink","fx:fogCol:cyan","fx:fogCol:purple","fx:fogCol:green","fx:fogCol:red","fx:fogCol:rainbow"],cost:2});
+  SHOP.push({id:"s34",label:"Backup drummer",kind:"Power",keys:["p:band:drums"],cost:2});
+  SHOP.push({id:"s35",label:"Backup guitarist",kind:"Power",keys:["p:band:guitar"],cost:2});
+  SHOP.push({id:"s36",label:"Backup bassist",kind:"Power",keys:["p:band:bass"],cost:2});
+  SHOP.push({id:"s37",label:"Neon glow on solos",kind:"Power",keys:["p:soloneon"],cost:3});
+  SHOP.push({id:"s38",label:"Speed shoes on solos (Beat Battle and kart: everyone faster)",kind:"Power",keys:["p:solospeed"],cost:3});
   var SHOPK={};SHOP.forEach(function(it){it.keys.forEach(function(k){SHOPK[k]=it;});});
   /* the track itself now pays golden notes only */
   var LEVELS=TRACK.map(function(r){var x=r[2].indexOf("n:extra")>=0;return[x?"2 golden notes":"Golden note","Golden note",x?["n:extra"]:[]];});
