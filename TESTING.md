@@ -1688,6 +1688,47 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.862 — Beat Battle rewards: both tracks in one screen
+- Menu → Rewards: the first card is now **Beat Battle rewards** (was Hero rewards).
+- It opens BEAT BATTLE REWARDS: your **main level** across the top (level, XP bar, and a scrolling row of every main-level unlock: ✓ got, the next one in gold, the rest locked; it scrolls to the next one), then **HERO TRACKS**: every hero, tap one for their track and loadout as before.
+- The in-game menu's Rewards page has one Beat Battle rewards button instead of two.
+
+## v1.82.861 — Hero tracks: Brian's XP table
+**Redeploy Render** (the server checks tiers with this table).
+- A hero's rewards track, in games: tier 1 ½, 2 at 1, 3 at 1½, 4 at 4, 5 at 6, 6 at 8, 7 (alt weapon) at 10, 8 at 14, 9 at 20, 10 at 30.
+
+## v1.82.860 — Signature trail is now a signature weapon skin
+- Heroes screen / hero picker → a hero's loadout: the TRAIL row is now **WEAPON SKIN: Standard / Signature** (tier 2 of that hero's track).
+- Signature paints the weapon in that hero's own colour (e.g. Blade dancer purple, Skald gold, Keytar cyan). It beats the main-level weapon skin when it's on.
+- Everyone in the match sees it. The old movement trail is gone.
+- If you had Signature trail on, Signature weapon skin is on now.
+
+## v1.82.859 — Hero tracks: first tiers quicker
+**Redeploy Render** (art.js: the server checks your tier with the same table).
+- Beat Battle hero picker: a hero's rewards track. Your heroes' existing XP now reaches further, so some tiers may unlock straight away.
+- Tier 1 (Encore skin) after about a quarter of a game, tier 2 under a game, tier 3 (alternate weapon) by ~1.5 games, tier 5 by ~4 games.
+- The whole track still takes about 33 games; tiers 8–10 are the grind.
+
+## v1.82.858 — Main level: middle-road XP curve
+- Beat Battle hero picker: the LEVEL row. Your existing XP now counts for more, so you'll likely jump up several levels (and get those unlocks).
+- New games: levels 2–10 come about every half game to a game; it slows down after 20 and the late levels take ~4 games each.
+- Roughly: level 10 ≈ 4 games, 20 ≈ 12, 30 ≈ 25, 40 ≈ 47, 50 ≈ 76 (was ~125).
+
+## v1.82.857 — Event center: slimmer tutorial tracker
+- Event center (story → the hub): the tutorial box is now two thin lines (title + level/XP on one line, the zone chips smaller underneath).
+- It sits closer to the left edge on a phone in landscape and is a bit see-through.
+- Inside a zone the progress bar is thinner too.
+
+## v1.82.856 — Shops from the main menu go back to it
+- Main menu → a shop → leave: back on the main menu (even if you were in the jam room earlier).
+- Jam room → a shop → leave: back in the jam room.
+
+## v1.82.855 — Shops go back to the jam room
+- From the jam room (practice or an online room), open the Stage shop, the garage, the prize counter or the instrument shop.
+- Leave (Venue button, the EXIT mat, or Back in the instrument shop): you land straight back in the jam room you came from, not the main menu.
+- In an online room you rejoin the same room code (it reconnects, so you appear again). Hosting from your phone: you go back to hosting it.
+- Opening the shop from the main menu and leaving still goes to the main menu.
+
 ## v1.82.854 — Skald: real axe swings
 **Redeploy Render** (art.js: the server sends the new swing moves).
 - Beat Battle as the Skald, attack 3 times in a row:
