@@ -1688,6 +1688,13 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.849 — Couch: SIT button, legs over the edge
+- Put the couch down (Bag → Couch) and walk near it: a pink **🛋 SIT** button comes up above Menu.
+- Tap it standing near the left end, the middle, then the right end: you go into the seat nearest you.
+- A seat someone's already in is skipped (the next nearest).
+- Sitting: you face out, and your legs hang over the front of the cushion in your own trousers and shoes.
+- The button says **⬇ STAND** while you sit; tap it (or just walk) to get up.
+
 ## v1.82.848 — Mocap: props lock on automatically
 - Mocap: turn the camera on. There's no Detect prop or Prop mode button now, and tapping the camera picture does nothing.
 - Pick up the shaker and hold it still for about a second: a beep, then it lights up green and drives the weapon.
