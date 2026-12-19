@@ -1688,6 +1688,16 @@ Needs a Render redeploy (server.js changed).
 - The panel background is more see-through (and no longer blurred), so the dance floor and the other dancers show through behind the lanes.
 - Check: play a round to a big combo/score: the panel stays put. Dancers and floor are visible behind it.
 
+## v1.82.853 — Crowd surf: a new minigame
+**Redeploy Render** (new game mode on the server).
+- Practice → Party → **🏄 Crowd surf**. Also in host game lists and quick play.
+- Everyone lies flat, carried over a crowd of raised hands. The crowd keeps nudging you around.
+- Lean with the stick / arrows; **TOSS** (button, Space or click) gets the crowd to throw you that way (about once a second).
+- Keys pop up out of the crowd in 6 colours. The 3 boxes at the top are the last 3 keys you grabbed (a 4th pushes the oldest out).
+- 3 of one colour = **3 MATCHING!** +1000, and the room's first set gets +500. Every key +50.
+- Online: when someone else makes a set, a banner says who (and if they were first).
+- Practice bots chase keys of the colour they're collecting.
+
 ## v1.82.852 — Stage shop: every SOON item is real
 **Redeploy Render** (the server allows the new floors, stage and crowd moments).
 - Stage shop: nothing says SOON any more. Lighters up, Phone lights + Crowd wave, Crowd call, Crowd surf, and the Neon / Wooden / Glass / Mirror / Lava dance floors and the Gold stage are all for sale.

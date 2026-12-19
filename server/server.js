@@ -543,7 +543,7 @@ function roundMessage(ws, msg) {
   if (msg.type === "round-start") {
     if (msg.mode === "ctf" && !msg._humT && r) { var CPS = partySplit(r); if (CPS.hum.length >= 2 && CPS.hum.length > CPS.cap) { teamPickStart(code, "ctf", function(humT) { msg._humT = humT; if (rooms[code]) roundMessage(ws, msg); }); return; } }   /* team games: more people than one team holds, pick teams first */
     if (r) { var sgc = ws.room; setImmediate(function() { stageForGame(sgc); }); }   /* the game takes the stage (the performing host stays up) */
-    var mode = msg.mode === "aim" || msg.mode === "free" || msg.mode === "keys" || msg.mode === "keys4" || msg.mode === "mosh" || msg.mode === "skate" || msg.mode === "keepy" || msg.mode === "kart" || msg.mode === "walk" || msg.mode === "pipe" || msg.mode === "ski" || msg.mode === "fish" || msg.mode === "boats" || msg.mode === "swim" || msg.mode === "run" || msg.mode === "ball" || msg.mode === "dragon" || msg.mode === "pond" || msg.mode === "dungeon" || msg.mode === "sweep" || (msg.mode === "ctf" && CTF) || (msg.mode === "push" && PUSH) ? msg.mode : "step";
+    var mode = msg.mode === "aim" || msg.mode === "free" || msg.mode === "keys" || msg.mode === "keys4" || msg.mode === "mosh" || msg.mode === "skate" || msg.mode === "keepy" || msg.mode === "kart" || msg.mode === "walk" || msg.mode === "pipe" || msg.mode === "ski" || msg.mode === "fish" || msg.mode === "boats" || msg.mode === "swim" || msg.mode === "surf" || msg.mode === "run" || msg.mode === "ball" || msg.mode === "dragon" || msg.mode === "pond" || msg.mode === "dungeon" || msg.mode === "sweep" || (msg.mode === "ctf" && CTF) || (msg.mode === "push" && PUSH) ? msg.mode : "step";
     roundStop(r);
     r.roundN = (r.roundN || 0) + 1;
     var ms = intIn(msg.countdown, 3000, 60000, 10000);
@@ -622,7 +622,7 @@ function roundMessage(ws, msg) {
 /* ── The crowd picks the next game ──
    The performer opens a vote between a few games (gvote-open); everyone taps one (gvote-pick); when time is up the
    game with the most votes wins (ties drawn at random, nobody voting = a random pick). Bots vote too. */
-var GV_MODES = ["step", "aim", "keys", "keys4", "mosh", "skate", "ice", "keepy", "kart", "walk", "pipe", "ski", "ctf", "kflag", "ksoc", "fish", "pond", "dungeon", "sweep", "boats", "swim", "run", "ball", "dragon", "push"];
+var GV_MODES = ["step", "aim", "keys", "keys4", "mosh", "skate", "ice", "keepy", "kart", "walk", "pipe", "ski", "ctf", "kflag", "ksoc", "fish", "pond", "dungeon", "sweep", "boats", "swim", "surf", "run", "ball", "dragon", "push"];
 function gvotePublic(g) {
   var c = g.opts.map(function() { return 0; });
   g.picks.forEach(function(m) { var i = g.opts.indexOf(m); if (i >= 0) c[i]++; });
@@ -728,7 +728,7 @@ var TUG_AT = 0, TUG_MS = 10000;
 /* voice between songs: how many people can talk at once in a room (everyone connects to everyone, so keep it small) */
 var VOICE_MAX = +process.env.VOICE_MAX || 8;   /* talkers (mic on) at once; anyone can listen */   /* the walls meet right on the drop (the charge starts 0.8 s before it) */
 /* the build, shown at the bottom of both pages so you can tell which version is running (bump it with each release) */
-var VERSION = "1.82.852";
+var VERSION = "1.82.853";
 /* where this server runs: Render sets RENDER=true; anything else is self-hosted (UK_HOST can name it) */
 var HOSTED = process.env.RENDER ? "render" : "self";
 var HOST_NAME = String(process.env.UK_HOST || "").slice(0, 40);
@@ -1227,6 +1227,19 @@ function onMessage(ws, raw, isBinary) {
       broadcast(ws.room, { type: "swimc", id: ws.viewerId, i: ci }, ws);
       return;
     }
+    if (msg.type === "surfc" || msg.type === "surfset") {
+      /* crowd surf: a key grabbed (the first to claim it gets it; everyone else's copy disappears), or someone made a set of three
+         (the room's first set gets a bonus, so everyone is told who was first) */
+      var cs = rooms[ws.room].round;
+      if (!cs || cs.mode !== "surf" || cs.phase !== "play" || !allow(ws, msg.type, 12, 8)) return;
+      if (msg.type === "surfset") { var first = !cs.surfFirst; if (first) cs.surfFirst = ws.viewerId; broadcast(ws.room, { type: "surfset", id: ws.viewerId, first: first ? 1 : 0 }); return; }
+      var ki = intIn(msg.i, 0, 100000, -1); if (ki < 0) return;
+      if (!cs.surfTaken) cs.surfTaken = {};
+      if (cs.surfTaken[ki]) return;
+      cs.surfTaken[ki] = ws.viewerId;
+      broadcast(ws.room, { type: "surfc", id: ws.viewerId, i: ki }, ws);
+      return;
+    }
     if (msg.type === "count-skip") {
       /* Skip timer in a room: when every real player has pressed it (bots don't count), the host starts the game now */
       var cr = rooms[ws.room], crd = cr.round;
@@ -1382,7 +1395,7 @@ function onMessage(ws, raw, isBinary) {
       var srd = rooms[ws.room].round, sv = rooms[ws.room].viewers.get(ws.viewerId);
       if (!srd || !sv || srd.mode === "free" || srd.mode === "ctf" || srd.mode === "push" || (srd.phase !== "play" && srd.phase !== "tally") || (!msg.fin && !allow(ws, "score", 6, 2))) return;
       var arrows = srd.chart ? srd.chart.arrows : 20000;
-      sv.roundScore = intIn(msg.s, 0, srd.mode === "mosh" || srd.mode === "skate" || srd.mode === "keepy" || srd.mode === "kart" || srd.mode === "pipe" || srd.mode === "ski" || srd.mode === "fish" || srd.mode === "boats" || srd.mode === "swim" || srd.mode === "run" || srd.mode === "ball" || srd.mode === "dragon" || srd.mode === "pond" || srd.mode === "dungeon" || srd.mode === "sweep" ? 400000 : Math.round(arrows * 100 * (1 + arrows / 100)), 0) + (srd.link ? sv.roundBase || 0 : 0);   // no higher than a perfect run; a 2-parter's second half adds onto the first
+      sv.roundScore = intIn(msg.s, 0, srd.mode === "mosh" || srd.mode === "skate" || srd.mode === "keepy" || srd.mode === "kart" || srd.mode === "pipe" || srd.mode === "ski" || srd.mode === "fish" || srd.mode === "boats" || srd.mode === "swim" || srd.mode === "surf" || srd.mode === "run" || srd.mode === "ball" || srd.mode === "dragon" || srd.mode === "pond" || srd.mode === "dungeon" || srd.mode === "sweep" ? 400000 : Math.round(arrows * 100 * (1 + arrows / 100)), 0) + (srd.link ? sv.roundBase || 0 : 0);   // no higher than a perfect run; a 2-parter's second half adds onto the first
       /* dance walk race: the server keeps the finish order so every screen agrees on the places;
          over the line = 1000 + 3000 / place, still racing = distance (up to 1000). When everyone's in, the round ends. */
       if (srd.mode === "walk") {
